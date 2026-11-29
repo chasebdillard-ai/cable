@@ -501,6 +501,13 @@
 
   // ---------- HLS ----------
   var hls = null, hlsWd = null, hlsRetry = null;
+  function hlsLib16() {  // HEVC-in-TS feeds (2026-11-29): Safari's native HLS can't decode them; hls.js 1.6 transmuxes HEVC for MSE/ManagedMediaSource
+    if (W.Hls && /^1\.(6|7|8|9)/.test(Hls.version || "")) return Promise.resolve();
+    return new Promise(function (res, rej) {
+      var s = d.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.6.19/dist/hls.min.js";
+      s.onload = function () { res(); }; s.onerror = function () { rej(); }; d.head.appendChild(s);
+    });
+  }
   function hlsLib() {
     if (W.Hls) return Promise.resolve();
     return new Promise(function (res, rej) {
@@ -544,8 +551,8 @@
           var st = j.query.results.mediaObj[0].streams[0]; srcs[i] = st.host + st.path.split("?")[0]; play();
         }).catch(function () { fail(); }); return;
       }
-      if (APPLE && v.canPlayType("application/vnd.apple.mpegurl")) { v.onerror = fail; v.src = u; go(); watch(); return; }
-      hlsLib().then(function () {
+      if (APPLE && !me.hevc && v.canPlayType("application/vnd.apple.mpegurl")) { v.onerror = fail; v.src = u; go(); watch(); return; }
+      (me.hevc ? hlsLib16() : hlsLib()).then(function () {
         if (CH[S.ch] !== me) return;
         if (!W.Hls || !Hls.isSupported()) { if (v.canPlayType("application/vnd.apple.mpegurl")) { v.onerror = fail; v.src = u; go(); watch(); } else fail(); return; }
         hls = new Hls({ liveSyncDurationCount: 3, manifestLoadingMaxRetry: 2, levelLoadingMaxRetry: 3, fragLoadingMaxRetry: 3, subtitleDisplay: !!S.cc });
