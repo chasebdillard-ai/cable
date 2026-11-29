@@ -345,3 +345,18 @@ html.tv .bn-act:after{content:"OK = MENU";display:block;font-size:10px;font-weig
 #ovcd.cds-drew .cd-p{font:700 .8em/1 DrewT,Arial,sans-serif}
 #ovcd.cds-drew .cd-t{display:block;font:900 2.3em/.95 DrewX,"Arial Narrow",sans-serif;color:#f9b51b;letter-spacing:.005em;margin-top:.08em}
 #ovcd.cds-drew .cd-lb{font:700 .78em/1.2 DrewT,Arial,sans-serif;color:#fff;opacity:1;margin-top:.15em}
+
+/* 2026-11-28 full-screen countdown slate (no video) */
+#ovslate{position:absolute;inset:0;z-index:2;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;container-type:size}
+#ovslate[hidden]{display:none}
+#ovslate .sl-in{display:flex;flex-direction:column;align-items:center}
+#ovslate img{height:22cqh;width:auto;max-width:60cqw;margin-bottom:4cqh}
+#ovslate img[hidden]{display:none}
+#ovslate .sl-p{font:700 6cqh/1 Arial,sans-serif;letter-spacing:.04em}
+#ovslate .sl-t{font:700 22cqh/1 Arial,sans-serif;font-variant-numeric:tabular-nums;margin:1cqh 0 2cqh}
+#ovslate .sl-lb{font:700 5cqh/1.2 Arial,sans-serif;opacity:.95;max-width:90cqw}
+#ovslate.sls-drew{background:radial-gradient(ellipse at 70% 20%,#34375a 0%,#25273e 55%,#1b1c2e 100%)}
+#ovslate.sls-drew .sl-p{font-family:DrewT,Arial,sans-serif;color:#f9b51b;text-transform:lowercase}
+#ovslate.sls-drew .sl-t{font:900 30cqh/.9 DrewX,"Arial Narrow",sans-serif;color:#f9b51b;letter-spacing:.005em}
+#ovslate.sls-drew .sl-lb{font-family:DrewT,Arial,sans-serif;color:#fff}
+#ovslate.sls-drew .sl-in{border-bottom:1.2cqh solid #f9b51b;padding-bottom:3cqh}

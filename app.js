@@ -163,7 +163,7 @@
   // countdown overlay (2026-11-20): override with countdown_from -> upper-right "LIVE IN mm:ss" on that channel until start
   function cdFor(c, t) { var L = ovList(t); for (var j = 0; j < L.length; j++) { var o = L[j]; if (c && o.ch === c.id && o.countdown_from && !o.ticker && t >= o.countdown_from && t < o.start && !S.ovDead[ovKey(o)]) return o; } return null; }
   function cdTick() {
-    var el = $("#ovcd"); if (!el) return; var c = !S.vod && S.started ? CH[S.ch] : null, o = c && !c.hls ? cdFor(c, now()) : null;
+    var el = $("#ovcd"); if (!el) return; var c = !S.vod && S.started ? CH[S.ch] : null, o = c && !c.hls ? cdFor(c, now()) : null; if (S.slate) o = null;
     if (!o) { if (!el.hidden) el.hidden = true; return; }
     var r = Math.max(0, Math.ceil(o.start - now())), h = Math.floor(r / 3600), m = Math.floor(r % 3600 / 60), sc = r % 60;
     var txt = (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (sc < 10 ? "0" : "") + sc;
@@ -562,8 +562,19 @@
   W.__cableHls = function () { return $("#hls"); };
 
   // ---------- tuning ----------
+  // 2026-11-28 countdown slate: override {slate:1, vid:"slate:<id>", start, end, cd_pre, cd_label, logo, cd_style, target}: black-out the channel with a
+  // full-screen countdown to `target` (default end) instead of playing anything; the premiere override that starts at `end` takes over by itself.
+  function slateShow(o) { var el = $("#ovslate"); if (!el) return; S.slate = o; el.className = o.cd_style ? "sls-" + o.cd_style : "";
+    $("img", el).hidden = !o.logo; if (o.logo) $("img", el).src = o.logo; $(".sl-p", el).textContent = o.cd_pre || "PREMIERES IN"; $(".sl-lb", el).textContent = o.cd_label || o.title || "";
+    el.hidden = false; slTick(); }
+  function slateHide() { var el = $("#ovslate"); S.slate = null; if (el && !el.hidden) el.hidden = true; }
+  function slTick() { var o = S.slate, el = $("#ovslate"); if (!o || !el) return;
+    if (S.vod || !S.started) { el.hidden = true; return; } el.hidden = false;
+    var r = Math.max(0, Math.ceil((o.target || o.end) - now())), h = Math.floor(r / 3600), m = Math.floor(r % 3600 / 60), sc = r % 60, p2 = function (v) { return (v < 10 ? "0" : "") + v; };
+    $(".sl-t", el).textContent = h + ":" + p2(m) + ":" + p2(sc); }
+  setInterval(slTick, 1000);
   function tune(n, o) {
-    o = o || {}; n = (n + CH.length) % CH.length;
+    o = o || {}; n = (n + CH.length) % CH.length; slateHide();
     if (n !== S.ch && !o.keepLast) S.last = S.ch;
     S.ch = n; S.vod = null; S.override = null; var c = CH[n];
     LS.setItem("cable_chid", c.id); // saved by channel id (2026-11-20 guide renumber); numbers can change, ids never do
@@ -575,7 +586,8 @@
       var fromHls = !$("#hls").hidden; killHls(); if (fromHls) S.picOK = false;
       if (!o.quiet) Object.keys(S.ovDead).forEach(function (k) { if (k.indexOf(c.id + ":live:") === 0) delete S.ovDead[k]; }); // weekly live slot: its fallback lasts until the next tune
       var ov = ovFor(c, now());
-      if (ov) { S.playing = ov.vid; var ovo = ov.vod ? Math.max(0, now() - ov.start) : 0; LOG.push(["ov", ov.vid, ov.end, Date.now(), ovo]); ytLoad(ov.vid, ovo, { keep: true, live: true, ovod: !!ov.vod, ls: ov.ls || null }); }
+      if (ov && ov.slate) { ytStop(); cover(null); S.playing = ov.vid; slateShow(ov); } // 2026-11-28: full-screen countdown slate, no video until the premiere
+      else if (ov) { S.playing = ov.vid; var ovo = ov.vod ? Math.max(0, now() - ov.start) : 0; LOG.push(["ov", ov.vid, ov.end, Date.now(), ovo]); ytLoad(ov.vid, ovo, { keep: true, live: true, ovod: !!ov.vod, ls: ov.ls || null }); }
       else {
       var p = at(c, now()), tries = 0;
       while (S.bad[VV[p.i][0]] && tries++ < 30) p = nextOf(c, p);
