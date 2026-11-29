@@ -335,3 +335,13 @@ html.tv .bn-act:after{content:"OK = MENU";display:block;font-size:10px;font-weig
 #ovmem{position:absolute;z-index:3;left:max(6px,2.6%);bottom:max(8px,5%);width:26%;min-width:140px;max-width:440px;pointer-events:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
 #ovmem[hidden]{display:none}
 #ovmem img{display:block;width:100%;height:auto}
+
+/* 2026-11-28: per-override countdown style (cd_style "drew"): The Drew Barrymore Show look, navy + marigold, condensed grotesque */
+@font-face{font-family:DrewX;src:url(fonts/archivo-xc900.ttf) format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:DrewT;src:url(fonts/archivo-700.ttf) format("truetype");font-weight:700;font-display:swap}
+#ovcd.cds-drew{background:rgba(37,39,62,.9);border:0;border-left:.35em solid #f9b51b;border-radius:.3em;padding:.45em .8em .45em .55em;font:700 clamp(12px,1.9vw,30px)/1.05 DrewT,Arial,sans-serif}
+#ovcd.cds-drew img{height:3.4em;max-width:5em;filter:none}
+#ovcd.cds-drew .cd-hd{color:#f9b51b;letter-spacing:0;text-transform:lowercase}
+#ovcd.cds-drew .cd-p{font:700 .8em/1 DrewT,Arial,sans-serif}
+#ovcd.cds-drew .cd-t{display:block;font:900 2.3em/.95 DrewX,"Arial Narrow",sans-serif;color:#f9b51b;letter-spacing:.005em;margin-top:.08em}
+#ovcd.cds-drew .cd-lb{font:700 .78em/1.2 DrewT,Arial,sans-serif;color:#fff;opacity:1;margin-top:.15em}

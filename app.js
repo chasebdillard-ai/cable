@@ -167,7 +167,7 @@
     if (!o) { if (!el.hidden) el.hidden = true; return; }
     var r = Math.max(0, Math.ceil(o.start - now())), h = Math.floor(r / 3600), m = Math.floor(r % 3600 / 60), sc = r % 60;
     var txt = (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (sc < 10 ? "0" : "") + sc;
-    if (el.dataset.k !== ovKey(o)) { el.dataset.k = ovKey(o); $("img", el).hidden = !o.logo; if (o.logo) $("img", el).src = o.logo; $(".cd-lb", el).textContent = o.cd_label || o.title; $(".cd-p", el).textContent = o.cd_pre || "LIVE IN"; }
+    if (el.dataset.k !== ovKey(o)) { el.dataset.k = ovKey(o); $("img", el).hidden = !o.logo; if (o.logo) $("img", el).src = o.logo; $(".cd-lb", el).textContent = o.cd_label || o.title; $(".cd-p", el).textContent = o.cd_pre || "LIVE IN"; el.className = o.cd_style ? "cds-" + o.cd_style : ""; }
     $(".cd-t", el).textContent = txt; el.hidden = false;
   }
   setInterval(cdTick, 1000);
