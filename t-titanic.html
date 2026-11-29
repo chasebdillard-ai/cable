@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cable test · Titanic</title>
+<style>body{margin:0;background:#000;color:#fff;font:600 18px system-ui;text-align:center}#s{padding:14px;font-size:20px}#p{width:100vw;aspect-ratio:16/9}.ok{color:#3ddc84}.bad{color:#ff5a5a}</style></head>
+<body><div id="s">Loading the E! player…</div><div id="p"></div>
+<script>
+var s=document.getElementById('s');
+function set(t,c){s.textContent=t;s.className=c||''}
+window.onYouTubeIframeAPIReady=function(){new YT.Player('p',{videoId:'QnmMjj9e2Dc',playerVars:{playsinline:1,rel:0,modestbranding:1},
+ events:{onReady:function(){set('Ready — tap play on the video.')},
+ onStateChange:function(e){if(e.data===1)set('✅ PLAYING inside Cable — Titanic works.','ok')},
+ onError:function(e){set('❌ BLOCKED (error '+e.data+') — YouTube won\'t let Titanic play inside Cable.','bad')}}})};
+</script><script src="https://www.youtube.com/iframe_api"></script></body></html>
