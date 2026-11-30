@@ -1229,6 +1229,10 @@
     SHOWS.forEach(function (s, n) { if (f.sh.indexOf(s.n) >= 0) items.push(showItem(n)); });
     return { title: "My Favorites", build: function () { return favScreen().items; }, items: items };
   }
+  function phoneSignInScreen() {  // TV sign-in with your phone (tvlogin.js, 2026-11-30)
+    return { title: "Sign In With Phone", items: [{ label: "Get a new code", ic: "&#8635;", go: function () { if (W.CableTVLogin) W.CableTVLogin.newCode(); } }],
+      pre: '<div class="od-tvl"></div>', after: function (L) { var el = $(".od-tvl", L); if (W.CableTVLogin) W.CableTVLogin.mount(el, { app: "cable", qr: "qrcode.js", onDone: function (nm) { toast("Welcome, " + nm + "!"); OD.stack.pop(); OD.stack.pop(); push(accountScreen()); } }); else el.textContent = "Loading\u2026"; } };
+  }
   function accountScreen() {
     var s = session();
     if (s && s.user) {
@@ -1237,7 +1241,7 @@
         { label: "My DVR / Recordings", ic: '<i class="rd"></i>', go: openDVR, info: "<h3>My DVR</h3><p>Your recordings, scheduled recordings and series recordings. Recorded programs play from the start, any time.</p>" },
       { label: "My Favorites", ic: "&#9733;", screen: favScreen }, { label: "Sign Out", ic: "&#9658;", go: function () { fetch(SB + "/auth/v1/logout", { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + s.access_token } }).catch(function () {}); LS.removeItem(SKEY); toast("Signed out"); pop(); } }] };
     }
-    return { title: "Sign In", items: [{ label: "Sign in", ic: "&#9679;", go: function () { var f = $(".od-form input"); if (f) f.focus(); } }],
+    return { title: "Sign In", items: [{ label: "Sign in with your phone (no typing)", ic: "&#9638;", screen: phoneSignInScreen, info: "<h3>Sign in with your phone</h3><p>Scan the QR code, enter the code on your TV, and sign in on your phone. No typing with the remote.</p>" }, { label: "Sign in", ic: "&#9679;", go: function () { var f = $(".od-form input"); if (f) f.focus(); } }],
       pre: '<form class="od-form" autocomplete="on"><input name="id" placeholder="Email or phone" autocomplete="username"><input name="pw" type="password" placeholder="Password" autocomplete="current-password"><input name="nm" placeholder="Display name (new accounts)"><div style="display:flex;gap:.5em"><button class="fbtn" data-a="in">Sign In</button><button class="fbtn" data-a="up">Create Account</button></div><div class="msg"></div></form>',
       after: function (L) { var f = $("form", L), msg = $(".msg", f); f.addEventListener("submit", function (e) { e.preventDefault(); });
         f.addEventListener("click", function (e) { var b = e.target.closest("[data-a]"); if (!b) return; e.preventDefault(); var em = idToEmail(f.id.value), pw = f.pw.value; if (!em || pw.length < 6) { msg.textContent = "Enter your email/phone and a password (6+ characters)."; return; }

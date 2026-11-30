@@ -1,0 +1,101 @@
+/* TV sign-in with your phone (2026-11-30). Shared by Cable and WrestleWorld+ (same origin, same "hvplus_session" member session).
+   TV side: CableTVLogin.mount(el, { app: "cable" | "ww", qr: "qrcode.js", onDone: fn(name) }).
+     Shows a QR (opens the phone page) + a random 6-character code that changes every 10 minutes.
+   Phone side: /cable/link/ (link.js). The viewer types the code and signs in there; nothing is typed with the remote.
+   Relay: ntfy.sh topic cbl-tvl-<SHA-256("tvlogin:"+CODE)[0:32]>, every message cache=no (never stored on the server).
+     phone -> {t:"hi", n}            TV -> {t:"pk", n, pk, dev}   (TV's one-time ECDH P-256 public key)
+     phone -> {t:"tok", n, pk, iv, ct}  = the member session, AES-256-GCM with the ECDH(phone, TV) key; only this TV can read it
+     TV -> {t:"ok", n, name}
+   The phone signs in fresh for the TV and does not keep that session, so the TV gets its own session. */
+(function (W, D) {
+  "use strict";
+  var NTFY = W.__TVL_NTFY || "https://ntfy.sh/", SKEY = "hvplus_session", AL = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", LIFE = 600000;
+  var S = null; // the one active code: { code, topic, priv, pub, born, es, done, el, opts, seen }
+  function b64u(buf) { var s = "", b = new Uint8Array(buf), i; for (i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function ub64(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var r = atob(s), b = new Uint8Array(r.length), i; for (i = 0; i < r.length; i++) b[i] = r.charCodeAt(i); return b; }
+  function hex(buf) { var b = new Uint8Array(buf), s = "", i; for (i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16); return s; }
+  function topicFor(code) { return W.crypto.subtle.digest("SHA-256", new TextEncoder().encode("tvlogin:" + code)).then(function (h) { return "cbl-tvl-" + hex(h).slice(0, 32); }); }
+  function newCode() { var r = new Uint8Array(6), s = "", i; W.crypto.getRandomValues(r); for (i = 0; i < 6; i++) s += AL.charAt(r[i] % AL.length); return s; }
+  function post(topic, obj) { return fetch(NTFY + topic + "?cache=no", { method: "POST", body: JSON.stringify(obj), mode: "cors", credentials: "omit" }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function dev() { var ua = navigator.userAgent; if (/AFT[A-Z]/.test(ua)) return "Fire TV"; if (/GoogleTV|Google TV|Chromecast|CrKey/i.test(ua)) return "Google TV"; if (/Android TV|BRAVIA|SHIELD/i.test(ua)) return "Android TV"; if (/Tizen|Web0S|SMART-TV|SmartTV/i.test(ua)) return "Smart TV"; return "TV"; }
+  function linkUrl(app) { return location.origin + "/cable/link/" + (app === "ww" ? "?app=ww" : ""); }
+  function shortUrl(app) { return location.host + (app === "ww" ? "/wrestleworld-plus/link" : "/cable/link"); }
+  function css() {
+    if (D.getElementById("tvl-css")) return;
+    var st = D.createElement("style"); st.id = "tvl-css";
+    st.textContent = ".tvl{display:flex;gap:1.4em;align-items:center;flex-wrap:wrap;padding:1em 0 1.2em;color:#fff;font-family:inherit}" +
+      ".tvl .tvl-qr{flex:none;width:10em;height:10em;background:#fff;border-radius:.7em;padding:.6em;box-sizing:border-box}.tvl .tvl-qr canvas{width:100%;height:100%;image-rendering:pixelated;display:block}" +
+      ".tvl .tvl-s{flex:1;min-width:13em}.tvl ol{margin:0 0 .8em;padding-left:1.3em;line-height:1.55;font-size:1.05em}.tvl ol b{color:#ffd200}" +
+      ".tvl .tvl-c{display:inline-block;white-space:nowrap;font:700 2.5em/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;background:#000;color:#7dff4a;padding:.18em .45em;border-radius:.2em;border:3px solid #ffffff44;margin:.1em 0 .25em}" +
+      ".tvl .tvl-m{font-size:.95em;color:#bfe6ff;min-height:1.3em}.tvl .tvl-m.ok{color:#7dff4a;font-size:1.25em;font-weight:700}.tvl .tvl-m.er{color:#ffb000}";
+    D.head.appendChild(st);
+  }
+  function loadQR(src) { return W.qrcode ? Promise.resolve() : new Promise(function (ok) { var s = D.createElement("script"); s.src = src || "qrcode.js"; s.onload = ok; s.onerror = ok; D.head.appendChild(s); }); }
+  function drawQR(cv, text) {
+    if (!W.qrcode) return; var q = W.qrcode(0, "M"); q.addData(text); q.make();
+    var n = q.getModuleCount(), s = Math.max(4, Math.floor(400 / n)), x = cv.getContext("2d"), r, k; cv.width = cv.height = n * s;
+    x.fillStyle = "#fff"; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = "#000";
+    for (r = 0; r < n; r++) for (k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(k * s, r * s, s, s);
+  }
+  function msg(t, cls) { if (!S || !S.el) return; var m = S.el.querySelector(".tvl-m"); if (m) { m.textContent = t; m.className = "tvl-m" + (cls ? " " + cls : ""); } }
+  function stop() { if (!S) return; try { if (S.es) S.es.close(); } catch (e) {} clearInterval(S.tick); S = null; }
+  function draw() {
+    if (!S || !S.el) return; var o = S.opts, c = S.code;
+    S.el.innerHTML = '<div class="tvl"><div class="tvl-qr"><canvas></canvas></div><div class="tvl-s"><ol>' +
+      "<li>Scan the code with your phone camera, or go to <b>" + esc(shortUrl(o.app)) + "</b></li>" +
+      "<li>Enter this code on your phone:</li></ol>" +
+      '<div class="tvl-c">' + c.slice(0, 3) + "-" + c.slice(3) + "</div>" +
+      '<ol start="3"><li>Sign in on your phone. This ' + esc(dev()) + " signs in by itself.</li></ol>" +
+      '<div class="tvl-m">Waiting for your phone\u2026</div></div></div>';
+    loadQR(o.qr).then(function () { if (S && S.el) drawQR(S.el.querySelector("canvas"), linkUrl(o.app)); });
+  }
+  function onMsg(raw) {
+    var m; try { m = JSON.parse(raw); } catch (e) { return; }
+    if (!S || S.done || !m || !m.n) return;
+    if (m.t === "hi") { post(S.topic, { t: "pk", n: m.n, pk: S.pub, dev: dev(), app: S.opts.app }); msg("Phone connected. Sign in on your phone\u2026"); return; }
+    if (m.t !== "tok" || !m.pk || !m.iv || !m.ct) return;
+    var me = S;
+    W.crypto.subtle.importKey("raw", ub64(m.pk), { name: "ECDH", namedCurve: "P-256" }, false, [])
+      .then(function (pk) { return W.crypto.subtle.deriveKey({ name: "ECDH", public: pk }, me.priv, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); })
+      .then(function (k) { return W.crypto.subtle.decrypt({ name: "AES-GCM", iv: ub64(m.iv) }, k, ub64(m.ct)); })
+      .then(function (pt) {
+        var s = JSON.parse(new TextDecoder().decode(pt));
+        if (!s || !s.access_token || !s.refresh_token || !s.user || !s.user.id) throw new Error("bad");
+        if (S !== me) return;
+        me.done = true;
+        W.localStorage.setItem(SKEY, JSON.stringify({ access_token: s.access_token, refresh_token: s.refresh_token, expires_at: s.expires_at || Math.floor(Date.now() / 1000) + 3600, user: s.user }));
+        var nm = (s.user.user_metadata || {}).display_name || "Member";
+        post(me.topic, { t: "ok", n: m.n, name: nm });
+        msg("\u2713 Signed in as " + nm + "!", "ok");
+        var cb = me.opts.onDone; setTimeout(function () { stop(); if (cb) cb(nm); }, 2500);
+      })
+      .catch(function () { msg("That didn't work. Try again on your phone.", "er"); });
+  }
+  function listen() {
+    var me = S; if (!W.EventSource) { msg("This TV can't do phone sign-in. Use the form instead.", "er"); return; }
+    var es = new EventSource(NTFY + me.topic + "/sse"); me.es = es;
+    es.onmessage = function (ev) { var j; try { j = JSON.parse(ev.data); } catch (e) { return; } if (j.event === "message") onMsg(j.message || ""); };
+    es.onerror = function () { if (S !== me || me.done) return; try { es.close(); } catch (e) {} setTimeout(function () { if (S === me && !me.done) listen(); }, 3000); };
+  }
+  function start(el, opts) {
+    stop();
+    if (!W.crypto || !W.crypto.subtle || !W.TextEncoder) { el.innerHTML = '<div class="tvl"><div class="tvl-m er">Phone sign-in isn\'t supported on this device. Use the form instead.</div></div>'; return; }
+    var me = { code: newCode(), born: Date.now(), el: el, opts: opts || {}, seen: Date.now() }; S = me;
+    W.crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveKey"]).then(function (kp) {
+      me.priv = kp.privateKey; return W.crypto.subtle.exportKey("raw", kp.publicKey);
+    }).then(function (raw) { me.pub = b64u(raw); return topicFor(me.code); }).then(function (t) {
+      if (S !== me) return; me.topic = t; draw(); listen();
+      me.tick = setInterval(function () {
+        if (S !== me || me.done) return;
+        if (me.el && D.contains(me.el)) me.seen = Date.now(); else if (Date.now() - me.seen > 5000) return stop(); // screen closed
+        if (Date.now() - me.born > LIFE) start(me.el, me.opts); // new code every 10 minutes
+      }, 1000);
+    }).catch(function () { el.innerHTML = '<div class="tvl"><div class="tvl-m er">Phone sign-in isn\'t available right now. Use the form instead.</div></div>'; });
+  }
+  W.CableTVLogin = {
+    mount: function (el, opts) { css(); if (S && !S.done && Date.now() - S.born < LIFE - 60000 && S.topic && (S.opts.app === (opts || {}).app)) { S.el = el; S.opts = opts || {}; draw(); return; } start(el, opts); },
+    newCode: function () { if (S && S.el) start(S.el, S.opts); },
+    stop: stop
+  };
+})(window, document);

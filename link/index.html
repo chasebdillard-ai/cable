@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in your TV</title>
+<meta name="description" content="Sign in to Cable or WrestleWorld+ on your Fire TV or Google TV from your phone.">
+<meta name="theme-color" content="#06164a">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png">
+<style>
+@font-face{font-family:Jost;src:url(../remote/jost.woff2) format("woff2");font-weight:400 800}
+*{box-sizing:border-box}
+html{background:#020a30}html,body{margin:0;min-height:100vh}body{background:radial-gradient(120% 70% at 50% 0%,#2f6bff 0%,#0a2a8a 40%,#020a30 85%) no-repeat #020a30;color:#fff;font:17px/1.45 Jost,system-ui,-apple-system,sans-serif}
+html:has(body.ww){background:#07070d}body.ww{background:radial-gradient(120% 70% at 50% 0%,#5a1424 0%,#2a0a12 40%,#07070d 85%) no-repeat #07070d}
+main{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 20px 40px}
+.brand{display:flex;justify-content:center;align-items:center;gap:12px;height:64px;margin-bottom:10px}.brand img{max-height:54px;max-width:240px}
+h1{margin:6px 0 4px;font-size:28px;line-height:1.15;text-align:center}
+.sub{margin:0 0 20px;text-align:center;color:#c9d6ff}body.ww .sub{color:#e9c9cf}
+.card{background:#ffffff12;border:1px solid #ffffff2a;border-radius:18px;padding:20px}
+label{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#c9d6ff;margin:12px 0 6px}
+input{width:100%;height:52px;border-radius:12px;border:1px solid #ffffff40;background:#00000055;color:#fff;font:18px Jost,system-ui,sans-serif;padding:0 14px;outline:none}
+input:focus{border-color:#7fd4ff}
+#code{text-align:center;font:700 32px/1 ui-monospace,Menlo,monospace;letter-spacing:.25em;height:64px;text-transform:uppercase}
+button.go{width:100%;height:54px;margin-top:18px;border:0;border-radius:14px;background:#ffd200;color:#0a1a4a;font:700 19px Jost,system-ui,sans-serif}
+button.go:disabled{opacity:.55}
+.err{min-height:22px;margin-top:10px;color:#ffcc66;font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:4px}.tabs button{flex:1;height:42px;border-radius:10px;border:1px solid #ffffff40;background:transparent;color:#fff;font:600 16px Jost,system-ui,sans-serif}
+.tabs button.on{background:#fff;color:#0a1a4a}
+.found{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:#7dff4a;font-weight:700}
+.done{text-align:center}.done .big{font-size:64px;line-height:1;color:#7dff4a}
+.fine{margin-top:16px;text-align:center;font-size:13px;color:#ffffff99}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand" id="brand"><img src="../cable-logo-w.svg" alt="Cable"></div>
+  <h1>Sign in your TV</h1>
+  <p class="sub" id="sub">No typing with the remote. Open Sign In on your TV, choose Sign in with your phone, and enter the code it shows.</p>
+
+  <form class="card" id="s1" autocomplete="off" novalidate>
+    <label for="code">Code on your TV</label>
+    <input id="code" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" maxlength="7" placeholder="ABC-234">
+    <button class="go" type="submit">Continue</button>
+    <div class="err" id="e1" role="alert"></div>
+  </form>
+
+  <form class="card" id="s2" hidden novalidate>
+    <div class="found">&#10003; <span id="tvn">Found your TV</span></div>
+    <div class="tabs"><button type="button" data-m="in" class="on">Sign in</button><button type="button" data-m="up">Create account</button></div>
+    <div id="nmw" hidden><label for="nm">Display name</label><input id="nm" autocomplete="nickname" maxlength="40"></div>
+    <label for="id">Email or phone number</label>
+    <input id="id" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false">
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" minlength="6">
+    <button class="go" type="submit" id="go2">Sign in my TV</button>
+    <div class="err" id="e2" role="alert"></div>
+    <div class="fine">Same free account as Cable, WrestleWorld+, WWE Unlimited, TNA Stream and Blockbuster+. Your password goes only to the account server, never to the TV.</div>
+  </form>
+
+  <div class="card done" id="s3" hidden>
+    <div class="big">&#10003;</div>
+    <h1 id="dn">Your TV is signed in</h1>
+    <p class="sub" style="margin:6px 0 0">You can put your phone away. Enjoy the show!</p>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var SB = "https://cubbuiahnhgfpdeubldu.supabase.co", SBK = "sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi", PHONE_DOMAIN = "phone.blockbuster-plus.app", NTFY = window.__TVL_NTFY || "https://ntfy.sh/";
+  var APP = /[?&]app=ww\b/.test(location.search) ? "ww" : "cable", $ = function (s) { return document.getElementById(s); };
+  if (APP === "ww") { document.body.className = "ww"; $("brand").innerHTML = '<img src="../../wrestleworld-plus/logo.svg" alt="WrestleWorld+">'; document.title = "Sign in your TV - WrestleWorld+"; }
+  else document.title = "Sign in your TV - Cable";
+  var T = { topic: "", es: null, n: "", tvpk: "", waits: {} }, mode = "in";
+  function b64u(buf) { var s = "", b = new Uint8Array(buf), i; for (i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function ub64(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var r = atob(s), b = new Uint8Array(r.length), i; for (i = 0; i < r.length; i++) b[i] = r.charCodeAt(i); return b; }
+  function hex(buf) { var b = new Uint8Array(buf), s = "", i; for (i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16); return s; }
+  function rnd() { var r = new Uint8Array(12); crypto.getRandomValues(r); return b64u(r); }
+  function post(obj) { return fetch(NTFY + T.topic + "?cache=no", { method: "POST", body: JSON.stringify(obj), mode: "cors", credentials: "omit" }); }
+  function wait(t, ms) { return new Promise(function (ok, no) { T.waits[t] = ok; setTimeout(function () { if (T.waits[t] === ok) { delete T.waits[t]; no(new Error("timeout")); } }, ms); }); }
+  function open(topic) {
+    return new Promise(function (ok, no) {
+      if (T.es) try { T.es.close(); } catch (e) {}
+      var es = new EventSource(NTFY + topic + "/sse"), done = false; T.es = es; T.topic = topic;
+      function up() { if (!done) { done = true; ok(); } }
+      es.addEventListener("open", up); es.addEventListener("keepalive", up);
+      es.onmessage = function (ev) { var j, m; try { j = JSON.parse(ev.data); } catch (e) { return; } if (j.event === "open") return up(); if (j.event !== "message") return;
+        try { m = JSON.parse(j.message || ""); } catch (e) { return; } if (!m || m.n !== T.n) return; var w = T.waits[m.t]; if (w) { delete T.waits[m.t]; w(m); } };
+      es.onerror = function () { if (!done) { done = true; no(new Error("net")); } };
+      setTimeout(function () { if (!done) { done = true; no(new Error("net")); } }, 10000);
+    });
+  }
+  // step 1: find the TV by its code
+  var ci = $("code");
+  ci.addEventListener("input", function () { var v = ci.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); ci.value = v.length > 3 ? v.slice(0, 3) + "-" + v.slice(3) : v; });
+  $("s1").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var code = ci.value.toUpperCase().replace(/[^A-Z0-9]/g, ""), e1 = $("e1"), b = this.querySelector("button");
+    if (code.length !== 6) { e1.textContent = "Enter the 6-character code on your TV."; return; }
+    if (!window.crypto || !crypto.subtle || !window.EventSource) { e1.textContent = "This browser is too old. Try Safari or Chrome."; return; }
+    e1.textContent = ""; b.disabled = true; b.textContent = "Looking for your TV\u2026";
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode("tvlogin:" + code)).then(function (h) { return open("cbl-tvl-" + hex(h).slice(0, 32)); })
+      .then(function () { T.n = rnd(); var p = wait("pk", 9000); post({ t: "hi", n: T.n }); return p; })
+      .then(function (m) {
+        T.tvpk = m.pk; $("tvn").textContent = "Found your " + (m.dev || "TV");
+        $("s1").hidden = true; $("s2").hidden = false; $("sub").textContent = "Sign in here and your TV signs in by itself."; setTimeout(function () { $("id").focus(); }, 50);
+      }, function (e) { e1.textContent = e.message === "net" ? "Can't connect right now. Check your internet and try again." : "No TV found with that code. Check the code on your TV (it changes every 10 minutes)."; })
+      .then(function () { b.disabled = false; b.textContent = "Continue"; });
+  });
+  // step 2: sign in (or create an account), then send the session to the TV
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (t) {
+    t.addEventListener("click", function () { mode = t.getAttribute("data-m"); Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (x) { x.classList.toggle("on", x === t); });
+      $("nmw").hidden = mode !== "up"; $("pw").setAttribute("autocomplete", mode === "up" ? "new-password" : "current-password"); $("go2").textContent = mode === "up" ? "Create account & sign in my TV" : "Sign in my TV"; $("e2").textContent = ""; });
+  });
+  function toEmail(id) { id = String(id || "").trim(); if (id.indexOf("@") > 0) return { email: id.toLowerCase(), phone: "" }; var dg = id.replace(/\D/g, ""); if (dg.length === 10) dg = "1" + dg; if (dg.length < 11) return null; return { email: "p" + dg + "@" + PHONE_DOMAIN, phone: "+" + dg }; }
+  function sb(path, body) { return fetch(SB + path, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.text().then(function (t) { var j = {}; try { j = t ? JSON.parse(t) : {}; } catch (e) {} if (!r.ok) { var er = new Error(j.msg || j.error_description || j.message || ("Error " + r.status)); er.code = j.error_code || j.code; throw er; } return j; }); }); }
+  function friendly(e) { var m = String(e && e.message || ""), c = String(e && e.code || "");
+    if (/invalid_credentials|Invalid login/i.test(c + m)) return "That email/phone and password don't match.";
+    if (/already|exists|registered/i.test(c + m)) return "That email or phone already has an account. Tap Sign in instead.";
+    if (/weak|least 6|password/i.test(c + m)) return "Password needs at least 6 characters.";
+    if (/timeout/.test(m)) return "Your TV didn't answer. Keep the code screen open on your TV and try again.";
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Can't reach the server. Check your connection.";
+    return m || "Something went wrong. Try again."; }
+  $("s2").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var e2 = $("e2"), b = $("go2"), who = toEmail($("id").value), pw = $("pw").value, label = b.textContent;
+    if (!who) { e2.textContent = "Enter an email or a full phone number with area code."; return; }
+    if (pw.length < 6) { e2.textContent = "Password needs at least 6 characters."; return; }
+    e2.textContent = ""; b.disabled = true; b.textContent = "Signing in\u2026";
+    var p = mode === "up"
+      ? sb("/auth/v1/signup", { email: who.email, password: pw, data: { display_name: ($("nm").value || "").trim() || (who.phone ? "Member" : who.email.split("@")[0]), phone: who.phone, signup_site: APP === "ww" ? "wrestleworld" : "cable" } })
+          .then(function (j) { var s = j && j.session && j.session.access_token ? j.session : j; return s && s.access_token ? s : sb("/auth/v1/token?grant_type=password", { email: who.email, password: pw }); })
+      : sb("/auth/v1/token?grant_type=password", { email: who.email, password: pw });
+    p.then(function (s) {
+      if (!s || !s.access_token) throw new Error("Couldn't sign in.");
+      var u = s.user || {}, md = u.user_metadata || {};
+      var ses = JSON.stringify({ access_token: s.access_token, refresh_token: s.refresh_token, expires_at: s.expires_at || Math.floor(Date.now() / 1000) + (s.expires_in || 3600), user: { id: u.id, email: u.email, user_metadata: { display_name: md.display_name, phone: md.phone } } });
+      b.textContent = "Sending to your TV\u2026";
+      return crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveKey"]).then(function (kp) {
+        return Promise.all([crypto.subtle.importKey("raw", ub64(T.tvpk), { name: "ECDH", namedCurve: "P-256" }, false, []), crypto.subtle.exportKey("raw", kp.publicKey)])
+          .then(function (r) { return crypto.subtle.deriveKey({ name: "ECDH", public: r[0] }, kp.privateKey, { name: "AES-GCM", length: 256 }, false, ["encrypt"]).then(function (k) {
+            var iv = crypto.getRandomValues(new Uint8Array(12));
+            return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(ses)).then(function (ct) { var w = wait("ok", 15000); post({ t: "tok", n: T.n, pk: b64u(r[1]), iv: b64u(iv), ct: b64u(ct) }); return w; });
+          }); });
+      });
+    }).then(function (m) {
+      $("s2").hidden = true; $("s3").hidden = false; $("sub").hidden = true; $("dn").textContent = "Your TV is signed in" + (m && m.name ? " as " + m.name : "");
+      try { T.es.close(); } catch (e) {}
+    }, function (e) { e2.textContent = friendly(e); b.disabled = false; b.textContent = label; });
+  });
+})();
+</script>
+</body>
+</html>
