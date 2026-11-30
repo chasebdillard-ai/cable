@@ -593,7 +593,8 @@
       var fromHls = !$("#hls").hidden; killHls(); if (fromHls) S.picOK = false;
       if (!o.quiet) Object.keys(S.ovDead).forEach(function (k) { if (k.indexOf(c.id + ":live:") === 0) delete S.ovDead[k]; }); // weekly live slot: its fallback lasts until the next tune
       var ov = ovFor(c, now());
-      if (ov && ov.slate) { ytStop(); cover(null); S.playing = ov.vid; slateShow(ov); } // 2026-11-28: full-screen countdown slate, no video until the premiere
+      if (ov && ov.dm) { ytStop(); S.playing = ov.vid; var dmf = $("#web"); dmf.src = "https://www.dailymotion.com/embed/video/" + ov.dm + "?autoplay=1&start=" + Math.max(0, Math.floor(now() - ov.start)); dmf.hidden = false; $("#screen").classList.add("webon"); S.picOK = true; cover(null); $("#snow").hidden = true; } // 2026-11-30 (Chase): Dailymotion override plays in the web iframe
+      else if (ov && ov.slate) { ytStop(); cover(null); S.playing = ov.vid; slateShow(ov); } // 2026-11-28: full-screen countdown slate, no video until the premiere
       else if (ov) { S.playing = ov.vid; var ovo = ov.vod ? Math.max(0, now() - ov.start) : 0; LOG.push(["ov", ov.vid, ov.end, Date.now(), ovo]); ytLoad(ov.vid, ovo, { keep: true, live: true, ovod: !!ov.vod, ls: ov.ls || null }); }
       else {
       var p = at(c, now()), tries = 0;
@@ -1318,7 +1319,7 @@
 
   // ---------- VOD ----------
   function playVod(i, ctx) {
-    S.vod = { i: i, id: VV[i][0], ctx: ctx || [i] }; killHls(); setMode("vod"); S.playing = VV[i][0];
+    S.vod = { i: i, id: VV[i][0], ctx: ctx || [i] }; killHls(); killWeb(); setMode("vod"); S.playing = VV[i][0];
     var nb = vodNet(i); setBug(nb.id, nb.txt); $("#bug").dataset.own = ""; recUI();
     ytLoad(VV[i][0], 0, { vod: true, keep: false }); vodBar();
   }
