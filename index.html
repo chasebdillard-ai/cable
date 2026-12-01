@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
+try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker && navigator.serviceWorker.controller) document.documentElement.classList.add("wf"); } catch (e) {} /* fonts already in the service-worker cache: on from the first frame */
 /* Boot guard (2026-11-21, Fire TV blue-screen work): any script error / failed script or stylesheet load before Cable has
    started shows as readable text (with the device + WebView version) instead of an empty screen; a 30 s watchdog says so if the
    lineup never finishes loading. After a normal start it stays silent (add ?debug=1 to keep it on). Also: Cable app 1.0 for
@@ -41,7 +42,7 @@
   if (av === "1.0") {
     var up = function () {
       var n = D.createElement("div"); n.id = "cable-appupd";
-      n.style.cssText = "position:fixed;left:50%;top:4%;transform:translateX(-50%);z-index:2147483645;width:86%;max-width:900px;background:#06164a;border:3px solid #ffcc00;border-radius:10px;padding:14px 20px;color:#fff;font:18px/1.4 Verdana,Tahoma,sans-serif;text-align:center;box-shadow:0 6px 30px rgba(0,0,0,.6)";
+      n.style.cssText = "position:fixed;left:50%;top:4%;transform:translateX(-50%);z-index:2147483645;width:86%;max-width:900px;background:#0b0e17;border:3px solid #ffcc00;border-radius:10px;padding:14px 20px;color:#fff;font:18px/1.4 Verdana,Tahoma,sans-serif;text-align:center;box-shadow:0 6px 30px rgba(0,0,0,.6)";
       n.innerHTML = '<b style="color:#ffcc00">Update the Cable app</b> &mdash; this version can show a solid blue screen instead of the picture.<br>Open <b>Downloader</b>, enter code <b style="color:#ffcc00;letter-spacing:2px">4793854</b>, press Go, then <b>Install</b> (your channels and settings stay).';
       D.body.appendChild(n); setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 25000);
     };
@@ -53,16 +54,19 @@
 <script src="gate.js?v=7e1be65d"></script>
 <script src="donate.js?v=869e0517"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="cable-cat" content="catalog.json?v=bb2cd8db"><meta name="cable-live" content="live.json?v=210222ff"><!-- build.py stamps the catalog hash so catalog.json and live.json always come from the same build -->
-<meta name="theme-color" content="#06164a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="cable-cat" content="catalog.json?v=2084b748"><meta name="cable-live" content="live.json?v=449a2d0d"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
+<link rel="preload" href="live.json?v=449a2d0d" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=2084b748" as="fetch" crossorigin="anonymous">
+<link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<meta name="theme-color" content="#0b0e17">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cable">
 <meta name="application-name" content="Cable">
-<title>Cable · Digital Cable</title>
-<meta name="description" content="Cable: free 24/7 live channels and ON DEMAND, the 2006 digital cable way.">
-<meta property="og:title" content="Cable · Digital Cable">
-<meta property="og:description" content="81 live channels, a real program guide and ON DEMAND - full episodes, movies and documentaries, free.">
+<title>Cable · Free Live TV</title>
+<meta name="description" content="Cable: 180+ free live channels with a real program guide, plus thousands of free movies and shows On Demand. No subscription.">
+<meta property="og:title" content="Cable · Free Live TV">
+<meta property="og:description" content="180+ free live channels, a real guide and On Demand - all free.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://chasebdillard-ai.github.io/cable/og.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -80,12 +84,37 @@
 <link rel="apple-touch-startup-image" href="splash/launch-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="stylesheet" href="app.css?v=5cab8486">
-<link rel="preconnect" href="https://www.youtube.com">
-<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="app.css?v=7b435515">
 </head>
 <body>
-<div id="tv">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
+ <symbol id="i-live" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM8 21h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6"/></symbol>
+ <symbol id="i-guide" viewBox="0 0 24 24"><path d="M3 4h18v3H3zM3 10.5h7v3H3zM12 10.5h9v3h-9zM3 17h11v3H3zM16 17h5v3h-5z"/></symbol>
+ <symbol id="i-od" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 8.5v7l6-3.5z"/></symbol>
+ <symbol id="i-mine" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+ <symbol id="i-set" viewBox="0 0 24 24"><path d="M10.3 2h3.4l.6 2.7 2 .9 2.4-1.5 2.4 2.4-1.5 2.4.9 2 2.7.6v3.4l-2.7.6-.9 2 1.5 2.4-2.4 2.4-2.4-1.5-2 .9-.6 2.7h-3.4l-.6-2.7-2-.9-2.4 1.5-2.4-2.4 1.5-2.4-.9-2L2 13.7v-3.4l2.7-.6.9-2-1.5-2.4 2.4-2.4 2.4 1.5 2-.9zM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+ <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4.5L4 17h16l-2-3.5V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0z"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M15.5 4 7 12l8.5 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 10.5h2V17h-2zM11 7h2v2h-2z"/></symbol>
+ <symbol id="i-cc" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 10.2a2.6 2.6 0 1 0 0 3.6M17.5 10.2a2.6 2.6 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h4v3H3zM9 5h12v3H9zM3 10.5h4v3H3zM9 10.5h12v3H9zM3 16h4v3H3zM9 16h12v3H9z"/></symbol>
+ <symbol id="i-last" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10a6 6 0 0 1 0 12h-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 -2)"/></symbol>
+ <symbol id="i-restart" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8.5 12 19 19z"/><path d="M5 5v14" stroke="currentColor" stroke-width="2.4"/></symbol>
+ <symbol id="i-mv" viewBox="0 0 24 24"><path d="M3 4h8v7H3zM13 4h8v7h-8zM3 13h8v7H3zM13 13h8v7h-8z"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h1.5v11h-13V10zm2.3 0h5.4V7.5a2.7 2.7 0 0 0-5.4 0z"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="18" r="1.3"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+ <symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M10.6 4h2.8v6.6H20v2.8h-6.6V20h-2.8v-6.6H4v-2.8h6.6z"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5C6.5 5 3 12 3 12s3.5 7 9 7 9-7 9-7-3.5-7-9-7zm0 3.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></symbol>
+</svg>
+<div id="tv" data-mode="boot">
+  <!-- the one picture: placed into the active screen's preview slot (Home hero, Guide, On Demand) or full screen -->
   <div id="screen" class="screen">
     <div id="ytwrap"><div class="ytp on" id="yp0"><div id="yt0"></div></div><div class="ytp" id="yp1"><div id="yt1"></div></div></div>
     <video id="hls" playsinline webkit-playsinline preload="auto" hidden></video>
@@ -93,6 +122,7 @@
     <div id="ovslate" hidden><div class="sl-in"><img alt=""><div class="sl-p">PREMIERES IN</div><div class="sl-t"></div><div class="sl-lb"></div></div></div><div id="cover" hidden><div class="cv-in"><div class="cv-num"></div><div class="cv-logo"></div><div class="cv-txt">Tuning&hellip;</div></div></div>
     <div id="tunefx" hidden></div>
     <div id="snow" hidden><div class="snowtxt"><b>Technical difficulties</b><span>Please stand by</span></div></div>
+    <div id="lockv" hidden><svg class="ic"><use href="#i-lock"/></svg><b>This channel is locked</b><span>Enter your 4-digit PIN to watch</span></div>
     <div id="bug" aria-hidden="true"><img alt="" decoding="async"><span></span></div>
     <div id="cctk" hidden aria-live="off"><img alt="Chained Carnage" decoding="async"><div class="tk-row"><span class="tk-lb"></span> <span class="tk-t"></span><span class="tk-live">● LIVE</span></div></div>
     <div id="ovcd" hidden aria-live="off"><img alt="" decoding="async"><div class="cd-tx"><div class="cd-hd"><span class="cd-p">LIVE IN</span> <span class="cd-t"></span></div><div class="cd-lb"></div></div></div>
@@ -102,19 +132,60 @@
     <button id="unmute" type="button" hidden>Tap for sound</button>
   </div>
 
-  <!-- info banner (flip bar) -->
+  <!-- top / bottom navigation -->
+  <nav id="nav" hidden aria-label="Cable">
+    <img class="nv-logo" src="cable-logo-w.svg" alt="cable" width="120" height="52">
+    <div class="nv-items">
+      <button type="button" class="nv f" data-nav="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
+      <button type="button" class="nv f" data-nav="tv"><svg><use href="#i-live"/></svg><span>Live TV</span></button>
+      <button type="button" class="nv f" data-nav="guide"><svg><use href="#i-guide"/></svg><span>Guide</span></button>
+      <button type="button" class="nv f" data-nav="od"><svg><use href="#i-od"/></svg><span>On Demand</span></button>
+      <button type="button" class="nv f" data-nav="mine"><svg><use href="#i-mine"/></svg><span>My Stuff</span></button>
+      <button type="button" class="nv f" data-nav="search"><svg><use href="#i-search"/></svg><span>Search</span></button>
+      <button type="button" class="nv f" data-nav="settings"><svg><use href="#i-set"/></svg><span>Settings</span></button>
+    </div>
+    <div class="nv-clock" aria-hidden="true"></div>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="scr" hidden>
+    <div class="hm-hero">
+      <div class="hh-txt">
+        <div class="hh-kick"><span class="pill live">LIVE NOW</span><span class="hh-ch"></span></div>
+        <h1 class="hh-title"></h1>
+        <div class="hh-sub"></div>
+        <div class="hh-bar"><i></i></div>
+        <div class="hh-next"></div>
+        <div class="hh-btns">
+          <button type="button" class="btn pri f" data-h="watch"><svg><use href="#i-play"/></svg>Watch now</button>
+          <button type="button" class="btn f" data-h="guide"><svg><use href="#i-guide"/></svg>Guide</button>
+          <button type="button" class="btn f" data-h="fav"><svg><use href="#i-mine"/></svg><span>Favorite</span></button>
+          <button type="button" class="btn f hh-prevb" data-h="prev" aria-label="Previous spotlight">&#8249;</button><button type="button" class="btn f hh-nextb" data-h="next" aria-label="Next spotlight">&#8250;</button>
+        </div>
+        <div class="hh-dots"></div>
+      </div>
+      <div class="hh-pv pvslot"></div>
+    </div>
+    <div class="hm-rows" id="hrows"></div>
+  </section>
+
+  <!-- info bar (live TV) -->
   <div id="banner" class="banner" hidden>
-    <div class="bn-ch"><div class="bn-num"></div><div class="bn-logo"></div></div>
+    <div class="bn-ch"><div class="bn-logo"></div><div class="bn-num"></div></div>
     <div class="bn-main">
-      <div class="bn-top"><span class="bn-title"></span><span class="bn-clock"></span></div>
+      <div class="bn-top"><span class="bn-live" hidden>LIVE</span><span class="bn-title"></span><span class="bn-clock"></span></div>
       <div class="bn-sub"></div>
       <div class="bn-bar"><i></i></div>
       <div class="bn-next"></div>
     </div>
-    <div class="bn-act"><button type="button" class="bbtn rec" data-b="rec" aria-label="Record">&#9679; REC</button><button type="button" class="bbtn" data-b="cc" aria-label="Closed captions">CC</button></div>
+    <div class="bn-act"><button type="button" class="bbtn rec" data-b="rec" aria-label="Record"><svg><use href="#i-rec"/></svg><span>Rec</span></button><button type="button" class="bbtn" data-b="cc" aria-label="Closed captions">CC</button></div>
   </div>
   <div id="numentry" hidden></div>
   <div id="toast" hidden></div>
+  <div id="rtoast" hidden role="alert"><img alt=""><div class="rt-tx"><b class="rt-h">Starting now</b><span class="rt-t"></span></div><button type="button" class="btn pri f" data-rt="watch">Watch now</button><button type="button" class="btn f" data-rt="close">Dismiss</button></div>
+
+  <!-- mini guide over live TV -->
+  <div id="mini" hidden><div class="mg-hd"><b>Channels</b><span class="mg-tip">&#9650;&#9660; browse &middot; OK tune &middot; &#9654; up next</span></div><div class="mg-list"></div></div>
 
   <!-- VOD control bar -->
   <div id="vodbar" hidden>
@@ -132,76 +203,98 @@
   </div>
 
   <!-- program guide -->
-  <div id="guide" class="panel" hidden>
+  <div id="guide" class="panel scr" hidden>
     <div class="safe">
       <div class="g-top">
-        <div class="g-prev" id="gprev"></div>
         <div class="g-info">
           <div class="g-brand"><img class="brand" src="cable-logo-w.svg" alt="cable"><span class="g-clock"></span></div>
-          <div class="g-ititle"></div>
-          <div class="g-imeta"></div>
-          <div class="g-idesc"></div>
+          <div class="g-poster"></div>
+          <div class="g-itxt">
+            <div class="g-ititle"></div>
+            <div class="g-imeta"></div>
+            <div class="g-idesc"></div>
+          </div>
         </div>
+        <div class="g-prev pvslot" id="gprev"></div>
       </div>
-      <div class="g-filter"><button type="button" class="g-fbtn" id="gfilter">Guide: All Channels &#9662;</button><span class="g-hint">&#9650;&#9660;&#9664;&#9654; Browse &nbsp; OK Tune &nbsp; R Record &nbsp; &#9660;&#9660; Page</span></div>
+      <div class="g-filter"><button type="button" class="g-fbtn" id="gfilter" hidden>Guide: All Channels &#9662;</button><div class="g-chips" id="gchips"></div><span class="g-hint">&#9650;&#9660;&#9664;&#9654; Browse &nbsp; OK Tune / Remind &nbsp; INFO Details &nbsp; R Record</span></div>
       <div class="g-head"><div class="g-date"></div><div class="g-times"></div></div>
       <div class="g-rows" id="grows"></div>
-      <div class="g-foot"><button type="button" class="fbtn" data-g="live">Live TV</button><button type="button" class="fbtn" data-g="od">ON DEMAND</button><button type="button" class="fbtn" data-g="earlier">&#9664; Earlier</button><button type="button" class="fbtn" data-g="later">Later &#9654;</button><button type="button" class="fbtn rec" data-g="rec">&#9679; Rec</button></div>
+      <div class="g-foot"><button type="button" class="fbtn" data-g="live">Live TV</button><button type="button" class="fbtn" data-g="od">On Demand</button><button type="button" class="fbtn" data-g="earlier">&#9664; Earlier</button><button type="button" class="fbtn" data-g="now">Now</button><button type="button" class="fbtn" data-g="later">Later &#9654;</button><button type="button" class="fbtn" data-g="info">Details</button><button type="button" class="fbtn rec" data-g="rec">&#9679; Rec</button></div>
     </div>
   </div>
 
   <!-- ON DEMAND -->
-  <div id="od" class="panel" hidden>
+  <div id="od" class="panel scr" hidden>
     <div class="safe">
       <div class="od-head">
-        <div class="od-logo"><span class="odl1">ON</span><span class="odl2">DEMAND</span></div>
+        <div class="od-logo"><span class="odl1">On</span><span class="odl2">Demand</span></div>
         <div class="od-crumb"></div>
         <div class="od-clock"></div>
       </div>
       <div class="od-body">
         <div class="od-list" id="odlist" role="listbox"></div>
-        <div class="od-side" id="odside"><div class="od-prev" id="odprev"></div><div class="od-art"></div><div class="od-info"></div></div>
+        <div class="od-side" id="odside"><div class="od-prev pvslot" id="odprev"></div><div class="od-art"></div><div class="od-info"></div></div>
       </div>
       <div class="od-foot"><span>&#9650;&#9660; Select &nbsp; OK Choose &nbsp; R Record &nbsp; &#9664; Back &nbsp; GUIDE Listings</span>
         <span class="od-fbtns"><a class="hkd-btn hkd-sm od-donate" href="https://cash.app/$WrestleWorldPlus" target="_blank" rel="noopener" aria-label="Donate: support us on Cash App, $WrestleWorldPlus"><span class="hkd-l"><span class="hkd-ic" aria-hidden="true">$</span>DONATE</span><span class="hkd-s">Support us on Cash App &middot; $WrestleWorldPlus</span></a><button type="button" class="fbtn" data-o="back">&#9664; Back</button><button type="button" class="fbtn" data-o="live">Live TV</button><button type="button" class="fbtn" data-o="guide">Guide</button><button type="button" class="fbtn" data-o="dvr">My DVR</button></span></div>
     </div>
   </div>
 
-  <!-- touch remote -->
+  <!-- My Stuff / Search / Settings (built by app.js) -->
+  <section id="mine" class="scr pane" hidden></section>
+  <section id="search" class="scr pane" hidden></section>
+  <section id="settings" class="scr pane" hidden></section>
+
+  <!-- program details -->
+  <div id="details" hidden role="dialog" aria-modal="true"><div class="dt-box"><div class="dt-art"></div><div class="dt-body"></div></div></div>
+
+  <!-- multiview -->
+  <div id="mv" hidden><div class="mv-grid"></div><div class="mv-tip">&#9664;&#9650;&#9660;&#9654; pick a picture (sound follows) &middot; CH +/- change it &middot; OK watch full screen &middot; BACK exit</div></div>
+
+  <!-- live TV action bar (touch remote + TV OK menu) -->
   <div id="remote" hidden>
-    <button type="button" data-r="up" aria-label="Channel up">CH &#9650;</button>
-    <button type="button" data-r="down" aria-label="Channel down">CH &#9660;</button>
-    <button type="button" data-r="guide">GUIDE</button>
-    <button type="button" data-r="od">ON DEMAND</button>
-    <button type="button" data-r="info">INFO</button>
-    <button type="button" data-r="last">LAST</button>
-    <button type="button" data-r="rec" class="rec" aria-label="Record">&#9679; REC</button>
-    <button type="button" data-r="dvr">MY DVR</button>
+    <button type="button" data-r="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
+    <button type="button" data-r="guide"><svg><use href="#i-guide"/></svg><span>Guide</span></button>
+    <button type="button" data-r="mini"><svg><use href="#i-list"/></svg><span>Channels</span></button>
+    <button type="button" data-r="up" aria-label="Channel up"><span class="big">CH &#9650;</span></button>
+    <button type="button" data-r="down" aria-label="Channel down"><span class="big">CH &#9660;</span></button>
+    <button type="button" data-r="last"><svg><use href="#i-last"/></svg><span>Last</span></button>
+    <button type="button" data-r="info"><svg><use href="#i-info"/></svg><span>Details</span></button>
+    <button type="button" data-r="start" class="rstart"><svg><use href="#i-restart"/></svg><span>Start over</span></button>
+    <button type="button" data-r="fav"><svg><use href="#i-mine"/></svg><span>Favorite</span></button>
+    <button type="button" data-r="rec" class="rec" aria-label="Record"><svg><use href="#i-rec"/></svg><span>Record</span></button>
+    <button type="button" data-r="od"><svg><use href="#i-od"/></svg><span>On Demand</span></button>
+    <button type="button" data-r="dvr"><svg><use href="#i-rec"/></svg><span>My DVR</span></button>
     <button type="button" data-r="cc" aria-label="Closed captions">CC</button>
-    <button type="button" data-r="fs" aria-label="Full screen">FULL SCREEN</button>
-    <button type="button" data-r="pair" class="rpair" aria-label="Pair a phone remote">&#9783; PHONE REMOTE</button>
+    <button type="button" data-r="mv" class="rmv"><svg><use href="#i-mv"/></svg><span>Multiview</span></button>
+    <button type="button" data-r="settings"><svg><use href="#i-set"/></svg><span>Settings</span></button>
+    <button type="button" data-r="fs" aria-label="Full screen"><svg><use href="#i-fs"/></svg><span>Full screen</span></button>
+    <button type="button" data-r="pair" class="rpair" aria-label="Pair a phone remote"><svg><use href="#i-phone"/></svg><span>Phone Remote</span></button>
   </div>
 
-  <!-- record / action dialog -->
+  <!-- dialog (record options, reminders, PIN) -->
   <div id="dlg" hidden role="dialog" aria-modal="true"><div class="dlg-box"><div class="dlg-t"></div><div class="dlg-s"></div><div class="dlg-b"></div></div></div>
+  <div id="sleepov" hidden><svg class="ic"><use href="#i-moon"/></svg><b>Sleep timer</b><span class="sl-msg"></span><button type="button" class="btn pri f" data-sl="keep">Keep watching</button></div>
 
-  <!-- power on -->
+  <!-- power on / splash -->
   <div id="power">
     <div class="pw-box">
-      <div class="pw-logo"><img class="brand big" src="cable-logo-w.svg" alt="cable"><div class="pw-sub">DIGITAL CABLE</div></div>
+      <div class="pw-logo"><img class="brand big" src="cable-logo-w.svg" alt="cable"><div class="pw-sub">FREE LIVE TV &middot; ON DEMAND</div></div>
       <div class="pw-load">Loading channel lineup&hellip;</div>
-      <button type="button" id="pwbtn" class="fbtn big" disabled>&#9654; Press OK to watch TV</button>
-      <div class="pw-tips">Arrow keys / CH &#9650;&#9660; change channels &middot; G = Guide &middot; D = ON DEMAND &middot; I = Info &middot; R = Record &middot; V = My DVR &middot; C = Captions &middot; type a channel number</div>
-      <a class="pw-app" href="tv.html">&#9632; Get the App &middot; Watch on TV</a>
+      <button type="button" id="pwbtn" class="btn pri big" disabled><svg><use href="#i-play"/></svg>Press OK to start</button>
+      <div class="pw-tips">&#9650;&#9660; / CH +/- change channels &middot; &#9664; channel list &middot; OK menu &middot; G guide &middot; H home &middot; type a channel number</div>
+      <a class="pw-app" href="tv.html">Get the App &middot; Watch on TV</a>
       <div class="pw-donate"><a class="hkd-btn hkd-lg" id="pwdonate" href="https://cash.app/$WrestleWorldPlus" target="_blank" rel="noopener" aria-label="Donate: support us on Cash App, $WrestleWorldPlus"><span class="hkd-l"><span class="hkd-ic" aria-hidden="true">$</span>DONATE</span><span class="hkd-s">Support us on Cash App &middot; $WrestleWorldPlus</span></a></div>
     </div>
   </div>
 </div>
-<script src="app.js?v=62e5e049"></script>
+<script src="app.js?v=59961296" defer></script>
 <script src="rlink.js?v=0dca2f68" defer></script>
 <script src="remote-tv.js?v=f8c49766" defer></script>
 <script src="tvlogin.js?v=a71b6150" defer></script>
-<script src="viewers.js?v=2129c589" defer></script>
+<script src="viewers.js?v=c0061880" defer></script>
 <script src="promo-ps28.js?v=47927eeb" defer></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=d41d8cd9").catch(function () {}); });</script>
 </body>
 </html>

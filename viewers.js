@@ -29,6 +29,7 @@
       chan.on("presence", { event: "sync" }, sync).subscribe(function (s, err) { if (s === "SUBSCRIBED") { ready = true; sent = null; push(); } else if (s === "CLOSED" || s === "CHANNEL_ERROR") ready = false; });
     }).catch(function () {});
   }
+  W.__cableViewers = function () { return N; }; // 2026-12-01: Home "Popular now"
   function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n); }
   function paint() {
     var C = W.CABLE; if (!C) return;
@@ -48,8 +49,8 @@
     }
   }
   var css = document.createElement("style");
-  css.textContent = ".bn-vw{flex:none;margin-left:auto;font-size:13px;font-weight:bold;color:#cfe0ff;opacity:.85;white-space:nowrap}.bn-vw[hidden]{display:none}.bn-vw i,.g-vw:before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#ff3b30;margin-right:.35em;vertical-align:.08em}"
-    + ".g-ch .g-vw{margin-left:auto;flex:none;font-size:.62em;font-weight:bold;color:#cfe0ff;opacity:.8;white-space:nowrap}";
+  css.textContent = ".bn-vw{flex:none;margin-left:auto;font-size:.85rem;font-weight:600;color:#aab1c3;white-space:nowrap}.bn-vw[hidden]{display:none}.bn-vw i,.g-vw:before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#ff3355;margin-right:.35em;vertical-align:.08em}"
+    + ".g-ch .g-vw{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;color:#aab1c3;white-space:nowrap}";
   document.head.appendChild(css);
   setInterval(function () { if (!W.CABLE || !W.CABLE.S || !W.CABLE.S.started) return; start(); push(); paint(); }, 1000);
   document.addEventListener("visibilitychange", push);

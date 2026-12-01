@@ -1,10 +1,10 @@
-/* Cable Remote (2026-11-21). Cable brand: navy #06164a, red #E31937, guide yellow #ffcc00, Jost (SIL OFL). */
+/* Cable Remote (2026-11-21). Cable brand: navy #0b0e17, red #E31937, guide yellow #ffcc00, Jost (SIL OFL). */
 @font-face{font-family:Jost;src:url(jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#040d2e;color:#fff;font-family:Jost,"Avenir Next",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:#050608;color:#fff;font-family:Jost,"Avenir Next",system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{font-family:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
-#app{min-height:100%;height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:env(safe-area-inset-top,0) 0 0;background:radial-gradient(120% 60% at 50% 0%,#14318a 0%,#06164a 48%,#040d2e 100%)}
+#app{min-height:100%;height:100%;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:env(safe-area-inset-top,0) 0 0;background:radial-gradient(120% 60% at 50% 0%,#24183a 0%,#0b0e17 48%,#050608 100%)}
 [hidden]{display:none!important}
 #hd{display:flex;align-items:center;gap:8px;padding:10px 16px 6px;flex:none}
 #hd .brand{height:26px}#hd .hd-r{font-weight:500;font-size:19px;letter-spacing:.5px;color:#cfe0ff;margin-top:3px}
@@ -27,7 +27,7 @@ button{font-family:inherit;color:inherit;touch-action:manipulation;cursor:pointe
 .fine{font-size:13px;color:#8da2d6;line-height:1.4;margin:10px 0}
 /* now watching */
 #now{display:flex;gap:12px;align-items:center;margin:4px 14px 6px;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.28);border:1px solid rgba(138,166,240,.35);flex:none;min-height:74px}
-.nw-logo{width:64px;height:44px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden;font-weight:700;font-size:13px;color:#06164a}
+.nw-logo{width:64px;height:44px;flex:none;border-radius:8px;display:flex;align-items:center;justify-content:center;background:transparent;overflow:hidden;font-weight:700;font-size:13px;color:#0b0e17}
 .nw-logo.pd{background:#111}.nw-logo img{max-width:88%;max-height:80%;object-fit:contain}
 .nw-main{flex:1;min-width:0}.nw-top{display:flex;gap:8px;align-items:baseline;font-size:13px;color:#ffcc00;font-weight:600;letter-spacing:.4px}
 .nw-tag{color:#9fb6ea;font-weight:500;margin-left:auto;font-size:12px}
@@ -66,14 +66,14 @@ button.press,.pill:active{filter:brightness(1.35);transform:translateY(1px)}
 .kpad button.press{filter:brightness(1.35)}
 /* channels */
 #p-chans{justify-content:flex-start;padding:0 0 8px}
-.chsearch{padding:4px 14px 8px;position:sticky;top:0;z-index:2;background:linear-gradient(#06164a,rgba(6,22,74,.95))}
+.chsearch{padding:4px 14px 8px;position:sticky;top:0;z-index:2;background:linear-gradient(#0b0e17,rgba(11,14,23,.95))}
 #q{width:100%;font:500 16px Jost,sans-serif;padding:11px 14px;border-radius:12px;border:1px solid rgba(159,182,255,.45);background:rgba(0,0,0,.35);color:#fff;outline:none;-webkit-user-select:text;user-select:text}
 #chlist{padding:0 10px}
 .chr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px;border:0;border-bottom:1px solid rgba(138,166,240,.16);background:none;border-radius:10px}
 .chr.cur{background:rgba(255,204,0,.13);box-shadow:inset 3px 0 0 #ffcc00}
 .chr.press{background:rgba(255,255,255,.1)}
 .chr .n{width:34px;flex:none;text-align:right;font-weight:600;font-size:16px;color:#ffcc00}
-.chr .lg{width:54px;height:36px;flex:none;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#06164a;font-weight:700;font-size:11px}
+.chr .lg{width:54px;height:36px;flex:none;border-radius:6px;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#0b0e17;font-weight:700;font-size:11px}
 .chr .lg.pd{background:#111;color:#fff}.chr .lg img{max-width:86%;max-height:78%;object-fit:contain}
 .chr .tx{flex:1;min-width:0;display:block}.chr .tx>span{display:block}.chr .nm{font-size:14px;color:#9fb6ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chr .pt{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chr .ps{font-size:12px;color:#8da2d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
