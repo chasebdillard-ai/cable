@@ -1,5 +1,5 @@
-/* Power Slap 28 promo bug (2026-12-01, Chase): animated card, upper-left of the picture, pops up every 4-5 minutes on live TV
-   until the show ends. Before 11 AM ET Thu 2026-12-03 it counts down; during the show it says LIVE NOW (and stays off TNN itself). */
+/* Power Slap 28 promo bug (2026-12-01, Chase): animated card, upper-left of the picture, pops up every 4-5 minutes, on TNN (ch 75) only since 2026-12-02 6:04 PM,
+   until the show starts. Before 11 AM ET Thu 2026-12-03 it counts down; during the show it says LIVE NOW (and stays off TNN itself). */
 (function () {
   var W = window, START = 1796313600, END = 1796326200, SHOW_MS = 13000;
   var css = "@font-face{font-family:PSX;src:url(fonts/archivo-xc900.ttf) format('truetype');font-weight:900}@font-face{font-family:PST;src:url(fonts/archivo-700.ttf) format('truetype');font-weight:700}"
@@ -54,8 +54,7 @@
   function size() { var sc = document.getElementById("screen"); if (!sc || !el) return; var w = sc.clientWidth, h = sc.clientHeight, vw = Math.min(w, h * 16 / 9); el.style.fontSize = Math.max(7, Math.min(20, vw * 0.0105)).toFixed(1) + "px"; }
   function ok() {
     var C = W.CABLE, n = t(); if (!C || !C.S || !C.S.started || C.S.mode !== "tv" || C.S.vod || document.hidden) return false;
-    if (n >= END) return false; var c = C.CH[C.S.ch]; if (!c) return false;
-    if (n >= START - 3600 && c.id === "tnn") return false; // TNN shows its own countdown, then the show itself
+    if (n >= START) return false; var c = C.CH[C.S.ch]; if (!c || c.id !== "tnn") return false; // TNN only, until the show starts (Chase 2026-12-02 6:04 PM)
     var tk = document.getElementById("cctk"); if (tk && !tk.hidden) return false; // another upper-left ticker owns the corner
     return true;
   }
@@ -67,7 +66,7 @@
   }
   function gap() { return (240 + Math.random() * 60) * 1000; } // every 4-5 minutes
   setInterval(function () {
-    if (t() >= END) { stop(); return; }
+    if (t() >= START) { stop(); return; }
     if (el && el.classList.contains("on") && !ok()) { stop(); return; }
     if (!ok()) return;
     var now = Date.now(); if (!next) next = now + 45000; // first pop 45 s after the TV turns on
