@@ -55,6 +55,7 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none}
 #bug{position:absolute;z-index:2;right:4%;bottom:5%;width:12%;height:7%;pointer-events:none;opacity:.42;display:flex;align-items:flex-end;justify-content:flex-end;contain:strict}
 #bug img{width:100%;height:100%;object-fit:contain;object-position:right bottom;display:block}
 #bug img[hidden]{display:none}
+#bug.cb{opacity:.72}#bug.cb img{filter:drop-shadow(0 0 .15em rgba(0,0,0,.35))}
 #bug span{font:800 1em/1 var(--disp);color:#fff;white-space:nowrap}
 #ovslate{position:absolute;inset:0;z-index:2;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;container-type:size}
 #ovslate .sl-in{display:flex;flex-direction:column;align-items:center}
