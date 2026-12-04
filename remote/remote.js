@@ -103,7 +103,7 @@
   function kshow() { $("#kval").innerHTML = kv ? esc(kv) + "<span style='opacity:.4'>_</span>" : "&nbsp;"; var c = kv && LIVE ? LIVE.ch.filter(function (x) { return String(x.n) === String(parseInt(kv, 10)); })[0] : null; $("#kname").textContent = kv ? (c ? c.name : LIVE ? "No channel " + parseInt(kv, 10) : "") : "Type a channel number"; }
   function kgo() { clearTimeout(kT); if (!kv) return; send("num:" + parseInt(kv, 10)); toast("Channel " + parseInt(kv, 10)); kv = ""; setTimeout(kshow, 500); }
   $$("[data-k]").forEach(function (b) { bindPress(b, function () { var k = b.dataset.k; clearTimeout(kT);
-    if (k === "del") kv = kv.slice(0, -1); else if (k === "go") return kgo(); else kv = (kv + k).slice(-3);
+    if (k === "del") kv = kv.slice(0, -1); else if (k === "go") return kgo(); else kv = (kv + k).slice(-4);
     kshow(); if (kv) kT = setTimeout(kgo, 1600); }, false); });
 
   // ---------- tabs ----------
