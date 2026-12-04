@@ -57,6 +57,7 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none}
 #bug img[hidden]{display:none}
 #bug.cb{opacity:.72}#bug.sp{opacity:.88;right:auto;bottom:auto;left:4%;top:5%;align-items:flex-start;justify-content:flex-start}#bug.sp img{object-position:left top;filter:drop-shadow(0 0 .15em rgba(0,0,0,.4))}#bug.cb img{filter:drop-shadow(0 0 .15em rgba(0,0,0,.35))}
 #bug span{font:800 1em/1 var(--disp);color:#fff;white-space:nowrap}
+#bug.cn{opacity:.9;align-items:flex-end;justify-content:flex-start}#bug.cn img{object-position:left bottom;filter:none} /* 2026-12-04 Chase: Playhouse Disney (212) color bug flush lower-left */
 #ovslate{position:absolute;inset:0;z-index:2;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;container-type:size}
 #ovslate .sl-in{display:flex;flex-direction:column;align-items:center}
 #ovslate img{height:22cqh;width:auto;max-width:60cqw;margin-bottom:4cqh}
