@@ -3,9 +3,18 @@
 (function () {
   var W = window, SB = "https://cubbuiahnhgfpdeubldu.supabase.co", SBK = "sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi";
   var id = "v" + Math.random().toString(36).slice(2, 10), cli = null, chan = null, ready = false, sent = null, N = {};
+  // 2026-12-05 perf: start() runs every second; the old lib() appended a NEW <script> each call while the first was still loading (slow TVs)
+  // and forever when it failed (blocked, offline, or an old WebView that can't parse it): one 100 KB+ script parse per second = lag + leak.
+  // Now one load at a time, and after a failure it waits 60 s, 3 tries at most.
+  var libP = null, libFail = 0, libNext = 0;
   function lib() {
     if (W.supabase && W.supabase.createClient) return Promise.resolve();
-    return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "supabase.min.js?v=1"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    if (libP) return libP;
+    if (libFail >= 3 || Date.now() < libNext) return Promise.reject();
+    libP = new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "supabase.min.js?v=1";
+      s.onload = function () { libP = null; if (W.supabase && W.supabase.createClient) res(); else { libFail++; libNext = Date.now() + 60000; rej(); } };
+      s.onerror = function () { libP = null; libFail++; libNext = Date.now() + 60000; if (s.parentNode) s.parentNode.removeChild(s); rej(); }; document.head.appendChild(s); });
+    return libP;
   }
   function want() { // channel id this screen is watching, or "" when not watching a channel
     var C = W.CABLE; if (!C || !C.S || !C.S.started || document.hidden || C.S.vod) return "";
@@ -24,7 +33,7 @@
     if (chan) return;
     lib().then(function () {
       if (chan) return;
-      cli = W.supabase.createClient(SB, SBK, { auth: { persistSession: false, autoRefreshToken: false } });
+      try { cli = W.supabase.createClient(SB, SBK, { auth: { persistSession: false, autoRefreshToken: false } }); } catch (e) { libFail = 3; return; }
       chan = cli.channel("cable-viewers", { config: { presence: { key: id } } });
       chan.on("presence", { event: "sync" }, sync).subscribe(function (s, err) { if (s === "SUBSCRIBED") { ready = true; sent = null; push(); } else if (s === "CLOSED" || s === "CHANNEL_ERROR") ready = false; });
     }).catch(function () {});
@@ -37,7 +46,7 @@
     if (bt) {
       var b = bt.querySelector(".bn-vw"); if (!b) { b = document.createElement("span"); b.className = "bn-vw"; bt.insertBefore(b, bt.querySelector(".bn-clock")); }
       var c = C.CH[C.S.ch], k = c && N[c.id] || 0;
-      b.hidden = !k; b.innerHTML = k ? '<i></i>' + fmt(k) + " watching" : "";
+      var bh = k ? '<i></i>' + fmt(k) + " watching" : ""; if (b.hidden !== !k) b.hidden = !k; if (b.__h !== bh) { b.__h = bh; b.innerHTML = bh; } // 2026-12-05: no DOM write when unchanged
     }
     var rows = document.querySelectorAll("#grows .g-row[data-c]");
     for (var i = 0; i < rows.length; i++) {

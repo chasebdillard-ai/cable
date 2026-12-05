@@ -130,7 +130,8 @@
   }
   function leave() { if (!el || !on || leaving) return; clear(); leaving = true; el.classList.remove("hot"); el.classList.add("out"); outT = setTimeout(stop, 980); }
   function tick() {
-    var ph = phase(), good = ok(), C = W.CABLE, ch = C && C.S && C.CH && C.CH[C.S.ch] ? C.CH[C.S.ch].id : null, now = Date.now();
+    var ph = phase(); if (ph === 0 && !on) { clearInterval(iv); return; } // 2026-12-05 perf: promo over -> its 250 ms timer stops
+    var good = ok(), C = W.CABLE, ch = C && C.S && C.CH && C.CH[C.S.ch] ? C.CH[C.S.ch].id : null, now = Date.now();
     if (ch !== lastCh) { lastCh = ch; next = now + P.first; } // tuned (to TNN or away): first pop ~3 s later
     if (!good) { if (on) stop(); return; }
     if (ph === 0) { if (on && !leaving) leave(); return; } // 7:00:00 PM ET: final exit, promo over
@@ -141,7 +142,7 @@
     }
     if (!on && now >= next) { next = now + P.every; show(1); }
   }
-  setInterval(tick, 250);
+  var iv = setInterval(tick, 250);
   W.addEventListener("resize", size);
   W.__ssm = { show: show, leave: leave, P: P };
 })();

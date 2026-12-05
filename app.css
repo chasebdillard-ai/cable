@@ -713,3 +713,15 @@ html:not(.tv) .g-chips{padding-right:2.4rem;-webkit-mask-image:linear-gradient(9
   html:not(.tv) .g-tj{margin:0;justify-content:space-between}
   html:not(.tv) .g-tj button{flex:1 1 0;min-width:0;height:1.5rem;padding:0;font-size:.7rem}
 }
+/* 2026-12-05 lite mode (TVs, the Android TV / Fire TV / Google TV app, low-memory Android, old WebViews): no backdrop blur over the playing
+   video (every frame re-blurred = jank + GPU memory on TV SoCs), no big soft shadows, no endless animations; panels made a touch more opaque. */
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite .banner,html.lite #mini,html.lite #vodbar,html.lite #toast,html.lite #numentry,html.lite #unmute,html.lite #dlg>*,html.lite #details>*{box-shadow:0 0 0 1px var(--ln)!important}
+html.lite .banner,html.lite #vodbar{background:rgba(12,14,21,.96)}
+html.lite #mini{background:rgba(9,11,17,.97)}
+html.lite #details{background:rgba(4,5,9,.9)}html.lite #dlg{background:rgba(4,5,9,.86)}
+html.lite .pill.live::before{animation:none}
+html.lite #cover.cv-tune .cv-txt::after{animation-iteration-count:6}
+html.lite #ssm *,html.lite #ssm{filter:none!important}
+html.lite .g-cell,html.lite .g-cell.sel{box-shadow:none}
+html.lite .g-row{contain:layout style}
