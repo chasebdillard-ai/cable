@@ -692,3 +692,24 @@ html:not(.tv) .g-chips{padding-right:2.4rem;-webkit-mask-image:linear-gradient(9
 #bugcap{position:absolute;z-index:2;pointer-events:none;opacity:.92;font:800 1em/1.1 var(--disp);color:#fff;white-space:nowrap;letter-spacing:.02em;text-shadow:0 0 .25em rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.7)}#bugcap[hidden]{display:none}
 
 #bug.sp.spbl{align-items:flex-end}#bug.sp.spbl img{object-position:left bottom}
+
+/* 2026-12-05 (Chase, iPhone portrait: guide stuck on one hour) - sideways swipe pans the time window (app.js), cells/header/now-line follow the finger,
+   channel column stays put; ◀ Now ▶ time-jump buttons beside the date on touch screens (desktop keeps the footer Earlier/Now/Later, TVs the remote) */
+.g-dl{flex:none}
+.g-tj{display:none}
+#guide.g-pan .g-cell,#guide.g-pan .g-times span,#guide.g-pan .g-now{translate:var(--gdx,0) 0}
+@media (hover:none),(pointer:coarse){
+  html:not(.tv) .g-date{gap:.35rem;padding-right:.3rem}
+  html:not(.tv) .g-tj{display:flex;gap:.25rem;margin-left:auto}
+  html:not(.tv) .g-tj button{border:0;border-radius:.4rem;background:rgba(255,255,255,.12);color:#fff;font:700 .74rem/1 var(--ui);min-width:1.9rem;height:1.65rem;padding:0 .45em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  html:not(.tv) .g-tj button:active{background:#fff;color:#0a0c12}
+  html:not(.tv) .g-tj button:disabled{opacity:.3}
+  html:not(.tv) .g-head,html:not(.tv) #grows{-webkit-user-select:none;user-select:none}
+}
+@media (orientation:portrait) and (max-width:820px) and (hover:none),(orientation:portrait) and (max-width:820px) and (pointer:coarse){
+  html:not(.tv) .g-head{height:3.05rem}
+  html:not(.tv) .g-date{flex-direction:column;align-items:stretch;justify-content:center;gap:.2rem;padding:0 .25rem 0 .2rem}
+  html:not(.tv) .g-dl{font-size:.74rem;line-height:1}
+  html:not(.tv) .g-tj{margin:0;justify-content:space-between}
+  html:not(.tv) .g-tj button{flex:1 1 0;min-width:0;height:1.5rem;padding:0;font-size:.7rem}
+}
