@@ -556,12 +556,19 @@ html.app .pw-app{display:none}
 #ovslate.sls-drew .sl-lb{font-family:DrewT,var(--ui);color:#fff}
 #ovslate.sls-drew .sl-in{border-bottom:1.2cqh solid #f9b51b;padding-bottom:3cqh}
 /* 2026-12-06 Chase: USA Network pre-launch hold - classic USA Networks ident full screen (4:3 centred on black), small countdown caption at the bottom */
-#ovslate.sls-usahold{background:#000 url(promo/usa_hold.png) center/contain no-repeat}
-#ovslate.sls-usahold .sl-in{position:absolute;left:0;right:0;bottom:2.5cqh;flex-direction:row;justify-content:center;align-items:baseline;gap:1.4cqh;opacity:.8}
-#ovslate.sls-usahold .sl-p{font:700 2.6cqh/1 var(--ui);letter-spacing:.08em;color:#cfd8e6}
-#ovslate.sls-usahold .sl-t{font:700 2.6cqh/1 var(--ui);margin:0;color:#fff}
-#ovslate.sls-usahold .sl-lb{font:600 2.6cqh/1 var(--ui);color:#cfd8e6}
-#ovslate.sls-usahold .sl-lb::before{content:"\00b7";margin-right:1.4cqh}
+/* 2026-12-06 Chase: USA 241 hold v2 - his glowing USA Network logo (promo/usa_hold2.jpg, 16:9 cover crop) full screen; HALLOWEEN title
+   (promo/halloween_title.png = override logo) + "TONIGHT · 8 PM ET" in the top band, big HH:MM:SS countdown in the bottom band, in Jost
+   (OFL, Futura-style like the logo's N E T W O R K; remote/jost.woff2). Bands sit above/below the logo; the bottom-right channel bug zone stays clear. */
+@font-face{font-family:USAJost;src:url(remote/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+#ovslate.sls-usahold{background:#1e2124 url(promo/usa_hold2.jpg) center/cover no-repeat}
+#ovslate.sls-usahold .sl-in{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto 1fr auto;grid-template-areas:"a a a" "b b b" ". . ." "p t .";align-items:end;padding:1.2cqh 0 3cqh;background:linear-gradient(#000a,#0000 22%,#0000 76%,#000a)}
+#ovslate.sls-usahold img{grid-area:a;justify-self:center;height:12.5cqh;max-width:60cqw;width:auto;margin:0;object-fit:contain;filter:drop-shadow(0 0 .25cqh #000) drop-shadow(0 0 1.4cqh rgba(255,110,20,.45))}
+#ovslate.sls-usahold .sl-lb{grid-area:b;justify-self:center;margin-top:.9cqh;font:400 max(11px,3.4cqh)/1 USAJost,Futura,"Century Gothic",var(--ui);letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;color:#fff;opacity:1;text-shadow:0 0 .4em rgba(40,160,255,.9),0 0 .9em rgba(220,40,50,.45)}
+#ovslate.sls-usahold .sl-p{grid-area:p;justify-self:end;margin:0 2.2cqh 2.2cqh 0;font:400 max(9px,2.7cqh)/1 USAJost,Futura,"Century Gothic",var(--ui);letter-spacing:.38em;color:#d8e6f5;text-shadow:0 0 .5em rgba(40,160,255,.9)}
+#ovslate.sls-usahold .sl-t{grid-area:t;margin:0;padding-left:.16em;font:300 max(26px,13.5cqh)/.9 USAJost,Futura,"Century Gothic",var(--ui);letter-spacing:.16em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+  background:linear-gradient(180deg,#fff 0%,#f2f6fb 38%,#9fb0c4 52%,#fff 62%,#dfe7f0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 .05em rgba(255,255,255,.6)) drop-shadow(0 0 .14em rgba(40,160,255,.95)) drop-shadow(.03em 0 .2em rgba(225,35,50,.55))}
+html.lite #ovslate.sls-usahold .sl-t{filter:none;color:#fff;background:none;text-shadow:0 0 .14em rgba(40,160,255,.95)}
 .g-cell.ovv.sel,.g-cell.live.ovl.sel{background:#fff!important}
 .g-cell.sel.dim{background:var(--s3)!important;color:var(--tx);box-shadow:none}
 .g-cell.sel.dim small{color:var(--tx3)}
