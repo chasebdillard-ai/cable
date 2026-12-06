@@ -555,6 +555,13 @@ html.app .pw-app{display:none}
 #ovslate.sls-drew .sl-t{font:900 30cqh/.9 DrewX,"Arial Narrow",sans-serif;color:#f9b51b;letter-spacing:.005em}
 #ovslate.sls-drew .sl-lb{font-family:DrewT,var(--ui);color:#fff}
 #ovslate.sls-drew .sl-in{border-bottom:1.2cqh solid #f9b51b;padding-bottom:3cqh}
+/* 2026-12-06 Chase: USA Network pre-launch hold - classic USA Networks ident full screen (4:3 centred on black), small countdown caption at the bottom */
+#ovslate.sls-usahold{background:#000 url(promo/usa_hold.png) center/contain no-repeat}
+#ovslate.sls-usahold .sl-in{position:absolute;left:0;right:0;bottom:2.5cqh;flex-direction:row;justify-content:center;align-items:baseline;gap:1.4cqh;opacity:.8}
+#ovslate.sls-usahold .sl-p{font:700 2.6cqh/1 var(--ui);letter-spacing:.08em;color:#cfd8e6}
+#ovslate.sls-usahold .sl-t{font:700 2.6cqh/1 var(--ui);margin:0;color:#fff}
+#ovslate.sls-usahold .sl-lb{font:600 2.6cqh/1 var(--ui);color:#cfd8e6}
+#ovslate.sls-usahold .sl-lb::before{content:"\00b7";margin-right:1.4cqh}
 .g-cell.ovv.sel,.g-cell.live.ovl.sel{background:#fff!important}
 .g-cell.sel.dim{background:var(--s3)!important;color:var(--tx);box-shadow:none}
 .g-cell.sel.dim small{color:var(--tx3)}
