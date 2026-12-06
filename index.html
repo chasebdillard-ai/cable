@@ -54,8 +54,8 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="gate.js?v=7e1be65d"></script>
 <script src="donate.js?v=869e0517"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="cable-cat" content="catalog.json?v=e9c68e52"><meta name="cable-live" content="live.json?v=3e77d127"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
-<link rel="preload" href="live.json?v=3e77d127" as="fetch" crossorigin="anonymous">
+<meta name="cable-cat" content="catalog.json?v=e9c68e52"><meta name="cable-live" content="live.json?v=7a79173a"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
+<link rel="preload" href="live.json?v=7a79173a" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="catalog.json?v=e9c68e52" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="theme-color" content="#0b0e17">
@@ -84,7 +84,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="apple-touch-startup-image" href="splash/launch-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="stylesheet" href="app.css?v=cc85bc63">
+<link rel="stylesheet" href="app.css?v=d9b860fc">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -128,6 +128,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <div id="ovcd" hidden aria-live="off"><img alt="" decoding="async"><div class="cd-tx"><div class="cd-hd"><span class="cd-p">LIVE IN</span> <span class="cd-t"></span></div><div class="cd-lb"></div></div></div>
     <div id="ovpr" hidden aria-live="off"><img alt="" decoding="async" width="96" height="96"><div class="pr-tx"><div class="pr-t"></div><div class="pr-u"></div></div></div>
     <div id="ovmem" hidden><img alt="" decoding="async"></div>
+    <div id="lnr" aria-hidden="true" hidden><i></i><b>LATE-NIGHT REPLAY</b></div>
     <div id="tap" aria-hidden="true"></div>
     <button id="unmute" type="button" hidden>Tap for sound</button>
   </div>
@@ -289,7 +290,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     </div>
   </div>
 </div>
-<script src="app.js?v=43cba43d" defer></script>
+<script src="app.js?v=3844dd2f" defer></script>
 <script src="rlink.js?v=0dca2f68" defer></script>
 <script src="remote-tv.js?v=f8c49766" defer></script>
 <script src="tvlogin.js?v=a71b6150" defer></script>
@@ -297,7 +298,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="promo-ps28.js?v=1" defer></script>
 <script src="promo-me.js?v=1" defer></script>
 <script src="promo-ssm.js?v=b1800ca6" defer></script>
-<script src="aaa-bug.js?v=1" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=08b24545").catch(function () {}); });</script>
+<script src="aaa-bug.js?v=f9b03baa" defer></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=68e27400").catch(function () {}); });</script>
 </body>
 </html>
