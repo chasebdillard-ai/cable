@@ -1,13 +1,16 @@
 import SwiftUI
+import AVFoundation
 
 /// Exact Cable Full-Screen Live TV experience matching ref_live_hud.png:
 /// - Edge-to-edge live AVPlayerLayer with Siri Remote CH +/- (swipe ▲/▼ & hardware pageUp/pageDown)
 /// - Floating square-rounded Action Tile Row (#remote) directly above the Info Banner (#banner)
 /// - Translucent left-edge Mini-Guide Drawer (#mini) on swipe ◀
+/// - Dual-Tuner Corner PiP + Era-Aware BottomLine Ticker
 struct LivePlayerView: View {
     @EnvironmentObject private var service: CableService
     @EnvironmentObject private var player: PlayerManager
     @EnvironmentObject private var remote: PhoneRemoteManager
+    @Environment(\.cableEra) private var era
 
     let onOpenHome: () -> Void
     let onOpenGuide: () -> Void
@@ -21,6 +24,9 @@ struct LivePlayerView: View {
     @State private var showMiniGuide = false
     @State private var bannerHideTask: Task<Void, Never>?
     @State private var now = Date()
+    @State private var pipChannel: Channel?
+    @State private var pipPlayer: AVPlayer?
+    @State private var tickerIndex: Int = 0
     @FocusState private var hudFocus: HUDFocus?
 
     enum HUDFocus: Hashable {
@@ -30,6 +36,7 @@ struct LivePlayerView: View {
     }
 
     private let clockTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+    private let tickerTimer = Timer.publish(every: 5.5, on: .main, in: .common).autoconnect()
 
     var body: some View {
         ZStack {
@@ -57,6 +64,32 @@ struct LivePlayerView: View {
                 streamErrorOverlay(message: err)
             }
 
+            // Dual-Tuner Corner PiP (top-right)
+            if let pCh = pipChannel, let pAv = pipPlayer {
+                VStack {
+                    HStack {
+                        Spacer()
+                        pipCornerView(channel: pCh, avPlayer: pAv)
+                            .padding(.top, 42)
+                            .padding(.trailing, 52)
+                    }
+                    Spacer()
+                }
+                .allowsHitTesting(false)
+                .transition(.scale.combined(with: .opacity))
+            }
+
+            // BottomLine Ticker along bottom edge when HUD is hidden
+            if service.bottomLineMode != .off && !showHUD && !showMiniGuide {
+                VStack {
+                    Spacer()
+                    bottomLineTickerBar
+                }
+                .ignoresSafeArea(edges: .horizontal)
+                .allowsHitTesting(false)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+
             // Exact Cable Action Tile Row (#remote) + Info Banner (#banner) matching ref_live_hud.png
             if showHUD && !showMiniGuide, let ch = player.currentChannel {
                 liveHUDOverlay(for: ch)
@@ -71,14 +104,26 @@ struct LivePlayerView: View {
         }
         .animation(.easeOut(duration: 0.2), value: showHUD)
         .animation(.easeOut(duration: 0.2), value: showMiniGuide)
+        .animation(.easeOut(duration: 0.2), value: pipChannel != nil)
         .onAppear {
             revealHUD(autoHide: true, focusDefault: true)
+            if service.tickerHeadlines.isEmpty && service.bottomLineMode != .off {
+                Task { await service.refreshTickerAndWeather() }
+            }
         }
         .onDisappear {
             bannerHideTask?.cancel()
+            stopPiP()
         }
         .onReceive(clockTimer) { tick in
             now = tick
+        }
+        .onReceive(tickerTimer) { _ in
+            if !service.tickerHeadlines.isEmpty {
+                withAnimation(.easeInOut(duration: 0.35)) {
+                    tickerIndex = (tickerIndex + 1) % service.tickerHeadlines.count
+                }
+            }
         }
         .onMoveCommand { direction in
             if showMiniGuide { return }
@@ -135,41 +180,58 @@ struct LivePlayerView: View {
             Spacer()
 
             // Floating Square-Rounded Action Tile Row (#remote)
-            HStack(spacing: 12) {
-                actionTile(id: "home", icon: "house.fill", label: "Home") {
-                    onOpenHome()
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 12) {
+                    actionTile(id: "home", icon: "house.fill", label: "Home") {
+                        onOpenHome()
+                    }
+                    actionTile(id: "guide", icon: "list.bullet.rectangle", label: "Guide") {
+                        onOpenGuide()
+                    }
+                    actionTile(id: "mini", icon: "list.bullet", label: "Channels") {
+                        openMiniGuide()
+                    }
+                    actionTile(id: "last", icon: "arrow.uturn.backward", label: "Last") {
+                        if let prev = player.previousChannel { tune(prev) }
+                    }
+                    actionTile(id: "pip", icon: pipChannel == nil ? "pip.enter" : "pip.exit", label: pipChannel == nil ? "PiP" : "Close PiP", active: pipChannel != nil, activeFill: CableTheme.gold) {
+                        togglePiP(for: ch)
+                        revealHUD(autoHide: true, focusDefault: false)
+                    }
+                    if pipChannel != nil {
+                        actionTile(id: "pipswap", icon: "pip.swap", label: "Swap PiP") {
+                            swapPiP()
+                            revealHUD(autoHide: true, focusDefault: false)
+                        }
+                    }
+                    actionTile(id: "ticker", icon: "rectangle.bottomthird.inset.filled", label: service.bottomLineMode == .off ? "Ticker Off" : "Ticker On", active: service.bottomLineMode != .off, activeFill: CableTheme.s3) {
+                        service.cycleBottomLineMode()
+                        revealHUD(autoHide: true, focusDefault: false)
+                    }
+                    actionTile(id: "details", icon: "info.circle", label: "Details") {
+                        onOpenDetails(ch)
+                    }
+                    actionTile(id: "fav", icon: isFav ? "star.fill" : "star", label: isFav ? "Favorited" : "Favorite", active: isFav, activeFill: CableTheme.s3) {
+                        service.toggleFavorite(ch)
+                        revealHUD(autoHide: true, focusDefault: false)
+                    }
+                    actionTile(id: "cc", icon: "captions.bubble", label: player.captionsEnabled ? "CC ON" : "CC OFF", active: player.captionsEnabled, activeFill: .white) {
+                        player.toggleCaptions()
+                        revealHUD(autoHide: true, focusDefault: false)
+                    }
+                    actionTile(id: "mv", icon: "square.grid.2x2.fill", label: "Multiview") {
+                        onOpenMultiview()
+                    }
+                    actionTile(id: "settings", icon: "gearshape.fill", label: "Settings") {
+                        onOpenSettings()
+                    }
+                    actionTile(id: "pair", icon: "iphone", label: "Phone Remote") {
+                        onOpenPairing()
+                    }
                 }
-                actionTile(id: "guide", icon: "list.bullet.rectangle", label: "Guide") {
-                    onOpenGuide()
-                }
-                actionTile(id: "mini", icon: "list.bullet", label: "Channels") {
-                    openMiniGuide()
-                }
-                actionTile(id: "last", icon: "arrow.uturn.backward", label: "Last") {
-                    if let prev = player.previousChannel { tune(prev) }
-                }
-                actionTile(id: "details", icon: "info.circle", label: "Details") {
-                    onOpenDetails(ch)
-                }
-                actionTile(id: "fav", icon: isFav ? "star.fill" : "star", label: isFav ? "Favorited" : "Favorite", active: isFav, activeFill: CableTheme.s3) {
-                    service.toggleFavorite(ch)
-                    revealHUD(autoHide: true, focusDefault: false)
-                }
-                actionTile(id: "cc", icon: "captions.bubble", label: player.captionsEnabled ? "CC ON" : "CC OFF", active: player.captionsEnabled, activeFill: .white) {
-                    player.toggleCaptions()
-                    revealHUD(autoHide: true, focusDefault: false)
-                }
-                actionTile(id: "mv", icon: "square.grid.2x2.fill", label: "Multiview") {
-                    onOpenMultiview()
-                }
-                actionTile(id: "settings", icon: "gearshape.fill", label: "Settings") {
-                    onOpenSettings()
-                }
-                actionTile(id: "pair", icon: "iphone", label: "Phone Remote") {
-                    onOpenPairing()
-                }
+                .padding(.horizontal, 52)
+                .padding(.vertical, 8)
             }
-            .padding(.horizontal, 52)
 
             // Bottom Frosted Info Banner (#banner — exact match to ref_live_hud.png)
             HStack(spacing: 28) {
@@ -421,6 +483,175 @@ struct LivePlayerView: View {
             }
         }
     }
+
+    // MARK: - Dual-Tuner PiP & BottomLine Ticker Helpers
+
+    private func togglePiP(for current: Channel) {
+        if pipChannel != nil {
+            stopPiP()
+            return
+        }
+        startPiP(with: current)
+    }
+
+    private func startPiP(with ch: Channel) {
+        stopPiP()
+        guard let urlStr = ch.hlsURLs.first, let url = URL(string: urlStr) else { return }
+        let av = AVPlayer(url: url)
+        av.isMuted = true
+        av.play()
+        pipChannel = ch
+        pipPlayer = av
+    }
+
+    private func stopPiP() {
+        pipPlayer?.pause()
+        pipPlayer?.replaceCurrentItem(with: nil)
+        pipPlayer = nil
+        pipChannel = nil
+    }
+
+    private func swapPiP() {
+        guard let pCh = pipChannel else { return }
+        let oldMain = player.currentChannel
+        if let oldMain, oldMain.id == pCh.id {
+            stepChannel(1)
+            return
+        }
+        tune(pCh)
+        if let oldMain {
+            startPiP(with: oldMain)
+        }
+    }
+
+    private func pipCornerView(channel: Channel, avPlayer: AVPlayer) -> some View {
+        ZStack(alignment: .topLeading) {
+            PiPVideoLayerView(avPlayer: avPlayer)
+                .frame(width: 448, height: 252)
+                .background(Color.black)
+
+            HStack(spacing: 8) {
+                Text("PiP")
+                    .font(.system(size: 13, weight: .black))
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(CableTheme.red)
+                    .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                Text("\(channel.n) \(channel.name)")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundColor(.white)
+                    .lineLimit(1)
+                Spacer()
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                LinearGradient(colors: [Color.black.opacity(0.85), .clear], startPoint: .top, endPoint: .bottom)
+            )
+        }
+        .frame(width: 448, height: 252)
+        .clipShape(RoundedRectangle(cornerRadius: CableTheme.cornerRadius, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: CableTheme.cornerRadius, style: .continuous)
+                .stroke(CableTheme.gold, lineWidth: 3)
+        )
+        .shadow(color: Color.black.opacity(0.75), radius: 22, y: 10)
+    }
+
+    private var bottomLineTickerBar: some View {
+        let _ = era
+        let headlines = service.tickerHeadlines
+        let currentItem: TickerHeadline = headlines.isEmpty
+            ? TickerHeadline(tag: "CABLE", text: "\(service.localMarket.cityState) · Free Live TV · Press OK for Guide, PiP & Controls", kind: "on")
+            : headlines[tickerIndex % headlines.count]
+        let clockText: String = {
+            let f = DateFormatter()
+            f.dateFormat = "h:mma"
+            return f.string(from: now)
+        }()
+        let tagBg: Color = {
+            switch currentItem.kind {
+            case "sc": return CableTheme.gold
+            case "wx": return Color(red: 33/255, green: 150/255, blue: 243/255)
+            default: return CableTheme.red
+            }
+        }()
+        let tagInk: Color = currentItem.kind == "sc" ? CableTheme.darkInk : .white
+
+        return HStack(spacing: 0) {
+            HStack(spacing: 10) {
+                Circle()
+                    .fill(era == .retro80s ? CableTheme.ok : .white)
+                    .frame(width: 9, height: 9)
+                Text("BOTTOMLINE")
+                    .font(.system(size: 17, weight: .black, design: era == .retro80s ? .monospaced : .rounded))
+                    .tracking(1.4)
+                Text(clockText)
+                    .font(.system(size: 16, weight: .bold))
+                    .monospacedDigit()
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Color.black.opacity(0.32))
+                    .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+            }
+            .foregroundColor(era == .retro90s ? CableTheme.darkInk : .white)
+            .padding(.horizontal, 26)
+            .frame(maxHeight: .infinity)
+            .background(era == .retro90s ? CableTheme.gold : (era == .retro2000s ? Color(red: 40/255, green: 168/255, blue: 239/255) : CableTheme.red))
+
+            HStack(spacing: 14) {
+                Text(currentItem.tag)
+                    .font(.system(size: 15, weight: .black))
+                    .foregroundColor(tagInk)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(tagBg)
+                    .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+
+                Text(currentItem.text)
+                    .font(.system(size: 21, weight: .bold, design: era == .retro80s ? .monospaced : .default))
+                    .foregroundColor(CableTheme.tx)
+                    .lineLimit(1)
+                    .id(currentItem.id)
+                    .transition(.opacity)
+
+                Spacer()
+            }
+            .padding(.horizontal, 24)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .frame(height: 54)
+        .background(CableTheme.bg2.opacity(0.95))
+        .overlay(
+            Rectangle()
+                .fill(era == .retro90s ? CableTheme.gold : (era == .retro2000s ? CableTheme.red2 : CableTheme.red))
+                .frame(height: 3),
+            alignment: .top
+        )
+    }
+}
+
+private struct PiPVideoLayerView: UIViewRepresentable {
+    let avPlayer: AVPlayer
+
+    func makeUIView(context: Context) -> PiPContainerUIView {
+        let v = PiPContainerUIView()
+        v.playerLayer.videoGravity = .resizeAspectFill
+        v.playerLayer.player = avPlayer
+        return v
+    }
+
+    func updateUIView(_ uiView: PiPContainerUIView, context: Context) {
+        if uiView.playerLayer.player !== avPlayer {
+            uiView.playerLayer.player = avPlayer
+        }
+    }
+}
+
+private final class PiPContainerUIView: UIView {
+    override class var layerClass: AnyClass { AVPlayerLayer.self }
+    var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
 }
 
 private struct MiniGuideRowButton: View {

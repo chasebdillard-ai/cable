@@ -47,6 +47,15 @@ struct HomeView: View {
                 // My Channels row (exact match to ref_home.png, including "+ Add favorite channels")
                 myChannelsShelf
 
+                // Local Smart Dial row
+                if !service.localChannels.isEmpty {
+                    let wx = service.localWeatherText.isEmpty ? "" : " · \(service.localWeatherText)"
+                    channelShelf(
+                        title: "Local Smart Dial · \(service.localMarket.cityState)\(wx)",
+                        channels: service.localChannels
+                    )
+                }
+
                 if !service.recentChannels.isEmpty {
                     channelShelf(title: "Recently Watched", channels: service.recentChannels)
                 }

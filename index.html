@@ -86,6 +86,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="apple-touch-startup-image" href="splash/launch-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="stylesheet" href="app.css?v=cfd8ebbd">
 <link rel="stylesheet" href="themes.css?v=7aabb427">
+<link rel="stylesheet" href="features.css?v=bb9537c5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -115,6 +116,8 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5C6.5 5 3 12 3 12s3.5 7 9 7 9-7 9-7-3.5-7-9-7zm0 3.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></symbol>
  <symbol id="i-airplay" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14.5 7.5 20.5h9z"/></symbol>
  <symbol id="i-cast" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12a9 9 0 0 1 9 9M2 16a5 5 0 0 1 5 5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="3" cy="20" r="1.4"/></symbol>
+ <symbol id="i-pip" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="11.5" y="11" width="7.5" height="5.5" rx="1.2"/></symbol>
+ <symbol id="i-ticker" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M2.5 14.5h19" stroke="currentColor" stroke-width="2"/><path d="M6 17h4M13 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 <div id="tv" data-mode="boot">
   <!-- the one picture: placed into the active screen's preview slot (Home hero, Guide, On Demand) or full screen -->
@@ -201,7 +204,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
       <div class="bn-bar"><i></i></div>
       <div class="bn-next"></div>
     </div>
-    <div class="bn-act"><button type="button" class="bbtn cast" data-cast="1" hidden aria-label="Cast or AirPlay"><svg><use href="#i-cast"/></svg><span>Cast</span></button><button type="button" class="bbtn rec" data-b="rec" aria-label="Record"><svg><use href="#i-rec"/></svg><span>Rec</span></button><button type="button" class="bbtn" data-b="cc" aria-label="Closed captions">CC</button></div>
+    <div class="bn-act"><button type="button" class="bbtn cast" data-cast="1" hidden aria-label="Cast or AirPlay"><svg><use href="#i-cast"/></svg><span>Cast</span></button><button type="button" class="bbtn" data-b="pip" aria-label="Picture in Picture"><svg><use href="#i-pip"/></svg><span>PiP</span></button><button type="button" class="bbtn rec" data-b="rec" aria-label="Record"><svg><use href="#i-rec"/></svg><span>Rec</span></button><button type="button" class="bbtn" data-b="cc" aria-label="Closed captions">CC</button></div>
   </div>
   <div id="numentry" hidden></div>
   <div id="toast" hidden></div>
@@ -290,6 +293,8 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <button type="button" data-r="od"><svg><use href="#i-od"/></svg><span>On Demand</span></button>
     <button type="button" data-r="dvr"><svg><use href="#i-rec"/></svg><span>My DVR</span></button>
     <button type="button" data-r="cc" aria-label="Closed captions">CC</button>
+    <button type="button" data-r="pip" aria-label="Picture in Picture"><svg><use href="#i-pip"/></svg><span>PiP</span></button>
+    <button type="button" data-r="ticker" aria-label="BottomLine Ticker"><svg><use href="#i-ticker"/></svg><span>Ticker</span></button>
     <button type="button" data-r="mv" class="rmv"><svg><use href="#i-mv"/></svg><span>Multiview</span></button>
     <button type="button" data-r="settings"><svg><use href="#i-set"/></svg><span>Settings</span></button>
     <button type="button" data-r="fs" aria-label="Full screen"><svg><use href="#i-fs"/></svg><span>Full screen</span></button>
@@ -312,10 +317,13 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     </div>
   </div>
 </div>
-<script src="app.js?v=a1e7d1fa" defer></script>
+<script src="app.js?v=f4870815" defer></script>
 <script src="gamepad.js?v=b29169bc" defer></script>
 <script src="cast.js?v=d8140533" defer></script>
 <script src="themes.js?v=37a2fb4c" defer></script>
+<script src="smartdial.js?v=269a2fe2" defer></script>
+<script src="pip.js?v=38ece843" defer></script>
+<script src="ticker.js?v=bbcab662" defer></script>
 <script src="rlink.js?v=0dca2f68" defer></script>
 <script src="remote-tv.js?v=f8c49766" defer></script>
 <script src="tvlogin.js?v=a71b6150" defer></script>
@@ -324,6 +332,6 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="promo-me.js?v=1" defer></script>
 <script src="promo-ssm.js?v=b1800ca6" defer></script>
 <script src="aaa-bug.js?v=f9b03baa" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=576056a9").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=3a90bb95").catch(function () {}); });</script>
 </body>
 </html>

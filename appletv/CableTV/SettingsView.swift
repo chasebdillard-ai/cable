@@ -24,6 +24,17 @@ struct SettingsView: View {
                     service.cycleEraTheme()
                 }
 
+                settingsRow(
+                    title: "Local Smart Dial",
+                    value: "\(service.localMarket.cityState) · \(service.localChannels.count) stations"
+                ) {
+                    service.cycleLocalMarket()
+                }
+
+                settingsRow(title: "BottomLine Ticker", value: service.bottomLineMode.rawValue) {
+                    service.cycleBottomLineMode()
+                }
+
                 settingsRow(title: "Start Cable on", value: service.startupScreen.rawValue) {
                     service.cycleStartupScreen()
                 }

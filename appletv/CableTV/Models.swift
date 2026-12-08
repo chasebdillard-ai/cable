@@ -98,6 +98,8 @@ struct Channel: Identifiable, Hashable, Decodable {
             return true
         case .myChannels:
             return false // handled by CableService.favoriteIDs
+        case .myLocals:
+            return false // handled by CableService.localMarket
         case .vevo:
             return n >= 900 && n <= 999
         case .sports:
@@ -129,6 +131,7 @@ struct Channel: Identifiable, Hashable, Decodable {
 enum ChannelCategory: String, CaseIterable, Identifiable {
     case all = "All Channels"
     case myChannels = "My Channels"
+    case myLocals = "My Locals"
     case sports = "Sports"
     case news = "News"
     case movies = "Movies"
@@ -143,6 +146,141 @@ enum ChannelCategory: String, CaseIterable, Identifiable {
     case entertainment = "Entertainment"
 
     var id: String { rawValue }
+}
+
+// MARK: - Local Smart Dial & BottomLine Ticker Enums
+
+enum LocalMarket: String, CaseIterable, Identifiable {
+    case nyc, la, chi, sf, orl, sea, det, ind, bal, dc, cin, day, cle, dfw, phi, phx, las, sac, syr, fwa, evv, cha, tor, nat
+
+    var id: String { rawValue }
+
+    var cityState: String {
+        switch self {
+        case .nyc: return "New York, NY"
+        case .la: return "Los Angeles, CA"
+        case .chi: return "Chicago, IL"
+        case .sf: return "San Francisco, CA"
+        case .orl: return "Orlando, FL"
+        case .sea: return "Seattle, WA"
+        case .det: return "Detroit, MI"
+        case .ind: return "Indianapolis, IN"
+        case .bal: return "Baltimore, MD"
+        case .dc: return "Washington, D.C."
+        case .cin: return "Cincinnati, OH"
+        case .day: return "Dayton, OH"
+        case .cle: return "Cleveland, OH"
+        case .dfw: return "Dallas-Fort Worth, TX"
+        case .phi: return "Philadelphia, PA"
+        case .phx: return "Phoenix, AZ"
+        case .las: return "Las Vegas, NV"
+        case .sac: return "Sacramento, CA"
+        case .syr: return "Syracuse, NY"
+        case .fwa: return "Fort Wayne, IN"
+        case .evv: return "Evansville, IN"
+        case .cha: return "Chattanooga, TN"
+        case .tor: return "Toronto, ON"
+        case .nat: return "National"
+        }
+    }
+
+    var coords: (lat: Double, lon: Double) {
+        switch self {
+        case .nyc: return (40.7128, -74.0060)
+        case .la: return (34.0522, -118.2437)
+        case .chi: return (41.8781, -87.6298)
+        case .sf: return (37.7749, -122.4194)
+        case .orl: return (28.5383, -81.3792)
+        case .sea: return (47.6062, -122.3321)
+        case .det: return (42.3314, -83.0458)
+        case .ind: return (39.7684, -86.1581)
+        case .bal: return (39.2904, -76.6122)
+        case .dc: return (38.9072, -77.0369)
+        case .cin: return (39.1031, -84.5120)
+        case .day: return (39.7589, -84.1916)
+        case .cle: return (41.4993, -81.6944)
+        case .dfw: return (32.7767, -96.7970)
+        case .phi: return (39.9526, -75.1652)
+        case .phx: return (33.4484, -112.0740)
+        case .las: return (36.1699, -115.1398)
+        case .sac: return (38.5816, -121.4944)
+        case .syr: return (43.0481, -76.1474)
+        case .fwa: return (41.0793, -85.1394)
+        case .evv: return (37.9716, -87.5711)
+        case .cha: return (35.0456, -85.3097)
+        case .tor: return (43.6532, -79.3832)
+        case .nat: return (39.8283, -98.5795)
+        }
+    }
+
+    var channelIDs: [String] {
+        switch self {
+        case .nyc: return ["wcbs", "wnbc", "wnyw", "news12ny", "msgsportszone", "weatherchannel", "foxweather"]
+        case .la: return ["kcbs", "knbc", "kttv", "weatherchannel", "foxweather"]
+        case .chi: return ["wbbm", "mntwfld", "chgo", "weatherchannel", "foxweather"]
+        case .sf: return ["ktvu", "kpix", "kgo", "kntv", "weatherchannel", "foxweather"]
+        case .orl: return ["wesh", "wkmg", "wftv", "wofl", "weatherchannel", "foxweather"]
+        case .sea: return ["komo", "king", "kiro", "seattlechannel", "weatherchannel", "foxweather"]
+        case .det: return ["wdiv", "wxyz", "wwj", "weatherchannel", "foxweather"]
+        case .ind: return ["wrtv", "wishtv", "wthr", "weatherchannel", "foxweather"]
+        case .bal: return ["wmar", "wjz", "wbff", "charmtv", "wttg", "weatherchannel"]
+        case .dc: return ["wttg", "dcnetwork", "pgctv", "pgctvgov", "wmar", "wjz", "weatherchannel"]
+        case .cin: return ["wcpo", "wkrc", "wxix", "whio", "weatherchannel"]
+        case .day: return ["whio", "wkef", "wcpo", "wkrc", "weatherchannel"]
+        case .cle: return ["wkyc", "weatherchannel", "foxweather"]
+        case .dfw: return ["kdfw", "weatherchannel", "foxweather"]
+        case .phi: return ["kyw", "weatherchannel", "foxweather"]
+        case .phx: return ["ksaz", "weatherchannel", "foxweather"]
+        case .las: return ["ktnv", "weatherchannel", "foxweather"]
+        case .sac: return ["kovr", "ktvu", "kpix", "weatherchannel"]
+        case .syr: return ["wstm", "wtvh", "wcbs", "wnbc", "weatherchannel"]
+        case .fwa: return ["wpta", "wthr", "wrtv", "weatherchannel"]
+        case .evv: return ["wfie", "wthr", "wrtv", "weatherchannel"]
+        case .cha: return ["wrcb", "weatherchannel", "foxweather"]
+        case .tor: return ["citynewstoronto", "cbsnews247", "nbcnewsnow", "weatherchannel"]
+        case .nat: return ["cbsnews247", "nbcnewsnow", "abcnewslive", "livenow", "weatherchannel", "foxweather"]
+        }
+    }
+
+    var next: LocalMarket {
+        let all = Self.allCases
+        let idx = all.firstIndex(of: self) ?? 0
+        return all[(idx + 1) % all.count]
+    }
+
+    static func detectByTimezone() -> LocalMarket {
+        let tz = TimeZone.current.identifier.lowercased()
+        if tz.contains("indianapolis") || tz.contains("indiana") { return .ind }
+        if tz.contains("detroit") { return .det }
+        if tz.contains("chicago") { return .chi }
+        if tz.contains("phoenix") { return .phx }
+        if tz.contains("los_angeles") { return .la }
+        if tz.contains("toronto") { return .tor }
+        if tz.contains("new_york") { return .nyc }
+        return .nat
+    }
+}
+
+enum BottomLineMode: String, CaseIterable, Identifiable {
+    case all = "On · All"
+    case sports = "Sports & Weather"
+    case cable = "Guide & Weather"
+    case off = "Off"
+
+    var id: String { rawValue }
+
+    var next: BottomLineMode {
+        let all = Self.allCases
+        let idx = all.firstIndex(of: self) ?? 0
+        return all[(idx + 1) % all.count]
+    }
+}
+
+struct TickerHeadline: Identifiable, Hashable {
+    let id = UUID()
+    let tag: String
+    let text: String
+    let kind: String // "wx", "sc", "on", "nw"
 }
 
 // MARK: - Settings Enums (Matching Cable's Web/TV Settings)
