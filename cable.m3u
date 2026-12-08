@@ -671,3 +671,63 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951280/hls/playlist.m3u8?includeAss
 https://dbrb49pjoymg4.cloudfront.net/10001/99951441/hls/8-9-6768.m3u8?includeAssetTags=true&ads.xumo_channelId=99951441&ads.xumo_streamId=99951441&ads.channelId=99951441&ads.channelName=HasbroPowerRangers&ads.caid=HasbroPowerRangers&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=1&ads.xumo_contentId=4258&ads.xumo_contentName=HasbroPowerRangers&ads.xumo_providerId=4258&ads.xumo_providerName=HasbroPowerRangers&ads.xumo_channelName=HasbroPowerRangers&ads._fw_h_x_country=US&ads.appName=xumo
 #EXTINF:-1 tvg-id="sesamestreet" tvg-chno="302" channel-number="302" tvg-name="Sesame Street" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sesamestreet.png" group-title="Kids",Sesame Street
 https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951595&ads.xumo_streamId=99951595&ads.channelId=99951595&ads.caid=CricketMediaSesameStreet&ads._fw_coppa=1&ads.xumo_contentId=4536&ads.xumo_contentName=CricketMediaSesameStreet&ads.xumo_providerId=4536&ads.xumo_providerName=CricketMediaSesameStreet&ads.channelName=CricketMediaSesameStreet&ads.appName=xumo
+#EXTINF:-1 tvg-id="radionpr" tvg-chno="700" channel-number="700" tvg-name="NPR News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionpr.png" group-title="Radio",NPR News
+https://npr-ice.streamguys1.com/live.mp3
+#EXTINF:-1 tvg-id="radiobbcws" tvg-chno="701" channel-number="701" tvg-name="BBC World Service" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiobbcws.png" group-title="Radio",BBC World Service
+https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_world_service.m3u8
+#EXTINF:-1 tvg-id="radiocspan" tvg-chno="702" channel-number="702" tvg-name="C-SPAN Radio 90.1 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiocspan.png" group-title="Radio",C-SPAN Radio 90.1 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/CSPANRADIOAAC.aac
+#EXTINF:-1 tvg-id="radiownyc" tvg-chno="703" channel-number="703" tvg-name="WNYC 93.9 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiownyc.png" group-title="Radio",WNYC 93.9 FM
+https://fm939.wnyc.org/wnycfm
+#EXTINF:-1 tvg-id="radiokqed" tvg-chno="704" channel-number="704" tvg-name="KQED 88.5 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokqed.png" group-title="Radio",KQED 88.5 FM
+https://streams.kqed.org/kqedradio
+#EXTINF:-1 tvg-id="radiowbez" tvg-chno="705" channel-number="705" tvg-name="WBEZ 91.5 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowbez.png" group-title="Radio",WBEZ 91.5 FM
+https://stream.wbez.org/wbez128.mp3
+#EXTINF:-1 tvg-id="radiokexp" tvg-chno="706" channel-number="706" tvg-name="KEXP 90.3 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokexp.png" group-title="Radio",KEXP 90.3 FM
+https://kexp-mp3-128.streamguys1.com/kexp128.mp3
+#EXTINF:-1 tvg-id="radiokcrw" tvg-chno="707" channel-number="707" tvg-name="KCRW 89.9 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokcrw.png" group-title="Radio",KCRW 89.9 FM
+https://streams.kcrw.com/kcrw_mp3
+#EXTINF:-1 tvg-id="radiokcrwe24" tvg-chno="708" channel-number="708" tvg-name="KCRW Eclectic24" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokcrwe24.png" group-title="Radio",KCRW Eclectic24
+https://streams.kcrw.com/e24_mp3
+#EXTINF:-1 tvg-id="radiokutx" tvg-chno="709" channel-number="709" tvg-name="KUTX 98.9 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokutx.png" group-title="Radio",KUTX 98.9 FM
+https://streams.kut.org/4428_192.mp3
+#EXTINF:-1 tvg-id="radiowxpn" tvg-chno="710" channel-number="710" tvg-name="WXPN 88.5 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowxpn.png" group-title="Radio",WXPN 88.5 FM
+https://wxpnhi.xpn.org/xpnhi
+#EXTINF:-1 tvg-id="radiowfmu" tvg-chno="711" channel-number="711" tvg-name="WFMU 91.1 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowfmu.png" group-title="Radio",WFMU 91.1 FM
+https://stream0.wfmu.org/freeform-128k
+#EXTINF:-1 tvg-id="radiowwoz" tvg-chno="712" channel-number="712" tvg-name="WWOZ 90.7 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowwoz.png" group-title="Radio",WWOZ 90.7 FM
+https://wwoz-sc.streamguys1.com/wwoz-hi.mp3
+#EXTINF:-1 tvg-id="radiopower181" tvg-chno="713" channel-number="713" tvg-name="Power 181 Top 40" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiopower181.png" group-title="Radio",Power 181 Top 40
+https://listen.181fm.com/181-power_128k.mp3
+#EXTINF:-1 tvg-id="radiohot108" tvg-chno="714" channel-number="714" tvg-name="Hot 108 Jamz" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiohot108.png" group-title="Radio",Hot 108 Jamz
+https://live.powerhitz.com/hot108
+#EXTINF:-1 tvg-id="radiobeat181" tvg-chno="715" channel-number="715" tvg-name="The Beat Hip-Hop & R&B" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiobeat181.png" group-title="Radio",The Beat Hip-Hop & R&B
+https://listen.181fm.com/181-beat_128k.mp3
+#EXTINF:-1 tvg-id="radioeagle" tvg-chno="716" channel-number="716" tvg-name="The Eagle Classic Rock" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radioeagle.png" group-title="Radio",The Eagle Classic Rock
+https://listen.181fm.com/181-eagle_128k.mp3
+#EXTINF:-1 tvg-id="radio80s" tvg-chno="717" channel-number="717" tvg-name="Awesome 80's Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radio80s.png" group-title="Radio",Awesome 80's Radio
+https://listen.181fm.com/181-awesome80s_128k.mp3
+#EXTINF:-1 tvg-id="radio90salt" tvg-chno="718" channel-number="718" tvg-name="90's Alternative Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radio90salt.png" group-title="Radio",90's Alternative Radio
+https://listen.181fm.com/181-90salt_128k.mp3
+#EXTINF:-1 tvg-id="radiocountry" tvg-chno="719" channel-number="719" tvg-name="Kickin' Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiocountry.png" group-title="Radio",Kickin' Country
+https://listen.181fm.com/181-kickincountry_128k.mp3
+#EXTINF:-1 tvg-id="radioclassiccountry" tvg-chno="720" channel-number="720" tvg-name="Highway 181 Classic Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radioclassiccountry.png" group-title="Radio",Highway 181 Classic Country
+https://listen.181fm.com/181-highway_128k.mp3
+#EXTINF:-1 tvg-id="radiocomedy" tvg-chno="721" channel-number="721" tvg-name="Comedy Club Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiocomedy.png" group-title="Radio",Comedy Club Radio
+https://listen.181fm.com/181-comedy_128k.mp3
+#EXTINF:-1 tvg-id="radiorpmain" tvg-chno="722" channel-number="722" tvg-name="Radio Paradise Main Mix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiorpmain.png" group-title="Radio",Radio Paradise Main Mix
+https://stream.radioparadise.com/aac-128
+#EXTINF:-1 tvg-id="radiorpmellow" tvg-chno="723" channel-number="723" tvg-name="Radio Paradise Mellow Mix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiorpmellow.png" group-title="Radio",Radio Paradise Mellow Mix
+https://stream.radioparadise.com/mellow-128
+#EXTINF:-1 tvg-id="radionightride" tvg-chno="726" channel-number="726" tvg-name="Nightride FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionightride.png" group-title="Radio",Nightride FM
+https://stream.nightride.fm/nightride.mp3
+#EXTINF:-1 tvg-id="radionts1" tvg-chno="727" channel-number="727" tvg-name="NTS Radio 1" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionts1.png" group-title="Radio",NTS Radio 1
+https://stream-relay-geo.ntslive.net/stream
+#EXTINF:-1 tvg-id="radiowbgo" tvg-chno="728" channel-number="728" tvg-name="WBGO 88.3 FM Jazz" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowbgo.png" group-title="Radio",WBGO 88.3 FM Jazz
+https://ais-sa8.cdnstream1.com/3629_128.mp3
+#EXTINF:-1 tvg-id="radiowqxr" tvg-chno="729" channel-number="729" tvg-name="WQXR 105.9 FM Classical" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowqxr.png" group-title="Radio",WQXR 105.9 FM Classical
+https://stream.wqxr.org/wqxr
+#EXTINF:-1 tvg-id="radiochillsynth" tvg-chno="724" channel-number="724" tvg-name="Chillsynth FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiochillsynth.png" group-title="Radio",Chillsynth FM
+https://stream.nightride.fm/chillsynth.mp3
+#EXTINF:-1 tvg-id="radiofip" tvg-chno="725" channel-number="725" tvg-name="FIP Radio France" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiofip.png" group-title="Radio",FIP Radio France
+https://icecast.radiofrance.fr/fip-midfi.mp3

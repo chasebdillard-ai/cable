@@ -103,6 +103,14 @@ struct LiveVideoSurface: View {
                 onChannelStep: onChannelStep
             )
 
+            // Native Live Radio Broadcast Studio Stage (Full Screen, Guide preview & Home hero)
+            if player.isPlaying && player.streamError == nil,
+               let ch = player.currentChannel,
+               ch.isRadio {
+                RadioStageView(channel: ch, isPreview: isPreview, isPlaying: player.isPlaying && !player.isMuted)
+                    .allowsHitTesting(false)
+            }
+
             // Cable's iconic #cover tuning screen: Channel Number + Cut-out Logo + TUNING... + Red Spinner
             if (player.isBuffering || !player.isPlaying) && player.streamError == nil, let ch = player.currentChannel {
                 ZStack {
@@ -116,7 +124,7 @@ struct LiveVideoSurface: View {
                             maxWidth: isPreview ? 140 : 240,
                             maxHeight: isPreview ? 58 : 94
                         )
-                        Text("TUNING…")
+                        Text(ch.isRadio ? "TUNING RADIO…" : "TUNING…")
                             .font(.system(size: isPreview ? 15 : 22, weight: .semibold))
                             .tracking(2.2)
                             .foregroundColor(CableTheme.tx2)
@@ -149,8 +157,10 @@ struct LiveVideoSurface: View {
                 }
             }
 
-            // Subtle translucent corner channel bug (#bug)
-            if showBug && service.showCornerBug && player.isPlaying, let ch = player.currentChannel {
+            // Subtle translucent corner channel bug (#bug) — hidden on Radio since studio logo is centered
+            if showBug && service.showCornerBug && player.isPlaying,
+               let ch = player.currentChannel,
+               !ch.isRadio {
                 VStack {
                     Spacer()
                     HStack {
@@ -170,5 +180,124 @@ struct LiveVideoSurface: View {
             }
         }
         .clipped()
+    }
+}
+
+/// Broadcast-grade tvOS Live Radio Stage with ambient accent lighting, ON AIR pill & animated equalizer.
+struct RadioStageView: View {
+    let channel: Channel
+    var isPreview: Bool = false
+    var isPlaying: Bool = true
+
+    private let barCount = 24
+
+    var body: some View {
+        ZStack {
+            channel.backgroundColor
+
+            RadialGradient(
+                colors: [
+                    channel.accentColor.opacity(0.36),
+                    channel.backgroundColor.opacity(0.85),
+                    Color.black.opacity(0.95)
+                ],
+                center: .center,
+                startRadius: isPreview ? 20 : 60,
+                endRadius: isPreview ? 280 : 760
+            )
+
+            VStack(spacing: isPreview ? 10 : 24) {
+                HStack(spacing: isPreview ? 8 : 14) {
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(Color.red)
+                            .frame(width: isPreview ? 7 : 10, height: isPreview ? 7 : 10)
+                        Text("ON AIR · LIVE RADIO")
+                            .font(.system(size: isPreview ? 11 : 17, weight: .heavy))
+                            .tracking(1.6)
+                    }
+                    .foregroundColor(Color(red: 1.0, green: 0.80, blue: 0.80))
+                    .padding(.horizontal, isPreview ? 10 : 18)
+                    .padding(.vertical, isPreview ? 4 : 8)
+                    .background(Color.red.opacity(0.24))
+                    .overlay(
+                        Capsule().stroke(Color.red.opacity(0.55), lineWidth: 1)
+                    )
+                    .clipShape(Capsule())
+
+                    Text("CH \(channel.n) · \(channel.displayCall)")
+                        .font(.system(size: isPreview ? 11 : 17, weight: .bold))
+                        .tracking(1.1)
+                        .foregroundColor(.white.opacity(0.92))
+                        .padding(.horizontal, isPreview ? 10 : 18)
+                        .padding(.vertical, isPreview ? 4 : 8)
+                        .background(Color.white.opacity(0.10))
+                        .overlay(
+                            Capsule().stroke(Color.white.opacity(0.22), lineWidth: 1)
+                        )
+                        .clipShape(Capsule())
+                }
+
+                ChannelLogoView(
+                    channel: channel,
+                    maxWidth: isPreview ? 180 : 460,
+                    maxHeight: isPreview ? 62 : 165
+                )
+                .padding(.horizontal, isPreview ? 18 : 48)
+                .padding(.vertical, isPreview ? 12 : 30)
+                .background(Color.black.opacity(0.52))
+                .overlay(
+                    RoundedRectangle(cornerRadius: isPreview ? 14 : 26, style: .continuous)
+                        .stroke(channel.accentColor.opacity(0.45), lineWidth: 1.5)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: isPreview ? 14 : 26, style: .continuous))
+                .shadow(color: channel.accentColor.opacity(0.28), radius: isPreview ? 14 : 36, y: 12)
+
+                TimelineView(.animation(minimumInterval: 0.08, paused: !isPlaying)) { timeline in
+                    let t = timeline.date.timeIntervalSinceReferenceDate
+                    HStack(alignment: .bottom, spacing: isPreview ? 4 : 8) {
+                        ForEach(0..<barCount, id: \.self) { i in
+                            let phase = Double(i) * 0.62
+                            let env = sin(Double(i + 1) / Double(barCount + 1) * .pi)
+                            let wave = isPlaying ? (0.24 + 0.76 * abs(sin(t * (2.6 + Double(i % 5) * 0.45) + phase)) * env) : 0.14
+                            Capsule()
+                                .fill(
+                                    LinearGradient(
+                                        colors: [.white, channel.accentColor],
+                                        startPoint: .top,
+                                        endPoint: .bottom
+                                    )
+                                )
+                                .frame(
+                                    width: isPreview ? 4 : 8,
+                                    height: max(6, CGFloat(wave) * (isPreview ? 28 : 74))
+                                )
+                        }
+                    }
+                    .frame(height: isPreview ? 30 : 76, alignment: .bottom)
+                }
+
+                VStack(spacing: isPreview ? 2 : 6) {
+                    Text(channel.name)
+                        .font(.system(size: isPreview ? 17 : 38, weight: .bold, design: .rounded))
+                        .foregroundColor(.white)
+                    if let freq = channel.freq, !freq.isEmpty {
+                        Text(freq.uppercased())
+                            .font(.system(size: isPreview ? 11 : 20, weight: .bold))
+                            .tracking(1.4)
+                            .foregroundColor(channel.accentColor)
+                    }
+                    if !isPreview, let tag = channel.tag, !tag.isEmpty {
+                        Text(tag.replacingOccurrences(of: "Live Radio: ", with: ""))
+                            .font(.system(size: 20))
+                            .foregroundColor(Color.white.opacity(0.74))
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
+                            .frame(maxWidth: 880)
+                    }
+                }
+            }
+            .padding(isPreview ? 14 : 40)
+        }
     }
 }

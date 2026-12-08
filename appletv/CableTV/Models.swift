@@ -20,9 +20,11 @@ struct Channel: Identifiable, Hashable, Decodable {
     let hevc: Bool?
     let hi10: Bool?
     let httponly: Bool?
+    let radio: Bool?
+    let freq: String?
 
     enum CodingKeys: String, CodingKey {
-        case n, id, name, call, tag, g, sty, cat, hls, hevc, hi10, httponly
+        case n, id, name, call, tag, g, sty, cat, hls, hevc, hi10, httponly, radio, freq
     }
 
     init(from decoder: Decoder) throws {
@@ -38,6 +40,8 @@ struct Channel: Identifiable, Hashable, Decodable {
         self.hevc = try c.decodeIfPresent(Bool.self, forKey: .hevc)
         self.hi10 = try c.decodeIfPresent(Bool.self, forKey: .hi10)
         self.httponly = try c.decodeIfPresent(Bool.self, forKey: .httponly)
+        self.radio = try c.decodeIfPresent(Bool.self, forKey: .radio)
+        self.freq = try c.decodeIfPresent(String.self, forKey: .freq)
 
         // live.json stores "cat" as either a String or [String]
         if let single = try? c.decodeIfPresent(String.self, forKey: .cat) {
@@ -48,6 +52,8 @@ struct Channel: Identifiable, Hashable, Decodable {
             self.cats = []
         }
     }
+
+    var isRadio: Bool { radio == true }
 
     var hasLiveHLS: Bool {
         guard let streams = hls else { return false }
@@ -100,6 +106,8 @@ struct Channel: Identifiable, Hashable, Decodable {
             return false // handled by CableService.favoriteIDs
         case .myLocals:
             return false // handled by CableService.localMarket
+        case .radio:
+            return isRadio || lowerCats.contains("radio") || genres.contains("radio")
         case .vevo:
             return n >= 900 && n <= 999
         case .sports:
@@ -132,6 +140,7 @@ enum ChannelCategory: String, CaseIterable, Identifiable {
     case all = "All Channels"
     case myChannels = "My Channels"
     case myLocals = "My Locals"
+    case radio = "Radio"
     case sports = "Sports"
     case news = "News"
     case movies = "Movies"
