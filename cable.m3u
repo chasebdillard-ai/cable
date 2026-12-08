@@ -4,7 +4,7 @@ https://amg00353-lionsgatestudios-amg00353c2-vizio-us-801.playouts.now.amagi.tv/
 #EXTINF:-1 tvg-id="ionplus" tvg-chno="2" channel-number="2" tvg-name="ION Plus" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ionplus.png" group-title="Drama",ION Plus
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionplus-tablo/playlist.m3u8
 #EXTINF:-1 tvg-id="fubosn" tvg-chno="4" channel-number="4" tvg-name="Fubo Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fubosn.png" group-title="Sports",Fubo Sports Network
-https://dnf08l6u6uxnz.cloudfront.net/master.m3u8?cable=1
+https://playout.fubo.tv/plex/3.m3u8
 #EXTINF:-1 tvg-id="ion" tvg-chno="7" channel-number="7" tvg-name="ION" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ion.png" group-title="Drama",ION
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/playlist.m3u8
 #EXTINF:-1 tvg-id="dturbo" tvg-chno="9" channel-number="9" tvg-name="Discovery Turbo TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dturbo.png" group-title="Reality",Discovery Turbo TV
@@ -34,7 +34,7 @@ https://fast-channels.sinclairstoryline.com/COMET/index.m3u8
 #EXTINF:-1 tvg-id="cheddar" tvg-chno="44" channel-number="44" tvg-name="Cheddar News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cheddar.png" group-title="News",Cheddar News
 https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8
 #EXTINF:-1 tvg-id="scrippssports" tvg-chno="45" channel-number="45" tvg-name="Scripps Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/scrippssports.png" group-title="Sports",Scripps Sports Network
-https://live-manifest.production-public.tubi.io/live/001d9604-4483-4da4-9504-dc20fa2cd168/playlist.m3u8
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-yjfh9u7nzg0ag.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=US400221W2
 #EXTINF:-1 tvg-id="yahoosn" tvg-chno="52" channel-number="52" tvg-name="Yahoo Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yahoosn.png" group-title="Sports",Yahoo Sports Network
 https://yahoo2.global.transmit.live/hls/69a863caaa36ac3aa54feb97/6400703931112/us-east-1/6415665815001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0Ijoid3ZldjF1LmVncmVzcy5zenkzeHgiLCJhY2NvdW50X2lkIjoiNjQxNTY2NTgxNTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1NjY1ODE1MDAxIl0sImp0aSI6IjY0MDA3MDM5MzExMTIifQ.oY3SuThpiX4yRIwuddRZhRIuBFiER4WY-8wSN8QwS9s/playlist-hls-dvr.m3u8
 #EXTINF:-1 tvg-id="lxhome" tvg-chno="53" channel-number="53" tvg-name="NBC LX Home" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lxhome.png" group-title="Reality",NBC LX Home
@@ -84,7 +84,7 @@ https://amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg0079
 #EXTINF:-1 tvg-id="foxsoul" tvg-chno="93" channel-number="93" tvg-name="FOX SOUL" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/foxsoul.png" group-title="Talk Show",FOX SOUL
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-85pva74907whw.m3u8?ads.service_id=USBA300032J7
 #EXTINF:-1 tvg-id="livenow" tvg-chno="94" channel-number="94" tvg-name="LiveNOW from FOX" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/livenow.png" group-title="News",LiveNOW from FOX
-https://fox-foxnewsnow-vizio.amagi.tv/playlist.m3u8
+https://amg00488-foxdigital-livenowbyfox-lgus-y0a81.amagi.tv/playlist/amg00488-foxdigital-livenowbyfox-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="foxsports" tvg-chno="95" channel-number="95" tvg-name="FOX Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/foxsports.png" group-title="Sports",FOX Sports
 https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8
 #EXTINF:-1 tvg-id="robotchicken" tvg-chno="100" channel-number="100" tvg-name="Robot Chicken" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/robotchicken.png" group-title="Comedy",Robot Chicken
@@ -132,7 +132,7 @@ https://amg00497-amg00497c24-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-
 #EXTINF:-1 tvg-id="wthr" tvg-chno="121" channel-number="121" tvg-name="13 WTHR" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wthr.png" group-title="News",13 WTHR
 https://video.tegnaone.com/wthr/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WTHR-Production/live/index.m3u8
 #EXTINF:-1 tvg-id="create" tvg-chno="126" channel-number="126" tvg-name="Create" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/create.png" group-title="Food",Create
-https://create.lls.pbs.org/index.m3u8
+https://2-fss-1.streamhoster.com/pl_122/amlst:201814-2122456/playlist.m3u8
 #EXTINF:-1 tvg-id="nhkworld" tvg-chno="127" channel-number="127" tvg-name="NHK WORLD-JAPAN" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/nhkworld.png" group-title="News",NHK WORLD-JAPAN
 https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8
 #EXTINF:-1 tvg-id="yta" tvg-chno="129" channel-number="129" tvg-name="YTA" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yta.png" group-title="Classic",YTA
@@ -190,7 +190,7 @@ https://2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8
 #EXTINF:-1 tvg-id="univision" tvg-chno="160" channel-number="160" tvg-name="Univision" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/univision.png" group-title="Spanish",Univision
 https://streaming-live-fcdn.api.prd.univisionnow.com/unieast/unieast.isml/hls/unieast.m3u8
 #EXTINF:-1 tvg-id="oanplus" tvg-chno="164" channel-number="164" tvg-name="OAN Plus" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/oanplus.png" group-title="News",OAN Plus
-https://2-fss-2.streamhoster.com/pl_118/206858-4404458-1/playlist.m3u8
+https://a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8
 #EXTINF:-1 tvg-id="telemundocc" tvg-chno="165" channel-number="165" tvg-name="Telemundo (Corpus Christi)" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/telemundocc.png" group-title="Spanish",Telemundo (Corpus Christi)
 https://content.uplynk.com/channel/b6a96ed39d694ae1b738faa98cf7dd3f.m3u8
 #EXTINF:-1 tvg-id="afroland" tvg-chno="167" channel-number="167" tvg-name="AfroLandTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/afroland.png" group-title="Entertainment",AfroLandTV
@@ -224,7 +224,7 @@ https://wurlrainbowmedia.global.transmit.live/hls/68c49d5a192b2a4e99da1da4/v1/am
 #EXTINF:-1 tvg-id="swervesports" tvg-chno="188" channel-number="188" tvg-name="Swerve Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/swervesports.png" group-title="Sports",Swerve Sports
 https://a-cdn.klowdtv.com/live3/swervewomenssports_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="lawandcrime" tvg-chno="189" channel-number="189" tvg-name="Law&Crime" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lawandcrime.png" group-title="True Crime",Law&Crime
-https://cdn.lawandcrime.net/rewind/playlist.m3u8
+https://d7fab335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGF3YW5kQ3JpbWUtMV9ITFM/playlist-absolute_scte_v2.m3u8
 #EXTINF:-1 tvg-id="magellantvnow" tvg-chno="190" channel-number="190" tvg-name="MagellanTV Now" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/magellantvnow.png" group-title="Documentary",MagellanTV Now
 https://amg00376-magellan-amg00376c1-vizio-us-1377.playouts.now.amagi.tv/playlist/amg00376-magellantv-magellantvnowmainus-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="inwild" tvg-chno="191" channel-number="191" tvg-name="INWILD" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/inwild.png" group-title="Nature & Wildlife",INWILD
@@ -510,19 +510,19 @@ https://lotus.stingray.com/manifest/ose-060ads-montreal/samsungtvplus/master.m3u
 #EXTINF:-1 tvg-id="vevopop" tvg-chno="900" channel-number="900" tvg-name="Vevo Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevopop.png" group-title="Music",Vevo Pop
 https://amg00056-amg00056c6-rakuten-uk-3235.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="vevohiphop" tvg-chno="901" channel-number="901" tvg-name="Vevo Hip Hop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevohiphop.png" group-title="Music",Vevo Hip Hop
-https://d3vgs3ro3x6v8a.cloudfront.net/Vevo_Hip_Hop.m3u8
+https://amg00056-vevotv-vevohiphop-vizious-ajd39.amagi.tv/playlist/amg00056-vevotv-vevohiphop-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="vevorb" tvg-chno="902" channel-number="902" tvg-name="Vevo R&B" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevorb.png" group-title="Music",Vevo R&B
-https://d1hf773q57zx9s.cloudfront.net/Vevo_R_B.m3u8
+https://amg00056-vevotv-vevornb-vizious-emf6z.amagi.tv/playlist/amg00056-vevotv-vevornb-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="vevo2k" tvg-chno="903" channel-number="903" tvg-name="Vevo 2K" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo2k.png" group-title="Music",Vevo 2K
-https://d3150hggbcolbo.cloudfront.net/Vevo_2K.m3u8
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-72rwzaeheuc1a.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBB4400015F5
 #EXTINF:-1 tvg-id="vevo90s" tvg-chno="904" channel-number="904" tvg-name="Vevo '90s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo90s.png" group-title="Music",Vevo '90s
-https://d29u7uq3k6xqk0.cloudfront.net/Vevo_90s.m3u8
+https://amg00056-vevotv-vevo90s-vizious-j79s1.amagi.tv/playlist/amg00056-vevotv-vevo90s-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="vevo80s" tvg-chno="905" channel-number="905" tvg-name="Vevo '80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo80s.png" group-title="Music",Vevo '80s
-https://d3svsvgc81yfe1.cloudfront.net/Vevo_80s.m3u8
+https://amg00056-vevotv-vevo80s-vizious-qj27c.amagi.tv/playlist/amg00056-vevotv-vevo80s-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="vevo70s" tvg-chno="906" channel-number="906" tvg-name="Vevo '70s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo70s.png" group-title="Music",Vevo '70s
-https://d341pfs1smb2ef.cloudfront.net/Vevo_70s.m3u8
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-5aw91v530z88f.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBD300011KQ
 #EXTINF:-1 tvg-id="vevoretrorock" tvg-chno="907" channel-number="907" tvg-name="Vevo Retro Rock" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevoretrorock.png" group-title="Music",Vevo Retro Rock
-https://d2hdqrshyzxswl.cloudfront.net/Vevo_Retro_Rock.m3u8
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-92vk0q0k7khp6.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBD3000145P
 #EXTINF:-1 tvg-id="vevolatino" tvg-chno="908" channel-number="908" tvg-name="Vevo Latino" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevolatino.png" group-title="Music",Vevo Latino
 https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="wttg" tvg-chno="1000" channel-number="1000" tvg-name="FOX LOCAL DC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wttg.png" group-title="News",FOX LOCAL DC
