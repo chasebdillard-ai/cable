@@ -154,7 +154,7 @@
         return true;
       }
     }
-    if (/xbox|cloud gaming|game pass|fortnite/.test(q)) {
+    if (/xbox|cloud gaming|game pass|fortnite|gta\s*(6|vi)|grand theft auto\s*(6|vi)|wwe\s*2k26/.test(q)) {
       var xb = findBestChannel("xbox cloud hub");
       if (xb) { if (C.goLive) C.goLive(); C.tune(xb.idx); toast("Opening Xbox Cloud Gaming Hub (Ch. 601)"); return true; }
     }
