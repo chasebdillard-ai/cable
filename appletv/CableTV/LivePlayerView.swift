@@ -496,7 +496,7 @@ struct LivePlayerView: View {
 
     private func startPiP(with ch: Channel) {
         stopPiP()
-        guard let urlStr = ch.hlsURLs.first, let url = URL(string: urlStr) else { return }
+        guard let url = ch.playableStreams.first else { return }
         let av = AVPlayer(url: url)
         av.isMuted = true
         av.play()
