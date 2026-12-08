@@ -731,3 +731,7 @@ https://stream.wqxr.org/wqxr
 https://stream.nightride.fm/chillsynth.mp3
 #EXTINF:-1 tvg-id="radiofip" tvg-chno="725" channel-number="725" tvg-name="FIP Radio France" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiofip.png" group-title="Radio",FIP Radio France
 https://icecast.radiofrance.fr/fip-midfi.mp3
+#EXTINF:-1 tvg-id="radiowzpl" tvg-chno="730" channel-number="730" tvg-name="99.5 WZPL" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowzpl.png" group-title="Radio",99.5 WZPL
+https://playerservices.streamtheworld.com/api/livestream-redirect/WZPLFMAAC.aac
+#EXTINF:-1 tvg-id="radiowjjk" tvg-chno="731" channel-number="731" tvg-name="104.5 WJJK" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowjjk.png" group-title="Radio",104.5 WJJK
+https://playerservices.streamtheworld.com/api/livestream-redirect/WJJKFMAAC.aac
