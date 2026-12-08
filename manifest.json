@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Cable · Free Live TV",
   "short_name": "Cable",
-  "description": "351 free live TV channels, a real program guide, On Demand, and My DVR.",
+  "description": "368 free live TV channels, a real program guide, On Demand, and My DVR.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -29,7 +29,7 @@
     {
       "name": "Program Guide",
       "short_name": "Guide",
-      "description": "Open the 351-channel live program guide",
+      "description": "Open the 368-channel live program guide",
       "url": "./?start=guide",
       "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}]
     },
