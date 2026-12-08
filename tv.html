@@ -157,7 +157,7 @@ th{background:#eef1f6;color:#0b0e17}
         <li>On a computer on the same Wi-Fi, download <a class="btn" href="roku-app/cable-roku.zip">Download cable-roku.zip (v1.1)</a>.</li>
         <li>Open <code>http://&lt;Roku IP address&gt;</code> in a browser, sign in as <b>rokudev</b>, choose <b>Upload</b> &rarr; <code>cable-roku.zip</code> &rarr; <b>Install with zip</b>.</li>
       </ol>
-      <p class="note">Already installed Cable on Roku? Just open it &mdash; it automatically loads all 291 live channels with no reinstall required! For all 368 channels + On Demand inside Cable's web guide, AirPlay 2 from iPhone/iPad/Mac also works on most 4K Roku &amp; TCL Roku TVs.</p>
+      <p class="note">Already installed Cable on Roku? Just open it &mdash; it automatically loads all 308 live channels with no reinstall required! For all 368 channels + On Demand inside Cable's web guide, AirPlay 2 from iPhone/iPad/Mac also works on most 4K Roku &amp; TCL Roku TVs.</p>
     </div></div>
 
     <div class="box" id="playstation"><h2>PlayStation (PS4 &amp; PS5), Plex &amp; Jellyfin <small>Live TV &amp; DVR on Every Device</small></h2><div class="in">
@@ -171,20 +171,31 @@ th{background:#eef1f6;color:#0b0e17}
       <p class="note">PlayStation note: Sony does not include a public web browser on PS5, so Plex is the cleanest way to watch inside PS4/PS5 (or run Cable directly on your <a href="#samsung">Samsung</a>, <a href="#lg">LG</a>, <a href="#googletv">TCL / Google TV</a>, or <a href="#xbox">Xbox</a> for all 368 channels).</p>
     </div></div>
 
-    <div class="box" id="cast"><h2>Apple TV, AirPlay &amp; Chromecast <small>Live TV playlist or screen mirroring</small></h2><div class="in">
-      <p><b>Apple TV &mdash; Native Live TV Guide (308 HLS live channels, Siri Remote):</b></p>
-      <ol>
-        <li>Install an Apple TV Live TV / M3U player from the App Store (such as <b>UHF</b>, <b>IPTVX</b>, <b>iPlayTV</b>, or <b>Channels</b>).</li>
-        <li>Add a new M3U playlist using this URL:<br><code>https://chasebdillard-ai.github.io/cable/cable.m3u</code></li>
-        <li>If your app asks for a separate XMLTV guide URL (most detect it automatically), enter:<br><code>https://chasebdillard-ai.github.io/cable/epg.xml</code></li>
-      </ol>
-      <p class="note">Includes all 308 live HLS networks (local news, diginets, sports, FAST channels, and Stingray music) with channel numbers, logos, and guide data. YouTube-scheduled channels and On Demand require AirPlay below.</p>
+    <div class="box" id="cast"><h2>Apple TV, AirPlay 2 &amp; Google Cast <small>Native tvOS App &middot; Built-In AirPlay &amp; Cast &middot; Zero IPTV Apps</small></h2><div class="in">
+      <p><b>Option 1 &mdash; Native Cable App for Apple TV (tvOS 16+, 308 Live HLS Channels):</b></p>
       <ul>
-        <li><b>Apple TV via AirPlay (all 368 channels + On Demand):</b> from an <b>iPhone or iPad</b>, open Control Center &rarr; <b>Screen Mirroring</b> &rarr; your Apple TV (or an AirPlay&nbsp;2 TV &mdash; Samsung, LG, Vizio, Roku). From a <b>Mac</b>: Control Center &rarr; Screen Mirroring.</li>
-        <li><b>Chromecast with Google TV / Google TV Streamer</b>: install the app (see <a href="#googletv">Google TV</a>) &mdash; best option.</li>
-        <li><b>Older Chromecast</b> (no remote): in <b>Chrome</b> on a computer, &#8942; &rarr; <b>Cast&hellip;</b> &rarr; <b>Cast tab</b>; from Android, Quick Settings &rarr; <b>Cast / Screen cast</b>.</li>
+        <li><span class="ok">Real SwiftUI + AVPlayer Apple TV app:</span> full Cable Program Guide, Home category shelves (including Vevo 900s), Siri Search, Favorites, Closed Captions, and automatic multi-URL HLS failover &mdash; <b>zero IPTV apps required</b>.</li>
+        <li><span class="ok">Siri Remote + Cable Phone Remote built in:</span> swipe <b>&#9650;&#9660;</b> (or press <b>CH +/&minus;</b>) to flip channels, swipe <b>&#9664;</b> for the Mini-Guide drawer, or pair your phone via QR / 6-char code.</li>
+        <li><a class="btn" href="appletv/cable-appletv.zip">Download Cable for Apple TV (cable-appletv.zip)</a></li>
       </ul>
-      <p class="note">Mirroring sends the whole phone screen, so keep the phone awake and on the Cable page.</p>
+      <ol>
+        <li>On Apple TV, open <b>Settings &rarr; Remotes and Devices &rarr; Remote App and Devices</b>.</li>
+        <li>On a Mac with free <b>Xcode 15/16</b>, open <b>Window &rarr; Devices and Simulators</b> to pair your Apple TV wirelessly.</li>
+        <li>Unzip <code>cable-appletv.zip</code>, open <code>CableTV.xcodeproj</code>, select your Apple ID under <b>Signing &amp; Capabilities</b>, pick your Apple TV, and press <b>Run (&#8984;R)</b> (or archive to <b>TestFlight</b> to share with family).</li>
+      </ol>
+      <p><b>Option 2 &mdash; Native AirPlay 2 Direct Streaming (Built Into Cable &mdash; No TV App Needed):</b></p>
+      <ul>
+        <li>Open Cable in <b>Safari</b> on an <b>iPhone, iPad, or Mac</b>, tune to any of Cable's <b>308 live HLS channels</b>, and tap the built-in <b>AirPlay</b> button right inside Cable's player bar.</li>
+        <li>Beams the raw 1080p HLS stream straight to <b>Apple TV</b> and <b>AirPlay 2 TVs</b> (Samsung, LG, Vizio, Sony, Roku) &mdash; you can even lock your phone screen while it keeps playing!</li>
+        <li>For YouTube-scheduled channels &amp; On Demand, use Control Center &rarr; <b>Screen Mirroring</b>.</li>
+      </ul>
+      <p><b>Option 3 &mdash; Native Google Cast (Built Into Cable &mdash; Chromecast, Vizio SmartCast, Nest Hub, Google TV):</b></p>
+      <ul>
+        <li>Open Cable in <b>Chrome or Edge</b> (computer or Android) and tap the built-in <b>Cast</b> button on the player bar to stream any of Cable's <b>308 live HLS channels</b> natively to any <b>Chromecast, Vizio SmartCast TV, Google Nest Hub, or Cast-enabled TV</b>.</li>
+        <li>Your phone/laptop automatically switches into a live <b>Cast Remote</b> (CH +/-, Guide, Mute, CC, Disconnect) and stays in sync as you flip channels!</li>
+        <li>Want a custom Cable-branded Cast receiver screen? Register <code>https://chasebdillard-ai.github.io/cable/cast/receiver.html</code> in the Google Cast SDK Console and pass <code>?castapp=YOUR_ID</code>.</li>
+      </ul>
+      <p class="note">For Chromecast with Google TV / Google TV Streamer, you can also install the standalone Android TV app (see <a href="#googletv">Google TV</a>) for all 368 channels + On Demand.</p>
     </div></div>
 
     <div class="box" id="desktop"><h2>Windows, Mac &amp; Chromebook Desktop App <small>Standalone App + Quick Shortcuts</small></h2><div class="in">
@@ -197,14 +208,14 @@ th{background:#eef1f6;color:#0b0e17}
       <p class="note">Works on <b>Steam Deck, ROG Ally &amp; Legion Go</b> too &mdash; built-in controller navigation works automatically!</p>
     </div></div>
 
-    <div class="box" id="vr"><h2>Meta Quest &amp; Apple Vision Pro <small>Giant Spatial Cinema &middot; All 351 Channels</small></h2><div class="in">
+    <div class="box" id="vr"><h2>Meta Quest &amp; Apple Vision Pro <small>Giant Spatial Cinema &middot; All 368 Channels</small></h2><div class="in">
       <ul>
         <li><b>Meta Quest (Quest 2, Quest 3, Quest 3S &amp; Quest Pro):</b> Open the built-in <b>Meta Quest Browser</b> &rarr; go to <code>chasebdillard-ai.github.io/cable</code> &rarr; tap <b>Press OK to start</b> &rarr; resize the browser panel into a giant curved theater screen (or toggle full-screen Cinema mode). Supports Quest Touch pointer, hand tracking, and paired Bluetooth controllers &mdash; <b>all 368 channels + On Demand</b> play natively.</li>
-        <li><b>Apple Vision Pro (visionOS):</b> Open <b>Safari</b> &rarr; go to <code>chasebdillard-ai.github.io/cable</code> &rarr; pinch <b>Press OK to start</b> and place the floating Cable screen anywhere in your room (all 368 channels + On Demand). For a native visionOS Live TV Guide (308 HLS channels), you can also load <code>cable.m3u</code> + <code>epg.xml</code> into <b>UHF</b> on Vision Pro.</li>
+        <li><b>Apple Vision Pro (visionOS):</b> Open <b>Safari</b> &rarr; go to <code>chasebdillard-ai.github.io/cable</code> &rarr; pinch <b>Press OK to start</b> and place the floating Cable screen anywhere in your room (all 368 channels + On Demand).</li>
       </ul>
     </div></div>
 
-    <div class="box" id="tesla"><h2>Tesla &amp; In-Car Screens <small>Parked &amp; Supercharging &middot; All 351 Channels</small></h2><div class="in">
+    <div class="box" id="tesla"><h2>Tesla &amp; In-Car Screens <small>Parked &amp; Supercharging &middot; All 368 Channels</small></h2><div class="in">
       <ol>
         <li>While parked, open your Tesla's built-in <b>Browser</b> app and go to <code>chasebdillard-ai.github.io/cable</code> (bookmark it for quick access at Superchargers).</li>
         <li><b>Full-screen Theater Mode tip:</b> Open the <b>YouTube</b> app in Tesla Theater (or a fullscreen shortcut site such as <i>FullScreenTesla</i>), navigate to <code>chasebdillard-ai.github.io/cable</code>, and tap <b>Press OK to start</b> to watch all 368 channels edge-to-edge on the center display!</li>

@@ -1,0 +1,26 @@
+name: CableTV
+options:
+  bundleIdPrefix: com.chasebdillard
+  deploymentTarget:
+    tvOS: "16.0"
+  xcodeVersion: "15.0"
+
+targets:
+  CableTV:
+    type: application
+    platform: tvOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: CableTV
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chasebdillard.cabletv
+        PRODUCT_NAME: CableTV
+        INFOPLIST_FILE: CableTV/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "3"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic

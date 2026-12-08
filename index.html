@@ -84,7 +84,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="apple-touch-startup-image" href="splash/launch-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<link rel="stylesheet" href="app.css?v=ee7050d5">
+<link rel="stylesheet" href="app.css?v=cfd8ebbd">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -112,12 +112,14 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
  <symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M10.6 4h2.8v6.6H20v2.8h-6.6V20h-2.8v-6.6H4v-2.8h6.6z"/></symbol>
  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5C6.5 5 3 12 3 12s3.5 7 9 7 9-7 9-7-3.5-7-9-7zm0 3.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></symbol>
+ <symbol id="i-airplay" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14.5 7.5 20.5h9z"/></symbol>
+ <symbol id="i-cast" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12a9 9 0 0 1 9 9M2 16a5 5 0 0 1 5 5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="3" cy="20" r="1.4"/></symbol>
 </svg>
 <div id="tv" data-mode="boot">
   <!-- the one picture: placed into the active screen's preview slot (Home hero, Guide, On Demand) or full screen -->
   <div id="screen" class="screen">
     <div id="ytwrap"><div class="ytp on" id="yp0"><div id="yt0"></div></div><div class="ytp" id="yp1"><div id="yt1"></div></div></div>
-    <video id="hls" playsinline webkit-playsinline preload="auto" hidden></video>
+    <video id="hls" playsinline webkit-playsinline x-webkit-airplay="allow" preload="auto" hidden></video>
     <iframe id="web" hidden title="Live channel" allow="autoplay; geolocation; fullscreen; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div id="ovslate" hidden><div class="sl-in"><img alt=""><div class="sl-p">PREMIERES IN</div><div class="sl-t"></div><div class="sl-lb"></div></div></div><div id="cover" hidden><div class="cv-in"><div class="cv-num"></div><div class="cv-logo"></div><div class="cv-txt">Tuning&hellip;</div></div></div>
     <div id="tunefx" hidden></div>
@@ -131,6 +133,25 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <div id="lnr" aria-hidden="true" hidden><i></i><b>LATE-NIGHT REPLAY</b></div>
     <div id="tap" aria-hidden="true"></div>
     <button id="unmute" type="button" hidden>Tap for sound</button>
+    <button id="castpill" type="button" hidden aria-label="Cast or AirPlay"><svg><use href="#i-cast"/></svg><span>Cast</span></button>
+    <div id="castbar" hidden role="region" aria-label="Casting to TV">
+      <div class="cb-card">
+        <div class="cb-top"><svg class="cb-ic"><use href="#i-cast"/></svg><span class="cb-dev">Casting to TV</span></div>
+        <div class="cb-info">
+          <img class="cb-logo" alt="" hidden>
+          <div class="cb-tx"><div class="cb-ch"></div><div class="cb-ttl"></div></div>
+        </div>
+        <div class="cb-note" hidden>YouTube channel &mdash; pick any of Cable&rsquo;s 308 live HLS channels to cast directly, or use Chrome &rarr; Cast Tab.</div>
+        <div class="cb-btns">
+          <button type="button" data-cb="down">CH &#9660;</button>
+          <button type="button" data-cb="up">CH &#9650;</button>
+          <button type="button" data-cb="guide">Guide</button>
+          <button type="button" data-cb="mute">Mute</button>
+          <button type="button" data-cb="cc">CC</button>
+          <button type="button" data-cb="stop" class="stop">Disconnect</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- top / bottom navigation -->
@@ -179,7 +200,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
       <div class="bn-bar"><i></i></div>
       <div class="bn-next"></div>
     </div>
-    <div class="bn-act"><button type="button" class="bbtn rec" data-b="rec" aria-label="Record"><svg><use href="#i-rec"/></svg><span>Rec</span></button><button type="button" class="bbtn" data-b="cc" aria-label="Closed captions">CC</button></div>
+    <div class="bn-act"><button type="button" class="bbtn cast" data-cast="1" hidden aria-label="Cast or AirPlay"><svg><use href="#i-cast"/></svg><span>Cast</span></button><button type="button" class="bbtn rec" data-b="rec" aria-label="Record"><svg><use href="#i-rec"/></svg><span>Rec</span></button><button type="button" class="bbtn" data-b="cc" aria-label="Closed captions">CC</button></div>
   </div>
   <div id="numentry" hidden></div>
   <div id="toast" hidden></div>
@@ -292,6 +313,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 </div>
 <script src="app.js?v=61b69e4d" defer></script>
 <script src="gamepad.js?v=b29169bc" defer></script>
+<script src="cast.js?v=d8140533" defer></script>
 <script src="rlink.js?v=0dca2f68" defer></script>
 <script src="remote-tv.js?v=f8c49766" defer></script>
 <script src="tvlogin.js?v=a71b6150" defer></script>
@@ -300,6 +322,6 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="promo-me.js?v=1" defer></script>
 <script src="promo-ssm.js?v=b1800ca6" defer></script>
 <script src="aaa-bug.js?v=f9b03baa" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=5b932ef2").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=48030cd0").catch(function () {}); });</script>
 </body>
 </html>

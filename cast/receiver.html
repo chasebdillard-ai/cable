@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cable · Cast Receiver</title>
+<style>
+  :root {
+    --bg: #070a12;
+    --panel: rgba(11, 16, 29, 0.88);
+    --accent: #ffcc00;
+    --red: #ff2d55;
+    --text: #ffffff;
+    --muted: #b6c4e6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  cast-media-player {
+    --background-color: #070a12;
+    --splash-image: url('../og.png');
+    --splash-size: cover;
+    --theme-hue: 222;
+    --progress-color: #ffcc00;
+    --logo-image: url('../cable-logo-w.svg');
+    --logo-repeat: no-repeat;
+    width: 100vw; height: 100vh; display: block;
+  }
+  #idle {
+    position: fixed; inset: 0; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 35%, #162347 0%, #070a12 72%);
+    text-align: center; padding: 6vh 8vw; transition: opacity 0.4s ease;
+  }
+  #idle.hide { opacity: 0; pointer-events: none; }
+  #idle img { width: min(360px, 36vw); height: auto; margin-bottom: 24px; filter: drop-shadow(0 12px 32px rgba(0,0,0,.5)); }
+  #idle h1 { font-size: clamp(22px, 2.4vw, 38px); font-weight: 800; letter-spacing: 0.04em; margin-bottom: 10px; }
+  #idle p { font-size: clamp(16px, 1.5vw, 24px); color: var(--muted); }
+  #banner {
+    position: fixed; left: 4vw; right: 4vw; bottom: 5vh; z-index: 10;
+    display: flex; align-items: center; gap: 22px;
+    padding: 20px 28px; border-radius: 18px;
+    background: var(--panel); border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    backdrop-filter: blur(18px);
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+  #banner.show { opacity: 1; transform: translateY(0); }
+  #bn-logo {
+    width: 96px; height: 64px; border-radius: 12px;
+    background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center;
+    flex: none; overflow: hidden; padding: 8px;
+  }
+  #bn-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  #bn-meta { flex: 1; min-width: 0; }
+  #bn-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  #bn-live {
+    background: var(--red); color: #fff; font-size: 13px; font-weight: 800;
+    letter-spacing: 0.08em; padding: 3px 9px; border-radius: 6px;
+  }
+  #bn-ch { color: var(--accent); font-size: 20px; font-weight: 800; letter-spacing: 0.02em; }
+  #bn-title { font-size: clamp(22px, 2.2vw, 34px); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #bn-sub { font-size: clamp(15px, 1.3vw, 20px); color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #bn-brand { flex: none; width: 100px; opacity: 0.85; }
+  #bug {
+    position: fixed; right: 3.5vw; bottom: 4vh; z-index: 6;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px; border-radius: 10px;
+    background: rgba(7, 10, 18, 0.55); border: 1px solid rgba(255,255,255,0.12);
+    opacity: 0; transition: opacity 0.35s ease; pointer-events: none;
+  }
+  #bug.show { opacity: 0.86; }
+  #bug img { height: 28px; width: auto; max-width: 84px; object-fit: contain; }
+  #bug span { font-size: 16px; font-weight: 800; color: rgba(255,255,255,0.9); }
+</style>
+<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+</head>
+<body>
+<cast-media-player></cast-media-player>
+
+<div id="idle">
+  <img src="../cable-logo-w.svg" alt="Cable">
+  <h1>Ready to Cast Live TV</h1>
+  <p>Pick any live channel on your phone or computer to start watching.</p>
+</div>
+
+<div id="banner" aria-live="polite">
+  <div id="bn-logo"><img id="bn-img" alt=""></div>
+  <div id="bn-meta">
+    <div id="bn-top">
+      <span id="bn-live">LIVE</span>
+      <span id="bn-ch"></span>
+    </div>
+    <div id="bn-title"></div>
+    <div id="bn-sub"></div>
+  </div>
+  <img id="bn-brand" src="../cable-logo-w.svg" alt="Cable">
+</div>
+
+<div id="bug" aria-hidden="true">
+  <img id="bug-img" alt="">
+  <span id="bug-num"></span>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "urn:x-cast:com.chasebdillard.cable";
+  var idleEl = document.getElementById("idle");
+  var bannerEl = document.getElementById("banner");
+  var bnImg = document.getElementById("bn-img");
+  var bnCh = document.getElementById("bn-ch");
+  var bnTitle = document.getElementById("bn-title");
+  var bnSub = document.getElementById("bn-sub");
+  var bugEl = document.getElementById("bug");
+  var bugImg = document.getElementById("bug-img");
+  var bugNum = document.getElementById("bug-num");
+  var bannerTimer = null;
+  var currentCh = null;
+  var fallbackIdx = 0;
+
+  function showBanner(info, ms) {
+    if (!info) return;
+    bnCh.textContent = (info.n ? "CH " + info.n + " · " : "") + (info.name || "Cable");
+    bnTitle.textContent = info.title || info.name || "Live TV";
+    bnSub.textContent = info.sub || "";
+    if (info.logo) {
+      bnImg.src = info.logo;
+      bnImg.style.display = "block";
+      bugImg.src = info.logo;
+      bugImg.style.display = "block";
+    } else {
+      bnImg.style.display = "none";
+      bugImg.style.display = "none";
+    }
+    bugNum.textContent = info.n ? String(info.n) : "";
+    bannerEl.classList.add("show");
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function () {
+      bannerEl.classList.remove("show");
+    }, ms || 6500);
+  }
+
+  function setPlayingUI(active) {
+    idleEl.classList.toggle("hide", !!active);
+    bugEl.classList.toggle("show", !!active && !!currentCh);
+  }
+
+  if (!window.cast || !window.cast.framework) return;
+
+  var ctx = cast.framework.CastReceiverContext.getInstance();
+  var pm = ctx.getPlayerManager();
+
+  function tuneUrls(ch, idx) {
+    if (!ch || !ch.hls || !ch.hls.length) return;
+    currentCh = ch;
+    fallbackIdx = idx || 0;
+    var url = ch.hls[fallbackIdx];
+    var mediaInfo = new cast.framework.messages.MediaInformation();
+    mediaInfo.contentId = url;
+    mediaInfo.contentUrl = url;
+    mediaInfo.contentType = "application/x-mpegurl";
+    mediaInfo.streamType = cast.framework.messages.StreamType.LIVE;
+    mediaInfo.hlsSegmentFormat = cast.framework.messages.HlsSegmentFormat.TS;
+    var meta = new cast.framework.messages.GenericMediaMetadata();
+    meta.title = ch.title || ch.name || "Cable Live TV";
+    meta.subtitle = (ch.n ? "CH " + ch.n + " · " : "") + (ch.name || "");
+    if (ch.logo) meta.images = [new cast.framework.messages.Image(ch.logo)];
+    mediaInfo.metadata = meta;
+    mediaInfo.customData = { cable: ch };
+
+    var req = new cast.framework.messages.LoadRequestData();
+    req.media = mediaInfo;
+    req.autoplay = true;
+    showBanner(ch, 7000);
+    setPlayingUI(true);
+    pm.load(req);
+  }
+
+  // Intercept standard LOAD requests so Cable metadata + HLS headers always configure cleanly
+  pm.setMessageInterceptor(cast.framework.messages.MessageType.LOAD, function (loadRequestData) {
+    if (loadRequestData && loadRequestData.media) {
+      var m = loadRequestData.media;
+      if (!m.contentType || /mpegurl|m3u8/i.test(m.contentId || m.contentUrl || "")) {
+        m.contentType = "application/x-mpegurl";
+        m.streamType = cast.framework.messages.StreamType.LIVE;
+      }
+      var cd = (m.customData && m.customData.cable) || null;
+      if (cd) {
+        currentCh = cd;
+        fallbackIdx = 0;
+        showBanner(cd, 7000);
+      } else if (m.metadata) {
+        currentCh = {
+          name: m.metadata.subtitle || "Cable",
+          title: m.metadata.title || "Live TV",
+          logo: m.metadata.images && m.metadata.images[0] ? m.metadata.images[0].url : ""
+        };
+        showBanner(currentCh, 6500);
+      }
+      setPlayingUI(true);
+    }
+    return loadRequestData;
+  });
+
+  // Auto-failover across backup HLS URLs if primary stream fails
+  pm.addEventListener(cast.framework.events.EventType.ERROR, function () {
+    if (currentCh && currentCh.hls && fallbackIdx + 1 < currentCh.hls.length) {
+      tuneUrls(currentCh, fallbackIdx + 1);
+    }
+  });
+
+  pm.addEventListener(cast.framework.events.EventType.PLAYER_LOAD_COMPLETE, function () {
+    setPlayingUI(true);
+  });
+
+  pm.addEventListener(cast.framework.events.EventType.MEDIA_FINISHED, function () {
+    setPlayingUI(false);
+  });
+
+  // Custom Cable channel control messages (TUNE, BANNER, CC)
+  ctx.addCustomMessageListener(NS, function (ev) {
+    var d = ev && ev.data;
+    if (!d || typeof d !== "object") return;
+    if (d.type === "TUNE" && d.ch) {
+      tuneUrls(d.ch, 0);
+    } else if (d.type === "BANNER" && d.ch) {
+      currentCh = Object.assign({}, currentCh || {}, d.ch);
+      showBanner(currentCh, 6000);
+    } else if (d.type === "CC") {
+      try {
+        var tm = pm.getTextTracksManager();
+        var tracks = tm.getTracks() || [];
+        if (d.on && tracks.length) tm.setActiveByIds([tracks[0].trackId]);
+        else tm.setActiveByIds([]);
+      } catch (e) {}
+    }
+  });
+
+  var playbackConfig = new cast.framework.PlaybackConfig();
+  playbackConfig.autoResumeDuration = 5;
+  var opts = new cast.framework.CastReceiverOptions();
+  opts.playbackConfig = playbackConfig;
+  opts.customNamespaces = {};
+  opts.customNamespaces[NS] = cast.framework.system.MessageType.JSON;
+  opts.disableIdleTimeout = false;
+  opts.maxInactivity = 3600;
+  ctx.start(opts);
+})();
+</script>
+</body>
+</html>

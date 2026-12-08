@@ -1,0 +1,294 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4E8F1B539D1DAD68962FC169 /* CableService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CFA495B75FB88DC4F0490A /* CableService.swift */; };
+		0B82E98D2BD05E82F11DB74D /* CableTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C67A392830E74FBC48AD2B12 /* CableTVApp.swift */; };
+		8553886A20CB21B7011445AE /* ChannelLogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3883660F3500C5BB9FE4677B /* ChannelLogoView.swift */; };
+		C846742837F33F52D5063B60 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20B1C6152B2BEE1AF9734708 /* ContentView.swift */; };
+		F0255853442F4A8D9719ED14 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09259542373BAEB85B9EFE6 /* FavoritesView.swift */; };
+		0FF44600DE83F0DE5D2AA4CA /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63B3A40140DB6233BE50FEB9 /* GuideView.swift */; };
+		E9410085FCE44F8F833BE838 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0417217142BDEB809F36A1FB /* HomeView.swift */; };
+		19DD67458DBE91B307FC4146 /* LivePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F907E19811870382A80FAB7 /* LivePlayerView.swift */; };
+		37670FBACCA6F997C9EB7743 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5984763F7256C65B655521BC /* Models.swift */; };
+		12FD05409C5799E329087099 /* PhoneRemoteManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 370B4C0859580E56429A32AE /* PhoneRemoteManager.swift */; };
+		2F203FE1CB75046B90C874DF /* PlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F900DB3BB87B8F99A6DEB96B /* PlayerManager.swift */; };
+		02ED704FED385C248775F2DF /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F7B683684DA806BD3BD95D6 /* SearchView.swift */; };
+		5DD56538A74B9585B1BEEE7F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04F3B3CC9BBC8E00B73E5DF9 /* SettingsView.swift */; };
+		4014589FBB249B3FC1C6E823 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C5C525AE41A4CAB5A4A8FE65 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		E6CFA495B75FB88DC4F0490A /* CableService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CableService.swift; sourceTree = "<group>"; };
+		C67A392830E74FBC48AD2B12 /* CableTVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CableTVApp.swift; sourceTree = "<group>"; };
+		3883660F3500C5BB9FE4677B /* ChannelLogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelLogoView.swift; sourceTree = "<group>"; };
+		20B1C6152B2BEE1AF9734708 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A09259542373BAEB85B9EFE6 /* FavoritesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesView.swift; sourceTree = "<group>"; };
+		63B3A40140DB6233BE50FEB9 /* GuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideView.swift; sourceTree = "<group>"; };
+		0417217142BDEB809F36A1FB /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		4F907E19811870382A80FAB7 /* LivePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePlayerView.swift; sourceTree = "<group>"; };
+		5984763F7256C65B655521BC /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		370B4C0859580E56429A32AE /* PhoneRemoteManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneRemoteManager.swift; sourceTree = "<group>"; };
+		F900DB3BB87B8F99A6DEB96B /* PlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerManager.swift; sourceTree = "<group>"; };
+		4F7B683684DA806BD3BD95D6 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		04F3B3CC9BBC8E00B73E5DF9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		C5C525AE41A4CAB5A4A8FE65 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D276949948C2D25E0F789398 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A7BBB03A90ED8C062E7D5E13 /* CableTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CableTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4419F32D015240BF990678E9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		381D67119624237D01AFFF76 = {
+			isa = PBXGroup;
+			children = (
+				ED6125D4F1BB7ED2582F2567 /* CableTV */,
+				0FDE9BAE8D2E0DDE067F2581 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		ED6125D4F1BB7ED2582F2567 /* CableTV */ = {
+			isa = PBXGroup;
+			children = (
+				E6CFA495B75FB88DC4F0490A /* CableService.swift */,
+				C67A392830E74FBC48AD2B12 /* CableTVApp.swift */,
+				3883660F3500C5BB9FE4677B /* ChannelLogoView.swift */,
+				20B1C6152B2BEE1AF9734708 /* ContentView.swift */,
+				A09259542373BAEB85B9EFE6 /* FavoritesView.swift */,
+				63B3A40140DB6233BE50FEB9 /* GuideView.swift */,
+				0417217142BDEB809F36A1FB /* HomeView.swift */,
+				4F907E19811870382A80FAB7 /* LivePlayerView.swift */,
+				5984763F7256C65B655521BC /* Models.swift */,
+				370B4C0859580E56429A32AE /* PhoneRemoteManager.swift */,
+				F900DB3BB87B8F99A6DEB96B /* PlayerManager.swift */,
+				4F7B683684DA806BD3BD95D6 /* SearchView.swift */,
+				04F3B3CC9BBC8E00B73E5DF9 /* SettingsView.swift */,
+				C5C525AE41A4CAB5A4A8FE65 /* Assets.xcassets */,
+				D276949948C2D25E0F789398 /* Info.plist */,
+			);
+			path = CableTV;
+			sourceTree = "<group>";
+		};
+		0FDE9BAE8D2E0DDE067F2581 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A7BBB03A90ED8C062E7D5E13 /* CableTV.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3F348FA0E6E3A12DD0B6C7BF /* CableTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 865B9ECC50CAA81659B851D7 /* Build configuration list for PBXNativeTarget "CableTV" */;
+			buildPhases = (
+				7EF977935B67CA4A462C34BA /* Sources */,
+				4419F32D015240BF990678E9 /* Frameworks */,
+				40084F0C77DB47848C2908F0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CableTV;
+			productName = CableTV;
+			productReference = A7BBB03A90ED8C062E7D5E13 /* CableTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C8CDED1378F6FB04E995EFE5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					3F348FA0E6E3A12DD0B6C7BF = {
+						CreatedOnToolsVersion = 15.4;
+					};
+				};
+			};
+			buildConfigurationList = 53F50E7F6A111999DDF16E50 /* Build configuration list for PBXProject "CableTV" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 381D67119624237D01AFFF76;
+			productRefGroup = 0FDE9BAE8D2E0DDE067F2581 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3F348FA0E6E3A12DD0B6C7BF /* CableTV */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		40084F0C77DB47848C2908F0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4014589FBB249B3FC1C6E823 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7EF977935B67CA4A462C34BA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E8F1B539D1DAD68962FC169 /* CableService.swift in Sources */,
+				0B82E98D2BD05E82F11DB74D /* CableTVApp.swift in Sources */,
+				8553886A20CB21B7011445AE /* ChannelLogoView.swift in Sources */,
+				C846742837F33F52D5063B60 /* ContentView.swift in Sources */,
+				F0255853442F4A8D9719ED14 /* FavoritesView.swift in Sources */,
+				0FF44600DE83F0DE5D2AA4CA /* GuideView.swift in Sources */,
+				E9410085FCE44F8F833BE838 /* HomeView.swift in Sources */,
+				19DD67458DBE91B307FC4146 /* LivePlayerView.swift in Sources */,
+				37670FBACCA6F997C9EB7743 /* Models.swift in Sources */,
+				12FD05409C5799E329087099 /* PhoneRemoteManager.swift in Sources */,
+				2F203FE1CB75046B90C874DF /* PlayerManager.swift in Sources */,
+				02ED704FED385C248775F2DF /* SearchView.swift in Sources */,
+				5DD56538A74B9585B1BEEE7F /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		FC9EDBE1BC96111846D41A25 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = appletvos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TVOS_DEPLOYMENT_TARGET = 16.0;
+			};
+			name = Debug;
+		};
+		76D24309729EF39D65262745 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = appletvos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TVOS_DEPLOYMENT_TARGET = 16.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		977602B7CF8FB8E7D1E3657F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CableTV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chasebdillard.cabletv;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 16.0;
+			};
+			name = Debug;
+		};
+		C3FEC7F7E29D97DDDCEB15AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CableTV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.chasebdillard.cabletv;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = appletvos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 16.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		53F50E7F6A111999DDF16E50 /* Build configuration list for PBXProject "CableTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC9EDBE1BC96111846D41A25 /* Debug */,
+				76D24309729EF39D65262745 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		865B9ECC50CAA81659B851D7 /* Build configuration list for PBXNativeTarget "CableTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				977602B7CF8FB8E7D1E3657F /* Debug */,
+				C3FEC7F7E29D97DDDCEB15AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C8CDED1378F6FB04E995EFE5 /* Project object */;
+}
