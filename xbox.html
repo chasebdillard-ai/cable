@@ -113,7 +113,9 @@ html,body{
   position:relative;cursor:pointer;border-radius:16px;overflow:hidden;
   background:linear-gradient(180deg,var(--card2),var(--card));
   border:2px solid rgba(255,255,255,.12);color:#fff;text-align:left;
-  display:flex;flex-direction:column;transition:transform .16s,border-color .16s,box-shadow .16s;
+  display:flex;flex-direction:column;contain:layout paint;
+  transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .14s,box-shadow .16s;
+  will-change:transform;
 }
 .gcard:hover,.gcard.foc,.gcard:focus-visible{
   transform:translateY(-4px) scale(1.015);border-color:#22c55e;outline:none;
@@ -123,7 +125,7 @@ html,body{
   position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
   background:linear-gradient(135deg,#0f2d19,#091410);
 }
-.art img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .28s ease}
+.art img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
 .gcard:hover .art img,.gcard.foc .art img{transform:scale(1.06)}
 .art-fb{
   position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;
@@ -335,7 +337,7 @@ html,body{
       badge: "GAME PASS · SHOOTER",
       sub: "Master Chief campaign & arena multiplayer with Forge custom games",
       url: "https://www.xbox.com/en-us/play/games/halo-infinite/9np1p1wfs0lb",
-      img: "",
+      img: "https://store-images.s-microsoft.com/image/apps.50670.13727851868390641.c9cc5f66-aff8-406c-af6b-440838730be0.d205e025-5444-4eb1-ae46-571ae6895928?h=420&format=jpg",
       bg: "linear-gradient(135deg,#14532d,#0f766e)"
     },
     {
@@ -371,7 +373,7 @@ html,body{
       badge: "GAME PASS · ADVENTURE",
       sub: "Cinematic globe-trotting first-person adventure mystery",
       url: "https://www.xbox.com/en-us/play/games/indiana-jones-and-the-great-circle/9n8fq28z6qx3",
-      img: "",
+      img: "https://store-images.s-microsoft.com/image/apps.22318.14050533476382116.9ce9be62-6690-4c40-8e76-7e5af2a256fb.4c40db28-b452-4915-9214-9c3e5fc44ddd?h=420&format=jpg",
       bg: "linear-gradient(135deg,#78350f,#451a03)"
     },
     {
@@ -380,7 +382,7 @@ html,body{
       badge: "GAME PASS · SCI-FI RPG",
       sub: "Bethesda's epic space exploration RPG across 1,000+ planets",
       url: "https://www.xbox.com/en-us/play/games/starfield/9ncjsxwztp88",
-      img: "",
+      img: "https://store-images.s-microsoft.com/image/apps.52870.13567343664224659.1eb6fdf9-8a0b-4344-a135-ab17dfa3c609.20ed1644-2c01-4d5a-b636-3d54ac941a1f?h=420&format=jpg",
       bg: "linear-gradient(135deg,#1e1b4b,#312e81)"
     },
     {
@@ -398,7 +400,7 @@ html,body{
       badge: "GAME PASS · FAMILY",
       sub: "Unite the Overworld & battle piglins in action strategy co-op",
       url: "https://www.xbox.com/en-us/play/games/minecraft-legends/9nf0d13rpx5l",
-      img: "",
+      img: "https://store-images.s-microsoft.com/image/apps.26225.13695729085627777.1297136a-f273-41f1-947f-59044c848c55.07479fe1-8468-4bf5-a8f8-729747cd93e3?h=420&format=jpg",
       bg: "linear-gradient(135deg,#15803d,#0284c7)"
     },
     {
@@ -463,6 +465,7 @@ html,body{
       return;
     }
     if (focIdx >= list.length) focIdx = 0;
+    var frag = document.createDocumentFragment();
     list.forEach(function (g, idx) {
       var btn = document.createElement("button");
       btn.type = "button";
@@ -472,7 +475,7 @@ html,body{
       btn.innerHTML =
         '<div class="art" style="background:' + g.bg + '">' +
           '<div class="art-fb">' + initials + '</div>' +
-          (g.img ? '<img src="' + g.img + '" alt="' + g.title + '" loading="lazy" onerror="this.remove()">' : '') +
+          (g.img ? '<img src="' + g.img + '" alt="' + g.title + '" loading="lazy" decoding="async" onerror="this.remove()">' : '') +
           '<span class="tag' + (g.free ? ' free' : '') + '">' + g.badge + '</span>' +
         '</div>' +
         '<div class="body">' +
@@ -485,8 +488,9 @@ html,body{
         updateFocus();
         launchGame(g.title, g.url);
       };
-      gridEl.appendChild(btn);
+      frag.appendChild(btn);
     });
+    gridEl.appendChild(frag);
   }
 
   function updateFocus() {
@@ -578,30 +582,62 @@ html,body{
     }
   });
 
-  // Live Gamepad / Xbox Controller Detector + Tester + Navigation
+  // Zero-idle-CPU Gamepad Detector + Tester + Navigation (only runs 60fps loop when a pad is connected or tester is open!)
   var padPill = document.getElementById("pad-pill");
   var padTxt = document.getElementById("pad-txt");
   var padModal = document.getElementById("pad-modal");
   var pmName = document.getElementById("pm-name");
   var stkL = document.getElementById("stk-l"), stkR = document.getElementById("stk-r");
-  var lastMove = 0, lastA = false;
+  var lastMove = 0, lastA = false, rafId = 0;
 
-  padPill.onclick = function () { padModal.classList.add("on"); };
-  document.getElementById("pm-close").onclick = function () { padModal.classList.remove("on"); };
-  padModal.addEventListener("click", function (ev) { if (ev.target === padModal) padModal.classList.remove("on"); });
+  function activePad() {
+    var pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    for (var i = 0; i < pads.length; i++) { if (pads[i] && pads[i].connected) return pads[i]; }
+    return null;
+  }
+
+  function startPadLoop() {
+    if (!rafId) rafId = requestAnimationFrame(pollPad);
+  }
+  function stopPadLoop() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+  }
+
+  padPill.onclick = function () { padModal.classList.add("on"); startPadLoop(); };
+  document.getElementById("pm-close").onclick = function () {
+    padModal.classList.remove("on");
+    if (!activePad()) stopPadLoop();
+  };
+  padModal.addEventListener("click", function (ev) {
+    if (ev.target === padModal) {
+      padModal.classList.remove("on");
+      if (!activePad()) stopPadLoop();
+    }
+  });
+
+  window.addEventListener("gamepadconnected", function () { startPadLoop(); });
+  window.addEventListener("gamepaddisconnected", function () {
+    if (!activePad()) {
+      padPill.classList.remove("ok");
+      padTxt.textContent = "No Controller Yet · Test";
+      if (!padModal.classList.contains("on")) stopPadLoop();
+    }
+  });
+
+  // Lightweight 1.5s fallback check for browsers that wake gamepads only after first button press
+  setInterval(function () {
+    if (!rafId && activePad()) startPadLoop();
+  }, 1500);
 
   function pollPad() {
-    var pads = navigator.getGamepads ? navigator.getGamepads() : [];
-    var gp = null;
-    for (var i = 0; i < pads.length; i++) { if (pads[i] && pads[i].connected) { gp = pads[i]; break; } }
-
+    rafId = 0;
+    var gp = activePad();
     if (gp) {
       var shortName = gp.id.replace(/\s*\([^)]*\)/g, "").trim().slice(0, 26) || "Controller";
       padPill.classList.add("ok");
       padTxt.textContent = shortName + " Connected · Test";
       pmName.textContent = "Connected: " + gp.id;
 
-      // Update Tester modal buttons & sticks
       if (padModal.classList.contains("on")) {
         padModal.querySelectorAll(".pm-b").forEach(function (el) {
           var bi = parseInt(el.dataset.b, 10);
@@ -612,10 +648,9 @@ html,body{
         stkL.style.left = (37 + lx * 28) + "px"; stkL.style.top = (37 + ly * 28) + "px";
         stkR.style.left = (37 + rx * 28) + "px"; stkR.style.top = (37 + ry * 28) + "px";
       } else {
-        // Direct Xbox controller browsing inside Ch. 601!
         var now = Date.now();
         var cols = Math.max(1, Math.floor(gridEl.clientWidth / 244));
-        if (now - lastMove > 190) {
+        if (now - lastMove > 180) {
           var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
           if ((gp.buttons[15] && gp.buttons[15].pressed) || ax > 0.55) { moveFocus(1); lastMove = now; }
           else if ((gp.buttons[14] && gp.buttons[14].pressed) || ax < -0.55) { moveFocus(-1); lastMove = now; }
@@ -629,15 +664,16 @@ html,body{
         }
         lastA = aDown;
       }
+      rafId = requestAnimationFrame(pollPad);
     } else {
       padPill.classList.remove("ok");
       padTxt.textContent = "No Controller Yet · Test";
+      if (padModal.classList.contains("on")) rafId = requestAnimationFrame(pollPad);
     }
-    requestAnimationFrame(pollPad);
   }
 
   render();
-  requestAnimationFrame(pollPad);
+  if (activePad()) startPadLoop();
 })();
 </script>
 </body>
