@@ -61,7 +61,7 @@ th{background:#eef1f6;color:#0b0e17}
     <a href="./">&#9664; Watch TV</a><a href="#firetv">Fire TV</a><a href="#googletv">Google TV / Android TV</a><a href="#android">Android Phone &amp; Tablet</a><a href="#ios">iPhone &amp; iPad</a><a href="#roku">Roku</a><a href="#smarttv">Smart TV Browsers</a><a href="#cast">Apple TV &amp; Casting</a><a href="#remote">Remote Buttons</a><a href="#phoneremote">Phone Remote</a>
   </div>
   <div class="hero">
-    <div><h1>Get <b>Cable</b> on every screen in the house</h1><p>257 live channels, the program guide, ON DEMAND and My DVR &mdash; free, on your TV, phone and tablet. Same channels, same guide, everywhere.</p></div>
+    <div><h1>Get <b>Cable</b> on every screen in the house</h1><p>351 live channels, the program guide, ON DEMAND and My DVR &mdash; free, on your TV, phone and tablet. Same channels, same guide, everywhere.</p></div>
     <div class="codebox"><small>Fire TV &amp; Google TV &middot; Downloader code</small><div class="code">4793854</div><div class="alt">or type <b>aftv.news/4793854</b></div></div>
   </div>
   <div class="main">
@@ -72,7 +72,7 @@ th{background:#eef1f6;color:#0b0e17}
       <a class="tile" href="#ios">iPhone &amp; iPad<span>Add to Home Screen from Safari</span></a>
       <a class="tile" href="#roku">Roku<span>Live channels play on Roku</span></a>
       <a class="tile" href="#smarttv">Samsung &amp; LG TVs<span>Built-in web browser</span></a>
-      <a class="tile" href="#cast">Apple TV &amp; casting<span>AirPlay, Chromecast, screen mirroring</span></a>
+      <a class="tile" href="#cast">Apple TV &amp; casting<span>Live TV playlist (M3U + Guide) or AirPlay</span></a>
       <a class="tile" href="#remote">Remote buttons<span>Guide, Info, Record, CC, My DVR</span></a>
       <a class="tile" href="#phoneremote">Phone remote<span>Your phone as the remote: D-pad, numbers, channel list</span></a>
     </div>
@@ -145,9 +145,16 @@ th{background:#eef1f6;color:#0b0e17}
       <p class="note">Built-in TV browsers are slower than the apps and some older models can't play the YouTube-based channels; on those, use a Fire TV / Google TV stick or casting.</p>
     </div></div>
 
-    <div class="box" id="cast"><h2>Apple TV, AirPlay &amp; Chromecast <small>Put a phone or computer on the TV</small></h2><div class="in">
+    <div class="box" id="cast"><h2>Apple TV, AirPlay &amp; Chromecast <small>Live TV playlist or screen mirroring</small></h2><div class="in">
+      <p><b>Apple TV &mdash; Native Live TV Guide (291 HLS live channels, Siri Remote):</b></p>
+      <ol>
+        <li>Install an Apple TV Live TV / M3U player from the App Store (such as <b>UHF</b>, <b>IPTVX</b>, <b>iPlayTV</b>, or <b>Channels</b>).</li>
+        <li>Add a new M3U playlist using this URL:<br><code>https://chasebdillard-ai.github.io/cable/cable.m3u</code></li>
+        <li>If your app asks for a separate XMLTV guide URL (most detect it automatically), enter:<br><code>https://chasebdillard-ai.github.io/cable/epg.xml</code></li>
+      </ol>
+      <p class="note">Includes all 291 live HLS networks (local news, diginets, sports, FAST channels, and Stingray music) with channel numbers, logos, and guide data. YouTube-scheduled channels and On Demand require AirPlay below.</p>
       <ul>
-        <li><b>Apple TV</b> has no web browser and Cable isn't in the App Store, so there's no Apple TV app. From an <b>iPhone or iPad</b>: open Control Center &rarr; <b>Screen Mirroring</b> &rarr; your Apple TV (or an AirPlay&nbsp;2 TV &mdash; Samsung, LG, Vizio, Roku). From a <b>Mac</b>: Control Center &rarr; Screen Mirroring.</li>
+        <li><b>Apple TV via AirPlay (all 351 channels + On Demand):</b> from an <b>iPhone or iPad</b>, open Control Center &rarr; <b>Screen Mirroring</b> &rarr; your Apple TV (or an AirPlay&nbsp;2 TV &mdash; Samsung, LG, Vizio, Roku). From a <b>Mac</b>: Control Center &rarr; Screen Mirroring.</li>
         <li><b>Chromecast with Google TV / Google TV Streamer</b>: install the app (see <a href="#googletv">Google TV</a>) &mdash; best option.</li>
         <li><b>Older Chromecast</b> (no remote): in <b>Chrome</b> on a computer, &#8942; &rarr; <b>Cast&hellip;</b> &rarr; <b>Cast tab</b>; from Android, Quick Settings &rarr; <b>Cast / Screen cast</b>.</li>
         <li><b>Xbox</b>: the <b>Microsoft Edge</b> app opens the website like a smart TV browser.</li>
