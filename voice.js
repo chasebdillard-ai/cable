@@ -124,6 +124,15 @@
     if (!q || !C) return false;
 
     // 1. Themes
+    if (/(70s|seventies|woodgrain|wood|console tv)/.test(q)) {
+      if (W.CABLE_THEME && W.CABLE_THEME.set) { W.CABLE_THEME.set("wood70s"); toast("Switched to 1970s Woodgrain CRT"); return true; }
+    }
+    if (/(cyberpunk|2099|holo)/.test(q)) {
+      if (W.CABLE_THEME && W.CABLE_THEME.set) { W.CABLE_THEME.set("cyber2099"); toast("Switched to Cyberpunk 2099"); return true; }
+    }
+    if (/(hotel|hospitality|motel|1998)/.test(q)) {
+      if (W.CABLE_THEME && W.CABLE_THEME.set) { W.CABLE_THEME.set("hotel98"); toast("Switched to 1998 Hotel TV Mode"); return true; }
+    }
     if (/(80s|eighties)/.test(q) && /(theme|retro|look|mode|style|switch)/.test(q)) {
       if (W.CABLE_THEME && W.CABLE_THEME.set) { W.CABLE_THEME.set("retro80s"); toast("Switched to Retro '80s theme"); return true; }
     }
@@ -137,7 +146,18 @@
       if (W.CABLE_THEME && W.CABLE_THEME.set) { W.CABLE_THEME.set("modern"); toast("Switched to Modern theme"); return true; }
     }
 
-    // 2. Special Features (Ambilight, Bg Audio, PiP, Ticker, Local Smart Dial)
+    // 2. Special Features (Ambilight, Bg Audio, PiP, Mixer, Arcade, Ticker, Local Smart Dial)
+    if (/mixer|simulcast|radio overlay|radio mix/.test(q)) {
+      if (W.CableMixer) {
+        if (/stop|off|close/.test(q)) W.CableMixer.stop();
+        else W.CableMixer.open();
+        return true;
+      }
+    }
+    if (/arcade|play game|games|trivia|snake|blackjack|pong/.test(q)) {
+      var arc = findBestChannel("cable arcade");
+      if (arc) { if (C.goLive) C.goLive(); C.tune(arc.idx); toast("Opening Cable Arcade (Ch. 600)"); return true; }
+    }
     if (/ambilight|ambient|backlight|glow/.test(q)) {
       if (W.CableAmbilight) {
         if (/\boff\b|disable|stop/.test(q)) W.CableAmbilight.set(false);

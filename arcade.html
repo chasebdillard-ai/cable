@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cable Arcade — Ch. 600 Interactive Games</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:radial-gradient(ellipse 90% 70% at 50% 0%,#1c1142 0%,#090a18 58%,#04050c 100%);
+  color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  user-select:none;-webkit-user-select:none;
+}
+#app{display:flex;flex-direction:column;width:100%;height:100%}
+.hd{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 156px 10px 20px;background:rgba(10,12,26,.92);
+  border-bottom:2px solid rgba(255,42,133,.55);
+  box-shadow:0 6px 24px rgba(0,0,0,.55);flex:0 0 auto;
+}
+@media (max-width:860px){.hd{padding:10px 16px}}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{
+  padding:5px 11px;border-radius:8px;font-weight:900;font-size:12px;letter-spacing:.1em;
+  background:linear-gradient(135deg,#ff2a85,#8b5cf6);color:#fff;
+  box-shadow:0 0 18px rgba(255,42,133,.45);
+}
+.hd h1{font-size:clamp(15px,2.5vw,22px);font-weight:900;letter-spacing:.03em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tab{
+  cursor:pointer;padding:7px 13px;border-radius:999px;font:700 12px/1 Inter,sans-serif;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#d7e2ff;
+  transition:all .15s;
+}
+.tab:hover{background:rgba(255,255,255,.16);color:#fff}
+.tab.on{background:#ff2a85;border-color:#ff8ec0;color:#fff;box-shadow:0 0 18px rgba(255,42,133,.5)}
+.sfx{background:rgba(0,240,255,.12);border-color:rgba(0,240,255,.4);color:#8ff8ff}
+
+.stage{
+  flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+  padding:14px 18px 48px;position:relative;overflow:auto;
+}
+.view{display:none;width:100%;height:100%;max-width:1040px;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.view.on{display:flex}
+
+/* HUB LOBBY */
+.hub-grid{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:14px;width:100%;max-width:960px;
+}
+.gcard{
+  flex:1 1 255px;max-width:305px;
+  cursor:pointer;text-align:left;padding:18px 16px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(24,28,54,.92),rgba(12,14,30,.96));
+  border:1.5px solid rgba(255,255,255,.14);color:#fff;
+  display:flex;flex-direction:column;gap:8px;transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+.gcard:hover,.gcard:focus-visible{
+  transform:translateY(-4px);border-color:#00f0ff;outline:none;
+  box-shadow:0 16px 40px rgba(0,240,255,.22);
+}
+.gcard .ico{font-size:34px;line-height:1}
+.gcard b{font-size:17px;font-weight:800}
+.gcard span{font-size:12.5px;color:#a8b5d6;line-height:1.35}
+.gcard .hi{margin-top:auto;font-size:11px;font-weight:800;color:#facc15;letter-spacing:.06em;text-transform:uppercase}
+
+/* CANVAS GAMES */
+.hud{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  width:min(680px,96vw);padding:8px 14px;border-radius:12px;
+  background:rgba(14,18,36,.88);border:1px solid rgba(255,255,255,.14);font-size:13px;font-weight:800;
+}
+.hud b{color:#00f0ff}
+.hud .gold{color:#facc15}
+canvas.gc{
+  background:#050712;border:2px solid rgba(0,240,255,.55);border-radius:14px;
+  box-shadow:0 16px 46px rgba(0,0,0,.65),0 0 32px rgba(0,240,255,.18);
+  max-width:96vw;max-height:56vh;width:auto;height:auto;touch-action:none;
+}
+.btn{
+  cursor:pointer;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.24);
+  background:linear-gradient(180deg,#ff2a85,#c41463);color:#fff;font:800 13px/1 Inter,sans-serif;
+}
+.btn.sec{background:rgba(255,255,255,.1)}
+.btn:hover{filter:brightness(1.12)}
+.dpad{display:none;gap:8px;align-items:center;justify-content:center;margin-top:4px}
+.dpad button{
+  width:52px;height:44px;border-radius:10px;border:1px solid rgba(0,240,255,.45);
+  background:rgba(16,24,52,.9);color:#fff;font:900 18px/1 Inter,sans-serif;cursor:pointer;
+}
+@media (pointer:coarse),(max-width:760px){.dpad{display:flex}}
+
+/* TRIVIA */
+.triv-box{
+  width:min(760px,96vw);padding:22px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(20,26,56,.95),rgba(10,13,30,.98));
+  border:1.5px solid rgba(250,204,21,.45);box-shadow:0 20px 60px rgba(0,0,0,.65);
+}
+.triv-cat{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#facc15}
+.triv-q{font-size:clamp(17px,2.7vw,24px);font-weight:800;line-height:1.3;margin:10px 0 16px}
+.triv-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){.triv-opts{grid-template-columns:1fr}}
+.triv-opt{
+  cursor:pointer;padding:13px 16px;border-radius:12px;text-align:left;
+  background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);
+  color:#fff;font:700 14px/1.25 Inter,sans-serif;transition:all .15s;
+}
+.triv-opt:hover{border-color:#00f0ff;background:rgba(0,240,255,.14)}
+.triv-opt.ok{background:#15803d;border-color:#4ade80}
+.triv-opt.bad{background:#b91c1c;border-color:#f87171}
+.triv-opt:disabled{opacity:.35;cursor:default}
+
+/* BLACKJACK */
+.bj-table{
+  width:min(740px,96vw);padding:20px;border-radius:20px;
+  background:radial-gradient(ellipse at 50% 35%,#0f5132 0%,#083320 65%,#041c12 100%);
+  border:3px solid #d4a938;box-shadow:0 22px 60px rgba(0,0,0,.7);
+  display:flex;flex-direction:column;gap:14px;align-items:center;
+}
+.bj-hand{display:flex;gap:10px;min-height:86px;align-items:center;justify-content:center;flex-wrap:wrap}
+.card{
+  width:62px;height:86px;border-radius:9px;background:#fff;color:#111;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-weight:900;font-size:21px;box-shadow:0 6px 18px rgba(0,0,0,.45);border:2px solid #e2e8f0;
+}
+.card.red{color:#dc2626}
+.card.back{background:repeating-linear-gradient(45deg,#1d4ed8 0 6px,#1e3a8a 6px 12px);color:#fff;border-color:#93c5fd}
+.bj-lbl{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#fde68a}
+.bj-msg{font-size:17px;font-weight:900;color:#facc15;min-height:24px}
+.bj-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hd">
+    <div class="brand">
+      <span class="badge">CH 600</span>
+      <h1>CABLE ARCADE</h1>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-v="hub">All Games</button>
+      <button class="tab" data-v="trivia">Trivia</button>
+      <button class="tab" data-v="snake">Neon Snake</button>
+      <button class="tab" data-v="bricks">Brick Breaker</button>
+      <button class="tab" data-v="pong">Neon Pong</button>
+      <button class="tab" data-v="bj">Blackjack</button>
+      <button class="tab sfx" id="btn-sfx">SFX: ON</button>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <!-- HUB -->
+    <section class="view on" id="v-hub">
+      <div style="text-align:center;margin-bottom:4px">
+        <div style="font-size:clamp(22px,3.6vw,34px);font-weight:900;letter-spacing:-.01em">Interactive Cable Box Games</div>
+        <div style="font-size:13.5px;color:#a8b5d6;margin-top:4px">Play with Keyboard, TV Remote, Touch, or Xbox/PlayStation Controller · Tip: Open PiP to watch Live TV while playing!</div>
+      </div>
+      <div class="hub-grid">
+        <button class="gcard" data-go="trivia"><div class="ico">🎬</div><b>Cable Trivia Showdown</b><span>80s, 90s &amp; 2000s TV, Movies, Wrestling, Sports &amp; Music trivia with 50/50 lifeline &amp; streak bonuses.</span><div class="hi" id="hi-trivia">BEST: 0</div></button>
+        <button class="gcard" data-go="snake"><div class="ico">🐍</div><b>Neon Snake</b><span>Classic glowing cable-box snake. Arrow keys, WASD, D-pad, or swipe to collect power orbs.</span><div class="hi" id="hi-snake">BEST: 0</div></button>
+        <button class="gcard" data-go="bricks"><div class="ico">🧱</div><b>Brick Breaker</b><span>Smash neon synthwave brick walls with smooth mouse, touch, or arrow-key paddle control.</span><div class="hi" id="hi-bricks">BEST: 0</div></button>
+        <button class="gcard" data-go="pong"><div class="ico">🏓</div><b>Neon Pong</b><span>Fast-paced glowing arena Pong vs. Smart AI or 2-Player Local (W/S vs ▲/▼).</span><div class="hi" id="hi-pong">WINS: 0</div></button>
+        <button class="gcard" data-go="bj"><div class="ico">🃏</div><b>Cable Blackjack</b><span>Classic Dish-style casino felt table. Hit, Stand, Double Down &amp; grow your chip bankroll.</span><div class="hi" id="hi-bj">CHIPS: $1,000</div></button>
+      </div>
+    </section>
+
+    <!-- TRIVIA -->
+    <section class="view" id="v-trivia">
+      <div class="hud">
+        <span>SCORE: <b id="tr-sc">0</b></span>
+        <span>STREAK: <b class="gold" id="tr-st">0🔥</b></span>
+        <span>BEST: <b class="gold" id="tr-hi">0</b></span>
+        <button class="btn sec" id="tr-50">50/50 Lifeline</button>
+      </div>
+      <div class="triv-box">
+        <div class="triv-cat" id="tr-cat">CATEGORY</div>
+        <div class="triv-q" id="tr-q">Loading question…</div>
+        <div class="triv-opts" id="tr-opts"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+          <span id="tr-fb" style="font-weight:800;font-size:14px;color:#fde047"></span>
+          <button class="btn" id="tr-next" hidden>Next Question ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SNAKE -->
+    <section class="view" id="v-snake">
+      <div class="hud">
+        <span>SCORE: <b id="sn-sc">0</b></span>
+        <span>BEST: <b class="gold" id="sn-hi">0</b></span>
+        <button class="btn" id="sn-rst">Restart</button>
+      </div>
+      <canvas class="gc" id="cv-snake" width="520" height="380"></canvas>
+      <div class="dpad">
+        <button data-dir="L">◀</button>
+        <button data-dir="U">▲</button>
+        <button data-dir="D">▼</button>
+        <button data-dir="R">▶</button>
+      </div>
+    </section>
+
+    <!-- BRICK BREAKER -->
+    <section class="view" id="v-bricks">
+      <div class="hud">
+        <span>SCORE: <b id="br-sc">0</b></span>
+        <span>LIVES: <b id="br-lv">3</b></span>
+        <span>BEST: <b class="gold" id="br-hi">0</b></span>
+        <button class="btn" id="br-rst">Restart</button>
+      </div>
+      <canvas class="gc" id="cv-bricks" width="600" height="400"></canvas>
+      <div style="font-size:12px;color:#9eb0d6">Move paddle with Mouse, Touch drag, or ◀ ▶ Arrow keys</div>
+    </section>
+
+    <!-- PONG -->
+    <section class="view" id="v-pong">
+      <div class="hud">
+        <span>YOU: <b id="pg-p1">0</b></span>
+        <span>CPU/P2: <b class="gold" id="pg-p2">0</b></span>
+        <button class="btn sec" id="pg-mode">Mode: 1P vs AI</button>
+        <button class="btn" id="pg-rst">Reset</button>
+      </div>
+      <canvas class="gc" id="cv-pong" width="620" height="380"></canvas>
+      <div style="font-size:12px;color:#9eb0d6">1P: Mouse / Touch / W-S / ▲-▼ · 2P: W/S (Left) vs ▲/▼ (Right)</div>
+    </section>
+
+    <!-- BLACKJACK -->
+    <section class="view" id="v-bj">
+      <div class="hud">
+        <span>BANKROLL: <b class="gold" id="bj-bank">$1,000</b></span>
+        <span>BET: <b id="bj-bet">$50</b></span>
+        <button class="btn sec" id="bj-refill" hidden>Reload $1,000</button>
+      </div>
+      <div class="bj-table">
+        <div class="bj-lbl" id="bj-dlbl">DEALER</div>
+        <div class="bj-hand" id="bj-dhand"></div>
+        <div class="bj-msg" id="bj-msg">Place your bet &amp; tap Deal!</div>
+        <div class="bj-hand" id="bj-phand"></div>
+        <div class="bj-lbl" id="bj-plbl">PLAYER</div>
+        <div class="bj-acts">
+          <button class="btn" id="bj-deal">Deal ($50)</button>
+          <button class="btn sec" id="bj-hit" hidden>Hit</button>
+          <button class="btn" id="bj-stand" hidden>Stand</button>
+          <button class="btn sec" id="bj-dbl" hidden>Double</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var sfxOn = true;
+  var audioCtx = null;
+  function beep(freq, dur, type, vol) {
+    if (!sfxOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || "square";
+      o.frequency.value = freq;
+      g.gain.value = vol || 0.06;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur || 0.09));
+      o.stop(audioCtx.currentTime + (dur || 0.09));
+    } catch (e) {}
+  }
+
+  function lsGet(k, def) { try { var v = localStorage.getItem("cable_arc_" + k); return v !== null ? Number(v) : def; } catch (e) { return def; } }
+  function lsSet(k, v) { try { localStorage.setItem("cable_arc_" + k, String(v)); } catch (e) {} }
+
+  var curView = "hub";
+  function refreshHub() {
+    document.getElementById("hi-trivia").textContent = "BEST: " + lsGet("trivia", 0);
+    document.getElementById("hi-snake").textContent = "BEST: " + lsGet("snake", 0);
+    document.getElementById("hi-bricks").textContent = "BEST: " + lsGet("bricks", 0);
+    document.getElementById("hi-pong").textContent = "WINS: " + lsGet("pong", 0);
+    document.getElementById("hi-bj").textContent = "CHIPS: $" + lsGet("bj", 1000).toLocaleString();
+  }
+
+  function go(v) {
+    curView = v;
+    document.querySelectorAll(".view").forEach(function (el) { el.classList.toggle("on", el.id === "v-" + v); });
+    document.querySelectorAll("#tabs .tab[data-v]").forEach(function (el) { el.classList.toggle("on", el.dataset.v === v); });
+    beep(540, 0.06, "triangle", 0.05);
+    refreshHub();
+    if (v === "snake") snakeReset();
+    if (v === "bricks") bricksReset();
+    if (v === "pong") pongReset();
+    if (v === "trivia" && !trivLoaded) loadTriviaQ();
+  }
+  document.querySelectorAll("#tabs .tab[data-v]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.v); }); });
+  document.querySelectorAll(".gcard[data-go]").forEach(function (b) { b.addEventListener("click", function () { go(b.dataset.go); }); });
+  document.getElementById("btn-sfx").addEventListener("click", function () {
+    sfxOn = !sfxOn;
+    this.textContent = "SFX: " + (sfxOn ? "ON" : "OFF");
+  });
+
+  // ==================== 1. CABLE TRIVIA SHOWDOWN ====================
+  var QS = [
+    ["90s TV", "What coffeehouse did the cast of 'Friends' hang out in?", ["Central Perk", "Monk's Cafe", "Luke's Diner", "The Peach Pit"], 0],
+    ["90s Cable", "What iconic scrolling channel helped 90s viewers see what was on TV?", ["TV Guide / Prevue Channel", "MTV2", "VH1 Classic", "TechTV"], 0],
+    ["Wrestling", "Which WWE event is famously called 'The Showcase of the Immortals'?", ["SummerSlam", "WrestleMania", "Royal Rumble", "Survivor Series"], 1],
+    ["Movies", "In 'Back to the Future', what speed must the DeLorean reach to time travel?", ["75 MPH", "88 MPH", "100 MPH", "66 MPH"], 1],
+    ["80s Music", "Which artist released the best-selling album 'Thriller' in 1982?", ["Prince", "Michael Jackson", "Madonna", "Bruce Springsteen"], 1],
+    ["Kids TV", "Which street is home to Elmo, Big Bird, and Cookie Monster?", ["Sesame Street", "Electric Avenue", "Maple Street", "Spooner Street"], 0],
+    ["Weather TV", "What classic Weather Channel segment aired every 10 minutes on the 8s?", ["Storm Watch 8", "Local on the 8s", "Radar 8", "Eight-Day Live"], 1],
+    ["Sports", "How many points is a shot made from beyond the arc in the NBA?", ["2", "3", "4", "1"], 1],
+    ["90s Kids", "What phrase do the Mighty Morphin Power Rangers shout to transform?", ["Cowabunga!", "It's Morphin Time!", "Activate Power!", "Go Go Force!"], 1],
+    ["Radio", "Which Seattle 90.3 FM station is famous worldwide for live in-studio indie sessions?", ["KEXP", "WNYC", "WWOZ", "WQXR"], 0],
+    ["Movies", "Who directed 'Jurassic Park', 'Jaws', and 'E.T.'?", ["George Lucas", "Steven Spielberg", "James Cameron", "Ridley Scott"], 1],
+    ["2000s TV", "What paper company did Michael Scott manage in 'The Office'?", ["Wernham Hogg", "Dunder Mifflin", "Vance Paper", "Sabre Co."], 1],
+    ["Wrestling", "Who famously asked 'Can you smell what ___ is cooking?'", ["Stone Cold", "The Rock", "Hulk Hogan", "John Cena"], 1],
+    ["80s TV", "What was the name of the talking black Pontiac Trans Am in 'Knight Rider'?", ["KITT", "KARR", "Bumblebee", "Herbie"], 0],
+    ["Music", "Which network launched in 1981 with 'Video Killed the Radio Star'?", ["VH1", "MTV", "BET", "CMT"], 1],
+    ["Sports", "Which NFL trophy is awarded to the Super Bowl champion?", ["Stanley Cup", "Vince Lombardi Trophy", "Heisman Trophy", "Larry O'Brien"], 1],
+    ["Radio", "Which iconic New Orleans station broadcasts Jazz & Funk at 90.7 FM?", ["WWOZ", "WBGO", "KUTX", "KCRW"], 0],
+    ["90s TV", "In 'Seinfeld', what is Kramer's first name?", ["Jerry", "Cosmo", "Arthur", "Newman"], 1],
+    ["Movies", "What fictional African nation is home to Black Panther?", ["Genosha", "Wakanda", "Latveria", "Sokovia"], 1],
+    ["Motorsports", "Which massive monster truck is famous for its black-and-green skull paint?", ["El Toro Loco", "Grave Digger", "Max-D", "Megalodon"], 1]
+  ];
+  var trivOrder = QS.slice().sort(function () { return Math.random() - 0.5; });
+  var trivIdx = 0, trivScore = 0, trivStreak = 0, trivLoaded = false, used50 = false;
+  function loadTriviaQ() {
+    trivLoaded = true; used50 = false;
+    document.getElementById("tr-50").disabled = false;
+    document.getElementById("tr-next").hidden = true;
+    document.getElementById("tr-fb").textContent = "";
+    if (trivIdx >= trivOrder.length) {
+      trivOrder = QS.slice().sort(function () { return Math.random() - 0.5; });
+      trivIdx = 0;
+    }
+    var q = trivOrder[trivIdx++];
+    document.getElementById("tr-cat").textContent = q[0];
+    document.getElementById("tr-q").textContent = q[1];
+    document.getElementById("tr-hi").textContent = lsGet("trivia", 0);
+    var box = document.getElementById("tr-opts");
+    box.innerHTML = "";
+    q[2].forEach(function (opt, idx) {
+      var b = document.createElement("button");
+      b.className = "triv-opt";
+      b.textContent = String.fromCharCode(65 + idx) + ".  " + opt;
+      b.dataset.i = idx;
+      b.addEventListener("click", function () {
+        var all = box.querySelectorAll("button");
+        all.forEach(function (x) { x.disabled = true; });
+        if (idx === q[3]) {
+          b.classList.add("ok");
+          trivStreak++;
+          trivScore += 100 + Math.min(200, (trivStreak - 1) * 50);
+          if (trivScore > lsGet("trivia", 0)) lsSet("trivia", trivScore);
+          document.getElementById("tr-fb").textContent = "✓ CORRECT! +" + (100 + Math.min(200, (trivStreak - 1) * 50)) + " pts";
+          beep(780, 0.12, "triangle", 0.08);
+        } else {
+          b.classList.add("bad");
+          all[q[3]].classList.add("ok");
+          trivStreak = 0;
+          document.getElementById("tr-fb").textContent = "✗ Correct answer: " + q[2][q[3]];
+          beep(220, 0.18, "sawtooth", 0.07);
+        }
+        document.getElementById("tr-sc").textContent = trivScore;
+        document.getElementById("tr-st").textContent = trivStreak + "🔥";
+        document.getElementById("tr-hi").textContent = lsGet("trivia", 0);
+        document.getElementById("tr-next").hidden = false;
+      });
+      box.appendChild(b);
+    });
+    box._ans = q[3];
+  }
+  document.getElementById("tr-next").addEventListener("click", loadTriviaQ);
+  document.getElementById("tr-50").addEventListener("click", function () {
+    if (used50) return; used50 = true; this.disabled = true;
+    var box = document.getElementById("tr-opts");
+    var wrong = Array.from(box.querySelectorAll("button")).filter(function (b) { return +b.dataset.i !== box._ans; });
+    wrong.sort(function () { return Math.random() - 0.5; }).slice(0, 2).forEach(function (b) { b.disabled = true; });
+    beep(620, 0.08, "sine", 0.06);
+  });
+
+  // ==================== 2. NEON SNAKE ====================
+  var sCv = document.getElementById("cv-snake"), sCtx = sCv.getContext("2d");
+  var S_SZ = 20, S_COLS = sCv.width / S_SZ, S_ROWS = sCv.height / S_SZ;
+  var snake = [], sDir = { x: 1, y: 0 }, sNext = { x: 1, y: 0 }, food = { x: 10, y: 8 }, sScore = 0, sDead = false;
+  function spawnFood() {
+    food = { x: Math.floor(Math.random() * S_COLS), y: Math.floor(Math.random() * S_ROWS) };
+  }
+  function snakeReset() {
+    snake = [{ x: 10, y: 9 }, { x: 9, y: 9 }, { x: 8, y: 9 }];
+    sDir = { x: 1, y: 0 }; sNext = { x: 1, y: 0 }; sScore = 0; sDead = false;
+    spawnFood();
+    document.getElementById("sn-sc").textContent = "0";
+    document.getElementById("sn-hi").textContent = lsGet("snake", 0);
+  }
+  function setSnakeDir(dx, dy) {
+    if (dx === -sDir.x && dy === -sDir.y) return;
+    sNext = { x: dx, y: dy };
+  }
+  document.getElementById("sn-rst").addEventListener("click", snakeReset);
+  document.querySelectorAll("#v-snake .dpad button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = b.dataset.dir;
+      if (d === "L") setSnakeDir(-1, 0);
+      if (d === "R") setSnakeDir(1, 0);
+      if (d === "U") setSnakeDir(0, -1);
+      if (d === "D") setSnakeDir(0, 1);
+    });
+  });
+  setInterval(function () {
+    if (curView !== "snake") return;
+    if (!sDead) {
+      sDir = sNext;
+      var head = { x: (snake[0].x + sDir.x + S_COLS) % S_COLS, y: (snake[0].y + sDir.y + S_ROWS) % S_ROWS };
+      if (snake.some(function (p) { return p.x === head.x && p.y === head.y; })) {
+        sDead = true; beep(170, 0.28, "sawtooth", 0.08);
+      } else {
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          sScore += 10;
+          if (sScore > lsGet("snake", 0)) lsSet("snake", sScore);
+          document.getElementById("sn-sc").textContent = sScore;
+          document.getElementById("sn-hi").textContent = lsGet("snake", 0);
+          spawnFood(); beep(720, 0.08, "triangle", 0.07);
+        } else {
+          snake.pop();
+        }
+      }
+    }
+    sCtx.fillStyle = "#050712"; sCtx.fillRect(0, 0, sCv.width, sCv.height);
+    sCtx.strokeStyle = "rgba(0,240,255,0.06)";
+    for (var x = 0; x < sCv.width; x += S_SZ) { sCtx.beginPath(); sCtx.moveTo(x, 0); sCtx.lineTo(x, sCv.height); sCtx.stroke(); }
+    for (var y = 0; y < sCv.height; y += S_SZ) { sCtx.beginPath(); sCtx.moveTo(0, y); sCtx.lineTo(sCv.width, y); sCtx.stroke(); }
+    sCtx.fillStyle = "#ff2a85"; sCtx.shadowColor = "#ff2a85"; sCtx.shadowBlur = 12;
+    sCtx.beginPath(); sCtx.arc(food.x * S_SZ + S_SZ / 2, food.y * S_SZ + S_SZ / 2, 7, 0, Math.PI * 2); sCtx.fill();
+    sCtx.shadowBlur = 0;
+    snake.forEach(function (seg, i) {
+      sCtx.fillStyle = i === 0 ? "#00f0ff" : "#38bdf8";
+      sCtx.fillRect(seg.x * S_SZ + 2, seg.y * S_SZ + 2, S_SZ - 4, S_SZ - 4);
+    });
+    if (sDead) {
+      sCtx.fillStyle = "rgba(0,0,0,0.65)"; sCtx.fillRect(0, 0, sCv.width, sCv.height);
+      sCtx.fillStyle = "#facc15"; sCtx.font = "900 28px Inter,sans-serif"; sCtx.textAlign = "center";
+      sCtx.fillText("GAME OVER — TAP RESTART", sCv.width / 2, sCv.height / 2);
+    }
+  }, 105);
+
+  // ==================== 3. BRICK BREAKER ====================
+  var bCv = document.getElementById("cv-bricks"), bCtx = bCv.getContext("2d");
+  var padX = 250, padW = 100, bx = 300, by = 320, bvx = 3.6, bvy = -3.8, bricks = [], bScore = 0, bLives = 3, bOver = false;
+  var BR_COLS = ["#ff2a85", "#f97316", "#facc15", "#22c55e", "#00f0ff"];
+  function buildBricks() {
+    bricks = [];
+    for (var r = 0; r < 5; r++) {
+      for (var c = 0; c < 9; c++) {
+        bricks.push({ x: 24 + c * 62, y: 38 + r * 24, w: 54, h: 16, col: BR_COLS[r], alive: true });
+      }
+    }
+  }
+  function bricksReset() {
+    padX = 250; bx = 300; by = 320; bvx = 3.6; bvy = -3.8; bScore = 0; bLives = 3; bOver = false;
+    buildBricks();
+    document.getElementById("br-sc").textContent = "0";
+    document.getElementById("br-lv").textContent = "3";
+    document.getElementById("br-hi").textContent = lsGet("bricks", 0);
+  }
+  document.getElementById("br-rst").addEventListener("click", bricksReset);
+  function moveBrickPad(clientX) {
+    var rect = bCv.getBoundingClientRect();
+    padX = Math.max(0, Math.min(bCv.width - padW, ((clientX - rect.left) / rect.width) * bCv.width - padW / 2));
+  }
+  bCv.addEventListener("pointermove", function (e) { moveBrickPad(e.clientX); });
+
+  // ==================== 4. NEON PONG ====================
+  var pCv = document.getElementById("cv-pong"), pCtx = pCv.getContext("2d");
+  var p1Y = 150, p2Y = 150, pH = 78, px = 310, py = 190, pvx = 4.4, pvy = 2.8, p1S = 0, p2S = 0, pong2P = false;
+  function pongReset() {
+    p1Y = 150; p2Y = 150; px = 310; py = 190; pvx = 4.4; pvy = 2.8; p1S = 0; p2S = 0;
+    document.getElementById("pg-p1").textContent = "0";
+    document.getElementById("pg-p2").textContent = "0";
+  }
+  document.getElementById("pg-rst").addEventListener("click", pongReset);
+  document.getElementById("pg-mode").addEventListener("click", function () {
+    pong2P = !pong2P;
+    this.textContent = "Mode: " + (pong2P ? "2P Local" : "1P vs AI");
+    pongReset();
+  });
+  pCv.addEventListener("pointermove", function (e) {
+    var rect = pCv.getBoundingClientRect();
+    p1Y = Math.max(0, Math.min(pCv.height - pH, ((e.clientY - rect.top) / rect.height) * pCv.height - pH / 2));
+  });
+
+  // Shared 60fps loop for Brick Breaker + Pong + Gamepad polling
+  var keys = {};
+  window.addEventListener("keydown", function (e) {
+    keys[e.key] = true;
+    if (curView === "snake") {
+      if (e.key === "ArrowLeft" || e.key === "a") setSnakeDir(-1, 0);
+      if (e.key === "ArrowRight" || e.key === "d") setSnakeDir(1, 0);
+      if (e.key === "ArrowUp" || e.key === "w") setSnakeDir(0, -1);
+      if (e.key === "ArrowDown" || e.key === "s") setSnakeDir(0, 1);
+    }
+  });
+  window.addEventListener("keyup", function (e) { keys[e.key] = false; });
+
+  function raf() {
+    requestAnimationFrame(raf);
+    if (curView === "bricks") {
+      if (keys.ArrowLeft || keys.a) padX = Math.max(0, padX - 7);
+      if (keys.ArrowRight || keys.d) padX = Math.min(bCv.width - padW, padX + 7);
+      if (!bOver) {
+        bx += bvx; by += bvy;
+        if (bx < 8 || bx > bCv.width - 8) { bvx = -bvx; beep(420, 0.04); }
+        if (by < 8) { bvy = -bvy; beep(420, 0.04); }
+        if (by > bCv.height - 28 && by < bCv.height - 12 && bx >= padX && bx <= padX + padW && bvy > 0) {
+          bvy = -Math.abs(bvy);
+          bvx = ((bx - (padX + padW / 2)) / (padW / 2)) * 5.2;
+          beep(560, 0.05);
+        }
+        if (by > bCv.height + 10) {
+          bLives--; document.getElementById("br-lv").textContent = bLives;
+          beep(180, 0.2, "sawtooth", 0.08);
+          if (bLives <= 0) bOver = true;
+          else { bx = 300; by = 300; bvx = 3.5; bvy = -3.8; }
+        }
+        var rem = 0;
+        bricks.forEach(function (br) {
+          if (!br.alive) return;
+          rem++;
+          if (bx > br.x - 6 && bx < br.x + br.w + 6 && by > br.y - 6 && by < br.y + br.h + 6) {
+            br.alive = false; bvy = -bvy; bScore += 25;
+            if (bScore > lsGet("bricks", 0)) lsSet("bricks", bScore);
+            document.getElementById("br-sc").textContent = bScore;
+            document.getElementById("br-hi").textContent = lsGet("bricks", 0);
+            beep(680, 0.05, "triangle", 0.07);
+          }
+        });
+        if (rem === 0) buildBricks();
+      }
+      bCtx.fillStyle = "#050712"; bCtx.fillRect(0, 0, bCv.width, bCv.height);
+      bricks.forEach(function (br) { if (br.alive) { bCtx.fillStyle = br.col; bCtx.fillRect(br.x, br.y, br.w, br.h); } });
+      bCtx.fillStyle = "#00f0ff"; bCtx.fillRect(padX, bCv.height - 22, padW, 12);
+      bCtx.fillStyle = "#fff"; bCtx.beginPath(); bCtx.arc(bx, by, 7, 0, Math.PI * 2); bCtx.fill();
+      if (bOver) {
+        bCtx.fillStyle = "rgba(0,0,0,.65)"; bCtx.fillRect(0, 0, bCv.width, bCv.height);
+        bCtx.fillStyle = "#facc15"; bCtx.font = "900 28px Inter,sans-serif"; bCtx.textAlign = "center";
+        bCtx.fillText("GAME OVER — TAP RESTART", bCv.width / 2, bCv.height / 2);
+      }
+    } else if (curView === "pong") {
+      if (keys.w || (!pong2P && keys.ArrowUp)) p1Y = Math.max(0, p1Y - 6);
+      if (keys.s || (!pong2P && keys.ArrowDown)) p1Y = Math.min(pCv.height - pH, p1Y + 6);
+      if (pong2P) {
+        if (keys.ArrowUp) p2Y = Math.max(0, p2Y - 6);
+        if (keys.ArrowDown) p2Y = Math.min(pCv.height - pH, p2Y + 6);
+      } else {
+        var target = py - pH / 2;
+        p2Y += Math.max(-4.2, Math.min(4.2, target - p2Y));
+        p2Y = Math.max(0, Math.min(pCv.height - pH, p2Y));
+      }
+      px += pvx; py += pvy;
+      if (py < 8 || py > pCv.height - 8) { pvy = -pvy; beep(420, 0.04); }
+      if (px < 26 && py >= p1Y && py <= p1Y + pH && pvx < 0) { pvx = -pvx * 1.04; pvy += (py - (p1Y + pH / 2)) * 0.08; beep(620, 0.05); }
+      if (px > pCv.width - 26 && py >= p2Y && py <= p2Y + pH && pvx > 0) { pvx = -pvx * 1.04; pvy += (py - (p2Y + pH / 2)) * 0.08; beep(520, 0.05); }
+      if (px < 0) { p2S++; px = 310; py = 190; pvx = 4.4; pvy = (Math.random() - 0.5) * 5; document.getElementById("pg-p2").textContent = p2S; beep(200, 0.16, "sawtooth"); }
+      if (px > pCv.width) {
+        p1S++; px = 310; py = 190; pvx = -4.4; pvy = (Math.random() - 0.5) * 5; document.getElementById("pg-p1").textContent = p1S; beep(840, 0.12, "triangle");
+        if (p1S >= 7) { lsSet("pong", lsGet("pong", 0) + 1); p1S = 0; p2S = 0; document.getElementById("pg-p1").textContent = "0"; document.getElementById("pg-p2").textContent = "0"; }
+      }
+      pCtx.fillStyle = "#050712"; pCtx.fillRect(0, 0, pCv.width, pCv.height);
+      pCtx.setLineDash([8, 8]); pCtx.strokeStyle = "rgba(255,255,255,.18)";
+      pCtx.beginPath(); pCtx.moveTo(pCv.width / 2, 0); pCtx.lineTo(pCv.width / 2, pCv.height); pCtx.stroke(); pCtx.setLineDash([]);
+      pCtx.fillStyle = "#00f0ff"; pCtx.fillRect(14, p1Y, 10, pH);
+      pCtx.fillStyle = "#ff2a85"; pCtx.fillRect(pCv.width - 24, p2Y, 10, pH);
+      pCtx.fillStyle = "#fff"; pCtx.beginPath(); pCtx.arc(px, py, 7, 0, Math.PI * 2); pCtx.fill();
+    }
+  }
+  raf();
+
+  // ==================== 5. CABLE BLACKJACK ====================
+  var bjBank = lsGet("bj", 1000), bjBet = 50, bjDeck = [], bjP = [], bjD = [], bjLive = false;
+  function mkDeck() {
+    var s = ["♠", "♥", "♦", "♣"], r = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"], d = [];
+    s.forEach(function (su) { r.forEach(function (rk) { d.push({ r: rk, s: su }); }); });
+    return d.sort(function () { return Math.random() - 0.5; });
+  }
+  function handVal(h) {
+    var t = 0, a = 0;
+    h.forEach(function (c) {
+      if (c.r === "A") { t += 11; a++; }
+      else if ("KQJ".indexOf(c.r) >= 0) t += 10;
+      else t += Number(c.r);
+    });
+    while (t > 21 && a > 0) { t -= 10; a--; }
+    return t;
+  }
+  function renderBJ(reveal) {
+    document.getElementById("bj-bank").textContent = "$" + bjBank.toLocaleString();
+    document.getElementById("bj-bet").textContent = "$" + bjBet;
+    document.getElementById("bj-refill").hidden = bjBank >= 50 || bjLive;
+    var dh = document.getElementById("bj-dhand"), ph = document.getElementById("bj-phand");
+    dh.innerHTML = bjD.map(function (c, i) {
+      if (!reveal && i === 1) return '<div class="card back">★</div>';
+      return '<div class="card' + (c.s === "♥" || c.s === "♦" ? " red" : "") + '">' + c.r + c.s + '</div>';
+    }).join("");
+    ph.innerHTML = bjP.map(function (c) {
+      return '<div class="card' + (c.s === "♥" || c.s === "♦" ? " red" : "") + '">' + c.r + c.s + '</div>';
+    }).join("");
+    document.getElementById("bj-dlbl").textContent = "DEALER" + (bjD.length ? " (" + (reveal ? handVal(bjD) : "?") + ")" : "");
+    document.getElementById("bj-plbl").textContent = "PLAYER" + (bjP.length ? " (" + handVal(bjP) + ")" : "");
+    document.getElementById("bj-deal").hidden = bjLive;
+    document.getElementById("bj-hit").hidden = !bjLive;
+    document.getElementById("bj-stand").hidden = !bjLive;
+    document.getElementById("bj-dbl").hidden = !bjLive || bjP.length !== 2 || bjBank < bjBet;
+  }
+  function bjFinish(msg, delta) {
+    bjLive = false; bjBank += delta; lsSet("bj", bjBank);
+    document.getElementById("bj-msg").textContent = msg;
+    renderBJ(true);
+    beep(delta > 0 ? 780 : 210, 0.18, delta > 0 ? "triangle" : "sawtooth", 0.08);
+  }
+  document.getElementById("bj-deal").addEventListener("click", function () {
+    if (bjBank < 50) return;
+    bjBet = 50; bjBank -= bjBet; bjDeck = mkDeck();
+    bjP = [bjDeck.pop(), bjDeck.pop()]; bjD = [bjDeck.pop(), bjDeck.pop()];
+    bjLive = true; document.getElementById("bj-msg").textContent = "Hit, Stand, or Double Down!";
+    if (handVal(bjP) === 21) return bjFinish("BLACKJACK! +$" + Math.round(bjBet * 1.5), Math.round(bjBet * 2.5));
+    renderBJ(false); beep(520, 0.06);
+  });
+  document.getElementById("bj-hit").addEventListener("click", function () {
+    if (!bjLive) return;
+    bjP.push(bjDeck.pop()); beep(580, 0.05);
+    if (handVal(bjP) > 21) return bjFinish("BUST! Dealer wins.", 0);
+    renderBJ(false);
+  });
+  document.getElementById("bj-dbl").addEventListener("click", function () {
+    if (!bjLive || bjBank < bjBet) return;
+    bjBank -= bjBet; bjBet *= 2;
+    bjP.push(bjDeck.pop());
+    if (handVal(bjP) > 21) return bjFinish("BUST on Double!", 0);
+    document.getElementById("bj-stand").click();
+  });
+  document.getElementById("bj-stand").addEventListener("click", function () {
+    if (!bjLive) return;
+    while (handVal(bjD) < 17) bjD.push(bjDeck.pop());
+    var pv = handVal(bjP), dv = handVal(bjD);
+    if (dv > 21 || pv > dv) bjFinish("YOU WIN! +$" + bjBet, bjBet * 2);
+    else if (pv === dv) bjFinish("PUSH — Bet Returned", bjBet);
+    else bjFinish("Dealer Wins (" + dv + " vs " + pv + ")", 0);
+  });
+  document.getElementById("bj-refill").addEventListener("click", function () { bjBank = 1000; lsSet("bj", 1000); renderBJ(true); });
+
+  refreshHub(); renderBJ(true);
+})();
+</script>
+</body>
+</html>

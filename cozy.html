@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cozy Ambient Channel — Ch. 599 · Cable</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#05060b;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{
+  position:fixed;left:22px;right:22px;bottom:48px;z-index:10;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 18px;border-radius:18px;
+  background:rgba(8,10,18,.74);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+  transition:opacity .35s ease,transform .35s ease;
+}
+body.clean .hud,body.clean .topbadge{opacity:0;pointer-events:none;transform:translateY(8px)}
+.topbadge{
+  position:fixed;top:20px;left:22px;z-index:10;
+  display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;
+  background:rgba(8,10,18,.68);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  transition:opacity .35s ease;
+}
+.topbadge i{width:8px;height:8px;border-radius:50%;background:#f59e0b;box-shadow:0 0 10px #f59e0b}
+.grp{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.btn{
+  cursor:pointer;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);color:#e6eefc;font:700 12px/1 Inter,sans-serif;transition:all .15s;
+}
+.btn:hover{background:rgba(255,255,255,.18);color:#fff}
+.btn.on{background:#f59e0b;border-color:#fde68a;color:#0a0b10}
+.sl{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#cbd5e1}
+.sl input{width:76px;accent-color:#f59e0b;cursor:pointer}
+select.rad{
+  padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(14,18,32,.92);color:#fff;font:700 12px/1 Inter,sans-serif;cursor:pointer;
+}
+@media (max-width:720px){
+  .hud{left:10px;right:10px;bottom:42px;padding:10px 12px;gap:8px}
+  .sl input{width:54px}
+}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="topbadge"><i></i><span>CH 599 · COZY AMBIENT</span><span id="clock" style="color:#fde68a;margin-left:4px"></span></div>
+
+<div class="hud" id="hud">
+  <div class="grp" id="scenes">
+    <button class="btn on" data-s="fire">🔥 Fireplace</button>
+    <button class="btn" data-s="rain">🌧️ Rainy City</button>
+    <button class="btn" data-s="cabin">🌌 Starry Cabin</button>
+    <button class="btn" data-s="beach">🌊 Night Beach</button>
+  </div>
+  <div class="grp">
+    <label class="sl">🔥 Fire <input type="range" id="v-fire" min="0" max="100" value="55"></label>
+    <label class="sl">🌧️ Rain <input type="range" id="v-rain" min="0" max="100" value="25"></label>
+    <label class="sl">🌊 Waves <input type="range" id="v-wave" min="0" max="100" value="0"></label>
+  </div>
+  <div class="grp">
+    <select class="rad" id="rad-sel" aria-label="Pair Live Radio station">
+      <option value="https://stream.nightride.fm/chillsynth.mp3">♪ Chillsynth FM</option>
+      <option value="https://ais-sa8.cdnstream1.com/3629_128.mp3">♪ WBGO 88.3 Jazz</option>
+      <option value="https://stream.radioparadise.com/mellow-128">♪ Radio Paradise Mellow</option>
+      <option value="https://stream.nightride.fm/nightride.mp3">♪ Nightride FM</option>
+      <option value="https://icecast.radiofrance.fr/fip-midfi.mp3">♪ FIP Radio France</option>
+      <option value="https://kexp-mp3-128.streamguys1.com/kexp128.mp3">♪ KEXP 90.3 FM</option>
+      <option value="https://playerservices.streamtheworld.com/api/livestream-redirect/WZPLFMAAC.aac">♪ 99.5 WZPL</option>
+      <option value="">♪ Ambient Sound Only</option>
+    </select>
+    <button class="btn" id="btn-hide">Hide UI</button>
+  </div>
+</div>
+<audio id="rad" preload="none"></audio>
+
+<script>
+(function () {
+  "use strict";
+  var cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  var W = 1280, H = 720, scene = "fire", t = 0;
+
+  function resize() {
+    W = cv.width = window.innerWidth;
+    H = cv.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Particles
+  var sparks = [], drops = [], stars = [], bokeh = [], shoots = [];
+  for (var i = 0; i < 95; i++) sparks.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.8, vy: 0.002 + Math.random() * 0.006, vx: (Math.random() - 0.5) * 0.002 });
+  for (var j = 0; j < 180; j++) drops.push({ x: Math.random(), y: Math.random(), l: 12 + Math.random() * 24, v: 0.012 + Math.random() * 0.018 });
+  for (var k = 0; k < 160; k++) stars.push({ x: Math.random(), y: Math.random() * 0.65, r: 0.6 + Math.random() * 1.8, p: Math.random() * 6.28 });
+  var bCols = ["#ff2a85", "#00f0ff", "#facc15", "#a855f7", "#fb923c"];
+  for (var b = 0; b < 32; b++) bokeh.push({ x: Math.random(), y: 0.35 + Math.random() * 0.55, r: 14 + Math.random() * 44, col: bCols[b % bCols.length], a: 0.14 + Math.random() * 0.24 });
+
+  function drawFire() {
+    var pulse = 1 + 0.06 * Math.sin(t * 4.3) + 0.04 * Math.cos(t * 7.1);
+    var g = ctx.createRadialGradient(W * 0.5, H * 0.72, 18, W * 0.5, H * 0.58, Math.max(W, H) * 0.74 * pulse);
+    g.addColorStop(0, "#7c2608");
+    g.addColorStop(0.36, "#2c0d05");
+    g.addColorStop(1, "#070304");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // Hearth floor & deep ember bed
+    ctx.fillStyle = "#140805"; ctx.fillRect(0, H * 0.74, W, H * 0.26);
+    var cg = ctx.createRadialGradient(W * 0.5, H * 0.75, 16, W * 0.5, H * 0.75, W * 0.34);
+    cg.addColorStop(0, "rgba(255,150,25,0.92)");
+    cg.addColorStop(0.45, "rgba(220,65,8,0.45)");
+    cg.addColorStop(1, "rgba(255,50,0,0)");
+    ctx.fillStyle = cg; ctx.fillRect(W * 0.12, H * 0.56, W * 0.76, H * 0.32);
+
+    // Organic layered bezier flames (outer crimson -> mid orange -> inner gold)
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (var layer = 0; layer < 3; layer++) {
+      var cnt = layer === 0 ? 11 : (layer === 1 ? 9 : 6);
+      for (var f = 0; f < cnt; f++) {
+        var frac = cnt > 1 ? f / (cnt - 1) : 0.5;
+        var arch = Math.sin(frac * Math.PI);
+        var spread = layer === 0 ? 0.36 : (layer === 1 ? 0.28 : 0.18);
+        var fx = W * (0.5 - spread / 2 + frac * spread) + Math.sin(t * (2.6 + layer) + f * 1.7) * (10 + layer * 4);
+        var baseY = H * 0.76;
+        var fh = H * ((layer === 0 ? 0.24 : layer === 1 ? 0.19 : 0.13) * (0.55 + 0.65 * arch) + 0.045 * Math.sin(t * 5.8 + f * 2.3 + layer));
+        var fw = W * (layer === 0 ? 0.058 : layer === 1 ? 0.044 : 0.03) * (0.7 + 0.4 * arch);
+        var sway = Math.sin(t * 4.4 + f * 1.9 + layer) * fw * 0.65;
+        var fg = ctx.createLinearGradient(fx, baseY - fh, fx, baseY);
+        if (layer === 0) {
+          fg.addColorStop(0, "rgba(255,80,10,0)");
+          fg.addColorStop(0.4, "rgba(235,55,8,0.48)");
+          fg.addColorStop(1, "rgba(255,115,18,0.72)");
+        } else if (layer === 1) {
+          fg.addColorStop(0, "rgba(255,180,30,0)");
+          fg.addColorStop(0.35, "rgba(255,135,20,0.58)");
+          fg.addColorStop(1, "rgba(255,195,55,0.78)");
+        } else {
+          fg.addColorStop(0, "rgba(255,250,180,0)");
+          fg.addColorStop(0.45, "rgba(255,235,120,0.68)");
+          fg.addColorStop(1, "rgba(255,250,210,0.88)");
+        }
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.moveTo(fx - fw, baseY);
+        ctx.bezierCurveTo(fx - fw * 1.15, baseY - fh * 0.38, fx - fw * 0.25 + sway * 0.5, baseY - fh * 0.72, fx + sway, baseY - fh);
+        ctx.bezierCurveTo(fx + fw * 0.25 + sway * 0.5, baseY - fh * 0.72, fx + fw * 1.15, baseY - fh * 0.38, fx + fw, baseY);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    // Charred hardwood logs with warm under-glow
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#261008"; ctx.lineWidth = Math.max(22, H * 0.044);
+    ctx.beginPath(); ctx.moveTo(W * 0.31, H * 0.77); ctx.lineTo(W * 0.67, H * 0.72); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W * 0.33, H * 0.72); ctx.lineTo(W * 0.69, H * 0.77); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,110,20,0.38)"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(W * 0.34, H * 0.765); ctx.lineTo(W * 0.65, H * 0.735); ctx.stroke();
+
+    // Floating embers
+    sparks.forEach(function (s) {
+      s.y -= s.vy; s.x += s.vx + Math.sin(t * 3 + s.y * 12) * 0.0008;
+      if (s.y < 0.05) { s.y = 0.76; s.x = 0.28 + Math.random() * 0.44; }
+      ctx.fillStyle = "rgba(255," + Math.round(145 + s.y * 95) + ",45," + Math.min(1, s.y * 1.45) + ")";
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+
+  function drawRain() {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#070b1a"); g.addColorStop(0.55, "#11102a"); g.addColorStop(1, "#090712");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // City bokeh lights
+    bokeh.forEach(function (b) {
+      var pulse = 0.78 + 0.22 * Math.sin(t * 1.4 + b.x * 10);
+      ctx.globalAlpha = b.a * pulse;
+      ctx.fillStyle = b.col;
+      ctx.beginPath(); ctx.arc(b.x * W, b.y * H, b.r, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    // Rain streaks
+    ctx.strokeStyle = "rgba(186,230,253,0.42)"; ctx.lineWidth = 1.5;
+    drops.forEach(function (d) {
+      d.y += d.v; d.x -= d.v * 0.14;
+      if (d.y > 1.05) { d.y = -0.05; d.x = Math.random() * 1.15; }
+      ctx.beginPath(); ctx.moveTo(d.x * W, d.y * H); ctx.lineTo(d.x * W - 5, d.y * H + d.l); ctx.stroke();
+    });
+  }
+
+  function drawCabin() {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#040817"); g.addColorStop(0.6, "#0b1a36"); g.addColorStop(1, "#07101f");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // Aurora ribbon
+    for (var a = 0; a < 3; a++) {
+      var ag = ctx.createLinearGradient(0, H * 0.12, W, H * 0.42);
+      ag.addColorStop(0, "rgba(16,185,129,0)");
+      ag.addColorStop(0.5, a === 1 ? "rgba(56,189,248,0.18)" : "rgba(52,211,153,0.22)");
+      ag.addColorStop(1, "rgba(168,85,247,0)");
+      ctx.fillStyle = ag;
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.32);
+      for (var x = 0; x <= W; x += 60) {
+        ctx.lineTo(x, H * (0.2 + a * 0.05) + Math.sin(x * 0.004 + t * 0.6 + a) * 34);
+      }
+      ctx.lineTo(W, H * 0.5); ctx.lineTo(0, H * 0.5); ctx.fill();
+    }
+    // Stars
+    stars.forEach(function (s) {
+      var a = 0.4 + 0.6 * Math.abs(Math.sin(t * 1.6 + s.p));
+      ctx.fillStyle = "rgba(255,255,255," + a + ")";
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+    });
+    // Mountain ridge & warm glowing cabin silhouette
+    ctx.fillStyle = "#060c18";
+    ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, H * 0.7); ctx.lineTo(W * 0.25, H * 0.54);
+    ctx.lineTo(W * 0.52, H * 0.68); ctx.lineTo(W * 0.78, H * 0.5); ctx.lineTo(W, H * 0.66); ctx.lineTo(W, H); ctx.fill();
+    // Cabin + warm window
+    var cx = W * 0.5, cy = H * 0.74;
+    ctx.fillStyle = "#0c111d"; ctx.fillRect(cx - 56, cy - 34, 112, 54);
+    ctx.beginPath(); ctx.moveTo(cx - 68, cy - 34); ctx.lineTo(cx, cy - 72); ctx.lineTo(cx + 68, cy - 34); ctx.fill();
+    ctx.fillStyle = "#fbbf24"; ctx.shadowColor = "#f59e0b"; ctx.shadowBlur = 24;
+    ctx.fillRect(cx - 26, cy - 18, 20, 20); ctx.fillRect(cx + 6, cy - 18, 20, 20);
+    ctx.shadowBlur = 0;
+  }
+
+  function drawBeach() {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#050b1c"); g.addColorStop(0.55, "#0d2244"); g.addColorStop(1, "#071426");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    stars.forEach(function (s) {
+      ctx.fillStyle = "rgba(226,238,255," + (0.35 + 0.5 * Math.abs(Math.sin(t + s.p))) + ")";
+      ctx.beginPath(); ctx.arc(s.x * W, s.y * H * 0.8, s.r, 0, Math.PI * 2); ctx.fill();
+    });
+    // Moon + shimmering reflection
+    ctx.fillStyle = "#fef3c7"; ctx.shadowColor = "#fde68a"; ctx.shadowBlur = 35;
+    ctx.beginPath(); ctx.arc(W * 0.74, H * 0.22, 34, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    for (var w = 0; w < 22; w++) {
+      var wy = H * (0.56 + w * 0.02);
+      var ww = 40 + w * 14 + Math.sin(t * 2.2 + w) * 18;
+      ctx.fillStyle = "rgba(253,230,138," + (0.28 - w * 0.01) + ")";
+      ctx.fillRect(W * 0.74 - ww / 2 + Math.sin(t * 1.5 + w) * 12, wy, ww, 3);
+    }
+    // Gentle rolling wave crests
+    for (var r = 0; r < 4; r++) {
+      ctx.strokeStyle = "rgba(125,211,252," + (0.14 + r * 0.05) + ")"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (var x = 0; x <= W; x += 24) {
+        var y = H * (0.62 + r * 0.09) + Math.sin(x * 0.008 + t * (1.1 + r * 0.2) + r) * 8;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function loop() {
+    requestAnimationFrame(loop);
+    t += 0.022;
+    if (scene === "fire") drawFire();
+    else if (scene === "rain") drawRain();
+    else if (scene === "cabin") drawCabin();
+    else drawBeach();
+  }
+  loop();
+
+  // Web Audio Procedural Ambient Soundboard (Fire Crackle, Rain, Ocean Waves)
+  var ac = null, gFire = null, gRain = null, gWave = null;
+  function initAudio() {
+    if (ac) { if (ac.state === "suspended") ac.resume().catch(function () {}); return; }
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      var len = ac.sampleRate * 3;
+      function makeNoise(type) {
+        var buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), last = 0;
+        for (var i = 0; i < len; i++) {
+          var w = Math.random() * 2 - 1;
+          if (type === "brown") { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; }
+          else if (type === "fire") { last = (last + 0.04 * w) / 1.04; d[i] = last * 2.4 + (Math.random() > 0.996 ? (Math.random() * 1.2 - 0.6) : 0); }
+          else { d[i] = w * 0.35; }
+        }
+        var src = ac.createBufferSource(); src.buffer = buf; src.loop = true; return src;
+      }
+      function wire(type, freq, q) {
+        var s = makeNoise(type), f = ac.createBiquadFilter(), g = ac.createGain();
+        f.type = "lowpass"; f.frequency.value = freq; if (q) f.Q.value = q;
+        g.gain.value = 0; s.connect(f); f.connect(g); g.connect(ac.destination); s.start();
+        return g;
+      }
+      gFire = wire("fire", 520, 0.8);
+      gRain = wire("white", 1400, 0.5);
+      gWave = wire("brown", 280, 0.9);
+      syncMix();
+    } catch (e) {}
+  }
+
+  var radEl = document.getElementById("rad"), radSel = document.getElementById("rad-sel");
+  function syncMix() {
+    var pf = Number(document.getElementById("v-fire").value) / 100;
+    var pr = Number(document.getElementById("v-rain").value) / 100;
+    var pw = Number(document.getElementById("v-wave").value) / 100;
+    if (gFire) gFire.gain.value = pf * 0.32;
+    if (gRain) gRain.gain.value = pr * 0.14;
+    if (gWave) gWave.gain.value = pw * 0.38;
+  }
+  function syncRadio() {
+    var u = radSel.value;
+    if (!u) { radEl.pause(); radEl.removeAttribute("src"); radEl.load(); return; }
+    if (radEl.src !== u) radEl.src = u;
+    radEl.volume = 0.55;
+    radEl.play().catch(function () {});
+  }
+
+  document.querySelectorAll("#scenes .btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      scene = b.dataset.s;
+      document.querySelectorAll("#scenes .btn").forEach(function (x) { x.classList.toggle("on", x === b); });
+      if (scene === "fire") { document.getElementById("v-fire").value = 60; document.getElementById("v-rain").value = 15; document.getElementById("v-wave").value = 0; }
+      if (scene === "rain") { document.getElementById("v-fire").value = 0; document.getElementById("v-rain").value = 70; document.getElementById("v-wave").value = 0; }
+      if (scene === "cabin") { document.getElementById("v-fire").value = 40; document.getElementById("v-rain").value = 20; document.getElementById("v-wave").value = 10; }
+      if (scene === "beach") { document.getElementById("v-fire").value = 0; document.getElementById("v-rain").value = 0; document.getElementById("v-wave").value = 75; }
+      initAudio(); syncMix();
+    });
+  });
+  ["v-fire", "v-rain", "v-wave"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () { initAudio(); syncMix(); });
+  });
+  radSel.addEventListener("change", function () { initAudio(); syncRadio(); });
+  document.getElementById("btn-hide").addEventListener("click", function (e) { e.stopPropagation(); document.body.classList.add("clean"); });
+  document.body.addEventListener("click", function () {
+    if (document.body.classList.contains("clean")) document.body.classList.remove("clean");
+    initAudio();
+    if (radSel.value && radEl.paused) syncRadio();
+  });
+
+  function tickClock() {
+    document.getElementById("clock").textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }
+  tickClock(); setInterval(tickClock, 15000);
+  setTimeout(syncRadio, 400);
+})();
+</script>
+</body>
+</html>

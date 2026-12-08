@@ -6,27 +6,27 @@
    ========================================================================== */
 #theme-picker{position:fixed;inset:0;z-index:2147483500;background:rgba(4,6,14,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:max(1.2rem,var(--sy)) max(1.2rem,var(--sx))}
 #theme-picker[hidden]{display:none!important}
-#theme-picker .tp-box{width:min(62rem,100%);max-height:92vh;overflow-y:auto;background:var(--s1,#10131c);border:1.5px solid var(--ln2,rgba(255,255,255,.18));border-radius:var(--r2,1rem);padding:1.6rem 1.8rem;box-shadow:0 24px 70px rgba(0,0,0,.72);color:var(--tx,#f3f5fa)}
-#theme-picker .tp-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
-#theme-picker .tp-hd h2{margin:0;font:800 1.7rem/1.15 var(--disp);letter-spacing:-.01em}
-#theme-picker .tp-hd p{margin:.35rem 0 0;font-size:.95rem;color:var(--tx2,#aab1c3)}
-#theme-picker .tp-close{flex:none;min-height:2.4rem;padding:.45em 1.1em;border:1px solid var(--ln2,rgba(255,255,255,.2));border-radius:999px;background:rgba(255,255,255,.1);color:var(--tx,#fff);font:700 .88rem var(--ui);cursor:pointer}
+#theme-picker .tp-box{width:min(74rem,96vw);max-height:92vh;overflow-y:auto;background:var(--s1,#10131c);border:1.5px solid var(--ln2,rgba(255,255,255,.18));border-radius:var(--r2,1rem);padding:1.25rem 1.45rem;box-shadow:0 24px 70px rgba(0,0,0,.72);color:var(--tx,#f3f5fa)}
+#theme-picker .tp-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.95rem}
+#theme-picker .tp-hd h2{margin:0;font:800 1.55rem/1.15 var(--disp);letter-spacing:-.01em}
+#theme-picker .tp-hd p{margin:.25rem 0 0;font-size:.88rem;color:var(--tx2,#aab1c3)}
+#theme-picker .tp-close{flex:none;min-height:2.2rem;padding:.4em 1.05em;border:1px solid var(--ln2,rgba(255,255,255,.2));border-radius:999px;background:rgba(255,255,255,.1);color:var(--tx,#fff);font:700 .85rem var(--ui);cursor:pointer}
 #theme-picker .tp-close:focus,#theme-picker .tp-close.focus{background:#fff;color:#0a0c12;outline:none;box-shadow:0 0 0 3px rgba(255,255,255,.45)}
-#theme-picker .tp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-#theme-picker .tp-card{position:relative;display:flex;flex-direction:column;gap:.75rem;text-align:left;padding:.95rem;border-radius:14px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--tx,#fff);cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+#theme-picker .tp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+#theme-picker .tp-card{position:relative;display:flex;flex-direction:column;gap:.55rem;text-align:left;padding:.72rem;border-radius:12px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--tx,#fff);cursor:pointer;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
 #theme-picker .tp-card:hover{border-color:rgba(255,255,255,.45)}
 #theme-picker .tp-card.cur{border-color:var(--gold,#f5b841)}
-#theme-picker .tp-card.focus,#theme-picker .tp-card:focus{outline:none;border-color:#fff;transform:scale(1.025);box-shadow:0 0 0 3px rgba(255,255,255,.45),0 14px 32px rgba(0,0,0,.55)}
-#theme-picker .tp-pv{position:relative;height:6.6rem;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.16);padding:.6rem .7rem;display:flex;flex-direction:column;justify-content:space-between}
-#theme-picker .tp-pv-top{display:flex;align-items:center;justify-content:space-between;font-size:.66rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-#theme-picker .tp-pv-grid{display:grid;grid-template-columns:2.4rem 1fr 1fr;gap:4px;margin-top:auto}
-#theme-picker .tp-pv-grid i{display:block;height:1.25rem;border-radius:3px;font-style:normal;font-size:.58rem;font-weight:700;display:flex;align-items:center;padding:0 5px;white-space:nowrap;overflow:hidden}
-#theme-picker .tp-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-#theme-picker .tp-name{font:800 1.08rem/1.2 var(--disp)}
-#theme-picker .tp-era{font:700 .72rem/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;padding:.3em .65em;border-radius:999px;background:rgba(255,255,255,.12);color:var(--tx2,#cfe0ff)}
+#theme-picker .tp-card.focus,#theme-picker .tp-card:focus{outline:none;border-color:#fff;transform:scale(1.02);box-shadow:0 0 0 3px rgba(255,255,255,.45),0 14px 32px rgba(0,0,0,.55)}
+#theme-picker .tp-pv{position:relative;height:5.1rem;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.16);padding:.48rem .58rem;display:flex;flex-direction:column;justify-content:space-between}
+#theme-picker .tp-pv-top{display:flex;align-items:center;justify-content:space-between;font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+#theme-picker .tp-pv-grid{display:grid;grid-template-columns:2.2rem 1fr 1fr;gap:3px;margin-top:auto}
+#theme-picker .tp-pv-grid i{display:block;height:1.1rem;border-radius:3px;font-style:normal;font-size:.54rem;font-weight:700;display:flex;align-items:center;padding:0 4px;white-space:nowrap;overflow:hidden}
+#theme-picker .tp-meta{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+#theme-picker .tp-name{font:800 .98rem/1.15 var(--disp)}
+#theme-picker .tp-era{font:700 .66rem/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:.28em .6em;border-radius:999px;background:rgba(255,255,255,.12);color:var(--tx2,#cfe0ff);white-space:nowrap;flex-shrink:0}
 #theme-picker .tp-card.cur .tp-era{background:var(--gold,#f5b841);color:#090b12}
-#theme-picker .tp-desc{font-size:.84rem;line-height:1.35;color:var(--tx2,#aab1c3)}
-#theme-picker .tp-foot{margin-top:1rem;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--tx3,#6f7790)}
+#theme-picker .tp-desc{font-size:.77rem;line-height:1.3;color:var(--tx2,#aab1c3)}
+#theme-picker .tp-foot{margin-top:.8rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--tx3,#6f7790)}
 
 /* Mini visual previews inside the Theme Picker */
 .tp-pv.m-modern{background:radial-gradient(120% 90% at 85% 0,#1d1238,#07090f 70%);color:#f3f5fa}
@@ -543,3 +543,195 @@ html[data-theme="retro2000s"] #toast{
   border:1.5px solid rgba(135,225,255,.65);color:#eef8ff;
   box-shadow:0 0 20px rgba(56,198,255,.45);
 }
+
+/* ==========================================================================
+   NEW THEME PICKER PREVIEWS (wood70s, cyber2099, hotel98)
+   ========================================================================== */
+#theme-picker .tp-grid{grid-template-columns:repeat(auto-fill,minmax(15.2rem,1fr))}
+
+.tp-pv.m-wood70s{
+  background:
+    repeating-linear-gradient(92deg,rgba(20,9,2,.28) 0 6px,rgba(92,50,22,.18) 6px 14px,rgba(44,22,8,.22) 14px 22px),
+    linear-gradient(180deg,#523018,#2c180b);
+  border:3px solid #c9a97c!important;border-radius:14px!important;
+  font-family:Georgia,"Times New Roman",serif;color:#ffefc7;
+}
+.tp-pv.m-wood70s .tp-pv-top b{color:#ffaa33}
+.tp-pv.m-wood70s .tp-pv-grid i{background:#23140b;color:#f5d8a8;border:1px solid #8a5a32;border-radius:6px}
+.tp-pv.m-wood70s .tp-pv-grid i.hi{background:linear-gradient(#f5d28c,#d1953b);color:#1f1107;border-color:#fff}
+.tp-pv.m-wood70s .tp-pv-grid i.ch{background:#180d07;color:#ffbb44;justify-content:center}
+
+.tp-pv.m-cyber2099{
+  background:
+    linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px) 0 0/12px 12px,
+    linear-gradient(90deg,rgba(255,42,133,.09) 1px,transparent 1px) 0 0/12px 12px,
+    linear-gradient(160deg,#140529,#070312 65%,#041222);
+  border:1.5px solid #00f0ff!important;border-radius:2px!important;
+  font-family:"Courier New",Consolas,monospace;color:#00f0ff;
+}
+.tp-pv.m-cyber2099 .tp-pv-top b{color:#ff2a85}
+.tp-pv.m-cyber2099 .tp-pv-grid i{background:rgba(16,8,36,.88);color:#c4f5ff;border:1px solid rgba(255,42,133,.55);border-radius:1px}
+.tp-pv.m-cyber2099 .tp-pv-grid i.hi{background:#fcee0a;color:#080412;border-color:#00f0ff}
+.tp-pv.m-cyber2099 .tp-pv-grid i.ch{background:rgba(255,42,133,.22);color:#ff5ca8;justify-content:center}
+
+.tp-pv.m-hotel98{
+  background:linear-gradient(180deg,#104237,#08241e);
+  border:2px solid #e5c158!important;border-radius:8px!important;
+  font-family:Georgia,"Times New Roman",serif;color:#fdf6e3;
+}
+.tp-pv.m-hotel98 .tp-pv-top b{color:#e5c158}
+.tp-pv.m-hotel98 .tp-pv-grid i{background:#0b3129;color:#f4ead0;border:1px solid rgba(229,193,88,.45);border-radius:4px}
+.tp-pv.m-hotel98 .tp-pv-grid i.hi{background:linear-gradient(#f5dd8a,#d4a938);color:#061f19;border-color:#fff}
+.tp-pv.m-hotel98 .tp-pv-grid i.ch{background:#07201a;color:#e5c158;justify-content:center}
+
+/* ==========================================================================
+   ERA 4: 1970s WOODGRAIN CRT TV (1978 Walnut Console TV)
+   ========================================================================== */
+html[data-theme="wood70s"]{
+  --bg:#1d1109;--bg2:#2a190e;--s1:#331e11;--s2:#442816;--s3:#56341d;--s4:#6c4327;
+  --ln:rgba(218,175,116,.3);--ln2:rgba(245,196,110,.65);
+  --tx:#fff4dc;--tx2:#e8cfa0;--tx3:#b59262;
+  --red:#d9532f;--red2:#ef6c35;--gold:#f5b841;--ice:#f2d194;--ok:#8bc34a;
+  --r:10px;--r2:14px;
+  --disp:Georgia,"Times New Roman",serif;
+  --ui:"Trebuchet MS",Verdana,sans-serif;
+}
+html[data-theme="wood70s"] #tv{
+  background:
+    repeating-linear-gradient(93deg,rgba(12,5,1,.32) 0 8px,rgba(98,56,26,.18) 8px 19px,rgba(38,20,8,.25) 19px 31px),
+    linear-gradient(180deg,#4d2d17 0%,#2b170b 55%,#1b0e06 100%);
+}
+html[data-theme="wood70s"] #nav{
+  background:linear-gradient(180deg,#52311a 0%,#2d190c 100%);
+  border-bottom:3px solid #c9a46c;
+  box-shadow:inset 0 1px 0 rgba(255,232,190,.28),0 6px 20px rgba(0,0,0,.6);
+}
+html[data-theme="wood70s"] #tv[data-mode="tv"] #screen{
+  box-shadow:inset 0 0 80px rgba(0,0,0,.65);
+}
+@media (min-width:761px){
+  html[data-theme="wood70s"] #tv[data-mode="tv"] #screen{
+    inset:20px 28px!important;width:auto!important;height:auto!important;
+    border-radius:34px!important;overflow:hidden;
+    border:6px solid #b89b72;
+    box-shadow:inset 0 0 60px rgba(0,0,0,.7),0 0 0 4px #1d1007,0 24px 70px rgba(0,0,0,.85);
+  }
+}
+html[data-theme="wood70s"] .g-cell{
+  background:linear-gradient(180deg,#3d2414,#28160c);
+  border:1px solid rgba(218,175,116,.34);color:#fff4dc;
+}
+html[data-theme="wood70s"] .g-cell.sel,
+html[data-theme="wood70s"] .btn.focus,
+html[data-theme="wood70s"] .nv.on{
+  background:linear-gradient(180deg,#f7d488,#d49234)!important;
+  color:#1c1006!important;border-color:#fff3d4!important;
+}
+html[data-theme="wood70s"] #banner,
+html[data-theme="wood70s"] #remote button{
+  background:linear-gradient(180deg,rgba(68,40,22,.94),rgba(34,19,10,.96));
+  border:1.5px solid #c9a46c;color:#fff4dc;
+}
+html[data-theme="wood70s"] #cable-ticker{
+  background:linear-gradient(180deg,#442816,#231309);
+  border-top:2.5px solid #e6b86a;color:#fff4dc;
+}
+html[data-theme="wood70s"] #cable-ticker .tk-brand{background:linear-gradient(180deg,#f5cc7a,#c9892e);color:#1a0e05}
+
+/* ==========================================================================
+   ERA 5: CYBERPUNK 2099 (Neon Holo-HUD)
+   ========================================================================== */
+html[data-theme="cyber2099"]{
+  --bg:#06020e;--bg2:#0d0520;--s1:#13082b;--s2:#1b0c3b;--s3:#261252;--s4:#34196e;
+  --ln:rgba(0,240,255,.32);--ln2:rgba(255,42,133,.72);
+  --tx:#eefcff;--tx2:#88f4ff;--tx3:#b678ff;
+  --red:#ff2a85;--red2:#ff2a85;--gold:#fcee0a;--ice:#00f0ff;--ok:#00ffa3;
+  --r:2px;--r2:4px;
+  --disp:"Courier New",Consolas,"Orbitron",monospace;
+  --ui:"Courier New",Consolas,monospace;
+}
+html[data-theme="cyber2099"].wf{
+  --disp:"Courier New",Consolas,monospace;
+  --ui:"Courier New",Consolas,monospace;
+}
+html[data-theme="cyber2099"] #tv{
+  background:
+    linear-gradient(rgba(0,240,255,.055) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg,rgba(255,42,133,.055) 1px,transparent 1px) 0 0/28px 28px,
+    radial-gradient(ellipse 90% 60% at 50% 0%,#26094d 0%,#090318 58%,#04020a 100%);
+}
+html[data-theme="cyber2099"] #nav{
+  background:linear-gradient(180deg,rgba(20,7,46,.95),rgba(8,3,20,.96));
+  border-bottom:2px solid #00f0ff;
+  box-shadow:0 2px 24px rgba(0,240,255,.35),0 0 2px #ff2a85;
+}
+html[data-theme="cyber2099"] .g-cell{
+  background:rgba(16,7,38,.86);border:1px solid rgba(0,240,255,.28);border-radius:2px;
+  color:#d9faff;
+}
+html[data-theme="cyber2099"] .g-cell.sel,
+html[data-theme="cyber2099"] .nv.on{
+  background:linear-gradient(90deg,#fcee0a,#ffe64d)!important;
+  color:#080214!important;border:1.5px solid #00f0ff!important;
+  box-shadow:0 0 20px rgba(252,238,10,.65)!important;
+}
+html[data-theme="cyber2099"] #banner,
+html[data-theme="cyber2099"] #remote button{
+  background:rgba(14,6,34,.92);border:1px solid rgba(255,42,133,.65);
+  box-shadow:0 0 18px rgba(255,42,133,.22);border-radius:3px;
+}
+html[data-theme="cyber2099"] #cable-ticker{
+  background:linear-gradient(90deg,#120529,#081529,#120529);
+  border-top:2px solid #00f0ff;box-shadow:0 -4px 24px rgba(255,42,133,.35);
+}
+html[data-theme="cyber2099"] #cable-ticker .tk-brand{background:#ff2a85;color:#fff}
+html[data-theme="cyber2099"] #cable-ticker .tk-tag.sc{background:#fcee0a;color:#06020e}
+
+/* ==========================================================================
+   ERA 6: 1998 HOTEL TV MODE (Hospitality Welcome Channel)
+   ========================================================================== */
+html[data-theme="hotel98"]{
+  --bg:#061c17;--bg2:#092922;--s1:#0d362d;--s2:#13473b;--s3:#1a5a4b;--s4:#226e5c;
+  --ln:rgba(229,193,88,.3);--ln2:rgba(229,193,88,.7);
+  --tx:#fdf6e3;--tx2:#e5d9b8;--tx3:#a3b8ae;
+  --red:#c99a2e;--red2:#e5c158;--gold:#f3d26b;--ice:#d8f3dc;--ok:#52b788;
+  --r:8px;--r2:12px;
+  --disp:Georgia,"Times New Roman",serif;
+  --ui:Verdana,Tahoma,sans-serif;
+}
+html[data-theme="hotel98"] #tv{
+  background:radial-gradient(ellipse 100% 70% at 50% 0%,#144d40 0%,#092620 55%,#041411 100%);
+}
+html[data-theme="hotel98"] #nav{
+  background:linear-gradient(180deg,#0f3c32 0%,#07211b 100%);
+  border-bottom:2.5px solid #e5c158;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+  gap:1rem;
+}
+html[data-theme="hotel98"] #nav::after{
+  content:"SUITE TV";
+  font:700 .7rem/1 Georgia,serif;letter-spacing:.14em;color:#e5c158;
+  flex-shrink:0;padding:5px 10px;border:1px solid rgba(229,193,88,.55);border-radius:4px;
+  background:rgba(5,20,16,.58);white-space:nowrap;
+}
+@media (max-width:1180px){html[data-theme="hotel98"] #nav::after{display:none}}
+html[data-theme="hotel98"] .g-cell{
+  background:linear-gradient(180deg,#0f3b31,#092720);
+  border:1px solid rgba(229,193,88,.34);color:#fdf6e3;
+}
+html[data-theme="hotel98"] .g-cell.sel,
+html[data-theme="hotel98"] .nv.on{
+  background:linear-gradient(180deg,#f5dd8a,#d4a534)!important;
+  color:#061f19!important;border-color:#fff8e1!important;
+}
+html[data-theme="hotel98"] #banner,
+html[data-theme="hotel98"] #remote button{
+  background:linear-gradient(180deg,rgba(15,59,49,.94),rgba(7,31,26,.96));
+  border:1.5px solid rgba(229,193,88,.62);color:#fdf6e3;
+}
+html[data-theme="hotel98"] #cable-ticker{
+  background:linear-gradient(180deg,#0e382f,#061c17);
+  border-top:2.5px solid #e5c158;color:#fdf6e3;
+}
+html[data-theme="hotel98"] #cable-ticker .tk-brand{background:linear-gradient(180deg,#f5dd8a,#d4a534);color:#061f19}
+

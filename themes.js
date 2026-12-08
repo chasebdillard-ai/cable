@@ -36,6 +36,27 @@
       era: "2006 · HD Glass",
       color: "#081a34",
       desc: "Glossy sapphire Aero glass, metallic silver-chrome rims, and electric aqua HD box glow."
+    },
+    {
+      id: "wood70s",
+      label: "1970s Woodgrain CRT",
+      era: "1978 · Console TV",
+      color: "#2a190e",
+      desc: "Warm walnut woodgrain TV cabinet, curved glass phosphor glow, brushed chrome & rotary channel dial."
+    },
+    {
+      id: "cyber2099",
+      label: "Cyberpunk 2099",
+      era: "2099 · Holo HUD",
+      color: "#090414",
+      desc: "Neon magenta & electric cyan sci-fi grid, angular holo-HUD panels & acid-yellow telemetry accents."
+    },
+    {
+      id: "hotel98",
+      label: "1998 Hotel TV",
+      era: "1998 · Hospitality",
+      color: "#092620",
+      desc: "Classic late-'90s hotel welcome channel look — deep emerald green, brass gold & warm cream."
     }
   ];
 
@@ -43,7 +64,10 @@
     "modern": "modern", "default": "modern", "2026": "modern",
     "retro80s": "retro80s", "80s": "retro80s", "1980s": "retro80s", "80": "retro80s",
     "retro90s": "retro90s", "90s": "retro90s", "1990s": "retro90s", "90": "retro90s",
-    "retro2000s": "retro2000s", "2000s": "retro2000s", "00s": "retro2000s", "2000": "retro2000s"
+    "retro2000s": "retro2000s", "2000s": "retro2000s", "00s": "retro2000s", "2000": "retro2000s",
+    "wood70s": "wood70s", "70s": "wood70s", "1970s": "wood70s", "woodgrain": "wood70s", "wood": "wood70s", "crt": "wood70s",
+    "cyber2099": "cyber2099", "cyberpunk": "cyber2099", "2099": "cyber2099", "cyber": "cyber2099",
+    "hotel98": "hotel98", "hotel": "hotel98", "1998": "hotel98", "hospitality": "hotel98"
   };
 
   function normalize(v) {
@@ -139,7 +163,7 @@
     modal.innerHTML =
       '<div class="tp-box">' +
         '<div class="tp-hd">' +
-          '<div><h2>Cable Era Themes</h2><p>Switch Cable between Modern, Retro \u201980s, Retro \u201990s, and Retro 2000s.</p></div>' +
+          '<div><h2>Cable Era Themes</h2><p>7 styles: Modern, 1970s Woodgrain CRT, Retro \u201980s, Retro \u201990s, 1998 Hotel TV, Retro 2000s &amp; Cyberpunk 2099.</p></div>' +
           '<button type="button" class="tp-close" data-tp-close="1">Done</button>' +
         '</div>' +
         '<div class="tp-grid">' + cardsHtml + '</div>' +
