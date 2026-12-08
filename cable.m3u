@@ -615,3 +615,11 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-ktvu-lgus/playlist
 https://d2g80c0et3h025.cloudfront.net/out/v1/4369dc20364f47d1ab691e50dce0a82b/ADHOC-KGO-01-cmaf-manifest/ADHOC-KGO-01-index.m3u8
 #EXTINF:-1 tvg-id="wishtv" tvg-chno="1044" channel-number="1044" tvg-name="WISH-TV 8 Indy / Bloomington" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wishtv.png" group-title="News",WISH-TV 8 Indy / Bloomington
 https://fuel-streaming-prod01.fuelmedia.io/v1/sem/b1370abc-f53b-4903-ab00-540982f4c90b.m3u8
+#EXTINF:-1 tvg-id="alabamaweather" tvg-chno="1045" channel-number="1045" tvg-name="Alabama Weather Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/alabamaweather.png" group-title="Weather",Alabama Weather Network
+https://alabama-weather-network.streamology.live/api/v1/streams/6fcf4df19ea72d21551ef703b01db061/live.m3u8
+#EXTINF:-1 tvg-id="wusa" tvg-chno="1046" channel-number="1046" tvg-name="WUSA9" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wusa.png" group-title="News",WUSA9
+https://video.tegnaone.com/wusa/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WUSA-Production/live/index.m3u8
+#EXTINF:-1 tvg-id="wjla" tvg-chno="1047" channel-number="1047" tvg-name="WJLA" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wjla.png" group-title="News",WJLA
+https://csm-e-sinclair-live-use1-eb.bln1.yospace.com/csm/extlive/sbgtvprd01,wjla-fast-hls-1080p-amg.m3u8
+#EXTINF:-1 tvg-id="wrc" tvg-chno="1048" channel-number="1048" tvg-name="NBC Washington" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wrc.png" group-title="News",NBC Washington
+https://d368vp0qqzvkid.cloudfront.net/11603/88889708/hls/master.m3u8?ads.xumo_channelId=88889708a&ads.xumo_ifaType=&ads.xumo_providerId=3830&ads.xumo_providerName=NBCNWAS

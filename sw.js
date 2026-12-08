@@ -3,7 +3,7 @@
    - versioned files (?v=<hash>: app.js, app.css, live.json, catalog.json ...), logos, fonts, icons: cache first
    - epg.json: network first, cached fallback
    - everything else (YouTube, video streams, guide APIs, Supabase, relays): not touched */
-var V = "cable-tvguide-v1";
+var V = "cable-locals-v1";
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("cable-") === 0 && k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

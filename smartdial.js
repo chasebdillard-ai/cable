@@ -19,8 +19,9 @@
     { id: "sea", city: "Seattle", state: "WA", lat: 47.6062, lon: -122.3321, tz: [], chs: ["komo", "king", "kiro", "seattlechannel", "pbs", "weatherchannel", "foxweather"] },
     { id: "det", city: "Detroit", state: "MI", lat: 42.3314, lon: -83.0458, tz: ["America/Detroit"], chs: ["wdiv", "wxyz", "wwj", "pbs", "weatherchannel", "foxweather"] },
     { id: "ind", city: "Indianapolis", state: "IN", lat: 39.7684, lon: -86.1581, tz: ["America/Indiana/Indianapolis"], chs: ["wrtv", "wishtv", "wthr", "pbs", "weatherchannel", "foxweather"] },
-    { id: "bal", city: "Baltimore", state: "MD", lat: 39.2904, lon: -76.6122, tz: [], chs: ["wmar", "wjz", "wbff", "charmtv", "wttg", "pbs", "weatherchannel"] },
-    { id: "dc", city: "Washington, D.C.", state: "DC", lat: 38.9072, lon: -77.0369, tz: [], chs: ["wttg", "dcnetwork", "pgctv", "pgctvgov", "wmar", "wjz", "pbs", "weatherchannel"] },
+    { id: "bal", city: "Baltimore", state: "MD", lat: 39.2904, lon: -76.6122, tz: [], chs: ["wmar", "wjz", "wbff", "charmtv", "wttg", "wusa", "wjla", "wrc", "pbs", "weatherchannel"] },
+    { id: "dc", city: "Washington, D.C.", state: "DC", lat: 38.9072, lon: -77.0369, tz: [], chs: ["wrc", "wttg", "wjla", "wusa", "dcnetwork", "pgctv", "pgctvgov", "pbs", "weatherchannel"] },
+    { id: "bhm", city: "Birmingham", state: "AL", lat: 33.5186, lon: -86.8104, tz: [], chs: ["alabamaweather", "wrcb", "pbs", "weatherchannel", "foxweather"] },
     { id: "cin", city: "Cincinnati", state: "OH", lat: 39.1031, lon: -84.5120, tz: [], chs: ["wcpo", "wkrc", "wxix", "whio", "pbs", "weatherchannel"] },
     { id: "day", city: "Dayton", state: "OH", lat: 39.7589, lon: -84.1916, tz: [], chs: ["whio", "wkef", "wcpo", "wkrc", "pbs", "weatherchannel"] },
     { id: "cle", city: "Cleveland", state: "OH", lat: 41.4993, lon: -81.6944, tz: [], chs: ["wkyc", "pbs", "weatherchannel", "foxweather"] },
@@ -32,7 +33,7 @@
     { id: "syr", city: "Syracuse", state: "NY", lat: 43.0481, lon: -76.1474, tz: [], chs: ["wstm", "wtvh", "wcbs", "wnbc", "pbs", "weatherchannel"] },
     { id: "fwa", city: "Fort Wayne", state: "IN", lat: 41.0793, lon: -85.1394, tz: [], chs: ["wpta", "wthr", "wrtv", "pbs", "weatherchannel"] },
     { id: "evv", city: "Evansville", state: "IN", lat: 37.9716, lon: -87.5711, tz: [], chs: ["wfie", "wthr", "wrtv", "pbs", "weatherchannel"] },
-    { id: "cha", city: "Chattanooga", state: "TN", lat: 35.0456, lon: -85.3097, tz: [], chs: ["wrcb", "pbs", "weatherchannel", "foxweather"] },
+    { id: "cha", city: "Chattanooga", state: "TN", lat: 35.0456, lon: -85.3097, tz: [], chs: ["wrcb", "alabamaweather", "pbs", "weatherchannel", "foxweather"] },
     { id: "tor", city: "Toronto", state: "ON", lat: 43.6532, lon: -79.3832, tz: ["America/Toronto"], chs: ["citynewstoronto", "cbsnews247", "nbcnewsnow", "weatherchannel"] },
     { id: "nat", city: "National", state: "US", lat: 39.8283, lon: -98.5795, tz: [], chs: ["cbsnews247", "nbcnewsnow", "abcnewslive", "livenow", "pbs", "weatherchannel", "foxweather"] }
   ];
@@ -59,7 +60,8 @@
     if (p >= 247 && p <= 299) return byId("cha");
     if (p >= 300 && p <= 319) return byId("cha");
     if (p >= 320 && p <= 349) return byId("orl");
-    if (p >= 350 && p <= 399) return byId("cha");
+    if (p >= 350 && p <= 369) return byId("bhm");
+    if (p >= 370 && p <= 399) return byId("cha");
     if (p >= 430 && p <= 449) return byId("cle");
     if (p >= 450 && p <= 452) return byId("cin");
     if (p >= 453 && p <= 455) return byId("day");

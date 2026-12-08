@@ -151,7 +151,7 @@ enum ChannelCategory: String, CaseIterable, Identifiable {
 // MARK: - Local Smart Dial & BottomLine Ticker Enums
 
 enum LocalMarket: String, CaseIterable, Identifiable {
-    case nyc, la, chi, sf, orl, sea, det, ind, bal, dc, cin, day, cle, dfw, phi, phx, las, sac, syr, fwa, evv, cha, tor, nat
+    case nyc, la, chi, sf, orl, sea, det, ind, bal, dc, bhm, cin, day, cle, dfw, phi, phx, las, sac, syr, fwa, evv, cha, tor, nat
 
     var id: String { rawValue }
 
@@ -167,6 +167,7 @@ enum LocalMarket: String, CaseIterable, Identifiable {
         case .ind: return "Indianapolis, IN"
         case .bal: return "Baltimore, MD"
         case .dc: return "Washington, D.C."
+        case .bhm: return "Birmingham, AL"
         case .cin: return "Cincinnati, OH"
         case .day: return "Dayton, OH"
         case .cle: return "Cleveland, OH"
@@ -196,6 +197,7 @@ enum LocalMarket: String, CaseIterable, Identifiable {
         case .ind: return (39.7684, -86.1581)
         case .bal: return (39.2904, -76.6122)
         case .dc: return (38.9072, -77.0369)
+        case .bhm: return (33.5186, -86.8104)
         case .cin: return (39.1031, -84.5120)
         case .day: return (39.7589, -84.1916)
         case .cle: return (41.4993, -81.6944)
@@ -223,8 +225,9 @@ enum LocalMarket: String, CaseIterable, Identifiable {
         case .sea: return ["komo", "king", "kiro", "seattlechannel", "weatherchannel", "foxweather"]
         case .det: return ["wdiv", "wxyz", "wwj", "weatherchannel", "foxweather"]
         case .ind: return ["wrtv", "wishtv", "wthr", "weatherchannel", "foxweather"]
-        case .bal: return ["wmar", "wjz", "wbff", "charmtv", "wttg", "weatherchannel"]
-        case .dc: return ["wttg", "dcnetwork", "pgctv", "pgctvgov", "wmar", "wjz", "weatherchannel"]
+        case .bal: return ["wmar", "wjz", "wbff", "charmtv", "wttg", "wusa", "wjla", "wrc", "weatherchannel"]
+        case .dc: return ["wrc", "wttg", "wjla", "wusa", "dcnetwork", "pgctv", "pgctvgov", "weatherchannel"]
+        case .bhm: return ["alabamaweather", "wrcb", "weatherchannel", "foxweather"]
         case .cin: return ["wcpo", "wkrc", "wxix", "whio", "weatherchannel"]
         case .day: return ["whio", "wkef", "wcpo", "wkrc", "weatherchannel"]
         case .cle: return ["wkyc", "weatherchannel", "foxweather"]
@@ -236,7 +239,7 @@ enum LocalMarket: String, CaseIterable, Identifiable {
         case .syr: return ["wstm", "wtvh", "wcbs", "wnbc", "weatherchannel"]
         case .fwa: return ["wpta", "wthr", "wrtv", "weatherchannel"]
         case .evv: return ["wfie", "wthr", "wrtv", "weatherchannel"]
-        case .cha: return ["wrcb", "weatherchannel", "foxweather"]
+        case .cha: return ["wrcb", "alabamaweather", "weatherchannel", "foxweather"]
         case .tor: return ["citynewstoronto", "cbsnews247", "nbcnewsnow", "weatherchannel"]
         case .nat: return ["cbsnews247", "nbcnewsnow", "abcnewslive", "livenow", "weatherchannel", "foxweather"]
         }
