@@ -154,6 +154,10 @@
         return true;
       }
     }
+    if (/xbox|cloud gaming|game pass|fortnite/.test(q)) {
+      var xb = findBestChannel("xbox cloud hub");
+      if (xb) { if (C.goLive) C.goLive(); C.tune(xb.idx); toast("Opening Xbox Cloud Gaming Hub (Ch. 601)"); return true; }
+    }
     if (/arcade|play game|games|trivia|snake|blackjack|pong/.test(q)) {
       var arc = findBestChannel("cable arcade");
       if (arc) { if (C.goLive) C.goLive(); C.tune(arc.idx); toast("Opening Cable Arcade (Ch. 600)"); return true; }

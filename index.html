@@ -54,8 +54,8 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="gate.js?v=7e1be65d"></script>
 <script src="donate.js?v=869e0517"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="cable-cat" content="catalog.json?v=b42a28ea"><meta name="cable-live" content="live.json?v=3aa2965b"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
-<link rel="preload" href="live.json?v=3aa2965b" as="fetch" crossorigin="anonymous">
+<meta name="cable-cat" content="catalog.json?v=b42a28ea"><meta name="cable-live" content="live.json?v=9cd69573"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
+<link rel="preload" href="live.json?v=9cd69573" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="catalog.json?v=b42a28ea" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="theme-color" content="#0b0e17">
@@ -304,6 +304,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <button type="button" data-r="ambi" aria-label="Cinema Ambilight Glow"><svg><use href="#i-ambi"/></svg><span>Ambilight</span></button>
     <button type="button" data-r="mixer" aria-label="TV + Radio Simulcast Mixer"><svg><use href="#i-mixer"/></svg><span>Mixer</span></button>
     <button type="button" data-r="arcade" aria-label="Cable Arcade Games" onclick="if(window.CABLE){var c=window.CABLE.CH.filter(function(x){return x.id==='arcade'})[0];if(c){window.CABLE.goLive();window.CABLE.tune(c.idx);}}"><svg><use href="#i-game"/></svg><span>Arcade</span></button>
+    <button type="button" data-r="xbox" aria-label="Xbox Cloud Gaming Hub" onclick="if(window.CABLE){var c=window.CABLE.CH.filter(function(x){return x.id==='xboxcloud'})[0];if(c){window.CABLE.goLive();window.CABLE.tune(c.idx);}}"><svg><use href="#i-game"/></svg><span>Xbox Cloud</span></button>
     <button type="button" data-r="ticker" aria-label="BottomLine Ticker"><svg><use href="#i-ticker"/></svg><span>Ticker</span></button>
     <button type="button" data-r="mv" class="rmv"><svg><use href="#i-mv"/></svg><span>Multiview</span></button>
     <button type="button" data-r="settings"><svg><use href="#i-set"/></svg><span>Settings</span></button>
@@ -335,7 +336,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="pip.js?v=5ded701d" defer></script>
 <script src="radio.js?v=76447d49" defer></script>
 <script src="bgplay.js?v=ccbe522e" defer></script>
-<script src="voice.js?v=aa4f2729" defer></script>
+<script src="voice.js?v=1e72c366" defer></script>
 <script src="ambilight.js?v=08823a92" defer></script>
 <script src="mixer.js?v=f99f7585" defer></script>
 <script src="ticker.js?v=bbcab662" defer></script>
@@ -347,6 +348,6 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="promo-me.js?v=1" defer></script>
 <script src="promo-ssm.js?v=b1800ca6" defer></script>
 <script src="aaa-bug.js?v=f9b03baa" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=b48c1489").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=649105fe").catch(function () {}); });</script>
 </body>
 </html>

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Xbox Cloud Gaming Hub — Ch. 601 · Cable</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --xg:#107c10;--xg2:#22c55e;--xg3:#86efac;
+  --bg:#060a07;--card:#0e1611;--card2:#131f18;--ln:rgba(34,197,94,.24);
+  --tx:#f2fbf4;--tx2:#9fb8a6;
+}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:radial-gradient(ellipse 95% 65% at 20% 0%,rgba(16,124,16,.38) 0%,rgba(8,20,12,.92) 48%,#050806 100%);
+  color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  user-select:none;-webkit-user-select:none;
+}
+#app{display:flex;flex-direction:column;width:100%;height:100%}
+
+/* TOP XBOX BAR (right padding avoids Cable's Tap for sound pill) */
+.hd{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 156px 11px 20px;background:rgba(7,13,9,.92);
+  border-bottom:2px solid rgba(34,197,94,.52);
+  box-shadow:0 8px 28px rgba(0,0,0,.6);flex:0 0 auto;
+}
+@media (max-width:860px){.hd{padding:10px 14px}}
+.brand{display:flex;align-items:center;gap:11px}
+.xorb{
+  width:30px;height:30px;border-radius:50%;flex:0 0 auto;
+  background:radial-gradient(circle at 35% 30%,#4ade80,#107c10 68%,#064e1b);
+  display:grid;place-items:center;box-shadow:0 0 18px rgba(34,197,94,.55);
+}
+.xorb svg{width:19px;height:19px;fill:#fff}
+.badge{
+  padding:5px 10px;border-radius:8px;font-weight:900;font-size:11.5px;letter-spacing:.1em;
+  background:linear-gradient(135deg,#16a34a,#0e6b12);color:#fff;
+  box-shadow:0 0 16px rgba(34,197,94,.42);
+}
+.hd h1{font-size:clamp(15px,2.2vw,21px);font-weight:900;letter-spacing:.03em}
+.hd-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.pad-pill{
+  cursor:pointer;display:flex;align-items:center;gap:8px;
+  padding:7px 13px;border-radius:999px;font:700 12px/1 Inter,sans-serif;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#d8e8dc;
+  transition:all .15s;
+}
+.pad-pill:hover{background:rgba(255,255,255,.14);color:#fff}
+.pad-pill.ok{background:rgba(16,124,16,.34);border-color:#22c55e;color:#bbf7d0}
+.pad-dot{width:8px;height:8px;border-radius:50%;background:#64748b;flex:0 0 auto}
+.pad-pill.ok .pad-dot{background:#22c55e;box-shadow:0 0 10px #22c55e}
+
+.btn{
+  cursor:pointer;padding:8px 14px;border-radius:999px;font:800 12px/1 Inter,sans-serif;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#e6f4ea;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.btn.pri{
+  background:linear-gradient(180deg,#22c55e,#107c10);border-color:#86efac;color:#031407;
+  box-shadow:0 0 22px rgba(34,197,94,.42);
+}
+.btn.pri:hover{filter:brightness(1.1);color:#031407}
+.btn.arc{background:rgba(255,42,133,.16);border-color:rgba(255,42,133,.5);color:#ffd0e5}
+
+/* COMPANION DOCK (Keep TV in Corner + Background Radio) */
+.dock{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 20px;background:rgba(10,19,13,.88);
+  border-bottom:1px solid rgba(34,197,94,.22);flex:0 0 auto;
+}
+.dock-g{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sw{
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px;border-radius:999px;font:700 12px/1 Inter,sans-serif;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#d7e8dc;
+}
+.sw input{accent-color:#22c55e;width:15px;height:15px;cursor:pointer}
+.sw.on{background:rgba(34,197,94,.18);border-color:rgba(34,197,94,.6);color:#fff}
+.rad-sel{
+  padding:7px 11px;border-radius:999px;border:1px solid rgba(34,197,94,.38);
+  background:#0a150e;color:#e6f5ea;font:700 12px/1 Inter,sans-serif;cursor:pointer;
+}
+.search{
+  padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);color:#fff;font:600 12.5px/1 Inter,sans-serif;width:170px;
+}
+.search::placeholder{color:#8da695}
+.search:focus{outline:none;border-color:#22c55e;background:rgba(16,124,16,.2)}
+
+/* FILTER BAR + SCROLLABLE GAME GRID */
+.main{
+  flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 20px 62px;
+}
+.cats{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{
+  cursor:pointer;padding:7px 13px;border-radius:999px;font:700 12px/1 Inter,sans-serif;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#c3d7c8;
+  transition:all .14s;
+}
+.pill:hover{background:rgba(255,255,255,.14);color:#fff}
+.pill.on{background:#22c55e;border-color:#bbf7d0;color:#041508}
+
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:14px;
+}
+.gcard{
+  position:relative;cursor:pointer;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:2px solid rgba(255,255,255,.12);color:#fff;text-align:left;
+  display:flex;flex-direction:column;transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+.gcard:hover,.gcard.foc,.gcard:focus-visible{
+  transform:translateY(-4px) scale(1.015);border-color:#22c55e;outline:none;
+  box-shadow:0 16px 38px rgba(0,0,0,.6),0 0 24px rgba(34,197,94,.32);
+}
+.art{
+  position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,#0f2d19,#091410);
+}
+.art img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .28s ease}
+.gcard:hover .art img,.gcard.foc .art img{transform:scale(1.06)}
+.art-fb{
+  position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;
+  font-size:40px;font-weight:900;letter-spacing:.03em;color:rgba(255,255,255,.9);
+}
+.tag{
+  position:absolute;top:9px;left:9px;z-index:2;padding:4px 9px;border-radius:999px;
+  font:800 10.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(5,12,8,.82);border:1px solid rgba(255,255,255,.25);color:#fff;
+  backdrop-filter:blur(6px);
+}
+.tag.free{background:rgba(22,163,74,.92);border-color:#bbf7d0;color:#031507}
+.body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.body b{font-size:15.5px;font-weight:800;line-height:1.2}
+.body span{font-size:12px;color:var(--tx2);line-height:1.3}
+.foot{
+  margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;font-weight:800;color:#86efac;
+}
+.play-chip{
+  white-space:nowrap;flex-shrink:0;
+  padding:5px 11px;border-radius:999px;background:rgba(34,197,94,.2);
+  border:1px solid rgba(34,197,94,.55);color:#dcfce7;
+}
+.gcard:hover .play-chip,.gcard.foc .play-chip{background:#22c55e;color:#031407}
+
+.tip{
+  margin-top:16px;padding:11px 15px;border-radius:12px;
+  background:rgba(16,124,16,.14);border:1px solid rgba(34,197,94,.3);
+  font-size:12.5px;color:#c7e2cf;line-height:1.45;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.tip strong{color:#86efac}
+
+/* TOAST */
+#toast{
+  position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:40;
+  padding:9px 18px;border-radius:999px;background:rgba(6,18,10,.95);
+  border:1.5px solid #22c55e;color:#fff;font:700 13px/1.2 Inter,sans-serif;
+  box-shadow:0 12px 34px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .2s;
+}
+#toast.on{opacity:1}
+
+/* CONTROLLER TESTER MODAL */
+#pad-modal{
+  position:fixed;inset:0;z-index:50;background:rgba(3,7,5,.84);
+  backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;
+}
+#pad-modal.on{display:flex}
+.pm-box{
+  width:min(540px,96vw);padding:20px;border-radius:18px;
+  background:#0d1711;border:1.5px solid #22c55e;box-shadow:0 24px 64px rgba(0,0,0,.78);
+}
+.pm-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pm-hd h2{font-size:18px;font-weight:900}
+.pm-name{font-size:12.5px;color:#86efac;margin-bottom:14px}
+.pm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.pm-b{
+  padding:10px 6px;border-radius:10px;text-align:center;font:800 12px/1 Inter,sans-serif;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#b9d1c0;
+}
+.pm-b.on{background:#22c55e;border-color:#dcfce7;color:#031507;box-shadow:0 0 18px rgba(34,197,94,.6)}
+.sticks{display:flex;gap:14px;justify-content:center}
+.stk{
+  width:92px;height:92px;border-radius:50%;position:relative;
+  background:rgba(255,255,255,.05);border:1.5px solid rgba(34,197,94,.45);
+}
+.stk i{
+  position:absolute;width:18px;height:18px;border-radius:50%;
+  background:#22c55e;left:37px;top:37px;box-shadow:0 0 12px #22c55e;
+}
+.stk span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;color:#8da695}
+@media (max-width:640px){
+  .dock{padding:9px 12px}
+  .main{padding:12px 12px 58px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .search{width:130px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hd">
+    <div class="brand">
+      <div class="xorb" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5.8 5.2c1.2 1.4 2 3.3 2 5.3 0 1.4-.4 2.7-1 3.9-.4-1.7-1.7-4-4.2-6.4 1.3-1.2 2.4-2.1 3.2-2.8zM12 4.1c1.6 0 3.1.5 4.4 1.4-1.1.5-2.5 1.5-4.4 3.2-1.9-1.7-3.3-2.7-4.4-3.2C8.9 4.6 10.4 4.1 12 4.1zM6.2 7.2c.8.7 1.9 1.6 3.2 2.8-2.5 2.4-3.8 4.7-4.2 6.4-.6-1.2-1-2.5-1-3.9 0-2 .8-3.9 2-5.3zM12 12.2c2.4 2.1 4.1 4.4 4.7 6.1-1.3 1-2.9 1.6-4.7 1.6s-3.4-.6-4.7-1.6c.6-1.7 2.3-4 4.7-6.1z"/></svg>
+      </div>
+      <span class="badge">CH 601</span>
+      <h1>XBOX CLOUD GAMING HUB</h1>
+    </div>
+    <div class="hd-r">
+      <button type="button" class="pad-pill" id="pad-pill" title="Open Controller Tester">
+        <span class="pad-dot"></span><span id="pad-txt">No Controller Yet · Test</span>
+      </button>
+      <button type="button" class="btn arc" id="btn-arcade">🕹️ Ch. 600 Arcade</button>
+      <button type="button" class="btn pri" id="btn-all">Full Xbox Cloud Library ↗</button>
+    </div>
+  </header>
+
+  <section class="dock">
+    <div class="dock-g">
+      <label class="sw on" id="sw-pip-wrap" title="Pops Cable's mini-TV into the corner when you launch an Xbox game">
+        <input type="checkbox" id="sw-pip" checked>
+        <span>📺 Keep TV Playing in Corner (PiP)</span>
+      </label>
+      <select class="rad-sel" id="rad-sel" aria-label="Background Live Radio while gaming">
+        <option value="">🎵 Background Radio: Off</option>
+        <option value="radiowzpl">🎵 99.5 WZPL (Top 40 Hits)</option>
+        <option value="radiodisney">🎵 Radio Disney</option>
+        <option value="radiowjjk">🎵 104.5 WJJK (Classic Hits)</option>
+        <option value="radiochillsynth">🎵 Chillsynth FM (Lofi Gaming)</option>
+        <option value="radionightride">🎵 Nightride FM (Synthwave)</option>
+        <option value="radiohot108">🎵 Hot 108 Jamz (Hip-Hop)</option>
+        <option value="radiowbgo">🎵 WBGO 88.3 Jazz</option>
+        <option value="__mixer__">🎛️ Open Full 32-Station Radio Mixer…</option>
+      </select>
+    </div>
+    <div class="dock-g">
+      <input type="search" class="search" id="search" placeholder="Search games…" aria-label="Search Xbox Cloud games">
+    </div>
+  </section>
+
+  <main class="main" id="main">
+    <div class="cats">
+      <div class="pills" id="cats">
+        <button type="button" class="pill on" data-c="all">All Games</button>
+        <button type="button" class="pill" data-c="free">Free to Play</button>
+        <button type="button" class="pill" data-c="action">Action &amp; Shooters</button>
+        <button type="button" class="pill" data-c="sports">Sports &amp; Racing</button>
+        <button type="button" class="pill" data-c="coop">Adventure &amp; Co-Op</button>
+      </div>
+      <div style="font-size:12px;color:#92ad9a;font-weight:700">D-Pad / Arrows to browse · A / Enter to launch</div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="tip">
+      <div><strong>How it works:</strong> Microsoft blocks Xbox Cloud Gaming inside embedded web frames, so clicking any game launches official <strong>xbox.com/play</strong> in a full-screen tab while keeping your <strong>Cable Corner TV (PiP)</strong> or <strong>Background Radio</strong> running! Close that tab anytime to jump right back into Cable.</div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="pad-modal" role="dialog" aria-modal="true" aria-label="Controller Tester">
+  <div class="pm-box">
+    <div class="pm-hd">
+      <h2>🎮 Xbox / Gamepad Tester</h2>
+      <button type="button" class="btn" id="pm-close">Done</button>
+    </div>
+    <div class="pm-name" id="pm-name">Connect an Xbox, PlayStation, or Bluetooth controller and press any button…</div>
+    <div class="pm-grid" id="pm-grid">
+      <div class="pm-b" data-b="0">A / Cross</div>
+      <div class="pm-b" data-b="1">B / Circle</div>
+      <div class="pm-b" data-b="2">X / Square</div>
+      <div class="pm-b" data-b="3">Y / Triangle</div>
+      <div class="pm-b" data-b="4">LB / L1</div>
+      <div class="pm-b" data-b="5">RB / R1</div>
+      <div class="pm-b" data-b="6">LT / L2</div>
+      <div class="pm-b" data-b="7">RT / R2</div>
+      <div class="pm-b" data-b="12">D-Up</div>
+      <div class="pm-b" data-b="13">D-Down</div>
+      <div class="pm-b" data-b="14">D-Left</div>
+      <div class="pm-b" data-b="15">D-Right</div>
+    </div>
+    <div class="sticks">
+      <div class="stk"><i id="stk-l"></i><span>LEFT STICK</span></div>
+      <div class="stk"><i id="stk-r"></i><span>RIGHT STICK</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var GAMES = [
+    {
+      title: "Fortnite",
+      cat: ["free", "action"],
+      badge: "FREE · NO GAME PASS",
+      free: true,
+      sub: "Battle Royale, Zero Build, LEGO & Festival · Free with any Xbox account",
+      url: "https://www.xbox.com/en-us/play/games/fortnite/bt5p2x999vh2",
+      img: "https://store-images.s-microsoft.com/image/apps.1768.70702278257994163.557d3957-ee83-46b3-8b3d-29aed65fd4dc.c5a144b8-7286-470a-b936-0b14601e85b6?h=420&format=jpg",
+      bg: "linear-gradient(135deg,#2563eb,#7c3aed)"
+    },
+    {
+      title: "Call of Duty: Warzone",
+      cat: ["free", "action"],
+      badge: "FREE TO PLAY",
+      free: true,
+      sub: "Massive Battle Royale & Resurgence combat arena in the cloud",
+      url: "https://www.xbox.com/en-us/play/games/call-of-duty-warzone/9nnfg8bqrcxl",
+      img: "https://store-images.s-microsoft.com/image/apps.49813.13739535057760905.64d1d264-ebf5-48f6-a5d3-2ac9c96b636b.22659708-0547-4e5b-a8b1-f53da3ea0454?h=420&format=jpg",
+      bg: "linear-gradient(135deg,#1e293b,#0f172a)"
+    },
+    {
+      title: "Forza Horizon 5",
+      cat: ["sports"],
+      badge: "GAME PASS · RACING",
+      sub: "Open-world racing festival across Mexico in hundreds of iconic cars",
+      url: "https://www.xbox.com/en-us/play/games/forza-horizon-5/9nnx1vvr3knq",
+      img: "https://store-images.s-microsoft.com/image/apps.33953.13734397844529069.202e3fc9-37d6-4853-a58b-fabe504b71e8.f2095594-0eab-4b96-92fd-f01b9cf9346f?h=420&format=jpg",
+      bg: "linear-gradient(135deg,#ea580c,#db2777)"
+    },
+    {
+      title: "Halo Infinite",
+      cat: ["action"],
+      badge: "GAME PASS · SHOOTER",
+      sub: "Master Chief campaign & arena multiplayer with Forge custom games",
+      url: "https://www.xbox.com/en-us/play/games/halo-infinite/9np1p1wfs0lb",
+      img: "",
+      bg: "linear-gradient(135deg,#14532d,#0f766e)"
+    },
+    {
+      title: "Grand Theft Auto V",
+      cat: ["action"],
+      badge: "OPEN WORLD",
+      sub: "Los Santos Story Mode & GTA Online for Xbox Series X|S",
+      url: "https://www.xbox.com/en-us/play/games/grand-theft-auto-v-xbox-series-x%7Cs/9nxmbtb02zsf",
+      img: "https://store-images.s-microsoft.com/image/apps.3117.14492969036550054.5a1d40f5-fe0d-427a-bd14-9a9ed15a423c.f601beb2-973f-47de-ad1a-ccec296ee4d1?h=420&format=jpg",
+      bg: "linear-gradient(135deg,#166534,#ca8a04)"
+    },
+    {
+      title: "EA SPORTS Madden NFL 26",
+      cat: ["sports"],
+      badge: "SPORTS · NFL",
+      sub: "Franchise, Ultimate Team & head-to-head pro football on cloud",
+      url: "https://www.xbox.com/en-us/play/games/ea-sports-madden-nfl-26/9nvd16np4j8t",
+      img: "https://store-images.s-microsoft.com/image/apps.19053.14396710821719966.730a4ed9-c54b-46d0-88ec-a2e00b01241b.7ea07636-fe1e-4c72-849c-92f8ac8c8944?h=420&format=jpg",
+      bg: "linear-gradient(135deg,#1d4ed8,#991b1b)"
+    },
+    {
+      title: "MLB The Show 26",
+      cat: ["sports"],
+      badge: "SPORTS · BASEBALL",
+      sub: "Road to the Show, Diamond Dynasty & Franchise baseball",
+      url: "https://www.xbox.com/en-us/play/games/mlb-the-show-26/9njwhnlfsqvr",
+      img: "https://store-images.s-microsoft.com/image/apps.34733.13672918634131372.d0f59069-66d6-4edf-b48d-2ba0ebbc6724.1e32c537-c0af-41b0-9cb9-7c22d1a0b029?h=420&format=jpg",
+      bg: "linear-gradient(135deg,#0c4a6e,#be123c)"
+    },
+    {
+      title: "Indiana Jones & the Great Circle",
+      cat: ["coop", "action"],
+      badge: "GAME PASS · ADVENTURE",
+      sub: "Cinematic globe-trotting first-person adventure mystery",
+      url: "https://www.xbox.com/en-us/play/games/indiana-jones-and-the-great-circle/9n8fq28z6qx3",
+      img: "",
+      bg: "linear-gradient(135deg,#78350f,#451a03)"
+    },
+    {
+      title: "Starfield",
+      cat: ["coop"],
+      badge: "GAME PASS · SCI-FI RPG",
+      sub: "Bethesda's epic space exploration RPG across 1,000+ planets",
+      url: "https://www.xbox.com/en-us/play/games/starfield/9ncjsxwztp88",
+      img: "",
+      bg: "linear-gradient(135deg,#1e1b4b,#312e81)"
+    },
+    {
+      title: "Sea of Thieves",
+      cat: ["coop"],
+      badge: "GAME PASS · CO-OP",
+      sub: "Sail with friends, hunt treasure & battle pirate ships together",
+      url: "https://www.xbox.com/en-us/play/games/sea-of-thieves-2026-edition/9p2n57mc619k",
+      img: "https://store-images.s-microsoft.com/image/apps.16127.14554784103656548.5229b523-ba31-4e1e-8b9b-af4211062227.7176a52d-9b92-4c1b-b756-af25abfa99c5?h=420&format=jpg",
+      bg: "linear-gradient(135deg,#0f766e,#064e3b)"
+    },
+    {
+      title: "Minecraft Legends",
+      cat: ["coop"],
+      badge: "GAME PASS · FAMILY",
+      sub: "Unite the Overworld & battle piglins in action strategy co-op",
+      url: "https://www.xbox.com/en-us/play/games/minecraft-legends/9nf0d13rpx5l",
+      img: "",
+      bg: "linear-gradient(135deg,#15803d,#0284c7)"
+    },
+    {
+      title: "Grounded",
+      cat: ["coop"],
+      badge: "GAME PASS · SURVIVAL",
+      sub: "Shrunk to the size of an ant — build bases & survive the backyard",
+      url: "https://www.xbox.com/en-us/play/games/grounded/9pjthrnvh62h",
+      img: "https://store-images.s-microsoft.com/image/apps.27514.14280109286674604.1fb359e4-01eb-4818-b992-b225ce4869c9.c9733025-0344-4e66-aff1-ee3bcf9016a7?h=420&format=jpg",
+      bg: "linear-gradient(135deg,#3f6212,#166534)"
+    }
+  ];
+
+  var curCat = "all", curQ = "", focIdx = 0;
+  var gridEl = document.getElementById("grid");
+  var swPip = document.getElementById("sw-pip");
+  var swPipWrap = document.getElementById("sw-pip-wrap");
+  var radSel = document.getElementById("rad-sel");
+  var toastEl = document.getElementById("toast");
+  var toastT = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 2800);
+  }
+
+  function parentWin() {
+    try { return (window.parent && window.parent !== window) ? window.parent : null; } catch (e) { return null; }
+  }
+
+  function launchGame(title, url) {
+    var P = parentWin();
+    // 1. Optional Corner Mini-TV (PiP)
+    if (swPip.checked && P && P.CABLE_PIP) {
+      try {
+        if (!P.CABLE_PIP.isOpen()) P.CABLE_PIP.open();
+        if (P.CABLE_PIP.popOut) P.CABLE_PIP.popOut();
+      } catch (e) {}
+    }
+    // 2. Open official Xbox Cloud Gaming in full-screen tab
+    var w = window.open(url, "_blank", "noopener,noreferrer");
+    if (!w) window.location.href = url;
+    toast("Launching " + title + " on Xbox Cloud Gaming ↗");
+  }
+
+  function filtered() {
+    var q = curQ.trim().toLowerCase();
+    return GAMES.filter(function (g) {
+      if (curCat !== "all" && g.cat.indexOf(curCat) < 0) return false;
+      if (q && (g.title + " " + g.sub + " " + g.badge).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+
+  function render() {
+    var list = filtered();
+    gridEl.innerHTML = "";
+    if (!list.length) {
+      gridEl.innerHTML = '<div style="grid-column:1/-1;padding:30px;text-align:center;color:#9fb8a6;font-weight:700">No games matched "' + curQ + '" — click "Full Xbox Cloud Library" above to browse all 400+ Xbox Cloud titles!</div>';
+      return;
+    }
+    if (focIdx >= list.length) focIdx = 0;
+    list.forEach(function (g, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gcard" + (idx === focIdx ? " foc" : "");
+      btn.dataset.idx = idx;
+      var initials = g.title.split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
+      btn.innerHTML =
+        '<div class="art" style="background:' + g.bg + '">' +
+          '<div class="art-fb">' + initials + '</div>' +
+          (g.img ? '<img src="' + g.img + '" alt="' + g.title + '" loading="lazy" onerror="this.remove()">' : '') +
+          '<span class="tag' + (g.free ? ' free' : '') + '">' + g.badge + '</span>' +
+        '</div>' +
+        '<div class="body">' +
+          '<b>' + g.title + '</b>' +
+          '<span>' + g.sub + '</span>' +
+          '<div class="foot"><span>Xbox Cloud Gaming</span><span class="play-chip">Play ↗</span></div>' +
+        '</div>';
+      btn.onclick = function () {
+        focIdx = idx;
+        updateFocus();
+        launchGame(g.title, g.url);
+      };
+      gridEl.appendChild(btn);
+    });
+  }
+
+  function updateFocus() {
+    var cards = gridEl.querySelectorAll(".gcard");
+    cards.forEach(function (c, i) { c.classList.toggle("foc", i === focIdx); });
+    if (cards[focIdx]) cards[focIdx].scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function moveFocus(delta) {
+    var cards = gridEl.querySelectorAll(".gcard");
+    if (!cards.length) return;
+    focIdx = (focIdx + delta + cards.length) % cards.length;
+    updateFocus();
+  }
+
+  // Category filter clicks
+  document.getElementById("cats").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".pill");
+    if (!b) return;
+    curCat = b.dataset.c;
+    focIdx = 0;
+    document.querySelectorAll(".pill").forEach(function (p) { p.classList.toggle("on", p === b); });
+    render();
+  });
+
+  document.getElementById("search").addEventListener("input", function (ev) {
+    curQ = ev.target.value;
+    focIdx = 0;
+    render();
+  });
+
+  // PiP toggle visual state
+  swPip.addEventListener("change", function () {
+    swPipWrap.classList.toggle("on", swPip.checked);
+    toast(swPip.checked ? "Corner Mini-TV (PiP) will pop out when you launch a game" : "Corner Mini-TV (PiP) off");
+  });
+
+  // Background Radio companion selector (uses Cable's live Simulcast Mixer!)
+  radSel.addEventListener("change", function () {
+    var val = radSel.value;
+    var P = parentWin();
+    if (!P || !P.CableMixer) {
+      if (val) toast("Open inside Cable to stream Background Radio");
+      return;
+    }
+    if (!val) {
+      P.CableMixer.stop();
+      toast("Background Radio stopped");
+      return;
+    }
+    if (val === "__mixer__") {
+      radSel.value = "";
+      P.CableMixer.open();
+      return;
+    }
+    var st = P.CABLE && P.CABLE.CH ? P.CABLE.CH.filter(function (c) { return c.id === val; })[0] : null;
+    if (st) {
+      P.CableMixer.play(st);
+      toast("Playing " + st.name + " in the background 🎵");
+    } else {
+      P.CableMixer.open();
+    }
+  });
+
+  // Full Xbox Cloud Library & Arcade switcher
+  document.getElementById("btn-all").onclick = function () {
+    launchGame("Xbox Cloud Gaming Library", "https://www.xbox.com/en-us/play");
+  };
+  document.getElementById("btn-arcade").onclick = function () {
+    var P = parentWin();
+    if (P && P.CABLE && P.CABLE.CH) {
+      var arc = P.CABLE.CH.filter(function (c) { return c.id === "arcade"; })[0];
+      if (arc) { P.CABLE.goLive(); P.CABLE.tune(arc.idx); return; }
+    }
+    window.location.href = "arcade.html";
+  };
+
+  // Keyboard navigation
+  document.addEventListener("keydown", function (ev) {
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+    var cols = Math.max(1, Math.floor(gridEl.clientWidth / 244));
+    if (ev.key === "ArrowRight") { ev.preventDefault(); moveFocus(1); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); moveFocus(-1); }
+    else if (ev.key === "ArrowDown") { ev.preventDefault(); moveFocus(cols); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); moveFocus(-cols); }
+    else if (ev.key === "Enter") {
+      var cards = gridEl.querySelectorAll(".gcard");
+      if (cards[focIdx]) { ev.preventDefault(); cards[focIdx].click(); }
+    }
+  });
+
+  // Live Gamepad / Xbox Controller Detector + Tester + Navigation
+  var padPill = document.getElementById("pad-pill");
+  var padTxt = document.getElementById("pad-txt");
+  var padModal = document.getElementById("pad-modal");
+  var pmName = document.getElementById("pm-name");
+  var stkL = document.getElementById("stk-l"), stkR = document.getElementById("stk-r");
+  var lastMove = 0, lastA = false;
+
+  padPill.onclick = function () { padModal.classList.add("on"); };
+  document.getElementById("pm-close").onclick = function () { padModal.classList.remove("on"); };
+  padModal.addEventListener("click", function (ev) { if (ev.target === padModal) padModal.classList.remove("on"); });
+
+  function pollPad() {
+    var pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    var gp = null;
+    for (var i = 0; i < pads.length; i++) { if (pads[i] && pads[i].connected) { gp = pads[i]; break; } }
+
+    if (gp) {
+      var shortName = gp.id.replace(/\s*\([^)]*\)/g, "").trim().slice(0, 26) || "Controller";
+      padPill.classList.add("ok");
+      padTxt.textContent = shortName + " Connected · Test";
+      pmName.textContent = "Connected: " + gp.id;
+
+      // Update Tester modal buttons & sticks
+      if (padModal.classList.contains("on")) {
+        padModal.querySelectorAll(".pm-b").forEach(function (el) {
+          var bi = parseInt(el.dataset.b, 10);
+          var pressed = gp.buttons[bi] && gp.buttons[bi].pressed;
+          el.classList.toggle("on", !!pressed);
+        });
+        var lx = gp.axes[0] || 0, ly = gp.axes[1] || 0, rx = gp.axes[2] || 0, ry = gp.axes[3] || 0;
+        stkL.style.left = (37 + lx * 28) + "px"; stkL.style.top = (37 + ly * 28) + "px";
+        stkR.style.left = (37 + rx * 28) + "px"; stkR.style.top = (37 + ry * 28) + "px";
+      } else {
+        // Direct Xbox controller browsing inside Ch. 601!
+        var now = Date.now();
+        var cols = Math.max(1, Math.floor(gridEl.clientWidth / 244));
+        if (now - lastMove > 190) {
+          var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
+          if ((gp.buttons[15] && gp.buttons[15].pressed) || ax > 0.55) { moveFocus(1); lastMove = now; }
+          else if ((gp.buttons[14] && gp.buttons[14].pressed) || ax < -0.55) { moveFocus(-1); lastMove = now; }
+          else if ((gp.buttons[13] && gp.buttons[13].pressed) || ay > 0.55) { moveFocus(cols); lastMove = now; }
+          else if ((gp.buttons[12] && gp.buttons[12].pressed) || ay < -0.55) { moveFocus(-cols); lastMove = now; }
+        }
+        var aDown = !!(gp.buttons[0] && gp.buttons[0].pressed);
+        if (aDown && !lastA) {
+          var cards = gridEl.querySelectorAll(".gcard");
+          if (cards[focIdx]) cards[focIdx].click();
+        }
+        lastA = aDown;
+      }
+    } else {
+      padPill.classList.remove("ok");
+      padTxt.textContent = "No Controller Yet · Test";
+    }
+    requestAnimationFrame(pollPad);
+  }
+
+  render();
+  requestAnimationFrame(pollPad);
+})();
+</script>
+</body>
+</html>
