@@ -27,10 +27,12 @@ struct CableTopNav: View {
     @Binding var activeScreen: CableScreen
     let onGoLive: () -> Void
 
+    @Environment(\.cableEra) private var era
     @State private var clockText = Self.formattedClock()
     private let timer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
 
     var body: some View {
+        let _ = era
         HStack(spacing: 28) {
             CableWordmark(height: 46)
 

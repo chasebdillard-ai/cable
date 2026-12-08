@@ -90,6 +90,7 @@ struct ContentView: View {
                 }
             }
         }
+        .environment(\.cableEra, service.eraTheme)
         .fullScreenCover(isPresented: $isWatchingLive) {
             LivePlayerView(
                 onOpenHome: {
@@ -123,12 +124,14 @@ struct ContentView: View {
             .environmentObject(service)
             .environmentObject(player)
             .environmentObject(remote)
+            .environment(\.cableEra, service.eraTheme)
             .sheet(item: $detailsChannel) { ch in
                 ProgramDetailsSheet(channel: ch, onWatch: {
                     detailsChannel = nil
                     watchChannel(ch)
                 })
                 .environmentObject(service)
+                .environment(\.cableEra, service.eraTheme)
             }
         }
         .fullScreenCover(isPresented: $isMultiviewOpen) {
@@ -146,10 +149,12 @@ struct ContentView: View {
                 }
             )
             .environmentObject(service)
+            .environment(\.cableEra, service.eraTheme)
         }
         .sheet(isPresented: $showPairingSheet) {
             PhoneRemotePairingView()
                 .environmentObject(remote)
+                .environment(\.cableEra, service.eraTheme)
         }
         .sheet(item: $detailsChannel) { ch in
             ProgramDetailsSheet(channel: ch, onWatch: {
@@ -157,6 +162,7 @@ struct ContentView: View {
                 watchChannel(ch)
             })
             .environmentObject(service)
+            .environment(\.cableEra, service.eraTheme)
         }
         .task {
             wirePhoneRemote()

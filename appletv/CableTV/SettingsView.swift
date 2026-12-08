@@ -20,6 +20,10 @@ struct SettingsView: View {
                     .foregroundColor(CableTheme.tx)
                     .padding(.bottom, 12)
 
+                settingsRow(title: "Theme / Cable Era", value: "\(service.eraTheme.label) · \(service.eraTheme.subtitle)") {
+                    service.cycleEraTheme()
+                }
+
                 settingsRow(title: "Start Cable on", value: service.startupScreen.rawValue) {
                     service.cycleStartupScreen()
                 }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>
-try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker && navigator.serviceWorker.controller) document.documentElement.classList.add("wf"); } catch (e) {} /* fonts already in the service-worker cache: on from the first frame */
+try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker && navigator.serviceWorker.controller) document.documentElement.classList.add("wf"); var _ct = localStorage.getItem("cable_theme"); if (_ct && _ct !== "modern") document.documentElement.setAttribute("data-theme", _ct); } catch (e) {} /* fonts & theme ready from the first frame */
 /* Boot guard (2026-11-21, Fire TV blue-screen work): any script error / failed script or stylesheet load before Cable has
    started shows as readable text (with the device + WebView version) instead of an empty screen; a 30 s watchdog says so if the
    lineup never finishes loading. After a normal start it stays silent (add ?debug=1 to keep it on). Also: Cable app 1.0 for
@@ -85,6 +85,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="apple-touch-startup-image" href="splash/launch-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="stylesheet" href="app.css?v=cfd8ebbd">
+<link rel="stylesheet" href="themes.css?v=7aabb427">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -311,9 +312,10 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     </div>
   </div>
 </div>
-<script src="app.js?v=0bbade92" defer></script>
+<script src="app.js?v=a1e7d1fa" defer></script>
 <script src="gamepad.js?v=b29169bc" defer></script>
 <script src="cast.js?v=d8140533" defer></script>
+<script src="themes.js?v=37a2fb4c" defer></script>
 <script src="rlink.js?v=0dca2f68" defer></script>
 <script src="remote-tv.js?v=f8c49766" defer></script>
 <script src="tvlogin.js?v=a71b6150" defer></script>
@@ -322,6 +324,6 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="promo-me.js?v=1" defer></script>
 <script src="promo-ssm.js?v=b1800ca6" defer></script>
 <script src="aaa-bug.js?v=f9b03baa" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=e4774d11").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=576056a9").catch(function () {}); });</script>
 </body>
 </html>

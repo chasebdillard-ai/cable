@@ -1,57 +1,247 @@
 import SwiftUI
 
-/// Exact Cable 2026 visual identity translated 1:1 from app.css for Apple TV (tvOS).
-enum CableTheme {
-    // Palette (app.css :root)
-    static let bg = Color(red: 7/255, green: 9/255, blue: 15/255)          // #07090f
-    static let bg2 = Color(red: 12/255, green: 15/255, blue: 23/255)       // #0c0f17
-    static let s1 = Color(red: 16/255, green: 19/255, blue: 28/255)        // #10131c
-    static let s2 = Color(red: 23/255, green: 27/255, blue: 39/255)        // #171b27
-    static let s3 = Color(red: 32/255, green: 38/255, blue: 58/255)        // #20263a
-    static let s4 = Color(red: 42/255, green: 49/255, blue: 73/255)        // #2a3149
+/// Cable Era Themes for Apple TV (tvOS) — matching themes.css 1:1.
+enum CableEra: String, CaseIterable, Identifiable {
+    case modern = "modern"
+    case retro80s = "retro80s"
+    case retro90s = "retro90s"
+    case retro2000s = "retro2000s"
 
-    static let tx = Color(red: 243/255, green: 245/255, blue: 250/255)     // #f3f5fa
-    static let tx2 = Color(red: 170/255, green: 177/255, blue: 195/255)    // #aab1c3
-    static let tx3 = Color(red: 111/255, green: 119/255, blue: 144/255)    // #6f7790
-    static let darkInk = Color(red: 10/255, green: 12/255, blue: 18/255)   // #0a0c12
+    var id: String { rawValue }
 
-    static let red = Color(red: 232/255, green: 23/255, blue: 63/255)      // #e8173f
-    static let red2 = Color(red: 255/255, green: 51/255, blue: 85/255)     // #ff3355
-    static let gold = Color(red: 245/255, green: 184/255, blue: 65/255)    // #f5b841
-    static let ice = Color(red: 124/255, green: 196/255, blue: 255/255)    // #7cc4ff
-    static let ok = Color(red: 61/255, green: 220/255, blue: 151/255)      // #3ddc97
+    var label: String {
+        switch self {
+        case .modern: return "Modern"
+        case .retro80s: return "Retro '80s"
+        case .retro90s: return "Retro '90s"
+        case .retro2000s: return "Retro 2000s"
+        }
+    }
 
-    static let ln = Color.white.opacity(0.08)
-    static let ln2 = Color.white.opacity(0.16)
+    var subtitle: String {
+        switch self {
+        case .modern: return "2026 · Default"
+        case .retro80s: return "1986 · CRT Box"
+        case .retro90s: return "1996 · Prevue"
+        case .retro2000s: return "2006 · HD Glass"
+        }
+    }
+
+    var next: CableEra {
+        let all = Self.allCases
+        let idx = all.firstIndex(of: self) ?? 0
+        return all[(idx + 1) % all.count]
+    }
 }
 
-/// Exact #tv radial ambient glow background from app.css.
+private struct CableEraEnvironmentKey: EnvironmentKey {
+    static let defaultValue: CableEra = .modern
+}
+
+extension EnvironmentValues {
+    var cableEra: CableEra {
+        get { self[CableEraEnvironmentKey.self] }
+        set { self[CableEraEnvironmentKey.self] = newValue }
+    }
+}
+
+/// Exact Cable visual identity supporting Modern, Retro '80s, Retro '90s, and Retro 2000s.
+enum CableTheme {
+    static var active: CableEra = .modern
+
+    static var bg: Color {
+        switch active {
+        case .modern: return Color(red: 7/255, green: 9/255, blue: 15/255)
+        case .retro80s: return Color(red: 7/255, green: 9/255, blue: 20/255)
+        case .retro90s: return Color(red: 6/255, green: 18/255, blue: 58/255)
+        case .retro2000s: return Color(red: 4/255, green: 14/255, blue: 29/255)
+        }
+    }
+
+    static var bg2: Color {
+        switch active {
+        case .modern: return Color(red: 12/255, green: 15/255, blue: 23/255)
+        case .retro80s: return Color(red: 13/255, green: 16/255, blue: 36/255)
+        case .retro90s: return Color(red: 10/255, green: 29/255, blue: 89/255)
+        case .retro2000s: return Color(red: 8/255, green: 26/255, blue: 52/255)
+        }
+    }
+
+    static var s1: Color {
+        switch active {
+        case .modern: return Color(red: 16/255, green: 19/255, blue: 28/255)
+        case .retro80s: return Color(red: 17/255, green: 23/255, blue: 54/255)
+        case .retro90s: return Color(red: 13/255, green: 37/255, blue: 112/255)
+        case .retro2000s: return Color(red: 13/255, green: 36/255, blue: 70/255)
+        }
+    }
+
+    static var s2: Color {
+        switch active {
+        case .modern: return Color(red: 23/255, green: 27/255, blue: 39/255)
+        case .retro80s: return Color(red: 24/255, green: 33/255, blue: 77/255)
+        case .retro90s: return Color(red: 20/255, green: 51/255, blue: 143/255)
+        case .retro2000s: return Color(red: 19/255, green: 50/255, blue: 95/255)
+        }
+    }
+
+    static var s3: Color {
+        switch active {
+        case .modern: return Color(red: 32/255, green: 38/255, blue: 58/255)
+        case .retro80s: return Color(red: 33/255, green: 46/255, blue: 107/255)
+        case .retro90s: return Color(red: 29/255, green: 68/255, blue: 176/255)
+        case .retro2000s: return Color(red: 26/255, green: 68/255, blue: 125/255)
+        }
+    }
+
+    static var s4: Color {
+        switch active {
+        case .modern: return Color(red: 42/255, green: 49/255, blue: 73/255)
+        case .retro80s: return Color(red: 45/255, green: 61/255, blue: 140/255)
+        case .retro90s: return Color(red: 41/255, green: 85/255, blue: 204/255)
+        case .retro2000s: return Color(red: 35/255, green: 88/255, blue: 158/255)
+        }
+    }
+
+    static var tx: Color {
+        active == .retro80s ? Color(red: 1.0, green: 246/255, blue: 214/255) : Color(red: 243/255, green: 245/255, blue: 250/255)
+    }
+
+    static var tx2: Color {
+        switch active {
+        case .modern: return Color(red: 170/255, green: 177/255, blue: 195/255)
+        case .retro80s: return Color(red: 157/255, green: 232/255, blue: 1.0)
+        case .retro90s: return Color(red: 210/255, green: 228/255, blue: 1.0)
+        case .retro2000s: return Color(red: 180/255, green: 221/255, blue: 1.0)
+        }
+    }
+
+    static var tx3: Color {
+        switch active {
+        case .modern: return Color(red: 111/255, green: 119/255, blue: 144/255)
+        case .retro80s: return Color(red: 110/255, green: 148/255, blue: 214/255)
+        case .retro90s: return Color(red: 146/255, green: 183/255, blue: 242/255)
+        case .retro2000s: return Color(red: 117/255, green: 166/255, blue: 214/255)
+        }
+    }
+
+    static let darkInk = Color(red: 10/255, green: 12/255, blue: 18/255)
+
+    static var red: Color {
+        active == .retro80s ? Color(red: 1.0, green: 46/255, blue: 151/255) : Color(red: 232/255, green: 23/255, blue: 63/255)
+    }
+
+    static var red2: Color {
+        switch active {
+        case .modern: return Color(red: 255/255, green: 51/255, blue: 85/255)
+        case .retro80s: return Color(red: 0/255, green: 229/255, blue: 255/255)
+        case .retro90s: return Color(red: 255/255, green: 212/255, blue: 59/255)
+        case .retro2000s: return Color(red: 92/255, green: 208/255, blue: 255/255)
+        }
+    }
+
+    static var gold: Color {
+        switch active {
+        case .modern: return Color(red: 245/255, green: 184/255, blue: 65/255)
+        case .retro80s: return Color(red: 255/255, green: 176/255, blue: 0/255)
+        case .retro90s: return Color(red: 255/255, green: 212/255, blue: 59/255)
+        case .retro2000s: return Color(red: 56/255, green: 198/255, blue: 255/255)
+        }
+    }
+
+    static var ice: Color { Color(red: 124/255, green: 196/255, blue: 1.0) }
+    static var ok: Color { Color(red: 61/255, green: 220/255, blue: 151/255) }
+
+    static var focusFill: Color {
+        switch active {
+        case .modern: return .white
+        case .retro80s: return Color(red: 255/255, green: 176/255, blue: 0/255)
+        case .retro90s: return Color(red: 255/255, green: 212/255, blue: 59/255)
+        case .retro2000s: return Color(red: 114/255, green: 216/255, blue: 255/255)
+        }
+    }
+
+    static var cornerRadius: CGFloat {
+        switch active {
+        case .modern: return 16
+        case .retro80s: return 3
+        case .retro90s: return 7
+        case .retro2000s: return 14
+        }
+    }
+
+    static var ln: Color {
+        switch active {
+        case .modern: return Color.white.opacity(0.08)
+        case .retro80s: return Color(red: 0, green: 229/255, blue: 1).opacity(0.32)
+        case .retro90s: return Color(red: 160/255, green: 198/255, blue: 1).opacity(0.36)
+        case .retro2000s: return Color(red: 140/255, green: 215/255, blue: 1).opacity(0.28)
+        }
+    }
+
+    static var ln2: Color {
+        switch active {
+        case .modern: return Color.white.opacity(0.16)
+        case .retro80s: return Color(red: 255/255, green: 176/255, blue: 0).opacity(0.65)
+        case .retro90s: return Color(red: 255/255, green: 212/255, blue: 59/255).opacity(0.72)
+        case .retro2000s: return Color(red: 92/255, green: 214/255, blue: 1).opacity(0.58)
+        }
+    }
+}
+
+/// Era-aware #tv backdrop matching Modern, Retro '80s, Retro '90s, and Retro 2000s.
 struct CableBackdropView: View {
+    @Environment(\.cableEra) private var era
+
     var body: some View {
         ZStack {
-            CableTheme.bg
-            RadialGradient(
-                colors: [Color(red: 26/255, green: 16/255, blue: 48/255).opacity(0.85), .clear],
-                center: UnitPoint(x: 0.82, y: -0.05),
-                startRadius: 20,
-                endRadius: 900
-            )
-            RadialGradient(
-                colors: [Color(red: 15/255, green: 26/255, blue: 51/255).opacity(0.9), .clear],
-                center: UnitPoint(x: 0.0, y: 0.0),
-                startRadius: 20,
-                endRadius: 850
-            )
+            switch era {
+            case .modern:
+                CableTheme.bg
+                RadialGradient(
+                    colors: [Color(red: 26/255, green: 16/255, blue: 48/255).opacity(0.85), .clear],
+                    center: UnitPoint(x: 0.82, y: -0.05),
+                    startRadius: 20,
+                    endRadius: 900
+                )
+                RadialGradient(
+                    colors: [Color(red: 15/255, green: 26/255, blue: 51/255).opacity(0.9), .clear],
+                    center: UnitPoint(x: 0.0, y: 0.0),
+                    startRadius: 20,
+                    endRadius: 850
+                )
+            case .retro80s:
+                LinearGradient(
+                    colors: [Color(red: 24/255, green: 33/255, blue: 82/255), Color(red: 7/255, green: 9/255, blue: 20/255)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            case .retro90s:
+                LinearGradient(
+                    colors: [Color(red: 24/255, green: 63/255, blue: 166/255), Color(red: 11/255, green: 32/255, blue: 99/255), Color(red: 5/255, green: 15/255, blue: 54/255)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            case .retro2000s:
+                RadialGradient(
+                    colors: [Color(red: 27/255, green: 92/255, blue: 168/255), Color(red: 11/255, green: 36/255, blue: 71/255), Color(red: 4/255, green: 13/255, blue: 28/255)],
+                    center: UnitPoint(x: 0.5, y: -0.1),
+                    startRadius: 40,
+                    endRadius: 1200
+                )
+            }
         }
         .ignoresSafeArea()
     }
 }
 
-/// Cable's signature red pulsing LIVE / ON NOW pill.
+/// Cable's signature LIVE / ON NOW pill.
 struct CableLivePill: View {
     var text: String = "LIVE"
-    var accent: Color = CableTheme.red2
+    var accent: Color = CableTheme.red
     var showDot: Bool = false
+
+    @Environment(\.cableEra) private var era
 
     var body: some View {
         HStack(spacing: 6) {
@@ -68,11 +258,11 @@ struct CableLivePill: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 5)
         .background(accent)
-        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: era == .retro80s ? 2 : 6, style: .continuous))
     }
 }
 
-/// Cable's signature rotating red-arc tuning spinner (#cover .cv-txt::after).
+/// Cable's signature rotating tuning spinner.
 struct CableTuningSpinner: View {
     @State private var angle: Double = 0
 
@@ -94,48 +284,56 @@ struct CableTuningSpinner: View {
     }
 }
 
-// MARK: - Cable Signature Pure-White Focus Button Styles
+// MARK: - Era-Aware Cable Focus Button Styles
 
-/// Pill button (.btn / .nv / .chip) — inverts to pure white #fff with dark ink #0a0c12 on focus.
 struct CablePillButtonStyle: ButtonStyle {
     var primary: Bool = false
     var active: Bool = false
     var compact: Bool = false
 
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.cableEra) private var era
 
     func makeBody(configuration: Configuration) -> some View {
+        let _ = era
         let fill: Color = {
-            if isFocused { return .white }
-            if primary { return .white }
-            if active { return Color.white.opacity(0.16) }
-            return Color.white.opacity(0.10)
+            if isFocused { return CableTheme.focusFill }
+            if primary { return CableTheme.focusFill }
+            if active { return CableTheme.s3 }
+            return CableTheme.s2.opacity(0.88)
         }()
         let ink: Color = (isFocused || primary) ? CableTheme.darkInk : CableTheme.tx
+        let rad: CGFloat = era == .retro80s ? 3 : (era == .retro90s ? 6 : 999)
 
         configuration.label
             .foregroundColor(ink)
             .padding(.horizontal, compact ? 20 : 26)
             .padding(.vertical, compact ? 11 : 15)
             .background(fill)
-            .clipShape(Capsule())
-            .shadow(color: isFocused ? Color.black.opacity(0.55) : .clear, radius: 18, y: 8)
+            .clipShape(RoundedRectangle(cornerRadius: rad, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: rad, style: .continuous)
+                    .stroke(isFocused ? Color.white : CableTheme.ln, lineWidth: isFocused ? 2 : 1)
+            )
+            .shadow(color: isFocused ? CableTheme.focusFill.opacity(0.45) : .clear, radius: 18, y: 6)
             .scaleEffect(configuration.isPressed ? 0.97 : (isFocused ? 1.05 : 1.0))
             .animation(.easeOut(duration: 0.14), value: isFocused)
             .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
     }
 }
 
-/// Square-rounded Live TV action tile (#remote button) — pure white on focus.
 struct CableTileButtonStyle: ButtonStyle {
     var active: Bool = false
     var activeFill: Color = .white
 
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.cableEra) private var era
 
     func makeBody(configuration: Configuration) -> some View {
-        let fill: Color = isFocused ? .white : (active ? activeFill : CableTheme.s1.opacity(0.88))
-        let ink: Color = (isFocused || (active && activeFill == .white)) ? CableTheme.darkInk : .white
+        let _ = era
+        let fill: Color = isFocused ? CableTheme.focusFill : (active ? activeFill : CableTheme.s1.opacity(0.9))
+        let ink: Color = (isFocused || (active && activeFill == .white)) ? CableTheme.darkInk : CableTheme.tx
+        let rad = CableTheme.cornerRadius
 
         configuration.label
             .foregroundColor(ink)
@@ -143,40 +341,41 @@ struct CableTileButtonStyle: ButtonStyle {
             .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .background(fill)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: rad, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                RoundedRectangle(cornerRadius: rad, style: .continuous)
                     .stroke(isFocused ? Color.white : CableTheme.ln, lineWidth: isFocused ? 2 : 1)
             )
-            .shadow(color: isFocused ? Color.black.opacity(0.6) : .clear, radius: 18, y: 8)
+            .shadow(color: isFocused ? CableTheme.focusFill.opacity(0.45) : .clear, radius: 18, y: 6)
             .scaleEffect(configuration.isPressed ? 0.96 : (isFocused ? 1.08 : 1.0))
             .animation(.easeOut(duration: 0.14), value: isFocused)
     }
 }
 
-/// Full-width Settings / List row (.set-row) — inverts to pure white #fff with black ink on focus (matches ref_settings.png).
 struct CableRowButtonStyle: ButtonStyle {
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.cableEra) private var era
 
     func makeBody(configuration: Configuration) -> some View {
+        let _ = era
+        let rad = CableTheme.cornerRadius
         configuration.label
             .foregroundColor(isFocused ? CableTheme.darkInk : CableTheme.tx)
             .padding(.horizontal, 28)
             .padding(.vertical, 22)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(isFocused ? Color.white : CableTheme.s1.opacity(0.92))
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .background(isFocused ? CableTheme.focusFill : CableTheme.s1.opacity(0.92))
+            .clipShape(RoundedRectangle(cornerRadius: rad, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .stroke(isFocused ? Color.white : CableTheme.ln, lineWidth: 1)
+                RoundedRectangle(cornerRadius: rad, style: .continuous)
+                    .stroke(isFocused ? Color.white : CableTheme.ln, lineWidth: isFocused ? 2 : 1)
             )
-            .shadow(color: isFocused ? Color.black.opacity(0.45) : .clear, radius: 16, y: 6)
+            .shadow(color: isFocused ? CableTheme.focusFill.opacity(0.4) : .clear, radius: 16, y: 6)
             .scaleEffect(configuration.isPressed ? 0.985 : (isFocused ? 1.015 : 1.0))
             .animation(.easeOut(duration: 0.14), value: isFocused)
     }
 }
 
-/// Borderless card focus container (.card) — scales cleanly with white outline ring around the 16:9 artwork.
 struct CableCardButtonStyle: ButtonStyle {
     @Environment(\.isFocused) private var isFocused
 
@@ -187,21 +386,23 @@ struct CableCardButtonStyle: ButtonStyle {
     }
 }
 
-/// Guide EPG program cell (.g-cell) — #171b27 dark surface that turns PURE WHITE with dark ink on focus (matches ref_guide.png).
 struct CableGuideCellButtonStyle: ButtonStyle {
     var isCurrentAir: Bool = false
     @Environment(\.isFocused) private var isFocused
+    @Environment(\.cableEra) private var era
 
     func makeBody(configuration: Configuration) -> some View {
+        let _ = era
+        let rad = max(2, CableTheme.cornerRadius - 4)
         configuration.label
             .foregroundColor(isFocused ? CableTheme.darkInk : CableTheme.tx)
-            .background(isFocused ? Color.white : (isCurrentAir ? CableTheme.s2 : CableTheme.s1.opacity(0.9)))
-            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .background(isFocused ? CableTheme.focusFill : (isCurrentAir ? CableTheme.s2 : CableTheme.s1.opacity(0.92)))
+            .clipShape(RoundedRectangle(cornerRadius: rad, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                RoundedRectangle(cornerRadius: rad, style: .continuous)
                     .stroke(isFocused ? Color.white : CableTheme.ln, lineWidth: isFocused ? 2.5 : 1)
             )
-            .shadow(color: isFocused ? Color.black.opacity(0.55) : .clear, radius: 14, y: 6)
+            .shadow(color: isFocused ? CableTheme.focusFill.opacity(0.45) : .clear, radius: 14, y: 6)
             .scaleEffect(isFocused ? 1.02 : 1.0)
             .animation(.easeOut(duration: 0.12), value: isFocused)
     }

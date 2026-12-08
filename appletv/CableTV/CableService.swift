@@ -21,6 +21,7 @@ final class CableService: ObservableObject {
     @Published var sleepDuration: SleepDuration = .off
     @Published var multiviewCount: Int = 2
     @Published var showCornerBug: Bool = true
+    @Published var eraTheme: CableEra = .modern
     @Published var sleepAlertMessage: String?
 
     private let defaults = UserDefaults.standard
@@ -31,6 +32,7 @@ final class CableService: ObservableObject {
     private let pzKey = "cable_tvos_picture_size"
     private let mvKey = "cable_tvos_mv_count"
     private let bugKey = "cable_tvos_bug"
+    private let themeKey = "cable_tvos_theme"
 
     private var refreshTask: Task<Void, Never>?
     private var sleepTask: Task<Void, Never>?
@@ -271,6 +273,13 @@ final class CableService: ObservableObject {
         defaults.set(showCornerBug, forKey: bugKey)
     }
 
+    func cycleEraTheme() {
+        let nextEra = eraTheme.next
+        CableTheme.active = nextEra
+        eraTheme = nextEra
+        defaults.set(nextEra.rawValue, forKey: themeKey)
+    }
+
     func cycleSleepTimer(onSleep: @escaping () -> Void) {
         sleepDuration = sleepDuration.next
         sleepTask?.cancel()
@@ -304,6 +313,10 @@ final class CableService: ObservableObject {
         if savedMV == 2 || savedMV == 4 { multiviewCount = savedMV }
         if defaults.object(forKey: bugKey) != nil {
             showCornerBug = defaults.bool(forKey: bugKey)
+        }
+        if let rawTheme = defaults.string(forKey: themeKey), let era = CableEra(rawValue: rawTheme) {
+            eraTheme = era
+            CableTheme.active = era
         }
     }
 }
