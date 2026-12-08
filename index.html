@@ -54,8 +54,8 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="gate.js?v=7e1be65d"></script>
 <script src="donate.js?v=869e0517"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="cable-cat" content="catalog.json?v=b42a28ea"><meta name="cable-live" content="live.json?v=861693e2"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
-<link rel="preload" href="live.json?v=861693e2" as="fetch" crossorigin="anonymous">
+<meta name="cable-cat" content="catalog.json?v=b42a28ea"><meta name="cable-live" content="live.json?v=20144730"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
+<link rel="preload" href="live.json?v=20144730" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="catalog.json?v=b42a28ea" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="theme-color" content="#0b0e17">
@@ -86,7 +86,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="apple-touch-startup-image" href="splash/launch-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="stylesheet" href="app.css?v=cfd8ebbd">
 <link rel="stylesheet" href="themes.css?v=7aabb427">
-<link rel="stylesheet" href="features.css?v=0624f6ce">
+<link rel="stylesheet" href="features.css?v=9855b620">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -119,6 +119,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
  <symbol id="i-pip" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="11.5" y="11" width="7.5" height="5.5" rx="1.2"/></symbol>
  <symbol id="i-ticker" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M2.5 14.5h19" stroke="currentColor" stroke-width="2"/><path d="M6 17h4M13 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
  <symbol id="i-headphone" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="3" y="12.5" width="4" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="12.5" width="4" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-ambi" viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 <div id="tv" data-mode="boot">
   <!-- the one picture: placed into the active screen's preview slot (Home hero, Guide, On Demand) or full screen -->
@@ -297,6 +298,8 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <button type="button" data-r="cc" aria-label="Closed captions">CC</button>
     <button type="button" data-r="pip" aria-label="Picture in Picture"><svg><use href="#i-pip"/></svg><span>PiP</span></button>
     <button type="button" data-r="bgaudio" aria-label="Background audio mode for lock screen"><svg><use href="#i-headphone"/></svg><span>Bg Audio</span></button>
+    <button type="button" data-r="voice" aria-label="Voice Remote"><svg><use href="#i-mic"/></svg><span>Voice</span></button>
+    <button type="button" data-r="ambi" aria-label="Cinema Ambilight Glow"><svg><use href="#i-ambi"/></svg><span>Ambilight</span></button>
     <button type="button" data-r="ticker" aria-label="BottomLine Ticker"><svg><use href="#i-ticker"/></svg><span>Ticker</span></button>
     <button type="button" data-r="mv" class="rmv"><svg><use href="#i-mv"/></svg><span>Multiview</span></button>
     <button type="button" data-r="settings"><svg><use href="#i-set"/></svg><span>Settings</span></button>
@@ -314,7 +317,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
       <div class="pw-logo"><img class="brand big" src="cable-logo-w.svg" alt="cable"><div class="pw-sub">FREE LIVE TV &middot; ON DEMAND</div></div>
       <div class="pw-load">Loading channel lineup&hellip;</div>
       <button type="button" id="pwbtn" class="btn pri big" disabled><svg><use href="#i-play"/></svg>Press OK to start</button>
-      <div class="pw-tips">&#9650;&#9660; / CH +/- change channels &middot; &#9664; channel list &middot; OK menu &middot; G guide &middot; H home &middot; type a channel number</div>
+      <div class="pw-tips">&#9650;&#9660; / CH +/- change channels &middot; &#9664; channel list &middot; OK menu &middot; G guide &middot; H home &middot; V voice &middot; A ambilight</div>
       <a class="pw-app" href="tv.html">Get the App &middot; Watch on TV</a>
       <div class="pw-donate"><a class="hkd-btn hkd-lg" id="pwdonate" href="https://cash.app/$WrestleWorldPlus" target="_blank" rel="noopener" aria-label="Donate: support us on Cash App, $WrestleWorldPlus"><span class="hkd-l"><span class="hkd-ic" aria-hidden="true">$</span>DONATE</span><span class="hkd-s">Support us on Cash App &middot; $WrestleWorldPlus</span></a></div>
     </div>
@@ -324,10 +327,12 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="gamepad.js?v=b29169bc" defer></script>
 <script src="cast.js?v=d8140533" defer></script>
 <script src="themes.js?v=37a2fb4c" defer></script>
-<script src="smartdial.js?v=9eae03a0" defer></script>
+<script src="smartdial.js?v=6b3cc251" defer></script>
 <script src="pip.js?v=5ded701d" defer></script>
 <script src="radio.js?v=76447d49" defer></script>
 <script src="bgplay.js?v=ccbe522e" defer></script>
+<script src="voice.js?v=7952e376" defer></script>
+<script src="ambilight.js?v=08823a92" defer></script>
 <script src="ticker.js?v=bbcab662" defer></script>
 <script src="rlink.js?v=0dca2f68" defer></script>
 <script src="remote-tv.js?v=f8c49766" defer></script>
@@ -337,6 +342,6 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="promo-me.js?v=1" defer></script>
 <script src="promo-ssm.js?v=b1800ca6" defer></script>
 <script src="aaa-bug.js?v=f9b03baa" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=faa2bb81").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=f3e0373c").catch(function () {}); });</script>
 </body>
 </html>

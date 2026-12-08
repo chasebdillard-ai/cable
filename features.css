@@ -490,5 +490,110 @@ html[data-theme="retro2000s"] #radiostage .rs-logo-wrap{
   #radiostage .rs-vidbtn{padding:4px 12px;font-size:10.5px;margin-top:1px}
 }
 
+/* ==========================================================================
+   VOICE REMOTE HUD (#cable-voice)
+   ========================================================================== */
+#cable-voice{
+  position:fixed;inset:0;z-index:9990;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(4,7,15,.74);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  animation:vr-fade .18s ease;
+}
+@keyframes vr-fade{from{opacity:0}to{opacity:1}}
+#cable-voice .vr-card{
+  position:relative;width:min(520px,94vw);
+  padding:28px 24px 22px;border-radius:22px;text-align:center;
+  background:linear-gradient(180deg,rgba(18,24,40,.96) 0%,rgba(9,13,24,.98) 100%);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 28px 80px rgba(0,0,0,.72),0 0 42px rgba(229,57,53,.16);
+  color:#fff;font-family:var(--ff-ui,Inter,system-ui,sans-serif);
+}
+#cable-voice .vr-close{
+  position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);
+  color:#fff;font-size:22px;line-height:1;cursor:pointer;
+}
+#cable-voice .vr-close:hover{background:rgba(255,255,255,.18)}
+#cable-voice .vr-mic-btn{
+  position:relative;width:78px;height:78px;border-radius:50%;margin:0 auto 14px;
+  border:2px solid rgba(248,113,113,.7);
+  background:linear-gradient(180deg,#ef4444 0%,#b91c1c 100%);
+  color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 12px 34px rgba(239,68,68,.42);
+}
+#cable-voice .vr-mic-btn svg{width:34px;height:34px;fill:currentColor}
+#cable-voice .vr-ring{
+  position:absolute;inset:-10px;border-radius:50%;
+  border:2px solid rgba(248,113,113,.65);opacity:0;pointer-events:none;
+}
+#cable-voice.listening .vr-ring{animation:vr-ring 1.5s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes vr-ring{0%{transform:scale(.88);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+#cable-voice .vr-title{font-size:21px;font-weight:800;letter-spacing:-.01em}
+#cable-voice .vr-status{font-size:13px;color:rgba(210,220,240,.78);margin-top:5px}
+#cable-voice .vr-transcript{
+  min-height:26px;margin:12px 0 10px;
+  font-size:17px;font-weight:700;color:#fde047;
+}
+#cable-voice .vr-form{display:flex;gap:8px;margin-bottom:14px}
+#cable-voice .vr-input{
+  flex:1 1 auto;min-width:0;padding:11px 14px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);
+  color:#fff;font:600 14px/1.2 var(--ff-ui,Inter,system-ui,sans-serif);
+}
+#cable-voice .vr-input:focus{outline:none;border-color:#ef4444;background:rgba(255,255,255,.11)}
+#cable-voice .vr-go{
+  padding:0 18px;border-radius:12px;border:none;cursor:pointer;
+  background:#e53935;color:#fff;font:800 14px/1 var(--ff-ui,Inter,system-ui,sans-serif);
+}
+#cable-voice .vr-go:hover{background:#ef4444}
+#cable-voice .vr-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+#cable-voice .vr-chip{
+  padding:6px 11px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  color:rgba(230,238,252,.9);font:600 12px/1 var(--ff-ui,Inter,system-ui,sans-serif);
+}
+#cable-voice .vr-chip:hover{background:rgba(229,57,53,.24);border-color:rgba(248,113,113,.6);color:#fff}
+
+/* ==========================================================================
+   CINEMA AMBILIGHT GLOW (#cable-ambi)
+   ========================================================================== */
+[data-r="ambi"].on{
+  border-color:rgba(56,189,248,.82)!important;
+  background:rgba(14,165,233,.24)!important;
+  color:#fff!important;
+}
+#cable-ambi{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:0;transition:opacity .45s ease;
+  background:
+    radial-gradient(ellipse 68% 58% at 14% 16%, var(--ambi-tl,rgb(220,48,68)) 0%, transparent 68%),
+    radial-gradient(ellipse 68% 58% at 86% 16%, var(--ambi-tr,rgb(48,128,240)) 0%, transparent 68%),
+    radial-gradient(ellipse 68% 58% at 14% 86%, var(--ambi-bl,rgb(180,48,220)) 0%, transparent 68%),
+    radial-gradient(ellipse 68% 58% at 86% 86%, var(--ambi-br,rgb(40,180,210)) 0%, transparent 68%),
+    #03050a;
+  filter:saturate(1.25);
+}
+html.ambi-on #cable-ambi{opacity:.82}
+html.ambi-on #tv[data-mode="tv"]{background:transparent!important}
+@media (min-width:761px){
+  html.ambi-on #tv[data-mode="tv"] #screen{
+    inset:26px 34px!important;
+    width:auto!important;height:auto!important;
+    border-radius:18px;overflow:hidden;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.14),
+      0 28px 90px rgba(0,0,0,.78),
+      0 0 110px color-mix(in srgb, var(--ambi-tl, #e53935) 38%, transparent);
+    transition:inset .35s ease,border-radius .35s ease,box-shadow .35s ease;
+  }
+}
+@media (max-width:760px){
+  html.ambi-on #tv[data-mode="tv"] #screen{
+    box-shadow:0 12px 46px color-mix(in srgb, var(--ambi-tl, #e53935) 55%, transparent);
+  }
+}
+
+
 
 
