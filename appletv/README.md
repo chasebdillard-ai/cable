@@ -3,16 +3,18 @@
 A **native SwiftUI + AVPlayer Apple TV app** for Cable — **zero IPTV apps required**.
 
 ## Features
+- **True Cable Look & Feel (Not a Light Template):** Built natively in SwiftUI + `AVPlayer` to match Cable's exact midnight dark UI (`#07090f` + radial ambient glow), official Cable logo top bar, cut-out floating channel logos, and crisp pure-white focus highlights.
+- **Continuous Live 16:9 Video Preview:** Live TV plays right inside the **Home** hero preview and the **Program Guide** top-right preview box, expanding smoothly to full screen with zero reload.
 - **308 Live HLS Channels** loaded straight from [`live.json`](https://chasebdillard-ai.github.io/cable/live.json) with automatic multi-URL failover and native Apple hardware decoding (1080p/4K).
-- **Real Program Guide** powered by [`epg.json`](https://chasebdillard-ai.github.io/cable/epg.json) with On Now, Up Next, live progress bars, and category filters (including **Vevo Music Videos · 900s**, Movies, News, Sports, Sci-Fi & Horror, Kids, Documentary, Lifestyle).
+- **Proportional Program Guide** powered by [`epg.json`](https://chasebdillard-ai.github.io/cable/epg.json) with time-scaled blocks, glowing red **NOW** pill + vertical timeline needle, live progress bars, and Cable's category chips (including **Vevo 900s**, Movies, News, Sports, Kids, Classic TV, Wrestling, Sci-Fi & Horror, Documentary, Lifestyle).
+- **Native 2-Picture & 4-Picture Multiview:** Watch 2 or 4 live HLS channels simultaneously (audio follows focused picture; `CH +/-` swaps the focused channel; `OK` expands full screen).
 - **Siri Remote Channel Surfing:**
   - **Swipe Up / Down** (or **Channel + / −** buttons on Siri Remote 2nd/3rd gen): Flip channels instantly.
-  - **Click / Select:** Toggle Cable Info Banner & Quick Actions (Guide, Channels, Last, Favorite, CC, Phone Remote).
+  - **Click / Select:** Toggle Cable's floating Action Tile Bar (`Home`, `Guide`, `Channels`, `Last`, `Details`, `Favorite`, `CC`, `Multiview`, `Settings`, `Phone Remote`) + Info Banner.
   - **Swipe Left:** Open the translucent Mini-Guide Channel Drawer right over live video.
   - **Play / Pause:** Pause or resume stream.
   - **Menu / Back:** Close overlay or return to Guide/Home.
-- **Cable Phone Remote Built In:** Pair your iPhone or Android via QR code or 6-character code at `chasebdillard-ai.github.io/cable/remote` (works over `ntfy.sh` with HMAC-SHA256 — type channel numbers like `900` directly from your phone!).
-- **Siri Search & Favorites:** Search by channel name, channel number, category, or currently airing show title.
+- **Full Cable Settings:** Startup screen (`Home` / `Live TV` / `Guide`), Closed Captions, Picture Size (`Normal` / `Zoom` / `Fill` / `Stretch`), Sleep Timer, Corner Bug, Multiview layout, and **Cable Phone Remote** pairing via QR code or 6-character code at `chasebdillard-ai.github.io/cable/remote`.
 
 > **Note on YouTube-scheduled channels:** Apple's tvOS does not include `WKWebView`, so this native app streams Cable's **308 live HLS networks**. For all 368 channels + On Demand, use **AirPlay 2** from iPhone, iPad, or Mac.
 

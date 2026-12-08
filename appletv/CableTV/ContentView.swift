@@ -1,61 +1,116 @@
 import SwiftUI
 
-enum AppTab: Hashable {
-    case home
-    case guide
-    case favorites
-    case search
-    case settings
-}
-
 struct ContentView: View {
     @EnvironmentObject private var service: CableService
     @EnvironmentObject private var player: PlayerManager
     @EnvironmentObject private var remote: PhoneRemoteManager
 
-    @State private var selectedTab: AppTab = .home
+    @State private var activeScreen: CableScreen = .home
     @State private var isWatchingLive = false
+    @State private var isMultiviewOpen = false
     @State private var showPairingSheet = false
+    @State private var detailsChannel: Channel?
     @State private var didInitialLaunch = false
 
     var body: some View {
         ZStack {
-            Color(red: 0.04, green: 0.055, blue: 0.10)
-                .ignoresSafeArea()
+            CableBackdropView()
 
             if service.isLoading && service.channels.isEmpty {
-                loadingSplash
+                bootSplash
             } else if let err = service.errorMessage, service.channels.isEmpty {
                 errorSplash(message: err)
             } else {
-                TabView(selection: $selectedTab) {
-                    HomeView(onWatch: watchChannel)
-                        .tabItem { Label("Home", systemImage: "house.fill") }
-                        .tag(AppTab.home)
+                VStack(spacing: 0) {
+                    CableTopNav(
+                        activeScreen: $activeScreen,
+                        onGoLive: { openLiveTV() }
+                    )
 
-                    GuideView(onWatch: watchChannel)
-                        .tabItem { Label("Guide", systemImage: "list.bullet.rectangle.portrait.fill") }
-                        .tag(AppTab.guide)
+                    ZStack {
+                        switch activeScreen {
+                        case .home:
+                            HomeView(
+                                onWatch: watchChannel,
+                                onOpenGuide: { activeScreen = .guide },
+                                onOpenMyStuff: { activeScreen = .myStuff }
+                            )
+                        case .guide:
+                            GuideView(
+                                onWatch: watchChannel,
+                                onShowDetails: { detailsChannel = $0 }
+                            )
+                        case .myStuff:
+                            FavoritesView(onWatch: watchChannel)
+                        case .search:
+                            SearchView(onWatch: watchChannel)
+                        case .settings:
+                            SettingsView(
+                                onOpenPairing: { showPairingSheet = true },
+                                onSleepTriggered: {
+                                    player.stop()
+                                    isWatchingLive = false
+                                    isMultiviewOpen = false
+                                }
+                            )
+                        case .liveTV:
+                            HomeView(
+                                onWatch: watchChannel,
+                                onOpenGuide: { activeScreen = .guide },
+                                onOpenMyStuff: { activeScreen = .myStuff }
+                            )
+                        }
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            }
 
-                    FavoritesView(onWatch: watchChannel)
-                        .tabItem { Label("Favorites", systemImage: "star.fill") }
-                        .tag(AppTab.favorites)
-
-                    SearchView(onWatch: watchChannel)
-                        .tabItem { Label("Search", systemImage: "magnifyingglass") }
-                        .tag(AppTab.search)
-
-                    SettingsView(onOpenPairing: { showPairingSheet = true })
-                        .tabItem { Label("Settings", systemImage: "gearshape.fill") }
-                        .tag(AppTab.settings)
+            // Sleep timer overlay (#sleepov)
+            if let sleepMsg = service.sleepAlertMessage {
+                ZStack {
+                    Color.black.opacity(0.88).ignoresSafeArea()
+                    VStack(spacing: 22) {
+                        Image(systemName: "moon.fill")
+                            .font(.system(size: 56))
+                            .foregroundColor(CableTheme.gold)
+                        Text("Sleep timer")
+                            .font(.system(size: 40, weight: .heavy, design: .rounded))
+                            .foregroundColor(.white)
+                        Text(sleepMsg)
+                            .font(.system(size: 24))
+                            .foregroundColor(CableTheme.tx2)
+                        Button("Keep watching") {
+                            service.sleepAlertMessage = nil
+                            if let ch = player.currentChannel ?? service.channels.first {
+                                watchChannel(ch)
+                            }
+                        }
+                        .buttonStyle(CablePillButtonStyle(primary: true))
+                    }
                 }
             }
         }
         .fullScreenCover(isPresented: $isWatchingLive) {
             LivePlayerView(
+                onOpenHome: {
+                    isWatchingLive = false
+                    activeScreen = .home
+                },
                 onOpenGuide: {
                     isWatchingLive = false
-                    selectedTab = .guide
+                    activeScreen = .guide
+                },
+                onOpenSettings: {
+                    isWatchingLive = false
+                    activeScreen = .settings
+                },
+                onOpenMultiview: {
+                    isWatchingLive = false
+                    player.stop()
+                    isMultiviewOpen = true
+                },
+                onOpenDetails: { ch in
+                    detailsChannel = ch
                 },
                 onOpenPairing: {
                     isWatchingLive = false
@@ -68,10 +123,40 @@ struct ContentView: View {
             .environmentObject(service)
             .environmentObject(player)
             .environmentObject(remote)
+            .sheet(item: $detailsChannel) { ch in
+                ProgramDetailsSheet(channel: ch, onWatch: {
+                    detailsChannel = nil
+                    watchChannel(ch)
+                })
+                .environmentObject(service)
+            }
+        }
+        .fullScreenCover(isPresented: $isMultiviewOpen) {
+            MultiviewView(
+                initialChannel: player.currentChannel ?? service.channels.first,
+                onExpandChannel: { ch in
+                    isMultiviewOpen = false
+                    watchChannel(ch)
+                },
+                onExit: {
+                    isMultiviewOpen = false
+                    if let ch = player.currentChannel ?? service.channels.first {
+                        tuneInBackground(ch)
+                    }
+                }
+            )
+            .environmentObject(service)
         }
         .sheet(isPresented: $showPairingSheet) {
             PhoneRemotePairingView()
                 .environmentObject(remote)
+        }
+        .sheet(item: $detailsChannel) { ch in
+            ProgramDetailsSheet(channel: ch, onWatch: {
+                detailsChannel = nil
+                watchChannel(ch)
+            })
+            .environmentObject(service)
         }
         .task {
             wirePhoneRemote()
@@ -79,54 +164,80 @@ struct ContentView: View {
             if !didInitialLaunch, !service.channels.isEmpty {
                 didInitialLaunch = true
                 let startCh = service.channel(byID: service.lastChannelID) ?? service.channels.first
-                if let startCh, service.autoPlayOnLaunch {
-                    watchChannel(startCh)
+                if let startCh {
+                    // Start live stream immediately so Home Hero & Guide Live Preview play right away (just like Cable web/TV!)
+                    tuneInBackground(startCh)
+                }
+                switch service.startupScreen {
+                case .home:
+                    activeScreen = .home
+                case .guide:
+                    activeScreen = .guide
+                case .liveTV:
+                    isWatchingLive = true
                 }
             }
         }
     }
 
-    // MARK: - Splash States
+    // MARK: - Power-On Splash (#power)
 
-    private var loadingSplash: some View {
-        VStack(spacing: 28) {
-            CableWordmark(fontSize: 64)
+    private var bootSplash: some View {
+        VStack(spacing: 24) {
+            CableWordmark(height: 112)
             Text("FREE LIVE TV · APPLE TV")
-                .font(.system(size: 22, weight: .bold, design: .rounded))
-                .tracking(6)
-                .foregroundColor(Color(hex: "#ffcc00") ?? .yellow)
-            ProgressView()
-                .tint(Color(hex: "#ffcc00") ?? .yellow)
-                .scaleEffect(1.5)
-            Text("Loading 308 live channels & program guide…")
-                .font(.system(size: 24))
-                .foregroundColor(.white.opacity(0.72))
+                .font(.system(size: 20, weight: .bold))
+                .tracking(7)
+                .foregroundColor(CableTheme.tx2)
+            CableTuningSpinner()
+                .padding(.top, 12)
+            Text("Loading channel lineup…")
+                .font(.system(size: 23, weight: .medium))
+                .foregroundColor(CableTheme.tx3)
         }
     }
 
     private func errorSplash(message: String) -> some View {
         VStack(spacing: 24) {
-            CableWordmark(fontSize: 52)
+            CableWordmark(height: 92)
             Text(message)
-                .font(.system(size: 26))
-                .foregroundColor(.white.opacity(0.85))
+                .font(.system(size: 25))
+                .foregroundColor(CableTheme.tx2)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 780)
-            Button("Try Again") {
+            Button("Try again") {
                 Task { await service.loadAll(force: true) }
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(CablePillButtonStyle(primary: true))
         }
     }
 
-    // MARK: - Channel Tuning & Phone Remote Commands
+    // MARK: - Tuning & Phone Remote Routing
 
-    private func watchChannel(_ channel: Channel) {
+    private func tuneInBackground(_ channel: Channel) {
         let prog = service.currentProgram(for: channel)
         service.recordWatch(channel)
         player.tune(to: channel, programTitle: prog.title)
-        isWatchingLive = true
         Task { await remote.publishState() }
+    }
+
+    private func openLiveTV() {
+        if let cur = player.currentChannel {
+            if !player.isPlaying && !player.isBuffering {
+                tuneInBackground(cur)
+            }
+            isWatchingLive = true
+        } else if let first = service.channels.first {
+            watchChannel(first)
+        }
+    }
+
+    private func watchChannel(_ channel: Channel) {
+        let isSame = player.currentChannel?.id == channel.id && (player.isPlaying || player.isBuffering)
+        if !isSame {
+            tuneInBackground(channel)
+        }
+        isWatchingLive = true
     }
 
     private func wirePhoneRemote() {
@@ -134,7 +245,7 @@ struct ContentView: View {
             guard let service, let player else { return [:] }
             var dict: [String: Any] = [
                 "on": true,
-                "mode": isWatchingLive ? "tv" : "guide",
+                "mode": isWatchingLive ? "tv" : activeScreen.rawValue.lowercased(),
                 "mute": player.isMuted,
                 "vol": 100,
                 "dev": "Apple TV",
@@ -178,26 +289,112 @@ struct ContentView: View {
                     watchChannel(prev)
                 }
             } else if cmd == "last" {
-                if let prev = player.previousChannel {
-                    watchChannel(prev)
-                }
+                if let prev = player.previousChannel { watchChannel(prev) }
             } else if cmd == "guide" {
                 isWatchingLive = false
-                selectedTab = .guide
+                isMultiviewOpen = false
+                activeScreen = .guide
             } else if cmd == "home" {
                 isWatchingLive = false
-                selectedTab = .home
+                isMultiviewOpen = false
+                activeScreen = .home
             } else if cmd == "live" || cmd == "tv" {
-                if let cur = player.currentChannel ?? service.channels.first {
-                    watchChannel(cur)
-                }
+                openLiveTV()
             } else if cmd == "mute" {
                 player.toggleMute()
             } else if cmd == "cc" {
                 player.toggleCaptions()
             } else if cmd == "back" {
                 isWatchingLive = false
+                isMultiviewOpen = false
             }
+        }
+    }
+}
+
+/// Program Details Modal (#details).
+struct ProgramDetailsSheet: View {
+    @EnvironmentObject private var service: CableService
+    @Environment(\.dismiss) private var dismiss
+
+    let channel: Channel
+    let onWatch: () -> Void
+
+    var body: some View {
+        let now = Date()
+        let prog = service.currentProgram(for: channel, at: now)
+        let next = service.nextProgram(for: channel, at: now)
+        let isFav = service.isFavorite(channel)
+
+        ZStack {
+            CableBackdropView()
+
+            HStack(spacing: 48) {
+                VStack(spacing: 16) {
+                    ChannelLogoView(channel: channel, maxWidth: 260, maxHeight: 130)
+                    Text("CH \(channel.n) · \(channel.displayCall)")
+                        .font(.system(size: 24, weight: .bold, design: .rounded))
+                        .foregroundColor(CableTheme.tx2)
+                }
+                .frame(width: 340, height: 340)
+                .background(
+                    LinearGradient(colors: [CableTheme.s3, CableTheme.s1], startPoint: .topLeading, endPoint: .bottomTrailing)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        .stroke(CableTheme.ln2, lineWidth: 1.5)
+                )
+
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(spacing: 12) {
+                        CableLivePill(text: "LIVE NOW", showDot: true)
+                        Text("\(channel.n) \(channel.name) · \(prog.timeRangeText)")
+                            .font(.system(size: 22, weight: .semibold))
+                            .foregroundColor(CableTheme.tx2)
+                    }
+
+                    Text(prog.title)
+                        .font(.system(size: 46, weight: .heavy, design: .rounded))
+                        .foregroundColor(.white)
+                        .lineLimit(2)
+
+                    Text(prog.description.isEmpty ? (channel.tag ?? "Live broadcast on Cable.") : prog.description)
+                        .font(.system(size: 23))
+                        .foregroundColor(CableTheme.tx2)
+                        .lineSpacing(5)
+                        .lineLimit(4)
+
+                    if let next {
+                        Text("Up next \(next.startTimeShort) · \(next.title)")
+                            .font(.system(size: 20, weight: .semibold))
+                            .foregroundColor(CableTheme.tx3)
+                    }
+
+                    HStack(spacing: 18) {
+                        Button(action: onWatch) {
+                            Label("Watch now", systemImage: "play.fill")
+                                .font(.system(size: 22, weight: .bold))
+                        }
+                        .buttonStyle(CablePillButtonStyle(primary: true))
+
+                        Button {
+                            service.toggleFavorite(channel)
+                        } label: {
+                            Label(isFav ? "Favorited" : "Favorite", systemImage: isFav ? "star.fill" : "star")
+                                .font(.system(size: 22, weight: .semibold))
+                        }
+                        .buttonStyle(CablePillButtonStyle(active: isFav))
+
+                        Button("Close") {
+                            dismiss()
+                        }
+                        .buttonStyle(CablePillButtonStyle())
+                    }
+                    .padding(.top, 10)
+                }
+            }
+            .padding(64)
         }
     }
 }

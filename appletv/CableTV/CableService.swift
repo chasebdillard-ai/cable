@@ -16,17 +16,24 @@ final class CableService: ObservableObject {
     @Published var favoriteIDs: Set<String> = []
     @Published var recentIDs: [String] = []
     @Published var lastChannelID: String?
-    @Published var autoPlayOnLaunch: Bool = true
+    @Published var startupScreen: StartupScreen = .home
+    @Published var pictureSize: PictureSize = .normal
+    @Published var sleepDuration: SleepDuration = .off
+    @Published var multiviewCount: Int = 2
     @Published var showCornerBug: Bool = true
+    @Published var sleepAlertMessage: String?
 
     private let defaults = UserDefaults.standard
     private let favKey = "cable_tvos_favorites"
     private let recentKey = "cable_tvos_recent"
     private let lastChKey = "cable_tvos_last_ch"
-    private let autoPlayKey = "cable_tvos_autoplay"
+    private let startKey = "cable_tvos_start_screen"
+    private let pzKey = "cable_tvos_picture_size"
+    private let mvKey = "cable_tvos_mv_count"
     private let bugKey = "cable_tvos_bug"
 
     private var refreshTask: Task<Void, Never>?
+    private var sleepTask: Task<Void, Never>?
 
     init() {
         loadPreferences()
@@ -34,6 +41,7 @@ final class CableService: ObservableObject {
 
     deinit {
         refreshTask?.cancel()
+        sleepTask?.cancel()
     }
 
     // MARK: - Loading Lineup & EPG
@@ -52,7 +60,6 @@ final class CableService: ObservableObject {
             let decoder = JSONDecoder()
 
             let liveResp = try decoder.decode(LiveResponse.self, from: liveData)
-            // Keep all live HLS channels (tvOS plays HLS natively via AVPlayer; YouTube channels have no hls array)
             self.channels = liveResp.ch
                 .filter { $0.hasLiveHLS && $0.httponly != true }
                 .sorted { $0.n < $1.n }
@@ -69,7 +76,7 @@ final class CableService: ObservableObject {
             self.lastUpdated = Date()
             schedulePeriodicEPGRefresh()
         } catch {
-            self.errorMessage = "Couldn't load the Cable lineup. Check your network connection and try again."
+            self.errorMessage = "Couldn't load the Cable lineup. Check your Wi-Fi or Ethernet connection and try again."
         }
     }
 
@@ -84,9 +91,7 @@ final class CableService: ObservableObject {
             self.epgChannels = parsed
             self.epgFallbacks = epgResp.fb ?? [:]
             self.lastUpdated = Date()
-        } catch {
-            // Keep existing guide data silently on background refresh failure
-        }
+        } catch {}
     }
 
     private func fetchData(from url: URL) async throws -> Data {
@@ -127,33 +132,31 @@ final class CableService: ObservableObject {
         return list.first(where: { $0.start > now })
     }
 
-    func programs(for channel: Channel, from startDate: Date, hours: Int = 3) -> [EPGProgram] {
-        let start = startDate.timeIntervalSince1970
-        let end = start + Double(hours * 3600)
+    func programs(for channel: Channel, windowStart: TimeInterval, windowEnd: TimeInterval) -> [EPGProgram] {
         if let list = epgChannels[channel.id] {
-            let matching = list.filter { $0.end > start && $0.start < end }
+            let matching = list.filter { $0.end > windowStart && $0.start < windowEnd }
             if !matching.isEmpty { return matching }
         }
-        return [fallbackProgram(for: channel, at: startDate, duration: Double(hours * 3600))]
+        return [fallbackProgram(for: channel, at: Date(timeIntervalSince1970: windowStart), duration: windowEnd - windowStart)]
     }
 
     private func fallbackProgram(for channel: Channel, at date: Date, duration: TimeInterval = 3600) -> EPGProgram {
         let floored = floor(date.timeIntervalSince1970 / 1800) * 1800
         if let fb = epgFallbacks[channel.id], !fb.isEmpty {
             let title = fb[0]
-            let desc = fb.count > 1 ? fb[1] : (channel.tag ?? "Live broadcast")
+            let desc = fb.count > 1 ? fb[1] : (channel.tag ?? "LIVE network feed")
             return EPGProgram(start: floored, end: floored + duration, title: title, subtitle: "", description: desc)
         }
         return EPGProgram(
             start: floored,
             end: floored + duration,
-            title: channel.name,
+            title: "\(channel.name) – Live",
             subtitle: "",
-            description: channel.tag ?? "Live broadcast on Cable"
+            description: channel.tag ?? "LIVE network feed"
         )
     }
 
-    // MARK: - Channel Lookups & Categories
+    // MARK: - Channel Lookups, Spotlights & Categories
 
     func channel(byID id: String?) -> Channel? {
         guard let id else { return nil }
@@ -175,11 +178,26 @@ final class CableService: ObservableObject {
         switch category {
         case .all:
             return channels
-        case .favorites:
-            return channels.filter { favoriteIDs.contains($0.id) }
+        case .myChannels:
+            return favoriteChannels
         default:
-            return channels.filter { $0.category == category }
+            return channels.filter { $0.matches(category: category) }
         }
+    }
+
+    /// Featured spotlight rotation for Home hero (matches Cable's spotlight carousel).
+    var spotlightChannels: [Channel] {
+        var picks: [Channel] = []
+        let preferredIDs = [lastChannelID, "moviesphere", "cinevault80s", "universalmonsters", "bbcearth", "vevopop", "dust", "lego"]
+        for pid in preferredIDs {
+            if let ch = channel(byID: pid), !picks.contains(ch) {
+                picks.append(ch)
+            }
+        }
+        for ch in channels where picks.count < 6 {
+            if !picks.contains(ch) { picks.append(ch) }
+        }
+        return Array(picks.prefix(6))
     }
 
     var favoriteChannels: [Channel] {
@@ -199,13 +217,12 @@ final class CableService: ObservableObject {
             if ch.name.lowercased().contains(q) { return true }
             if ch.displayCall.lowercased().contains(q) { return true }
             if (ch.tag ?? "").lowercased().contains(q) { return true }
-            if ch.category.rawValue.lowercased().contains(q) { return true }
             let prog = currentProgram(for: ch, at: now)
-            return prog.title.lowercased().contains(q)
+            return prog.title.lowercased().contains(q) || prog.description.lowercased().contains(q)
         }
     }
 
-    // MARK: - Persistence
+    // MARK: - Persistence & Sleep Timer
 
     func toggleFavorite(_ channel: Channel) {
         if favoriteIDs.contains(channel.id) {
@@ -234,14 +251,39 @@ final class CableService: ObservableObject {
         defaults.removeObject(forKey: recentKey)
     }
 
-    func setAutoPlay(_ enabled: Bool) {
-        autoPlayOnLaunch = enabled
-        defaults.set(enabled, forKey: autoPlayKey)
+    func cycleStartupScreen() {
+        startupScreen = startupScreen.next
+        defaults.set(startupScreen.rawValue, forKey: startKey)
     }
 
-    func setCornerBug(_ enabled: Bool) {
-        showCornerBug = enabled
-        defaults.set(enabled, forKey: bugKey)
+    func cyclePictureSize() {
+        pictureSize = pictureSize.next
+        defaults.set(pictureSize.rawValue, forKey: pzKey)
+    }
+
+    func toggleMultiviewCount() {
+        multiviewCount = (multiviewCount == 2) ? 4 : 2
+        defaults.set(multiviewCount, forKey: mvKey)
+    }
+
+    func toggleCornerBug() {
+        showCornerBug.toggle()
+        defaults.set(showCornerBug, forKey: bugKey)
+    }
+
+    func cycleSleepTimer(onSleep: @escaping () -> Void) {
+        sleepDuration = sleepDuration.next
+        sleepTask?.cancel()
+        sleepAlertMessage = nil
+        guard sleepDuration != .off else { return }
+        let minutes = sleepDuration.rawValue
+        sleepTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(minutes) * 60 * 1_000_000_000)
+            guard !Task.isCancelled else { return }
+            self?.sleepAlertMessage = "Sleep timer reached (\(minutes) min). Press Keep watching to resume."
+            self?.sleepDuration = .off
+            onSleep()
+        }
     }
 
     private func loadPreferences() {
@@ -252,9 +294,14 @@ final class CableService: ObservableObject {
             recentIDs = savedRecent
         }
         lastChannelID = defaults.string(forKey: lastChKey)
-        if defaults.object(forKey: autoPlayKey) != nil {
-            autoPlayOnLaunch = defaults.bool(forKey: autoPlayKey)
+        if let rawStart = defaults.string(forKey: startKey), let s = StartupScreen(rawValue: rawStart) {
+            startupScreen = s
         }
+        if let rawPZ = defaults.string(forKey: pzKey), let p = PictureSize(rawValue: rawPZ) {
+            pictureSize = p
+        }
+        let savedMV = defaults.integer(forKey: mvKey)
+        if savedMV == 2 || savedMV == 4 { multiviewCount = savedMV }
         if defaults.object(forKey: bugKey) != nil {
             showCornerBug = defaults.bool(forKey: bugKey)
         }

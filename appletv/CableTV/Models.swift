@@ -15,11 +15,39 @@ struct Channel: Identifiable, Hashable, Decodable {
     let tag: String?
     let g: [String]?
     let sty: [String]?
-    let cat: String?
+    let cats: [String]
     let hls: [String]?
     let hevc: Bool?
     let hi10: Bool?
     let httponly: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case n, id, name, call, tag, g, sty, cat, hls, hevc, hi10, httponly
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.n = try c.decode(Int.self, forKey: .n)
+        self.id = try c.decode(String.self, forKey: .id)
+        self.name = try c.decode(String.self, forKey: .name)
+        self.call = try c.decodeIfPresent(String.self, forKey: .call)
+        self.tag = try c.decodeIfPresent(String.self, forKey: .tag)
+        self.g = try c.decodeIfPresent([String].self, forKey: .g)
+        self.sty = try c.decodeIfPresent([String].self, forKey: .sty)
+        self.hls = try c.decodeIfPresent([String].self, forKey: .hls)
+        self.hevc = try c.decodeIfPresent(Bool.self, forKey: .hevc)
+        self.hi10 = try c.decodeIfPresent(Bool.self, forKey: .hi10)
+        self.httponly = try c.decodeIfPresent(Bool.self, forKey: .httponly)
+
+        // live.json stores "cat" as either a String or [String]
+        if let single = try? c.decodeIfPresent(String.self, forKey: .cat) {
+            self.cats = [single]
+        } else if let many = try? c.decodeIfPresent([String].self, forKey: .cat) {
+            self.cats = many
+        } else {
+            self.cats = []
+        }
+    }
 
     var hasLiveHLS: Bool {
         guard let streams = hls else { return false }
@@ -36,6 +64,10 @@ struct Channel: Identifiable, Hashable, Decodable {
         URL(string: "https://chasebdillard-ai.github.io/cable/logos/\(id).png")
     }
 
+    var whiteLogoURL: URL? {
+        URL(string: "https://chasebdillard-ai.github.io/cable/logos/\(id)-w.png")
+    }
+
     var displayCall: String {
         if let call, !call.isEmpty { return call }
         return String(name.prefix(4)).uppercased()
@@ -45,63 +77,123 @@ struct Channel: Identifiable, Hashable, Decodable {
         if let sty, sty.count >= 2, let c = Color(hex: sty[1]) {
             return c
         }
-        return Color(hex: "#ffcc00") ?? .yellow
+        return CableTheme.red2
     }
 
     var backgroundColor: Color {
         if let sty, let first = sty.first, let c = Color(hex: first) {
             return c
         }
-        return Color(red: 0.08, green: 0.11, blue: 0.20)
+        return CableTheme.s2
     }
 
-    var category: ChannelCategory {
-        if n >= 900 && n <= 999 { return .vevo }
-        let c = (cat ?? "").lowercased()
+    func matches(category: ChannelCategory) -> Bool {
+        let lowerCats = cats.map { $0.lowercased() }
         let genres = (g ?? []).map { $0.lowercased() }
-        if c == "news" || genres.contains("news") || genres.contains("weather") { return .news }
-        if c == "sports" || genres.contains("sports") || genres.contains("wrestling") { return .sports }
-        if c == "movies" || genres.contains("movie") || genres.contains("movies") || genres.contains("cinema") { return .movies }
-        if c == "kids" || genres.contains("kids") || genres.contains("family") || genres.contains("animation") { return .kids }
-        if c == "music" || genres.contains("music") { return .music }
-        if c == "scifi" || genres.contains("sci-fi") || genres.contains("horror") { return .scifi }
-        if c == "doc" || genres.contains("documentary") || genres.contains("nature") || genres.contains("history") { return .documentary }
-        if c == "lifestyle" || genres.contains("lifestyle") || genres.contains("home") || genres.contains("food") { return .lifestyle }
-        return .entertainment
+        let lowerTag = (tag ?? "").lowercased()
+        let lowerName = name.lowercased()
+
+        switch category {
+        case .all:
+            return true
+        case .myChannels:
+            return false // handled by CableService.favoriteIDs
+        case .vevo:
+            return n >= 900 && n <= 999
+        case .sports:
+            return lowerCats.contains("sports") || genres.contains("sports") || lowerName.contains("sports") || lowerName.contains("nfl") || lowerName.contains("nba") || lowerName.contains("mlb") || lowerName.contains("golf") || lowerName.contains("racing")
+        case .news:
+            return lowerCats.contains("news") || genres.contains("news") || genres.contains("weather") || lowerName.contains("news")
+        case .movies:
+            return lowerCats.contains("movies") || genres.contains("movie") || genres.contains("movies") || genres.contains("cinema") || lowerName.contains("movie") || lowerName.contains("cine")
+        case .kids:
+            return lowerCats.contains("kids") || genres.contains("kids") || genres.contains("family") || genres.contains("animation") || lowerName.contains("lego")
+        case .classicTV:
+            return lowerCats.contains("classic") || genres.contains("classic") || genres.contains("retro") || lowerTag.contains("classic") || lowerName.contains("classic") || lowerName.contains("retro")
+        case .wrestling:
+            return lowerCats.contains("wrestling") || genres.contains("wrestling") || lowerName.contains("wrestl") || lowerName.contains("tna") || lowerName.contains("impact") || lowerName.contains("glory")
+        case .music:
+            return (n >= 900 && n <= 999) || lowerCats.contains("music") || genres.contains("music") || lowerName.contains("stingray") || lowerName.contains("vevo")
+        case .scifi:
+            return lowerCats.contains("scifi") || genres.contains("sci-fi") || genres.contains("horror") || lowerName.contains("dust") || lowerName.contains("monster") || lowerName.contains("dark matter")
+        case .documentary:
+            return lowerCats.contains("doc") || genres.contains("documentary") || genres.contains("nature") || genres.contains("history") || lowerName.contains("bbc earth") || lowerName.contains("nature")
+        case .lifestyle:
+            return lowerCats.contains("lifestyle") || genres.contains("lifestyle") || genres.contains("home") || genres.contains("food") || lowerName.contains("design") || lowerName.contains("home")
+        case .entertainment:
+            return lowerCats.contains("entertainment") || genres.contains("entertainment") || genres.contains("drama") || genres.contains("comedy") || genres.contains("reality")
+        }
     }
 }
 
 enum ChannelCategory: String, CaseIterable, Identifiable {
-    case all = "All"
-    case favorites = "Favorites"
-    case vevo = "Vevo 900s"
-    case movies = "Movies"
-    case entertainment = "Entertainment"
-    case news = "News"
+    case all = "All Channels"
+    case myChannels = "My Channels"
     case sports = "Sports"
+    case news = "News"
+    case movies = "Movies"
+    case kids = "Kids"
+    case classicTV = "Classic TV"
+    case wrestling = "Wrestling"
+    case vevo = "Vevo 900s"
+    case music = "Music"
     case scifi = "Sci-Fi & Horror"
-    case kids = "Kids & Family"
     case documentary = "Documentary"
     case lifestyle = "Lifestyle"
-    case music = "Music"
+    case entertainment = "Entertainment"
+
+    var id: String { rawValue }
+}
+
+// MARK: - Settings Enums (Matching Cable's Web/TV Settings)
+
+enum StartupScreen: String, CaseIterable, Identifiable {
+    case home = "Home"
+    case liveTV = "Live TV"
+    case guide = "Guide"
 
     var id: String { rawValue }
 
-    var icon: String {
-        switch self {
-        case .all: return "tv"
-        case .favorites: return "star.fill"
-        case .vevo: return "music.note.tv"
-        case .movies: return "film"
-        case .entertainment: return "sparkles.tv"
-        case .news: return "newspaper"
-        case .sports: return "sportscourt"
-        case .scifi: return "moon.stars"
-        case .kids: return "face.smiling"
-        case .documentary: return "globe.americas"
-        case .lifestyle: return "house"
-        case .music: return "music.note"
-        }
+    var next: StartupScreen {
+        let all = Self.allCases
+        let idx = all.firstIndex(of: self) ?? 0
+        return all[(idx + 1) % all.count]
+    }
+}
+
+enum PictureSize: String, CaseIterable, Identifiable {
+    case normal = "Normal"
+    case zoom = "Zoom"
+    case fill = "Fill"
+    case stretch = "Stretch"
+
+    var id: String { rawValue }
+
+    var next: PictureSize {
+        let all = Self.allCases
+        let idx = all.firstIndex(of: self) ?? 0
+        return all[(idx + 1) % all.count]
+    }
+}
+
+enum SleepDuration: Int, CaseIterable, Identifiable {
+    case off = 0
+    case m15 = 15
+    case m30 = 30
+    case m60 = 60
+    case m90 = 90
+    case m120 = 120
+
+    var id: Int { rawValue }
+
+    var label: String {
+        rawValue == 0 ? "Off" : "\(rawValue) min"
+    }
+
+    var next: SleepDuration {
+        let all = Self.allCases
+        let idx = all.firstIndex(of: self) ?? 0
+        return all[(idx + 1) % all.count]
     }
 }
 
@@ -125,7 +217,7 @@ struct EPGProgram: Identifiable, Hashable, Decodable {
     let subtitle: String
     let description: String
 
-    var id: String { "\(Int(start))-\(title)" }
+    var id: String { "\(Int(start))-\(Int(end))-\(title)" }
 
     init(start: TimeInterval, end: TimeInterval, title: String, subtitle: String = "", description: String = "") {
         self.start = start
@@ -156,11 +248,20 @@ struct EPGProgram: Identifiable, Hashable, Decodable {
     }
 
     var timeRangeText: String {
+        "\(Self.shortTime(start)) – \(Self.shortTime(end))"
+    }
+
+    var startTimeShort: String {
+        Self.shortTime(start)
+    }
+
+    static func shortTime(_ ts: TimeInterval) -> String {
         let fmt = DateFormatter()
-        fmt.dateFormat = "h:mm a"
-        let s = fmt.string(from: Date(timeIntervalSince1970: start))
-        let e = fmt.string(from: Date(timeIntervalSince1970: end))
-        return "\(s) – \(e)"
+        fmt.dateFormat = "h:mma"
+        return fmt.string(from: Date(timeIntervalSince1970: ts))
+            .lowercased()
+            .replacingOccurrences(of: "am", with: "a")
+            .replacingOccurrences(of: "pm", with: "p")
     }
 }
 

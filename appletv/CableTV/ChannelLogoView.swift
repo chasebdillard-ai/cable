@@ -1,62 +1,57 @@
 import SwiftUI
 
+/// Cut-out, full-colour channel logo — NEVER on a heavy box plate (matching app.css line 72).
 struct ChannelLogoView: View {
     let channel: Channel
-    var width: CGFloat = 120
-    var height: CGFloat = 72
-    var cornerRadius: CGFloat = 12
+    var maxWidth: CGFloat = 130
+    var maxHeight: CGFloat = 52
+    var useWhiteVariant: Bool = false
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .fill(channel.backgroundColor.opacity(0.92))
-                .overlay(
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .stroke(Color.white.opacity(0.14), lineWidth: 1)
-                )
-
-            if let url = channel.logoURL {
+        let url = useWhiteVariant ? (channel.whiteLogoURL ?? channel.logoURL) : channel.logoURL
+        Group {
+            if let url {
                 AsyncImage(url: url) { phase in
                     switch phase {
                     case .success(let img):
                         img
                             .resizable()
                             .scaledToFit()
-                            .padding(8)
+                            .shadow(color: .black.opacity(0.45), radius: 3, y: 1)
                     default:
-                        fallbackBadge
+                        fallbackWordmark
                     }
                 }
             } else {
-                fallbackBadge
+                fallbackWordmark
             }
         }
-        .frame(width: width, height: height)
-        .clipped()
+        .frame(maxWidth: maxWidth, maxHeight: maxHeight)
     }
 
-    private var fallbackBadge: some View {
-        Text(channel.displayCall)
-            .font(.system(size: max(14, height * 0.34), weight: .black, design: .rounded))
-            .foregroundColor(channel.accentColor)
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
-            .padding(.horizontal, 6)
+    private var fallbackWordmark: some View {
+        HStack(spacing: 6) {
+            Circle()
+                .fill(channel.accentColor)
+                .frame(width: 9, height: 9)
+            Text(channel.displayCall)
+                .font(.system(size: max(15, min(28, maxHeight * 0.48)), weight: .heavy, design: .rounded))
+                .foregroundColor(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+        }
     }
 }
 
+/// Official Cable red-dish wordmark bundled from cable-logo-w.svg.
 struct CableWordmark: View {
-    var fontSize: CGFloat = 34
+    var height: CGFloat = 46
 
     var body: some View {
-        HStack(spacing: 10) {
-            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                .fill(Color(hex: "#ffcc00") ?? .yellow)
-                .frame(width: fontSize * 0.28, height: fontSize * 0.92)
-            Text("CABLE")
-                .font(.system(size: fontSize, weight: .black, design: .rounded))
-                .tracking(3)
-                .foregroundColor(.white)
-        }
+        Image("CableLogo")
+            .resizable()
+            .scaledToFit()
+            .frame(height: height)
+            .accessibilityLabel("Cable")
     }
 }

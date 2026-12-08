@@ -1,221 +1,184 @@
 import SwiftUI
 
+/// Exact Cable Settings screen matching ref_settings.png:
+/// Full-width dark surface rows (#10131c) with left label + right value that invert to pure crisp white (#fff) with black ink on focus.
 struct SettingsView: View {
     @EnvironmentObject private var service: CableService
     @EnvironmentObject private var player: PlayerManager
     @EnvironmentObject private var remote: PhoneRemoteManager
 
     let onOpenPairing: () -> Void
-    @State private var refreshMessage: String?
+    let onSleepTriggered: () -> Void
+
+    @State private var statusNote: String?
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 34) {
-                HStack {
-                    CableWordmark(fontSize: 42)
-                    Spacer()
-                    Text("Native Apple TV App · v1.0")
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundColor(.white.opacity(0.65))
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Settings")
+                    .font(.system(size: 46, weight: .heavy, design: .rounded))
+                    .foregroundColor(CableTheme.tx)
+                    .padding(.bottom, 12)
+
+                settingsRow(title: "Start Cable on", value: service.startupScreen.rawValue) {
+                    service.cycleStartupScreen()
                 }
 
-                // Playback & Display
-                settingsSection(title: "Playback & Display") {
-                    Toggle(isOn: $player.captionsEnabled) {
-                        settingLabel("Closed Captions (CC)", subtitle: "Show English closed captions when available in the HLS stream")
-                    }
+                settingsRow(title: "Closed captions", value: player.captionsEnabled ? "On" : "Off") {
+                    player.toggleCaptions()
+                }
 
-                    Toggle(isOn: Binding(
-                        get: { service.autoPlayOnLaunch },
-                        set: { service.setAutoPlay($0) }
-                    )) {
-                        settingLabel("Auto-Play Last Channel on Launch", subtitle: "Jump straight into Live TV when you open Cable")
-                    }
+                settingsRow(title: "Picture size", value: service.pictureSize.rawValue) {
+                    service.cyclePictureSize()
+                }
 
-                    Toggle(isOn: Binding(
-                        get: { service.showCornerBug },
-                        set: { service.setCornerBug($0) }
-                    )) {
-                        settingLabel("Channel Corner Bug", subtitle: "Show a subtle channel number & logo badge in the lower-right corner")
+                settingsRow(title: "Sleep timer", value: service.sleepDuration.label) {
+                    service.cycleSleepTimer(onSleep: onSleepTriggered)
+                }
+
+                settingsRow(title: "Channel corner bug", value: service.showCornerBug ? "On" : "Off") {
+                    service.toggleCornerBug()
+                }
+
+                settingsRow(title: "Multiview layout", value: "\(service.multiviewCount) pictures") {
+                    service.toggleMultiviewCount()
+                }
+
+                settingsRow(
+                    title: "Phone remote",
+                    value: remote.isPaired ? (remote.connectedPhoneName ?? "Paired") : "Pair"
+                ) {
+                    onOpenPairing()
+                }
+
+                settingsRow(
+                    title: "Refresh lineup & guide",
+                    value: statusNote ?? "\(service.channels.count) live channels"
+                ) {
+                    Task {
+                        await service.loadAll(force: true)
+                        statusNote = "Updated · \(service.channels.count) live channels"
                     }
                 }
 
-                // Phone Remote
-                settingsSection(title: "Cable Phone Remote") {
-                    Button(action: onOpenPairing) {
-                        HStack {
-                            settingLabel(
-                                "Pair Phone Remote (QR / 6-Char Code)",
-                                subtitle: remote.isPaired
-                                    ? "Paired\(remote.connectedPhoneName.map { " · Last connected: \($0)" } ?? "") — type channel numbers & surf from your phone"
-                                    : "Control Apple TV from chasebdillard-ai.github.io/cable/remote — free, no account"
-                            )
-                            Spacer()
-                            Image(systemName: "qrcode")
-                                .font(.system(size: 28))
-                                .foregroundColor(Color(hex: "#ffcc00") ?? .yellow)
-                        }
-                    }
+                settingsRow(title: "Clear recently watched", value: "\(service.recentChannels.count) channels") {
+                    service.clearRecents()
+                    statusNote = "Recently watched cleared"
                 }
 
-                // Lineup & Maintenance
-                settingsSection(title: "Lineup & Diagnostics") {
-                    Button {
-                        Task {
-                            await service.loadAll(force: true)
-                            refreshMessage = "Refreshed \(service.channels.count) live channels & program guide."
-                        }
-                    } label: {
-                        HStack {
-                            settingLabel(
-                                "Refresh Lineup & Program Guide",
-                                subtitle: refreshMessage ?? "\(service.channels.count) live HLS channels loaded from chasebdillard-ai.github.io/cable"
-                            )
-                            Spacer()
-                            Image(systemName: "arrow.clockwise")
-                                .font(.system(size: 24))
-                        }
-                    }
-
-                    Button {
-                        service.clearRecents()
-                        refreshMessage = "Recently watched list cleared."
-                    } label: {
-                        HStack {
-                            settingLabel("Clear Recently Watched", subtitle: "Remove all channels from your Recent list")
-                            Spacer()
-                            Image(systemName: "trash")
-                                .font(.system(size: 24))
-                        }
-                    }
-
-                    HStack {
-                        settingLabel("Active Stream Host", subtitle: player.currentStreamHost)
-                        Spacer()
-                        Text(player.currentChannel.map { "CH \($0.n) · \($0.name)" } ?? "Idle")
-                            .font(.system(size: 20, weight: .semibold))
-                            .foregroundColor(.white.opacity(0.7))
-                    }
-                    .padding(.vertical, 8)
+                settingsRow(
+                    title: "About Cable",
+                    value: "Apple TV v1.0 · \(player.currentStreamHost)"
+                ) {
+                    statusNote = "Cable · Free Live TV · \(service.channels.count) HLS channels"
                 }
             }
-            .padding(.horizontal, 80)
-            .padding(.top, 36)
-            .padding(.bottom, 80)
+            .padding(.horizontal, 68)
+            .padding(.top, 18)
+            .padding(.bottom, 84)
         }
     }
 
-    private func settingsSection<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text(title)
-                .font(.system(size: 28, weight: .heavy, design: .rounded))
-                .foregroundColor(Color(hex: "#ffcc00") ?? .yellow)
-
-            VStack(spacing: 14) {
-                content()
+    private func settingsRow(title: String, value: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack {
+                Text(title)
+                    .font(.system(size: 24, weight: .bold))
+                Spacer()
+                Text(value)
+                    .font(.system(size: 22, weight: .semibold))
+                    .opacity(0.75)
             }
-            .padding(26)
-            .background(Color.white.opacity(0.06))
-            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         }
-    }
-
-    private func settingLabel(_ title: String, subtitle: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title)
-                .font(.system(size: 24, weight: .bold))
-                .foregroundColor(.white)
-            Text(subtitle)
-                .font(.system(size: 18))
-                .foregroundColor(.white.opacity(0.68))
-        }
+        .buttonStyle(CableRowButtonStyle())
     }
 }
 
+/// Cable Phone Remote pairing modal matching remote-tv.js (#cable-pair).
 struct PhoneRemotePairingView: View {
     @EnvironmentObject private var remote: PhoneRemoteManager
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        HStack(spacing: 54) {
-            // QR Code Card
-            VStack(spacing: 16) {
-                if let img = remote.generateQRCodeImage() {
-                    Image(uiImage: img)
-                        .interpolation(.none)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 340, height: 340)
-                        .padding(22)
-                        .background(Color.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        ZStack {
+            CableBackdropView()
+
+            HStack(spacing: 56) {
+                VStack(spacing: 16) {
+                    if let img = remote.generateQRCodeImage() {
+                        Image(uiImage: img)
+                            .interpolation(.none)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 340, height: 340)
+                            .padding(22)
+                            .background(Color.white)
+                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    }
+                    Text("Scan with your phone's camera")
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundColor(CableTheme.tx2)
                 }
-                Text("Point your phone's camera here")
-                    .font(.system(size: 20, weight: .semibold))
-                    .foregroundColor(.white.opacity(0.75))
+
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(spacing: 14) {
+                        CableWordmark(height: 44)
+                        Text("Phone Remote")
+                            .font(.system(size: 40, weight: .heavy, design: .rounded))
+                            .foregroundColor(.white)
+                    }
+
+                    Text("1. Point your phone's camera at the QR code and tap the link.")
+                        .font(.system(size: 23))
+                        .foregroundColor(CableTheme.tx2)
+
+                    Text("2. Or open chasebdillard-ai.github.io/cable/remote and enter:")
+                        .font(.system(size: 23))
+                        .foregroundColor(CableTheme.tx2)
+
+                    HStack(spacing: 14) {
+                        ForEach(Array(remote.pairingCode.enumerated()), id: \.offset) { _, char in
+                            Text(String(char))
+                                .font(.system(size: 48, weight: .black, design: .monospaced))
+                                .foregroundColor(CableTheme.gold)
+                                .frame(width: 72, height: 84)
+                                .background(CableTheme.darkInk)
+                                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                        .stroke(CableTheme.gold, lineWidth: 2.5)
+                                )
+                        }
+                    }
+                    .padding(.vertical, 4)
+
+                    Text(remote.statusText)
+                        .font(.system(size: 22, weight: .bold))
+                        .foregroundColor(remote.isPaired ? CableTheme.ok : CableTheme.ice)
+
+                    HStack(spacing: 18) {
+                        Button("Done") {
+                            dismiss()
+                        }
+                        .buttonStyle(CablePillButtonStyle(primary: true))
+
+                        Button("Unpair all phones") {
+                            remote.unpairAllPhones()
+                        }
+                        .buttonStyle(CablePillButtonStyle())
+                    }
+                    .padding(.top, 8)
+                }
             }
-
-            // Instructions & 6-Char Code
-            VStack(alignment: .leading, spacing: 22) {
-                HStack(spacing: 12) {
-                    Image(systemName: "iphone.radiowaves.left.and.right")
-                        .font(.system(size: 36))
-                        .foregroundColor(Color(hex: "#ffcc00") ?? .yellow)
-                    Text("Cable Phone Remote")
-                        .font(.system(size: 42, weight: .black, design: .rounded))
-                }
-
-                Text("1. Scan the QR code with your iPhone or Android camera.")
-                    .font(.system(size: 24))
-                    .foregroundColor(.white.opacity(0.9))
-
-                Text("2. Or open chasebdillard-ai.github.io/cable/remote and enter this code:")
-                    .font(.system(size: 24))
-                    .foregroundColor(.white.opacity(0.9))
-
-                HStack(spacing: 14) {
-                    ForEach(Array(remote.pairingCode.enumerated()), id: \.offset) { _, char in
-                        Text(String(char))
-                            .font(.system(size: 48, weight: .black, design: .monospaced))
-                            .foregroundColor(Color(hex: "#ffcc00") ?? .yellow)
-                            .frame(width: 72, height: 84)
-                            .background(Color.black.opacity(0.75))
-                            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .stroke(Color(hex: "#ffcc00") ?? .yellow, lineWidth: 2.5)
-                            )
-                    }
-                }
-                .padding(.vertical, 6)
-
-                Text(remote.statusText)
-                    .font(.system(size: 22, weight: .bold))
-                    .foregroundColor(remote.isPaired ? .green : Color(hex: "#9fd0ff") ?? .cyan)
-
-                HStack(spacing: 20) {
-                    Button("Done") {
-                        dismiss()
-                    }
-                    .buttonStyle(.borderedProminent)
-
-                    Button("Unpair All Phones") {
-                        remote.unpairAllPhones()
-                    }
-                    .buttonStyle(.bordered)
-                }
-                .padding(.top, 8)
-            }
-        }
-        .padding(64)
-        .background(
-            LinearGradient(
-                colors: [Color(red: 0.08, green: 0.16, blue: 0.38), Color(red: 0.03, green: 0.06, blue: 0.16)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
+            .padding(58)
+            .background(CableTheme.s1.opacity(0.95))
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    .stroke(CableTheme.ln2, lineWidth: 1.5)
             )
-            .ignoresSafeArea()
-        )
+            .padding(60)
+        }
         .onAppear {
             remote.beginPairingSession()
         }
