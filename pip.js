@@ -47,6 +47,10 @@
     if (mv) {
       try { mv.muted = !!mute; } catch (e) {}
     }
+    var ra = D.getElementById("radio-audio");
+    if (ra) {
+      try { ra.muted = !!mute; } catch (e) {}
+    }
     try {
       var ytp = W.CABLE && W.CABLE.YTP && W.CABLE.YTP();
       if (ytp && ytp.forEach) {

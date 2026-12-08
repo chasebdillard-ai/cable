@@ -455,3 +455,40 @@ html[data-theme="retro2000s"] #radiostage .rs-logo-wrap{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 48px rgba(0,12,38,.75);
 }
 
+#radiostage .rs-vidbtn{
+  pointer-events:auto;margin-top:4px;
+  padding:9px 20px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);
+  color:#fff;font:700 13px/1 var(--ff-ui,Inter,system-ui,sans-serif);letter-spacing:.04em;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:transform .15s ease,background .15s ease,border-color .15s ease;
+}
+#radiostage .rs-vidbtn:hover,#radiostage .rs-vidbtn:focus-visible{
+  background:rgba(255,255,255,.24);border-color:#fff;transform:scale(1.04);outline:none;
+}
+#tv[data-mode="guide"] #radiostage .rs-vidbtn,
+#tv[data-mode="home"] #radiostage .rs-vidbtn{display:none!important}
+
+[data-r="bgaudio"].on{
+  border-color:rgba(248,113,113,.75)!important;
+  background:rgba(220,38,38,.24)!important;
+  color:#fff!important;
+}
+
+@media (max-width:760px){
+  #radiostage .rs-inner{gap:4px;padding:6px 10px;width:96%}
+  #radiostage .rs-top{gap:6px}
+  #radiostage .rs-onair,#radiostage .rs-dial{padding:2px 8px;font-size:9px;letter-spacing:.08em}
+  #radiostage .rs-dot{width:6px;height:6px}
+  #radiostage .rs-logo-wrap{padding:6px 14px;border-radius:10px}
+  #radiostage .rs-logo{max-width:130px;max-height:42px}
+  #radiostage .rs-eq{height:18px;gap:2.5px;padding:1px 4px}
+  #radiostage .rs-eq i{width:3px}
+  #radiostage .rs-name{font-size:14px;line-height:1.15}
+  #radiostage .rs-freq{font-size:10px}
+  #radiostage .rs-tag{display:none}
+  #radiostage .rs-vidbtn{padding:4px 12px;font-size:10.5px;margin-top:1px}
+}
+
+
+

@@ -1,9 +1,15 @@
-/* Cable Live Radio — Broadcast Studio Stage & Animated Visualizer for Audio Channels */
+/* Cable Live Radio & Background Audio — Broadcast Studio Stage & Animated Visualizer */
 (function () {
   "use strict";
   var W = window, D = document;
-  var stage = null, lastId = null, tickTimer = null;
+  var stage = null, lastKey = null, tickTimer = null;
   var BARS = 28;
+
+  function activeMedia() {
+    var a = D.getElementById("radio-audio");
+    if (a && !a.hidden) return a;
+    return D.getElementById("hls");
+  }
 
   function buildStage() {
     if (stage) return stage;
@@ -27,7 +33,7 @@
       '<div class="rs-rings"><span></span><span></span><span></span></div>' +
       '<div class="rs-inner">' +
         '<div class="rs-top">' +
-          '<span class="rs-onair"><i class="rs-dot"></i>ON AIR &middot; LIVE RADIO</span>' +
+          '<span class="rs-onair"><i class="rs-dot"></i><span class="rs-badge-txt">ON AIR &middot; LIVE RADIO</span></span>' +
           '<span class="rs-dial"></span>' +
         '</div>' +
         '<div class="rs-logo-wrap"><img class="rs-logo" alt="" decoding="async"></div>' +
@@ -37,7 +43,15 @@
           '<div class="rs-freq"></div>' +
           '<div class="rs-tag"></div>' +
         '</div>' +
+        '<button type="button" class="rs-vidbtn" hidden>Switch Back to Video</button>' +
       '</div>';
+
+    el.querySelector(".rs-vidbtn").addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (W.CableBgPlay && W.CableBgPlay.setBgAudio) {
+        W.CableBgPlay.setBgAudio(false);
+      }
+    });
 
     var cover = D.getElementById("cover");
     if (cover && cover.parentNode === screen) {
@@ -57,12 +71,13 @@
     var el = buildStage();
     if (!el || !screen) return;
 
-    var isRadio = !!(ch && ch.radio && !C.S.vod && !C.S.mvOn && C.S.playing && String(C.S.playing).indexOf("lock:") !== 0);
+    var isBgTv = !!(ch && !ch.radio && ch.hls && ch.hls.length && W.__cableBgAudio);
+    var isRadio = !!(ch && (ch.radio || isBgTv) && !C.S.vod && !C.S.mvOn && C.S.playing && String(C.S.playing).indexOf("lock:") !== 0);
     if (!isRadio) {
       if (!el.hidden) {
         el.hidden = true;
         screen.classList.remove("radio-on");
-        lastId = null;
+        lastKey = null;
       }
       return;
     }
@@ -70,38 +85,42 @@
     el.hidden = false;
     screen.classList.add("radio-on");
 
-    var vid = D.getElementById("hls");
-    var active = !!(vid && !vid.paused && !vid.muted && vid.readyState >= 2);
-    var playing = !!(vid && !vid.paused && vid.readyState >= 2);
+    var media = activeMedia();
+    var playing = !!(media && !media.paused && media.readyState >= 2);
+    var audible = !!(playing && !media.muted);
     el.classList.toggle("is-playing", playing);
-    el.classList.toggle("is-muted", !active && playing);
+    el.classList.toggle("is-muted", !audible && playing);
 
-    if (lastId !== ch.id) {
-      lastId = ch.id;
+    var key = ch.id + ":" + (isBgTv ? "bg" : "rad");
+    if (lastKey !== key) {
+      lastKey = key;
       var bg = (ch.sty && ch.sty[0]) || "#0c111b";
       var accent = (ch.sty && ch.sty[1]) || "#e53935";
       el.style.setProperty("--rs-bg", bg);
       el.style.setProperty("--rs-accent", accent);
 
+      el.querySelector(".rs-badge-txt").textContent = isBgTv ? "ON AIR · BACKGROUND AUDIO" : "ON AIR · LIVE RADIO";
       el.querySelector(".rs-dial").textContent = "CH " + ch.n + (ch.call ? " · " + ch.call : "");
       var img = el.querySelector(".rs-logo");
       img.src = "logos/" + ch.id + ".png";
       img.alt = ch.name;
       el.querySelector(".rs-name").textContent = ch.name;
-      el.querySelector(".rs-freq").textContent = ch.freq || "Live Broadcast Stream";
-      el.querySelector(".rs-tag").textContent = (ch.tag || "").replace(/^Live Radio:\s*/i, "");
+      el.querySelector(".rs-freq").textContent = isBgTv ? "Lock-Screen & Background Audio Ready" : (ch.freq || "Live Broadcast Stream");
+      el.querySelector(".rs-tag").textContent = (ch.tag || "").replace(/^Live Radio:\s*/i, "").replace(/^Live:\s*/i, "");
+      var vbtn = el.querySelector(".rs-vidbtn");
+      if (vbtn) vbtn.hidden = !isBgTv;
     }
   }
 
   function boot() {
     if (tickTimer) return;
     tickTimer = setInterval(sync, 250);
-    var vid = D.getElementById("hls");
-    if (vid) {
+    [D.getElementById("radio-audio"), D.getElementById("hls")].forEach(function (el) {
+      if (!el) return;
       ["playing", "pause", "volumechange", "loadeddata"].forEach(function (ev) {
-        vid.addEventListener(ev, sync);
+        el.addEventListener(ev, sync);
       });
-    }
+    });
     sync();
   }
 
