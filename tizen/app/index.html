@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,initial-scale=1">
+<title>Cable</title>
+<script type="text/javascript" src="/webapis/webapis.js"></script>
+<style>
+  html,body{margin:0;width:100%;height:100%;background:#0b0e17;color:#fff;font:28px/1.4 Verdana,Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .box{text-align:center;max-width:960px;padding:40px}
+  .logo{width:150px;height:150px;border-radius:28px;margin-bottom:24px}
+  .msg{color:#cfe0ff;font-size:26px}
+  .btn{display:inline-block;margin-top:28px;padding:16px 36px;border-radius:999px;background:#e31937;color:#fff;font-weight:700;font-size:26px;border:0;cursor:pointer}
+  .btn:focus{outline:4px solid #ffcc00}
+</style>
+</head>
+<body>
+<div class="box">
+  <img class="logo" src="icon.png" alt="Cable">
+  <div class="msg" id="msg">Starting Cable&hellip;</div>
+  <button class="btn" id="retry" hidden onclick="go()">Try Again</button>
+</div>
+<script>
+  var TARGET = "https://chasebdillard-ai.github.io/cable/?tv=1&tizen=1";
+  try {
+    if (window.tizen && tizen.tvinputdevice && tizen.tvinputdevice.registerKeyBatch) {
+      tizen.tvinputdevice.registerKeyBatch([
+        "ChannelUp","ChannelDown","ColorF0Red","ColorF1Green","ColorF2Yellow","ColorF3Blue",
+        "MediaPlay","MediaPause","MediaPlayPause","MediaFastForward","MediaRewind","MediaRecord",
+        "Info","Guide","0","1","2","3","4","5","6","7","8","9"
+      ]);
+    }
+  } catch (e) {}
+  function go() {
+    document.getElementById("retry").hidden = true;
+    document.getElementById("msg").textContent = "Connecting to Cable…";
+    location.replace(TARGET);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.keyCode === 13) go();
+    else if (e.keyCode === 10009 || e.key === "Escape") {
+      try { tizen.application.getCurrentApplication().exit(); } catch (x) { window.close(); }
+    }
+  });
+  setTimeout(function () {
+    document.getElementById("msg").textContent = "Could not reach Cable. Check your Samsung TV’s internet connection and press OK.";
+    var b = document.getElementById("retry"); b.hidden = false; b.focus();
+  }, 12000);
+  go();
+</script>
+</body>
+</html>
