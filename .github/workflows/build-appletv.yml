@@ -1,0 +1,78 @@
+name: Build Apple TV App (tvOS)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'appletv/**'
+      - '.github/workflows/build-appletv.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-tvos:
+    name: Build CableTV.ipa (tvOS)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version & SDKs
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks | grep appletv
+
+      - name: Build CableTV for Apple TV (tvOS)
+        working-directory: appletv
+        run: |
+          xcodebuild \
+            -project CableTV.xcodeproj \
+            -scheme CableTV \
+            -configuration Release \
+            -sdk appletvos \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            build
+
+      - name: Package CableTV.ipa
+        working-directory: appletv
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-appletvos/CableTV.app"
+          test -d "$APP_PATH"
+          rm -rf build/Payload build/CableTV.ipa
+          mkdir -p build/Payload
+          cp -R "$APP_PATH" build/Payload/CableTV.app
+          cd build
+          zip -r -y -q CableTV.ipa Payload
+          ls -lh CableTV.ipa
+
+      - name: Upload CableTV.ipa workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CableTV-tvOS-IPA
+          path: appletv/build/CableTV.ipa
+          if-no-files-found: error
+
+      - name: Publish CableTV.ipa to appletv-latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="appletv-latest"
+          NOTES="Native Cable app for Apple TV (tvOS 16+) — 308 live HLS channels, continuous live 16:9 Home & Guide preview, proportional Program Guide with red NOW timeline, 2- & 4-picture Multiview, Siri Remote channel surfing, and built-in Cable Phone Remote. Zero IPTV apps required.
+
+          **Direct install (no Mac needed):** Download \`CableTV.ipa\` on your iPhone/iPad and sign wirelessly via Signulous or AppDB for Apple TV.
+          **Mac / PC install:** Sideload \`CableTV.ipa\` via Sideloadly, or open \`cable-appletv.zip\` in Xcode."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" appletv/build/CableTV.ipa appletv/cable-appletv.zip --clobber
+            gh release edit "$TAG" --title "Cable for Apple TV (Latest)" --notes "$NOTES"
+          else
+            gh release create "$TAG" appletv/build/CableTV.ipa appletv/cable-appletv.zip \
+              --title "Cable for Apple TV (Latest)" \
+              --notes "$NOTES"
+          fi
