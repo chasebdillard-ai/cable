@@ -154,6 +154,14 @@
         return true;
       }
     }
+    if (/geforce|nvidia|rtx cloud|marvel rivals|cyberpunk 2077/.test(q)) {
+      var gf = findBestChannel("geforce now");
+      if (gf) { if (C.goLive) C.goLive(); C.tune(gf.idx); toast("Opening NVIDIA GeForce NOW Hub (Ch. 602)"); return true; }
+    }
+    if (/amazon luna|\bluna\b|jackbox/.test(q)) {
+      var lu = findBestChannel("amazon luna");
+      if (lu) { if (C.goLive) C.goLive(); C.tune(lu.idx); toast("Opening Amazon Luna Hub (Ch. 603)"); return true; }
+    }
     if (/xbox|cloud gaming|game pass|fortnite|gta\s*(6|vi)|grand theft auto\s*(6|vi)|wwe\s*2k26/.test(q)) {
       var xb = findBestChannel("xbox cloud hub");
       if (xb) { if (C.goLive) C.goLive(); C.tune(xb.idx); toast("Opening Xbox Cloud Gaming Hub (Ch. 601)"); return true; }

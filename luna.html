@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Amazon Luna Cloud Gaming Hub — Ch. 603 · Cable</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --lu:#9146ff;--lu2:#c084fc;--lu3:#e9d5ff;
+  --bg:#07050d;--card:#120d1f;--card2:#1a1230;--ln:rgba(168,85,247,.32);
+  --tx:#f7f2ff;--tx2:#b9a8d6;
+}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:radial-gradient(ellipse 95% 65% at 22% 0%,rgba(145,70,255,.38) 0%,rgba(18,11,34,.94) 48%,#06040b 100%);
+  color:var(--tx);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  user-select:none;-webkit-user-select:none;
+}
+#app{display:flex;flex-direction:column;width:100%;height:100%}
+
+.hd{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 156px 11px 20px;background:rgba(11,7,20,.94);
+  border-bottom:2px solid rgba(168,85,247,.6);
+  box-shadow:0 8px 28px rgba(0,0,0,.62);flex:0 0 auto;
+}
+@media (max-width:860px){.hd{padding:10px 14px}}
+.brand{display:flex;align-items:center;gap:11px}
+.lu-mark{
+  width:32px;height:32px;border-radius:50%;flex:0 0 auto;
+  background:radial-gradient(circle at 30% 25%,#d8b4fe,#9146ff 60%,#4c1d95);
+  display:grid;place-items:center;box-shadow:0 0 20px rgba(145,70,255,.65);
+}
+.lu-mark svg{width:19px;height:19px;fill:#fff}
+.badge{
+  padding:5px 10px;border-radius:8px;font-weight:900;font-size:11.5px;letter-spacing:.1em;
+  background:linear-gradient(135deg,#9146ff,#6d28d9);color:#fff;
+  box-shadow:0 0 16px rgba(145,70,255,.5);
+}
+.hd h1{font-size:clamp(15px,2.2vw,21px);font-weight:900;letter-spacing:.03em}
+.hd-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.pad-pill{
+  cursor:pointer;display:flex;align-items:center;gap:8px;
+  padding:7px 13px;border-radius:999px;font:700 12px/1 Inter,sans-serif;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#e6dafc;
+  transition:all .15s;
+}
+.pad-pill:hover{background:rgba(255,255,255,.14);color:#fff}
+.pad-pill.ok{background:rgba(145,70,255,.32);border-color:#c084fc;color:#f3e8ff}
+.pad-dot{width:8px;height:8px;border-radius:50%;background:#64748b;flex:0 0 auto}
+.pad-pill.ok .pad-dot{background:#c084fc;box-shadow:0 0 10px #c084fc}
+
+.btn{
+  cursor:pointer;padding:8px 13px;border-radius:999px;font:800 12px/1 Inter,sans-serif;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#f2ebff;
+  text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.btn.pri{
+  background:linear-gradient(180deg,#a855f7,#7e22ce);border-color:#e9d5ff;color:#fff;
+  box-shadow:0 0 22px rgba(145,70,255,.52);
+}
+.btn.pri:hover{filter:brightness(1.1);color:#fff}
+.btn.xbox{background:rgba(16,124,16,.24);border-color:rgba(34,197,94,.55);color:#bbf7d0}
+.btn.gfn{background:rgba(118,185,0,.22);border-color:rgba(163,230,53,.55);color:#ecfccb}
+
+.dock{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 20px;background:rgba(16,10,28,.9);
+  border-bottom:1px solid rgba(168,85,247,.25);flex:0 0 auto;
+}
+.dock-g{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sw{
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px;border-radius:999px;font:700 12px/1 Inter,sans-serif;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#e6dafc;
+}
+.sw input{accent-color:#a855f7;width:15px;height:15px;cursor:pointer}
+.sw.on{background:rgba(145,70,255,.22);border-color:rgba(192,132,252,.65);color:#fff}
+.rad-sel{
+  padding:7px 11px;border-radius:999px;border:1px solid rgba(168,85,247,.44);
+  background:#120b22;color:#f3ebff;font:700 12px/1 Inter,sans-serif;cursor:pointer;
+}
+.search{
+  padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);color:#fff;font:600 12.5px/1 Inter,sans-serif;width:170px;
+}
+.search::placeholder{color:#a894c9}
+.search:focus{outline:none;border-color:#c084fc;background:rgba(145,70,255,.2)}
+
+.main{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 20px 62px}
+.cats{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{
+  cursor:pointer;padding:7px 13px;border-radius:999px;font:700 12px/1 Inter,sans-serif;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#d7c7f0;
+  transition:all .14s;
+}
+.pill:hover{background:rgba(255,255,255,.14);color:#fff}
+.pill.on{background:#9146ff;border-color:#e9d5ff;color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.gcard{
+  position:relative;cursor:pointer;border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:2px solid rgba(255,255,255,.12);color:#fff;text-align:left;
+  display:flex;flex-direction:column;contain:layout paint;
+  transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .14s,box-shadow .16s;
+  will-change:transform;
+}
+.gcard:hover,.gcard.foc,.gcard:focus-visible{
+  transform:translateY(-4px) scale(1.015);border-color:#c084fc;outline:none;
+  box-shadow:0 16px 38px rgba(0,0,0,.62),0 0 26px rgba(145,70,255,.42);
+}
+.art{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#2e1065,#0e071a)}
+.art img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
+.gcard:hover .art img,.gcard.foc .art img{transform:scale(1.06)}
+.art-fb{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:rgba(255,255,255,.88)}
+.tag{
+  position:absolute;top:9px;left:9px;z-index:2;padding:4px 9px;border-radius:999px;
+  font:800 10.5px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(12,7,24,.84);border:1px solid rgba(255,255,255,.25);color:#fff;backdrop-filter:blur(6px);
+}
+.tag.prime{background:rgba(145,70,255,.94);border-color:#e9d5ff;color:#fff}
+.body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.body b{font-size:15.5px;font-weight:800;line-height:1.2}
+.body span{font-size:12px;color:var(--tx2);line-height:1.3}
+.foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:#d8b4fe}
+.play-chip{
+  white-space:nowrap;flex-shrink:0;padding:5px 11px;border-radius:999px;
+  background:rgba(145,70,255,.26);border:1px solid rgba(192,132,252,.58);color:#f3e8ff;
+}
+.gcard:hover .play-chip,.gcard.foc .play-chip{background:#a855f7;color:#fff}
+
+.tip{
+  margin-top:16px;padding:11px 15px;border-radius:12px;
+  background:rgba(145,70,255,.15);border:1px solid rgba(192,132,252,.35);
+  font-size:12.5px;color:#e3d4fc;line-height:1.45;
+}
+.tip strong{color:#d8b4fe}
+
+#toast{
+  position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:40;
+  padding:9px 18px;border-radius:999px;background:rgba(16,9,32,.96);
+  border:1.5px solid #c084fc;color:#fff;font:700 13px/1.2 Inter,sans-serif;
+  box-shadow:0 12px 34px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .2s;
+}
+#toast.on{opacity:1}
+
+#pad-modal{
+  position:fixed;inset:0;z-index:50;background:rgba(7,4,15,.85);
+  backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;
+}
+#pad-modal.on{display:flex}
+.pm-box{width:min(540px,96vw);padding:20px;border-radius:18px;background:#160e29;border:1.5px solid #c084fc;box-shadow:0 24px 64px rgba(0,0,0,.78)}
+.pm-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pm-hd h2{font-size:18px;font-weight:900}
+.pm-name{font-size:12.5px;color:#d8b4fe;margin-bottom:14px}
+.pm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.pm-b{padding:10px 6px;border-radius:10px;text-align:center;font:800 12px/1 Inter,sans-serif;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#d0bfe8}
+.pm-b.on{background:#a855f7;border-color:#f3e8ff;color:#fff;box-shadow:0 0 18px rgba(168,85,247,.65)}
+.sticks{display:flex;gap:14px;justify-content:center}
+.stk{width:92px;height:92px;border-radius:50%;position:relative;background:rgba(255,255,255,.05);border:1.5px solid rgba(192,132,252,.45)}
+.stk i{position:absolute;width:18px;height:18px;border-radius:50%;background:#c084fc;left:37px;top:37px;box-shadow:0 0 12px #c084fc}
+.stk span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;color:#ad99cc}
+@media (max-width:640px){
+  .dock{padding:9px 12px}
+  .main{padding:12px 12px 58px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+  .search{width:130px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hd">
+    <div class="brand">
+      <div class="lu-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14.6 3.3a8.8 8.8 0 1 0 6.1 14.3 7.2 7.2 0 1 1-6.1-14.3z"/></svg>
+      </div>
+      <span class="badge">CH 603</span>
+      <h1>AMAZON LUNA CLOUD GAMING</h1>
+    </div>
+    <div class="hd-r">
+      <button type="button" class="pad-pill" id="pad-pill" title="Open Controller Tester">
+        <span class="pad-dot"></span><span id="pad-txt">No Controller Yet · Test</span>
+      </button>
+      <button type="button" class="btn xbox" data-jump="xboxcloud">Xbox (601)</button>
+      <button type="button" class="btn gfn" data-jump="geforcenow">GeForce (602)</button>
+      <button type="button" class="btn pri" id="btn-all">Full Luna Library ↗</button>
+    </div>
+  </header>
+
+  <section class="dock">
+    <div class="dock-g">
+      <label class="sw on" id="sw-pip-wrap" title="Pops Cable's mini-TV into the corner when you launch a game">
+        <input type="checkbox" id="sw-pip" checked>
+        <span>📺 Keep TV Playing in Corner (PiP)</span>
+      </label>
+      <select class="rad-sel" id="rad-sel" aria-label="Background Live Radio while gaming">
+        <option value="">🎵 Background Radio: Off</option>
+        <option value="radiowzpl">🎵 99.5 WZPL (Top 40 Hits)</option>
+        <option value="radiodisney">🎵 Radio Disney</option>
+        <option value="radiowjjk">🎵 104.5 WJJK (Classic Hits)</option>
+        <option value="radiochillsynth">🎵 Chillsynth FM (Lofi Gaming)</option>
+        <option value="radionightride">🎵 Nightride FM (Synthwave)</option>
+        <option value="radiohot108">🎵 Hot 108 Jamz (Hip-Hop)</option>
+        <option value="radiowbgo">🎵 WBGO 88.3 Jazz</option>
+        <option value="__mixer__">🎛️ Open Full 32-Station Radio Mixer…</option>
+      </select>
+    </div>
+    <div class="dock-g">
+      <input type="search" class="search" id="search" placeholder="Search Luna games…" aria-label="Search Amazon Luna games">
+    </div>
+  </section>
+
+  <main class="main">
+    <div class="cats">
+      <div class="pills" id="cats">
+        <button type="button" class="pill on" data-c="all">All Games (14)</button>
+        <button type="button" class="pill" data-c="prime">Included w/ Prime</button>
+        <button type="button" class="pill" data-c="family">Family &amp; Party</button>
+        <button type="button" class="pill" data-c="action">Action &amp; Adventure</button>
+        <button type="button" class="pill" data-c="rpg">RPG &amp; Horror</button>
+      </div>
+      <div style="font-size:12px;color:#b7a2d9;font-weight:700">Included with Amazon Prime · Luna+ · Ubisoft+ · GOG</div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="tip">
+      <div><strong>How it works:</strong> Amazon blocks framing on <strong>luna.amazon.com</strong>, so clicking any game jumps straight into official Amazon Luna in a full-screen tab (play included Prime hits, Jackbox party nights using phones as controllers, and Ubisoft/GOG games) while your <strong>Cable Corner Mini-TV (PiP)</strong> or <strong>Background Radio</strong> stays running!</div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="pad-modal" role="dialog" aria-modal="true" aria-label="Controller Tester">
+  <div class="pm-box">
+    <div class="pm-hd">
+      <h2>🎮 Luna / Gamepad Controller Tester</h2>
+      <button type="button" class="btn" id="pm-close">Done</button>
+    </div>
+    <div class="pm-name" id="pm-name">Connect a Luna, Xbox, PlayStation, or Bluetooth controller and press any button…</div>
+    <div class="pm-grid">
+      <div class="pm-b" data-b="0">A / Cross</div>
+      <div class="pm-b" data-b="1">B / Circle</div>
+      <div class="pm-b" data-b="2">X / Square</div>
+      <div class="pm-b" data-b="3">Y / Triangle</div>
+      <div class="pm-b" data-b="4">LB / L1</div>
+      <div class="pm-b" data-b="5">RB / R1</div>
+      <div class="pm-b" data-b="6">LT / L2</div>
+      <div class="pm-b" data-b="7">RT / R2</div>
+      <div class="pm-b" data-b="12">D-Up</div>
+      <div class="pm-b" data-b="13">D-Down</div>
+      <div class="pm-b" data-b="14">D-Left</div>
+      <div class="pm-b" data-b="15">D-Right</div>
+    </div>
+    <div class="sticks">
+      <div class="stk"><i id="stk-l"></i><span>LEFT STICK</span></div>
+      <div class="stk"><i id="stk-r"></i><span>RIGHT STICK</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var GAMES = [
+    {
+      title: "Fortnite",
+      cat: ["prime", "action"],
+      badge: "INCLUDED W/ PRIME",
+      prime: true,
+      sub: "Battle Royale, Zero Build, LEGO Fortnite & Festival on Amazon Luna",
+      url: "https://luna.amazon.com/game/fortnite",
+      img: "https://store-images.s-microsoft.com/image/apps.1768.70702278257994163.557d3957-ee83-46b3-8b3d-29aed65fd4dc.c5a144b8-7286-470a-b936-0b14601e85b6?h=420&format=jpg",
+      bg: "linear-gradient(135deg,#2563eb,#7c3aed)"
+    },
+    {
+      title: "Fallout 4: GOTY Edition",
+      cat: ["prime", "rpg"],
+      badge: "PRIME · RPG",
+      prime: true,
+      sub: "Explore the Commonwealth with all DLC expansions via Amazon Luna",
+      url: "https://luna.amazon.com/game/fallout-4-game-of-the-year-edition/B0G2254WF6",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/377160/header.jpg",
+      bg: "linear-gradient(135deg,#1d4ed8,#eab308)"
+    },
+    {
+      title: "LEGO Star Wars: Skywalker Saga",
+      cat: ["family", "action"],
+      badge: "FAMILY · CO-OP",
+      sub: "Play through all 9 Star Wars films with 300+ characters & co-op",
+      url: "https://luna.amazon.com/game/lego-star-wars-the-skywalker-saga/B0HTCVC48K",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/920210/header.jpg",
+      bg: "linear-gradient(135deg,#1e3a8a,#f59e0b)"
+    },
+    {
+      title: "SONIC X SHADOW GENERATIONS",
+      cat: ["family", "action"],
+      badge: "ACTION · SPEED",
+      sub: "Two high-speed Sonic & Shadow campaigns in one cloud hit",
+      url: "https://luna.amazon.com/game/sonic-x-shadow-generations/B0HLNB1ZCJ",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2513280/header.jpg",
+      bg: "linear-gradient(135deg,#1d4ed8,#b91c1c)"
+    },
+    {
+      title: "The Jackbox Party Pack 9",
+      cat: ["family", "prime"],
+      badge: "GAMENIGHT · PHONES",
+      prime: true,
+      sub: "5 hilarious party games — everyone plays using their own phone!",
+      url: "https://luna.amazon.com/game/the-jackbox-party-pack-9/B0BJ7VGX2L",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850960/header.jpg",
+      bg: "linear-gradient(135deg,#9333ea,#ec4899)"
+    },
+    {
+      title: "Batman: Arkham Knight",
+      cat: ["action"],
+      badge: "SUPERHERO · ACTION",
+      sub: "Be The Batman across Gotham City with the Batmobile in 1080p",
+      url: "https://luna.amazon.com/game/batman-arkham-knight/B0C3QB7QKV",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/208650/header.jpg",
+      bg: "linear-gradient(135deg,#1e293b,#090d16)"
+    },
+    {
+      title: "Assassin's Creed Mirage",
+      cat: ["action"],
+      badge: "UBISOFT · ACTION",
+      sub: "Stealth parkour adventure through Golden Age Baghdad on Luna",
+      url: "https://luna.amazon.com/game/assassins-creed-mirage/B0CK43NDNR",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/header.jpg",
+      bg: "linear-gradient(135deg,#9a3412,#1c1917)"
+    },
+    {
+      title: "Assassin's Creed Valhalla",
+      cat: ["rpg", "action"],
+      badge: "UBISOFT · RPG",
+      sub: "Lead Viking raids across Dark Ages England (Ubisoft Connect)",
+      url: "https://luna.amazon.com/game/assassins-creed-valhalla/B08N3ZPQRB",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2208920/header.jpg",
+      bg: "linear-gradient(135deg,#0f766e,#1e293b)"
+    },
+    {
+      title: "Fallout 3: GOTY Edition",
+      cat: ["prime", "rpg"],
+      badge: "PRIME · CLASSIC",
+      prime: true,
+      sub: "Step out of Vault 101 into the Capital Wasteland with all 5 DLCs",
+      url: "https://luna.amazon.com/game/fallout-3-game-of-the-year-edition/B0CWDRMZDF",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/22370/header.jpg",
+      bg: "linear-gradient(135deg,#365314,#1c1917)"
+    },
+    {
+      title: "Sonic Frontiers",
+      cat: ["family", "action"],
+      badge: "OPEN-ZONE · ACTION",
+      sub: "High-speed open-zone platforming across the Starfall Islands",
+      url: "https://luna.amazon.com/game/sonic-frontiers/B0DQ2F7FMW",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1237320/header.jpg",
+      bg: "linear-gradient(135deg,#0284c7,#15803d)"
+    },
+    {
+      title: "Sonic Mania Plus",
+      cat: ["family", "prime"],
+      badge: "RETRO · 60 FPS",
+      prime: true,
+      sub: "Classic 2D Sonic, Tails & Knuckles action with 4-player competition",
+      url: "https://luna.amazon.com/game/sonic-mania-plus/B08F9XDX1M",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/584400/header.jpg",
+      bg: "linear-gradient(135deg,#2563eb,#facc15)"
+    },
+    {
+      title: "Resident Evil 7 Biohazard",
+      cat: ["rpg"],
+      badge: "SURVIVAL HORROR",
+      sub: "Gold Edition survival horror experience streamed straight to TV",
+      url: "https://luna.amazon.com/game/resident-evil-7-biohazard-gold-edition/B08NY6FW22",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/header.jpg",
+      bg: "linear-gradient(135deg,#450a0a,#0c0a09)"
+    },
+    {
+      title: "Trackmania",
+      cat: ["prime", "family"],
+      badge: "PRIME · RACING",
+      prime: true,
+      sub: "Instant stunt racing & seasonal tracks with friends online",
+      url: "https://luna.amazon.com/game/trackmania-starter-access/B0C57RYLXQ",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2225070/header.jpg",
+      bg: "linear-gradient(135deg,#15803d,#0e7490)"
+    },
+    {
+      title: "Tomb Raider GOTY",
+      cat: ["action"],
+      badge: "ACTION · ADVENTURE",
+      sub: "Lara Croft's iconic survival origin story in crisp cloud HD",
+      url: "https://luna.amazon.com/game/tomb-raider-goty/B0D8MWFJ73",
+      img: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/203160/header.jpg",
+      bg: "linear-gradient(135deg,#7c2d12,#1c1917)"
+    }
+  ];
+
+  var curCat = "all", curQ = "", focIdx = 0;
+  var gridEl = document.getElementById("grid");
+  var swPip = document.getElementById("sw-pip");
+  var swPipWrap = document.getElementById("sw-pip-wrap");
+  var radSel = document.getElementById("rad-sel");
+  var toastEl = document.getElementById("toast");
+  var toastT = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 2800);
+  }
+  function parentWin() {
+    try { return (window.parent && window.parent !== window) ? window.parent : null; } catch (e) { return null; }
+  }
+  function launchGame(title, url) {
+    var P = parentWin();
+    if (swPip.checked && P && P.CABLE_PIP) {
+      try {
+        if (!P.CABLE_PIP.isOpen()) P.CABLE_PIP.open();
+        if (P.CABLE_PIP.popOut) P.CABLE_PIP.popOut();
+      } catch (e) {}
+    }
+    var w = window.open(url, "_blank", "noopener,noreferrer");
+    if (!w) window.location.href = url;
+    toast("Launching " + title + " on Amazon Luna ↗");
+  }
+  function filtered() {
+    var q = curQ.trim().toLowerCase();
+    return GAMES.filter(function (g) {
+      if (curCat !== "all" && g.cat.indexOf(curCat) < 0) return false;
+      if (q && (g.title + " " + g.sub + " " + g.badge).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function render() {
+    var list = filtered();
+    gridEl.innerHTML = "";
+    if (!list.length) {
+      gridEl.innerHTML = '<div style="grid-column:1/-1;padding:30px;text-align:center;color:#b9a8d6;font-weight:700">No games matched "' + curQ + '" — click "Full Luna Library" above to browse all Amazon Luna games!</div>';
+      return;
+    }
+    if (focIdx >= list.length) focIdx = 0;
+    var frag = document.createDocumentFragment();
+    list.forEach(function (g, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gcard" + (idx === focIdx ? " foc" : "");
+      var initials = g.title.split(/\s+/).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
+      btn.innerHTML =
+        '<div class="art" style="background:' + g.bg + '">' +
+          '<div class="art-fb">' + initials + '</div>' +
+          '<img src="' + g.img + '" alt="' + g.title + '" loading="lazy" decoding="async" onerror="this.remove()">' +
+          '<span class="tag' + (g.prime ? ' prime' : '') + '">' + g.badge + '</span>' +
+        '</div>' +
+        '<div class="body">' +
+          '<b>' + g.title + '</b>' +
+          '<span>' + g.sub + '</span>' +
+          '<div class="foot"><span>Amazon Luna</span><span class="play-chip">Play ↗</span></div>' +
+        '</div>';
+      btn.onclick = function () { focIdx = idx; updateFocus(); launchGame(g.title, g.url); };
+      frag.appendChild(btn);
+    });
+    gridEl.appendChild(frag);
+  }
+  function updateFocus() {
+    var cards = gridEl.querySelectorAll(".gcard");
+    cards.forEach(function (c, i) { c.classList.toggle("foc", i === focIdx); });
+    if (cards[focIdx]) cards[focIdx].scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function moveFocus(delta) {
+    var cards = gridEl.querySelectorAll(".gcard");
+    if (!cards.length) return;
+    focIdx = (focIdx + delta + cards.length) % cards.length;
+    updateFocus();
+  }
+
+  document.getElementById("cats").addEventListener("click", function (ev) {
+    var b = ev.target.closest(".pill");
+    if (!b) return;
+    curCat = b.dataset.c; focIdx = 0;
+    document.querySelectorAll(".pill").forEach(function (p) { p.classList.toggle("on", p === b); });
+    render();
+  });
+  document.getElementById("search").addEventListener("input", function (ev) { curQ = ev.target.value; focIdx = 0; render(); });
+  swPip.addEventListener("change", function () {
+    swPipWrap.classList.toggle("on", swPip.checked);
+    toast(swPip.checked ? "Corner Mini-TV (PiP) will pop out when you launch a game" : "Corner Mini-TV (PiP) off");
+  });
+  radSel.addEventListener("change", function () {
+    var val = radSel.value, P = parentWin();
+    if (!P || !P.CableMixer) { if (val) toast("Open inside Cable to stream Background Radio"); return; }
+    if (!val) { P.CableMixer.stop(); toast("Background Radio stopped"); return; }
+    if (val === "__mixer__") { radSel.value = ""; P.CableMixer.open(); return; }
+    var st = P.CABLE && P.CABLE.CH ? P.CABLE.CH.filter(function (c) { return c.id === val; })[0] : null;
+    if (st) { P.CableMixer.play(st); toast("Playing " + st.name + " in the background 🎵"); } else P.CableMixer.open();
+  });
+  document.getElementById("btn-all").onclick = function () { launchGame("Amazon Luna Library", "https://luna.amazon.com/"); };
+  document.querySelectorAll("[data-jump]").forEach(function (el) {
+    el.onclick = function () {
+      var id = el.dataset.jump, P = parentWin();
+      if (P && P.CABLE && P.CABLE.CH) {
+        var ch = P.CABLE.CH.filter(function (c) { return c.id === id; })[0];
+        if (ch) { P.CABLE.goLive(); P.CABLE.tune(ch.idx); return; }
+      }
+      location.href = id === "geforcenow" ? "geforce.html" : "xbox.html";
+    };
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+    var cols = Math.max(1, Math.floor(gridEl.clientWidth / 244));
+    if (ev.key === "ArrowRight") { ev.preventDefault(); moveFocus(1); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); moveFocus(-1); }
+    else if (ev.key === "ArrowDown") { ev.preventDefault(); moveFocus(cols); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); moveFocus(-cols); }
+    else if (ev.key === "Enter") { var cards = gridEl.querySelectorAll(".gcard"); if (cards[focIdx]) { ev.preventDefault(); cards[focIdx].click(); } }
+  });
+
+  // Zero-idle-CPU Gamepad loop
+  var padPill = document.getElementById("pad-pill"), padTxt = document.getElementById("pad-txt");
+  var padModal = document.getElementById("pad-modal"), pmName = document.getElementById("pm-name");
+  var stkL = document.getElementById("stk-l"), stkR = document.getElementById("stk-r");
+  var lastMove = 0, lastA = false, rafId = 0;
+
+  function activePad() {
+    var pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    for (var i = 0; i < pads.length; i++) { if (pads[i] && pads[i].connected) return pads[i]; }
+    return null;
+  }
+  function startPadLoop() { if (!rafId) rafId = requestAnimationFrame(pollPad); }
+  function stopPadLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+
+  padPill.onclick = function () { padModal.classList.add("on"); startPadLoop(); };
+  document.getElementById("pm-close").onclick = function () { padModal.classList.remove("on"); if (!activePad()) stopPadLoop(); };
+  padModal.addEventListener("click", function (ev) { if (ev.target === padModal) { padModal.classList.remove("on"); if (!activePad()) stopPadLoop(); } });
+  window.addEventListener("gamepadconnected", startPadLoop);
+  window.addEventListener("gamepaddisconnected", function () {
+    if (!activePad()) { padPill.classList.remove("ok"); padTxt.textContent = "No Controller Yet · Test"; if (!padModal.classList.contains("on")) stopPadLoop(); }
+  });
+  setInterval(function () { if (!rafId && activePad()) startPadLoop(); }, 1500);
+
+  function pollPad() {
+    rafId = 0;
+    var gp = activePad();
+    if (gp) {
+      var shortName = gp.id.replace(/\s*\([^)]*\)/g, "").trim().slice(0, 26) || "Controller";
+      padPill.classList.add("ok"); padTxt.textContent = shortName + " Connected · Test"; pmName.textContent = "Connected: " + gp.id;
+      if (padModal.classList.contains("on")) {
+        padModal.querySelectorAll(".pm-b").forEach(function (el) {
+          var bi = parseInt(el.dataset.b, 10);
+          el.classList.toggle("on", !!(gp.buttons[bi] && gp.buttons[bi].pressed));
+        });
+        stkL.style.left = (37 + (gp.axes[0] || 0) * 28) + "px"; stkL.style.top = (37 + (gp.axes[1] || 0) * 28) + "px";
+        stkR.style.left = (37 + (gp.axes[2] || 0) * 28) + "px"; stkR.style.top = (37 + (gp.axes[3] || 0) * 28) + "px";
+      } else {
+        var now = Date.now(), cols = Math.max(1, Math.floor(gridEl.clientWidth / 244));
+        if (now - lastMove > 180) {
+          var ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
+          if ((gp.buttons[15] && gp.buttons[15].pressed) || ax > 0.55) { moveFocus(1); lastMove = now; }
+          else if ((gp.buttons[14] && gp.buttons[14].pressed) || ax < -0.55) { moveFocus(-1); lastMove = now; }
+          else if ((gp.buttons[13] && gp.buttons[13].pressed) || ay > 0.55) { moveFocus(cols); lastMove = now; }
+          else if ((gp.buttons[12] && gp.buttons[12].pressed) || ay < -0.55) { moveFocus(-cols); lastMove = now; }
+        }
+        var aDown = !!(gp.buttons[0] && gp.buttons[0].pressed);
+        if (aDown && !lastA) { var cards = gridEl.querySelectorAll(".gcard"); if (cards[focIdx]) cards[focIdx].click(); }
+        lastA = aDown;
+      }
+      rafId = requestAnimationFrame(pollPad);
+    } else {
+      padPill.classList.remove("ok"); padTxt.textContent = "No Controller Yet · Test";
+      if (padModal.classList.contains("on")) rafId = requestAnimationFrame(pollPad);
+    }
+  }
+  render();
+  if (activePad()) startPadLoop();
+})();
+</script>
+</body>
+</html>
