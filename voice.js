@@ -157,6 +157,10 @@
     if (/^(open|show)?\s*gaming(\s*hub|\s*drawer)?$/.test(q)) {
       if (W.CablePlus && W.CablePlus.openGaming) { W.CablePlus.openGaming(); return true; }
     }
+    if (/\bppv\b|pay\s*per\s*view|box\s*office|order\s*event/.test(q)) {
+      var pv = findBestChannel("cable ppv");
+      if (pv) { if (C.goLive) C.goLive(); C.tune(pv.idx); toast("Opening Cable PPV Box Office (Ch. 500)"); return true; }
+    }
     if (/sleep\s*timer|bedtime/.test(q)) {
       if (W.CablePlus) {
         if (/off|cancel|stop|disable/.test(q)) { W.CablePlus.clearSleep(false); return true; }

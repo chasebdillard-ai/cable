@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order Cable PPV · Secure Stripe Checkout</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(245,158,11,.22),transparent 60%),#060913;
+  color:#f8fafc;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 18px 44px;
+}
+main{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.hd{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hd img{height:40px}
+.badge{padding:5px 12px;border-radius:999px;background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.55);color:#86efac;font-size:12px;font-weight:800;letter-spacing:.08em}
+.card{
+  background:rgba(15,22,40,.94);border:1.5px solid rgba(251,191,36,.38);border-radius:20px;
+  padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
+.poster{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#000}
+h1{font-size:22px;line-height:1.2}
+.sub{font-size:14px;color:#94a3b8;line-height:1.45}
+.price{font-size:30px;font-weight:900;color:#fbbf24}
+label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;margin-bottom:5px}
+input{width:100%;padding:12px 14px;border-radius:11px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:16px}
+.btn{
+  width:100%;padding:15px;border-radius:13px;border:0;cursor:pointer;
+  font-size:16px;font-weight:800;color:#090d1c;
+  background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 10px 28px rgba(245,158,11,.35);
+}
+.btn:disabled{opacity:.55}
+.sec{font-size:12px;color:#94a3b8;text-align:center;line-height:1.5}
+.msg{font-size:13.5px;color:#fbbf24;min-height:18px;text-align:center}
+.done{text-align:center;padding:24px 16px}
+.done .ok{font-size:56px;color:#4ade80;line-height:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="hd">
+    <img src="../cable-logo-w.svg" alt="Cable">
+    <span class="badge">&#128274; STRIPE SECURED CHECKOUT</span>
+  </div>
+
+  <section class="card done" id="done-card" hidden>
+    <div class="ok">&#10003;</div>
+    <h1 style="margin-top:8px">PPV Pass Unlocked!</h1>
+    <p class="sub" style="margin-top:6px">Your payment is verified by Stripe. Look up at your TV &mdash; Cable will unlock and start playing automatically in a few seconds.</p>
+    <a class="btn" id="open-cable" href="../ppv.html" style="display:block;text-decoration:none;margin-top:14px">Or Watch Here on Phone</a>
+  </section>
+
+  <section class="card" id="ev-card">
+    <img class="poster" id="poster" src="../og.png" alt="Cable PPV">
+    <h1 id="title">Loading event&hellip;</h1>
+    <p class="sub" id="desc"></p>
+    <div class="price" id="price"></div>
+
+    <form id="login-box" hidden style="display:flex;flex-direction:column;gap:10px">
+      <p class="sub">Sign in with your Cable / WrestleWorld+ account so your TV unlocks automatically:</p>
+      <div><label for="id">Email or Phone</label><input id="id" autocomplete="username" required></div>
+      <div><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required></div>
+      <button type="submit" class="btn" id="btn-in">Sign In &amp; Continue</button>
+    </form>
+
+    <button type="button" class="btn" id="btn-pay" hidden>Pay Securely With Stripe</button>
+    <div class="msg" id="msg"></div>
+    <div class="sec">Apple Pay &middot; Google Pay &middot; Cash App Pay &middot; Visa / Mastercard / Amex<br>Zero payment details are ever stored on Cable servers.</div>
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var SB = "https://cubbuiahnhgfpdeubldu.supabase.co";
+  var SBK = "sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi";
+  var SKEY = "hvplus_session";
+  var PHONE_DOMAIN = "phone.blockbuster-plus.app";
+  var qs = new URLSearchParams(location.search);
+  var slug = (qs.get("event") || "").trim().toLowerCase();
+  var paid = qs.get("paid") === "1";
+  var $ = function (id) { return document.getElementById(id); };
+
+  if (paid) {
+    $("ev-card").hidden = true;
+    $("done-card").hidden = false;
+    $("open-cable").href = "../ppv.html?event=" + encodeURIComponent(slug) + "&paid=1";
+    return;
+  }
+
+  function getSes() { try { var s = JSON.parse(localStorage.getItem(SKEY) || "null"); return s && s.access_token ? s : null; } catch (e) { return null; } }
+  function toEmail(id) { id = String(id || "").trim(); if (id.indexOf("@") > 0) return id.toLowerCase(); var d = id.replace(/\D/g, ""); if (d.length === 10) d = "1" + d; return d.length >= 11 ? ("p" + d + "@" + PHONE_DOMAIN) : ""; }
+
+  var evObj = null;
+  fetch(SB + "/rest/v1/ppv_events_public?slug=eq." + encodeURIComponent(slug) + "&select=*", { headers: { apikey: SBK } })
+    .then(function (r) { return r.json(); })
+    .then(function (rows) {
+      evObj = rows && rows[0];
+      if (!evObj) { $("title").textContent = "Event Not Found"; $("msg").textContent = "Check the QR code on your TV or wait for the event to be published."; return; }
+      $("poster").src = evObj.poster_url || "../og.png";
+      $("title").textContent = evObj.title;
+      $("desc").textContent = evObj.subtitle || evObj.description || "";
+      $("price").textContent = "$" + (evObj.price_cents / 100).toFixed(2) + " " + String(evObj.currency || "usd").toUpperCase();
+      syncAuth();
+    }).catch(function () { $("msg").textContent = "Could not load event details right now."; });
+
+  function syncAuth() {
+    var s = getSes();
+    $("login-box").hidden = !!s;
+    $("btn-pay").hidden = !s;
+  }
+
+  $("login-box").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var em = toEmail($("id").value), pw = $("pw").value;
+    if (!em) { $("msg").textContent = "Enter a valid email or 10-digit phone number."; return; }
+    $("msg").textContent = "Signing in…";
+    fetch(SB + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: SBK, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: em, password: pw })
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error_description || j.msg || "Invalid login"); return j; }); })
+      .then(function (j) {
+        localStorage.setItem(SKEY, JSON.stringify({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at, user: j.user }));
+        $("msg").textContent = "";
+        syncAuth();
+      }).catch(function (err) { $("msg").textContent = err.message; });
+  });
+
+  $("btn-pay").onclick = function () {
+    var s = getSes(); if (!s || !evObj) return;
+    $("btn-pay").disabled = true;
+    $("msg").textContent = "Connecting to Stripe Checkout…";
+    fetch(SB + "/functions/v1/ppv-checkout", {
+      method: "POST",
+      headers: { apikey: SBK, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: evObj.slug, mode: "phone" })
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Checkout failed"); return j; }); })
+      .then(function (j) {
+        if (j.already_owned) { location.href = "?event=" + encodeURIComponent(slug) + "&paid=1"; return; }
+        if (j.checkout_url && j.checkout_url.indexOf("https://checkout.stripe.com/") === 0) location.href = j.checkout_url;
+        else throw new Error("Invalid Stripe checkout link.");
+      }).catch(function (err) { $("msg").textContent = err.message; $("btn-pay").disabled = false; });
+  };
+})();
+</script>
+</body>
+</html>

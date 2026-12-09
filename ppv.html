@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cable PPV · Live Pay-Per-View Box Office</title>
+<style>
+@font-face{font-family:Sora;font-weight:700 800;src:url(fonts/sora-latin.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400 800;src:url(fonts/inter-latin.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060913;--card:rgba(15,22,40,.92);--line:rgba(148,163,184,.2);
+  --gold:#f59e0b;--gold2:#fbbf24;--cyan:#38bdf8;--green:#22c55e;--red:#ef4444;
+  --txt:#f8fafc;--mut:#94a3b8;
+}
+html,body{
+  min-height:100%;background:
+    radial-gradient(ellipse 70% 45% at 15% 0%,rgba(245,158,11,.18),transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 8%,rgba(239,68,68,.16),transparent 60%),
+    linear-gradient(180deg,#090d1c 0%,#05070f 100%);
+  color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 22px 48px;display:flex;flex-direction:column;gap:22px}
+
+/* TOP BAR */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding-bottom:16px;border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:38px;width:auto}
+.ppv-tag{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(245,158,11,.24),rgba(239,68,68,.24));
+  border:1.5px solid rgba(251,191,36,.65);
+  font-family:Sora,sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:#fde68a;text-transform:uppercase;
+}
+.ch-pill{
+  padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);font-size:12px;font-weight:800;letter-spacing:.08em;color:#e2e8f0;
+}
+.acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.acct-who{font-size:13px;color:#cbd5e1;font-weight:600}
+.acct-who b{color:#4ade80}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px;border-radius:12px;cursor:pointer;text-decoration:none;
+  font:800 13.5px/1 Inter,sans-serif;color:#fff;
+  background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.18);
+  transition:all .15s;
+}
+.btn:hover,.btn:focus-visible{background:rgba(255,255,255,.16);outline:3px solid #fbbf24;outline-offset:2px}
+.btn.gold{
+  background:linear-gradient(135deg,#f59e0b,#ea580c);border-color:rgba(253,224,71,.7);color:#090d1c;
+  box-shadow:0 10px 30px rgba(245,158,11,.35);font-size:15px;padding:14px 24px;
+}
+.btn.gold:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.green{
+  background:linear-gradient(135deg,#22c55e,#16a34a);border-color:rgba(134,239,172,.7);color:#041309;
+  box-shadow:0 10px 30px rgba(34,197,94,.32);font-size:15px;padding:14px 24px;
+}
+.btn.cyan{
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);border-color:rgba(125,211,252,.65);
+}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+
+/* SECURITY TRUST BAR */
+.trust{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+}
+.titem{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;
+  background:rgba(14,21,38,.78);border:1px solid rgba(56,189,248,.22);
+  font-size:12.5px;color:#cbd5e1;line-height:1.3;
+}
+.titem b{display:block;color:#fff;font-size:13px;font-weight:800}
+.tico{
+  width:32px;height:32px;flex:0 0 auto;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.45);color:#4ade80;font-size:15px;
+}
+
+/* FEATURED EVENT HERO */
+.hero{
+  display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:stretch;
+  padding:24px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(18,25,46,.95),rgba(8,12,24,.98));
+  border:1.5px solid rgba(251,191,36,.38);
+  box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 50px rgba(245,158,11,.10);
+}
+.poster{
+  position:relative;border-radius:18px;overflow:hidden;min-height:290px;
+  background:radial-gradient(circle at 50% 40%,rgba(245,158,11,.25),rgba(5,8,18,.95));
+  border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;
+}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.p-badge{
+  position:absolute;top:14px;left:14px;padding:6px 13px;border-radius:999px;
+  font:800 12px/1 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(220,38,38,.92);color:#fff;box-shadow:0 6px 20px rgba(220,38,38,.45);
+}
+.p-badge.up{background:rgba(14,165,233,.92)}
+.p-badge.owned{background:rgba(22,163,74,.94)}
+.h-info{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.h-kicker{font:800 12px/1 Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.h-title{font:800 clamp(24px,3.2vw,38px)/1.1 Sora,sans-serif;letter-spacing:-.02em;color:#fff}
+.h-sub{font-size:15px;color:#cbd5e1;line-height:1.45}
+.h-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mchip{
+  padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);font-size:12.5px;font-weight:700;color:#e2e8f0;
+}
+.price-row{display:flex;align-items:baseline;gap:12px}
+.price{font:800 34px/1 Sora,sans-serif;color:#fbbf24}
+.price-note{font-size:13px;color:#94a3b8}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.pay-methods{font-size:12px;color:#94a3b8;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pm{padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#e2e8f0;font-weight:700;font-size:11px}
+
+/* EVENT LIST & MY PASSES */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sec-hd h2{font:800 19px/1.1 Sora,sans-serif;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ecard{
+  border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:11px;
+  background:var(--card);border:1.5px solid var(--line);cursor:pointer;transition:all .15s;text-align:left;color:#fff;
+}
+.ecard:hover,.ecard.sel{border-color:var(--gold2);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.ecard-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ecard b{font:800 16px/1.25 Sora,sans-serif}
+.ecard p{font-size:13px;color:#94a3b8;line-height:1.4}
+
+/* PROTECTED STREAM PLAYER */
+.player-wrap{
+  position:relative;border-radius:20px;overflow:hidden;background:#000;
+  border:2px solid rgba(74,222,128,.55);box-shadow:0 24px 70px rgba(0,0,0,.78);
+}
+.player-wrap video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.wm{
+  position:absolute;top:14px;right:18px;pointer-events:none;
+  font:800 12px/1 ui-monospace,monospace;letter-spacing:.12em;
+  color:rgba(255,255,255,.22);user-select:none;
+}
+.p-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;
+  background:rgba(8,12,24,.95);border-top:1px solid rgba(255,255,255,.1);
+}
+
+/* MODALS (AUTH & TV QR CHECKOUT) */
+.ov{
+  position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(3,5,12,.84);backdrop-filter:blur(14px);
+}
+.ov[hidden]{display:none!important}
+.mbox{
+  width:min(520px,95vw);padding:24px;border-radius:22px;
+  background:linear-gradient(180deg,#131b32,#090d1b);border:1.5px solid rgba(251,191,36,.45);
+  box-shadow:0 30px 90px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:14px;
+}
+.mhd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mhd h3{font:800 20px/1.1 Sora,sans-serif}
+.mx{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:16px}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#cbd5e1;font:700 13.5px Inter,sans-serif;cursor:pointer}
+.tabs button.on{background:#fbbf24;color:#090d1c;border-color:#fbbf24}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8}
+.field input{
+  padding:12px 14px;border-radius:11px;border:1.5px solid rgba(255,255,255,.2);
+  background:rgba(0,0,0,.45);color:#fff;font:600 15px Inter,sans-serif;outline:none;
+}
+.field input:focus{border-color:#38bdf8}
+.msg{font-size:13px;color:#fbbf24;min-height:18px;line-height:1.4}
+.msg.ok{color:#4ade80}
+.qr-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+}
+.qr-box{background:#fff;padding:14px;border-radius:16px;width:236px;height:236px;display:flex;align-items:center;justify-content:center}
+.qr-box canvas{width:100%;height:100%;image-rendering:pixelated}
+.notice{
+  padding:14px 18px;border-radius:14px;background:rgba(56,189,248,.12);
+  border:1px solid rgba(56,189,248,.38);font-size:13.5px;color:#e0f2fe;line-height:1.45;
+}
+.notice.ok{background:rgba(34,197,94,.14);border-color:rgba(74,222,128,.5);color:#dcfce7}
+.notice.err{background:rgba(239,68,68,.15);border-color:rgba(248,113,113,.5);color:#fee2e2}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .trust{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <img src="cable-logo-w.svg" alt="Cable">
+      <span class="ppv-tag">LIVE PAY-PER-VIEW</span>
+      <span class="ch-pill" id="ch-pill">CH. 500</span>
+    </div>
+    <div class="acct">
+      <span class="acct-who" id="acct-who">Not signed in</span>
+      <button type="button" class="btn cyan" id="btn-auth">Sign In / Account</button>
+      <button type="button" class="btn" id="btn-refresh">Refresh Passes</button>
+    </div>
+  </header>
+
+  <section class="trust" aria-label="Payment and stream security">
+    <div class="titem"><div class="tico">&#128274;</div><div><b>Secured by Stripe</b>PCI-DSS Level 1 encrypted checkout</div></div>
+    <div class="titem"><div class="tico">&#128179;</div><div><b>Express Wallets</b>Apple Pay, Google Pay, Cash App Pay &amp; Cards</div></div>
+    <div class="titem"><div class="tico">&#128737;</div><div><b>Zero Card Storage</b>Cable never sees or stores your card info</div></div>
+    <div class="titem"><div class="tico">&#128250;</div><div><b>Instant TV Unlock</b>Pay on phone QR &mdash; Fire TV unlocks live</div></div>
+  </section>
+
+  <div id="status-banner" class="notice" hidden></div>
+
+  <!-- ACTIVE PROTECTED STREAM PLAYER -->
+  <section id="player-sec" class="player-wrap" hidden>
+    <video id="ppv-video" controls playsinline webkit-playsinline autoplay></video>
+    <div class="wm" id="ppv-wm"></div>
+    <div class="p-bar">
+      <div><strong id="ppv-now-title">Live PPV Broadcast</strong> <span style="color:#4ade80;font-size:12px;font-weight:800;margin-left:8px">&#9679; AUTHORIZED STREAM</span></div>
+      <button type="button" class="btn" id="btn-exit-player">Back to Box Office</button>
+    </div>
+  </section>
+
+  <!-- FEATURED EVENT BOX OFFICE -->
+  <section class="hero" id="hero">
+    <div class="poster">
+      <img id="ev-poster" src="og.png" alt="Cable PPV Event">
+      <span class="p-badge up" id="ev-badge">BOX OFFICE</span>
+    </div>
+    <div class="h-info">
+      <div>
+        <div class="h-kicker" id="ev-kicker">CABLE PAY-PER-VIEW ARENA</div>
+        <h1 class="h-title" id="ev-title">Loading PPV Box Office&hellip;</h1>
+        <p class="h-sub" id="ev-desc" style="margin-top:10px"></p>
+      </div>
+      <div class="h-meta" id="ev-meta"></div>
+      <div>
+        <div class="price-row">
+          <span class="price" id="ev-price"></span>
+          <span class="price-note" id="ev-price-note"></span>
+        </div>
+        <div class="acts" id="ev-acts"></div>
+        <div class="pay-methods" style="margin-top:12px">
+          <span>Accepted via Stripe:</span>
+          <span class="pm">Apple Pay</span>
+          <span class="pm">Google Pay</span>
+          <span class="pm">Cash App Pay</span>
+          <span class="pm">Visa / Mastercard / Amex</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENT SCHEDULE / MY PASSES -->
+  <section>
+    <div class="sec-hd" style="margin-bottom:12px">
+      <h2>Upcoming &amp; Live PPV Events</h2>
+      <span id="pass-count" style="font-size:13px;color:#94a3b8;font-weight:700"></span>
+    </div>
+    <div class="grid" id="ev-grid"></div>
+  </section>
+</div>
+
+<!-- SIGN IN / CREATE ACCOUNT MODAL -->
+<div class="ov" id="auth-ov" hidden role="dialog" aria-modal="true" aria-label="Cable Member Account">
+  <div class="mbox">
+    <div class="mhd">
+      <h3>Cable Member Account</h3>
+      <button type="button" class="mx" id="auth-x" aria-label="Close">&times;</button>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;line-height:1.4">Sign in with your free Cable / WrestleWorld+ account so your PPV pass works across your TV, phone, and laptop.</p>
+    <div class="tabs">
+      <button type="button" class="on" data-am="in">Sign In</button>
+      <button type="button" data-am="up">Create Free Account</button>
+    </div>
+    <form id="auth-form" style="display:flex;flex-direction:column;gap:12px">
+      <div class="field" id="f-name" hidden><label for="a-name">Display Name</label><input id="a-name" autocomplete="nickname" maxlength="40"></div>
+      <div class="field"><label for="a-id">Email or Phone Number</label><input id="a-id" autocomplete="username" required></div>
+      <div class="field"><label for="a-pw">Password</label><input id="a-pw" type="password" autocomplete="current-password" minlength="6" required></div>
+      <div class="msg" id="auth-msg"></div>
+      <button type="submit" class="btn gold" id="auth-go">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- PHONE QR CHECKOUT MODAL (FOR FIRE TV / GOOGLE TV / SMART TV) -->
+<div class="ov" id="qr-ov" hidden role="dialog" aria-modal="true" aria-label="Scan to order on phone">
+  <div class="mbox">
+    <div class="mhd">
+      <h3>Order PPV on Your Phone</h3>
+      <button type="button" class="mx" id="qr-x" aria-label="Close">&times;</button>
+    </div>
+    <div class="qr-wrap">
+      <div class="qr-box"><canvas id="qr-cv"></canvas></div>
+      <p style="font-size:14px;color:#e2e8f0;line-height:1.45">
+        <strong>1.</strong> Point your phone camera at the QR code.<br>
+        <strong>2.</strong> Complete secure <strong>Stripe Checkout</strong> (Apple Pay, Cash App Pay, or Card).<br>
+        <strong>3.</strong> Keep this screen open &mdash; your TV unlocks automatically!
+      </p>
+      <div class="msg" id="qr-st">Waiting for Stripe confirmation&hellip;</div>
+      <a class="btn cyan" id="qr-direct" target="_top" rel="noopener">Or Open Checkout Here</a>
+    </div>
+  </div>
+</div>
+
+<script src="qrcode.js"></script>
+<script>
+(function (W, D) {
+  "use strict";
+
+  var SB = "https://cubbuiahnhgfpdeubldu.supabase.co";
+  var SBK = "sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi";
+  var PHONE_DOMAIN = "phone.blockbuster-plus.app";
+  var SKEY = "hvplus_session";
+  var DEV_KEY = "cable_ppv_devid";
+
+  var qs = new URLSearchParams(location.search);
+  var CH_NUM = parseInt(qs.get("ch") || "500", 10) || 500;
+  var REQ_EVENT = (qs.get("event") || "").trim().toLowerCase();
+  var PAID_BACK = qs.get("paid") === "1";
+  var CANCELED_BACK = qs.get("canceled") === "1";
+
+  var UA = navigator.userAgent || "";
+  var IS_TV = !!W.TVNative || /[?&]tv=1/.test(location.search) ||
+    /SMART-TV|SmartTV|Tizen|Web0S|AFT[A-Z]|BRAVIA|GoogleTV|Google TV|Android TV|Silk\/.*TV|Roku|AppleTV|Xbox|PlayStation/i.test(UA);
+
+  var state = {
+    session: null,
+    events: [],
+    passes: {},
+    selected: null,
+    liveBackend: false,
+    authMode: "in",
+    hlsInst: null,
+    hbTimer: null,
+    pollTimer: null
+  };
+
+  function $(id) { return D.getElementById(id); }
+  $("ch-pill").textContent = "CH. " + CH_NUM;
+
+  function deviceId() {
+    var id = "";
+    try { id = localStorage.getItem(DEV_KEY) || ""; } catch (e) {}
+    if (!id) {
+      var b = new Uint8Array(12);
+      if (W.crypto && W.crypto.getRandomValues) W.crypto.getRandomValues(b);
+      id = Array.from(b).map(function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("") || String(Date.now());
+      try { localStorage.setItem(DEV_KEY, id); } catch (e) {}
+    }
+    return id;
+  }
+
+  function deviceLabel() {
+    if (/AFT[A-Z]/.test(UA)) return "Amazon Fire TV";
+    if (/GoogleTV|Google TV/i.test(UA)) return "Google TV";
+    if (/Android TV/i.test(UA)) return "Android TV";
+    if (/iPhone|iPad/i.test(UA)) return "iPhone / iPad";
+    if (/Android/i.test(UA)) return "Android";
+    return "Web Browser";
+  }
+
+  function fmtPrice(cents, cur) {
+    var v = (Number(cents || 0) / 100).toFixed(2);
+    return "$" + v + " " + String(cur || "usd").toUpperCase();
+  }
+
+  function fmtDate(iso) {
+    try {
+      return new Date(iso).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    } catch (e) { return iso || ""; }
+  }
+
+  function banner(msg, cls) {
+    var b = $("status-banner");
+    if (!msg) { b.hidden = true; return; }
+    b.className = "notice" + (cls ? " " + cls : "");
+    b.textContent = msg;
+    b.hidden = false;
+  }
+
+  /* ========================================================================
+     SHARED CABLE / WRESTLEWORLD+ SUPABASE AUTH (`hvplus_session`)
+     ======================================================================== */
+  function readSession() {
+    try {
+      var raw = localStorage.getItem(SKEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      return (s && s.access_token && s.user) ? s : null;
+    } catch (e) { return null; }
+  }
+
+  function saveSession(s) {
+    state.session = s;
+    try {
+      if (s) localStorage.setItem(SKEY, JSON.stringify(s));
+      else localStorage.removeItem(SKEY);
+    } catch (e) {}
+    renderAcct();
+  }
+
+  function ensureFreshToken() {
+    var s = readSession();
+    state.session = s;
+    if (!s) return Promise.resolve(null);
+    var now = Math.floor(Date.now() / 1000);
+    if (!s.expires_at || s.expires_at > now + 60) return Promise.resolve(s.access_token);
+    if (!s.refresh_token) return Promise.resolve(s.access_token);
+    return fetch(SB + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { apikey: SBK, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.access_token) {
+        saveSession({
+          access_token: j.access_token,
+          refresh_token: j.refresh_token || s.refresh_token,
+          expires_at: j.expires_at || (now + (j.expires_in || 3600)),
+          user: j.user || s.user
+        });
+        return j.access_token;
+      }
+      return s.access_token;
+    }).catch(function () { return s.access_token; });
+  }
+
+  function renderAcct() {
+    var s = state.session;
+    if (s && s.user) {
+      var nm = (s.user.user_metadata && s.user.user_metadata.display_name) || s.user.email || "Member";
+      $("acct-who").innerHTML = "Signed in as <b>" + nm.replace(/[<>&]/g, "") + "</b>";
+      $("btn-auth").textContent = "Sign Out";
+    } else {
+      $("acct-who").textContent = "Sign in to order or watch your PPV passes";
+      $("btn-auth").textContent = "Sign In / Account";
+    }
+  }
+
+  /* ========================================================================
+     LOAD EVENTS FROM SUPABASE `ppv_events_public` (ZERO STREAM URLS!)
+     ======================================================================== */
+  var SETUP_PLACEHOLDER = [{
+    id: "setup-preview",
+    slug: "cable-ppv-box-office",
+    channel_num: CH_NUM,
+    title: "Cable PPV Box Office · Live Events Coming Soon",
+    subtitle: "Stripe Verified Checkout · Apple Pay · Google Pay · Cash App Pay · Instant Fire TV QR Unlock",
+    description: "Upcoming live Pay-Per-View broadcasts, championship events & exclusive specials will appear here as soon as they are announced. Every order is protected by PCI-DSS Level 1 Stripe Checkout with instant Fire TV QR unlock and 72-hour On Demand replays.",
+    poster_url: "og.png",
+    price_cents: 1499,
+    currency: "usd",
+    starts_at: new Date(Date.now() + 7 * 86400000).toISOString(),
+    replay_until: new Date(Date.now() + 10 * 86400000).toISOString(),
+    max_devices: 2,
+    status: "setup"
+  }];
+
+  function loadEvents() {
+    return fetch(SB + "/rest/v1/ppv_events_public?select=*&order=channel_num.asc,starts_at.asc", {
+      headers: { apikey: SBK, Accept: "application/json" }
+    }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (rows) {
+      if (Array.isArray(rows) && rows.length) {
+        state.events = rows;
+        state.liveBackend = true;
+      } else {
+        state.events = SETUP_PLACEHOLDER;
+        state.liveBackend = false;
+      }
+    }).catch(function () {
+      state.events = SETUP_PLACEHOLDER;
+      state.liveBackend = false;
+    });
+  }
+
+  function loadPasses() {
+    return ensureFreshToken().then(function (tok) {
+      if (!tok) { state.passes = {}; return; }
+      return fetch(SB + "/functions/v1/ppv-status", {
+        headers: { apikey: SBK, Authorization: "Bearer " + tok }
+      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        var map = {};
+        if (j && Array.isArray(j.passes)) {
+          j.passes.forEach(function (p) {
+            if (p.ppv_events && p.ppv_events.slug) map[p.ppv_events.slug] = p;
+          });
+        }
+        state.passes = map;
+      }).catch(function () {});
+    });
+  }
+
+  function selectInitialEvent() {
+    var list = state.events;
+    if (REQ_EVENT) {
+      var m = list.find(function (e) { return e.slug === REQ_EVENT; });
+      if (m) return m;
+    }
+    var byCh = list.find(function (e) { return e.channel_num === CH_NUM; });
+    return byCh || list[0];
+  }
+
+  function renderUI() {
+    var ev = state.selected || selectInitialEvent();
+    state.selected = ev;
+    var owned = !!(ev && state.passes[ev.slug]);
+    var isSetup = ev.status === "setup";
+
+    $("ev-poster").src = ev.poster_url || "og.png";
+    var badge = $("ev-badge");
+    if (owned) { badge.className = "p-badge owned"; badge.textContent = "✓ PASS OWNED"; }
+    else if (ev.status === "live") { badge.className = "p-badge"; badge.textContent = "● LIVE NOW"; }
+    else if (ev.status === "replay") { badge.className = "p-badge up"; badge.textContent = "ON DEMAND REPLAY"; }
+    else if (isSetup) { badge.className = "p-badge up"; badge.textContent = "BOX OFFICE READY"; }
+    else { badge.className = "p-badge up"; badge.textContent = "UPCOMING PPV"; }
+
+    $("ev-kicker").textContent = "CH. " + ev.channel_num + " · CABLE PAY-PER-VIEW";
+    $("ev-title").textContent = ev.title;
+    $("ev-desc").textContent = ev.description || ev.subtitle || "";
+
+    $("ev-meta").innerHTML =
+      '<span class="mchip">Broadcast: ' + fmtDate(ev.starts_at) + '</span>' +
+      '<span class="mchip">Replay through: ' + fmtDate(ev.replay_until) + '</span>' +
+      '<span class="mchip">Up to ' + (ev.max_devices || 2) + ' simultaneous devices</span>';
+
+    $("ev-price").textContent = isSetup ? "Box Office Open" : fmtPrice(ev.price_cents, ev.currency);
+    $("ev-price-note").textContent = isSetup
+      ? "Stay tuned — upcoming live PPV events & fight cards announced soon"
+      : (owned ? "Unlocked on your account (Live + Replay included)" : "One-time purchase · Live HD + Replay · No recurring billing");
+
+    var acts = $("ev-acts");
+    acts.innerHTML = "";
+    if (isSetup) {
+      var infoBtn = D.createElement("button");
+      infoBtn.className = "btn cyan";
+      infoBtn.textContent = "Check For Published Events";
+      infoBtn.onclick = refreshAll;
+      acts.appendChild(infoBtn);
+    } else if (owned) {
+      var wBtn = D.createElement("button");
+      wBtn.className = "btn green";
+      wBtn.textContent = "▶ Watch Live PPV Stream";
+      wBtn.onclick = function () { startProtectedPlayback(ev); };
+      acts.appendChild(wBtn);
+    } else {
+      var buyBtn = D.createElement("button");
+      buyBtn.className = "btn gold";
+      buyBtn.textContent = IS_TV ? ("Order on Phone (QR) · " + fmtPrice(ev.price_cents, ev.currency)) : ("Order PPV Securely · " + fmtPrice(ev.price_cents, ev.currency));
+      buyBtn.onclick = function () { IS_TV ? openQRCheckout(ev) : startStripeCheckout(ev); };
+      acts.appendChild(buyBtn);
+
+      if (!IS_TV) {
+        var qrBtn = D.createElement("button");
+        qrBtn.className = "btn";
+        qrBtn.textContent = "Order With Phone QR";
+        qrBtn.onclick = function () { openQRCheckout(ev); };
+        acts.appendChild(qrBtn);
+      }
+    }
+
+    var ownedCount = Object.keys(state.passes).length;
+    $("pass-count").textContent = ownedCount ? (ownedCount + " active PPV pass" + (ownedCount > 1 ? "es" : "") + " on your account") : "";
+
+    var grid = $("ev-grid");
+    grid.innerHTML = "";
+    state.events.forEach(function (item) {
+      var b = D.createElement("button");
+      b.type = "button";
+      b.className = "ecard" + (item.slug === ev.slug ? " sel" : "");
+      var own = !!state.passes[item.slug];
+      b.innerHTML =
+        '<div class="ecard-top"><span class="ch-pill">CH. ' + item.channel_num + '</span>' +
+        '<span style="font-size:12px;font-weight:800;color:' + (own ? "#4ade80" : "#fbbf24") + '">' +
+        (own ? "✓ OWNED" : (item.status === "setup" ? "READY" : fmtPrice(item.price_cents, item.currency))) +
+        '</span></div>' +
+        '<b>' + item.title.replace(/[<>&]/g, "") + '</b>' +
+        '<p>' + (item.subtitle || fmtDate(item.starts_at)).replace(/[<>&]/g, "") + '</p>';
+      b.onclick = function () { state.selected = item; renderUI(); };
+      grid.appendChild(b);
+    });
+  }
+
+  /* ========================================================================
+     SECURE STRIPE CHECKOUT + TV QR CHECKOUT
+     ======================================================================== */
+  function startStripeCheckout(ev) {
+    if (!state.session) { openAuthModal(); return; }
+    banner("Opening encrypted Stripe Checkout…", "");
+    ensureFreshToken().then(function (tok) {
+      return fetch(SB + "/functions/v1/ppv-checkout", {
+        method: "POST",
+        headers: { apikey: SBK, Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: ev.slug, mode: "cable" })
+      });
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.j.error || "Could not start checkout");
+        if (res.j.already_owned) {
+          banner("You already own this PPV pass! Loading stream…", "ok");
+          return loadPasses().then(renderUI).then(function () { startProtectedPlayback(ev); });
+        }
+        if (!res.j.checkout_url || res.j.checkout_url.indexOf("https://checkout.stripe.com/") !== 0) {
+          throw new Error("Invalid Stripe checkout URL returned.");
+        }
+        // Stripe Checkout requires top-level navigation (clickjacking protection)
+        try { W.top.location.href = res.j.checkout_url; } catch (e) { W.open(res.j.checkout_url, "_blank", "noopener"); }
+      }).catch(function (err) {
+        banner(err.message || "Checkout unavailable right now.", "err");
+      });
+  }
+
+  function closeQR() {
+    $("qr-ov").hidden = true;
+    clearInterval(state.pollTimer);
+    state.pollTimer = null;
+  }
+
+  function openQRCheckout(ev) {
+    var buyUrl = location.origin + location.pathname.replace(/ppv\.html$/, "") + "ppv/buy.html?event=" + encodeURIComponent(ev.slug);
+    $("qr-direct").href = buyUrl;
+    $("qr-st").textContent = "Waiting for Stripe payment confirmation…";
+    $("qr-st").className = "msg";
+    $("qr-ov").hidden = false;
+
+    if (W.qrcode) {
+      var q = W.qrcode(0, "M");
+      q.addData(buyUrl);
+      q.make();
+      var cv = $("qr-cv"), n = q.getModuleCount(), sz = Math.max(4, Math.floor(240 / n));
+      cv.width = cv.height = n * sz;
+      var cx = cv.getContext("2d");
+      cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+      cx.fillStyle = "#000";
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) cx.fillRect(c * sz, r * sz, sz, sz);
+    }
+
+    clearInterval(state.pollTimer);
+    state.pollTimer = setInterval(function () {
+      loadPasses().then(function () {
+        if (state.passes[ev.slug]) {
+          closeQR();
+          renderUI();
+          banner("✓ Payment confirmed by Stripe! Starting your live PPV stream…", "ok");
+          startProtectedPlayback(ev);
+        }
+      });
+    }, 4000);
+  }
+
+  /* ========================================================================
+     PROTECTED SIGNED-URL HLS PLAYER (WITH FIRE TV HARDWARE FALLBACK)
+     ======================================================================== */
+  function loadHlsLib() {
+    if (W.Hls) return Promise.resolve();
+    return new Promise(function (ok, no) {
+      var s = D.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.6.19/dist/hls.min.js";
+      s.onload = ok; s.onerror = no;
+      D.head.appendChild(s);
+    });
+  }
+
+  function stopPlayer() {
+    clearInterval(state.hbTimer); state.hbTimer = null;
+    if (state.hlsInst) { try { state.hlsInst.destroy(); } catch (e) {} state.hlsInst = null; }
+    var v = $("ppv-video");
+    try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
+    $("player-sec").hidden = true;
+    $("hero").hidden = false;
+  }
+
+  function authorizeStream(ev) {
+    return ensureFreshToken().then(function (tok) {
+      if (!tok) throw new Error("Please sign in to watch.");
+      return fetch(SB + "/functions/v1/ppv-stream", {
+        method: "POST",
+        headers: { apikey: SBK, Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: ev.slug, device_id: deviceId(), device_label: deviceLabel() })
+      });
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || "Stream authorization failed"); return j; }); });
+  }
+
+  function startProtectedPlayback(ev) {
+    banner("Verifying PPV pass & minting private stream token…", "");
+    authorizeStream(ev).then(function (data) {
+      banner("", "");
+      $("hero").hidden = true;
+      $("player-sec").hidden = false;
+      $("ppv-now-title").textContent = data.title || ev.title;
+      $("ppv-wm").textContent = data.watermark || "";
+
+      var v = $("ppv-video");
+      var url = data.hls_url;
+      loadHlsLib().then(function () {
+        if (W.Hls && W.Hls.isSupported()) {
+          var h = new W.Hls({ liveSyncDurationCount: 3, startLevel: IS_TV ? 0 : -1, maxBufferLength: IS_TV ? 20 : 30 });
+          state.hlsInst = h;
+          h.on(W.Hls.Events.ERROR, function (_e, d) {
+            if (d.fatal && v.canPlayType("application/vnd.apple.mpegurl")) {
+              try { h.destroy(); } catch (x) {}
+              state.hlsInst = null;
+              v.src = url; v.play().catch(function () {});
+            }
+          });
+          h.loadSource(url);
+          h.attachMedia(v);
+          h.on(W.Hls.Events.MANIFEST_PARSED, function () { v.play().catch(function () {}); });
+        } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
+          v.src = url;
+          v.play().catch(function () {});
+        }
+      });
+
+      // Keep concurrent-device session heartbeat alive
+      clearInterval(state.hbTimer);
+      state.hbTimer = setInterval(function () {
+        authorizeStream(ev).catch(function (err) {
+          stopPlayer();
+          banner(err.message || "Playback session ended.", "err");
+        });
+      }, Math.max(30, data.heartbeat_sec || 45) * 1000);
+    }).catch(function (err) {
+      banner(err.message || "Could not start protected stream.", "err");
+    });
+  }
+
+  /* ========================================================================
+     INLINE MEMBER SIGN-IN / SIGN-UP MODAL
+     ======================================================================== */
+  function openAuthModal() { $("auth-msg").textContent = ""; $("auth-ov").hidden = false; }
+  function closeAuthModal() { $("auth-ov").hidden = true; }
+
+  function toEmail(id) {
+    id = String(id || "").trim();
+    if (id.indexOf("@") > 0) return { email: id.toLowerCase(), phone: "" };
+    var dg = id.replace(/\D/g, "");
+    if (dg.length === 10) dg = "1" + dg;
+    if (dg.length < 11) return null;
+    return { email: "p" + dg + "@" + PHONE_DOMAIN, phone: "+" + dg };
+  }
+
+  $("auth-x").onclick = closeAuthModal;
+  $("qr-x").onclick = closeQR;
+  $("btn-exit-player").onclick = stopPlayer;
+  $("btn-refresh").onclick = refreshAll;
+  $("btn-auth").onclick = function () {
+    if (state.session) {
+      stopPlayer();
+      saveSession(null);
+      state.passes = {};
+      renderUI();
+      banner("Signed out of Cable PPV.", "");
+    } else {
+      openAuthModal();
+    }
+  };
+
+  D.querySelectorAll("[data-am]").forEach(function (b) {
+    b.onclick = function () {
+      state.authMode = b.dataset.am;
+      D.querySelectorAll("[data-am]").forEach(function (x) { x.classList.toggle("on", x === b); });
+      $("f-name").hidden = state.authMode !== "up";
+      $("auth-go").textContent = state.authMode === "up" ? "Create Free Account" : "Sign In";
+    };
+  });
+
+  $("auth-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var who = toEmail($("a-id").value), pw = $("a-pw").value, msg = $("auth-msg");
+    if (!who) { msg.textContent = "Enter a valid email or 10-digit phone number."; return; }
+    msg.textContent = "Authenticating securely…";
+    var ep = state.authMode === "up" ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password";
+    var body = state.authMode === "up"
+      ? { email: who.email, password: pw, data: { display_name: ($("a-name").value || "").trim() || "Member", phone: who.phone, signup_site: "cable" } }
+      : { email: who.email, password: pw };
+
+    fetch(SB + ep, {
+      method: "POST",
+      headers: { apikey: SBK, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.msg || j.error_description || j.message || "Sign in failed"); return j; }); })
+      .then(function (j) {
+        var s = j.session && j.session.access_token ? j.session : j;
+        if (!s || !s.access_token) throw new Error("Account created — please sign in.");
+        saveSession({
+          access_token: s.access_token,
+          refresh_token: s.refresh_token,
+          expires_at: s.expires_at || (Math.floor(Date.now() / 1000) + (s.expires_in || 3600)),
+          user: s.user
+        });
+        closeAuthModal();
+        refreshAll();
+      }).catch(function (err) { msg.textContent = err.message; });
+  });
+
+  function refreshAll() {
+    state.session = readSession();
+    renderAcct();
+    Promise.all([loadEvents(), loadPasses()]).then(function () {
+      renderUI();
+      if (PAID_BACK && state.selected) {
+        if (state.passes[state.selected.slug]) {
+          banner("✓ Stripe payment verified! Your PPV pass is unlocked.", "ok");
+        } else {
+          banner("Confirming your Stripe receipt… this takes 2–3 seconds.", "");
+          setTimeout(refreshAll, 2500);
+        }
+      } else if (CANCELED_BACK) {
+        banner("Checkout was canceled — no charge was made.", "");
+      }
+    });
+  }
+
+  refreshAll();
+})(window, document);
+</script>
+</body>
+</html>
