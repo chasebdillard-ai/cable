@@ -30,6 +30,8 @@ create table if not exists public.ppv_events (
   replay_until timestamptz not null,
   max_devices integer not null default 2 check (max_devices between 1 and 5),
   status text not null default 'draft' check (status in ('draft', 'upcoming', 'live', 'replay', 'archived')),
+  external_order_url text not null default '',
+  partner_name text not null default '',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -92,7 +94,8 @@ create table if not exists public.ppv_audit_log (
 create or replace view public.ppv_events_public as
 select
   id, slug, channel_num, title, subtitle, description, poster_url,
-  price_cents, currency, starts_at, ends_at, replay_until, max_devices, status
+  price_cents, currency, starts_at, ends_at, replay_until, max_devices, status,
+  external_order_url, partner_name
 from public.ppv_events
 where status in ('upcoming', 'live', 'replay')
 order by channel_num asc, starts_at asc;

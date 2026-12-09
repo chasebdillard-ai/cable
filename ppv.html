@@ -90,7 +90,7 @@ html,body{
   box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 50px rgba(245,158,11,.10);
 }
 .poster{
-  position:relative;border-radius:18px;overflow:hidden;min-height:290px;
+  position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;align-self:center;width:100%;
   background:radial-gradient(circle at 50% 40%,rgba(245,158,11,.25),rgba(5,8,18,.95));
   border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;
 }
@@ -299,7 +299,7 @@ html,body{
     </div>
     <div class="qr-wrap">
       <div class="qr-box"><canvas id="qr-cv"></canvas></div>
-      <p style="font-size:14px;color:#e2e8f0;line-height:1.45">
+      <p id="qr-inst" style="font-size:14px;color:#e2e8f0;line-height:1.45">
         <strong>1.</strong> Point your phone camera at the QR code.<br>
         <strong>2.</strong> Complete secure <strong>Stripe Checkout</strong> (Apple Pay, Cash App Pay, or Card).<br>
         <strong>3.</strong> Keep this screen open &mdash; your TV unlocks automatically!
@@ -510,33 +510,53 @@ html,body{
     return byCh || list[0];
   }
 
+  function fmtCountdown(iso) {
+    var ms = Date.parse(iso) - Date.now();
+    if (!isFinite(ms) || ms <= 0) return "";
+    var s = Math.floor(ms / 1000);
+    var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
+    return (d ? d + "d " : "") + h + "h " + m + "m";
+  }
+
   function renderUI() {
     var ev = state.selected || selectInitialEvent();
     state.selected = ev;
     var owned = !!(ev && state.passes[ev.slug]);
     var isSetup = ev.status === "setup";
+    var extUrl = (ev.external_order_url || "").trim();
+    var isPartner = !!(extUrl && /^https:\/\//i.test(extUrl));
+    var partner = ev.partner_name || "PPV.COM";
+    var cd = fmtCountdown(ev.starts_at);
 
     $("ev-poster").src = ev.poster_url || "og.png";
     var badge = $("ev-badge");
     if (owned) { badge.className = "p-badge owned"; badge.textContent = "✓ PASS OWNED"; }
     else if (ev.status === "live") { badge.className = "p-badge"; badge.textContent = "● LIVE NOW"; }
+    else if (isPartner) { badge.className = "p-badge"; badge.textContent = "OFFICIAL " + partner + " PPV"; }
     else if (ev.status === "replay") { badge.className = "p-badge up"; badge.textContent = "ON DEMAND REPLAY"; }
     else if (isSetup) { badge.className = "p-badge up"; badge.textContent = "BOX OFFICE READY"; }
     else { badge.className = "p-badge up"; badge.textContent = "UPCOMING PPV"; }
 
-    $("ev-kicker").textContent = "CH. " + ev.channel_num + " · CABLE PAY-PER-VIEW";
+    $("ev-kicker").textContent = "CH. " + ev.channel_num + " · CABLE PAY-PER-VIEW" + (isPartner ? (" · " + partner) : "");
     $("ev-title").textContent = ev.title;
     $("ev-desc").textContent = ev.description || ev.subtitle || "";
 
     $("ev-meta").innerHTML =
-      '<span class="mchip">Broadcast: ' + fmtDate(ev.starts_at) + '</span>' +
-      '<span class="mchip">Replay through: ' + fmtDate(ev.replay_until) + '</span>' +
-      '<span class="mchip">Up to ' + (ev.max_devices || 2) + ' simultaneous devices</span>';
+      '<span class="mchip">Showtime: ' + fmtDate(ev.starts_at) + '</span>' +
+      (cd ? '<span class="mchip" style="border-color:rgba(251,191,36,.5);color:#fde68a">Starts in ' + cd + '</span>' : '') +
+      (isPartner
+        ? '<span class="mchip">Official Distributor: ' + partner.replace(/[<>&]/g, "") + '</span>'
+        : '<span class="mchip">Up to ' + (ev.max_devices || 2) + ' simultaneous devices</span>');
 
-    $("ev-price").textContent = isSetup ? "Box Office Open" : fmtPrice(ev.price_cents, ev.currency);
-    $("ev-price-note").textContent = isSetup
-      ? "Stay tuned — upcoming live PPV events & fight cards announced soon"
-      : (owned ? "Unlocked on your account (Live + Replay included)" : "One-time purchase · Live HD + Replay · No recurring billing");
+    if (isPartner) {
+      $("ev-price").textContent = "Order on " + partner;
+      $("ev-price-note").textContent = "Redirects directly to official " + partner + " box office checkout";
+    } else {
+      $("ev-price").textContent = isSetup ? "Box Office Open" : fmtPrice(ev.price_cents, ev.currency);
+      $("ev-price-note").textContent = isSetup
+        ? "Stay tuned — upcoming live PPV events & fight cards announced soon"
+        : (owned ? "Unlocked on your account (Live + Replay included)" : "One-time purchase · Live HD + Replay · No recurring billing");
+    }
 
     var acts = $("ev-acts");
     acts.innerHTML = "";
@@ -546,6 +566,21 @@ html,body{
       infoBtn.textContent = "Check For Published Events";
       infoBtn.onclick = refreshAll;
       acts.appendChild(infoBtn);
+    } else if (isPartner) {
+      var extLink = D.createElement("a");
+      extLink.className = "btn gold";
+      extLink.href = extUrl;
+      extLink.target = "_blank";
+      extLink.rel = "noopener noreferrer";
+      extLink.textContent = "Order Official PPV on " + partner + " ↗";
+      acts.appendChild(extLink);
+
+      var pqrBtn = D.createElement("button");
+      pqrBtn.type = "button";
+      pqrBtn.className = "btn cyan";
+      pqrBtn.textContent = IS_TV ? "Show QR Code (Order on Phone)" : "Order With Phone QR";
+      pqrBtn.onclick = function () { openPartnerQR(ev, extUrl, partner); };
+      acts.appendChild(pqrBtn);
     } else if (owned) {
       var wBtn = D.createElement("button");
       wBtn.className = "btn green";
@@ -578,16 +613,46 @@ html,body{
       b.type = "button";
       b.className = "ecard" + (item.slug === ev.slug ? " sel" : "");
       var own = !!state.passes[item.slug];
+      var iExt = !!(item.external_order_url && /^https:\/\//i.test(item.external_order_url));
       b.innerHTML =
         '<div class="ecard-top"><span class="ch-pill">CH. ' + item.channel_num + '</span>' +
         '<span style="font-size:12px;font-weight:800;color:' + (own ? "#4ade80" : "#fbbf24") + '">' +
-        (own ? "✓ OWNED" : (item.status === "setup" ? "READY" : fmtPrice(item.price_cents, item.currency))) +
+        (own ? "✓ OWNED" : (iExt ? ("ORDER ON " + (item.partner_name || "PPV.COM")) : (item.status === "setup" ? "READY" : fmtPrice(item.price_cents, item.currency)))) +
         '</span></div>' +
         '<b>' + item.title.replace(/[<>&]/g, "") + '</b>' +
         '<p>' + (item.subtitle || fmtDate(item.starts_at)).replace(/[<>&]/g, "") + '</p>';
       b.onclick = function () { state.selected = item; renderUI(); };
       grid.appendChild(b);
     });
+  }
+
+  function drawQRCode(url) {
+    if (!W.qrcode) return;
+    var q = W.qrcode(0, "M");
+    q.addData(url);
+    q.make();
+    var cv = $("qr-cv"), n = q.getModuleCount(), sz = Math.max(4, Math.floor(240 / n));
+    cv.width = cv.height = n * sz;
+    var cx = cv.getContext("2d");
+    cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.fillStyle = "#000";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) cx.fillRect(c * sz, r * sz, sz, sz);
+  }
+
+  function openPartnerQR(ev, url, partner) {
+    clearInterval(state.pollTimer);
+    state.pollTimer = null;
+    $("qr-inst").innerHTML =
+      "<strong>1.</strong> Point your phone camera at the QR code.<br>" +
+      "<strong>2.</strong> Complete your official order directly on <strong>" + partner.replace(/[<>&]/g, "") + "</strong>.<br>" +
+      "<strong>3.</strong> Watch live on " + partner.replace(/[<>&]/g, "") + " via phone, web, or Fire TV!";
+    $("qr-direct").href = url;
+    $("qr-direct").target = "_blank";
+    $("qr-direct").textContent = "Open " + partner + " Directly ↗";
+    $("qr-st").textContent = "Official PPV partner redirect (" + partner + ")";
+    $("qr-st").className = "msg ok";
+    $("qr-ov").hidden = false;
+    drawQRCode(url);
   }
 
   /* ========================================================================
@@ -627,22 +692,17 @@ html,body{
 
   function openQRCheckout(ev) {
     var buyUrl = location.origin + location.pathname.replace(/ppv\.html$/, "") + "ppv/buy.html?event=" + encodeURIComponent(ev.slug);
+    $("qr-inst").innerHTML =
+      "<strong>1.</strong> Point your phone camera at the QR code.<br>" +
+      "<strong>2.</strong> Complete secure <strong>Stripe Checkout</strong> (Apple Pay, Cash App Pay, or Card).<br>" +
+      "<strong>3.</strong> Keep this screen open &mdash; your TV unlocks automatically!";
     $("qr-direct").href = buyUrl;
+    $("qr-direct").target = "_top";
+    $("qr-direct").textContent = "Or Open Checkout Here";
     $("qr-st").textContent = "Waiting for Stripe payment confirmation…";
     $("qr-st").className = "msg";
     $("qr-ov").hidden = false;
-
-    if (W.qrcode) {
-      var q = W.qrcode(0, "M");
-      q.addData(buyUrl);
-      q.make();
-      var cv = $("qr-cv"), n = q.getModuleCount(), sz = Math.max(4, Math.floor(240 / n));
-      cv.width = cv.height = n * sz;
-      var cx = cv.getContext("2d");
-      cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
-      cx.fillStyle = "#000";
-      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) cx.fillRect(c * sz, r * sz, sz, sz);
-    }
+    drawQRCode(buyUrl);
 
     clearInterval(state.pollTimer);
     state.pollTimer = setInterval(function () {
