@@ -377,6 +377,118 @@ https://amg00793-amg00793c6-vizio-us-2670.playouts.now.amagi.tv/playlist/amg0079
 https://3cfa9d89.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGl2ZWx5UGxhY2VfSExT/playlist.m3u8
 #EXTINF:-1 tvg-id="thedesignnetwork" tvg-chno="278" channel-number="278" tvg-name="The Design Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/thedesignnetwork.png" group-title="Home",The Design Network
 https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="gustotv" tvg-chno="279" channel-number="279" tvg-name="GustoTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/gustotv.png" group-title="Food",GustoTV
+https://dbrb49pjoymg4.cloudfront.net/10001/99991328/hls/playlist.m3u8?ads.xumo_channelId=99991328&ads.caid=GustoTV&ads.csid=xumo__GustoTV_ssai&ads._fw_coppa=0&ads.xumo_contentId=272&ads.xumo_contentName=GustoTV&ads.xumo_providerId=272&ads.xumo_providerName=GustoTV&ads.channelId=99991328&ads.appName=xumo
+#EXTINF:-1 tvg-id="growinguphiphop" tvg-chno="280" channel-number="280" tvg-name="Growing Up Hip Hop WeTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/growinguphiphop.png" group-title="Reality",Growing Up Hip Hop WeTV
+https://d3pxo1qcgzxtxs.cloudfront.net/10005/99951480/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951480&ads.xumo_streamId=99951480&ads.channelId=99951480&ads.channelName=AMCGrowingUpHipHopWeTV_us&ads._fw_coppa=0&ads._fw_content_genre=Reality-TV&ads.xumo_contentId=4362&ads.xumo_contentName=AMCGrowingUpHipHopWeTV&ads.xumo_providerId=4362&ads.xumo_providerName=AMCGrowingUpHipHopWeTV&ads._fw_deviceType=3-Connected_TV
+#EXTINF:-1 tvg-id="hallmarkmovies" tvg-chno="281" channel-number="281" tvg-name="Hallmark Movies & More" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/hallmarkmovies.png" group-title="Movie",Hallmark Movies & More
+https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709
+#EXTINF:-1 tvg-id="sweetescapes" tvg-chno="282" channel-number="282" tvg-name="Sweet Escapes by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sweetescapes.png" group-title="Food",Sweet Escapes by WBTV
+https://dbrb49pjoymg4.cloudfront.net/10001/99951385/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951385&ads.xumo_streamId=99951385&ads.channelId=99951385&ads.channelName=WBDSweetEscapes&ads.caid=WBDSweetEscapes&ads.csid=xumo__WBDSweetEscapes_ssai&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=0&ads.xumo_contentId=4192&ads.xumo_contentName=WBDSweetEscapes&ads.xumo_providerId=4192&ads.xumo_providerName=WBDSweetEscapes&ads.xumo_channelName=WBDSweetEscapes&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="salemnews" tvg-chno="283" channel-number="283" tvg-name="Salem News Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/salemnews.png" group-title="News",Salem News Channel
+https://dbrb49pjoymg4.cloudfront.net/10001/99951283/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951283&ads.xumo_streamId=99951283&ads.channelId=99951283&ads.channelName=SalemNewsChannel&ads.caid=SalemNewsChannel&ads.csid=xumo__SalemNewsChannel_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=3997&ads.xumo_contentName=SalemNewsChannel&ads.xumo_providerId=3997&ads.xumo_providerName=SalemNewsChannel&ads.xumo_channelName=SalemNewsChannel&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="spectrumnews" tvg-chno="284" channel-number="284" tvg-name="Spectrum News+" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/spectrumnews.png" group-title="News",Spectrum News+
+https://dbrb49pjoymg4.cloudfront.net/10001/99951337/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951337&ads.xumo_streamId=99951337&ads.channelId=99951337&ads.channelName=SpectrumNewsPlus&ads.caid=SpectrumNewsPlus&ads.csid=xumo__SpectrumNewsPlus_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=4087&ads.xumo_contentName=SpectrumNewsPlus&ads.xumo_providerId=4087&ads.xumo_providerName=SpectrumNewsPlus&ads.xumo_channelName=SpectrumNewsPlus&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="magnoliaselects" tvg-chno="285" channel-number="285" tvg-name="Magnolia Selects" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/magnoliaselects.png" group-title="Movie",Magnolia Selects
+https://magnolia-xumo-us.amagi.tv/hls/amagi_hls_data_magnoliaA-cinelife-xumo/CDN/master.m3u8
+#EXTINF:-1 tvg-id="newkmovies" tvg-chno="286" channel-number="286" tvg-name="NEW Korean Movies & Series" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/newkmovies.png" group-title="Movie",NEW Korean Movies & Series
+https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709
+#EXTINF:-1 tvg-id="stashtv" tvg-chno="287" channel-number="287" tvg-name="Stash TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stashtv.png" group-title="Reality",Stash TV
+https://dbrb49pjoymg4.cloudfront.net/10001/99991300/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991300&ads.caid=Alice&ads._fw_coppa=0&ads.genre=Movie%2CMovies%2CFF%2CEntertainment%2CRomance%2CDocumentary%2CAction%2CGV%2CDrama%2CGD%2CDO&ads._fw_content_genre=Movie%2CMovies%2CFF%2CEntertainment%2CRomance%2CDocumentary%2CAction%2CGV%2CDrama%2CGD%2CDO&ads.xumo_contentId=2492&ads.xumo_contentName=Alice&ads.xumo_providerId=2492&ads.xumo_providerName=Alice&ads.channelId=99991300&ads.appName=xumo
+#EXTINF:-1 tvg-id="monsterjam" tvg-chno="288" channel-number="288" tvg-name="Monster Jam" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/monsterjam.png" group-title="Sports",Monster Jam
+https://dbrb49pjoymg4.cloudfront.net/10001/99951597/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951597&ads.xumo_streamId=99951597&ads.channelId=99951597&ads.channelName=SpaceMobMonsterJam&ads.caid=SpaceMobMonsterJam&ads.csid=xumo__SpaceMobMonsterJam_ssai&ads.genre=Entertainment%2CDocumentary%2CGV%2CDO&ads._fw_content_genre=Entertainment%2CDocumentary%2CGV%2CDO&ads._fw_coppa=0&ads.xumo_contentId=4539&ads.xumo_contentName=SpaceMobMonsterJam&ads.xumo_providerId=4539&ads.xumo_providerName=SpaceMobMonsterJam&ads.xumo_channelName=SpaceMobMonsterJam&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="torque" tvg-chno="289" channel-number="289" tvg-name="Torque by History" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/torque.png" group-title="Motorsports",Torque by History
+https://dbrb49pjoymg4.cloudfront.net/10001/99951551/hls/playlist.m3u8?ads.xumo_channelId=99951551&ads.xumo_streamId=99951551&ads.channelId=99951551&ads.channelName=AETorque_us&ads.xumo_channelName=AETorque&ads.caid=AETorque&ads.csid=xumo__AETorque_ssai&ads.genre=Reality-TV%2CIAB2%2CIAB9&ads._fw_content_genre=Reality-TV%2CIAB2%2CIAB9&ads._fw_coppa=0&ads.xumo_contentId=4451&ads.xumo_contentName=AETorque&ads.xumo_providerId=4451&ads.xumo_providerName=AETorque&ads.appName=XumoPlay
+#EXTINF:-1 tvg-id="speedvision" tvg-chno="290" channel-number="290" tvg-name="Speedvision" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/speedvision.png" group-title="Motorsports",Speedvision
+https://dbrb49pjoymg4.cloudfront.net/10001/99951268/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951268&ads.xumo_streamId=99951268&ads.channelId=99951268&ads.channelName=SPEEDVISION&ads.caid=SPEEDVISION&ads.csid=xumo__SPEEDVISION_ssai&ads.genre=Sports%2CSport%2CSE%2CSN&ads._fw_content_genre=Sports%2CSport%2CSE%2CSN&ads._fw_coppa=0&ads.xumo_contentId=3973&ads.xumo_contentName=SPEEDVISION&ads.xumo_providerId=3973&ads.xumo_providerName=SPEEDVISION&ads.xumo_channelName=SPEEDVISION&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="fifthgear" tvg-chno="291" channel-number="291" tvg-name="Fifth Gear" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fifthgear.png" group-title="Motorsports",Fifth Gear
+https://dbrb49pjoymg4.cloudfront.net/10001/99951207/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99951207&ads.caid=All3MediaFifthGear&ads._fw_coppa=0&ads.xumo_contentId=3867&ads.xumo_contentName=All3MediaFifthGear&ads.xumo_providerId=3867&ads.xumo_providerName=All3MediaFifthGear&ads.channelId=99951207&ads.appName=xumo
+#EXTINF:-1 tvg-id="goldentv" tvg-chno="292" channel-number="292" tvg-name="GoldenTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/goldentv.png" group-title="Comedy",GoldenTV
+https://dbrb49pjoymg4.cloudfront.net/10001/99951493/hls/GOLDENTV_SCTE.m3u8?includeAssetTags=true&ads.xumo_channelId=99951493&ads.xumo_streamId=99951493&ads.channelId=99951493&ads.channelName=TripleBGoldenTV&ads.caid=TripleBGoldenTV&ads.csid=xumo__TripleBGoldenTV_ssai&ads.genre=ArtsEntertainment%2CTelevision%2CMulticultural&ads._fw_content_genre=ArtsEntertainment%2CTelevision%2CMulticultural&ads._fw_coppa=0&ads.xumo_contentId=4338&ads.xumo_contentName=TripleBGoldenTV&ads.xumo_providerId=4338&ads.xumo_providerName=TripleBGoldenTV&ads.xumo_channelName=TripleBGoldenTV&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="bizaar" tvg-chno="293" channel-number="293" tvg-name="Bizaar" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bizaar.png" group-title="Paranormal & Mysteries",Bizaar
+https://d3s08lnvd4zcd7.cloudfront.net/webvtt/v1/18584c3f3a2a4df8/88886061/master.m3u8
+#EXTINF:-1 tvg-id="apollo" tvg-chno="294" channel-number="294" tvg-name="It's Showtime at the Apollo" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/apollo.png" group-title="Music",It's Showtime at the Apollo
+https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991349
+#EXTINF:-1 tvg-id="loveisland" tvg-chno="295" channel-number="295" tvg-name="World of Love Island" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/loveisland.png" group-title="Reality",World of Love Island
+https://dbrb49pjoymg4.cloudfront.net/10001/99951508/hls/playlist.m3u8?ads.xumo_channelId=99951508&ads.xumo_streamId=99951508&ads.channelId=99951508&ads.channelName=ITVWorldofLoveIsland_us&ads.caid=ITVWorldofLoveIsland&ads._fw_coppa=0&ads.xumo_contentId=4374&ads.xumo_contentName=ITVWorldofLoveIsland&ads.xumo_providerId=4374&ads.xumo_providerName=ITVWorldofLoveIsland&ads.appName=XumoPlay
+#EXTINF:-1 tvg-id="highwaythruhell" tvg-chno="296" channel-number="296" tvg-name="Highway Thru Hell" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/highwaythruhell.png" group-title="Reality",Highway Thru Hell
+https://dbrb49pjoymg4.cloudfront.net/10001/99951509/hls/master.m3u8?ads.xumo_channelId=99951509&ads.xumo_streamId=99951509&ads.channelId=99951509&ads.channelName=BanijayHighwayThruHell_us&ads.caid=BanijayHighwayThruHell&ads._fw_coppa=0&ads.xumo_contentId=4375&ads.xumo_contentName=BanijayHighwayThruHell&ads.xumo_providerId=4375&ads.xumo_providerName=BanijayHighwayThruHell&ads.appName=XumoPlay
+#EXTINF:-1 tvg-id="truehistory" tvg-chno="297" channel-number="297" tvg-name="True History" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/truehistory.png" group-title="History",True History
+https://dbrb49pjoymg4.cloudfront.net/10001/99991650/hls/playlist.m3u8?ads.xumo_channelId=99991650&ads.caid=TrueHistory&ads._fw_coppa=0&ads.xumo_contentId=2773&ads.xumo_contentName=TrueHistory&ads.xumo_providerId=2773&ads.xumo_providerName=TrueHistory&ads.channelId=99991650&ads.appName=xumo
+#EXTINF:-1 tvg-id="cosmicfrontiers" tvg-chno="298" channel-number="298" tvg-name="Cosmic Frontiers" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cosmicfrontiers.png" group-title="Science & Space",Cosmic Frontiers
+https://dbrb49pjoymg4.cloudfront.net/10001/99951345/hls/8-9-4433.m3u8?includeAssetTags=true&ads.xumo_channelId=99951345&ads.xumo_streamId=99951345&ads.channelId=99951345&ads.channelName=AlliantContentSpaceScienceNow&ads.caid=AlliantContentSpaceScienceNow&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=0&ads.xumo_contentId=4092&ads.xumo_contentName=AlliantContentSpaceScienceNow&ads.xumo_providerId=4092&ads.xumo_providerName=AlliantContentSpaceScienceNow&ads.xumo_channelName=AlliantContentSpaceScienceNow&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="teletubbies" tvg-chno="299" channel-number="299" tvg-name="Teletubbies" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/teletubbies.png" group-title="Kids",Teletubbies
+https://dv8lsrd8fecw9.cloudfront.net/master.m3u8
+#EXTINF:-1 tvg-id="sensicaljr" tvg-chno="300" channel-number="300" tvg-name="Sensical Jr." tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sensicaljr.png" group-title="Kids",Sensical Jr.
+https://dbrb49pjoymg4.cloudfront.net/10001/99951280/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951280&ads.xumo_streamId=99951280&ads.channelId=99951280&ads.channelName=CommonSenseNetworksSensicalJr&ads.caid=CommonSenseNetworksSensicalJr&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=1&ads.xumo_contentId=3979&ads.xumo_contentName=CommonSenseNetworksSensicalJr&ads.xumo_providerId=3979&ads.xumo_providerName=CommonSenseNetworksSensicalJr&ads.xumo_channelName=CommonSenseNetworksSensicalJr&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="powerrangers" tvg-chno="301" channel-number="301" tvg-name="Power Rangers" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/powerrangers.png" group-title="Kids",Power Rangers
+https://dbrb49pjoymg4.cloudfront.net/10001/99951441/hls/8-9-6768.m3u8?includeAssetTags=true&ads.xumo_channelId=99951441&ads.xumo_streamId=99951441&ads.channelId=99951441&ads.channelName=HasbroPowerRangers&ads.caid=HasbroPowerRangers&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=1&ads.xumo_contentId=4258&ads.xumo_contentName=HasbroPowerRangers&ads.xumo_providerId=4258&ads.xumo_providerName=HasbroPowerRangers&ads.xumo_channelName=HasbroPowerRangers&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="sesamestreet" tvg-chno="302" channel-number="302" tvg-name="Sesame Street" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sesamestreet.png" group-title="Kids",Sesame Street
+https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951595&ads.xumo_streamId=99951595&ads.channelId=99951595&ads.caid=CricketMediaSesameStreet&ads._fw_coppa=1&ads.xumo_contentId=4536&ads.xumo_contentName=CricketMediaSesameStreet&ads.xumo_providerId=4536&ads.xumo_providerName=CricketMediaSesameStreet&ads.channelName=CricketMediaSesameStreet&ads.appName=xumo
+#EXTINF:-1 tvg-id="radionpr" tvg-chno="700" channel-number="700" tvg-name="NPR News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionpr.png" group-title="Radio",NPR News
+https://npr-ice.streamguys1.com/live.mp3
+#EXTINF:-1 tvg-id="radiobbcws" tvg-chno="701" channel-number="701" tvg-name="BBC World Service" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiobbcws.png" group-title="Radio",BBC World Service
+https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_world_service.m3u8
+#EXTINF:-1 tvg-id="radiocspan" tvg-chno="702" channel-number="702" tvg-name="C-SPAN Radio 90.1 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiocspan.png" group-title="Radio",C-SPAN Radio 90.1 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/CSPANRADIOAAC.aac
+#EXTINF:-1 tvg-id="radiownyc" tvg-chno="703" channel-number="703" tvg-name="WNYC 93.9 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiownyc.png" group-title="Radio",WNYC 93.9 FM
+https://fm939.wnyc.org/wnycfm
+#EXTINF:-1 tvg-id="radiokqed" tvg-chno="704" channel-number="704" tvg-name="KQED 88.5 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokqed.png" group-title="Radio",KQED 88.5 FM
+https://streams.kqed.org/kqedradio
+#EXTINF:-1 tvg-id="radiowbez" tvg-chno="705" channel-number="705" tvg-name="WBEZ 91.5 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowbez.png" group-title="Radio",WBEZ 91.5 FM
+https://stream.wbez.org/wbez128.mp3
+#EXTINF:-1 tvg-id="radiokexp" tvg-chno="706" channel-number="706" tvg-name="KEXP 90.3 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokexp.png" group-title="Radio",KEXP 90.3 FM
+https://kexp-mp3-128.streamguys1.com/kexp128.mp3
+#EXTINF:-1 tvg-id="radiokcrw" tvg-chno="707" channel-number="707" tvg-name="KCRW 89.9 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokcrw.png" group-title="Radio",KCRW 89.9 FM
+https://streams.kcrw.com/kcrw_mp3
+#EXTINF:-1 tvg-id="radiokcrwe24" tvg-chno="708" channel-number="708" tvg-name="KCRW Eclectic24" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokcrwe24.png" group-title="Radio",KCRW Eclectic24
+https://streams.kcrw.com/e24_mp3
+#EXTINF:-1 tvg-id="radiokutx" tvg-chno="709" channel-number="709" tvg-name="KUTX 98.9 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokutx.png" group-title="Radio",KUTX 98.9 FM
+https://streams.kut.org/4428_192.mp3
+#EXTINF:-1 tvg-id="radiowxpn" tvg-chno="710" channel-number="710" tvg-name="WXPN 88.5 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowxpn.png" group-title="Radio",WXPN 88.5 FM
+https://wxpnhi.xpn.org/xpnhi
+#EXTINF:-1 tvg-id="radiowfmu" tvg-chno="711" channel-number="711" tvg-name="WFMU 91.1 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowfmu.png" group-title="Radio",WFMU 91.1 FM
+https://stream0.wfmu.org/freeform-128k
+#EXTINF:-1 tvg-id="radiowwoz" tvg-chno="712" channel-number="712" tvg-name="WWOZ 90.7 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowwoz.png" group-title="Radio",WWOZ 90.7 FM
+https://wwoz-sc.streamguys1.com/wwoz-hi.mp3
+#EXTINF:-1 tvg-id="radiopower181" tvg-chno="713" channel-number="713" tvg-name="Power 181 Top 40" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiopower181.png" group-title="Radio",Power 181 Top 40
+https://listen.181fm.com/181-power_128k.mp3
+#EXTINF:-1 tvg-id="radiohot108" tvg-chno="714" channel-number="714" tvg-name="Hot 108 Jamz" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiohot108.png" group-title="Radio",Hot 108 Jamz
+https://live.powerhitz.com/hot108
+#EXTINF:-1 tvg-id="radiobeat181" tvg-chno="715" channel-number="715" tvg-name="The Beat Hip-Hop & R&B" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiobeat181.png" group-title="Radio",The Beat Hip-Hop & R&B
+https://listen.181fm.com/181-beat_128k.mp3
+#EXTINF:-1 tvg-id="radioeagle" tvg-chno="716" channel-number="716" tvg-name="The Eagle Classic Rock" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radioeagle.png" group-title="Radio",The Eagle Classic Rock
+https://listen.181fm.com/181-eagle_128k.mp3
+#EXTINF:-1 tvg-id="radio80s" tvg-chno="717" channel-number="717" tvg-name="Awesome 80's Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radio80s.png" group-title="Radio",Awesome 80's Radio
+https://listen.181fm.com/181-awesome80s_128k.mp3
+#EXTINF:-1 tvg-id="radio90salt" tvg-chno="718" channel-number="718" tvg-name="90's Alternative Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radio90salt.png" group-title="Radio",90's Alternative Radio
+https://listen.181fm.com/181-90salt_128k.mp3
+#EXTINF:-1 tvg-id="radiocountry" tvg-chno="719" channel-number="719" tvg-name="Kickin' Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiocountry.png" group-title="Radio",Kickin' Country
+https://listen.181fm.com/181-kickincountry_128k.mp3
+#EXTINF:-1 tvg-id="radioclassiccountry" tvg-chno="720" channel-number="720" tvg-name="Highway 181 Classic Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radioclassiccountry.png" group-title="Radio",Highway 181 Classic Country
+https://listen.181fm.com/181-highway_128k.mp3
+#EXTINF:-1 tvg-id="radiocomedy" tvg-chno="721" channel-number="721" tvg-name="Comedy Club Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiocomedy.png" group-title="Radio",Comedy Club Radio
+https://listen.181fm.com/181-comedy_128k.mp3
+#EXTINF:-1 tvg-id="radiorpmain" tvg-chno="722" channel-number="722" tvg-name="Radio Paradise Main Mix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiorpmain.png" group-title="Radio",Radio Paradise Main Mix
+https://stream.radioparadise.com/aac-128
+#EXTINF:-1 tvg-id="radiorpmellow" tvg-chno="723" channel-number="723" tvg-name="Radio Paradise Mellow Mix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiorpmellow.png" group-title="Radio",Radio Paradise Mellow Mix
+https://stream.radioparadise.com/mellow-128
+#EXTINF:-1 tvg-id="radiochillsynth" tvg-chno="724" channel-number="724" tvg-name="Chillsynth FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiochillsynth.png" group-title="Radio",Chillsynth FM
+https://stream.nightride.fm/chillsynth.mp3
+#EXTINF:-1 tvg-id="radiofip" tvg-chno="725" channel-number="725" tvg-name="FIP Radio France" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiofip.png" group-title="Radio",FIP Radio France
+https://icecast.radiofrance.fr/fip-midfi.mp3
+#EXTINF:-1 tvg-id="radionightride" tvg-chno="726" channel-number="726" tvg-name="Nightride FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionightride.png" group-title="Radio",Nightride FM
+https://stream.nightride.fm/nightride.mp3
+#EXTINF:-1 tvg-id="radionts1" tvg-chno="727" channel-number="727" tvg-name="NTS Radio 1" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionts1.png" group-title="Radio",NTS Radio 1
+https://stream-relay-geo.ntslive.net/stream
+#EXTINF:-1 tvg-id="radiowbgo" tvg-chno="728" channel-number="728" tvg-name="WBGO 88.3 FM Jazz" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowbgo.png" group-title="Radio",WBGO 88.3 FM Jazz
+https://ais-sa8.cdnstream1.com/3629_128.mp3
+#EXTINF:-1 tvg-id="radiowqxr" tvg-chno="729" channel-number="729" tvg-name="WQXR 105.9 FM Classical" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowqxr.png" group-title="Radio",WQXR 105.9 FM Classical
+https://stream.wqxr.org/wqxr
+#EXTINF:-1 tvg-id="radiowzpl" tvg-chno="730" channel-number="730" tvg-name="99.5 WZPL" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowzpl.png" group-title="Radio",99.5 WZPL
+https://playerservices.streamtheworld.com/api/livestream-redirect/WZPLFMAAC.aac
+#EXTINF:-1 tvg-id="radiowjjk" tvg-chno="731" channel-number="731" tvg-name="104.5 WJJK" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowjjk.png" group-title="Radio",104.5 WJJK
+https://playerservices.streamtheworld.com/api/livestream-redirect/WJJKFMAAC.aac
 #EXTINF:-1 tvg-id="stingrayhitlist" tvg-chno="800" channel-number="800" tvg-name="Stingray Hit List" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhitlist.png" group-title="Music",Stingray Hit List
 https://lotus.stingray.com/manifest/ose-107ads-montreal/samsungtvplus/master.m3u8
 #EXTINF:-1 tvg-id="stingrayhotcountry" tvg-chno="801" channel-number="801" tvg-name="Stingray Hot Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhotcountry.png" group-title="Music",Stingray Hot Country
@@ -623,115 +735,3 @@ https://video.tegnaone.com/wusa/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4
 https://csm-e-sinclair-live-use1-eb.bln1.yospace.com/csm/extlive/sbgtvprd01,wjla-fast-hls-1080p-amg.m3u8
 #EXTINF:-1 tvg-id="wrc" tvg-chno="1048" channel-number="1048" tvg-name="NBC Washington" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wrc.png" group-title="News",NBC Washington
 https://d368vp0qqzvkid.cloudfront.net/11603/88889708/hls/master.m3u8?ads.xumo_channelId=88889708a&ads.xumo_ifaType=&ads.xumo_providerId=3830&ads.xumo_providerName=NBCNWAS
-#EXTINF:-1 tvg-id="gustotv" tvg-chno="279" channel-number="279" tvg-name="GustoTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/gustotv.png" group-title="Food",GustoTV
-https://dbrb49pjoymg4.cloudfront.net/10001/99991328/hls/playlist.m3u8?ads.xumo_channelId=99991328&ads.caid=GustoTV&ads.csid=xumo__GustoTV_ssai&ads._fw_coppa=0&ads.xumo_contentId=272&ads.xumo_contentName=GustoTV&ads.xumo_providerId=272&ads.xumo_providerName=GustoTV&ads.channelId=99991328&ads.appName=xumo
-#EXTINF:-1 tvg-id="growinguphiphop" tvg-chno="280" channel-number="280" tvg-name="Growing Up Hip Hop WeTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/growinguphiphop.png" group-title="Reality",Growing Up Hip Hop WeTV
-https://d3pxo1qcgzxtxs.cloudfront.net/10005/99951480/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951480&ads.xumo_streamId=99951480&ads.channelId=99951480&ads.channelName=AMCGrowingUpHipHopWeTV_us&ads._fw_coppa=0&ads._fw_content_genre=Reality-TV&ads.xumo_contentId=4362&ads.xumo_contentName=AMCGrowingUpHipHopWeTV&ads.xumo_providerId=4362&ads.xumo_providerName=AMCGrowingUpHipHopWeTV&ads._fw_deviceType=3-Connected_TV
-#EXTINF:-1 tvg-id="hallmarkmovies" tvg-chno="281" channel-number="281" tvg-name="Hallmark Movies & More" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/hallmarkmovies.png" group-title="Movie",Hallmark Movies & More
-https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709
-#EXTINF:-1 tvg-id="sweetescapes" tvg-chno="282" channel-number="282" tvg-name="Sweet Escapes by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sweetescapes.png" group-title="Food",Sweet Escapes by WBTV
-https://dbrb49pjoymg4.cloudfront.net/10001/99951385/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951385&ads.xumo_streamId=99951385&ads.channelId=99951385&ads.channelName=WBDSweetEscapes&ads.caid=WBDSweetEscapes&ads.csid=xumo__WBDSweetEscapes_ssai&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=0&ads.xumo_contentId=4192&ads.xumo_contentName=WBDSweetEscapes&ads.xumo_providerId=4192&ads.xumo_providerName=WBDSweetEscapes&ads.xumo_channelName=WBDSweetEscapes&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="salemnews" tvg-chno="283" channel-number="283" tvg-name="Salem News Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/salemnews.png" group-title="News",Salem News Channel
-https://dbrb49pjoymg4.cloudfront.net/10001/99951283/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951283&ads.xumo_streamId=99951283&ads.channelId=99951283&ads.channelName=SalemNewsChannel&ads.caid=SalemNewsChannel&ads.csid=xumo__SalemNewsChannel_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=3997&ads.xumo_contentName=SalemNewsChannel&ads.xumo_providerId=3997&ads.xumo_providerName=SalemNewsChannel&ads.xumo_channelName=SalemNewsChannel&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="spectrumnews" tvg-chno="284" channel-number="284" tvg-name="Spectrum News+" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/spectrumnews.png" group-title="News",Spectrum News+
-https://dbrb49pjoymg4.cloudfront.net/10001/99951337/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951337&ads.xumo_streamId=99951337&ads.channelId=99951337&ads.channelName=SpectrumNewsPlus&ads.caid=SpectrumNewsPlus&ads.csid=xumo__SpectrumNewsPlus_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=4087&ads.xumo_contentName=SpectrumNewsPlus&ads.xumo_providerId=4087&ads.xumo_providerName=SpectrumNewsPlus&ads.xumo_channelName=SpectrumNewsPlus&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="magnoliaselects" tvg-chno="285" channel-number="285" tvg-name="Magnolia Selects" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/magnoliaselects.png" group-title="Movie",Magnolia Selects
-https://magnolia-xumo-us.amagi.tv/hls/amagi_hls_data_magnoliaA-cinelife-xumo/CDN/master.m3u8
-#EXTINF:-1 tvg-id="newkmovies" tvg-chno="286" channel-number="286" tvg-name="NEW Korean Movies & Series" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/newkmovies.png" group-title="Movie",NEW Korean Movies & Series
-https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709
-#EXTINF:-1 tvg-id="stashtv" tvg-chno="287" channel-number="287" tvg-name="Stash TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stashtv.png" group-title="Reality",Stash TV
-https://dbrb49pjoymg4.cloudfront.net/10001/99991300/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991300&ads.caid=Alice&ads._fw_coppa=0&ads.genre=Movie%2CMovies%2CFF%2CEntertainment%2CRomance%2CDocumentary%2CAction%2CGV%2CDrama%2CGD%2CDO&ads._fw_content_genre=Movie%2CMovies%2CFF%2CEntertainment%2CRomance%2CDocumentary%2CAction%2CGV%2CDrama%2CGD%2CDO&ads.xumo_contentId=2492&ads.xumo_contentName=Alice&ads.xumo_providerId=2492&ads.xumo_providerName=Alice&ads.channelId=99991300&ads.appName=xumo
-#EXTINF:-1 tvg-id="monsterjam" tvg-chno="288" channel-number="288" tvg-name="Monster Jam" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/monsterjam.png" group-title="Sports",Monster Jam
-https://dbrb49pjoymg4.cloudfront.net/10001/99951597/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951597&ads.xumo_streamId=99951597&ads.channelId=99951597&ads.channelName=SpaceMobMonsterJam&ads.caid=SpaceMobMonsterJam&ads.csid=xumo__SpaceMobMonsterJam_ssai&ads.genre=Entertainment%2CDocumentary%2CGV%2CDO&ads._fw_content_genre=Entertainment%2CDocumentary%2CGV%2CDO&ads._fw_coppa=0&ads.xumo_contentId=4539&ads.xumo_contentName=SpaceMobMonsterJam&ads.xumo_providerId=4539&ads.xumo_providerName=SpaceMobMonsterJam&ads.xumo_channelName=SpaceMobMonsterJam&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="torque" tvg-chno="289" channel-number="289" tvg-name="Torque by History" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/torque.png" group-title="Motorsports",Torque by History
-https://dbrb49pjoymg4.cloudfront.net/10001/99951551/hls/playlist.m3u8?ads.xumo_channelId=99951551&ads.xumo_streamId=99951551&ads.channelId=99951551&ads.channelName=AETorque_us&ads.xumo_channelName=AETorque&ads.caid=AETorque&ads.csid=xumo__AETorque_ssai&ads.genre=Reality-TV%2CIAB2%2CIAB9&ads._fw_content_genre=Reality-TV%2CIAB2%2CIAB9&ads._fw_coppa=0&ads.xumo_contentId=4451&ads.xumo_contentName=AETorque&ads.xumo_providerId=4451&ads.xumo_providerName=AETorque&ads.appName=XumoPlay
-#EXTINF:-1 tvg-id="speedvision" tvg-chno="290" channel-number="290" tvg-name="Speedvision" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/speedvision.png" group-title="Motorsports",Speedvision
-https://dbrb49pjoymg4.cloudfront.net/10001/99951268/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951268&ads.xumo_streamId=99951268&ads.channelId=99951268&ads.channelName=SPEEDVISION&ads.caid=SPEEDVISION&ads.csid=xumo__SPEEDVISION_ssai&ads.genre=Sports%2CSport%2CSE%2CSN&ads._fw_content_genre=Sports%2CSport%2CSE%2CSN&ads._fw_coppa=0&ads.xumo_contentId=3973&ads.xumo_contentName=SPEEDVISION&ads.xumo_providerId=3973&ads.xumo_providerName=SPEEDVISION&ads.xumo_channelName=SPEEDVISION&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="fifthgear" tvg-chno="291" channel-number="291" tvg-name="Fifth Gear" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fifthgear.png" group-title="Motorsports",Fifth Gear
-https://dbrb49pjoymg4.cloudfront.net/10001/99951207/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99951207&ads.caid=All3MediaFifthGear&ads._fw_coppa=0&ads.xumo_contentId=3867&ads.xumo_contentName=All3MediaFifthGear&ads.xumo_providerId=3867&ads.xumo_providerName=All3MediaFifthGear&ads.channelId=99951207&ads.appName=xumo
-#EXTINF:-1 tvg-id="goldentv" tvg-chno="292" channel-number="292" tvg-name="GoldenTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/goldentv.png" group-title="Comedy",GoldenTV
-https://dbrb49pjoymg4.cloudfront.net/10001/99951493/hls/GOLDENTV_SCTE.m3u8?includeAssetTags=true&ads.xumo_channelId=99951493&ads.xumo_streamId=99951493&ads.channelId=99951493&ads.channelName=TripleBGoldenTV&ads.caid=TripleBGoldenTV&ads.csid=xumo__TripleBGoldenTV_ssai&ads.genre=ArtsEntertainment%2CTelevision%2CMulticultural&ads._fw_content_genre=ArtsEntertainment%2CTelevision%2CMulticultural&ads._fw_coppa=0&ads.xumo_contentId=4338&ads.xumo_contentName=TripleBGoldenTV&ads.xumo_providerId=4338&ads.xumo_providerName=TripleBGoldenTV&ads.xumo_channelName=TripleBGoldenTV&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="bizaar" tvg-chno="293" channel-number="293" tvg-name="Bizaar" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bizaar.png" group-title="Paranormal & Mysteries",Bizaar
-https://d3s08lnvd4zcd7.cloudfront.net/webvtt/v1/18584c3f3a2a4df8/88886061/master.m3u8
-#EXTINF:-1 tvg-id="apollo" tvg-chno="294" channel-number="294" tvg-name="It's Showtime at the Apollo" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/apollo.png" group-title="Music",It's Showtime at the Apollo
-https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991349
-#EXTINF:-1 tvg-id="loveisland" tvg-chno="295" channel-number="295" tvg-name="World of Love Island" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/loveisland.png" group-title="Reality",World of Love Island
-https://dbrb49pjoymg4.cloudfront.net/10001/99951508/hls/playlist.m3u8?ads.xumo_channelId=99951508&ads.xumo_streamId=99951508&ads.channelId=99951508&ads.channelName=ITVWorldofLoveIsland_us&ads.caid=ITVWorldofLoveIsland&ads._fw_coppa=0&ads.xumo_contentId=4374&ads.xumo_contentName=ITVWorldofLoveIsland&ads.xumo_providerId=4374&ads.xumo_providerName=ITVWorldofLoveIsland&ads.appName=XumoPlay
-#EXTINF:-1 tvg-id="highwaythruhell" tvg-chno="296" channel-number="296" tvg-name="Highway Thru Hell" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/highwaythruhell.png" group-title="Reality",Highway Thru Hell
-https://dbrb49pjoymg4.cloudfront.net/10001/99951509/hls/master.m3u8?ads.xumo_channelId=99951509&ads.xumo_streamId=99951509&ads.channelId=99951509&ads.channelName=BanijayHighwayThruHell_us&ads.caid=BanijayHighwayThruHell&ads._fw_coppa=0&ads.xumo_contentId=4375&ads.xumo_contentName=BanijayHighwayThruHell&ads.xumo_providerId=4375&ads.xumo_providerName=BanijayHighwayThruHell&ads.appName=XumoPlay
-#EXTINF:-1 tvg-id="truehistory" tvg-chno="297" channel-number="297" tvg-name="True History" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/truehistory.png" group-title="History",True History
-https://dbrb49pjoymg4.cloudfront.net/10001/99991650/hls/playlist.m3u8?ads.xumo_channelId=99991650&ads.caid=TrueHistory&ads._fw_coppa=0&ads.xumo_contentId=2773&ads.xumo_contentName=TrueHistory&ads.xumo_providerId=2773&ads.xumo_providerName=TrueHistory&ads.channelId=99991650&ads.appName=xumo
-#EXTINF:-1 tvg-id="cosmicfrontiers" tvg-chno="298" channel-number="298" tvg-name="Cosmic Frontiers" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cosmicfrontiers.png" group-title="Science & Space",Cosmic Frontiers
-https://dbrb49pjoymg4.cloudfront.net/10001/99951345/hls/8-9-4433.m3u8?includeAssetTags=true&ads.xumo_channelId=99951345&ads.xumo_streamId=99951345&ads.channelId=99951345&ads.channelName=AlliantContentSpaceScienceNow&ads.caid=AlliantContentSpaceScienceNow&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=0&ads.xumo_contentId=4092&ads.xumo_contentName=AlliantContentSpaceScienceNow&ads.xumo_providerId=4092&ads.xumo_providerName=AlliantContentSpaceScienceNow&ads.xumo_channelName=AlliantContentSpaceScienceNow&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="teletubbies" tvg-chno="299" channel-number="299" tvg-name="Teletubbies" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/teletubbies.png" group-title="Kids",Teletubbies
-https://dv8lsrd8fecw9.cloudfront.net/master.m3u8
-#EXTINF:-1 tvg-id="sensicaljr" tvg-chno="300" channel-number="300" tvg-name="Sensical Jr." tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sensicaljr.png" group-title="Kids",Sensical Jr.
-https://dbrb49pjoymg4.cloudfront.net/10001/99951280/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951280&ads.xumo_streamId=99951280&ads.channelId=99951280&ads.channelName=CommonSenseNetworksSensicalJr&ads.caid=CommonSenseNetworksSensicalJr&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=1&ads.xumo_contentId=3979&ads.xumo_contentName=CommonSenseNetworksSensicalJr&ads.xumo_providerId=3979&ads.xumo_providerName=CommonSenseNetworksSensicalJr&ads.xumo_channelName=CommonSenseNetworksSensicalJr&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="powerrangers" tvg-chno="301" channel-number="301" tvg-name="Power Rangers" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/powerrangers.png" group-title="Kids",Power Rangers
-https://dbrb49pjoymg4.cloudfront.net/10001/99951441/hls/8-9-6768.m3u8?includeAssetTags=true&ads.xumo_channelId=99951441&ads.xumo_streamId=99951441&ads.channelId=99951441&ads.channelName=HasbroPowerRangers&ads.caid=HasbroPowerRangers&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=1&ads.xumo_contentId=4258&ads.xumo_contentName=HasbroPowerRangers&ads.xumo_providerId=4258&ads.xumo_providerName=HasbroPowerRangers&ads.xumo_channelName=HasbroPowerRangers&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="sesamestreet" tvg-chno="302" channel-number="302" tvg-name="Sesame Street" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sesamestreet.png" group-title="Kids",Sesame Street
-https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951595&ads.xumo_streamId=99951595&ads.channelId=99951595&ads.caid=CricketMediaSesameStreet&ads._fw_coppa=1&ads.xumo_contentId=4536&ads.xumo_contentName=CricketMediaSesameStreet&ads.xumo_providerId=4536&ads.xumo_providerName=CricketMediaSesameStreet&ads.channelName=CricketMediaSesameStreet&ads.appName=xumo
-#EXTINF:-1 tvg-id="radionpr" tvg-chno="700" channel-number="700" tvg-name="NPR News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionpr.png" group-title="Radio",NPR News
-https://npr-ice.streamguys1.com/live.mp3
-#EXTINF:-1 tvg-id="radiobbcws" tvg-chno="701" channel-number="701" tvg-name="BBC World Service" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiobbcws.png" group-title="Radio",BBC World Service
-https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_world_service.m3u8
-#EXTINF:-1 tvg-id="radiocspan" tvg-chno="702" channel-number="702" tvg-name="C-SPAN Radio 90.1 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiocspan.png" group-title="Radio",C-SPAN Radio 90.1 FM
-https://playerservices.streamtheworld.com/api/livestream-redirect/CSPANRADIOAAC.aac
-#EXTINF:-1 tvg-id="radiownyc" tvg-chno="703" channel-number="703" tvg-name="WNYC 93.9 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiownyc.png" group-title="Radio",WNYC 93.9 FM
-https://fm939.wnyc.org/wnycfm
-#EXTINF:-1 tvg-id="radiokqed" tvg-chno="704" channel-number="704" tvg-name="KQED 88.5 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokqed.png" group-title="Radio",KQED 88.5 FM
-https://streams.kqed.org/kqedradio
-#EXTINF:-1 tvg-id="radiowbez" tvg-chno="705" channel-number="705" tvg-name="WBEZ 91.5 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowbez.png" group-title="Radio",WBEZ 91.5 FM
-https://stream.wbez.org/wbez128.mp3
-#EXTINF:-1 tvg-id="radiokexp" tvg-chno="706" channel-number="706" tvg-name="KEXP 90.3 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokexp.png" group-title="Radio",KEXP 90.3 FM
-https://kexp-mp3-128.streamguys1.com/kexp128.mp3
-#EXTINF:-1 tvg-id="radiokcrw" tvg-chno="707" channel-number="707" tvg-name="KCRW 89.9 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokcrw.png" group-title="Radio",KCRW 89.9 FM
-https://streams.kcrw.com/kcrw_mp3
-#EXTINF:-1 tvg-id="radiokcrwe24" tvg-chno="708" channel-number="708" tvg-name="KCRW Eclectic24" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokcrwe24.png" group-title="Radio",KCRW Eclectic24
-https://streams.kcrw.com/e24_mp3
-#EXTINF:-1 tvg-id="radiokutx" tvg-chno="709" channel-number="709" tvg-name="KUTX 98.9 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiokutx.png" group-title="Radio",KUTX 98.9 FM
-https://streams.kut.org/4428_192.mp3
-#EXTINF:-1 tvg-id="radiowxpn" tvg-chno="710" channel-number="710" tvg-name="WXPN 88.5 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowxpn.png" group-title="Radio",WXPN 88.5 FM
-https://wxpnhi.xpn.org/xpnhi
-#EXTINF:-1 tvg-id="radiowfmu" tvg-chno="711" channel-number="711" tvg-name="WFMU 91.1 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowfmu.png" group-title="Radio",WFMU 91.1 FM
-https://stream0.wfmu.org/freeform-128k
-#EXTINF:-1 tvg-id="radiowwoz" tvg-chno="712" channel-number="712" tvg-name="WWOZ 90.7 FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowwoz.png" group-title="Radio",WWOZ 90.7 FM
-https://wwoz-sc.streamguys1.com/wwoz-hi.mp3
-#EXTINF:-1 tvg-id="radiopower181" tvg-chno="713" channel-number="713" tvg-name="Power 181 Top 40" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiopower181.png" group-title="Radio",Power 181 Top 40
-https://listen.181fm.com/181-power_128k.mp3
-#EXTINF:-1 tvg-id="radiohot108" tvg-chno="714" channel-number="714" tvg-name="Hot 108 Jamz" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiohot108.png" group-title="Radio",Hot 108 Jamz
-https://live.powerhitz.com/hot108
-#EXTINF:-1 tvg-id="radiobeat181" tvg-chno="715" channel-number="715" tvg-name="The Beat Hip-Hop & R&B" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiobeat181.png" group-title="Radio",The Beat Hip-Hop & R&B
-https://listen.181fm.com/181-beat_128k.mp3
-#EXTINF:-1 tvg-id="radioeagle" tvg-chno="716" channel-number="716" tvg-name="The Eagle Classic Rock" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radioeagle.png" group-title="Radio",The Eagle Classic Rock
-https://listen.181fm.com/181-eagle_128k.mp3
-#EXTINF:-1 tvg-id="radio80s" tvg-chno="717" channel-number="717" tvg-name="Awesome 80's Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radio80s.png" group-title="Radio",Awesome 80's Radio
-https://listen.181fm.com/181-awesome80s_128k.mp3
-#EXTINF:-1 tvg-id="radio90salt" tvg-chno="718" channel-number="718" tvg-name="90's Alternative Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radio90salt.png" group-title="Radio",90's Alternative Radio
-https://listen.181fm.com/181-90salt_128k.mp3
-#EXTINF:-1 tvg-id="radiocountry" tvg-chno="719" channel-number="719" tvg-name="Kickin' Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiocountry.png" group-title="Radio",Kickin' Country
-https://listen.181fm.com/181-kickincountry_128k.mp3
-#EXTINF:-1 tvg-id="radioclassiccountry" tvg-chno="720" channel-number="720" tvg-name="Highway 181 Classic Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radioclassiccountry.png" group-title="Radio",Highway 181 Classic Country
-https://listen.181fm.com/181-highway_128k.mp3
-#EXTINF:-1 tvg-id="radiocomedy" tvg-chno="721" channel-number="721" tvg-name="Comedy Club Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiocomedy.png" group-title="Radio",Comedy Club Radio
-https://listen.181fm.com/181-comedy_128k.mp3
-#EXTINF:-1 tvg-id="radiorpmain" tvg-chno="722" channel-number="722" tvg-name="Radio Paradise Main Mix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiorpmain.png" group-title="Radio",Radio Paradise Main Mix
-https://stream.radioparadise.com/aac-128
-#EXTINF:-1 tvg-id="radiorpmellow" tvg-chno="723" channel-number="723" tvg-name="Radio Paradise Mellow Mix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiorpmellow.png" group-title="Radio",Radio Paradise Mellow Mix
-https://stream.radioparadise.com/mellow-128
-#EXTINF:-1 tvg-id="radionightride" tvg-chno="726" channel-number="726" tvg-name="Nightride FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionightride.png" group-title="Radio",Nightride FM
-https://stream.nightride.fm/nightride.mp3
-#EXTINF:-1 tvg-id="radionts1" tvg-chno="727" channel-number="727" tvg-name="NTS Radio 1" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionts1.png" group-title="Radio",NTS Radio 1
-https://stream-relay-geo.ntslive.net/stream
-#EXTINF:-1 tvg-id="radiowbgo" tvg-chno="728" channel-number="728" tvg-name="WBGO 88.3 FM Jazz" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowbgo.png" group-title="Radio",WBGO 88.3 FM Jazz
-https://ais-sa8.cdnstream1.com/3629_128.mp3
-#EXTINF:-1 tvg-id="radiowqxr" tvg-chno="729" channel-number="729" tvg-name="WQXR 105.9 FM Classical" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowqxr.png" group-title="Radio",WQXR 105.9 FM Classical
-https://stream.wqxr.org/wqxr
-#EXTINF:-1 tvg-id="radiochillsynth" tvg-chno="724" channel-number="724" tvg-name="Chillsynth FM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiochillsynth.png" group-title="Radio",Chillsynth FM
-https://stream.nightride.fm/chillsynth.mp3
-#EXTINF:-1 tvg-id="radiofip" tvg-chno="725" channel-number="725" tvg-name="FIP Radio France" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiofip.png" group-title="Radio",FIP Radio France
-https://icecast.radiofrance.fr/fip-midfi.mp3
-#EXTINF:-1 tvg-id="radiowzpl" tvg-chno="730" channel-number="730" tvg-name="99.5 WZPL" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowzpl.png" group-title="Radio",99.5 WZPL
-https://playerservices.streamtheworld.com/api/livestream-redirect/WZPLFMAAC.aac
-#EXTINF:-1 tvg-id="radiowjjk" tvg-chno="731" channel-number="731" tvg-name="104.5 WJJK" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowjjk.png" group-title="Radio",104.5 WJJK
-https://playerservices.streamtheworld.com/api/livestream-redirect/WJJKFMAAC.aac

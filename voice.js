@@ -154,6 +154,29 @@
         return true;
       }
     }
+    if (/^(open|show)?\s*gaming(\s*hub|\s*drawer)?$/.test(q)) {
+      if (W.CablePlus && W.CablePlus.openGaming) { W.CablePlus.openGaming(); return true; }
+    }
+    if (/sleep\s*timer|bedtime/.test(q)) {
+      if (W.CablePlus) {
+        if (/off|cancel|stop|disable/.test(q)) { W.CablePlus.clearSleep(false); return true; }
+        var sm = q.match(/(\d{1,3})\s*(min|minute|minutes)?/);
+        if (sm) { W.CablePlus.setSleep(parseInt(sm[1], 10)); return true; }
+        W.CablePlus.openSleep();
+        return true;
+      }
+    }
+    if (/sync\s*(device|devices|profile|settings)|profile\s*sync|cloud\s*sync/.test(q)) {
+      if (W.CableSync && W.CableSync.open) { W.CableSync.open(); return true; }
+    }
+    if (/zoom|fill\s*screen|fit\s*screen|edge\s*to\s*edge/.test(q)) {
+      if (W.CablePlus) {
+        if (/fit|normal|original|reset/.test(q)) W.CablePlus.setZoom(false);
+        else if (/fill|crop|stretch|edge/.test(q)) W.CablePlus.setZoom(true);
+        else W.CablePlus.toggleZoom();
+        return true;
+      }
+    }
     if (/geforce|nvidia|rtx cloud|marvel rivals|cyberpunk 2077/.test(q)) {
       var gf = findBestChannel("geforce now");
       if (gf) { if (C.goLive) C.goLive(); C.tune(gf.idx); toast("Opening NVIDIA GeForce NOW Hub (Ch. 602)"); return true; }
@@ -216,6 +239,7 @@
 
     // 4. Category open commands
     var catMap = [
+      [/^(open|show|browse)\s+gaming\s+guide$/, "gaming", "Gaming"],
       [/^(open|show|browse)\s+radio$/, "radio", "Radio"],
       [/^(open|show|browse)\s+sports$/, "sports", "Sports"],
       [/^(open|show|browse)\s+news$/, "news", "News"],

@@ -1,0 +1,30 @@
+name: Weekly Stream Health Check
+
+on:
+  schedule:
+    - cron: "0 9 * * 0" # Sundays at 09:00 UTC
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Probe all HLS TV & Radio streams
+        run: |
+          python3 scripts/check_streams.py --workers 24 --timeout 10 --markdown stream_health.md
+          cat stream_health.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Stream Health Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: stream-health-report
+          path: stream_health.md
+          retention-days: 30
