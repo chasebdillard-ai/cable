@@ -485,154 +485,6 @@ https://amg00735-amg00735c45-samsung-in-11524.playouts.now.amagi.tv/ts-ap-s1-n1/
 https://wurljansonmedia.global.transmit.live/hls/69029561e0b3f0f215eef867/playlist.m3u8?wurl_channel=1379&wurl_name=KidsTV&coppa=1&uid=&rdid=&ifatype=&dnt=&donotsell=&isgdpr=&gdpr=&country=&pr=&appstoreurl=&bundleid=&appname=&appversion=&dt=&make=&model=&targetad=&fck=&viewsize=&nonce=
 #EXTINF:-1 tvg-id="mariobros" tvg-chno="307" channel-number="307" tvg-name="Super Mario Bros." tvg-logo="https://chasebdillard-ai.github.io/cable/logos/mariobros.png" group-title="Kids",Super Mario Bros.
 https://aka-live1050.delivery.roku.com/4c394a43-2ae4-493b-acce-7dd7700495ef/t2-origin/out/v1/live.m3u8
-#EXTINF:-1 tvg-id="stingrayhitlist" tvg-chno="800" channel-number="800" tvg-name="Stingray Hit List" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhitlist.png" group-title="Music",Stingray Hit List
-https://lotus.stingray.com/manifest/ose-107ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayhotcountry" tvg-chno="801" channel-number="801" tvg-name="Stingray Hot Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhotcountry.png" group-title="Music",Stingray Hot Country
-https://lotus.stingray.com/manifest/ose-108ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayclassicrock" tvg-chno="802" channel-number="802" tvg-name="Stingray Classic Rock" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayclassicrock.png" group-title="Music",Stingray Classic Rock
-https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayrockalternative" tvg-chno="803" channel-number="803" tvg-name="Stingray Rock Alternative" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayrockalternative.png" group-title="Music",Stingray Rock Alternative
-https://lotus.stingray.com/manifest/ose-102ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraypopadult" tvg-chno="804" channel-number="804" tvg-name="Stingray Pop Adult" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraypopadult.png" group-title="Music",Stingray Pop Adult
-https://lotus.stingray.com/manifest/ose-104ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraysoulstorm" tvg-chno="805" channel-number="805" tvg-name="Stingray Soul Storm" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysoulstorm.png" group-title="Music",Stingray Soul Storm
-https://lotus.stingray.com/manifest/ose-134ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayeverything80s" tvg-chno="806" channel-number="806" tvg-name="Stingray Everything '80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayeverything80s.png" group-title="Music",Stingray Everything '80s
-https://lotus.stingray.com/manifest/ose-128ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayflashback70s" tvg-chno="807" channel-number="807" tvg-name="Stingray Flashback 70s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayflashback70s.png" group-title="Music",Stingray Flashback 70s
-https://lotus.stingray.com/manifest/ose-115ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraynothinbut90s" tvg-chno="808" channel-number="808" tvg-name="Stingray Nothin' But 90s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraynothinbut90s.png" group-title="Music",Stingray Nothin' But 90s
-https://lotus.stingray.com/manifest/ose-142ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayjukeboxoldies" tvg-chno="809" channel-number="809" tvg-name="Stingray Jukebox Oldies" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayjukeboxoldies.png" group-title="Music",Stingray Jukebox Oldies
-https://lotus.stingray.com/manifest/ose-021ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayeasylistening" tvg-chno="810" channel-number="810" tvg-name="Stingray Easy Listening" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayeasylistening.png" group-title="Music",Stingray Easy Listening
-https://lotus.stingray.com/manifest/ose-137ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraysmoothjazz" tvg-chno="811" channel-number="811" tvg-name="Stingray Smooth Jazz" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysmoothjazz.png" group-title="Music",Stingray Smooth Jazz
-https://lotus.stingray.com/manifest/ose-140ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraythespa" tvg-chno="812" channel-number="812" tvg-name="Stingray The Spa" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraythespa.png" group-title="Music",Stingray The Spa
-https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayholidayhits" tvg-chno="813" channel-number="813" tvg-name="Stingray Holiday Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayholidayhits.png" group-title="Music",Stingray Holiday Hits
-https://lotus.stingray.com/manifest/ose-155ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraytodayskpop" tvg-chno="814" channel-number="814" tvg-name="Stingray Today's K-Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraytodayskpop.png" group-title="Music",Stingray Today's K-Pop
-https://lotus.stingray.com/manifest/ose-317ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraytodayslatinpop" tvg-chno="815" channel-number="815" tvg-name="Stingray Today's Latin Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraytodayslatinpop.png" group-title="Music",Stingray Today's Latin Pop
-https://lotus.stingray.com/manifest/ose-190ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayromancelatino" tvg-chno="816" channel-number="816" tvg-name="Stingray Romance Latino" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayromancelatino.png" group-title="Music",Stingray Romance Latino
-https://lotus.stingray.com/manifest/ose-202ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraygreatesthits" tvg-chno="817" channel-number="817" tvg-name="Stingray Greatest Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraygreatesthits.png" group-title="Music",Stingray Greatest Hits
-https://lotus.stingray.com/manifest/ose-455ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayhiphop" tvg-chno="818" channel-number="818" tvg-name="Stingray Hip Hop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhiphop.png" group-title="Music",Stingray Hip Hop
-https://lotus.stingray.com/manifest/ose-133ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraycountrygreats" tvg-chno="819" channel-number="819" tvg-name="Stingray Country Greats" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraycountrygreats.png" group-title="Music",Stingray Country Greats
-https://lotus.stingray.com/manifest/ose-109ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraysofthits" tvg-chno="820" channel-number="820" tvg-name="Stingray Soft Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysofthits.png" group-title="Music",Stingray Soft Hits
-https://lotus.stingray.com/manifest/ose-237ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayeurohits" tvg-chno="821" channel-number="821" tvg-name="Stingray Euro Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayeurohits.png" group-title="Music",Stingray Euro Hits
-https://lotus.stingray.com/manifest/ose-214ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingray2000s" tvg-chno="822" channel-number="822" tvg-name="Stingray 2000s (Y2K)" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingray2000s.png" group-title="Music",Stingray 2000s (Y2K)
-https://lotus.stingray.com/manifest/ose-232ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraytiktokradio" tvg-chno="823" channel-number="823" tvg-name="TikTok Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraytiktokradio.png" group-title="Music",TikTok Radio
-https://lotus.stingray.com/manifest/ose-185ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayqelloconcerts" tvg-chno="824" channel-number="824" tvg-name="Qello Concerts by Stingray" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayqelloconcerts.png" group-title="Music",Qello Concerts by Stingray
-https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraydjazz" tvg-chno="825" channel-number="825" tvg-name="Stingray DJAZZ" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraydjazz.png" group-title="Music",Stingray DJAZZ
-https://lotus.stingray.com/manifest/djazz-djaads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayclassica" tvg-chno="826" channel-number="826" tvg-name="Stingray Classica" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayclassica.png" group-title="Music",Stingray Classica
-https://lotus.stingray.com/manifest/classica-cla008-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraykaraoke" tvg-chno="827" channel-number="827" tvg-name="Stingray Karaoke" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraykaraoke.png" group-title="Music",Stingray Karaoke
-https://lotus.stingray.com/manifest/karaoke-kar000-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraynaturescape" tvg-chno="828" channel-number="828" tvg-name="Stingray Naturescape" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraynaturescape.png" group-title="Nature",Stingray Naturescape
-https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayzenlife" tvg-chno="829" channel-number="829" tvg-name="ZenLIFE by Stingray" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayzenlife.png" group-title="Nature",ZenLIFE by Stingray
-https://lotus.stingray.com/manifest/zenlife-zen001-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraymoviemusic" tvg-chno="830" channel-number="830" tvg-name="Movie Music by Stingray" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraymoviemusic.png" group-title="Music",Movie Music by Stingray
-https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraystargaze" tvg-chno="831" channel-number="831" tvg-name="Stingray Stargaze" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraystargaze.png" group-title="Nature",Stingray Stargaze
-https://lotus.stingray.com/manifest/stargaze-star001-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayfreeriding" tvg-chno="832" channel-number="832" tvg-name="Stingray Free Riding" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfreeriding.png" group-title="Entertainment",Stingray Free Riding
-https://lotus.stingray.com/manifest/freeriding-free001-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayhooked" tvg-chno="833" channel-number="833" tvg-name="Stingray Hooked" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhooked.png" group-title="Nature",Stingray Hooked
-https://lotus.stingray.com/manifest/hooked-hook001-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayloupeart" tvg-chno="834" channel-number="834" tvg-name="Loupe Art" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayloupeart.png" group-title="Nature",Loupe Art
-https://lotus.stingray.com/manifest/loupe-loupe001-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayultimatetrivia" tvg-chno="835" channel-number="835" tvg-name="Ultimate Trivia by Stingray" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayultimatetrivia.png" group-title="Entertainment",Ultimate Trivia by Stingray
-https://lotus.stingray.com/manifest/trivia-tri001-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraycozycafe" tvg-chno="836" channel-number="836" tvg-name="Stingray Cozy Café" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraycozycafe.png" group-title="Nature",Stingray Cozy Café
-https://lotus.stingray.com/manifest/cozycafe-cafe001-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayearthday365" tvg-chno="837" channel-number="837" tvg-name="EarthDay 365" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayearthday365.png" group-title="Nature",EarthDay 365
-https://lotus.stingray.com/manifest/earthday-earth001-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayrememberthe80s" tvg-chno="838" channel-number="838" tvg-name="Stingray Remember the 80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayrememberthe80s.png" group-title="Music",Stingray Remember the 80s
-https://d39g1vxj2ef6in.cloudfront.net/v1/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/68cc5f97-cf6c-4ff7-9125-f56f272dbcb6/1.m3u8
-#EXTINF:-1 tvg-id="stingraygreatestholidayhits" tvg-chno="839" channel-number="839" tvg-name="Stingray Greatest Holiday Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraygreatestholidayhits.png" group-title="Music",Stingray Greatest Holiday Hits
-https://d39g1vxj2ef6in.cloudfront.net/v1/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/54947915-6504-4548-aaef-eabd451f8607/1.m3u8
-#EXTINF:-1 tvg-id="stingrayholidayscapes" tvg-chno="840" channel-number="840" tvg-name="Stingray Holidayscapes" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayholidayscapes.png" group-title="Nature",Stingray Holidayscapes
-https://d10cyxntpn0bwm.cloudfront.net/master.m3u8
-#EXTINF:-1 tvg-id="stingraychristianhits" tvg-chno="841" channel-number="841" tvg-name="Stingray Christian Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraychristianhits.png" group-title="Music",Stingray Christian Hits
-https://lotus.stingray.com/manifest/ose-144ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraypopularclassical" tvg-chno="842" channel-number="842" tvg-name="Stingray Popular Classical" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraypopularclassical.png" group-title="Music",Stingray Popular Classical
-https://lotus.stingray.com/manifest/ose-124ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraytodaysglobalhits" tvg-chno="843" channel-number="843" tvg-name="Stingray Today's Global Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraytodaysglobalhits.png" group-title="Music",Stingray Today's Global Hits
-https://lotus.stingray.com/manifest/ose-352ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayreggaeton" tvg-chno="844" channel-number="844" tvg-name="Stingray Reggaeton" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayreggaeton.png" group-title="Music",Stingray Reggaeton
-https://lotus.stingray.com/manifest/ose-176ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayrockenespanol" tvg-chno="845" channel-number="845" tvg-name="Stingray Rock en Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayrockenespanol.png" group-title="Music",Stingray Rock en Español
-https://lotus.stingray.com/manifest/ose-201ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraypopmexicano80s" tvg-chno="846" channel-number="846" tvg-name="Stingray Pop Mexicano 80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraypopmexicano80s.png" group-title="Music",Stingray Pop Mexicano 80s
-https://lotus.stingray.com/manifest/ose-218ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayexitosregionalmexicanos" tvg-chno="847" channel-number="847" tvg-name="Stingray Éxitos Regional Mexicanos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayexitosregionalmexicanos.png" group-title="Music",Stingray Éxitos Regional Mexicanos
-https://lotus.stingray.com/manifest/ose-226ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayepocadoradadelcinemexicano" tvg-chno="848" channel-number="848" tvg-name="Stingray Época Dorada del Cine Mexicano" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayepocadoradadelcinemexicano.png" group-title="Music",Stingray Época Dorada del Cine Mexicano
-https://lotus.stingray.com/manifest/ose-219ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraympb" tvg-chno="849" channel-number="849" tvg-name="Stingray MPB" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraympb.png" group-title="Music",Stingray MPB
-https://lotus.stingray.com/manifest/ose-204ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayhitsbrasileiros" tvg-chno="850" channel-number="850" tvg-name="Stingray Hits Brasileiros" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhitsbrasileiros.png" group-title="Music",Stingray Hits Brasileiros
-https://lotus.stingray.com/manifest/ose-212ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayitalodisco" tvg-chno="851" channel-number="851" tvg-name="Stingray Italo Disco" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayitalodisco.png" group-title="Music",Stingray Italo Disco
-https://lotus.stingray.com/manifest/ose-311ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraythaipop" tvg-chno="852" channel-number="852" tvg-name="Stingray Thai Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraythaipop.png" group-title="Music",Stingray Thai Pop
-https://lotus.stingray.com/manifest/ose-314ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayfadoclassics" tvg-chno="853" channel-number="853" tvg-name="Stingray Fado Classics" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfadoclassics.png" group-title="Music",Stingray Fado Classics
-https://lotus.stingray.com/manifest/ose-346ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraysocceranthems" tvg-chno="854" channel-number="854" tvg-name="Stingray Soccer Anthems" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysocceranthems.png" group-title="Music",Stingray Soccer Anthems
-https://lotus.stingray.com/manifest/ose-347ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayarabicclassics" tvg-chno="855" channel-number="855" tvg-name="Stingray Arabic Classics" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayarabicclassics.png" group-title="Music",Stingray Arabic Classics
-https://lotus.stingray.com/manifest/ose-948ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraypeacefulpiano" tvg-chno="856" channel-number="856" tvg-name="Stingray Peaceful Piano" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraypeacefulpiano.png" group-title="Music",Stingray Peaceful Piano
-https://lotus.stingray.com/manifest/ose-807ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraymusicforfocus" tvg-chno="857" channel-number="857" tvg-name="Stingray Music for Focus" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraymusicforfocus.png" group-title="Music",Stingray Music for Focus
-https://lotus.stingray.com/manifest/ose-814ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraygreennoise" tvg-chno="858" channel-number="858" tvg-name="Stingray Green Noise" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraygreennoise.png" group-title="Music",Stingray Green Noise
-https://lotus.stingray.com/manifest/ose-815ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayfrancocountry" tvg-chno="859" channel-number="859" tvg-name="Stingray Franco Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfrancocountry.png" group-title="Music",Stingray Franco Country
-https://lotus.stingray.com/manifest/ose-010ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraysouvenirs" tvg-chno="860" channel-number="860" tvg-name="Stingray Souvenirs" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysouvenirs.png" group-title="Music",Stingray Souvenirs
-https://lotus.stingray.com/manifest/ose-012ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayfrancopop" tvg-chno="861" channel-number="861" tvg-name="Stingray Franco Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfrancopop.png" group-title="Music",Stingray Franco Pop
-https://lotus.stingray.com/manifest/ose-013ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraynostalgie" tvg-chno="862" channel-number="862" tvg-name="Stingray Nostalgie" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraynostalgie.png" group-title="Music",Stingray Nostalgie
-https://lotus.stingray.com/manifest/ose-014ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingrayfrancoretro" tvg-chno="863" channel-number="863" tvg-name="Stingray Franco Rétro" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfrancoretro.png" group-title="Music",Stingray Franco Rétro
-https://lotus.stingray.com/manifest/ose-043ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="stingraylepalmares" tvg-chno="864" channel-number="864" tvg-name="Stingray Le Palmarès" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraylepalmares.png" group-title="Music",Stingray Le Palmarès
-https://lotus.stingray.com/manifest/ose-060ads-montreal/samsungtvplus/master.m3u8
-#EXTINF:-1 tvg-id="vevopop" tvg-chno="900" channel-number="900" tvg-name="Vevo Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevopop.png" group-title="Music",Vevo Pop
-https://amg00056-amg00056c6-rakuten-uk-3235.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="vevohiphop" tvg-chno="901" channel-number="901" tvg-name="Vevo Hip Hop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevohiphop.png" group-title="Music",Vevo Hip Hop
-https://amg00056-vevotv-vevohiphop-vizious-ajd39.amagi.tv/playlist/amg00056-vevotv-vevohiphop-vizious/playlist.m3u8
-#EXTINF:-1 tvg-id="vevorb" tvg-chno="902" channel-number="902" tvg-name="Vevo R&B" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevorb.png" group-title="Music",Vevo R&B
-https://amg00056-vevotv-vevornb-vizious-emf6z.amagi.tv/playlist/amg00056-vevotv-vevornb-vizious/playlist.m3u8
-#EXTINF:-1 tvg-id="vevo2k" tvg-chno="903" channel-number="903" tvg-name="Vevo 2K" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo2k.png" group-title="Music",Vevo 2K
-https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-72rwzaeheuc1a.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBB4400015F5
-#EXTINF:-1 tvg-id="vevo90s" tvg-chno="904" channel-number="904" tvg-name="Vevo '90s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo90s.png" group-title="Music",Vevo '90s
-https://amg00056-vevotv-vevo90s-vizious-j79s1.amagi.tv/playlist/amg00056-vevotv-vevo90s-vizious/playlist.m3u8
-#EXTINF:-1 tvg-id="vevo80s" tvg-chno="905" channel-number="905" tvg-name="Vevo '80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo80s.png" group-title="Music",Vevo '80s
-https://amg00056-vevotv-vevo80s-vizious-qj27c.amagi.tv/playlist/amg00056-vevotv-vevo80s-vizious/playlist.m3u8
-#EXTINF:-1 tvg-id="vevo70s" tvg-chno="906" channel-number="906" tvg-name="Vevo '70s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo70s.png" group-title="Music",Vevo '70s
-https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-5aw91v530z88f.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBD300011KQ
-#EXTINF:-1 tvg-id="vevoretrorock" tvg-chno="907" channel-number="907" tvg-name="Vevo Retro Rock" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevoretrorock.png" group-title="Music",Vevo Retro Rock
-https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-92vk0q0k7khp6.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBD3000145P
-#EXTINF:-1 tvg-id="vevolatino" tvg-chno="908" channel-number="908" tvg-name="Vevo Latino" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevolatino.png" group-title="Music",Vevo Latino
-https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="wttg" tvg-chno="1000" channel-number="1000" tvg-name="FOX LOCAL DC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wttg.png" group-title="News",FOX LOCAL DC
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wttg-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="ksaz" tvg-chno="1001" channel-number="1001" tvg-name="FOX 10 Phoenix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ksaz.png" group-title="News",FOX 10 Phoenix
@@ -813,3 +665,151 @@ https://stream.wqxr.org/wqxr
 https://playerservices.streamtheworld.com/api/livestream-redirect/WZPLFMAAC.aac
 #EXTINF:-1 tvg-id="radiowjjk" tvg-chno="2031" channel-number="2031" tvg-name="104.5 WJJK" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiowjjk.png" group-title="Radio",104.5 WJJK
 https://playerservices.streamtheworld.com/api/livestream-redirect/WJJKFMAAC.aac
+#EXTINF:-1 tvg-id="stingrayhitlist" tvg-chno="3000" channel-number="3000" tvg-name="Stingray Hit List" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhitlist.png" group-title="Music",Stingray Hit List
+https://lotus.stingray.com/manifest/ose-107ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayhotcountry" tvg-chno="3001" channel-number="3001" tvg-name="Stingray Hot Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhotcountry.png" group-title="Music",Stingray Hot Country
+https://lotus.stingray.com/manifest/ose-108ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayclassicrock" tvg-chno="3002" channel-number="3002" tvg-name="Stingray Classic Rock" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayclassicrock.png" group-title="Music",Stingray Classic Rock
+https://lotus.stingray.com/manifest/ose-101ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayrockalternative" tvg-chno="3003" channel-number="3003" tvg-name="Stingray Rock Alternative" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayrockalternative.png" group-title="Music",Stingray Rock Alternative
+https://lotus.stingray.com/manifest/ose-102ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraypopadult" tvg-chno="3004" channel-number="3004" tvg-name="Stingray Pop Adult" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraypopadult.png" group-title="Music",Stingray Pop Adult
+https://lotus.stingray.com/manifest/ose-104ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraysoulstorm" tvg-chno="3005" channel-number="3005" tvg-name="Stingray Soul Storm" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysoulstorm.png" group-title="Music",Stingray Soul Storm
+https://lotus.stingray.com/manifest/ose-134ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayeverything80s" tvg-chno="3006" channel-number="3006" tvg-name="Stingray Everything '80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayeverything80s.png" group-title="Music",Stingray Everything '80s
+https://lotus.stingray.com/manifest/ose-128ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayflashback70s" tvg-chno="3007" channel-number="3007" tvg-name="Stingray Flashback 70s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayflashback70s.png" group-title="Music",Stingray Flashback 70s
+https://lotus.stingray.com/manifest/ose-115ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraynothinbut90s" tvg-chno="3008" channel-number="3008" tvg-name="Stingray Nothin' But 90s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraynothinbut90s.png" group-title="Music",Stingray Nothin' But 90s
+https://lotus.stingray.com/manifest/ose-142ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayjukeboxoldies" tvg-chno="3009" channel-number="3009" tvg-name="Stingray Jukebox Oldies" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayjukeboxoldies.png" group-title="Music",Stingray Jukebox Oldies
+https://lotus.stingray.com/manifest/ose-021ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayeasylistening" tvg-chno="3010" channel-number="3010" tvg-name="Stingray Easy Listening" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayeasylistening.png" group-title="Music",Stingray Easy Listening
+https://lotus.stingray.com/manifest/ose-137ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraysmoothjazz" tvg-chno="3011" channel-number="3011" tvg-name="Stingray Smooth Jazz" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysmoothjazz.png" group-title="Music",Stingray Smooth Jazz
+https://lotus.stingray.com/manifest/ose-140ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraythespa" tvg-chno="3012" channel-number="3012" tvg-name="Stingray The Spa" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraythespa.png" group-title="Music",Stingray The Spa
+https://lotus.stingray.com/manifest/ose-122ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayholidayhits" tvg-chno="3013" channel-number="3013" tvg-name="Stingray Holiday Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayholidayhits.png" group-title="Music",Stingray Holiday Hits
+https://lotus.stingray.com/manifest/ose-155ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraytodayskpop" tvg-chno="3014" channel-number="3014" tvg-name="Stingray Today's K-Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraytodayskpop.png" group-title="Music",Stingray Today's K-Pop
+https://lotus.stingray.com/manifest/ose-317ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraytodayslatinpop" tvg-chno="3015" channel-number="3015" tvg-name="Stingray Today's Latin Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraytodayslatinpop.png" group-title="Music",Stingray Today's Latin Pop
+https://lotus.stingray.com/manifest/ose-190ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayromancelatino" tvg-chno="3016" channel-number="3016" tvg-name="Stingray Romance Latino" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayromancelatino.png" group-title="Music",Stingray Romance Latino
+https://lotus.stingray.com/manifest/ose-202ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraygreatesthits" tvg-chno="3017" channel-number="3017" tvg-name="Stingray Greatest Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraygreatesthits.png" group-title="Music",Stingray Greatest Hits
+https://lotus.stingray.com/manifest/ose-455ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayhiphop" tvg-chno="3018" channel-number="3018" tvg-name="Stingray Hip Hop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhiphop.png" group-title="Music",Stingray Hip Hop
+https://lotus.stingray.com/manifest/ose-133ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraycountrygreats" tvg-chno="3019" channel-number="3019" tvg-name="Stingray Country Greats" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraycountrygreats.png" group-title="Music",Stingray Country Greats
+https://lotus.stingray.com/manifest/ose-109ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraysofthits" tvg-chno="3020" channel-number="3020" tvg-name="Stingray Soft Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysofthits.png" group-title="Music",Stingray Soft Hits
+https://lotus.stingray.com/manifest/ose-237ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayeurohits" tvg-chno="3021" channel-number="3021" tvg-name="Stingray Euro Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayeurohits.png" group-title="Music",Stingray Euro Hits
+https://lotus.stingray.com/manifest/ose-214ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingray2000s" tvg-chno="3022" channel-number="3022" tvg-name="Stingray 2000s (Y2K)" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingray2000s.png" group-title="Music",Stingray 2000s (Y2K)
+https://lotus.stingray.com/manifest/ose-232ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraytiktokradio" tvg-chno="3023" channel-number="3023" tvg-name="TikTok Radio" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraytiktokradio.png" group-title="Music",TikTok Radio
+https://lotus.stingray.com/manifest/ose-185ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayqelloconcerts" tvg-chno="3024" channel-number="3024" tvg-name="Qello Concerts by Stingray" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayqelloconcerts.png" group-title="Music",Qello Concerts by Stingray
+https://lotus.stingray.com/manifest/qello-qello001-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraydjazz" tvg-chno="3025" channel-number="3025" tvg-name="Stingray DJAZZ" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraydjazz.png" group-title="Music",Stingray DJAZZ
+https://lotus.stingray.com/manifest/djazz-djaads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayclassica" tvg-chno="3026" channel-number="3026" tvg-name="Stingray Classica" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayclassica.png" group-title="Music",Stingray Classica
+https://lotus.stingray.com/manifest/classica-cla008-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraykaraoke" tvg-chno="3027" channel-number="3027" tvg-name="Stingray Karaoke" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraykaraoke.png" group-title="Music",Stingray Karaoke
+https://lotus.stingray.com/manifest/karaoke-kar000-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraynaturescape" tvg-chno="3028" channel-number="3028" tvg-name="Stingray Naturescape" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraynaturescape.png" group-title="Nature",Stingray Naturescape
+https://lotus.stingray.com/manifest/naturescape-a003-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayzenlife" tvg-chno="3029" channel-number="3029" tvg-name="ZenLIFE by Stingray" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayzenlife.png" group-title="Nature",ZenLIFE by Stingray
+https://lotus.stingray.com/manifest/zenlife-zen001-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraymoviemusic" tvg-chno="3030" channel-number="3030" tvg-name="Movie Music by Stingray" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraymoviemusic.png" group-title="Music",Movie Music by Stingray
+https://lotus.stingray.com/manifest/cmusic-cme004-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraystargaze" tvg-chno="3031" channel-number="3031" tvg-name="Stingray Stargaze" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraystargaze.png" group-title="Nature",Stingray Stargaze
+https://lotus.stingray.com/manifest/stargaze-star001-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayfreeriding" tvg-chno="3032" channel-number="3032" tvg-name="Stingray Free Riding" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfreeriding.png" group-title="Entertainment",Stingray Free Riding
+https://lotus.stingray.com/manifest/freeriding-free001-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayhooked" tvg-chno="3033" channel-number="3033" tvg-name="Stingray Hooked" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhooked.png" group-title="Nature",Stingray Hooked
+https://lotus.stingray.com/manifest/hooked-hook001-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayloupeart" tvg-chno="3034" channel-number="3034" tvg-name="Loupe Art" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayloupeart.png" group-title="Nature",Loupe Art
+https://lotus.stingray.com/manifest/loupe-loupe001-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayultimatetrivia" tvg-chno="3035" channel-number="3035" tvg-name="Ultimate Trivia by Stingray" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayultimatetrivia.png" group-title="Entertainment",Ultimate Trivia by Stingray
+https://lotus.stingray.com/manifest/trivia-tri001-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraycozycafe" tvg-chno="3036" channel-number="3036" tvg-name="Stingray Cozy Café" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraycozycafe.png" group-title="Nature",Stingray Cozy Café
+https://lotus.stingray.com/manifest/cozycafe-cafe001-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayearthday365" tvg-chno="3037" channel-number="3037" tvg-name="EarthDay 365" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayearthday365.png" group-title="Nature",EarthDay 365
+https://lotus.stingray.com/manifest/earthday-earth001-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayrememberthe80s" tvg-chno="3038" channel-number="3038" tvg-name="Stingray Remember the 80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayrememberthe80s.png" group-title="Music",Stingray Remember the 80s
+https://d39g1vxj2ef6in.cloudfront.net/v1/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/68cc5f97-cf6c-4ff7-9125-f56f272dbcb6/1.m3u8
+#EXTINF:-1 tvg-id="stingraygreatestholidayhits" tvg-chno="3039" channel-number="3039" tvg-name="Stingray Greatest Holiday Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraygreatestholidayhits.png" group-title="Music",Stingray Greatest Holiday Hits
+https://d39g1vxj2ef6in.cloudfront.net/v1/manifest/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/54947915-6504-4548-aaef-eabd451f8607/1.m3u8
+#EXTINF:-1 tvg-id="stingrayholidayscapes" tvg-chno="3040" channel-number="3040" tvg-name="Stingray Holidayscapes" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayholidayscapes.png" group-title="Nature",Stingray Holidayscapes
+https://d10cyxntpn0bwm.cloudfront.net/master.m3u8
+#EXTINF:-1 tvg-id="stingraychristianhits" tvg-chno="3041" channel-number="3041" tvg-name="Stingray Christian Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraychristianhits.png" group-title="Music",Stingray Christian Hits
+https://lotus.stingray.com/manifest/ose-144ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraypopularclassical" tvg-chno="3042" channel-number="3042" tvg-name="Stingray Popular Classical" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraypopularclassical.png" group-title="Music",Stingray Popular Classical
+https://lotus.stingray.com/manifest/ose-124ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraytodaysglobalhits" tvg-chno="3043" channel-number="3043" tvg-name="Stingray Today's Global Hits" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraytodaysglobalhits.png" group-title="Music",Stingray Today's Global Hits
+https://lotus.stingray.com/manifest/ose-352ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayreggaeton" tvg-chno="3044" channel-number="3044" tvg-name="Stingray Reggaeton" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayreggaeton.png" group-title="Music",Stingray Reggaeton
+https://lotus.stingray.com/manifest/ose-176ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayrockenespanol" tvg-chno="3045" channel-number="3045" tvg-name="Stingray Rock en Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayrockenespanol.png" group-title="Music",Stingray Rock en Español
+https://lotus.stingray.com/manifest/ose-201ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraypopmexicano80s" tvg-chno="3046" channel-number="3046" tvg-name="Stingray Pop Mexicano 80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraypopmexicano80s.png" group-title="Music",Stingray Pop Mexicano 80s
+https://lotus.stingray.com/manifest/ose-218ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayexitosregionalmexicanos" tvg-chno="3047" channel-number="3047" tvg-name="Stingray Éxitos Regional Mexicanos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayexitosregionalmexicanos.png" group-title="Music",Stingray Éxitos Regional Mexicanos
+https://lotus.stingray.com/manifest/ose-226ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayepocadoradadelcinemexicano" tvg-chno="3048" channel-number="3048" tvg-name="Stingray Época Dorada del Cine Mexicano" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayepocadoradadelcinemexicano.png" group-title="Music",Stingray Época Dorada del Cine Mexicano
+https://lotus.stingray.com/manifest/ose-219ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraympb" tvg-chno="3049" channel-number="3049" tvg-name="Stingray MPB" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraympb.png" group-title="Music",Stingray MPB
+https://lotus.stingray.com/manifest/ose-204ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayhitsbrasileiros" tvg-chno="3050" channel-number="3050" tvg-name="Stingray Hits Brasileiros" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayhitsbrasileiros.png" group-title="Music",Stingray Hits Brasileiros
+https://lotus.stingray.com/manifest/ose-212ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayitalodisco" tvg-chno="3051" channel-number="3051" tvg-name="Stingray Italo Disco" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayitalodisco.png" group-title="Music",Stingray Italo Disco
+https://lotus.stingray.com/manifest/ose-311ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraythaipop" tvg-chno="3052" channel-number="3052" tvg-name="Stingray Thai Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraythaipop.png" group-title="Music",Stingray Thai Pop
+https://lotus.stingray.com/manifest/ose-314ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayfadoclassics" tvg-chno="3053" channel-number="3053" tvg-name="Stingray Fado Classics" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfadoclassics.png" group-title="Music",Stingray Fado Classics
+https://lotus.stingray.com/manifest/ose-346ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraysocceranthems" tvg-chno="3054" channel-number="3054" tvg-name="Stingray Soccer Anthems" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysocceranthems.png" group-title="Music",Stingray Soccer Anthems
+https://lotus.stingray.com/manifest/ose-347ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayarabicclassics" tvg-chno="3055" channel-number="3055" tvg-name="Stingray Arabic Classics" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayarabicclassics.png" group-title="Music",Stingray Arabic Classics
+https://lotus.stingray.com/manifest/ose-948ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraypeacefulpiano" tvg-chno="3056" channel-number="3056" tvg-name="Stingray Peaceful Piano" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraypeacefulpiano.png" group-title="Music",Stingray Peaceful Piano
+https://lotus.stingray.com/manifest/ose-807ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraymusicforfocus" tvg-chno="3057" channel-number="3057" tvg-name="Stingray Music for Focus" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraymusicforfocus.png" group-title="Music",Stingray Music for Focus
+https://lotus.stingray.com/manifest/ose-814ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraygreennoise" tvg-chno="3058" channel-number="3058" tvg-name="Stingray Green Noise" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraygreennoise.png" group-title="Music",Stingray Green Noise
+https://lotus.stingray.com/manifest/ose-815ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayfrancocountry" tvg-chno="3059" channel-number="3059" tvg-name="Stingray Franco Country" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfrancocountry.png" group-title="Music",Stingray Franco Country
+https://lotus.stingray.com/manifest/ose-010ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraysouvenirs" tvg-chno="3060" channel-number="3060" tvg-name="Stingray Souvenirs" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraysouvenirs.png" group-title="Music",Stingray Souvenirs
+https://lotus.stingray.com/manifest/ose-012ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayfrancopop" tvg-chno="3061" channel-number="3061" tvg-name="Stingray Franco Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfrancopop.png" group-title="Music",Stingray Franco Pop
+https://lotus.stingray.com/manifest/ose-013ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraynostalgie" tvg-chno="3062" channel-number="3062" tvg-name="Stingray Nostalgie" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraynostalgie.png" group-title="Music",Stingray Nostalgie
+https://lotus.stingray.com/manifest/ose-014ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingrayfrancoretro" tvg-chno="3063" channel-number="3063" tvg-name="Stingray Franco Rétro" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingrayfrancoretro.png" group-title="Music",Stingray Franco Rétro
+https://lotus.stingray.com/manifest/ose-043ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="stingraylepalmares" tvg-chno="3064" channel-number="3064" tvg-name="Stingray Le Palmarès" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stingraylepalmares.png" group-title="Music",Stingray Le Palmarès
+https://lotus.stingray.com/manifest/ose-060ads-montreal/samsungtvplus/master.m3u8
+#EXTINF:-1 tvg-id="vevopop" tvg-chno="3100" channel-number="3100" tvg-name="Vevo Pop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevopop.png" group-title="Music",Vevo Pop
+https://amg00056-amg00056c6-rakuten-uk-3235.playouts.now.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="vevohiphop" tvg-chno="3101" channel-number="3101" tvg-name="Vevo Hip Hop" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevohiphop.png" group-title="Music",Vevo Hip Hop
+https://amg00056-vevotv-vevohiphop-vizious-ajd39.amagi.tv/playlist/amg00056-vevotv-vevohiphop-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="vevorb" tvg-chno="3102" channel-number="3102" tvg-name="Vevo R&B" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevorb.png" group-title="Music",Vevo R&B
+https://amg00056-vevotv-vevornb-vizious-emf6z.amagi.tv/playlist/amg00056-vevotv-vevornb-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="vevo2k" tvg-chno="3103" channel-number="3103" tvg-name="Vevo 2K" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo2k.png" group-title="Music",Vevo 2K
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-72rwzaeheuc1a.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBB4400015F5
+#EXTINF:-1 tvg-id="vevo90s" tvg-chno="3104" channel-number="3104" tvg-name="Vevo '90s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo90s.png" group-title="Music",Vevo '90s
+https://amg00056-vevotv-vevo90s-vizious-j79s1.amagi.tv/playlist/amg00056-vevotv-vevo90s-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="vevo80s" tvg-chno="3105" channel-number="3105" tvg-name="Vevo '80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo80s.png" group-title="Music",Vevo '80s
+https://amg00056-vevotv-vevo80s-vizious-qj27c.amagi.tv/playlist/amg00056-vevotv-vevo80s-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="vevo70s" tvg-chno="3106" channel-number="3106" tvg-name="Vevo '70s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevo70s.png" group-title="Music",Vevo '70s
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-5aw91v530z88f.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBD300011KQ
+#EXTINF:-1 tvg-id="vevoretrorock" tvg-chno="3107" channel-number="3107" tvg-name="Vevo Retro Rock" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevoretrorock.png" group-title="Music",Vevo Retro Rock
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-92vk0q0k7khp6.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBD3000145P
+#EXTINF:-1 tvg-id="vevolatino" tvg-chno="3108" channel-number="3108" tvg-name="Vevo Latino" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/vevolatino.png" group-title="Music",Vevo Latino
+https://amg00056-amg00056c13-rakuten-es-3246.playouts.now.amagi.tv/playlist.m3u8
