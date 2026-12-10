@@ -483,6 +483,8 @@ https://d6b383jzkrtyn.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992288
 https://amg00735-amg00735c45-samsung-in-11524.playouts.now.amagi.tv/ts-ap-s1-n1/playlist/amg00735-videosolutionsagfast-wedosportsasia-samsungin/playlist.m3u8
 #EXTINF:-1 tvg-id="kidstv" tvg-chno="306" channel-number="306" tvg-name="Kids TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/kidstv.png" group-title="Kids",Kids TV
 https://wurljansonmedia.global.transmit.live/hls/69029561e0b3f0f215eef867/playlist.m3u8?wurl_channel=1379&wurl_name=KidsTV&coppa=1&uid=&rdid=&ifatype=&dnt=&donotsell=&isgdpr=&gdpr=&country=&pr=&appstoreurl=&bundleid=&appname=&appversion=&dt=&make=&model=&targetad=&fck=&viewsize=&nonce=
+#EXTINF:-1 tvg-id="mariobros" tvg-chno="307" channel-number="307" tvg-name="Super Mario Bros." tvg-logo="https://chasebdillard-ai.github.io/cable/logos/mariobros.png" group-title="Kids",Super Mario Bros.
+https://aka-live1050.delivery.roku.com/4c394a43-2ae4-493b-acce-7dd7700495ef/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="radionpr" tvg-chno="700" channel-number="700" tvg-name="NPR News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionpr.png" group-title="Radio",NPR News
 https://npr-ice.streamguys1.com/live.mp3
 #EXTINF:-1 tvg-id="radiobbcws" tvg-chno="701" channel-number="701" tvg-name="BBC World Service" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiobbcws.png" group-title="Radio",BBC World Service
