@@ -47,8 +47,6 @@ https://amg00136-amg00136c177-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playl
 https://younghollywood-vizio.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="comet" tvg-chno="43" channel-number="43" tvg-name="COMET" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/comet.png" group-title="Sci-Fi",COMET
 https://fast-channels.sinclairstoryline.com/COMET/index.m3u8
-#EXTINF:-1 tvg-id="cheddar" tvg-chno="44" channel-number="44" tvg-name="Cheddar News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cheddar.png" group-title="News",Cheddar News
-https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8
 #EXTINF:-1 tvg-id="scrippssports" tvg-chno="45" channel-number="45" tvg-name="Scripps Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/scrippssports.png" group-title="Sports",Scripps Sports Network
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-yjfh9u7nzg0ag.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=US400221W2
 #EXTINF:-1 tvg-id="tvscomedy" tvg-chno="46" channel-number="46" tvg-name="TVS Comedy Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tvscomedy.png" group-title="Comedy",TVS Comedy Network
@@ -67,8 +65,6 @@ https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8
 https://d1d726ny1vain2.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="roar" tvg-chno="59" channel-number="59" tvg-name="ROAR" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/roar.png" group-title="Comedy",ROAR
 https://fast-channels.sinclairstoryline.com/TBD/index.m3u8
-#EXTINF:-1 tvg-id="scrippsnews" tvg-chno="60" channel-number="60" tvg-name="Scripps News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/scrippsnews.png" group-title="News",Scripps News
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-scrippsnews-tablo/playlist.m3u8
 #EXTINF:-1 tvg-id="journy" tvg-chno="61" channel-number="61" tvg-name="Journy" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/journy.png" group-title="Travel",Journy
 https://d3s3a5c7f101eb.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="courttvlive" tvg-chno="62" channel-number="62" tvg-name="Court TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/courttvlive.png" group-title="True Crime",Court TV
@@ -117,8 +113,6 @@ https://amg02713-amg02713c11-amgplt0852.playout.now3.amagi.tv/ts-us-e2-n2/playli
 https://amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8minother-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="foxsoul" tvg-chno="93" channel-number="93" tvg-name="FOX SOUL" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/foxsoul.png" group-title="Talk Show",FOX SOUL
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-85pva74907whw.m3u8?ads.service_id=USBA300032J7
-#EXTINF:-1 tvg-id="livenow" tvg-chno="94" channel-number="94" tvg-name="LiveNOW from FOX" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/livenow.png" group-title="News",LiveNOW from FOX
-https://amg00488-foxdigital-livenowbyfox-lgus-y0a81.amagi.tv/playlist/amg00488-foxdigital-livenowbyfox-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="foxsports" tvg-chno="95" channel-number="95" tvg-name="FOX Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/foxsports.png" group-title="Sports",FOX Sports
 https://d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8
 #EXTINF:-1 tvg-id="tvsboxing" tvg-chno="96" channel-number="96" tvg-name="TVS Boxing" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tvsboxing.png" group-title="Sports",TVS Boxing
@@ -147,10 +141,6 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951213/hls/playlist.m3u8?ads.xumo_c
 https://dbrb49pjoymg4.cloudfront.net/10001/99991368/hls/playlist.m3u8?ads.xumo_channelId=99991368
 #EXTINF:-1 tvg-id="estrellatv" tvg-chno="110" channel-number="110" tvg-name="Estrella TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/estrellatv.png" group-title="Spanish",Estrella TV
 https://dbrb49pjoymg4.cloudfront.net/10001/99991746/hls/xumo.m3u8?ads.xumo_channelId=99991746
-#EXTINF:-1 tvg-id="nbcnewsnow" tvg-chno="111" channel-number="111" tvg-name="NBC News NOW" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/nbcnewsnow.png" group-title="News",NBC News NOW
-https://d4whmvwm0rdvi.cloudfront.net/10007/99991247/hls/master.m3u8?ads.xumo_channelId=99991247
-#EXTINF:-1 tvg-id="newsmax2" tvg-chno="112" channel-number="112" tvg-name="Newsmax2" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/newsmax2.png" group-title="News",Newsmax2
-https://n2ctsota.akamaized.net/hls/live/2113130/Live_1/index.m3u8
 #EXTINF:-1 tvg-id="ekeepingup" tvg-chno="113" channel-number="113" tvg-name="E! Keeping Up" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ekeepingup.png" group-title="Reality",E! Keeping Up
 https://d4whmvwm0rdvi.cloudfront.net/10007/99951465/hls/master.m3u8?ads.xumo_channelId=99951465
 #EXTINF:-1 tvg-id="badgirlsclub" tvg-chno="114" channel-number="114" tvg-name="Bad Girls Club" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/badgirlsclub.png" group-title="Reality",Bad Girls Club
@@ -167,14 +157,10 @@ https://pb-we3ltka9xobj6.akamaized.net/master.m3u8
 https://amg00627-amg00627c24-amgplt0022-zs.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00627-banijaygroup-fearfactor-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="espn8ocho" tvg-chno="120" channel-number="120" tvg-name="ESPN8 The Ocho" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/espn8ocho.png" group-title="Sports",ESPN8 The Ocho
 https://amg00497-amg00497c24-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-amg00497c24-amgplt0023/playlist.m3u8
-#EXTINF:-1 tvg-id="wthr" tvg-chno="121" channel-number="121" tvg-name="13 WTHR" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wthr.png" group-title="News",13 WTHR
-https://video.tegnaone.com/wthr/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WTHR-Production/live/index.m3u8
 #EXTINF:-1 tvg-id="hidive" tvg-chno="123" channel-number="123" tvg-name="Anime x HIDIVE" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/hidive.png" group-title="Anime",Anime x HIDIVE
 https://d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-id="create" tvg-chno="126" channel-number="126" tvg-name="Create" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/create.png" group-title="Food",Create
 https://2-fss-1.streamhoster.com/pl_122/amlst:201814-2122456/playlist.m3u8
-#EXTINF:-1 tvg-id="nhkworld" tvg-chno="127" channel-number="127" tvg-name="NHK WORLD-JAPAN" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/nhkworld.png" group-title="News",NHK WORLD-JAPAN
-https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8
 #EXTINF:-1 tvg-id="yta" tvg-chno="129" channel-number="129" tvg-name="YTA" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yta.png" group-title="Classic",YTA
 https://stream-us-east-1.getpublica.com/playlist.m3u8?livestream=1&live=1&hls_marker=1&network_id=16767&pod_duration=121&min_ad_duration=6&max_ad_duration=120&site_name=GalxyTV&site_page=galxy.tv&position=2&placement=1&device_type=2&content_cat=IAB3-1%3ASPSFQ0&content_channel=YTA&content_genre=entertainment%2CTV&content_language=en&content_network=GalxyTV&content_keywords=YTA%2CTV%2Cbroadcast%2Cmovies&content_rating=TV-G
 #EXTINF:-1 tvg-id="sonic" tvg-chno="130" channel-number="130" tvg-name="Adventures of Sonic the Hedgehog" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sonic.png" group-title="Kids",Adventures of Sonic the Hedgehog
@@ -183,8 +169,6 @@ https://stream-us-east-1.getpublica.com/playlist.m3u8?livestream=1&live=1&hls_ma
 https://amc-twdfanexperience-1-us.vizio.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="meritstreet" tvg-chno="132" channel-number="132" tvg-name="Merit Street" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/meritstreet.png" group-title="Talk Show",Merit Street
 https://d9069ugodwkju.cloudfront.net/Merit_Street.m3u8
-#EXTINF:-1 tvg-id="abcnewslive" tvg-chno="133" channel-number="133" tvg-name="ABC News Live" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/abcnewslive.png" group-title="News",ABC News Live
-https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8
 #EXTINF:-1 tvg-id="etonight" tvg-chno="134" channel-number="134" tvg-name="Entertainment Tonight" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/etonight.png" group-title="News",Entertainment Tonight
 https://enterbcef94b.airspace-cdn.cbsivideo.com/master.m3u8
 #EXTINF:-1 tvg-id="redbulltv" tvg-chno="135" channel-number="135" tvg-name="Red Bull TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/redbulltv.png" group-title="Sports",Red Bull TV
@@ -197,18 +181,12 @@ https://f82e592c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW
 https://2-fss-1.streamhoster.com/pl_122/206858-4412976-1/chunklist.m3u8
 #EXTINF:-1 tvg-id="metvtoons" tvg-chno="139" channel-number="139" tvg-name="MeTV Toons" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/metvtoons.png" group-title="Kids",MeTV Toons
 https://sr-live-weigel1.akamaized.net/out/v1/0d1dbf29e64e47bc991796cc24fbeb97/index_2.m3u8
-#EXTINF:-1 tvg-id="mntwfld" tvg-chno="140" channel-number="140" tvg-name="MyNetworkTV (WFLD Chicago)" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/mntwfld.png" group-title="News",MyNetworkTV (WFLD Chicago)
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wfld-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="citytvsd" tvg-chno="141" channel-number="141" tvg-name="CityTV San Diego" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/citytvsd.png" group-title="Government",CityTV San Diego
 https://cdn3.wowza.com/5/dk84U1p2UUdoMGxT/sandiego/G1826_005/playlist.m3u8
 #EXTINF:-1 tvg-id="dcnetwork" tvg-chno="142" channel-number="142" tvg-name="District of Columbia Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dcnetwork.png" group-title="Government",District of Columbia Network
 https://video.oct.dc.gov/out/u/DCN.m3u8
 #EXTINF:-1 tvg-id="peninsulach" tvg-chno="143" channel-number="143" tvg-name="The Peninsula Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/peninsulach.png" group-title="Government",The Peninsula Channel
 https://dlttx48mxf9m3.cloudfront.net/vod_clients/amp/live/ch5/video.m3u8
-#EXTINF:-1 tvg-id="weatherchannel" tvg-chno="144" channel-number="144" tvg-name="The Weather Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/weatherchannel.png" group-title="Weather",The Weather Channel
-https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/4.m3u8
-#EXTINF:-1 tvg-id="thegrio" tvg-chno="145" channel-number="145" tvg-name="TheGrio TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/thegrio.png" group-title="News",TheGrio TV
-https://blacknewschannel-xumo-us.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="naruto" tvg-chno="146" channel-number="146" tvg-name="Naruto" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/naruto.png" group-title="Anime",Naruto
 https://d21vn5eki5qsdi.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="draftkings" tvg-chno="147" channel-number="147" tvg-name="DraftKings Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/draftkings.png" group-title="Sports",DraftKings Network
@@ -235,8 +213,6 @@ https://pb-2x6wv5qbedghk.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da6
 https://jmp2.uk/plu-66e0b265dd2d690008c5496b.m3u8
 #EXTINF:-1 tvg-id="homeowner" tvg-chno="163" channel-number="163" tvg-name="Today's Homeowner" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/homeowner.png" group-title="Lifestyle",Today's Homeowner
 https://wurljansonmedia.global.transmit.live/hls/67910ced0b2848c81efe74d1/playlist.m3u8?wurl_channel=1162&wurl_name=TodaysHomeowner&coppa=0&uid=&rdid=&ifatype=&dnt=&donotsell=&isgdpr=&gdpr=&country=&pr=&appstoreurl=&bundleid=&appname=&appversion=&dt=&make=&model=&targetad=&fck=&viewsize=&nonce=
-#EXTINF:-1 tvg-id="oanplus" tvg-chno="164" channel-number="164" tvg-name="OAN Plus" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/oanplus.png" group-title="News",OAN Plus
-https://a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8
 #EXTINF:-1 tvg-id="telemundocc" tvg-chno="165" channel-number="165" tvg-name="Telemundo (Corpus Christi)" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/telemundocc.png" group-title="Spanish",Telemundo (Corpus Christi)
 https://content.uplynk.com/channel/b6a96ed39d694ae1b738faa98cf7dd3f.m3u8
 #EXTINF:-1 tvg-id="earthday365" tvg-chno="166" channel-number="166" tvg-name="EarthDay 365" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/earthday365.png" group-title="Documentary",EarthDay 365
@@ -259,16 +235,10 @@ https://a-cdn.klowdtv.com/live2/fntsy_720p/playlist.m3u8
 https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8
 #EXTINF:-1 tvg-id="abckids" tvg-chno="181" channel-number="181" tvg-name="ABC Kids" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/abckids.png" group-title="Kids",ABC Kids
 https://c.mjh.nz/abc-kids.m3u8
-#EXTINF:-1 tvg-id="foxweather" tvg-chno="182" channel-number="182" tvg-name="FOX Weather" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/foxweather.png" group-title="News",FOX Weather
-https://aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="qvc" tvg-chno="183" channel-number="183" tvg-name="QVC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/qvc.png" group-title="Shopping",QVC
 https://653db23c.wurl.com/v1/qvc_samsung/vizio_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-id="hsn" tvg-chno="184" channel-number="184" tvg-name="HSN" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/hsn.png" group-title="Shopping",HSN
 https://986a99ca.wurl.com/v1/hsn_samsung/vizio_us/latest/main/hls/playlist.m3u8
-#EXTINF:-1 tvg-id="wnyw" tvg-chno="185" channel-number="185" tvg-name="FOX 5 New York" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wnyw.png" group-title="News",FOX 5 New York
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wnyw-lgus/playlist.m3u8
-#EXTINF:-1 tvg-id="kttv" tvg-chno="186" channel-number="186" tvg-name="FOX 11 Los Angeles" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/kttv.png" group-title="News",FOX 11 Los Angeles
-https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-kttv-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="overtime" tvg-chno="187" channel-number="187" tvg-name="Overtime" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/overtime.png" group-title="Sports",Overtime
 https://wurlrainbowmedia.global.transmit.live/hls/68c49d5a192b2a4e99da1da4/v1/amc_overtime_1/lg_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-id="swervesports" tvg-chno="188" channel-number="188" tvg-name="Swerve Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/swervesports.png" group-title="Sports",Swerve Sports
@@ -279,14 +249,10 @@ https://d7fab335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW
 https://amg00376-magellan-amg00376c1-vizio-us-1377.playouts.now.amagi.tv/playlist/amg00376-magellantv-magellantvnowmainus-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="inwild" tvg-chno="191" channel-number="191" tvg-name="INWILD" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/inwild.png" group-title="Nature & Wildlife",INWILD
 https://amg00861-amg00861c7-stirr-us-8227.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="citynewstoronto" tvg-chno="192" channel-number="192" tvg-name="CityNews Toronto" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/citynewstoronto.png" group-title="News",CityNews Toronto
-https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8
 #EXTINF:-1 tvg-id="westernbound" tvg-chno="193" channel-number="193" tvg-name="Western Bound" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/westernbound.png" group-title="Western",Western Bound
 https://dbrb49pjoymg4.cloudfront.net/10001/99951160/hls/master.m3u8?ads.xumo_channelId=99951160
 #EXTINF:-1 tvg-id="unsolvedmysteries" tvg-chno="197" channel-number="197" tvg-name="Unsolved Mysteries" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/unsolvedmysteries.png" group-title="Mystery",Unsolved Mysteries
 https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992257
-#EXTINF:-1 tvg-id="reutersnow" tvg-chno="199" channel-number="199" tvg-name="Reuters Now" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/reutersnow.png" group-title="News",Reuters Now
-https://amg00453-reuters-amg00453c1-vizio-us-2107.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="crimescenes" tvg-chno="200" channel-number="200" tvg-name="Crime Scenes by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/crimescenes.png" group-title="True Crime",Crime Scenes by WBTV
 https://amg00136-amg00136c15-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00136-amg00136c15-amgplt0022/playlist.m3u8
 #EXTINF:-1 tvg-id="tmz" tvg-chno="201" channel-number="201" tvg-name="TMZ" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tmz.png" group-title="Entertainment",TMZ
@@ -305,8 +271,6 @@ https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe
 https://nosey-intl-1-lg-us.amagi.tv/hls/amagi_hls_data_noseyAAAA-noseyintl1-lg-us/CDN/master.m3u8
 #EXTINF:-1 tvg-id="familyunscripted" tvg-chno="210" channel-number="210" tvg-name="Family Unscripted by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/familyunscripted.png" group-title="Reality",Family Unscripted by WBTV
 https://amg00136-amg00136c12-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c12-amgplt0022/playlist.m3u8
-#EXTINF:-1 tvg-id="skynews" tvg-chno="214" channel-number="214" tvg-name="Sky News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/skynews.png" group-title="News",Sky News
-https://dbrb49pjoymg4.cloudfront.net/10001/99951223/hls/master.m3u8?ads.xumo_channelId=99951223
 #EXTINF:-1 tvg-id="crunchyroll" tvg-chno="215" channel-number="215" tvg-name="Crunchyroll" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/crunchyroll.png" group-title="Anime",Crunchyroll
 https://wurlgameshownetwork.global.transmit.live/hls/68d1741991b992ec0d46bfea/v1/gsn_crunchyroll_1/lg_us/latest/main/hls/playlist.m3u8?wurl_channel=1467&wurl_name=Crunchyroll
 #EXTINF:-1 tvg-id="ufc" tvg-chno="216" channel-number="216" tvg-name="UFC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ufc.png" group-title="Sports",UFC
@@ -327,12 +291,6 @@ https://d3ialx0k0mla2a.cloudfront.net/Roku_Sports_Channel.m3u8
 https://amg01258-raycom-amg01258c1-lg-us-886.playouts.now.amagi.tv/playlist/amg01258-raycomsportsfast-powernation-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="inthegarage" tvg-chno="224" channel-number="224" tvg-name="In The Garage by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/inthegarage.png" group-title="Reality",In The Garage by WBTV
 https://amg00136-amg00136c24-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c24-amgplt0022/playlist.m3u8
-#EXTINF:-1 tvg-id="fstv" tvg-chno="225" channel-number="225" tvg-name="Free Speech TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fstv.png" group-title="News",Free Speech TV
-https://na.linear.zype.com/f2f02a72-71d0-45f3-829f-4ae51f721102/86ef0177-697d-41c4-be57-c4d1a2b83cad-hls4/live.m3u8
-#EXTINF:-1 tvg-id="wrtv" tvg-chno="227" channel-number="227" tvg-name="WRTV RTV6 Indianapolis" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wrtv.png" group-title="News",WRTV RTV6 Indianapolis
-https://fuel-streaming-prod01.fuelmedia.io/v1/sem/0d9ab83f-a9ac-432f-ab9f-ba6ab6f35317.m3u8
-#EXTINF:-1 tvg-id="cbsnews247" tvg-chno="228" channel-number="228" tvg-name="CBS News 24/7" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cbsnews247.png" group-title="News",CBS News 24/7
-https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
 #EXTINF:-1 tvg-id="cbssportshq" tvg-chno="229" channel-number="229" tvg-name="CBS Sports HQ" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cbssportshq.png" group-title="Sports",CBS Sports HQ
 https://propee33f9c2.airspace-cdn.cbsivideo.com/index.m3u8
 #EXTINF:-1 tvg-id="ryz" tvg-chno="230" channel-number="230" tvg-name="Ryz Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ryz.png" group-title="Sports",Ryz Sports Network
@@ -347,8 +305,6 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00145-fremantlemedian-buzzr-lgus/pl
 https://linear-897.frequency.stream/dist/cineverse/897/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="tastemade" tvg-chno="236" channel-number="236" tvg-name="Tastemade" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tastemade.png" group-title="Food",Tastemade
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tastemadefreetv16-tablo/playlist.m3u8
-#EXTINF:-1 tvg-id="yahoofinance" tvg-chno="237" channel-number="237" tvg-name="Yahoo Finance" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yahoofinance.png" group-title="News",Yahoo Finance
-https://yahoo-samsung.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="nhratv" tvg-chno="238" channel-number="238" tvg-name="NHRA TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/nhratv.png" group-title="Motorsports",NHRA TV
 https://d265y4sk8257lt.cloudfront.net/nh.m3u8
 #EXTINF:-1 tvg-id="xfam" tvg-chno="239" channel-number="239" tvg-name="Xumo Free Action Movies" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/xfam.png" group-title="Movie",Xumo Free Action Movies
@@ -411,8 +367,6 @@ https://d1e354daam8g5r.cloudfront.net/playlist.m3u8
 https://a-cdn.klowdtv.com/live2/mydestinationtv_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="byutv" tvg-chno="269" channel-number="269" tvg-name="BYUtv" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/byutv.png" group-title="Family",BYUtv
 https://d13j8jpstr8iqz.cloudfront.net/BYUtv.m3u8
-#EXTINF:-1 tvg-id="ntdtv" tvg-chno="270" channel-number="270" tvg-name="NTD TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ntdtv.png" group-title="News",NTD TV
-https://amg17596-ntdtv-amg17596c1-rakuten-gb-6741.playouts.now.amagi.tv/playlist/amg17596-newtangdynastytelevision-ntdtv-rakutengb/playlist.m3u8
 #EXTINF:-1 tvg-id="cinevault80s" tvg-chno="271" channel-number="271" tvg-name="Cinevault '80s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cinevault80s.png" group-title="Movie",Cinevault '80s
 https://gsn-cinevault-80s-2-us.roku.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="dust" tvg-chno="272" channel-number="272" tvg-name="DUST" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dust.png" group-title="Sci-Fi",DUST
@@ -437,10 +391,6 @@ https://d3pxo1qcgzxtxs.cloudfront.net/10005/99951480/hls/playlist.m3u8?includeAs
 https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709
 #EXTINF:-1 tvg-id="sweetescapes" tvg-chno="282" channel-number="282" tvg-name="Sweet Escapes by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sweetescapes.png" group-title="Food",Sweet Escapes by WBTV
 https://dbrb49pjoymg4.cloudfront.net/10001/99951385/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951385&ads.xumo_streamId=99951385&ads.channelId=99951385&ads.channelName=WBDSweetEscapes&ads.caid=WBDSweetEscapes&ads.csid=xumo__WBDSweetEscapes_ssai&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=0&ads.xumo_contentId=4192&ads.xumo_contentName=WBDSweetEscapes&ads.xumo_providerId=4192&ads.xumo_providerName=WBDSweetEscapes&ads.xumo_channelName=WBDSweetEscapes&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="salemnews" tvg-chno="283" channel-number="283" tvg-name="Salem News Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/salemnews.png" group-title="News",Salem News Channel
-https://dbrb49pjoymg4.cloudfront.net/10001/99951283/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951283&ads.xumo_streamId=99951283&ads.channelId=99951283&ads.channelName=SalemNewsChannel&ads.caid=SalemNewsChannel&ads.csid=xumo__SalemNewsChannel_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=3997&ads.xumo_contentName=SalemNewsChannel&ads.xumo_providerId=3997&ads.xumo_providerName=SalemNewsChannel&ads.xumo_channelName=SalemNewsChannel&ads._fw_h_x_country=US&ads.appName=xumo
-#EXTINF:-1 tvg-id="spectrumnews" tvg-chno="284" channel-number="284" tvg-name="Spectrum News+" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/spectrumnews.png" group-title="News",Spectrum News+
-https://dbrb49pjoymg4.cloudfront.net/10001/99951337/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951337&ads.xumo_streamId=99951337&ads.channelId=99951337&ads.channelName=SpectrumNewsPlus&ads.caid=SpectrumNewsPlus&ads.csid=xumo__SpectrumNewsPlus_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=4087&ads.xumo_contentName=SpectrumNewsPlus&ads.xumo_providerId=4087&ads.xumo_providerName=SpectrumNewsPlus&ads.xumo_channelName=SpectrumNewsPlus&ads._fw_h_x_country=US&ads.appName=xumo
 #EXTINF:-1 tvg-id="magnoliaselects" tvg-chno="285" channel-number="285" tvg-name="Magnolia Selects" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/magnoliaselects.png" group-title="Movie",Magnolia Selects
 https://magnolia-xumo-us.amagi.tv/hls/amagi_hls_data_magnoliaA-cinelife-xumo/CDN/master.m3u8
 #EXTINF:-1 tvg-id="newkmovies" tvg-chno="286" channel-number="286" tvg-name="NEW Korean Movies & Series" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/newkmovies.png" group-title="Movie",NEW Korean Movies & Series
@@ -601,6 +551,56 @@ https://amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv/playlist
 https://content.uplynk.com/channel/f9fd500c186f416fa4a5edeec26b52ae.m3u8
 #EXTINF:-1 tvg-id="wtvc" tvg-chno="1057" channel-number="1057" tvg-name="NewsChannel 9 Chattanooga" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wtvc.png" group-title="News",NewsChannel 9 Chattanooga
 https://csm-e-sinclair-live-use1-eb.bln1.yospace.com/csm/extlive/sbgtvprd01,wtvc-hls-1080p.m3u8
+#EXTINF:-1 tvg-id="wthr" tvg-chno="1058" channel-number="1058" tvg-name="13 WTHR" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wthr.png" group-title="News",13 WTHR
+https://video.tegnaone.com/wthr/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WTHR-Production/live/index.m3u8
+#EXTINF:-1 tvg-id="wrtv" tvg-chno="1059" channel-number="1059" tvg-name="WRTV RTV6 Indianapolis" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wrtv.png" group-title="News",WRTV RTV6 Indianapolis
+https://fuel-streaming-prod01.fuelmedia.io/v1/sem/0d9ab83f-a9ac-432f-ab9f-ba6ab6f35317.m3u8
+#EXTINF:-1 tvg-id="mntwfld" tvg-chno="1060" channel-number="1060" tvg-name="MyNetworkTV (WFLD Chicago)" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/mntwfld.png" group-title="News",MyNetworkTV (WFLD Chicago)
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wfld-lgus/playlist.m3u8
+#EXTINF:-1 tvg-id="wnyw" tvg-chno="1061" channel-number="1061" tvg-name="FOX 5 New York" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wnyw.png" group-title="News",FOX 5 New York
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wnyw-lgus/playlist.m3u8
+#EXTINF:-1 tvg-id="kttv" tvg-chno="1062" channel-number="1062" tvg-name="FOX 11 Los Angeles" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/kttv.png" group-title="News",FOX 11 Los Angeles
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-kttv-lgus/playlist.m3u8
+#EXTINF:-1 tvg-id="citynewstoronto" tvg-chno="1063" channel-number="1063" tvg-name="CityNews Toronto" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/citynewstoronto.png" group-title="News",CityNews Toronto
+https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8
+#EXTINF:-1 tvg-id="abcnewslive" tvg-chno="1100" channel-number="1100" tvg-name="ABC News Live" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/abcnewslive.png" group-title="News",ABC News Live
+https://abcnews-livestreams.akamaized.net/out/v1/42a9b78d0a1f4b6599bbdfb1ae512bc4/abcn-live-01-cmaf-manifest/abcn-live-01-index.m3u8
+#EXTINF:-1 tvg-id="cbsnews247" tvg-chno="1101" channel-number="1101" tvg-name="CBS News 24/7" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cbsnews247.png" group-title="News",CBS News 24/7
+https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8
+#EXTINF:-1 tvg-id="nbcnewsnow" tvg-chno="1102" channel-number="1102" tvg-name="NBC News NOW" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/nbcnewsnow.png" group-title="News",NBC News NOW
+https://d4whmvwm0rdvi.cloudfront.net/10007/99991247/hls/master.m3u8?ads.xumo_channelId=99991247
+#EXTINF:-1 tvg-id="livenow" tvg-chno="1103" channel-number="1103" tvg-name="LiveNOW from FOX" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/livenow.png" group-title="News",LiveNOW from FOX
+https://amg00488-foxdigital-livenowbyfox-lgus-y0a81.amagi.tv/playlist/amg00488-foxdigital-livenowbyfox-lgus/playlist.m3u8
+#EXTINF:-1 tvg-id="scrippsnews" tvg-chno="1104" channel-number="1104" tvg-name="Scripps News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/scrippsnews.png" group-title="News",Scripps News
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-scrippsnews-tablo/playlist.m3u8
+#EXTINF:-1 tvg-id="reutersnow" tvg-chno="1105" channel-number="1105" tvg-name="Reuters Now" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/reutersnow.png" group-title="News",Reuters Now
+https://amg00453-reuters-amg00453c1-vizio-us-2107.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="skynews" tvg-chno="1106" channel-number="1106" tvg-name="Sky News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/skynews.png" group-title="News",Sky News
+https://dbrb49pjoymg4.cloudfront.net/10001/99951223/hls/master.m3u8?ads.xumo_channelId=99951223
+#EXTINF:-1 tvg-id="nhkworld" tvg-chno="1107" channel-number="1107" tvg-name="NHK WORLD-JAPAN" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/nhkworld.png" group-title="News",NHK WORLD-JAPAN
+https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8
+#EXTINF:-1 tvg-id="newsmax2" tvg-chno="1108" channel-number="1108" tvg-name="Newsmax2" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/newsmax2.png" group-title="News",Newsmax2
+https://n2ctsota.akamaized.net/hls/live/2113130/Live_1/index.m3u8
+#EXTINF:-1 tvg-id="oanplus" tvg-chno="1109" channel-number="1109" tvg-name="OAN Plus" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/oanplus.png" group-title="News",OAN Plus
+https://a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8
+#EXTINF:-1 tvg-id="fstv" tvg-chno="1110" channel-number="1110" tvg-name="Free Speech TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fstv.png" group-title="News",Free Speech TV
+https://na.linear.zype.com/f2f02a72-71d0-45f3-829f-4ae51f721102/86ef0177-697d-41c4-be57-c4d1a2b83cad-hls4/live.m3u8
+#EXTINF:-1 tvg-id="ntdtv" tvg-chno="1111" channel-number="1111" tvg-name="NTD TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ntdtv.png" group-title="News",NTD TV
+https://amg17596-ntdtv-amg17596c1-rakuten-gb-6741.playouts.now.amagi.tv/playlist/amg17596-newtangdynastytelevision-ntdtv-rakutengb/playlist.m3u8
+#EXTINF:-1 tvg-id="salemnews" tvg-chno="1112" channel-number="1112" tvg-name="Salem News Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/salemnews.png" group-title="News",Salem News Channel
+https://dbrb49pjoymg4.cloudfront.net/10001/99951283/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951283&ads.xumo_streamId=99951283&ads.channelId=99951283&ads.channelName=SalemNewsChannel&ads.caid=SalemNewsChannel&ads.csid=xumo__SalemNewsChannel_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=3997&ads.xumo_contentName=SalemNewsChannel&ads.xumo_providerId=3997&ads.xumo_providerName=SalemNewsChannel&ads.xumo_channelName=SalemNewsChannel&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="spectrumnews" tvg-chno="1113" channel-number="1113" tvg-name="Spectrum News+" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/spectrumnews.png" group-title="News",Spectrum News+
+https://dbrb49pjoymg4.cloudfront.net/10001/99951337/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951337&ads.xumo_streamId=99951337&ads.channelId=99951337&ads.channelName=SpectrumNewsPlus&ads.caid=SpectrumNewsPlus&ads.csid=xumo__SpectrumNewsPlus_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=4087&ads.xumo_contentName=SpectrumNewsPlus&ads.xumo_providerId=4087&ads.xumo_providerName=SpectrumNewsPlus&ads.xumo_channelName=SpectrumNewsPlus&ads._fw_h_x_country=US&ads.appName=xumo
+#EXTINF:-1 tvg-id="thegrio" tvg-chno="1114" channel-number="1114" tvg-name="TheGrio TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/thegrio.png" group-title="News",TheGrio TV
+https://blacknewschannel-xumo-us.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="cheddar" tvg-chno="1115" channel-number="1115" tvg-name="Cheddar News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cheddar.png" group-title="News",Cheddar News
+https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8
+#EXTINF:-1 tvg-id="yahoofinance" tvg-chno="1116" channel-number="1116" tvg-name="Yahoo Finance" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yahoofinance.png" group-title="News",Yahoo Finance
+https://yahoo-samsung.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="weatherchannel" tvg-chno="1117" channel-number="1117" tvg-name="The Weather Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/weatherchannel.png" group-title="Weather",The Weather Channel
+https://twcprod-live.twc-tv.com/v1/manifest/b4d4d63a49309cc5140171fb2e92485c31be1e9e/DSP_6228e4760505741a116f1ba2_twcprod-live/6bf09ce5-366b-463c-b67e-c4b799f73c3f/4.m3u8
+#EXTINF:-1 tvg-id="foxweather" tvg-chno="1118" channel-number="1118" tvg-name="FOX Weather" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/foxweather.png" group-title="News",FOX Weather
+https://aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="radionpr" tvg-chno="2000" channel-number="2000" tvg-name="NPR News" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radionpr.png" group-title="Radio",NPR News
 https://npr-ice.streamguys1.com/live.mp3
 #EXTINF:-1 tvg-id="radiobbcws" tvg-chno="2001" channel-number="2001" tvg-name="BBC World Service" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/radiobbcws.png" group-title="Radio",BBC World Service
