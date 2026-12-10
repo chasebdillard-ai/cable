@@ -51,7 +51,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
   W.__cableDiag = env; W.__cableReport = function (m) { E.push({ t: Date.now(), m: String(m) }); show(String(m).slice(0, 300)); };
 })();
 </script>
-<script src="gate.js?v=7e1be65d"></script>
+<script src="gate.js?v=dc3a31ae"></script>
 <script src="donate.js?v=869e0517"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="cable-cat" content="catalog.json?v=b42a28ea"><meta name="cable-live" content="live.json?v=5b9d43bc"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
@@ -167,7 +167,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 
   <!-- top / bottom navigation -->
   <nav id="nav" hidden aria-label="Cable">
-    <img class="nv-logo" src="cable-logo-w.svg" alt="cable" width="120" height="52">
+    <img class="nv-logo" src="cable-logo.png" alt="cable" width="139" height="52">
     <div class="nv-items">
       <button type="button" class="nv f" data-nav="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
       <button type="button" class="nv f" data-nav="tv"><svg><use href="#i-live"/></svg><span>Live TV</span></button>
@@ -240,7 +240,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <div class="safe">
       <div class="g-top">
         <div class="g-info">
-          <div class="g-brand"><img class="brand" src="cable-logo-w.svg" alt="cable"><span class="g-clock"></span></div>
+          <div class="g-brand"><img class="brand" src="cable-logo.png" alt="cable"><span class="g-clock"></span></div>
           <div class="g-poster"></div>
           <div class="g-itxt">
             <div class="g-ititle"></div>
@@ -323,7 +323,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
   <!-- power on / splash -->
   <div id="power">
     <div class="pw-box">
-      <div class="pw-logo"><img class="brand big" src="cable-logo-w.svg" alt="cable"><div class="pw-sub">FREE LIVE TV &middot; ON DEMAND</div></div>
+      <div class="pw-logo"><img class="brand big" src="cable-logo.png" alt="cable"><div class="pw-sub">FREE LIVE TV &middot; ON DEMAND</div></div>
       <div class="pw-load">Loading channel lineup&hellip;</div>
       <button type="button" id="pwbtn" class="btn pri big" disabled><svg><use href="#i-play"/></svg>Press OK to start</button>
       <div class="pw-tips">&#9650;&#9660; / CH +/- change channels &middot; &#9664; channel list &middot; OK menu &middot; G guide &middot; H home &middot; V voice &middot; A ambilight &middot; X mixer &middot; Z zoom</div>

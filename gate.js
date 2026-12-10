@@ -40,7 +40,7 @@
     "#cable-gate .cg-f{font-size:clamp(11px,1.9vmin,17px);color:#9fb6ea}#cable-gate .cg-don{margin-top:3vmin}";
   (D.head || de).appendChild(css);
   var el = D.createElement("div"); el.id = "cable-gate"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Cable launches tonight at 10 PM ET");
-  el.innerHTML = '<div class="cg-in"><img src="cable-logo-w.svg" alt="cable"><h1>cable &mdash; launches tonight at <b>10 PM ET</b></h1>' +
+  el.innerHTML = '<div class="cg-in"><img src="cable-logo.png" alt="cable"><h1>cable &mdash; launches tonight at <b>10 PM ET</b></h1>' +
     '<p class="cg-sub">46 live channels, the program guide, ON DEMAND and My DVR. Free.</p>' +
     '<div class="cg-cd" aria-live="off"><div class="cg-u"><div class="cg-n" id="cg-h">--</div><div class="cg-l">Hours</div></div>' +
     '<div class="cg-u"><div class="cg-n" id="cg-m">--</div><div class="cg-l">Minutes</div></div><div class="cg-u"><div class="cg-n" id="cg-s">--</div><div class="cg-l">Seconds</div></div></div>' +

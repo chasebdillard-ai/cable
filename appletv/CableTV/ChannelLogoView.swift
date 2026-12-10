@@ -43,7 +43,7 @@ struct ChannelLogoView: View {
     }
 }
 
-/// Official Cable red-dish wordmark bundled from cable-logo-w.svg.
+/// Official Cable chrome wordmark (cut-out PNG of the 2026-12 logo art).
 struct CableWordmark: View {
     var height: CGFloat = 46
 
