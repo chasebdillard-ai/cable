@@ -923,3 +923,9 @@ html.tv #castpill,html.tv #castbar,html.tv [data-cast="1"]{display:none!importan
   #castbar .cb-btns button{min-height:2.2rem;font-size:.76rem;padding:.35em .55em}
 }
 
+
+#ovcd.cds-ae{right:auto;left:max(8px,2.6%);background:linear-gradient(180deg,rgba(18,18,18,.92),rgba(0,0,0,.92));border:0;border-left:.3em solid #fff;border-radius:.2em;padding:.45em .85em .45em .6em;font:800 clamp(10px,1.5vw,22px)/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
+#ovcd.cds-ae img{height:2.4em;max-width:4.2em;filter:none}
+#ovcd.cds-ae .cd-hd{color:#fff;letter-spacing:.08em;text-transform:uppercase}
+#ovcd.cds-ae .cd-t{color:#fff;font-weight:900}
+#ovcd.cds-ae .cd-lb{color:#c9c9c9;opacity:1;font-weight:500}
