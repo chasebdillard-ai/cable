@@ -942,3 +942,19 @@ html.tv #castpill,html.tv #castbar,html.tv [data-cast="1"]{display:none!importan
 @keyframes nxtPop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes nxtTick{0%{opacity:1}50%{opacity:.82}}
 @media (prefers-reduced-motion:reduce){#ovcd.cds-nxt,#ovcd.cds-nxt img,#ovcd.cds-nxt::after,#ovcd.cds-nxt .cd-t{animation:none}}
+
+#ovcd.cds-mfc{overflow:hidden;padding:.5em 1em .5em 3.6em;background:linear-gradient(135deg,rgba(150,16,24,.95),rgba(196,30,40,.94) 45%,rgba(20,96,52,.95));border:3px solid #f6c945;border-radius:.8em;font:900 clamp(11px,1.6vw,24px)/1.08 "Trebuchet MS","Arial Rounded MT Bold",Arial,sans-serif;animation:mfcPop 6s cubic-bezier(.34,1.56,.64,1) infinite,mfcGlow 1.6s ease-in-out infinite;transform-origin:top left}
+#ovcd.cds-mfc::before{content:"";position:absolute;left:.25em;bottom:-.2em;width:3.1em;height:4.3em;background:url(promo/mfc_snowman.svg) no-repeat center bottom/contain;transform-origin:50% 100%;animation:mfcPeek 6s ease-in-out infinite}
+#ovcd.cds-mfc::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.8) 0 1px,transparent 1.5px);background-size:38px 38px,23px 23px;background-position:0 0,11px 7px;animation:mfcSnow 4s linear infinite;opacity:.75}
+#ovcd.cds-mfc img{height:3.6em;max-width:4.6em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:mfcWobble 2.2s ease-in-out infinite;position:relative;z-index:1}
+#ovcd.cds-mfc .cd-hd,#ovcd.cds-mfc .cd-lb{position:relative;z-index:1}
+#ovcd.cds-mfc .cd-hd{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#ovcd.cds-mfc .cd-t{color:#f6c945;font-size:1.45em;text-shadow:0 0 10px rgba(246,201,69,.7),0 2px 0 rgba(0,0,0,.4);display:inline-block;animation:mfcBeat 1s ease-in-out infinite}
+#ovcd.cds-mfc .cd-lb{color:#fff3d1;opacity:1;font-weight:700}
+@keyframes mfcPop{0%{transform:scale(.2) rotate(-6deg);opacity:0}6%{transform:scale(1.08) rotate(2deg);opacity:1}10%,94%{transform:scale(1) rotate(0)}100%{transform:scale(1)}}
+@keyframes mfcPeek{0%,8%{transform:translateY(110%)}16%{transform:translateY(-6%) rotate(0)}22%{transform:translateY(0) rotate(-10deg)}28%{transform:rotate(10deg)}34%{transform:rotate(-8deg)}40%,80%{transform:rotate(0)}86%{transform:translateY(0) rotate(0)}92%,100%{transform:translateY(110%)}}
+@keyframes mfcSnow{from{background-position:0 -38px,11px -16px}to{background-position:0 0,11px 7px}}
+@keyframes mfcWobble{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
+@keyframes mfcBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}}
+@keyframes mfcGlow{0%,100%{box-shadow:0 0 8px rgba(246,201,69,.4),0 3px 12px rgba(0,0,0,.6)}50%{box-shadow:0 0 22px rgba(246,201,69,.9),0 3px 12px rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion:reduce){#ovcd.cds-mfc,#ovcd.cds-mfc::before,#ovcd.cds-mfc::after,#ovcd.cds-mfc img,#ovcd.cds-mfc .cd-t{animation:none}}
