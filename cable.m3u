@@ -11,6 +11,10 @@ https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/pla
 https://amg00136-wbd-amg00136c57-vizio-us-8927.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="thenest" tvg-chno="10" channel-number="10" tvg-name="The Nest" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/thenest.png" group-title="Reality",The Nest
 https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
+#EXTINF:-1 tvg-id="dickvandyke" tvg-chno="11" channel-number="11" tvg-name="The Dick Van Dyke Show Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dickvandyke.png" group-title="Comedy",The Dick Van Dyke Show Channel
+https://jmp2.uk/plu-62e91384210bec0007ba714c.m3u8
+#EXTINF:-1 tvg-id="afv" tvg-chno="15" channel-number="15" tvg-name="America's Funniest Videos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/afv.png" group-title="Comedy",America's Funniest Videos
+https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="bloomorig" tvg-chno="16" channel-number="16" tvg-name="Bloomberg Originals" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bloomorig.png" group-title="Documentary",Bloomberg Originals
 https://2fa38f3b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQmxvb21iZXJnT3JpZ2luYWxzLTFfSExT/playlist.m3u8
 #EXTINF:-1 tvg-id="stadium" tvg-chno="18" channel-number="18" tvg-name="Stadium" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stadium.png" group-title="Sports",Stadium
@@ -19,6 +23,10 @@ https://wurl120sports.global.transmit.live/hls/6865b0ce3b41686108809e5a/v1/stadi
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-ka1ld8dymxh90.m3u8?ads.service_id=US1000003G8&coppa=1
 #EXTINF:-1 tvg-id="storiesamc" tvg-chno="21" channel-number="21" tvg-name="Stories by AMC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/storiesamc.png" group-title="Drama",Stories by AMC
 https://amc-amcpresents-1-us.xumo.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="failarmy" tvg-chno="22" channel-number="22" tvg-name="FailArmy" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/failarmy.png" group-title="Comedy",FailArmy
+https://482d9335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRmFpbEFybXlfSExT/playlist.m3u8
+#EXTINF:-1 tvg-id="swactv" tvg-chno="24" channel-number="24" tvg-name="SWAC TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/swactv.png" group-title="Sports",SWAC TV
+https://d1rqk90j7lor6l.cloudfront.net/bbb/swacbbb/swacbbb.m3u8
 #EXTINF:-1 tvg-id="cwforever" tvg-chno="27" channel-number="27" tvg-name="CW Forever" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cwforever.png" group-title="Drama",CW Forever
 https://d1sknsnbkyvie.cloudfront.net/playlist.m3u8
 #EXTINF:-1 tvg-id="ionmystery" tvg-chno="30" channel-number="30" tvg-name="ION Mystery" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ionmystery.png" group-title="Mystery",ION Mystery
@@ -735,3 +743,17 @@ https://video.tegnaone.com/wusa/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4
 https://csm-e-sinclair-live-use1-eb.bln1.yospace.com/csm/extlive/sbgtvprd01,wjla-fast-hls-1080p-amg.m3u8
 #EXTINF:-1 tvg-id="wrc" tvg-chno="1048" channel-number="1048" tvg-name="NBC Washington" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wrc.png" group-title="News",NBC Washington
 https://d368vp0qqzvkid.cloudfront.net/11603/88889708/hls/master.m3u8?ads.xumo_channelId=88889708a&ads.xumo_ifaType=&ads.xumo_providerId=3830&ads.xumo_providerName=NBCNWAS
+#EXTINF:-1 tvg-id="tnd" tvg-chno="1049" channel-number="1049" tvg-name="The National Desk" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tnd.png" group-title="News",The National Desk
+https://d20g7wva870wr9.cloudfront.net/out/v1/ccdb36a77e784294b2939efe82ce4021/index.m3u8
+#EXTINF:-1 tvg-id="wxia" tvg-chno="1050" channel-number="1050" tvg-name="11Alive Atlanta" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wxia.png" group-title="News",11Alive Atlanta
+https://video.tegnaone.com/wxia/live/v1/master/f9c1bf9ffd6ac86b6173a7c169ff6e3f4efbd693/WXIA-Production/live/index.m3u8
+#EXTINF:-1 tvg-id="wsb" tvg-chno="1051" channel-number="1051" tvg-name="WSB-TV 2 Atlanta" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wsb.png" group-title="News",WSB-TV 2 Atlanta
+https://amg00327-coxmediagroup-wsbbreaking-vizious-lg4u0.amagi.tv/playlist/amg00327-coxmediagroup-wsbbreaking-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="anf" tvg-chno="1052" channel-number="1052" tvg-name="Atlanta News First" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/anf.png" group-title="News",Atlanta News First
+https://amg00312-amg00312c28-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg00312-amg00312c28-amgplt0022/playlist.m3u8
+#EXTINF:-1 tvg-id="kait" tvg-chno="1053" channel-number="1053" tvg-name="KAIT 8 Jonesboro" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/kait.png" group-title="News",KAIT 8 Jonesboro
+https://live-streaming-mcdn.api.graylive.quickplay.com/kait-xos1-input-1/kait-xos1-input-1.isml/index.m3u8
+#EXTINF:-1 tvg-id="wdef" tvg-chno="1054" channel-number="1054" tvg-name="WDEF News 12 Chattanooga" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wdef.png" group-title="News",WDEF News 12 Chattanooga
+https://townnews.g-mana.live/media/a54a6409-5e91-46f0-9fee-06904c1fd094/main.m3u8
+#EXTINF:-1 tvg-id="fox29" tvg-chno="1055" channel-number="1055" tvg-name="FOX 29 Philadelphia" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/fox29.png" group-title="News",FOX 29 Philadelphia
+https://amg00488-foxdigital-fox29philadelphiawtx-vizious-x0v1b.amagi.tv/playlist/amg00488-foxdigital-fox29philadelphiawtx-vizious/playlist.m3u8
