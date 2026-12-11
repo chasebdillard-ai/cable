@@ -617,6 +617,10 @@ html[data-theme="wood70s"] #tv[data-mode="tv"] #screen{
     box-shadow:inset 0 0 60px rgba(0,0,0,.7),0 0 0 4px #1d1007,0 24px 70px rgba(0,0,0,.85);
   }
 }
+/* Fire TV & other TV browsers: rounded clipping over a video/YouTube layer blacks out the picture (audio only), so TVs get square corners */
+@media (min-width:761px){
+  html.tv[data-theme="wood70s"] #tv[data-mode="tv"] #screen{border-radius:0!important;overflow:visible}
+}
 html[data-theme="wood70s"] .g-cell{
   background:linear-gradient(180deg,#3d2414,#28160c);
   border:1px solid rgba(218,175,116,.34);color:#fff4dc;
