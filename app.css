@@ -961,3 +961,5 @@ html.tv #castpill,html.tv #castbar,html.tv [data-cast="1"]{display:none!importan
 
 /* 2026-12-11 Chase: WWF Coliseum (371) bug bigger, upper-left */
 #bug[data-id="coliseum"]{right:auto;bottom:auto;left:4%;top:5%;width:14%;height:14%;align-items:flex-start;justify-content:flex-start}#bug[data-id="coliseum"] img{object-position:left top}
+/* 2026-12-11 Chase: NBC (372) see-through bug, upper-left */
+#bug[data-id="nbc"]{right:auto;bottom:auto;left:4%;top:5%;width:14%;height:12%;align-items:flex-start;justify-content:flex-start}#bug[data-id="nbc"] img{object-position:left top}
