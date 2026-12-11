@@ -567,8 +567,8 @@ https://azt-mun.otteravision.com/azt/mun/mun.m3u8
 https://jmp2.uk/plu-5e82bb378601b80007b4bd78.m3u8
 #EXTINF:-1 tvg-id="amcespanol" tvg-chno="366" channel-number="366" tvg-name="AMC en Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amcespanol.png" group-title="Spanish",AMC en Español
 https://amc-amcespanol-1-us.plex.wurl.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="jailespanol" tvg-chno="367" channel-number="367" tvg-name="Crímenes Imperfectos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/jailespanol.png" group-title="Spanish",Crímenes Imperfectos
-https://jmp2.uk/plu-6732499ce40c4a0008bb9894.m3u8
+#EXTINF:-1 tvg-id="jailespanol" tvg-chno="367" channel-number="367" tvg-name="JAIL en Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/jailespanol.png" group-title="Spanish",JAIL en Español
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6ae281bf2db2c23c6e881093.m3u8
 #EXTINF:-1 tvg-id="noseyescandalos" tvg-chno="368" channel-number="368" tvg-name="Nosey Escándalos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/noseyescandalos.png" group-title="Spanish",Nosey Escándalos
 https://jmp2.uk/plex-697140a85d851f5e69414688-6154a863e3e4d9577f96b31a.m3u8
 #EXTINF:-1 tvg-id="amasian" tvg-chno="369" channel-number="369" tvg-name="FilmRise Anime" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amasian.png" group-title="Anime",FilmRise Anime
