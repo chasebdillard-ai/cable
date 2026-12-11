@@ -58,7 +58,7 @@ https://rpn.bozztv.com/gusa/gusa-tvscomedy/index.m3u8
 #EXTINF:-1 tvg-id="historyhit" tvg-chno="47" channel-number="47" tvg-name="History Hit" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/historyhit.png" group-title="Documentary",History Hit
 https://timeline-samsung-uk.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="yahoosn" tvg-chno="52" channel-number="52" tvg-name="Yahoo Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yahoosn.png" group-title="Sports",Yahoo Sports Network
-https://yahoo-samsung.amagi.tv/playlist.m3u8
+https://d7vulbd7rxo7j.cloudfront.net/Yahoo_Sports_Network.m3u8
 #EXTINF:-1 tvg-id="lxhome" tvg-chno="53" channel-number="53" tvg-name="NBC LX Home" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lxhome.png" group-title="Reality",NBC LX Home
 https://plex-xumoent-ch485-e7l5l.fast.nbcuni.com/live/master_5.m3u8
 #EXTINF:-1 tvg-id="pbskids" tvg-chno="54" channel-number="54" tvg-name="PBS Kids" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/pbskids.png" group-title="Kids",PBS Kids
