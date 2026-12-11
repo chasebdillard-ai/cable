@@ -408,7 +408,7 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99991337/hls/master.m3u8?ads.xumo_cha
 #EXTINF:-1 tvg-id="magnoliaselects" tvg-chno="285" channel-number="285" tvg-name="Magnolia Selects" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/magnoliaselects.png" group-title="Movie",Magnolia Selects
 https://magnolia-xumo-us.amagi.tv/hls/amagi_hls_data_magnoliaA-cinelife-xumo/CDN/master.m3u8
 #EXTINF:-1 tvg-id="newkmovies" tvg-chno="286" channel-number="286" tvg-name="NEW Korean Movies & Series" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/newkmovies.png" group-title="Movie",NEW Korean Movies & Series
-https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709
+https://ads.its-newid.net/api/manifest.m3u8?ads.service_id=USAJ30000122O&channel_id=newid_342&tp=samsung_tvplus
 #EXTINF:-1 tvg-id="stashtv" tvg-chno="287" channel-number="287" tvg-name="Stash TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/stashtv.png" group-title="Reality",Stash TV
 https://dbrb49pjoymg4.cloudfront.net/10001/99991300/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991300&ads.caid=Alice&ads._fw_coppa=0&ads.genre=Movie%2CMovies%2CFF%2CEntertainment%2CRomance%2CDocumentary%2CAction%2CGV%2CDrama%2CGD%2CDO&ads._fw_content_genre=Movie%2CMovies%2CFF%2CEntertainment%2CRomance%2CDocumentary%2CAction%2CGV%2CDrama%2CGD%2CDO&ads.xumo_contentId=2492&ads.xumo_contentName=Alice&ads.xumo_providerId=2492&ads.xumo_providerName=Alice&ads.channelId=99991300&ads.appName=xumo
 #EXTINF:-1 tvg-id="monsterjam" tvg-chno="288" channel-number="288" tvg-name="Monster Jam" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/monsterjam.png" group-title="Sports",Monster Jam
