@@ -150,7 +150,7 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99991368/hls/playlist.m3u8?ads.xumo_c
 #EXTINF:-1 tvg-id="estrellatv" tvg-chno="110" channel-number="110" tvg-name="Estrella TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/estrellatv.png" group-title="Spanish",Estrella TV
 https://dbrb49pjoymg4.cloudfront.net/10001/99991746/hls/xumo.m3u8?ads.xumo_channelId=99991746
 #EXTINF:-1 tvg-id="ironchef" tvg-chno="111" channel-number="111" tvg-name="Iron Chef" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ironchef.png" group-title="Food",Iron Chef
-https://jmp2.uk/rok-692ba555e89934599480f8a076f3f949.m3u8
+https://aka-live1050.delivery.roku.com/279f674f-90db-4ecc-9310-2125f308dd6a/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="homecooking" tvg-chno="112" channel-number="112" tvg-name="Home Cooking by Food Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/homecooking.png" group-title="Food",Home Cooking by Food Network
 https://amg00136-wbd-amg00136c79-vizio-us-9382.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="ekeepingup" tvg-chno="113" channel-number="113" tvg-name="E! Keeping Up" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ekeepingup.png" group-title="Reality",E! Keeping Up
