@@ -515,16 +515,6 @@ https://rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8
 https://d1kqz1q7knpsue.cloudfront.net/MotoGP.m3u8
 #EXTINF:-1 tvg-id="ftfsports" tvg-chno="340" channel-number="340" tvg-name="FTF Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ftfsports.png" group-title="Sports",FTF Sports
 https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8
-#EXTINF:-1 tvg-id="lockedonsports" tvg-chno="341" channel-number="341" tvg-name="Locked On Sports Today" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedonsports.png" group-title="Sports",Locked On Sports Today
-https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b184f8e49bc70a6ef3f8331.m3u8
-#EXTINF:-1 tvg-id="lockedoncollege" tvg-chno="342" channel-number="342" tvg-name="Locked On College Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedoncollege.png" group-title="Sports",Locked On College Sports
-https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b1850ed49bc70a6ef3f8333.m3u8
-#EXTINF:-1 tvg-id="lockedonnba" tvg-chno="343" channel-number="343" tvg-name="Locked On NBA" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedonnba.png" group-title="Sports",Locked On NBA
-https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b1855a049bc70a6ef3f833c.m3u8
-#EXTINF:-1 tvg-id="lockedonsec" tvg-chno="344" channel-number="344" tvg-name="Locked On SEC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedonsec.png" group-title="Sports",Locked On SEC
-https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b18590649bc70a6ef3f8342.m3u8
-#EXTINF:-1 tvg-id="lockedonmlb" tvg-chno="345" channel-number="345" tvg-name="Locked On MLB" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedonmlb.png" group-title="Sports",Locked On MLB
-https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b1853cf49bc70a6ef3f8339.m3u8
 #EXTINF:-1 tvg-id="surviveordie" tvg-chno="346" channel-number="346" tvg-name="Survive or Die by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/surviveordie.png" group-title="Reality",Survive or Die by WBTV
 https://amg00136-amg00136c57-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00136-amg00136c57-amgplt0022/playlist.m3u8
 #EXTINF:-1 tvg-id="xtremeoutdoor" tvg-chno="347" channel-number="347" tvg-name="Xtreme Outdoor by HISTORY" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/xtremeoutdoor.png" group-title="Reality",Xtreme Outdoor by HISTORY
