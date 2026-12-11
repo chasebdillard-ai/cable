@@ -505,8 +505,6 @@ https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-jcst5cimx5z92.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBC3900018K6
 #EXTINF:-1 tvg-id="rcm" tvg-chno="335" channel-number="335" tvg-name="RCM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/rcm.png" group-title="Movie",RCM
 https://jmp2.uk/plex-6a1610bebdf296985fd95603-66bfb17c144c201b8b61c10d.m3u8
-#EXTINF:-1 tvg-id="bloodline" tvg-chno="336" channel-number="336" tvg-name="Bloodline Detectives with Nancy Grace" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bloodline.png" group-title="True Crime",Bloodline Detectives with Nancy Grace
-https://jmp2.uk/plex-6a1610bebdf296985fd95603-67cbd119cc5136329877e096.m3u8
 #EXTINF:-1 tvg-id="slvr" tvg-chno="337" channel-number="337" tvg-name="SLVR Sports & Entertainment" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/slvr.png" group-title="Sports",SLVR Sports & Entertainment
 https://dnwqx9ivbd7ay.cloudfront.net/bbb/samshow/samshow.m3u8
 #EXTINF:-1 tvg-id="wrcrally" tvg-chno="338" channel-number="338" tvg-name="WRC Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wrcrally.png" group-title="Sports",WRC Channel
@@ -547,8 +545,6 @@ https://aka-live1050.delivery.roku.com/3a3ee0fd-c506-40fe-8837-0222bfa1fcdb/t2-o
 https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-65622ac05dbccec83a87b641.m3u8
 #EXTINF:-1 tvg-id="primetimesoaps" tvg-chno="361" channel-number="361" tvg-name="Primetime Soaps by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/primetimesoaps.png" group-title="Drama",Primetime Soaps by WBTV
 https://amg00136-amg00136c71-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n2/playlist/amg00136-amg00136c71-amgplt0022/playlist.m3u8
-#EXTINF:-1 tvg-id="boldbeautiful" tvg-chno="362" channel-number="362" tvg-name="The Bold and the Beautiful" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/boldbeautiful.png" group-title="Drama",The Bold and the Beautiful
-https://jmp2.uk/plex-697140a85d851f5e69414688-67d9a3d663c5439aeaf61305.m3u8
 #EXTINF:-1 tvg-id="getfactual" tvg-chno="363" channel-number="363" tvg-name="Get.factual" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/getfactual.png" group-title="Documentary",Get.factual
 https://d1nhni5l2n8hjt.cloudfront.net/gf.m3u8
 #EXTINF:-1 tvg-id="aztecaintl" tvg-chno="364" channel-number="364" tvg-name="Azteca Internacional" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/aztecaintl.png" group-title="Spanish",Azteca Internacional
@@ -562,7 +558,7 @@ https://jmp2.uk/plex-6a1610bebdf296985fd95603-6ae281bf2db2c23c6e881093.m3u8
 #EXTINF:-1 tvg-id="noseyescandalos" tvg-chno="368" channel-number="368" tvg-name="Nosey Escándalos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/noseyescandalos.png" group-title="Spanish",Nosey Escándalos
 https://jmp2.uk/plex-697140a85d851f5e69414688-6154a863e3e4d9577f96b31a.m3u8
 #EXTINF:-1 tvg-id="amasian" tvg-chno="369" channel-number="369" tvg-name="Amasian TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amasian.png" group-title="Anime",Amasian TV
-https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-6838eb6a38304666c89d4e3d.m3u8
+https://amg01923-amg01923c20-ondemandkorea-amesia-5018.playouts.now.amagi.tv/playlist/amg01923-odkmedia-euchannels2-ondemandkoreaamesia/playlist.m3u8?app_name=Amasian
 #EXTINF:-1 tvg-id="wttg" tvg-chno="1000" channel-number="1000" tvg-name="FOX LOCAL DC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wttg.png" group-title="News",FOX LOCAL DC
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wttg-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="ksaz" tvg-chno="1001" channel-number="1001" tvg-name="FOX 10 Phoenix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ksaz.png" group-title="News",FOX 10 Phoenix
