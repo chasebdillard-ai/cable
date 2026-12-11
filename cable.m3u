@@ -56,7 +56,7 @@ https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-yjfh9u7nzg0ag.m3u8?ads.devic
 #EXTINF:-1 tvg-id="tvscomedy" tvg-chno="46" channel-number="46" tvg-name="TVS Comedy Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tvscomedy.png" group-title="Comedy",TVS Comedy Network
 https://rpn.bozztv.com/gusa/gusa-tvscomedy/index.m3u8
 #EXTINF:-1 tvg-id="historyhit" tvg-chno="47" channel-number="47" tvg-name="History Hit" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/historyhit.png" group-title="Documentary",History Hit
-https://lds-timeline-rakuten.amagi.tv/playlist.m3u8
+https://timeline-samsung-uk.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="yahoosn" tvg-chno="52" channel-number="52" tvg-name="Yahoo Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yahoosn.png" group-title="Sports",Yahoo Sports Network
 https://yahoo-samsung.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="lxhome" tvg-chno="53" channel-number="53" tvg-name="NBC LX Home" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lxhome.png" group-title="Reality",NBC LX Home
@@ -504,7 +504,7 @@ https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
 #EXTINF:-1 tvg-id="mytimemovies" tvg-chno="334" channel-number="334" tvg-name="MyTime Movie Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/mytimemovies.png" group-title="Movie",MyTime Movie Network
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-jcst5cimx5z92.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBC3900018K6
 #EXTINF:-1 tvg-id="rcm" tvg-chno="335" channel-number="335" tvg-name="RCM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/rcm.png" group-title="Movie",RCM
-https://jmp2.uk/plex-6a1610bebdf296985fd95603-66bfb17c144c201b8b61c10d.m3u8
+https://samsungau-rialtosamsungaustralia-al2rg.amagi.tv/playlist/samsungau-rialtosamsungaustralia/playlist.m3u8
 #EXTINF:-1 tvg-id="slvr" tvg-chno="337" channel-number="337" tvg-name="SLVR Sports & Entertainment" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/slvr.png" group-title="Sports",SLVR Sports & Entertainment
 https://dnwqx9ivbd7ay.cloudfront.net/bbb/samshow/samshow.m3u8
 #EXTINF:-1 tvg-id="wrcrally" tvg-chno="338" channel-number="338" tvg-name="WRC Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wrcrally.png" group-title="Sports",WRC Channel
@@ -550,7 +550,7 @@ https://d1nhni5l2n8hjt.cloudfront.net/gf.m3u8
 #EXTINF:-1 tvg-id="aztecaintl" tvg-chno="364" channel-number="364" tvg-name="Azteca Internacional" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/aztecaintl.png" group-title="Spanish",Azteca Internacional
 https://azt-mun.otteravision.com/azt/mun/mun.m3u8
 #EXTINF:-1 tvg-id="twdespanol" tvg-chno="365" channel-number="365" tvg-name="The Walking Dead Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/twdespanol.png" group-title="Spanish",The Walking Dead Español
-https://jmp2.uk/plu-5e82bb378601b80007b4bd78.m3u8
+https://amc-twdfanexperience-1-us.xumo.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="amcespanol" tvg-chno="366" channel-number="366" tvg-name="AMC en Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amcespanol.png" group-title="Spanish",AMC en Español
 https://amc-amcespanol-1-us.plex.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="jailespanol" tvg-chno="367" channel-number="367" tvg-name="JAIL en Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/jailespanol.png" group-title="Spanish",JAIL en Español
