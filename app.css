@@ -963,3 +963,13 @@ html.tv #castpill,html.tv #castbar,html.tv [data-cast="1"]{display:none!importan
 #bug[data-id="coliseum"]{right:auto;bottom:auto;left:4%;top:5%;width:14%;height:14%;align-items:flex-start;justify-content:flex-start}#bug[data-id="coliseum"] img{object-position:left top}
 /* 2026-12-11 Chase: NBC (372) see-through bug, upper-left */
 #bug[data-id="nbc"]{right:auto;bottom:auto;left:4%;top:5%;width:14%;height:12%;align-items:flex-start;justify-content:flex-start}#bug[data-id="nbc"] img{object-position:left top}
+#ovslate.sls-nbc{background:radial-gradient(ellipse at 50% 38%,#3a2a08 0%,#1a1204 38%,#070502 72%,#000 100%)}
+#ovslate.sls-nbc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(242,194,48,.12) 0 2cqh,transparent 9cqh),radial-gradient(circle at 82% 22%,rgba(242,194,48,.10) 0 3cqh,transparent 12cqh),radial-gradient(circle at 70% 85%,rgba(200,30,40,.10) 0 4cqh,transparent 14cqh),radial-gradient(circle at 12% 18%,rgba(200,30,40,.09) 0 3cqh,transparent 12cqh);animation:nbcdrift 14s ease-in-out infinite alternate}
+#ovslate.sls-nbc .sl-in{position:relative}
+#ovslate.sls-nbc img{height:50cqh;max-width:80cqw;margin-bottom:3cqh;filter:drop-shadow(0 0 3cqh rgba(242,194,48,.45));animation:nbcglow 4s ease-in-out infinite alternate}
+#ovslate.sls-nbc .sl-p{font:700 3.2cqh/1 var(--ui);letter-spacing:.28em;padding-left:.28em;color:#f2d27a}
+#ovslate.sls-nbc .sl-t{font:800 15cqh/1 var(--ui);margin:1.6cqh 0 1.8cqh;color:#fff;letter-spacing:.02em;text-shadow:0 0 2cqh rgba(242,194,48,.55)}
+#ovslate.sls-nbc .sl-lb{font:600 3.4cqh/1.2 var(--ui);letter-spacing:.14em;color:#e9dcc0;border-top:.25cqh solid rgba(242,194,48,.6);padding-top:1.6cqh}
+@keyframes nbcglow{from{filter:drop-shadow(0 0 2cqh rgba(242,194,48,.3))}to{filter:drop-shadow(0 0 5cqh rgba(242,194,48,.65))}}
+@keyframes nbcdrift{from{transform:scale(1)}to{transform:scale(1.08) translateY(-1cqh)}}
+html.lite #ovslate.sls-nbc::before,html.lite #ovslate.sls-nbc img{animation:none}
