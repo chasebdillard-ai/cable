@@ -571,8 +571,8 @@ https://amc-amcespanol-1-us.plex.wurl.tv/playlist.m3u8
 https://jmp2.uk/plex-6a1610bebdf296985fd95603-6ae281bf2db2c23c6e881093.m3u8
 #EXTINF:-1 tvg-id="noseyescandalos" tvg-chno="368" channel-number="368" tvg-name="Nosey Escándalos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/noseyescandalos.png" group-title="Spanish",Nosey Escándalos
 https://jmp2.uk/plex-697140a85d851f5e69414688-6154a863e3e4d9577f96b31a.m3u8
-#EXTINF:-1 tvg-id="amasian" tvg-chno="369" channel-number="369" tvg-name="FilmRise Anime" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amasian.png" group-title="Anime",FilmRise Anime
-https://dvu7aia8rjlfm.cloudfront.net/master.m3u8
+#EXTINF:-1 tvg-id="amasian" tvg-chno="369" channel-number="369" tvg-name="Amasian TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amasian.png" group-title="Anime",Amasian TV
+https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-6838eb6a38304666c89d4e3d.m3u8
 #EXTINF:-1 tvg-id="wttg" tvg-chno="1000" channel-number="1000" tvg-name="FOX LOCAL DC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wttg.png" group-title="News",FOX LOCAL DC
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wttg-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="ksaz" tvg-chno="1001" channel-number="1001" tvg-name="FOX 10 Phoenix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ksaz.png" group-title="News",FOX 10 Phoenix
