@@ -8,13 +8,13 @@ https://playout.fubo.tv/plex/3.m3u8
 #EXTINF:-1 tvg-id="ion" tvg-chno="7" channel-number="7" tvg-name="ION" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ion.png" group-title="Drama",ION
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/playlist.m3u8
 #EXTINF:-1 tvg-id="tpir" tvg-chno="8" channel-number="8" tvg-name="The Price Is Right" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tpir.png" group-title="Game Show",The Price Is Right
-https://jmp2.uk/rok-4ad47ace83b25065955adca3f8e9bdcf.m3u8
+https://aka-live1050.delivery.roku.com/55a81417-dfad-49bc-9944-4279034c3b82/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="dturbo" tvg-chno="9" channel-number="9" tvg-name="Discovery Turbo TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dturbo.png" group-title="Reality",Discovery Turbo TV
 https://amg00136-wbd-amg00136c57-vizio-us-8927.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="thenest" tvg-chno="10" channel-number="10" tvg-name="The Nest" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/thenest.png" group-title="Reality",The Nest
 https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
 #EXTINF:-1 tvg-id="dickvandyke" tvg-chno="11" channel-number="11" tvg-name="The Dick Van Dyke Show Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/dickvandyke.png" group-title="Comedy",The Dick Van Dyke Show Channel
-https://jmp2.uk/rok-b84d4953c086589c9d5202b7895552a7.m3u8
+https://aka-live1050.delivery.roku.com/53742513-8206-4028-a9f9-f4fdcdd3a9cc/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="afv" tvg-chno="15" channel-number="15" tvg-name="America's Funniest Videos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/afv.png" group-title="Comedy",America's Funniest Videos
 https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="bloomorig" tvg-chno="16" channel-number="16" tvg-name="Bloomberg Originals" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bloomorig.png" group-title="Documentary",Bloomberg Originals
@@ -56,7 +56,7 @@ https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-yjfh9u7nzg0ag.m3u8?ads.devic
 #EXTINF:-1 tvg-id="tvscomedy" tvg-chno="46" channel-number="46" tvg-name="TVS Comedy Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tvscomedy.png" group-title="Comedy",TVS Comedy Network
 https://rpn.bozztv.com/gusa/gusa-tvscomedy/index.m3u8
 #EXTINF:-1 tvg-id="historyhit" tvg-chno="47" channel-number="47" tvg-name="History Hit" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/historyhit.png" group-title="Documentary",History Hit
-https://lds-timeline-plex.amagi.tv/playlist.m3u8
+https://lds-timeline-rakuten.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="yahoosn" tvg-chno="52" channel-number="52" tvg-name="Yahoo Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/yahoosn.png" group-title="Sports",Yahoo Sports Network
 https://d7vulbd7rxo7j.cloudfront.net/Yahoo_Sports_Network.m3u8
 #EXTINF:-1 tvg-id="lxhome" tvg-chno="53" channel-number="53" tvg-name="NBC LX Home" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lxhome.png" group-title="Reality",NBC LX Home
@@ -222,13 +222,13 @@ https://streaming-live-fcdn.api.prd.univisionnow.com/unieast/unieast.isml/hls/un
 #EXTINF:-1 tvg-id="ctvhome" tvg-chno="161" channel-number="161" tvg-name="CTV @ Home" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ctvhome.png" group-title="Lifestyle",CTV @ Home
 https://pb-2x6wv5qbedghk.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-2x6wv5qbedghk/CTV_Home.m3u8?ads.ads_cdn=ak&ads.cdn=ak&ads.service_id=CA14000028T&ads.ssai_vendor=SSSLIVE&pb_type=pb-2x6wv5qbedghk_akamai_mediatailor
 #EXTINF:-1 tvg-id="placesspaces" tvg-chno="162" channel-number="162" tvg-name="Places & Spaces" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/placesspaces.png" group-title="Lifestyle",Places & Spaces
-https://jmp2.uk/rok-65506c44c9535b3787d255f333e7b1f7.m3u8
+https://aka-live1050.delivery.roku.com/561f1bfe-04c8-4109-978e-b5f17483d2f5/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="homeowner" tvg-chno="163" channel-number="163" tvg-name="Today's Homeowner" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/homeowner.png" group-title="Lifestyle",Today's Homeowner
 https://wurljansonmedia.global.transmit.live/hls/67910ced0b2848c81efe74d1/playlist.m3u8?wurl_channel=1162&wurl_name=TodaysHomeowner&coppa=0&uid=&rdid=&ifatype=&dnt=&donotsell=&isgdpr=&gdpr=&country=&pr=&appstoreurl=&bundleid=&appname=&appversion=&dt=&make=&model=&targetad=&fck=&viewsize=&nonce=
 #EXTINF:-1 tvg-id="telemundocc" tvg-chno="165" channel-number="165" tvg-name="Telemundo (Corpus Christi)" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/telemundocc.png" group-title="Spanish",Telemundo (Corpus Christi)
 https://content.uplynk.com/channel/b6a96ed39d694ae1b738faa98cf7dd3f.m3u8
 #EXTINF:-1 tvg-id="earthday365" tvg-chno="166" channel-number="166" tvg-name="EarthDay 365" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/earthday365.png" group-title="Documentary",EarthDay 365
-https://jmp2.uk/rok-0a4f2ecbb9d3f127aa5fc5f31be22842.m3u8
+https://aka-live1050.delivery.roku.com/5fdbb387-8826-46a0-b77c-5e17a37aa54d/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="afroland" tvg-chno="167" channel-number="167" tvg-name="AfroLandTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/afroland.png" group-title="Entertainment",AfroLandTV
 https://alt-al.otteravision.com/alt/al/al.m3u8
 #EXTINF:-1 tvg-id="golazo" tvg-chno="168" channel-number="168" tvg-name="CBS Sports Golazo Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/golazo.png" group-title="Sports",CBS Sports Golazo Network
@@ -488,7 +488,7 @@ https://amg00145-buzzr-bigballs-supermarket-rokuus-iqx8g.amagi.tv/playlist/amg00
 #EXTINF:-1 tvg-id="atk" tvg-chno="326" channel-number="326" tvg-name="America's Test Kitchen" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/atk.png" group-title="Food",America's Test Kitchen
 https://pb-zwcfuzg8t5abc.akamaized.net/Americas_Test_Kitchen.m3u8
 #EXTINF:-1 tvg-id="hellskitchen" tvg-chno="327" channel-number="327" tvg-name="Gordon Ramsay: Hell's Kitchen | Kitchen Nightmares" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/hellskitchen.png" group-title="Food",Gordon Ramsay: Hell's Kitchen | Kitchen Nightmares
-https://jmp2.uk/rok-b8c4f2efe56a512890042011e5cc0884.m3u8
+https://aka-live1050.delivery.roku.com/271cb9b3-1f2d-4762-ae19-0ddb576a7973/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="kartoon" tvg-chno="328" channel-number="328" tvg-name="Kartoon Channel!" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/kartoon.png" group-title="Kids",Kartoon Channel!
 https://hlspackager.akamaized.net/live/DB/KARTOON_CHANNEL/HLS/KARTOON_CHANNEL.m3u8
 #EXTINF:-1 tvg-id="classiccinema" tvg-chno="329" channel-number="329" tvg-name="Classic Cinema by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/classiccinema.png" group-title="Movie",Classic Cinema by WBTV
@@ -540,9 +540,9 @@ https://jmp2.uk/plex-6a1610bebdf296985fd95603-65bd5a538314c24e11553543.m3u8
 #EXTINF:-1 tvg-id="80ssitcoms" tvg-chno="357" channel-number="357" tvg-name="80's Sitcom Flashback" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/80ssitcoms.png" group-title="Classic",80's Sitcom Flashback
 https://jmp2.uk/plex-6a1610bebdf296985fd95603-65fca98c60dc164e8f272332.m3u8
 #EXTINF:-1 tvg-id="alf" tvg-chno="358" channel-number="358" tvg-name="ALF" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/alf.png" group-title="Comedy",ALF
-https://jmp2.uk/rok-fac7a914e241bef68c80c2f6e549458e.m3u8
+https://aka-live1050.delivery.roku.com/83be34ec-2fb9-4794-8569-260f8e790045/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="edsullivan" tvg-chno="359" channel-number="359" tvg-name="The Ed Sullivan Show" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/edsullivan.png" group-title="Classic",The Ed Sullivan Show
-https://jmp2.uk/rok-707e6e216be8369fb30f6960f8cf667e.m3u8
+https://aka-live1050.delivery.roku.com/3a3ee0fd-c506-40fe-8837-0222bfa1fcdb/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="bbcscifi" tvg-chno="360" channel-number="360" tvg-name="BBC Sci-Fi" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bbcscifi.png" group-title="Sci-Fi",BBC Sci-Fi
 https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-65622ac05dbccec83a87b641.m3u8
 #EXTINF:-1 tvg-id="primetimesoaps" tvg-chno="361" channel-number="361" tvg-name="Primetime Soaps by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/primetimesoaps.png" group-title="Drama",Primetime Soaps by WBTV
