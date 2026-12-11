@@ -449,6 +449,130 @@ https://amg00735-amg00735c45-samsung-in-11524.playouts.now.amagi.tv/ts-ap-s1-n1/
 https://wurljansonmedia.global.transmit.live/hls/69029561e0b3f0f215eef867/playlist.m3u8?wurl_channel=1379&wurl_name=KidsTV&coppa=1&uid=&rdid=&ifatype=&dnt=&donotsell=&isgdpr=&gdpr=&country=&pr=&appstoreurl=&bundleid=&appname=&appversion=&dt=&make=&model=&targetad=&fck=&viewsize=&nonce=
 #EXTINF:-1 tvg-id="mariobros" tvg-chno="307" channel-number="307" tvg-name="Super Mario Bros." tvg-logo="https://chasebdillard-ai.github.io/cable/logos/mariobros.png" group-title="Kids",Super Mario Bros.
 https://aka-live1050.delivery.roku.com/4c394a43-2ae4-493b-acce-7dd7700495ef/t2-origin/out/v1/live.m3u8
+#EXTINF:-1 tvg-id="localish" tvg-chno="308" channel-number="308" tvg-name="Localish" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/localish.png" group-title="Lifestyle",Localish
+https://dnmfq3sh1jipj.cloudfront.net/DisneyLocalish.m3u8
+#EXTINF:-1 tvg-id="strangelyaddicting" tvg-chno="309" channel-number="309" tvg-name="Strangely Addicting by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/strangelyaddicting.png" group-title="Reality",Strangely Addicting by WBTV
+https://amg00136-amg00136c8-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00136-amg00136c8-amgplt0022/playlist.m3u8
+#EXTINF:-1 tvg-id="todayallday" tvg-chno="310" channel-number="310" tvg-name="TODAY All Day" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/todayallday.png" group-title="News",TODAY All Day
+https://d37kx062o4ii0p.cloudfront.net/master.m3u8
+#EXTINF:-1 tvg-id="cowboysports" tvg-chno="311" channel-number="311" tvg-name="Cowboy+ Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cowboysports.png" group-title="Sports",Cowboy+ Sports
+https://a-cdn.klowdtv.com/live3/cowboy_720p/playlist.m3u8
+#EXTINF:-1 tvg-id="pgatour" tvg-chno="312" channel-number="312" tvg-name="PGA TOUR" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/pgatour.png" group-title="Sports",PGA TOUR
+https://d11k1mnrgfposz.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-id="womenssports" tvg-chno="313" channel-number="313" tvg-name="Women's Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/womenssports.png" group-title="Sports",Women's Sports Network
+https://d39accvx65hq9o.cloudfront.net/Womens_Sports_Network.m3u8
+#EXTINF:-1 tvg-id="maverickblack" tvg-chno="314" channel-number="314" tvg-name="Maverick Black Cinema" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/maverickblack.png" group-title="Movie",Maverick Black Cinema
+https://maverick-maverick-black-cinema-3-us.roku.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="hersphere" tvg-chno="315" channel-number="315" tvg-name="HerSphere by Lionsgate" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/hersphere.png" group-title="Movie",HerSphere by Lionsgate
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-xtacnweh8v9x6.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=US3000006DF
+#EXTINF:-1 tvg-id="carolburnett" tvg-chno="316" channel-number="316" tvg-name="The Carol Burnett Show" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/carolburnett.png" group-title="Comedy",The Carol Burnett Show
+https://vizioaaaa-carol-burnett-vizio-xam92.amagi.tv/playlist/vizioAAAA-carol-burnett-vizio/playlist.m3u8
+#EXTINF:-1 tvg-id="johnnycarson" tvg-chno="317" channel-number="317" tvg-name="Johnny Carson TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/johnnycarson.png" group-title="Talk Show",Johnny Carson TV
+https://vizioaaaa-johnnycarson-vizio-8fyqr.amagi.tv/playlist/vizioAAAA-johnnycarson-vizio/playlist.m3u8
+#EXTINF:-1 tvg-id="wanteddoa" tvg-chno="318" channel-number="318" tvg-name="Wanted: Dead or Alive" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wanteddoa.png" group-title="Western",Wanted: Dead or Alive
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-7lflobphnxe0n.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=US190000918
+#EXTINF:-1 tvg-id="baywatch" tvg-chno="319" channel-number="319" tvg-name="Baywatch" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/baywatch.png" group-title="Drama",Baywatch
+https://amg00145-buzzr-bigballs-baywatch-rokuus-qq7iy.amagi.tv/playlist/amg00145-buzzr-bigballs-baywatch-rokuus/playlist.m3u8
+#EXTINF:-1 tvg-id="hitsitcoms" tvg-chno="320" channel-number="320" tvg-name="Hit Sitcoms by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/hitsitcoms.png" group-title="Comedy",Hit Sitcoms by WBTV
+https://amg00136-amg00136c62-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n2/playlist/amg00136-amg00136c62-amgplt0022/playlist.m3u8
+#EXTINF:-1 tvg-id="retroblacklaughs" tvg-chno="321" channel-number="321" tvg-name="Retro Black Laughs by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/retroblacklaughs.png" group-title="Comedy",Retro Black Laughs by WBTV
+https://amg00136-amg00136c176-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00136-amg00136c176-amgplt0022/playlist.m3u8
+#EXTINF:-1 tvg-id="angermgmt" tvg-chno="322" channel-number="322" tvg-name="Anger Management" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/angermgmt.png" group-title="Comedy",Anger Management
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-ztjg0a3f5vlx6.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=US1900015FR
+#EXTINF:-1 tvg-id="arewethereyet" tvg-chno="323" channel-number="323" tvg-name="Are We There Yet?" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/arewethereyet.png" group-title="Comedy",Are We There Yet?
+https://amg00353-lionsgatestudio-arewethereyet-vizious-1b2pj.amagi.tv/playlist/amg00353-lionsgatestudio-arewethereyet-vizious/playlist.m3u8
+#EXTINF:-1 tvg-id="familyfeud" tvg-chno="324" channel-number="324" tvg-name="Family Feud" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/familyfeud.png" group-title="Game Show",Family Feud
+https://d1q33ot7gjytx7.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-jn0otesexa17w/master.m3u8?useRelativeUrls=true&skipBeacons=true&declaredCC1Language=en&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=US5000053YV
+#EXTINF:-1 tvg-id="supermarketsweep" tvg-chno="325" channel-number="325" tvg-name="Supermarket Sweep" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/supermarketsweep.png" group-title="Game Show",Supermarket Sweep
+https://amg00145-buzzr-bigballs-supermarket-rokuus-iqx8g.amagi.tv/playlist/amg00145-buzzr-bigballs-supermarket-rokuus/playlist.m3u8
+#EXTINF:-1 tvg-id="atk" tvg-chno="326" channel-number="326" tvg-name="America's Test Kitchen" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/atk.png" group-title="Food",America's Test Kitchen
+https://pb-zwcfuzg8t5abc.akamaized.net/Americas_Test_Kitchen.m3u8
+#EXTINF:-1 tvg-id="hellskitchen" tvg-chno="327" channel-number="327" tvg-name="Gordon Ramsay: Hell's Kitchen | Kitchen Nightmares" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/hellskitchen.png" group-title="Food",Gordon Ramsay: Hell's Kitchen | Kitchen Nightmares
+https://jmp2.uk/rok-b8c4f2efe56a512890042011e5cc0884.m3u8
+#EXTINF:-1 tvg-id="kartoon" tvg-chno="328" channel-number="328" tvg-name="Kartoon Channel!" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/kartoon.png" group-title="Kids",Kartoon Channel!
+https://hlspackager.akamaized.net/live/DB/KARTOON_CHANNEL/HLS/KARTOON_CHANNEL.m3u8
+#EXTINF:-1 tvg-id="classiccinema" tvg-chno="329" channel-number="329" tvg-name="Classic Cinema by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/classiccinema.png" group-title="Movie",Classic Cinema by WBTV
+https://live-manifest.production-public.tubi.io/live/c9a11be6-98bc-4a1b-a8f0-6236bffa7286/playlist.m3u8
+#EXTINF:-1 tvg-id="silentwitness" tvg-chno="330" channel-number="330" tvg-name="BBC Silent Witness & New Tricks" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/silentwitness.png" group-title="Mystery",BBC Silent Witness & New Tricks
+https://linear-797.frequency.stream/mt/vizio/797/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-id="jackhanna" tvg-chno="331" channel-number="331" tvg-name="The Jack Hanna Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/jackhanna.png" group-title="Nature",The Jack Hanna Channel
+https://vizioaaaa-litton-jackhannah-vizio-pjjjf.amagi.tv/playlist/vizioAAAA-litton-jackhannah-vizio/playlist.m3u8
+#EXTINF:-1 tvg-id="crimescults" tvg-chno="332" channel-number="332" tvg-name="Crimes Cults Killers by A&E" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/crimescults.png" group-title="True Crime",Crimes Cults Killers by A&E
+https://d3ox1t0pcya837.cloudfront.net/v1/aenetworks_kriminal_1/samsungheadend_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 tvg-id="euronews" tvg-chno="333" channel-number="333" tvg-name="Euronews English" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/euronews.png" group-title="News",Euronews English
+https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
+#EXTINF:-1 tvg-id="mytimemovies" tvg-chno="334" channel-number="334" tvg-name="MyTime Movie Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/mytimemovies.png" group-title="Movie",MyTime Movie Network
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-jcst5cimx5z92.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBC3900018K6
+#EXTINF:-1 tvg-id="rcm" tvg-chno="335" channel-number="335" tvg-name="RCM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/rcm.png" group-title="Movie",RCM
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-66bfb17c144c201b8b61c10d.m3u8
+#EXTINF:-1 tvg-id="bloodline" tvg-chno="336" channel-number="336" tvg-name="Bloodline Detectives with Nancy Grace" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bloodline.png" group-title="True Crime",Bloodline Detectives with Nancy Grace
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-67cbd119cc5136329877e096.m3u8
+#EXTINF:-1 tvg-id="slvr" tvg-chno="337" channel-number="337" tvg-name="SLVR Sports & Entertainment" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/slvr.png" group-title="Sports",SLVR Sports & Entertainment
+https://dnwqx9ivbd7ay.cloudfront.net/bbb/samshow/samshow.m3u8
+#EXTINF:-1 tvg-id="wrcrally" tvg-chno="338" channel-number="338" tvg-name="WRC Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wrcrally.png" group-title="Sports",WRC Channel
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b059146e15be785f72934cc.m3u8
+#EXTINF:-1 tvg-id="motogp" tvg-chno="339" channel-number="339" tvg-name="MotoGP Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/motogp.png" group-title="Sports",MotoGP Channel
+https://d1kqz1q7knpsue.cloudfront.net/MotoGP.m3u8
+#EXTINF:-1 tvg-id="ftfsports" tvg-chno="340" channel-number="340" tvg-name="FTF Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ftfsports.png" group-title="Sports",FTF Sports
+https://1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8
+#EXTINF:-1 tvg-id="lockedonsports" tvg-chno="341" channel-number="341" tvg-name="Locked On Sports Today" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedonsports.png" group-title="Sports",Locked On Sports Today
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b184f8e49bc70a6ef3f8331.m3u8
+#EXTINF:-1 tvg-id="lockedoncollege" tvg-chno="342" channel-number="342" tvg-name="Locked On College Sports" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedoncollege.png" group-title="Sports",Locked On College Sports
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b1850ed49bc70a6ef3f8333.m3u8
+#EXTINF:-1 tvg-id="lockedonnba" tvg-chno="343" channel-number="343" tvg-name="Locked On NBA" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedonnba.png" group-title="Sports",Locked On NBA
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b1855a049bc70a6ef3f833c.m3u8
+#EXTINF:-1 tvg-id="lockedonsec" tvg-chno="344" channel-number="344" tvg-name="Locked On SEC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedonsec.png" group-title="Sports",Locked On SEC
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b18590649bc70a6ef3f8342.m3u8
+#EXTINF:-1 tvg-id="lockedonmlb" tvg-chno="345" channel-number="345" tvg-name="Locked On MLB" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/lockedonmlb.png" group-title="Sports",Locked On MLB
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6b1853cf49bc70a6ef3f8339.m3u8
+#EXTINF:-1 tvg-id="surviveordie" tvg-chno="346" channel-number="346" tvg-name="Survive or Die by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/surviveordie.png" group-title="Reality",Survive or Die by WBTV
+https://amg00136-amg00136c57-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00136-amg00136c57-amgplt0022/playlist.m3u8
+#EXTINF:-1 tvg-id="xtremeoutdoor" tvg-chno="347" channel-number="347" tvg-name="Xtreme Outdoor by HISTORY" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/xtremeoutdoor.png" group-title="Reality",Xtreme Outdoor by HISTORY
+https://dxagbr7yc4m1d.cloudfront.net/v1/aenetworks_skills_thrills_1/samsungheadend_us/latest/main/hls/playlist.m3u8
+#EXTINF:-1 tvg-id="mayday" tvg-chno="348" channel-number="348" tvg-name="Mayday: Air Disaster" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/mayday.png" group-title="Documentary",Mayday: Air Disaster
+https://d1vx4007e1im6x.cloudfront.net/playlist.m3u8
+#EXTINF:-1 tvg-id="realemergency" tvg-chno="349" channel-number="349" tvg-name="Real Emergency" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/realemergency.png" group-title="Reality",Real Emergency
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6aa9bc040832270987394353.m3u8
+#EXTINF:-1 tvg-id="chaosoncam" tvg-chno="350" channel-number="350" tvg-name="Chaos on Cam by A&E" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/chaosoncam.png" group-title="Reality",Chaos on Cam by A&E
+https://amg00276-amg00276c19-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n2/playlist/amg00276-amg00276c19-amgplt0022/playlist.m3u8
+#EXTINF:-1 tvg-id="rigtv" tvg-chno="351" channel-number="351" tvg-name="RIG TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/rigtv.png" group-title="Reality",RIG TV
+https://d3czphc6lk67kh.cloudfront.net/RIG_TV.m3u8
+#EXTINF:-1 tvg-id="soreal" tvg-chno="352" channel-number="352" tvg-name="So... Real" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/soreal.png" group-title="Reality",So... Real
+https://all3media-soreal-1-gb.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="sherlock" tvg-chno="353" channel-number="353" tvg-name="The Sherlock Holmes Channel" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/sherlock.png" group-title="Mystery",The Sherlock Holmes Channel
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-66ce3fc059062698a13c39e1.m3u8
+#EXTINF:-1 tvg-id="addamsfamily" tvg-chno="354" channel-number="354" tvg-name="The Addams Family by MGM" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/addamsfamily.png" group-title="Comedy",The Addams Family by MGM
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-689fb7110a486aeba3c7917c.m3u8
+#EXTINF:-1 tvg-id="21jumpstreet" tvg-chno="355" channel-number="355" tvg-name="21 Jump Street" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/21jumpstreet.png" group-title="Drama",21 Jump Street
+https://d1oefjzrirx6fc.cloudfront.net/21_Jump_Street_SONO6.m3u8
+#EXTINF:-1 tvg-id="nonstop90s" tvg-chno="356" channel-number="356" tvg-name="Non-Stop '90s" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/nonstop90s.png" group-title="Classic",Non-Stop '90s
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-65bd5a538314c24e11553543.m3u8
+#EXTINF:-1 tvg-id="80ssitcoms" tvg-chno="357" channel-number="357" tvg-name="80's Sitcom Flashback" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/80ssitcoms.png" group-title="Classic",80's Sitcom Flashback
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-65fca98c60dc164e8f272332.m3u8
+#EXTINF:-1 tvg-id="alf" tvg-chno="358" channel-number="358" tvg-name="ALF" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/alf.png" group-title="Comedy",ALF
+https://jmp2.uk/rok-fac7a914e241bef68c80c2f6e549458e.m3u8
+#EXTINF:-1 tvg-id="edsullivan" tvg-chno="359" channel-number="359" tvg-name="The Ed Sullivan Show" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/edsullivan.png" group-title="Classic",The Ed Sullivan Show
+https://jmp2.uk/rok-707e6e216be8369fb30f6960f8cf667e.m3u8
+#EXTINF:-1 tvg-id="bbcscifi" tvg-chno="360" channel-number="360" tvg-name="BBC Sci-Fi" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/bbcscifi.png" group-title="Sci-Fi",BBC Sci-Fi
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-65622ac05dbccec83a87b641.m3u8
+#EXTINF:-1 tvg-id="primetimesoaps" tvg-chno="361" channel-number="361" tvg-name="Primetime Soaps by WBTV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/primetimesoaps.png" group-title="Drama",Primetime Soaps by WBTV
+https://amg00136-amg00136c71-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n2/playlist/amg00136-amg00136c71-amgplt0022/playlist.m3u8
+#EXTINF:-1 tvg-id="boldbeautiful" tvg-chno="362" channel-number="362" tvg-name="The Bold and the Beautiful" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/boldbeautiful.png" group-title="Drama",The Bold and the Beautiful
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-67d9a3d663c5439aeaf61305.m3u8
+#EXTINF:-1 tvg-id="getfactual" tvg-chno="363" channel-number="363" tvg-name="Get.factual" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/getfactual.png" group-title="Documentary",Get.factual
+https://d1nhni5l2n8hjt.cloudfront.net/gf.m3u8
+#EXTINF:-1 tvg-id="aztecaintl" tvg-chno="364" channel-number="364" tvg-name="Azteca Internacional" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/aztecaintl.png" group-title="Spanish",Azteca Internacional
+https://azt-mun.otteravision.com/azt/mun/mun.m3u8
+#EXTINF:-1 tvg-id="twdespanol" tvg-chno="365" channel-number="365" tvg-name="The Walking Dead Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/twdespanol.png" group-title="Spanish",The Walking Dead Español
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6848269efd17cd629e5df2ea.m3u8
+#EXTINF:-1 tvg-id="amcespanol" tvg-chno="366" channel-number="366" tvg-name="AMC en Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amcespanol.png" group-title="Spanish",AMC en Español
+https://amc-amcespanol-1-us.plex.wurl.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="jailespanol" tvg-chno="367" channel-number="367" tvg-name="JAIL en Español" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/jailespanol.png" group-title="Spanish",JAIL en Español
+https://jmp2.uk/plex-6a1610bebdf296985fd95603-6ae281bf2db2c23c6e881093.m3u8
+#EXTINF:-1 tvg-id="noseyescandalos" tvg-chno="368" channel-number="368" tvg-name="Nosey Escándalos" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/noseyescandalos.png" group-title="Spanish",Nosey Escándalos
+https://jmp2.uk/plex-697140a85d851f5e69414688-6154a863e3e4d9577f96b31a.m3u8
+#EXTINF:-1 tvg-id="amasian" tvg-chno="369" channel-number="369" tvg-name="Amasian TV" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/amasian.png" group-title="Anime",Amasian TV
+https://jmp2.uk/plex-647f8d22a2fc3fadb4721685-6838eb6a38304666c89d4e3d.m3u8
 #EXTINF:-1 tvg-id="wttg" tvg-chno="1000" channel-number="1000" tvg-name="FOX LOCAL DC" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wttg.png" group-title="News",FOX LOCAL DC
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wttg-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="ksaz" tvg-chno="1001" channel-number="1001" tvg-name="FOX 10 Phoenix" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/ksaz.png" group-title="News",FOX 10 Phoenix
