@@ -958,3 +958,6 @@ html.tv #castpill,html.tv #castbar,html.tv [data-cast="1"]{display:none!importan
 @keyframes mfcBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}}
 @keyframes mfcGlow{0%,100%{box-shadow:0 0 8px rgba(246,201,69,.4),0 3px 12px rgba(0,0,0,.6)}50%{box-shadow:0 0 22px rgba(246,201,69,.9),0 3px 12px rgba(0,0,0,.6)}}
 @media (prefers-reduced-motion:reduce){#ovcd.cds-mfc,#ovcd.cds-mfc::before,#ovcd.cds-mfc::after,#ovcd.cds-mfc img,#ovcd.cds-mfc .cd-t{animation:none}}
+
+/* 2026-12-11 Chase: WWF Coliseum (371) bug bigger, upper-left */
+#bug[data-id="coliseum"]{right:auto;bottom:auto;left:4%;top:5%;width:14%;height:14%;align-items:flex-start;justify-content:flex-start}#bug[data-id="coliseum"] img{object-position:left top}
