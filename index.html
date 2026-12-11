@@ -356,5 +356,9 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="aaa-bug.js?v=f9b03baa" defer></script>
 <script src="wbal-slate.js?v=296ad476" defer></script>
 <script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=06d42d6e").catch(function () {}); });</script>
+<script>/* auto-update: Fire TV / TV apps keep the page open for days; check for a new build and reload */
+(function(){function cur(){var m=document.querySelector('meta[name="cable-live"]');return m&&m.content}
+function chk(){try{fetch('./?u='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/name="cable-live" content="([^"]+)"/);if(m&&cur()&&m[1]!==cur()){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration&&navigator.serviceWorker.getRegistration().then(function(g){g&&g.update()})}catch(e){}setTimeout(function(){location.reload()},1500)}}).catch(function(){})}catch(e){}}
+setTimeout(chk,5000);setInterval(chk,600000);document.addEventListener('visibilitychange',function(){document.hidden||chk()})})();</script>
 </body>
 </html>
