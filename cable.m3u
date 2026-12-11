@@ -49,6 +49,8 @@ https://amg00136-amg00136c177-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playl
 https://younghollywood-vizio.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="comet" tvg-chno="43" channel-number="43" tvg-name="COMET" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/comet.png" group-title="Sci-Fi",COMET
 https://fast-channels.sinclairstoryline.com/COMET/index.m3u8
+#EXTINF:-1 tvg-id="littlehouse" tvg-chno="44" channel-number="44" tvg-name="Little House on the Prairie" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/littlehouse.png" group-title="Drama",Little House on the Prairie
+https://xumo-xumoent-vc-121-ghge7.fast.nbcuni.com/live/master.m3u8
 #EXTINF:-1 tvg-id="scrippssports" tvg-chno="45" channel-number="45" tvg-name="Scripps Sports Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/scrippssports.png" group-title="Sports",Scripps Sports Network
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-yjfh9u7nzg0ag.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=US400221W2
 #EXTINF:-1 tvg-id="tvscomedy" tvg-chno="46" channel-number="46" tvg-name="TVS Comedy Network" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/tvscomedy.png" group-title="Comedy",TVS Comedy Network
