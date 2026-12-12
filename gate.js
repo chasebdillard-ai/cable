@@ -45,7 +45,7 @@
     '<div class="cg-cd" aria-live="off"><div class="cg-u"><div class="cg-n" id="cg-h">--</div><div class="cg-l">Hours</div></div>' +
     '<div class="cg-u"><div class="cg-n" id="cg-m">--</div><div class="cg-l">Minutes</div></div><div class="cg-u"><div class="cg-n" id="cg-s">--</div><div class="cg-l">Seconds</div></div></div>' +
     '<p class="cg-f">Thursday, November 19 &middot; 10:00 PM Eastern &middot; 9:00 PM Central &middot; 7:00 PM Pacific<br>Keep this screen open &mdash; it turns on by itself.</p>' +
-    '<div class="cg-don"><a class="hkd-btn hkd-lg" id="cg-donate" href="https://cash.app/$WrestleWorldPlus" target="_blank" rel="noopener" aria-label="Donate: support us on Cash App, $WrestleWorldPlus"><span class="hkd-l"><span class="hkd-ic" aria-hidden="true">$</span>DONATE</span><span class="hkd-s">Support us on Cash App &middot; $WrestleWorldPlus</span></a></div></div>';
+    '<div class="cg-don"><a class="hkd-btn hkd-lg" id="cg-donate" href="https://cash.app/$cableOfficial" target="_blank" rel="noopener" aria-label="Donate: Cash App $cableOfficial or Venmo @OfficialCable"><span class="hkd-l"><span class="hkd-ic" aria-hidden="true">$</span>DONATE</span><span class="hkd-s">Cash App $cableOfficial &middot; Venmo @OfficialCable</span></a></div></div>';
   function mount() { if (!el.parentNode) (D.body || de).appendChild(el); }
   if (D.body) mount(); else D.addEventListener("DOMContentLoaded", mount);
   // swallow every key / remote press while gated (capture phase, before the app's handlers)

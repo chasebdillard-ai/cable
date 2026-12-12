@@ -8,7 +8,7 @@
   "use strict";
   if (W.CABLE_PERKS) return;
   var LS = "cable_perks", LS_OWN = "cable_perks_own", LS_VOTE = "cable_perks_votes", DAY = 864e5, TERM = 31 * DAY;
-  var cfg = { codes: [], revoked: [], donors: [], polls: [], contact: {}, price: "$10", cashtag: "$WrestleWorldPlus" };
+  var cfg = { codes: [], revoked: [], donors: [], polls: [], contact: {}, price: "$10", cashtag: "$cableOfficial", venmo: "@OfficialCable" };
   var st = read(LS) || {}, box = null, fi = 0, view = "home";
 
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
@@ -150,7 +150,7 @@
   }
   function joinHTML() {
     return '<h2>Join Cable Perks</h2><ol class="pk-steps">' +
-      '<li>Donate <b>' + esc(cfg.price) + '</b> on Cash App to <b>' + esc(cfg.cashtag) + '</b>.</li>' +
+      '<li>Donate <b>' + esc(cfg.price) + '</b> on Cash App to <b>' + esc(cfg.cashtag) + '</b>' + (cfg.venmo ? ' or Venmo to <b>' + esc(cfg.venmo) + '</b>' : '') + '.</li>' +
       '<li>Send a screenshot of the payment with the button below.</li>' +
       '<li>You get a code back. Enter it here to unlock everything for 31 days.</li></ol>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="cash">\ud83d\udcb5 Donate</button>' +
@@ -225,7 +225,7 @@
       case "close": return close();
       case "home": case "join": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
       case "cash": if (W.HKDonate) { if (isTV()) W.HKDonate.open(); else W.HKDonate.go(); } return;
-      case "proof": return send("Proof of donation", "Hi! I donated " + cfg.price + " to " + cfg.cashtag + " for Cable Perks. My payment screenshot is attached.\n\nCash App name on the payment: ", "Attach your screenshot and send.");
+      case "proof": return send("Proof of donation", "Hi! I donated " + cfg.price + " to " + cfg.cashtag + (cfg.venmo ? " / " + cfg.venmo : "") + " for Cable Perks. My payment screenshot is attached.\n\nCash App or Venmo name on the payment: ", "Attach your screenshot and send.");
       case "dounlock": var e = unlock(val("code")); if (e) return msg(e); toast("\u2714 Cable Perks unlocked. Thank you!", 3500); return go("home");
       case "saveown":
         var src = val("src"), nm = val("name") || "My Channel";
