@@ -71,6 +71,20 @@
       era: "2018 · iPhone XR",
       color: "#c4000f",
       desc: "Super shiny glossy red glass like the iPhone XR (PRODUCT)RED, with polished silver focus."
+    },
+    {
+      id: "cableflix",
+      label: "Cableflix",
+      era: "2026 · Streaming",
+      color: "#141414",
+      desc: "Modern Netflix look: jet black, flat dark tiles, signature red accents and crisp white focus outlines."
+    },
+    {
+      id: "cableubi",
+      label: "Cable-ubi",
+      era: "2026 · Free Streaming",
+      color: "#0a0014",
+      desc: "Modern Tubi look: deep purple-black, electric purple focus, bright yellow highlights and rounded pills."
     }
   ];
 
@@ -83,7 +97,9 @@
     "cyber2099": "cyber2099", "cyberpunk": "cyber2099", "2099": "cyber2099", "cyber": "cyber2099",
     "hotel98": "hotel98", "hotel": "hotel98", "1998": "hotel98", "hospitality": "hotel98",
     "liquidglass": "liquidglass", "glass": "liquidglass", "liquid": "liquidglass", "ios26": "liquidglass",
-    "productred": "productred", "red": "productred", "xr": "productred", "iphonexr": "productred", "iredxr": "productred", "ired": "productred"
+    "productred": "productred", "red": "productred", "xr": "productred", "iphonexr": "productred", "iredxr": "productred", "ired": "productred",
+    "cableflix": "cableflix", "flix": "cableflix", "netflix": "cableflix",
+    "cableubi": "cableubi", "ubi": "cableubi", "tubi": "cableubi"
   };
 
   function normalize(v) {
