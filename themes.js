@@ -85,6 +85,13 @@
       era: "2026 · Free Streaming",
       color: "#0a0014",
       desc: "Modern Tubi look: deep purple-black, electric purple focus, bright yellow highlights and rounded pills."
+    },
+    {
+      id: "holidays",
+      label: "Home for the Holidays",
+      era: "1990s · Christmas",
+      color: "#14603a",
+      desc: "A '90s Christmas: twinkling colored string lights, swinging ornaments, shiny red-and-green wrapping paper and gold foil focus."
     }
   ];
 
@@ -99,7 +106,8 @@
     "liquidglass": "liquidglass", "glass": "liquidglass", "liquid": "liquidglass", "ios26": "liquidglass",
     "productred": "productred", "red": "productred", "xr": "productred", "iphonexr": "productred", "iredxr": "productred", "ired": "productred",
     "cableflix": "cableflix", "flix": "cableflix", "netflix": "cableflix",
-    "cableubi": "cableubi", "ubi": "cableubi", "tubi": "cableubi"
+    "cableubi": "cableubi", "ubi": "cableubi", "tubi": "cableubi",
+    "holidays": "holidays", "christmas": "holidays", "xmas": "holidays", "homefortheholidays": "holidays"
   };
 
   function normalize(v) {

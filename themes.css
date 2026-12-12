@@ -1173,3 +1173,84 @@ html[data-theme="cableubi"] #cable-ticker .tk-brand{background:#fff200;color:#10
 .tp-pv.m-cableubi .tp-pv-grid i{background:#1a0a2e;color:#fff;border:1px solid #2a1747;border-radius:10px}
 .tp-pv.m-cableubi .tp-pv-grid i.hi{background:#7408ff;color:#fff}
 .tp-pv.m-cableubi .tp-pv-grid i.ch{justify-content:center}
+
+/* ==========================================================================
+   ERA 11: HOME FOR THE HOLIDAYS (1990s Christmas)
+   ========================================================================== */
+@keyframes hfh-a{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes hfh-b{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes hfh-sw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+html[data-theme="holidays"]{
+  --bg:#0b2a18;--bg2:#0e331e;--s1:#123d25;--s2:#17492d;--s3:#1d5636;--s4:#246640;
+  --ln:rgba(255,215,90,.25);--ln2:rgba(255,215,90,.55);
+  --tx:#fffaf0;--tx2:#f3e7c9;--tx3:#cbbd96;
+  --red:#e3263c;--red2:#ff3b50;--gold:#f4c84a;--ice:#fff;--ok:#4ee06a;
+  --r:8px;--r2:12px;
+  --disp:"Georgia","Times New Roman",serif;--ui:"Trebuchet MS","Verdana",system-ui,sans-serif;
+}
+html[data-theme="holidays"].wf{--disp:"Georgia","Times New Roman",serif;--ui:"Trebuchet MS","Verdana",system-ui,sans-serif}
+html[data-theme="holidays"] #tv{background:
+  radial-gradient(2px 2px at 12% 30%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 38% 62%,rgba(255,255,255,.55),transparent),
+  radial-gradient(2px 2px at 71% 44%,rgba(255,255,255,.6),transparent),radial-gradient(2px 2px at 88% 78%,rgba(255,255,255,.5),transparent),
+  radial-gradient(120% 70% at 50% 0%,rgba(255,200,90,.14),transparent 60%),
+  repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 10px,transparent 10px 28px),
+  linear-gradient(180deg,#0e331e,#08200f)}
+html[data-theme="holidays"] #nav{background:linear-gradient(180deg,#7d0a1c,#5a0714 85%,rgba(90,7,20,.0));border:0;
+  box-shadow:inset 0 -6px 0 -2px #f4c84a}
+html[data-theme="holidays"] #nav::before,html[data-theme="holidays"] #nav::after{content:"";position:absolute;left:0;right:0;bottom:-26px;height:30px;pointer-events:none;background-size:60px 30px;background-repeat:repeat-x}
+html[data-theme="holidays"] #nav::before{background-image:radial-gradient(circle at 15px 14px,#ff2d2d 0 5px,rgba(255,45,45,.45) 6px,transparent 12px),radial-gradient(circle at 45px 18px,#2f7bff 0 5px,rgba(47,123,255,.45) 6px,transparent 12px),radial-gradient(ellipse 34px 10px at 30px 0,transparent 8px,#173d1f 9px,#173d1f 10px,transparent 11px);animation:hfh-a 1.6s steps(2,jump-none) infinite}
+html[data-theme="holidays"] #nav::after{background-image:radial-gradient(circle at 30px 18px,#2bdc4b 0 5px,rgba(43,220,75,.45) 6px,transparent 12px),radial-gradient(circle at 60px 14px,#ffd21f 0 5px,rgba(255,210,31,.45) 6px,transparent 12px),radial-gradient(ellipse 34px 10px at 30px 0,transparent 8px,#173d1f 9px,#173d1f 10px,transparent 11px);animation:hfh-b 1.6s steps(2,jump-none) infinite}
+html[data-theme="holidays"] .nv{color:#fff3d6;border-radius:999px;background:transparent;border:0}
+html[data-theme="holidays"] .nv.on{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 18px),linear-gradient(180deg,#14603a,#0b3d24)!important;color:#fff!important;border:2px solid #f4c84a!important;box-shadow:none!important}
+html[data-theme="holidays"] .banner,
+html[data-theme="holidays"] #banner,
+html[data-theme="holidays"] #vodbar,
+html[data-theme="holidays"] #mini,
+html[data-theme="holidays"] #numentry,
+html[data-theme="holidays"] #toast,
+html[data-theme="holidays"] #remote button,
+html[data-theme="holidays"] .g-ch,
+html[data-theme="holidays"] .g-cell,
+html[data-theme="holidays"] .li,
+html[data-theme="holidays"] .btn,
+html[data-theme="holidays"] .fbtn,
+html[data-theme="holidays"] .chip,
+html[data-theme="holidays"] .bbtn,
+html[data-theme="holidays"] .g-tj button{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 18px),linear-gradient(180deg,#14603a,#0b3d24);border:1px solid rgba(244,200,74,.45);box-shadow:0 3px 10px rgba(0,0,0,.45);color:#fffaf0;text-shadow:0 1px 1px rgba(0,0,0,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme="holidays"] .g-cell.mv,html[data-theme="holidays"] .chip.on,html[data-theme="holidays"] .btn.pri,html[data-theme="holidays"] .fbtn.pri{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%),repeating-linear-gradient(45deg,rgba(255,215,90,.22) 0 2px,transparent 2px 14px),linear-gradient(180deg,#c8102e,#8e0a1f)!important;color:#fff!important;border:1px solid #f4c84a!important}
+html[data-theme="holidays"] .g-cell,html[data-theme="holidays"] .g-ch,html[data-theme="holidays"] .li,html[data-theme="holidays"] .banner,html[data-theme="holidays"] #vodbar,html[data-theme="holidays"] #mini,html[data-theme="holidays"] #remote button{border-radius:8px}
+html[data-theme="holidays"] .btn,html[data-theme="holidays"] .fbtn,html[data-theme="holidays"] .chip,html[data-theme="holidays"] .bbtn,html[data-theme="holidays"] .g-tj button,html[data-theme="holidays"] #toast{border-radius:999px}
+html[data-theme="holidays"] .g-head{background:linear-gradient(180deg,#7d0a1c,#5a0714);border:0;border-bottom:2px solid #f4c84a;color:#fff3d6}
+html[data-theme="holidays"] .btn.pri,
+html[data-theme="holidays"] .fbtn.pri,
+html[data-theme="holidays"] .nv.focus,
+html[data-theme="holidays"] .btn.focus,
+html[data-theme="holidays"] .fbtn.focus,
+html[data-theme="holidays"] .chip.focus,
+html[data-theme="holidays"] .li.focus,
+html[data-theme="holidays"] .g-cell.sel,
+html[data-theme="holidays"] #remote button.focus{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%),repeating-linear-gradient(45deg,rgba(255,215,90,.22) 0 2px,transparent 2px 14px),linear-gradient(180deg,#c8102e,#8e0a1f)!important;color:#fff!important;border:3px solid #f4c84a!important;
+  box-shadow:0 0 0 2px #fff3b0,0 0 18px rgba(255,210,80,.7)!important;text-shadow:0 1px 1px rgba(0,0,0,.6)!important}
+html[data-theme="holidays"] .g-cell.sel small,html[data-theme="holidays"] .li.focus .v,html[data-theme="holidays"] .li.focus .t{color:#ffe9a8!important}
+html[data-theme="holidays"] .g-cell.sel::after,html[data-theme="holidays"] .btn.focus::after,html[data-theme="holidays"] .li.focus::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(90deg,transparent calc(50% - 5px),rgba(244,200,74,.55) calc(50% - 5px) calc(50% + 5px),transparent calc(50% + 5px))}
+html[data-theme="holidays"] .pill.live,html[data-theme="holidays"] .bn-live{background:linear-gradient(115deg,#fff6c2 0%,#f4c84a 25%,#b8861b 50%,#f7d76b 72%,#fff3b0 100%);color:#5a0714;border-radius:999px}
+html[data-theme="holidays"] .hh-bar i,html[data-theme="holidays"] .bn-bar i,html[data-theme="holidays"] .card .prog i,html[data-theme="holidays"] .mg-r .pb i{background:repeating-linear-gradient(-45deg,#fff 0 6px,#e3263c 6px 12px);box-shadow:none}
+html[data-theme="holidays"] .g-now{background:#f4c84a;box-shadow:0 0 8px #f4c84a}
+html[data-theme="holidays"] .g-times .nowpin{background:linear-gradient(115deg,#fff6c2 0%,#f4c84a 25%,#b8861b 50%,#f7d76b 72%,#fff3b0 100%);color:#5a0714;border-radius:999px;font-weight:700}
+html[data-theme="holidays"] .card .art{border-radius:8px;box-shadow:0 0 0 2px #f4c84a,0 6px 16px rgba(0,0,0,.5)}
+html[data-theme="holidays"] .card.focus .art,html[data-theme="holidays"] .card:focus-visible .art{box-shadow:0 0 0 4px #f4c84a,0 0 22px rgba(255,210,80,.8)!important}
+html[data-theme="holidays"] #tv[data-mode="home"] .screen,html[data-theme="holidays"] #tv[data-mode="guide"] .screen,html[data-theme="holidays"] #tv[data-mode="od"] .screen{border-radius:10px;border:4px solid transparent;
+  background:linear-gradient(#000,#000) padding-box,linear-gradient(115deg,#fff6c2 0%,#f4c84a 25%,#b8861b 50%,#f7d76b 72%,#fff3b0 100%) border-box;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+html[data-theme="holidays"] #tv[data-mode="home"] .screen::after,html[data-theme="holidays"] #tv[data-mode="guide"] .screen::after,html[data-theme="holidays"] #tv[data-mode="od"] .screen::after{content:"";position:absolute;right:10px;top:0;width:34px;height:42px;pointer-events:none;z-index:3;transform-origin:50% 0;animation:hfh-sw 3s ease-in-out infinite;
+  background:linear-gradient(#d8d8d8,#8a8a8a) 50% 0/10px 7px no-repeat,radial-gradient(circle at 38% 40%,#fff 0 3px,#ff6b7c 4px,#c8102e 11px,#6e0614 17px,transparent 17.5px) 50% 100%/34px 34px no-repeat}
+html[data-theme="holidays"] #tv[data-mode="home"] .screen::before,html[data-theme="holidays"] #tv[data-mode="guide"] .screen::before,html[data-theme="holidays"] #tv[data-mode="od"] .screen::before{content:"";position:absolute;left:10px;top:0;width:30px;height:38px;pointer-events:none;z-index:3;transform-origin:50% 0;animation:hfh-sw 3.6s ease-in-out infinite reverse;
+  background:linear-gradient(#d8d8d8,#8a8a8a) 50% 0/9px 6px no-repeat,radial-gradient(circle at 38% 40%,#fff 0 3px,#ffe27a 4px,#d4a017 10px,#7a5a08 15px,transparent 15.5px) 50% 100%/30px 30px no-repeat}
+html[data-theme="holidays"] .bn-num,html[data-theme="holidays"] .g-ch .num{color:#ffe9a8}
+html[data-theme="holidays"] #cable-ticker{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%),repeating-linear-gradient(45deg,rgba(255,215,90,.22) 0 2px,transparent 2px 14px),linear-gradient(180deg,#c8102e,#8e0a1f);border-top:2px solid #f4c84a}
+html[data-theme="holidays"] #cable-ticker .tk-brand{background:linear-gradient(115deg,#fff6c2 0%,#f4c84a 25%,#b8861b 50%,#f7d76b 72%,#fff3b0 100%);color:#5a0714;border-radius:999px}
+@media (prefers-reduced-motion:reduce){html[data-theme="holidays"] #nav::before,html[data-theme="holidays"] #nav::after,html[data-theme="holidays"] .screen::before,html[data-theme="holidays"] #tv[data-mode="home"] .screen::after,html[data-theme="holidays"] #tv[data-mode="guide"] .screen::after,html[data-theme="holidays"] #tv[data-mode="od"] .screen::after{animation:none}}
+.tp-pv.m-holidays{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 18px),linear-gradient(180deg,#14603a,#0b3d24);border:2px solid #f4c84a!important;border-radius:8px!important;font-family:"Trebuchet MS",sans-serif;color:#fffaf0}
+.tp-pv.m-holidays .tp-pv-top b{color:#f4c84a}
+.tp-pv.m-holidays .tp-pv-grid i{background:#123d25;color:#fffaf0;border:1px solid rgba(244,200,74,.4);border-radius:6px}
+.tp-pv.m-holidays .tp-pv-grid i.hi{background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%),repeating-linear-gradient(45deg,rgba(255,215,90,.22) 0 2px,transparent 2px 14px),linear-gradient(180deg,#c8102e,#8e0a1f);color:#fff}
