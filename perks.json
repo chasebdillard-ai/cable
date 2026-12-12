@@ -1,0 +1,46 @@
+{
+ "price": "$10",
+ "cashtag": "$WrestleWorldPlus",
+ "contact": {},
+ "codes": [
+  "11b466c2f2d8a3",
+  "3e8c3ef006dc0",
+  "1304a2d0288367",
+  "799747439c354",
+  "cb1647ceffcc6",
+  "4ee738281212b",
+  "7ef9e5001e69",
+  "1db5639fb65340",
+  "a411d2bc6047",
+  "1339ae13f3d754",
+  "13c84fc4efe72c",
+  "1e56e4f13865ed",
+  "1b0ce40d131dbd",
+  "13423a63f124e6",
+  "a3b73a0032c56",
+  "e7f27b20b4a9d",
+  "18c925b57e2bed",
+  "9a070c3164b15",
+  "ff070952aec39",
+  "1d09ef210a53c1",
+  "d3ac17539462a",
+  "146b942219f2fa",
+  "1a51927e155a15",
+  "48d2b9394a746",
+  "169e73df311050"
+ ],
+ "revoked": [],
+ "donors": [],
+ "polls": [
+  {
+   "id": "next-2026-12",
+   "q": "What should Cable add next?",
+   "opts": [
+    "Fight Night Live",
+    "Indy Underground Wrestling",
+    "Hometown Sports Live",
+    "Exclusive Premieres"
+   ]
+  }
+ ]
+}

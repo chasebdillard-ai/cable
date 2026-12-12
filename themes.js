@@ -59,35 +59,35 @@
       desc: "Classic late-'90s hotel welcome channel look — deep emerald green, brass gold & warm cream."
     },
     {
-      id: "liquidglass",
+      id: "liquidglass", member: 1,
       label: "Liquid Glass",
       era: "2026 · Glass",
       color: "#0b0f1c",
       desc: "Crystal-clear rounded glass with bright light-catching edges; the background shows right through."
     },
     {
-      id: "productred",
+      id: "productred", member: 1,
       label: "iRed XR",
       era: "2018 · iPhone XR",
       color: "#c4000f",
       desc: "Super shiny glossy red glass like the iPhone XR (PRODUCT)RED, with polished silver focus."
     },
     {
-      id: "cableflix",
+      id: "cableflix", member: 1,
       label: "Cableflix",
       era: "2026 · Streaming",
       color: "#141414",
       desc: "Modern Netflix look: jet black, flat dark tiles, signature red accents and crisp white focus outlines."
     },
     {
-      id: "cableubi",
+      id: "cableubi", member: 1,
       label: "Cable-ubi",
       era: "2026 · Free Streaming",
       color: "#0a0014",
       desc: "Modern Tubi look: deep purple-black, electric purple focus, bright yellow highlights and rounded pills."
     },
     {
-      id: "holidays",
+      id: "holidays", member: 1,
       label: "Home for the Holidays",
       era: "1990s · Christmas",
       color: "#14603a",
@@ -124,8 +124,10 @@
     return normalize(D.documentElement.getAttribute("data-theme") || (W.localStorage && localStorage.getItem(LS_KEY)) || "modern");
   }
 
+  function perksOK(t) { return !t.member || !!(W.CABLE_PERKS && W.CABLE_PERKS.on()); }
   function applyTheme(id, save) {
     var t = findTheme(normalize(id));
+    if (save !== false && !perksOK(t)) { if (W.CABLE_PERKS) W.CABLE_PERKS.nag(t.label + " theme"); t = findTheme("modern"); var cur0 = currentId(); if (cur0 && cur0 !== t.id && perksOK(findTheme(cur0))) t = findTheme(cur0); }
     if (t.id === "modern") D.documentElement.removeAttribute("data-theme");
     else D.documentElement.setAttribute("data-theme", t.id);
 
@@ -195,7 +197,7 @@
       var cur = t.id === savedBeforeOpen ? " cur" : "";
       return '<button type="button" class="tp-card' + cur + '" data-tp="' + idx + '">' +
         buildPreviewHTML(t) +
-        '<div class="tp-meta"><span class="tp-name">' + t.label + '</span><span class="tp-era">' + t.era + '</span></div>' +
+        '<div class="tp-meta"><span class="tp-name">' + t.label + (t.member ? ' <em class="tp-perk">\ud83d\udd12 Perks</em>' : '') + '</span><span class="tp-era">' + t.era + '</span></div>' +
         '<div class="tp-desc">' + t.desc + '</div>' +
       '</button>';
     }).join("");
@@ -203,7 +205,7 @@
     modal.innerHTML =
       '<div class="tp-box">' +
         '<div class="tp-hd">' +
-          '<div><h2>Cable Era Themes</h2><p>7 styles: Modern, 1970s Woodgrain CRT, Retro \u201980s, Retro \u201990s, 1998 Hotel TV, Retro 2000s &amp; Cyberpunk 2099.</p></div>' +
+          '<div><h2>Cable Era Themes</h2><p>12 styles. Themes marked Perks unlock with Cable Perks.</p></div>' +
           '<button type="button" class="tp-close" data-tp-close="1">Done</button>' +
         '</div>' +
         '<div class="tp-grid">' + cardsHtml + '</div>' +
@@ -257,6 +259,7 @@
     var idx = 0;
     for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === cur) { idx = i; break; }
     var next = THEMES[(idx + (dir || 1) + THEMES.length) % THEMES.length];
+    for (var g = 0; g < THEMES.length && !perksOK(next); g++) next = THEMES[(THEMES.indexOf(next) + (dir || 1) + THEMES.length) % THEMES.length];
     applyTheme(next.id, true);
     toast("Theme: " + next.label + " (" + next.era + ")", 2400);
     return next;
@@ -304,8 +307,8 @@
   // Initialize from ?theme=... query param or localStorage
   (function init() {
     var m = /[?&]theme=([^&]+)/i.exec(location.search);
-    if (m) applyTheme(decodeURIComponent(m[1]), true);
-    else applyTheme(currentId(), false);
+    if (m) { var q0 = findTheme(normalize(decodeURIComponent(m[1]))); applyTheme(perksOK(q0) ? q0.id : "modern", true); }
+    else { var c0 = findTheme(currentId()); applyTheme(perksOK(c0) ? c0.id : "modern", perksOK(c0)); }
   })();
 
   W.CABLE_THEME = {
