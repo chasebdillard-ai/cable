@@ -64,6 +64,13 @@
       era: "2026 · Glass",
       color: "#0b0f1c",
       desc: "Crystal-clear rounded glass with bright light-catching edges; the background shows right through."
+    },
+    {
+      id: "productred",
+      label: "iRed XR",
+      era: "2018 · iPhone XR",
+      color: "#c4000f",
+      desc: "Super shiny glossy red glass like the iPhone XR (PRODUCT)RED, with polished silver focus."
     }
   ];
 
@@ -75,7 +82,8 @@
     "wood70s": "wood70s", "70s": "wood70s", "1970s": "wood70s", "woodgrain": "wood70s", "wood": "wood70s", "crt": "wood70s",
     "cyber2099": "cyber2099", "cyberpunk": "cyber2099", "2099": "cyber2099", "cyber": "cyber2099",
     "hotel98": "hotel98", "hotel": "hotel98", "1998": "hotel98", "hospitality": "hotel98",
-    "liquidglass": "liquidglass", "glass": "liquidglass", "liquid": "liquidglass", "ios26": "liquidglass"
+    "liquidglass": "liquidglass", "glass": "liquidglass", "liquid": "liquidglass", "ios26": "liquidglass",
+    "productred": "productred", "red": "productred", "xr": "productred", "iphonexr": "productred", "iredxr": "productred", "ired": "productred"
   };
 
   function normalize(v) {

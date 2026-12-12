@@ -899,3 +899,125 @@ html.lite[data-theme="liquidglass"] #remote button.focus{transform:none}
 .tp-pv.m-liquidglass .tp-pv-grid i{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 50%,rgba(255,255,255,.06));color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .tp-pv.m-liquidglass .tp-pv-grid i.hi{background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,.1));color:#fff;border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 0 10px rgba(170,225,255,.5)}
 .tp-pv.m-liquidglass .tp-pv-grid i.ch{justify-content:center}
+
+/* ==========================================================================
+   ERA 8: PRODUCT RED (2018 · iPhone XR glossy red glass)
+   ========================================================================== */
+html[data-theme="productred"]{
+  --bg:#3a0006;--bg2:#55000a;--s1:#8a0010;--s2:#a50014;--s3:#c40018;--s4:#e1000f;
+  --ln:rgba(255,190,190,.32);--ln2:rgba(255,230,230,.6);
+  --tx:#ffffff;--tx2:#ffe3e3;--tx3:#ffb3b3;
+  --red:#ffffff;--red2:#ffffff;--gold:#ffffff;--ice:#ffd6d6;--ok:#ffffff;
+  --r:16px;--r2:24px;
+  --disp:-apple-system,"SF Pro Display",BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  --ui:-apple-system,"SF Pro Text",BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  --pr-gloss:linear-gradient(172deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.12) 18%,rgba(255,255,255,0) 46%),linear-gradient(180deg,#ec1020 0%,#d4000f 45%,#b0000c 100%);
+  --pr-edge:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1.5px 0 rgba(90,0,6,.55),inset 1px 0 0 rgba(255,200,200,.45),inset -1px 0 0 rgba(255,200,200,.25),inset 0 -8px 16px -10px rgba(255,120,120,.6);
+}
+html[data-theme="productred"].wf{--disp:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;--ui:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
+html[data-theme="productred"] #tv{
+  background:
+    linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.10) 40%,rgba(255,255,255,.02) 48%,rgba(255,255,255,0) 60%),
+    radial-gradient(70% 60% at 30% 10%,#e3000f 0%,#a5000c 45%,#5c0007 80%,#330004 100%);
+}
+html[data-theme="productred"] #nav,
+html[data-theme="productred"] .banner,
+html[data-theme="productred"] #banner,
+html[data-theme="productred"] #vodbar,
+html[data-theme="productred"] #mini,
+html[data-theme="productred"] #numentry,
+html[data-theme="productred"] #toast,
+html[data-theme="productred"] #remote button,
+html[data-theme="productred"] .g-head,
+html[data-theme="productred"] .g-ch,
+html[data-theme="productred"] .g-cell,
+html[data-theme="productred"] .li,
+html[data-theme="productred"] .nv,
+html[data-theme="productred"] .btn,
+html[data-theme="productred"] .fbtn,
+html[data-theme="productred"] .chip,
+html[data-theme="productred"] .bbtn,
+html[data-theme="productred"] .g-tj button,
+html[data-theme="productred"] #cable-ticker{
+  background:var(--pr-gloss);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid #ff5a64;
+  box-shadow:var(--pr-edge),0 6px 18px rgba(40,0,4,.45);
+  color:#fff;text-shadow:0 1px 2px rgba(80,0,6,.45);
+}
+html[data-theme="productred"] #nav{border-width:0 0 1px;border-radius:0 0 24px 24px}
+html[data-theme="productred"] .banner,
+html[data-theme="productred"] #vodbar,
+html[data-theme="productred"] #mini{border-radius:28px;box-shadow:var(--pr-edge),0 18px 44px rgba(30,0,3,.6)}
+html[data-theme="productred"] .nv,
+html[data-theme="productred"] .btn,
+html[data-theme="productred"] .fbtn,
+html[data-theme="productred"] .chip,
+html[data-theme="productred"] .bbtn,
+html[data-theme="productred"] .g-tj button,
+html[data-theme="productred"] #toast{border-radius:999px}
+html[data-theme="productred"] #remote button{border-radius:20px}
+html[data-theme="productred"] .g-cell,
+html[data-theme="productred"] .g-ch{border-radius:12px;box-shadow:var(--pr-edge)}
+html[data-theme="productred"] .li{border-radius:18px;box-shadow:var(--pr-edge)}
+html[data-theme="productred"] .g-cell.mv{background:linear-gradient(172deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 46%),linear-gradient(180deg,#c8001a,#8e0012)}
+html[data-theme="productred"] .g-ch .num{color:#fff}
+html[data-theme="productred"] .nv.on,
+html[data-theme="productred"] .chip.on{
+  background:linear-gradient(172deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.15) 30%,rgba(255,255,255,0) 50%),linear-gradient(180deg,#ff2a36,#e0000f)!important;
+  border-color:#fff!important;color:#fff!important;
+}
+/* focus: polished silver like the Apple logo */
+html[data-theme="productred"] .btn.pri,
+html[data-theme="productred"] .fbtn.pri,
+html[data-theme="productred"] .nv.focus,
+html[data-theme="productred"] .btn.focus,
+html[data-theme="productred"] .fbtn.focus,
+html[data-theme="productred"] .chip.focus,
+html[data-theme="productred"] .li.focus,
+html[data-theme="productred"] .g-cell.sel,
+html[data-theme="productred"] #remote button.focus{
+  background:linear-gradient(180deg,#ffffff 0%,#f1f1f4 45%,#d6d7dc 55%,#eeeef2 100%)!important;
+  color:#b0000c!important;border:1px solid #fff!important;text-shadow:none!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 4px rgba(120,120,130,.35),0 0 0 3px rgba(255,255,255,.25),0 10px 26px rgba(40,0,4,.55)!important;
+}
+html[data-theme="productred"] .g-cell.sel small,
+html[data-theme="productred"] .li.focus .v,
+html[data-theme="productred"] .li.focus .t{color:#7a0008!important}
+html[data-theme="productred"] .nv.focus,
+html[data-theme="productred"] .btn.focus,
+html[data-theme="productred"] .fbtn.focus,
+html[data-theme="productred"] .chip.focus,
+html[data-theme="productred"] #remote button.focus{transform:scale(1.03)}
+html.lite[data-theme="productred"] .nv.focus,
+html.lite[data-theme="productred"] .btn.focus,
+html.lite[data-theme="productred"] .fbtn.focus,
+html.lite[data-theme="productred"] .chip.focus,
+html.lite[data-theme="productred"] #remote button.focus{transform:none}
+html[data-theme="productred"] .pill.live,
+html[data-theme="productred"] .bn-live{background:#fff;color:#d0000f;border-radius:999px}
+html[data-theme="productred"] .hh-bar i,
+html[data-theme="productred"] .bn-bar i,
+html[data-theme="productred"] .card .prog i,
+html[data-theme="productred"] .mg-r .pb i{background:linear-gradient(90deg,#fff,#ffd0d0);border-radius:999px}
+html[data-theme="productred"] .g-now{background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8)}
+html[data-theme="productred"] .g-times .nowpin{background:#fff;color:#c4000f;border-radius:999px;font-weight:700}
+html[data-theme="productred"] .card .art{border-radius:20px;box-shadow:var(--pr-edge),0 8px 24px rgba(40,0,4,.45)}
+html[data-theme="productred"] .card.focus .art,
+html[data-theme="productred"] .card:focus-visible .art{box-shadow:0 0 0 3px #fff,0 0 26px rgba(255,255,255,.35),0 16px 34px rgba(30,0,3,.6)!important}
+html[data-theme="productred"] #tv[data-mode="home"] .screen,
+html[data-theme="productred"] #tv[data-mode="guide"] .screen,
+html[data-theme="productred"] #tv[data-mode="od"] .screen{border-radius:26px;box-shadow:0 0 0 2px #ff4a55,0 0 0 4px rgba(120,0,8,.8),0 18px 44px rgba(30,0,3,.65)}
+html[data-theme="productred"] .bn-num{color:#fff}
+html[data-theme="productred"] #cable-ticker{border-width:1px 0 0;border-radius:0}
+html[data-theme="productred"] #cable-ticker .tk-brand{background:#fff;color:#c4000f;border-radius:999px;text-shadow:none}
+
+.tp-pv.m-productred{
+  background:linear-gradient(118deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.18) 42%,rgba(255,255,255,0) 55%),radial-gradient(80% 70% at 30% 10%,#e3000f,#8e000b 70%,#4a0005);
+  border:1.5px solid #ff6b74!important;border-radius:16px!important;
+  font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;color:#fff;
+}
+.tp-pv.m-productred .tp-pv-top b{color:#fff}
+.tp-pv.m-productred .tp-pv-grid i{background:linear-gradient(172deg,rgba(255,255,255,.34),rgba(255,255,255,0) 50%),linear-gradient(#ec1020,#b0000c);color:#fff;border:1px solid #ff5a64;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.tp-pv.m-productred .tp-pv-grid i.hi{background:linear-gradient(#fff,#e4e4e9);color:#b0000c;border-color:#fff}
+.tp-pv.m-productred .tp-pv-grid i.ch{justify-content:center}
