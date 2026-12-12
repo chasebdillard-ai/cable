@@ -739,3 +739,162 @@ html[data-theme="hotel98"] #cable-ticker{
 }
 html[data-theme="hotel98"] #cable-ticker .tk-brand{background:linear-gradient(180deg,#f5dd8a,#d4a534);color:#061f19}
 
+
+/* ==========================================================================
+   ERA 7: LIQUID GLASS (2026 · Apple-style translucent glass)
+   Real blur on phones/computers; html.lite (TVs) gets frosted fallbacks.
+   ========================================================================== */
+html[data-theme="liquidglass"]{
+  --bg:#05070d;--bg2:#0a0e18;--s1:rgba(255,255,255,.07);--s2:rgba(255,255,255,.11);--s3:rgba(255,255,255,.16);--s4:rgba(255,255,255,.22);
+  --ln:rgba(255,255,255,.16);--ln2:rgba(255,255,255,.34);
+  --tx:#ffffff;--tx2:rgba(235,240,255,.82);--tx3:rgba(210,220,240,.58);
+  --red:#ff453a;--red2:#ff5a50;--gold:#ffd60a;--ice:#64d2ff;--ok:#30d158;
+  --r:18px;--r2:26px;
+  --disp:-apple-system,"SF Pro Display",BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  --ui:-apple-system,"SF Pro Text",BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  --lg-fill:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.06) 45%,rgba(255,255,255,.10) 100%);
+  --lg-edge:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.08);
+  --lg-shadow:0 10px 34px rgba(0,0,0,.38);
+  --lg-blur:blur(26px) saturate(185%);
+}
+html[data-theme="liquidglass"].wf{--disp:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;--ui:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
+html[data-theme="liquidglass"] #tv{
+  background:
+    radial-gradient(42% 38% at 12% 8%,rgba(94,92,230,.55),transparent 70%),
+    radial-gradient(40% 40% at 92% 14%,rgba(255,55,95,.38),transparent 70%),
+    radial-gradient(50% 45% at 70% 96%,rgba(100,210,255,.34),transparent 72%),
+    radial-gradient(45% 40% at 8% 88%,rgba(48,209,88,.22),transparent 70%),
+    linear-gradient(180deg,#0b0f1c,#05070d);
+}
+/* glass surfaces */
+html[data-theme="liquidglass"] #nav,
+html[data-theme="liquidglass"] .banner,
+html[data-theme="liquidglass"] #banner,
+html[data-theme="liquidglass"] #vodbar,
+html[data-theme="liquidglass"] #mini,
+html[data-theme="liquidglass"] #numentry,
+html[data-theme="liquidglass"] #toast,
+html[data-theme="liquidglass"] #remote button,
+html[data-theme="liquidglass"] .g-head,
+html[data-theme="liquidglass"] .g-ch,
+html[data-theme="liquidglass"] .g-cell,
+html[data-theme="liquidglass"] .li,
+html[data-theme="liquidglass"] .nv,
+html[data-theme="liquidglass"] .btn,
+html[data-theme="liquidglass"] .fbtn,
+html[data-theme="liquidglass"] .chip,
+html[data-theme="liquidglass"] .bbtn,
+html[data-theme="liquidglass"] .g-tj button,
+html[data-theme="liquidglass"] #cable-ticker{
+  background:var(--lg-fill);
+  -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:var(--lg-edge),var(--lg-shadow);
+  color:#fff;
+}
+html[data-theme="liquidglass"] #nav{border-width:0 0 1px;border-radius:0 0 26px 26px;box-shadow:var(--lg-edge),0 8px 30px rgba(0,0,0,.35)}
+html[data-theme="liquidglass"] .banner,
+html[data-theme="liquidglass"] #vodbar,
+html[data-theme="liquidglass"] #mini{border-radius:30px}
+html[data-theme="liquidglass"] .nv,
+html[data-theme="liquidglass"] .btn,
+html[data-theme="liquidglass"] .fbtn,
+html[data-theme="liquidglass"] .chip,
+html[data-theme="liquidglass"] .bbtn,
+html[data-theme="liquidglass"] .g-tj button,
+html[data-theme="liquidglass"] #toast{border-radius:999px}
+html[data-theme="liquidglass"] #remote button{border-radius:22px}
+html[data-theme="liquidglass"] .g-cell,
+html[data-theme="liquidglass"] .g-ch{border-radius:14px;box-shadow:var(--lg-edge)}
+html[data-theme="liquidglass"] .li{border-radius:20px;box-shadow:var(--lg-edge)}
+html[data-theme="liquidglass"] .g-cell.mv{background:linear-gradient(135deg,rgba(191,90,242,.26),rgba(94,92,230,.12))}
+html[data-theme="liquidglass"] .g-ch .num{color:#fff}
+/* selected / focused: bright clear glass with a light rim */
+html[data-theme="liquidglass"] .nv.on,
+html[data-theme="liquidglass"] .chip.on{
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.18))!important;
+  border-color:rgba(255,255,255,.6)!important;color:#fff!important;
+}
+html[data-theme="liquidglass"] .btn.pri,
+html[data-theme="liquidglass"] .fbtn.pri,
+html[data-theme="liquidglass"] .nv.focus,
+html[data-theme="liquidglass"] .btn.focus,
+html[data-theme="liquidglass"] .fbtn.focus,
+html[data-theme="liquidglass"] .chip.focus,
+html[data-theme="liquidglass"] .li.focus,
+html[data-theme="liquidglass"] .g-cell.sel,
+html[data-theme="liquidglass"] #remote button.focus{
+  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(225,235,255,.78))!important;
+  color:#0a0d16!important;border:1px solid #fff!important;
+  box-shadow:inset 0 1px 0 #fff,0 0 0 4px rgba(255,255,255,.18),0 12px 30px rgba(0,0,0,.45)!important;
+}
+html[data-theme="liquidglass"] .nv.focus,
+html[data-theme="liquidglass"] .btn.focus,
+html[data-theme="liquidglass"] .fbtn.focus,
+html[data-theme="liquidglass"] .chip.focus,
+html[data-theme="liquidglass"] #remote button.focus{transform:scale(1.03)}
+html[data-theme="liquidglass"] .g-cell.sel small,
+html[data-theme="liquidglass"] .li.focus .v,
+html[data-theme="liquidglass"] .li.focus .t{color:#1c2233!important}
+html[data-theme="liquidglass"] .pill.live,
+html[data-theme="liquidglass"] .bn-live{background:rgba(255,69,58,.85);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+html[data-theme="liquidglass"] .hh-bar i,
+html[data-theme="liquidglass"] .bn-bar i,
+html[data-theme="liquidglass"] .card .prog i,
+html[data-theme="liquidglass"] .mg-r .pb i{background:linear-gradient(90deg,#fff,#64d2ff);border-radius:999px}
+html[data-theme="liquidglass"] .g-now{background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8)}
+html[data-theme="liquidglass"] .g-times .nowpin{background:rgba(255,255,255,.9);color:#0a0d16;border-radius:999px;font-weight:700}
+html[data-theme="liquidglass"] .card .art{border-radius:22px;box-shadow:var(--lg-edge),0 8px 24px rgba(0,0,0,.35)}
+html[data-theme="liquidglass"] .card.focus .art,
+html[data-theme="liquidglass"] .card:focus-visible .art{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 30px rgba(255,255,255,.25),0 16px 34px rgba(0,0,0,.55)!important}
+html[data-theme="liquidglass"] #tv[data-mode="home"] .screen,
+html[data-theme="liquidglass"] #tv[data-mode="guide"] .screen,
+html[data-theme="liquidglass"] #tv[data-mode="od"] .screen{border-radius:28px;box-shadow:0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.4),0 18px 44px rgba(0,0,0,.55)}
+html[data-theme="liquidglass"] .bn-num{color:#fff;text-shadow:0 0 16px rgba(255,255,255,.4)}
+html[data-theme="liquidglass"] #cable-ticker{border-width:1px 0 0;border-radius:0}
+html[data-theme="liquidglass"] #cable-ticker .tk-brand{background:rgba(255,255,255,.9);color:#0a0d16;border-radius:999px}
+/* TVs / low-power: no live blur, keep the glass look with frosted fills */
+html.lite[data-theme="liquidglass"] #nav,
+html.lite[data-theme="liquidglass"] .banner,
+html.lite[data-theme="liquidglass"] #banner,
+html.lite[data-theme="liquidglass"] #vodbar,
+html.lite[data-theme="liquidglass"] #mini,
+html.lite[data-theme="liquidglass"] #numentry,
+html.lite[data-theme="liquidglass"] #toast,
+html.lite[data-theme="liquidglass"] #remote button,
+html.lite[data-theme="liquidglass"] .g-head,
+html.lite[data-theme="liquidglass"] .g-ch,
+html.lite[data-theme="liquidglass"] .g-cell,
+html.lite[data-theme="liquidglass"] .li,
+html.lite[data-theme="liquidglass"] .nv,
+html.lite[data-theme="liquidglass"] .btn,
+html.lite[data-theme="liquidglass"] .fbtn,
+html.lite[data-theme="liquidglass"] .chip,
+html.lite[data-theme="liquidglass"] .bbtn,
+html.lite[data-theme="liquidglass"] .g-tj button,
+html.lite[data-theme="liquidglass"] #cable-ticker{
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  background:linear-gradient(135deg,rgba(58,64,84,.92),rgba(30,34,48,.94) 55%,rgba(42,48,66,.93));
+}
+html.lite[data-theme="liquidglass"] .g-cell.mv{background:linear-gradient(135deg,rgba(78,58,118,.94),rgba(40,36,70,.95))}
+html.lite[data-theme="liquidglass"] .nv.focus,
+html.lite[data-theme="liquidglass"] .btn.focus,
+html.lite[data-theme="liquidglass"] .fbtn.focus,
+html.lite[data-theme="liquidglass"] .chip.focus,
+html.lite[data-theme="liquidglass"] .li.focus,
+html.lite[data-theme="liquidglass"] .g-cell.sel,
+html.lite[data-theme="liquidglass"] #remote button.focus{transform:none}
+
+.tp-pv.m-liquidglass{
+  background:
+    radial-gradient(60% 60% at 15% 10%,rgba(94,92,230,.75),transparent 70%),
+    radial-gradient(55% 55% at 95% 20%,rgba(255,55,95,.55),transparent 70%),
+    radial-gradient(60% 60% at 70% 100%,rgba(100,210,255,.5),transparent 70%),
+    #0b0f1c;
+  border:1px solid rgba(255,255,255,.45)!important;border-radius:18px!important;
+  font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;color:#fff;
+}
+.tp-pv.m-liquidglass .tp-pv-top b{color:#fff}
+.tp-pv.m-liquidglass .tp-pv-grid i{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.tp-pv.m-liquidglass .tp-pv-grid i.hi{background:rgba(255,255,255,.92);color:#0a0d16;border-color:#fff}
+.tp-pv.m-liquidglass .tp-pv-grid i.ch{justify-content:center}
