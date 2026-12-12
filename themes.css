@@ -752,10 +752,10 @@ html[data-theme="liquidglass"]{
   --r:18px;--r2:26px;
   --disp:-apple-system,"SF Pro Display",BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
   --ui:-apple-system,"SF Pro Text",BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
-  --lg-fill:linear-gradient(135deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.06) 45%,rgba(255,255,255,.10) 100%);
-  --lg-edge:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.08);
-  --lg-shadow:0 10px 34px rgba(0,0,0,.38);
-  --lg-blur:blur(26px) saturate(185%);
+  --lg-fill:linear-gradient(160deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.025) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.06) 100%);
+  --lg-edge:inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.28),inset 1.5px 0 0 rgba(255,255,255,.32),inset -1px 0 0 rgba(255,255,255,.14),inset 0 10px 18px -12px rgba(255,255,255,.35),inset 0 -12px 20px -14px rgba(150,210,255,.35);
+  --lg-shadow:0 8px 26px rgba(0,0,0,.30);
+  --lg-blur:blur(5px) saturate(170%) brightness(1.08) contrast(1.05);
 }
 html[data-theme="liquidglass"].wf{--disp:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;--ui:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
 html[data-theme="liquidglass"] #tv{
@@ -788,7 +788,7 @@ html[data-theme="liquidglass"] .g-tj button,
 html[data-theme="liquidglass"] #cable-ticker{
   background:var(--lg-fill);
   -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
-  border:1px solid rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.30);
   box-shadow:var(--lg-edge),var(--lg-shadow);
   color:#fff;
 }
@@ -807,7 +807,7 @@ html[data-theme="liquidglass"] #remote button{border-radius:22px}
 html[data-theme="liquidglass"] .g-cell,
 html[data-theme="liquidglass"] .g-ch{border-radius:14px;box-shadow:var(--lg-edge)}
 html[data-theme="liquidglass"] .li{border-radius:20px;box-shadow:var(--lg-edge)}
-html[data-theme="liquidglass"] .g-cell.mv{background:linear-gradient(135deg,rgba(191,90,242,.26),rgba(94,92,230,.12))}
+html[data-theme="liquidglass"] .g-cell.mv{background:linear-gradient(160deg,rgba(210,140,255,.20),rgba(120,110,255,.04) 45%,rgba(160,120,255,.08))}
 html[data-theme="liquidglass"] .g-ch .num{color:#fff}
 /* selected / focused: bright clear glass with a light rim */
 html[data-theme="liquidglass"] .nv.on,
@@ -824,9 +824,10 @@ html[data-theme="liquidglass"] .chip.focus,
 html[data-theme="liquidglass"] .li.focus,
 html[data-theme="liquidglass"] .g-cell.sel,
 html[data-theme="liquidglass"] #remote button.focus{
-  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(225,235,255,.78))!important;
-  color:#0a0d16!important;border:1px solid #fff!important;
-  box-shadow:inset 0 1px 0 #fff,0 0 0 4px rgba(255,255,255,.18),0 12px 30px rgba(0,0,0,.45)!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.12) 45%,rgba(160,215,255,.16) 100%)!important;
+  color:#fff!important;border:1.5px solid rgba(255,255,255,.95)!important;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -2px 6px rgba(160,220,255,.5),inset 0 14px 22px -14px rgba(255,255,255,.8),0 0 18px rgba(170,225,255,.45),0 12px 30px rgba(0,0,0,.45)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
 }
 html[data-theme="liquidglass"] .nv.focus,
 html[data-theme="liquidglass"] .btn.focus,
@@ -835,7 +836,7 @@ html[data-theme="liquidglass"] .chip.focus,
 html[data-theme="liquidglass"] #remote button.focus{transform:scale(1.03)}
 html[data-theme="liquidglass"] .g-cell.sel small,
 html[data-theme="liquidglass"] .li.focus .v,
-html[data-theme="liquidglass"] .li.focus .t{color:#1c2233!important}
+html[data-theme="liquidglass"] .li.focus .t{color:#fff!important}
 html[data-theme="liquidglass"] .pill.live,
 html[data-theme="liquidglass"] .bn-live{background:rgba(255,69,58,.85);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 html[data-theme="liquidglass"] .hh-bar i,
@@ -874,9 +875,9 @@ html.lite[data-theme="liquidglass"] .bbtn,
 html.lite[data-theme="liquidglass"] .g-tj button,
 html.lite[data-theme="liquidglass"] #cable-ticker{
   -webkit-backdrop-filter:none;backdrop-filter:none;
-  background:linear-gradient(135deg,rgba(58,64,84,.92),rgba(30,34,48,.94) 55%,rgba(42,48,66,.93));
+  background:linear-gradient(160deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 40%,rgba(255,255,255,.02) 60%,rgba(255,255,255,.08) 100%);
 }
-html.lite[data-theme="liquidglass"] .g-cell.mv{background:linear-gradient(135deg,rgba(78,58,118,.94),rgba(40,36,70,.95))}
+html.lite[data-theme="liquidglass"] .g-cell.mv{background:linear-gradient(160deg,rgba(210,140,255,.22),rgba(120,110,255,.05) 45%,rgba(160,120,255,.10))}
 html.lite[data-theme="liquidglass"] .nv.focus,
 html.lite[data-theme="liquidglass"] .btn.focus,
 html.lite[data-theme="liquidglass"] .fbtn.focus,
@@ -895,6 +896,6 @@ html.lite[data-theme="liquidglass"] #remote button.focus{transform:none}
   font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif;color:#fff;
 }
 .tp-pv.m-liquidglass .tp-pv-top b{color:#fff}
-.tp-pv.m-liquidglass .tp-pv-grid i{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-.tp-pv.m-liquidglass .tp-pv-grid i.hi{background:rgba(255,255,255,.92);color:#0a0d16;border-color:#fff}
+.tp-pv.m-liquidglass .tp-pv-grid i{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 50%,rgba(255,255,255,.06));color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.tp-pv.m-liquidglass .tp-pv-grid i.hi{background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,.1));color:#fff;border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 0 10px rgba(170,225,255,.5)}
 .tp-pv.m-liquidglass .tp-pv-grid i.ch{justify-content:center}

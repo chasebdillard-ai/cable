@@ -63,7 +63,7 @@
       label: "Liquid Glass",
       era: "2026 · Glass",
       color: "#0b0f1c",
-      desc: "Clear, rounded glass panels that blur and tint what's behind them, with bright light-edged focus."
+      desc: "Crystal-clear rounded glass with bright light-catching edges; the background shows right through."
     }
   ];
 
