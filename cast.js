@@ -43,6 +43,12 @@
   function C() { return W.CABLE && W.CABLE.CH ? W.CABLE : null; }
   function videoEl() { return D.getElementById("hls"); }
 
+  function hlsCount() {
+    var c = W.CABLE && W.CABLE.CH, n = 0;
+    if (c) for (var k in c) { var x = c[k]; if (x && x.hls && x.hls.length && !x.radio) n++; }
+    return n ? String(n) : "all";
+  }
+
   function toast(msg, ms) {
     var el = D.getElementById("toast");
     if (!el) return;
@@ -205,7 +211,7 @@
       return;
     }
     if (!ch || !ch.hls || !ch.hls.length) {
-      toast("AirPlay direct stream works on Cable's 308 live HLS channels — for YouTube channels use Control Center \u2192 Screen Mirroring.", 4800);
+      toast("AirPlay direct stream works on Cable's " + hlsCount() + " live HLS channels — for YouTube channels use Control Center \u2192 Screen Mirroring.", 4800);
       return;
     }
     // Ensure Safari's <video> holds the raw .m3u8 URL (not an MSE blob: URL) so AirPlay 2 beams natively
@@ -257,7 +263,7 @@
     clearTimeout(state.loopT);
     if (!info.hls || !info.hls.length) {
       if (castLoop(session, ch, info)) return;
-      toast("YouTube channel — pick any of Cable's 308 live HLS channels to cast directly", 4200);
+      toast("YouTube channel — pick any of Cable's " + hlsCount() + " live HLS channels to cast directly", 4200);
       return;
     }
 
@@ -508,7 +514,7 @@
     var v = videoEl();
     var ch = currentChannel();
     if (!ch || !ch.hls || !ch.hls.length) {
-      toast("Wireless casting works directly on Cable's 308 live HLS channels");
+      toast("Wireless casting works directly on Cable's " + hlsCount() + " live HLS channels");
       return;
     }
     if (v && v.remote && typeof v.remote.prompt === "function") {

@@ -24,6 +24,12 @@
   var pipAudio = false;
   var savedMainMuted = false;
 
+  function hlsCount() {
+    var c = W.CABLE && W.CABLE.CH, n = 0;
+    if (c) for (var k in c) { var x = c[k]; if (x && x.hls && x.hls.length && !x.radio) n++; }
+    return n ? String(n) : "all";
+  }
+
   function toast(msg, ms) {
     var el = D.getElementById("toast");
     if (!el) return;
@@ -118,7 +124,7 @@
     if (!ch || !ch.hls || !ch.hls.length) {
       if (note) {
         note.hidden = false;
-        note.innerHTML = "<b>" + (ch ? ch.n + " " + ch.name : "No HLS stream") + "</b><span style='margin-top:.35rem;opacity:.85'>Floating PiP plays any of Cable\u2019s 308 live HLS channels. Press Swap or tune an HLS channel.</span>";
+        note.innerHTML = "<b>" + (ch ? ch.n + " " + ch.name : "No HLS stream") + "</b><span style='margin-top:.35rem;opacity:.85'>Floating PiP plays any of Cable\u2019s " + hlsCount() + " live HLS channels. Press Swap or tune an HLS channel.</span>";
       }
       updateHUD();
       return;
