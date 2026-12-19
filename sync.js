@@ -21,7 +21,8 @@
     "cable_set",
     "cable_rec",
     "cable_chid",
-    "cable_cc"
+    "cable_cc",
+    "cable_badges" // Cable Perks Badges & Streaks (badges.js), merged on import, never overwritten
   ];
 
   function collectProfile() {
@@ -48,6 +49,7 @@
     if (pf) { try { count += W.CABLE_PFSYNC.importDoc(data.pf); } catch (e) { pf = false; } }
     Object.keys(data.ls).forEach(function (k) {
       if (pf && (PF_KEY.test(k) || PF_SET.indexOf(k) >= 0)) return;
+      if (k === "cable_badges" && W.CABLE_BADGES && W.CABLE_BADGES.mergeRaw) { if (data.ls[k] != null && W.CABLE_BADGES.mergeRaw(data.ls[k])) count++; return; }
       if (data.ls[k] != null) {
         try { localStorage.setItem(k, String(data.ls[k])); count++; } catch (e) {}
       }
