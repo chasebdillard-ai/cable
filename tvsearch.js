@@ -23,6 +23,15 @@
   function vis(el) { return !!el && !el.disabled && !el.hidden && (el.offsetWidth || el.offsetHeight || (el.getClientRects && el.getClientRects().length)); }
   function stop(e) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); }
   function leave(inp) { try { inp.blur(); } catch (e) {} hideKb(); }
+  // OK on an empty box means "I want to type": keep the box and bring up the TV keyboard (Fire TV / Android app),
+  // instead of leaving it (2026-12-19: OK used to kick the remote out of an empty box, so the keyboard never opened).
+  function wantsKb(inp, k, e) {
+    if (k !== "ok" || String(inp.value || "").replace(/\s+/g, "")) return false;
+    e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); // no preventDefault: let the WebView open its own keyboard too
+    var N = nat();
+    if (N) { try { N.setTyping && N.setTyping(true); } catch (x) {} try { N.showKeyboard && N.showKeyboard(); } catch (x) {} }
+    return true;
+  }
   function kind(e) {
     var k = e.key, kc = e.keyCode;
     if (k === "ArrowDown" || kc === 40) return "down";
@@ -113,13 +122,14 @@
     var sm = D.getElementById("cable-sync-modal");
     if (sm) return syncNav(sm, e, k);
     var a = D.activeElement;
-    if (a && a.id === "srq") { if (k === "cancel") { stop(e); leave(a); return; } if (searchBox(a, k)) stop(e); return; }
-    if (a && a.id === "odq") { if (k === "cancel") { stop(e); leave(a); return; } if (odBox(a, k)) stop(e); return; }
+    if (a && a.id === "srq") { if (k === "cancel") { stop(e); leave(a); return; } if (wantsKb(a, k, e)) return; if (searchBox(a, k)) stop(e); return; }
+    if (a && a.id === "odq") { if (k === "cancel") { stop(e); leave(a); return; } if (wantsKb(a, k, e)) return; if (odBox(a, k)) stop(e); return; }
     if (k === "up" && !isText(a) && searchResultsUp()) stop(e);
   }, true);
 
   var st = D.createElement("style");
   st.textContent = "#cable-sync-modal button:focus,#cable-sync-modal input:focus{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,180,60,.55)}" +
-    "#srq:focus,#odq:focus{outline:3px solid #fff;outline-offset:2px}";
+    "#srq:focus,#odq:focus{outline:3px solid #fff;outline-offset:2px}" +
+    "@media (pointer:coarse){html.tv .kb{display:grid}}";
   (D.head || D.documentElement).appendChild(st);
 })(window, document);
