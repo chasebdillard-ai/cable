@@ -328,8 +328,9 @@ sub mineModalDone(action as String, choice as Integer, value as Dynamic)
         vodPlay(r.ci, r.pos, invalid)
         return
     else if a = "cwdel"
-        m.pd.cw.Delete(r.ci.toStr())
+        cwDel(r.ci.toStr())
         pdSave()
+        cwSoon()
     else if a = "play"
         dvrPlay(r.key)
         return

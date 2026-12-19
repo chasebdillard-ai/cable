@@ -42,6 +42,7 @@ sub featuresTick(now as Double)
     if m.tickClock <> invalid then m.tickClock.text = cbS(now)
     if m.geeksOn then geeksDraw()
     popupTick(now)
+    cwTick(now)
 end sub
 
 ' ---------- sponsor pop-up (guide.json "popup"; same times as web popup.js, keep the two in step) ----------
@@ -165,6 +166,7 @@ sub featureModalDone(action as String, choice as Integer, value as Dynamic)
     settingsModalDone(action, choice, value)
     perksModalDone(action, choice, value)
     vodModalDone(action, choice)
+    cwModalDone(action, choice, value)
     if action = "remAlert"
         if choice = 0 and m.remAlertC <> invalid then tune(m.remAlertC)
     else if action = "catch" and choice >= 0

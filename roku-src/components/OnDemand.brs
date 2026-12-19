@@ -46,15 +46,18 @@ end sub
 
 ' the items as shown (Kids profiles see only kid-friendly rows; Kids root keeps the kid menus)
 function odItems() as Object
+    if odCur().key = "cw" then cwMenuBuild()
     mn = m.menus[odCur().key]
     if mn = invalid then return []
-    if not pfIsKids() then return mn.items
+    src = mn.items
+    if odCur().key = "root" then src = cwRootItems(src)
+    if not pfIsKids() then return src
     out = []
-    for each it in mn.items
+    for each it in src
         if type(it) = "roArray"
             if it.count() < 4 or cbNum(it[3]) = 1 then out.push(it)
         else if odCur().key = "root"
-            if it.hd <> invalid or cbStr(it.go) = "guide" or cbStr(it.go) = "search" or cbStr(it.k) = "cat_kids" or cbStr(it.go) = "favs" then out.push(it)
+            if it.hd <> invalid or cbStr(it.go) = "guide" or cbStr(it.go) = "search" or cbStr(it.k) = "cat_kids" or cbStr(it.k) = "cw" or cbStr(it.go) = "favs" then out.push(it)
         else
             out.push(it)
         end if
@@ -405,8 +408,9 @@ sub odModalDone(action as String, choice as Integer, value as Dynamic)
     else if a = "recser"
         recordSeries(value.n, invalid)
     else if a = "cwdel"
-        m.pd.cw.Delete(m.odOptCi.toStr())
+        cwDel(m.odOptCi.toStr())
         pdSave()
+        cwSoon()
         toast("Removed from Continue Watching")
     end if
     if m.mode = "od" then odRender()

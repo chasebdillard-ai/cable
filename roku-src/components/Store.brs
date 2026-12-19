@@ -71,11 +71,12 @@ sub pdLoad()
     for each k in ["fav", "sh", "recent", "rem", "hide", "dvrp", "order"]
         if type(d[k]) <> "roArray" then d[k] = []
     end for
-    for each k in ["cw", "dvr", "ser", "wr", "lastch", "cust"]
+    for each k in ["cw", "cwx", "dvr", "ser", "wr", "lastch", "cust"]
         if type(d[k]) <> "roAssociativeArray" then d[k] = {}
     end for
     m.pd = d
     m.pset = d.set
+    m.cwNext = 0 ' Continue Watching everywhere: sync this profile soon
     ' 2.1 favorites (channel ids) carry over to the profile with the same id
     old = cbRegGet("cable2", "p_" + m.pf.act)
     if type(old) = "roAssociativeArray" and type(old.fav) = "roArray" and d.fav.count() = 0 and not cbTrue(d.migrated)
@@ -94,6 +95,7 @@ sub pdSave()
     capList(m.pd.rem, 24)
     capList(m.pd.dvrp, 30)
     capAA(m.pd.cw, 12, 2)
+    capAA(m.pd.cwx, 16, 0)
     capDvr(m.pd.dvr, 16)
     cbRegPut("cable3", "p_" + m.pf.act, m.pd)
 end sub

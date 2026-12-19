@@ -11,11 +11,12 @@ Roku 3.0 copies the web app, so it needs the same data the web app has in memory
   roku/v2/od3/i/<n>.json    catalog rows n*1000 .. n*1000+999 (the web's catalog "v" rows + art + kid flag)
   roku/v2/od3/m/<key>.json  every On Demand menu of the web app (same labels, order, counts, icons)
   roku/v2/od3/s/<n>.txt     search text, one line per program: "<normalized title + show>\t<ci>"
+  roku/v2/od3/x/<hh>.json   Continue Watching everywhere: {catalog id: index}, bucketed by the first 2 hex of md5(id)
   roku/v2/od3/home.json     Premieres & Live Events (next 10 days), Recently Added On Demand
   roku/v2/od3/soon/<h>.json Starting Soon: per channel, the next programs starting in hour h .. h+2
 2.1 ignores every new field, so both versions read the same feeds.
 """
-import json, math, os, re, time, datetime as dt, unicodedata
+import hashlib, json, math, os, re, time, datetime as dt, unicodedata
 
 TYPES = {"E": "Episode", "M": "Movie", "D": "Documentary", "S": "Special", "K": "Marathon", "F": "Full Event", "W": "Full Match", "C": "Compilation"}
 TYPES_PL = {"W": "Full Matches", "D": "Documentaries"}
@@ -250,9 +251,9 @@ class V3:
     # ------------------------------------------------------------ finish: od3/*
     def v3_finish(self, guide):
         base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "roku", "v2", "od3")
-        for d in ("", "i", "m", "s", "soon"):
+        for d in ("", "i", "m", "s", "soon", "x"):
             os.makedirs(os.path.join(base, d), exist_ok=True)
-        keep = {"": set(), "i": set(), "m": set(), "s": set(), "soon": set()}
+        keep = {"": set(), "i": set(), "m": set(), "s": set(), "soon": set(), "x": set()}
         g = self.g
         src, shows, genres, people = self.v3_src, self.v3_shows, self.v3_genres, self.v3_people
         dead = self.dead
@@ -674,6 +675,17 @@ class V3:
         meta2 = {"chunks": (len(lines) + per - 1) // per}
         _w(os.path.join(base, "s", "n.json"), meta2)
         keep["s"].add("n.json")
+
+        # ---- Continue Watching everywhere (web cwsync.js <-> Roku CwSyncTask): synced resume points carry the catalog id
+        # (v[0]); the Roku looks its catalog index up here: od3/x/<first 2 hex of md5(id)>.json = {id: index}
+        xb = {}
+        for i, v in enumerate(g):
+            if nood(i):
+                continue
+            xb.setdefault(hashlib.md5(v[0].encode("utf-8")).hexdigest()[:2], {})[v[0]] = i
+        for bk, d in xb.items():
+            _w(os.path.join(base, "x", bk + ".json"), d)
+            keep["x"].add(bk + ".json")
 
         # ---- home rows: Premieres & Live Events (J(t) for the next 10 days) + Recently Added On Demand
         pre, seen = [], set()

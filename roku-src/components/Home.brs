@@ -337,6 +337,7 @@ sub homeCard(g as Object, it as Object, x as Double, y as Double, foc as Boolean
             mkPoster(g, o.art, x + 4, y + 4, 376, 208, "scaleToFill")
         end if
         title = it.t
+        if title = "" and o <> invalid then title = o.t
         if it.kind = "cw"
             sub1 = cbL(it.dur - it.pos) + " left"
             mkShape(g, "r6", x + 14, y + 198, 356, 5, "0xFFFFFF40")

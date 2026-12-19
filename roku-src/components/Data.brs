@@ -323,6 +323,7 @@ sub callSub(name as String, ci as Integer)
     if name = "searchItemReady" then searchItemReady(ci)
     if name = "mineItemReady" then mineItemReady(ci)
     if name = "liveItemReady" then liveItemReady(ci)
+    if name = "cwTitleReady" then cwTitleReady(ci)
 end sub
 
 ' A(): catalog row -> named fields
@@ -403,6 +404,7 @@ end function
 
 ' ---------- od3 menus ----------
 sub menuNeed(key as String, cb as String)
+    if key = "cw" then cwMenuBuild()
     if m.menus[key] <> invalid
         menuCall(cb, key)
         return

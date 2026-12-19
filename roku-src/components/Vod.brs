@@ -111,6 +111,7 @@ end sub
 
 sub vodLeave()
     vodSave()
+    cwSoon()
     m.video.control = "stop"
     if m.vodG <> invalid then m.vodG.visible = false
     m.vmode = ""
@@ -124,9 +125,9 @@ sub vodSave()
     if d <= 0 then d = m.video.duration
     k = Int(it.ci).toStr()
     if rpos > 30 and (d <= 0 or rpos < d - 60)
-        m.pd.cw[k] = [Int(rpos), Int(d), Int(cbNowSec()), it.t]
+        m.pd.cw[k] = [Int(rpos), Int(d), Int(cbNowSec()), it.t, cbStr(it.src)]
     else if rpos >= d - 60 and d > 0
-        m.pd.cw.Delete(k)
+        if m.pd.cw[k] <> invalid then cwDel(k)
     end if
     pdSave()
 end sub
@@ -219,7 +220,7 @@ end sub
 
 sub vodFinished()
     it = m.vodItem
-    if it <> invalid and it.ci <> invalid then m.pd.cw.Delete(Int(it.ci).toStr())
+    if it <> invalid and it.ci <> invalid and m.pd.cw[Int(it.ci).toStr()] <> invalid then cwDel(Int(it.ci).toStr())
     pdSave()
     if it <> invalid and type(it.ctx) = "roArray"
         k = cbIdxOf(it.ctx, it.ci)
