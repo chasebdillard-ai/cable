@@ -1,4 +1,5 @@
 /* Cable Perks Program (2026-12-12, Chase). $10 donation tier, unlocked with a code Chase hands out after proof of donation.
+   2026-12-19: NEW Members Lounge (lounge.js) and Badges & Streaks (badges.js); the member's top badges show beside their name on the Donors tab.
    Perks: member themes, On Demand playback (members only since Dec 14 2026), channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, Members-Only Movie Night (ch 398), Cable Geeks stats overlay, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
    priority support, a free Cable Perks Exclusive T-Shirt, and the viewer's name / X username on the Donors tab.
    Codes: only cyrb53 hashes live in perks.json (public repo). scripts/perks_codes.py makes new codes. A code unlocks one device
@@ -204,6 +205,8 @@
   // ---- UI ----
   function backBtn() { return '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="home">\u25c0 Back</button></div>'; }
   var PERKS = [
+    ["\ud83d\udcac", "Members Lounge", "Live chat and reactions on every channel, with specials highlighted: Euphoria Sundays, SmackDown, Movie Night and more. Members post; everyone can read", 1],
+    ["\ud83c\udfc5", "Badges & Streaks", "Earn badges for watch streaks, finishing a series, catching specials live, hosting a party, Night Owl and more. Your top badges show on the Donors tab", 1],
     ["\ud83c\udfa8", "Member themes", "Liquid Glass, iRed XR, Cableflix, Cable-ubi, Home for the Holidays, Cable City VI, CableStation 2, Cable Boy COLOR and Cable and the Sorcerer's Theme"],
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],
     ["\ud83c\udf7f", "On Demand", "Every movie and show in the library, any time"],
@@ -226,20 +229,34 @@
     ["\ud83d\udc4b", "Welcome screen", "Cable greets you by name every time it opens"],
     ["\ud83d\ude4c", "Your name on the Donors tab", "Name and/or X username"]
   ];
+  // perks.json "new_perks": [[icon, name, description], ...] adds NEW perks without a code change (shown first, tagged NEW)
+  function perkList() {
+    var extra = [], have = {}; PERKS.forEach(function (p) { have[p[1]] = 1; });
+    (cfg.new_perks || []).forEach(function (p) { if (p && p[1] && !have[p[1]]) extra.push([esc(p[0] || "\u2728"), esc(p[1]), esc(p[2] || ""), 1]); });
+    return extra.concat(PERKS);
+  }
+  // Badges & Streaks (badges.js): the member's top badges beside their name; perks.json donors can also list "badges": ["streak7", ...]
+  function bdg(ids) { var B = W.CABLE_BADGES; return B && ids && ids.length ? '<span class="pk-bdg">' + B.icons(ids) + '</span>' : ""; }
   function homeHTML() {
-    var d = cfg.donors || [];
+    var d = cfg.donors || [], B = W.CABLE_BADGES, mine = on() && B ? B.top(3) : [], me = String(read(LS_NAME) || "").toLowerCase().trim(), hit = false;
     var wall = d.length ? d.map(function (x) {
       var nm = typeof x === "string" ? x : (x.name || "");
       var xu = typeof x === "string" ? "" : (x.x || "");
       if (xu && xu.charAt(0) !== "@") xu = "@" + xu;
-      return '<div class="pk-donor"><b>' + esc(nm || xu) + '</b>' + (nm && xu ? '<span>' + esc(xu) + '</span>' : '') + '</div>';
+      var isMe = mine.length && me && (nm.toLowerCase() === me || xu.toLowerCase() === (me.charAt(0) === "@" ? me : "@" + me));
+      if (isMe) hit = true;
+      var ids = isMe ? mine : (typeof x === "object" && x.badges) || [];
+      return '<div class="pk-donor' + (isMe ? ' me' : '') + '"><b>' + esc(nm || xu) + bdg(ids) + '</b>' + (nm && xu ? '<span>' + esc(xu) + '</span>' : '') + '</div>';
     }).join("") : '<div class="pk-empty">Be the first name on the wall.</div>';
+    if (mine.length && !hit) wall = '<div class="pk-donor me"><b>' + esc(read(LS_NAME) || "You") + bdg(mine) + '</b><span>You \u00b7 Cable Perks member</span></div>' + (d.length ? wall : "");
     var status = on()
       ? (isLife() ? '<div class="pk-status on">\u2714 Cable Perks Founder \u00b7 Lifetime access</div>' : '<div class="pk-status on">\u2714 Cable Perks member \u00b7 ' + daysLeft() + ' day' + (daysLeft() === 1 ? "" : "s") + ' left</div>')
       : '<div class="pk-status">' + esc(plansTxt()) + ' unlocks everything below</div>';
     var acts = on()
       ? '<div class="pk-row">' +
-          '<button type="button" class="pk-b pk-f pri" data-pk="mych">\u2b50 My Channels</button>' +
+          '<button type="button" class="pk-b pk-f pri" data-pk="lounge">\ud83d\udcac Lounge</button>' +
+          '<button type="button" class="pk-b pk-f" data-pk="badges">\ud83c\udfc5 Badges</button>' +
+          '<button type="button" class="pk-b pk-f" data-pk="mych">\u2b50 My Channels</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="lineup">\ud83d\udd22 My Lineup</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="mytheme">\ud83c\udfa8 My Theme</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="welcome">\ud83d\udc4b Welcome</button>' +
@@ -259,7 +276,7 @@
       '<button type="button" class="pk-b pk-f" data-pk="close">Done</button></div>' +
       '<div class="pk-cols"><div class="pk-wall">' + wall + '</div>' +
       '<div class="pk-side"><h3>Cable Perks Program</h3>' + status +
-      '<ul class="pk-list">' + PERKS.map(function (p) { return '<li><i>' + p[0] + '</i><span><b>' + p[1] + '</b>' + (p[2] ? '<small>' + p[2] + '</small>' : '') + '</span></li>'; }).join("") + '</ul>' +
+      '<ul class="pk-list">' + perkList().map(function (p) { return '<li' + (p[3] ? ' class="new"' : '') + '><i>' + p[0] + '</i><span><b>' + p[1] + (p[3] ? ' <em class="pk-new">NEW</em>' : '') + '</b>' + (p[2] ? '<small>' + p[2] + '</small>' : '') + '</span></li>'; }).join("") + '</ul>' +
       acts + '</div></div>';
   }
   function joinHTML() {
@@ -359,6 +376,8 @@
     switch (a) {
       case "close": return close();
       case "wrapped": close(); if (W.CABLE_WRAPPED) setTimeout(W.CABLE_WRAPPED.open, 50); return;
+      case "lounge": close(); if (W.CABLE_LOUNGE) setTimeout(W.CABLE_LOUNGE.open, 50); else toast("The Members Lounge is still loading. Try again in a moment."); return;
+      case "badges": close(); if (W.CABLE_BADGES) setTimeout(W.CABLE_BADGES.open, 50); else toast("Badges are still loading. Try again in a moment."); return;
       case "mytheme": close(); if (W.CABLE_THEME && W.CABLE_THEME.customize) setTimeout(W.CABLE_THEME.customize, 50); return;
       case "slot": SLOT = Math.max(0, Math.min(2, +(el && el.dataset.s) || 0)); return go("slot");
       case "setline":
