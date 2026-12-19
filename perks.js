@@ -38,18 +38,27 @@
     return fetch("perks.json?" + Math.floor(Date.now() / 6e4), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j) return;
       for (var k in j) cfg[k] = j[k];
-      if (st && st.h && ((cfg.codes.indexOf(st.h) < 0 && (cfg.forever || []).indexOf(st.h) < 0) || cfg.revoked.indexOf(st.h) >= 0)) { st = {}; write(LS, null); }
+      if (st && st.h && ((termOf(st.h) < 0 && (cfg.forever || []).indexOf(st.h) < 0) || cfg.revoked.indexOf(st.h) >= 0)) { st = {}; write(LS, null); }
       if (box) render();
     }).catch(function () {});
   }
 
+  // 2026-12-19 plans: codes = 31 days, codes90 = 3 months (92 days), codes365 = 1 year (365 days)
+  function termOf(h) {
+    if ((cfg.codes || []).indexOf(h) >= 0) return 31;
+    if ((cfg.codes90 || []).indexOf(h) >= 0) return 92;
+    if ((cfg.codes365 || []).indexOf(h) >= 0) return 365;
+    return -1;
+  }
+  function plansTxt() { return cfg.plans ? cfg.plans.map(function (x) { return x.price + " for " + x.label; }).join(" \u00b7 ") : cfg.price + " a month"; }
   function unlock(code) {
     var h = hashOf(code);
     if (!norm(code)) return "Type your code first.";
     if (cfg.revoked.indexOf(h) >= 0) return "That code has been turned off.";
     var life = (cfg.forever || []).indexOf(h) >= 0;
-    if (!life && cfg.codes.indexOf(h) < 0) return "That code didn't work. Check it and try again.";
-    var keep = life ? 8.64e15 : st && st.h === h && st.until > Date.now() ? st.until : Date.now() + TERM;
+    var term = termOf(h);
+    if (!life && term < 0) return "That code didn't work. Check it and try again.";
+    var keep = life ? 8.64e15 : st && st.h === h && st.until > Date.now() ? st.until : Date.now() + term * DAY;
     st = { h: h, until: keep, at: Date.now() }; write(LS, st);
     try { W.dispatchEvent(new CustomEvent("cable-perks", { detail: { on: true } })); } catch (e) {}
     return "";
@@ -227,7 +236,7 @@
     }).join("") : '<div class="pk-empty">Be the first name on the wall.</div>';
     var status = on()
       ? (isLife() ? '<div class="pk-status on">\u2714 Cable Perks Founder \u00b7 Lifetime access</div>' : '<div class="pk-status on">\u2714 Cable Perks member \u00b7 ' + daysLeft() + ' day' + (daysLeft() === 1 ? "" : "s") + ' left</div>')
-      : '<div class="pk-status">' + esc(cfg.price) + ' a month unlocks everything below</div>';
+      : '<div class="pk-status">' + esc(plansTxt()) + ' unlocks everything below</div>';
     var acts = on()
       ? '<div class="pk-row">' +
           '<button type="button" class="pk-b pk-f pri" data-pk="mych">\u2b50 My Channels</button>' +
@@ -255,9 +264,9 @@
   }
   function joinHTML() {
     return '<h2>Join Cable Perks</h2><ol class="pk-steps">' +
-      '<li>Donate <b>' + esc(cfg.price) + '</b> on Cash App to <b>' + esc(cfg.cashtag) + '</b>' + (cfg.venmo ? ' or Venmo to <b>' + esc(cfg.venmo) + '</b>' : '') + '.</li>' +
+      '<li>Donate <b>' + esc(plansTxt()) + '</b> on Cash App to <b>' + esc(cfg.cashtag) + '</b>' + (cfg.venmo ? ' or Venmo to <b>' + esc(cfg.venmo) + '</b>' : '') + '.</li>' +
       '<li>Send a screenshot of the payment with the button below.</li>' +
-      '<li>You get a code back. Enter it here to unlock everything for 31 days.</li></ol>' +
+      '<li>You get a code back. Enter it here to unlock everything for your plan (31 days, 3 months or a year).</li></ol>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="cash">\ud83d\udcb5 Donate</button>' +
       '<button type="button" class="pk-b pk-f" data-pk="proof">\ud83d\udcf8 Send proof</button>' +
       '<button type="button" class="pk-b pk-f" data-pk="unlock">\ud83d\udd11 I have a code</button></div>' + backBtn();
@@ -367,7 +376,7 @@
       case "resetline": write(LS_LINE, null); toast("Back to the normal lineup."); return setTimeout(function () { location.reload(); }, 900);
       case "welcome": case "lineup": case "home": case "join": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
       case "cash": if (W.HKDonate) { if (isTV()) W.HKDonate.open(); else W.HKDonate.go(); } return;
-      case "proof": return send("Proof of donation", "Hi! I donated " + cfg.price + " to " + cfg.cashtag + (cfg.venmo ? " / " + cfg.venmo : "") + " for Cable Perks. My payment screenshot is attached.\n\nCash App or Venmo name on the payment: ", "Attach your screenshot and send.");
+      case "proof": return send("Proof of donation", "Hi! I donated (" + plansTxt() + ") to " + cfg.cashtag + (cfg.venmo ? " / " + cfg.venmo : "") + " for Cable Perks. My payment screenshot is attached.\n\nCash App or Venmo name on the payment: ", "Attach your screenshot and send.");
       case "dounlock": var e = unlock(val("code")); if (e) return msg(e); toast("\u2714 Cable Perks unlocked. Thank you!", 3500); return go(read(LS_NAME) ? "home" : "welcome");
       case "savename":
         var wn = val("nm").replace(/\s+/g, " ").slice(0, 24); write(LS_NAME, wn || null);

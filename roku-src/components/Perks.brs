@@ -29,20 +29,20 @@ sub onPerksCfg(ev as Object)
         return
     end if
     m.perksCfg = t.obj
-    for each k in ["codes", "forever", "revoked", "donors", "polls"]
+    for each k in ["codes", "codes90", "codes365", "forever", "revoked", "donors", "polls"]
         if type(m.perksCfg[k]) <> "roArray" then m.perksCfg[k] = []
     end for
     st = m.perksSt
     if st <> invalid and st.h <> invalid
         h = cbStr(st.h)
-        okCode = cbInList(m.perksCfg.codes, h) or cbInList(m.perksCfg.forever, h)
+        okCode = perksTerm(h) > 0 or cbInList(m.perksCfg.forever, h)
         if not okCode or cbInList(m.perksCfg.revoked, h)
             perksClear()
         else
             life = cbInList(m.perksCfg.forever, h)
             if life <> cbTrue(st.life)
                 st.life = life
-                if life then st.until = 0 else st.until = cbNowSec() + 31 * 86400
+                if life then st.until = 0 else st.until = cbNowSec() + perksTerm(h) * 86400
                 cbRegPut("cable3", "perks", st)
             end if
         end if
@@ -55,6 +55,15 @@ sub onPerksCfg(ev as Object)
     md = modalTop()
     if md <> invalid and md.action = "perks" then modalDraw(md)
 end sub
+
+' 2026-12-19 plans: codes = 31 days, codes90 = 3 months (92 days), codes365 = 1 year
+function perksTerm(h as String) as Integer
+    if m.perksCfg = invalid then return 0
+    if cbInList(m.perksCfg.codes, h) then return 31
+    if cbInList(m.perksCfg.codes90, h) then return 92
+    if cbInList(m.perksCfg.codes365, h) then return 365
+    return 0
+end function
 
 function perksOn() as Boolean
     st = m.perksSt
@@ -108,12 +117,13 @@ sub perksEnter(code as String)
         return
     end if
     life = cbInList(m.perksCfg.forever, h)
-    if not life and not cbInList(m.perksCfg.codes, h)
+    term = perksTerm(h)
+    if not life and term <= 0
         modalInfo("Cable Perks", "That code didn" + Chr(8217) + "t work. Check it and try again.")
         return
     end if
     now = cbNowSec()
-    keep = now + 31 * 86400
+    keep = now + term * 86400
     if life then keep = 0
     if not life and m.perksSt <> invalid and cbStr(m.perksSt.h) = h and cbNum(m.perksSt.until) > now then keep = cbNum(m.perksSt.until)
     m.perksSt = {h: h, until: keep, life: life, at: now}
@@ -256,7 +266,7 @@ sub perksDraw(md as Object)
     mkLbl(g, "Cable Perks Program", 938, 214, 600, 34, "b", 700, 26, tc("txt"))
     price = "$10"
     if m.perksCfg <> invalid and m.perksCfg.price <> invalid then price = cbStr(m.perksCfg.price)
-    pl = price + " a month unlocks everything below"
+    pl = "$10 for 31 days " + Chr(183) + " $25 for 3 months " + Chr(183) + " $65 for a year"
     pw = textW(pl, "b", 700, 21) + 34
     mkSurf(g, "pill", 938, 258, pw, 44)
     mkLbl(g, pl, 938, 258, pw, 44, "b", 700, 21, tc("txt"), "center", "center")
@@ -297,7 +307,7 @@ function perksKey(md as Object, k as String) as Boolean
         else if Left(b, 3) = "How"
             how = "Cash App $cableOfficial or Venmo @OfficialCable"
             if m.perksCfg <> invalid then how = "Cash App " + cbStr(m.perksCfg.cashtag) + " or Venmo " + cbStr(m.perksCfg.venmo)
-            modalInfo("How to get a code", "1. Donate " + perksPrice() + " with " + how + "." + Chr(10) + "2. Send your receipt to OfficialCable@protonmail.com (or DM @OfficialCable)." + Chr(10) + "3. You get a code back. Enter it here to unlock everything for 31 days on this Roku.")
+            modalInfo("How to get a code", "1. Donate $10 (31 days), $25 (3 months) or $65 (a year) with " + how + "." + Chr(10) + "2. Send your receipt to OfficialCable@protonmail.com (or DM @OfficialCable)." + Chr(10) + "3. You get a code back. Enter it here to unlock everything for your plan (31 days, 3 months or a year) on this Roku.")
         end if
         return true
     else if k = "back"
