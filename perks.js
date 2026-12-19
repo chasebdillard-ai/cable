@@ -341,7 +341,7 @@
       case "lineup": return lineupHTML();
       case "slot": return formHTML("My Channel " + (SLOT + 1), "Paste a YouTube playlist link, a YouTube channel link (youtube.com/channel/UC\u2026), or an .m3u8 stream. It plays 24/7 on channel " + (9999 - SLOT) + ".",
         [["name", "Channel name", "", "My Channel", o.name || ""], ["src", "Playlist, channel or stream link", "", "https://www.youtube.com/playlist?list=\u2026", o.src || ""]], "saveown", "Save channel") +
-        (o.src ? '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="delown">Remove this channel</button></div>' : "");
+        '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="mybug">\ud83c\udfa8 Logo &amp; corner bug</button>' + (o.src ? '<button type="button" class="pk-b pk-f" data-pk="delown">Remove this channel</button>' : "") + '</div>';
       case "welcome": return formHTML("Your welcome screen", "Each time Cable opens, it says hi to you by name.", [["nm", "Your name", "", "First name or nickname", read(LS_NAME) || ""]], "savename", "Save name");
       case "vote": return voteHTML();
       case "req": return formHTML("Request a program", "Tell us what you want to see on Cable this month.", [["show", "Program", "", "Show, movie, event or match"], ["when", "When you'd like it (optional)", "", "Any night this month"]], "sendreq", "Send request");
@@ -380,6 +380,7 @@
       case "badges": close(); if (W.CABLE_BADGES) setTimeout(W.CABLE_BADGES.open, 50); else toast("Badges are still loading. Try again in a moment."); return;
       case "mytheme": close(); if (W.CABLE_THEME && W.CABLE_THEME.customize) setTimeout(W.CABLE_THEME.customize, 50); return;
       case "slot": SLOT = Math.max(0, Math.min(2, +(el && el.dataset.s) || 0)); return go("slot");
+      case "mybug": close(); if (W.CableMyBug) { var mbS = SLOT; setTimeout(function () { W.CableMyBug.open(mbS); }, 50); } return;
       case "setline":
         var f = val("from").replace(/\D/g, ""), t = val("to").replace(/\D/g, "");
         if (!f || !t) return msg("Type both numbers.");
