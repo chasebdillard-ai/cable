@@ -43,6 +43,7 @@ sub init()
     perksInit()
     startRemote()
     dataInit()
+    vwInit()
     m.top.setFocus(true)
     introStart()
 end sub

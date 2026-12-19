@@ -180,36 +180,98 @@
     lastKey = key; lastTrack = lastHB = now; sent = m.c + "|" + (m.od || ""); T.dirty = 0;
     m.sid = id; post("hb", m);
   }
+
+  /* ---------- live viewer counts (2026-12-19, Chase: "If there are 37 people watching Cable Wrestling, I wanna know
+     that. Always. The second I open the app and go to the guide. Every channel.")
+     One aggregate in Postgres (supabase/migrations/20261219_viewer_counts.sql). Every screen calls ONE RPC,
+     cable_hb(d, c, f): every 45 s while visible, at once on channel change, at start, when the guide/Home opens, and
+     d + c='' on hide/leave. The reply is the counts object for all channels ({at, now, n:{id:screens}}), recomputed
+     server-side at most every 5 s; a screen counts while its last heartbeat is < 90 s old. Nothing is pushed to
+     anyone, so cost grows linearly with screens. Full-screen players ask for just their own channel (f=false).
+     The last full counts are cached in localStorage (30 min) so the guide has numbers the instant it opens.
+     Until the backend has answered (or after 3 min without an answer) counts are hidden, never guessed. ---------- */
+  var RPC = SB + "/rest/v1/rpc/cable_hb", HBMS = 45000, CKEY = "cable_vw";
+  var TAB = (function () { try { var k = sessionStorage.getItem("cable_vtab"); if (!k) { k = Math.random().toString(36).slice(2, 8); sessionStorage.setItem("cable_vtab", k); } return k; } catch (e) { return id.slice(1, 7); } })();
+  var SCR = (DV + "." + TAB).replace(/[^A-Za-z0-9._-]/g, "").slice(0, 64);
+  var raw = {}, AT = 0, okAt = 0, LIVE = false, reg = "", prevReg = "", moveSrv = 0, lastHb = 0, lastFull = 0, inflight = false, cFail = 0, cNext = 0;
+  function adjust() { // the aggregate may predate this screen's own last move: correct for it (exact for self)
+    var n = {}, k; for (k in raw) n[k] = raw[k];
+    if (AT < moveSrv) { if (prevReg && n[prevReg] > 0) n[prevReg]--; if (reg) n[reg] = (n[reg] || 0) + 1; }
+    return n;
+  }
+  try { var cc = JSON.parse(localStorage.getItem(CKEY) || "null");
+    if (cc && cc.n && typeof cc.n === "object" && Date.now() - cc.t < 1800000) { raw = cc.n; AT = cc.at || 0; okAt = cc.t; LIVE = true; N = adjust(); } } catch (e) {}
+  function mode() { var t = document.getElementById("tv"); return t ? t.getAttribute("data-mode") || "" : ""; }
+  function needFull() { var md = mode(); return md === "guide" || md === "home" || !md || Date.now() - lastFull > 120000; }
+  function hb(leave) {
+    var now = Date.now(), c = leave ? "" : want(), full = leave ? false : needFull();
+    if (!leave && (inflight || now < cNext)) return;
+    lastHb = now; if (!leave) inflight = true;
+    var body = JSON.stringify({ d: SCR, c: c, f: full });
+    if (leave) { prevReg = reg; reg = ""; moveSrv = 0; }
+    try { var pr = fetch(RPC, { method: "POST", keepalive: !!leave, cache: "no-store", headers: { apikey: SBK, "Content-Type": "application/json" }, body: body }); } catch (e) { inflight = false; return; }
+    if (leave) { pr.catch(function () {}); return; }
+    pr.then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
+      inflight = false; if (!j || typeof j.n !== "object" || !j.n) throw 0;
+      var t = Date.now(); cFail = 0; cNext = 0; okAt = t; LIVE = true;
+      if (c !== reg) { prevReg = t - lastOk < 85000 ? reg : ""; reg = c; moveSrv = +j.now || 0; }
+      lastOk = t;
+      if (full) { raw = j.n; lastFull = t; } else for (var k in j.n) raw[k] = j.n[k];
+      AT = +j.at || 0; N = adjust();
+      if (full) try { var cn = {}; for (var x in N) cn[x] = N[x]; if (reg && cn[reg] > 0) cn[reg]--; localStorage.setItem(CKEY, JSON.stringify({ n: cn, at: 0, t: t })); } catch (e) {} // cached without this screen: it re-adds itself on load
+      try { paint(); } catch (e) {}
+    }).catch(function () { inflight = false; cFail++; cNext = Date.now() + Math.min(300000, 10000 * Math.pow(2, cFail - 1)); });
+  }
+  var lastOk = 0, lastMode = "";
+  function count(cid) { // exact count for one channel, this screen included at once on a channel change
+    var v = N[cid] || 0, w = want();
+    if (w !== reg) { if (cid === w) v++; if (cid === reg && v > 0) v--; }
+    return v;
+  }
+  function vtick() {
+    if (document.hidden) return;
+    var now = Date.now();
+    if (LIVE && now - okAt > 180000) { LIVE = false; try { paint(); } catch (e) {} } // stale: hide rather than mislead
+    var md = mode(), opened = md !== lastMode && (md === "guide" || md === "home"); lastMode = md;
+    if (opened && now - lastFull > 10000) lastHb = 0; // guide / Home just opened: fresh numbers now (cached ones show meanwhile)
+    if (now - lastHb >= HBMS || want() !== reg && now - lastHb > 1500) hb();
+  }
+
   function start() {}
-  W.__cableViewers = function () { return {}; }; // 2026-12-01: Home "Popular now"
-  W.__cableTelemetry = function () { return { dev: DEV, payload: payload(), state: T }; }; // debugging
-  function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n); }
+  W.__cableViewers = function () { var o = {}; if (!LIVE) return o; for (var k in N) if (N[k] > 0) o[k] = N[k]; return o; }; // Home "Popular now"
+  W.__cableViewerCount = function (cid) { return LIVE ? count(cid) : null; };
+  W.__cableTelemetry = function () { return { dev: DEV, payload: payload(), state: T, counts: { live: LIVE, at: AT, reg: reg, scr: SCR, n: N } }; }; // debugging
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); } // exact: 37 -> "37", 12345 -> "12,345"
   function paint() {
-    // 2026-12-18 (Chase): viewer counts shown again on every channel (banner + guide)
-    var C = W.CABLE; if (!C) return;
+    var C = W.CABLE; if (!C || !C.CH || !C.S) return;
     var bt = document.querySelector("#banner .bn-top");
     if (bt) {
       var b = bt.querySelector(".bn-vw"); if (!b) { b = document.createElement("span"); b.className = "bn-vw"; bt.insertBefore(b, bt.querySelector(".bn-clock")); }
-      var c = C.CH[C.S.ch], k = c && N[c.id] || 0;
-      var bh = k ? '<i></i>' + fmt(k) + " watching" : ""; if (b.hidden !== !k) b.hidden = !k; if (b.__h !== bh) { b.__h = bh; b.innerHTML = bh; }
+      var c = C.CH[C.S.ch], k = c ? count(c.id) : 0, on = LIVE && !!c;
+      var bh = on ? '<i></i>' + fmt(k) + " watching" : ""; if (b.hidden !== !on) b.hidden = !on; if (b.__h !== bh) { b.__h = bh; b.innerHTML = bh; }
     }
     var rows = document.querySelectorAll("#grows .g-row[data-c]");
     for (var i = 0; i < rows.length; i++) {
-      var r = rows[i], ch = C.CH[+r.getAttribute("data-c")], cnt = ch && N[ch.id] || 0, g = r.querySelector(".g-ch"); if (!g) continue;
+      var r = rows[i], ch = C.CH[+r.getAttribute("data-c")], g = r.querySelector(".g-ch"); if (!g) continue;
       var s = g.querySelector(".g-vw");
-      if (!cnt) { if (s) s.remove(); continue; }
+      if (!LIVE || !ch) { if (s) s.parentNode.removeChild(s); continue; }
+      var cnt = count(ch.id);
       if (!s) { s = document.createElement("span"); s.className = "g-vw"; g.appendChild(s); }
-      var t = fmt(cnt); if (s.textContent !== t) { s.textContent = t; s.title = cnt + " watching"; }
+      var t = fmt(cnt); if (s.textContent !== t) { s.textContent = t; s.title = t + " watching now"; s.className = cnt ? "g-vw" : "g-vw z"; }
     }
   }
   var css = document.createElement("style");
   css.textContent = ".bn-vw{flex:none;margin-left:auto;font-size:.85rem;font-weight:600;color:#aab1c3;white-space:nowrap}.bn-vw[hidden]{display:none}.bn-vw i,.g-vw:before{content:'';display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#ff3355;margin-right:.35em;vertical-align:.08em}"
-    + ".g-ch .g-vw{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;color:#aab1c3;white-space:nowrap}";
+    + "#grows .g-ch .g-vw{display:inline-block;margin-left:auto;flex:none;font-size:.7rem;font-weight:700;color:#aab1c3;white-space:nowrap;font-variant-numeric:tabular-nums}#grows .g-ch .g-vw.z:before{background:#59607a}"
+    + "@media (orientation:portrait) and (max-width:820px){#grows .g-ch{position:relative}#grows .g-ch .g-vw{position:absolute;right:.22rem;bottom:.12rem;margin:0;font-size:.6rem;line-height:1;padding:.08em .25em;border-radius:.4em;background:rgba(0,0,0,.55)}}";
   document.head.appendChild(css);
-  setInterval(function () { if (!W.CABLE || !W.CABLE.S || !W.CABLE.S.started) return;
-    start(); try { tick(); } catch (e) {} push(); paint(); }, 1000);
-  document.addEventListener("visibilitychange", function () { try { tick(); } catch (e) {} push(); });
-  W.addEventListener("pagehide", function () { if (sent) post("bye", { sid: id }); sent = ""; });
+  setInterval(function () { try { vtick(); } catch (e) {} try { paint(); } catch (e) {}
+    if (!W.CABLE || !W.CABLE.S || !W.CABLE.S.started) return;
+    start(); try { tick(); } catch (e) {} push(); }, 1000);
+  document.addEventListener("visibilitychange", function () { try { tick(); } catch (e) {} push();
+    if (document.hidden) { if (reg) hb(true); } else { lastHb = 0; vtick(); } });
+  W.addEventListener("pagehide", function () { if (sent) post("bye", { sid: id }); sent = ""; if (reg) hb(true); });
+  hb(); // counts at once, before the guide first opens
   W.__cvDevice = device; // tests
   // Cable Geeks "Report problem": a viewer-sent error on the current channel (shows in the dashboard's error feed / Health tab)
   W.__cvReport = function (det, ty) {

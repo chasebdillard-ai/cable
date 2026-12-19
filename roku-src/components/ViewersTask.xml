@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Live viewer counts (2026-12-19): one heartbeat + all-channel counts RPC (Supabase cable_hb, same as the web's viewers.js)
+     at start, every 45 s and at once when `ch` changes. counts = {channel id: screens watching now}; ok = false until the
+     backend has answered (the Guide then shows nothing rather than a guess). -->
+<component name="ViewersTask" extends="Task">
+  <interface>
+    <field id="ch" type="string" />
+    <field id="counts" type="assocarray" />
+    <field id="ok" type="boolean" />
+    <field id="rev" type="integer" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/ViewersTask.brs" />
+</component>

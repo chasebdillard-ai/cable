@@ -27,7 +27,7 @@ fromseconds tolocaltime gethours getminutes asseconds getmilliseconds asdatestri
 getparent isscreenclosed show createscene setsendtoaddress connect close sethostname setport notifyreadable isreadable
 getcountrcvbuf receivestr sendstr totalseconds mark match getmessageport cdbl cint
 sortby append insertchild removechild boundingrect hasfield setfields getmessage fromiso8601string getdayofweek getmonth
-getdayofmonth getyear getmodeldisplayname getvideomode getrandomuuid gettostring getconnectioninfo setfocus asyncgettofile getfield
+doesexist getchannelclientid getdayofmonth getyear getmodeldisplayname getvideomode getrandomuuid gettostring getconnectioninfo setfocus asyncgettofile getfield
 setmodecasesensitive""".split())
 
 def strip_comment(line):

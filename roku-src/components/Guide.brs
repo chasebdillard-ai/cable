@@ -158,6 +158,8 @@ sub guideRowDraw(slot as Integer)
     if m.playCh <> invalid and c.id = m.playCh.id then nc = tc("numCur")
     mkLbl(rg, c.n, 106, 3, 70, 65, "b", 700, 22, nc, "left", "center")
     if isFav(c.id) then mkLbl(rg, Chr(9733), 176, 3, 30, 65, "s", 400, 18, tc("accent"), "left", "center")
+    if m.gVwL = invalid then m.gVwL = {}
+    m.gVwL[slot.toStr()] = {id: c.id, l: mkLbl(rg, vwText(c.id), 106, 47, 120, 20, "b", 600, 14, tc("txt2"), "left", "center")}
     mkChLogo(rg, c, 230, 17, 180, 37, 19)
     t0 = m.gT0
     t1 = t0 + 7200
@@ -550,4 +552,47 @@ sub guidePreviewFire()
     c = m.gList[m.gRow]
     if c.lock and not perksOn() then return
     previewPlay(c, "guide")
+end sub
+
+' ---------- live viewer counts (ViewersTask; same backend as the web's viewers.js) ----------
+sub vwInit()
+    m.vwN = {}
+    m.vwOk = false
+    m.vwT = CreateObject("roSGNode", "ViewersTask")
+    m.vwT.observeField("rev", "vwOnCounts")
+    m.vwT.ch = ""
+    m.vwT.control = "run"
+    m.vwTick = CreateObject("roSGNode", "Timer")
+    m.vwTick.duration = 1
+    m.vwTick.repeat = true
+    m.vwTick.observeField("fire", "vwSync")
+    m.vwTick.control = "start"
+end sub
+
+' tell the task which channel this Roku is watching ("" when not on live TV)
+sub vwSync()
+    c = ""
+    if m.vmode = "live" and m.playCh <> invalid then c = m.playCh.id
+    if m.vwT <> invalid and m.vwT.ch <> c then m.vwT.ch = c
+end sub
+
+' exact count for one channel (shown on every row, 0 included); "" until the backend has answered
+function vwText(id as String) as String
+    if m.vwOk <> true or m.vwN = invalid then return ""
+    v = 0
+    if m.vwN.DoesExist(id) then v = Int(m.vwN[id])
+    s = v.toStr()
+    if Len(s) > 3 then s = Left(s, Len(s) - 3) + "," + Right(s, 3)
+    return Chr(9679) + " " + s
+end function
+
+sub vwOnCounts()
+    m.vwOk = m.vwT.ok
+    n = m.vwT.counts
+    if n <> invalid then m.vwN = n
+    if m.mode <> "guide" or m.gVwL = invalid then return
+    for each k in m.gVwL
+        e = m.gVwL[k]
+        if e <> invalid and e.l <> invalid then e.l.text = vwText(e.id)
+    end for
 end sub
