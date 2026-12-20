@@ -1040,3 +1040,11 @@ html:has(#ovslate.sls-dew:not([hidden])) #bug{z-index:3;opacity:.85}
 html.lite #ovslate.sls-dallas img{animation:none}
 html.lite #ovslate.sls-dallas .sl-t{background:none;-webkit-text-fill-color:#f3c44f;color:#f3c44f;filter:none}
 @media (prefers-reduced-motion:reduce){#ovslate.sls-dallas img{animation:none}}
+
+/* 2026-12-19 iPhone Duo inner screen + iPhone Home Screen app: fill the whole screen in portrait.
+   In an installed app (black-translucent + viewport-fit=cover) iOS sizes height:100% one status bar short, which left a
+   dead band under the tab bar. 100vh is the full screen there, and a root at least screen-tall makes iOS give fixed
+   elements (the tab bar, the player) the full viewport. Browser tabs are unchanged. */
+@media (display-mode:standalone),(display-mode:fullscreen){
+  html,body{height:100vh;min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}
+}
