@@ -65,6 +65,28 @@ def load(fn):
     return json.loads((ROOT / fn).read_text(encoding="utf-8"))
 
 
+def pack(rows):
+    """URL prefix table (2026-12-20, faster TV start): row[0] "https://archive.org/download/item/file.mp4" becomes
+    [i, "file.mp4"] with p[i] = "https://archive.org/download/item/". Cuts the startup JSON a TV has to parse by about
+    a third. app.js (cbCatCore / cbOdLoad) puts the full URL back as each chunk arrives. Rows that are 0 stay 0."""
+    P, pi, out = [], {}, []
+    for r in rows:
+        if isinstance(r, list) and r and isinstance(r[0], str):
+            u = r[0]
+            cut = u.rfind("/") + 1
+            if cut > 12:
+                pre = u[:cut]
+                if pre not in pi:
+                    pi[pre] = len(P); P.append(pre)
+                r = [[pi[pre], u[cut:]]] + r[1:]
+        out.append(r)
+    return P, out
+
+
+def unpack(P, rows):
+    return [[P[r[0][0]] + r[0][1]] + r[1:] if isinstance(r, list) and r and isinstance(r[0], list) else r for r in rows]
+
+
 def eff_start(o) -> float:
     s = o.get("start", 0)
     m = o.get("mfp")
@@ -128,11 +150,13 @@ def build(now: float | None = None):
     chunks = []
     for c0 in range(0, n, CHUNK):
         part = [V[i] if i in core else 0 for i in range(c0, min(n, c0 + CHUNK))]
-        b = dumps({"k": c0 // CHUNK, "v": part})
+        P, part = pack(part)
+        b = dumps({"k": c0 // CHUNK, "p": P, "v": part})
         out[f"data/cat-{c0 // CHUNK}.json"] = b
         chunks.append(f"data/cat-{c0 // CHUNK}.json")
     od_i = [i for i in range(n) if i not in core]
-    out["data/cat-od.json"] = dumps({"bid": bid, "n": n, "i": od_i, "v": [V[i] for i in od_i]})
+    P, odv = pack([V[i] for i in od_i])
+    out["data/cat-od.json"] = dumps({"bid": bid, "n": n, "i": od_i, "p": P, "v": odv})
     meta = {kk: vv for kk, vv in cat.items() if kk != "v"}
     meta.update({"n": n, "cs": CHUNK, "nc": len(chunks), "bid": bid})
     out["data/cat-meta.json"] = dumps(meta)
@@ -167,8 +191,10 @@ def verify(cat, live, epg, out, chunks):
     meta = j("data/cat-meta.json")
     v = []
     for p in chunks:
-        v.extend(j(p)["v"])
+        c = j(p)
+        v.extend(unpack(c.get("p") or [], c["v"]))
     od = j("data/cat-od.json")
+    od["v"] = unpack(od.get("p") or [], od["v"])
     assert len(v) == meta["n"] == od["n"] == len(cat["v"]), "catalog length"
     for i, e in zip(od["i"], od["v"]):
         assert v[i] == 0, f"od slot {i} not empty in core"
