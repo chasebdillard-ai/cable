@@ -1,6 +1,3 @@
-1975 world series game 6 reds at red sox	69598
-nascar on cbs 1999 kmart 400	69599
-1980 winter olympics day 10 part 1	69600
 1980 winter olympics day 10 part 2	69601
 1980 winter olympics day 10 part 3	69602
 battlebots s4 e2	69603
@@ -3998,3 +3995,6 @@ legends of the hidden temple s1 e40	73595
 kablam kablam james kablam	73596
 the adventures of jimmy neutron	73597
 spongebob squarepants	73598
+rugrats s3 e17 mommys little assets & chuckies wonderful life	73599
+clarissa explains it all s2 e12 the great debate	73600
+hey dude s2 e9 dan the man	73601

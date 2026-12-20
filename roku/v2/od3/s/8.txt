@@ -1,6 +1,3 @@
-the marvel super heroes s3 e1 captain america the origin of captain america wreckers among us enter red skull	81600
-x men evolution xmen evolution season 2 episode 28 the hex factor	81601
-x men the animated series ep27 out of the past	81602
 spider man 1967 4a the sky is falling	81603
 the marvel super heroes s3 e2 captain america the sentinel and the spy the fantastic origin of the red skull lest tyranny triumph	81604
 x men evolution xmen evolution season 2 episode 29 30 day of reckoning	81605
@@ -3998,3 +3995,6 @@ cinematech s0 e31	85597
 cinematech s0 e32	85598
 cinematech s0 e33	85599
 cinematech s0 e34	85600
+cinematech s0 e35	85601
+cinematech s0 e37	85602
+cinematech s0 e38	85603
