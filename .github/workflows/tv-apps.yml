@@ -1,0 +1,48 @@
+name: Publish TV apps (Samsung Tizen .wgt + LG webOS .ipk)
+
+# 2026-12-20 (Chase): one-step Samsung install. TizenBrew Installer's "Install from GitHub" takes `chasebdillard-ai/cable`,
+# reads this repo's LATEST release and installs the first .wgt it finds there, signing it for that TV itself
+# (no Tizen Studio, no certificates). So this release is published as the repo's "latest" release.
+# The Apple TV build keeps its own fixed tag (appletv-latest); nothing links to releases/latest except TizenBrew.
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'tizen/app/**'
+      - 'webos/**'
+      - '.github/workflows/tv-apps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package Cable.wgt
+        run: |
+          mkdir -p dist
+          (cd tizen/app && zip -X -r ../../dist/Cable.wgt config.xml index.html icon.png)
+          cp dist/Cable.wgt tizen/cable-tizen.wgt
+          cp webos/cable-webos.ipk dist/Cable-webOS.ipk
+          unzip -l dist/Cable.wgt
+      - name: Publish tv-apps release (marked latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="tv-apps"
+          NOTES="Cable for Samsung and LG smart TVs.
+
+          **Samsung (Tizen, 2017 or newer) - easiest:** install TizenBrew Installer on a computer (https://github.com/reisxd/TizenBrewInstaller/releases/latest), turn on Developer Mode on the TV (Apps, then 1-2-3-4-5), connect, choose Install from GitHub and enter \`chasebdillard-ai/cable\`. Cable appears on your Samsung home screen.
+          **Samsung, no install:** open the TV's Internet app and go to chasebdillard-ai.github.io/cable/?tv=1
+
+          **LG (webOS):** install \`Cable-webOS.ipk\` with webOS Dev Manager or the Homebrew Channel, or open the TV's Web Browser and go to chasebdillard-ai.github.io/cable/?tv=1"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/Cable.wgt dist/Cable-webOS.ipk --clobber
+            gh release edit "$TAG" --title "Cable for Samsung & LG TVs" --notes "$NOTES" --latest
+          else
+            gh release create "$TAG" dist/Cable.wgt dist/Cable-webOS.ipk --title "Cable for Samsung & LG TVs" --notes "$NOTES" --latest
+          fi
