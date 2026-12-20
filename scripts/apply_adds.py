@@ -16,7 +16,12 @@ def save(p, d): (ROOT / p).write_text(json.dumps(d, separators=(",", ":"), ensur
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
 
 def main():
-    adds = load("adds.json")
+    try:
+        adds = load("adds.json")
+    except Exception as e:
+        # A typo in the hand-edited file must never block the rest of the rebuild.
+        print(f"::warning::adds.json is not valid JSON, so nothing from it was added ({e}). Fix the file and commit again.")
+        return
     cat, live = load("catalog.json"), load("live.json")
     G = cat["genres"]
     def gidx(names):
