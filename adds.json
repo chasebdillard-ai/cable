@@ -1,0 +1,29 @@
+{
+  "_help": "Add videos here, then Commit. Links must be direct .mp4 links. Times are Eastern. Copy an example block, fill it in, and keep the commas between blocks. Entries already added are skipped, so you can leave them here.",
+
+  "movies": [
+  ],
+
+  "series": [
+  ],
+
+  "air": [
+  ],
+
+  "_examples": {
+    "movies": [
+      {"title": "Movie Title", "year": 2005, "link": "https://archive.org/download/ITEM/FILE.mp4", "minutes": 95, "genre": "Comedy"}
+    ],
+    "series": [
+      {"name": "Show Name", "year": 2005, "network": "Network", "genre": "Drama", "summary": "One line about the show.",
+       "episodes": [
+         {"s": 1, "e": 1, "title": "Pilot", "link": "https://archive.org/download/ITEM/S01E01.mp4", "minutes": 44},
+         {"s": 1, "e": 2, "title": "Episode Two", "link": "https://archive.org/download/ITEM/S01E02.mp4", "minutes": 44}
+       ]}
+    ],
+    "air": [
+      {"channel": "wrestlingnet", "title": "Show Title", "episode": "Episode name", "network": "Network",
+       "link": "https://archive.org/download/ITEM/FILE.mp4", "date": "2026-12-20", "time": "20:00", "minutes": 90, "ondemand": false}
+    ]
+  }
+}

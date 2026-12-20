@@ -11,6 +11,8 @@ on:
     paths:
       - live.json
       - catalog.json
+      - adds.json
+      - scripts/apply_adds.py
       - epg.json
       - perks.json
       - dead.json
@@ -41,6 +43,7 @@ jobs:
 
       - name: Rebuild web startup data (data/, scripts/DATA.md) and stamp index.html hashes
         run: |
+          python3 scripts/apply_adds.py
           python3 scripts/build_data.py
           python3 scripts/sync_lineup.py || echo "::warning::sync_lineup.py validation failed (see above); data/ was still rebuilt"
 
@@ -49,7 +52,7 @@ jobs:
 
       - name: Commit roku/v2 if it changed
         run: |
-          git add -A roku/v2 data index.html cable.m3u
+          git add -A roku/v2 data index.html cable.m3u catalog.json live.json
           if git diff --cached --quiet; then
             echo "roku/v2 and data/ unchanged"; exit 0
           fi
