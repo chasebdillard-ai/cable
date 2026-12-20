@@ -184,7 +184,6 @@ sub odSideDraw(it as Dynamic)
             if o.cast.count() > 0 then lines.push("With " + peopleNames(o.cast, 5))
             cw = m.pd.cw[ci.toStr()]
             if cw <> invalid then lines.push("Resume from " + cbL(cbNum(cw[0])))
-            if not perksOn() then lines.push("On Demand playback is a Cable Perks feature.")
             if m.meta = invalid then metaNeed("odMetaReady")
         end if
     else

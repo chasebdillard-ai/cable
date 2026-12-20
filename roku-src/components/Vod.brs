@@ -1,13 +1,9 @@
 ' Cable Roku 3.0 On Demand / DVR player (web cbVod): full-screen picture, the bottom bar with title, progress and
 ' times, pause, 10 s / 30 s skips, resume points (Continue Watching), the next episode, YouTube hand-off.
-' On Demand playback is a Cable Perks feature since Dec 14 2026 (web cbPk gate); DVR playback follows the same rule.
+' On Demand playback is free for everyone (Dec 20 2026; was Perks-only Dec 14-20). DVR playback stays a Cable Perks feature.
 
 ' ctx: optional list of catalog indexes to continue through (a season, a menu)
 sub vodPlay(ci as Integer, rpos as Double, ctx as Dynamic)
-    if not perksOn()
-        perksNag("On Demand")
-        return
-    end if
     m.vodPend = {ci: ci, pos: rpos, ctx: ctx}
     o = itemObj(ci)
     if o = invalid

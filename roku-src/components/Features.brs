@@ -564,7 +564,7 @@ function tickerItems() as Object
         if c.live and c.tag <> "" and out.count() < 14 and (k mod 37) = 0 then out.push(["CH " + c.n, c.name + " " + Chr(183) + " " + tagSub(c), "0x2A3A66FF"])
         k = k + 1
     end for
-    if perksOn() then out.push(["PERKS", "Thanks for supporting Cable", "0x0DB14AFF"]) else out.push(["DONATE", "Cable Perks: " + perksPrice() + " unlocks On Demand, Catch Up, DVR playback and more", "0x0DB14AFF"])
+    if perksOn() then out.push(["PERKS", "Thanks for supporting Cable", "0x0DB14AFF"]) else out.push(["DONATE", "Cable Perks: " + perksPrice() + " unlocks Catch Up, DVR playback and more", "0x0DB14AFF"])
     return out
 end function
 

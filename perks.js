@@ -1,6 +1,6 @@
 /* Cable Perks Program (2026-12-12, Chase). $10 donation tier, unlocked with a code Chase hands out after proof of donation.
    2026-12-19: NEW Members Lounge (lounge.js) and Badges & Streaks (badges.js); the member's top badges show beside their name on the Donors tab.
-   Perks: member themes, On Demand playback (members only since Dec 14 2026), channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, Members-Only Movie Night (ch 398), Cable Geeks stats overlay, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
+   Perks: member themes, On Demand playback was members-only Dec 14-20 2026 and is FREE for everyone again since Dec 20 2026; channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, Members-Only Movie Night (ch 398), Cable Geeks stats overlay, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
    priority support, a free Cable Perks Exclusive T-Shirt, and the viewer's name / X username on the Donors tab.
    Codes: only cyrb53 hashes live in perks.json (public repo). scripts/perks_codes.py makes new codes. A code unlocks one device
    for 31 days from when it's entered. Static site = honor-system locking (a determined user could bypass it).
@@ -209,7 +209,6 @@
     ["\ud83c\udfc5", "Badges & Streaks", "Earn badges for watch streaks, finishing a series, catching specials live, hosting a party, Night Owl and more. Your top badges show on the Donors tab", 1],
     ["\ud83c\udfa8", "Member themes", "Liquid Glass, iRed XR, Cableflix, Cable-ubi, Home for the Holidays, Cable City VI, CableStation 2, Cable Boy COLOR and Cable and the Sorcerer's Theme"],
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],
-    ["\ud83c\udf7f", "On Demand", "Every movie and show in the library, any time"],
     ["\u23ee", "Start Over", "Restart a show that's already on"],
     ["\ud83e\udd13", "Cable Geeks", "Stats for nerds: source, resolution, bitrate, buffer, dropped frames, plus Report problem"],
     ["\ud83c\udf7f", "Members-Only Movie Night", "Channel 398: movie premieres just for members, with a countdown before each one"],
