@@ -18,8 +18,8 @@
     var lock = !CX.perk(), out = [], lastEnd = 0;
     L.forEach(function (x) {
       var cs = x.s - 3600; // countdown hour before each movie
-      if (cs > lastEnd) out.push([cs, x.s, (lock ? "\ud83d\udd12 " : "") + "Countdown: " + x.t, "Members-Only Movie Night", "The countdown to tonight's members-only movie."]);
-      out.push([x.s, x.s + x.d, (lock ? "\ud83d\udd12 " : "") + x.t, lock ? "Cable Perks members only" : "Members-Only Movie Night", x.desc]);
+      if (cs > lastEnd) out.push([cs, x.s, (lock ? "\ud83d\udd12 " : "") + "Countdown: " + x.t, "Cable Perks Movie Night", "The countdown to tonight's members-only movie."]);
+      out.push([x.s, x.s + x.d, (lock ? "\ud83d\udd12 " : "") + x.t, lock ? "Cable Perks members only" : "Cable Perks Movie Night", x.desc]);
       lastEnd = x.s + x.d;
     });
     return out;

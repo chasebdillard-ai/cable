@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Members-Only Movie Night</title>
+<title>Cable Perks Movie Night</title>
 <!-- Cable Perks Members-Only Movie Night (channel 398, 2026-12-14). Plays inside Cable's channel iframe.
      Schedule: perks.json "movienight": [{ "title": "...", "start": "2026-12-20T20:00:00-05:00" (or unix seconds),
      "dur": 6900 (seconds), "src": "<YouTube id>" or "https://...mp4", "poster": "optional image url", "desc": "optional",
@@ -72,18 +72,18 @@ video#player{object-fit:contain}
   }
   function tick() {
     if (!cfg) return;
-    if (!member()) return slate("lock", '<div class="lock">\ud83d\udd12</div><div class="k">CABLE PERKS</div><div class="h">Members-Only Movie Night</div><div class="s">Movie premieres just for Cable Perks members. Open <b>Settings \u203a Cable Perks</b> (or the Perks button) to join.</div>');
+    if (!member()) return slate("lock", '<div class="lock">\ud83d\udd12</div><div class="k">CABLE PERKS</div><div class="h">Cable Perks Movie Night</div><div class="s">Movie premieres just for Cable Perks members. Open <b>Settings \u203a Cable Perks</b> (or the Perks button) to join.</div>');
     var L = list(), t = now(), on = null, next = null;
     for (var i = 0; i < L.length; i++) { if (t >= L[i].s && t < L[i].s + L[i].d) on = L[i]; else if (L[i].s > t && !next) next = L[i]; }
     if (on) return play(on);
     if (next) {
       var lead = next.e.countdown != null ? +next.e.countdown : 86400, left = next.s - t;
       var big = left <= lead;
-      slate("cd:" + next.s + ":" + big, '<div class="k">MEMBERS-ONLY MOVIE NIGHT</div><div class="s pill">' + (big ? "STARTS IN" : "NEXT MOVIE NIGHT") + '</div><div class="cd" id="cd"></div><div class="h">' + esc(next.e.title || "Movie Night") + '</div><div class="s">' + esc(when(next.s)) + (next.e.desc ? "<br>" + esc(next.e.desc) : "") + "</div>", next.e.poster);
+      slate("cd:" + next.s + ":" + big, '<div class="k">CABLE PERKS MOVIE NIGHT</div><div class="s pill">' + (big ? "STARTS IN" : "NEXT MOVIE NIGHT") + '</div><div class="cd" id="cd"></div><div class="h">' + esc(next.e.title || "Movie Night") + '</div><div class="s">' + esc(when(next.s)) + (next.e.desc ? "<br>" + esc(next.e.desc) : "") + "</div>", next.e.poster);
       var c = document.getElementById("cd"); if (c) c.textContent = big ? fmtCd(left) : "";
       return;
     }
-    slate("none", '<div class="lock">\ud83c\udf7f</div><div class="k">MEMBERS-ONLY MOVIE NIGHT</div><div class="h">Movie Night returns soon</div><div class="s">The next members-only movie will show up here with a countdown. Vote for what plays next in Cable Perks \u203a Vote.</div>');
+    slate("none", '<div class="lock">\ud83c\udf7f</div><div class="k">CABLE PERKS MOVIE NIGHT</div><div class="h">Movie Night returns soon</div><div class="s">The next members-only movie will show up here with a countdown. Vote for what plays next in Cable Perks \u203a Vote.</div>');
   }
   function load() { fetch("perks.json?" + Math.floor(Date.now() / 6e4), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) { cfg = j || {}; mode = mode.indexOf("play:") === 0 ? mode : ""; tick(); }).catch(function () { if (!cfg) { cfg = {}; tick(); } }); }
   load(); setInterval(tick, 1000); setInterval(load, 5 * 60000);

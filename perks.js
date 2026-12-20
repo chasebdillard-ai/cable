@@ -211,7 +211,7 @@
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],
     ["\u23ee", "Start Over", "Restart a show that's already on"],
     ["\ud83e\udd13", "Cable Geeks", "Stats for nerds: source, resolution, bitrate, buffer, dropped frames, plus Report problem"],
-    ["\ud83c\udf7f", "Members-Only Movie Night", "Channel 398: movie premieres just for members, with a countdown before each one"],
+    ["\ud83c\udf7f", "Cable Perks Movie Night", "Channel 398: movie premieres just for members, with a countdown before each one"],
     ["\ud83c\udf81", "Cable Wrapped", "Your own recap: top channels, shows, hours watched, longest binge (fills in as you watch)"],
     ["\ud83c\udf89", "Watch Party", "Start a party with a share code: synced channel, live chat and reactions (friends join free)"],
     ["\u23ea", "Catch Up TV", "Replay anything from the last 24 hours on Cable-programmed channels"],
