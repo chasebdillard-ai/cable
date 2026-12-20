@@ -206,7 +206,7 @@
           var lo = j.daily && j.daily.temperature_2m_min ? j.daily.temperature_2m_min[0] : null;
           saveWx(j.current.temperature_2m, wmoText(j.current.weather_code), hi, lo);
         }
-      }).catch(function () {}).finally(function () { wxFetching = false; });
+      }).then(function () { wxFetching = false; }, function () { wxFetching = false; });
     };
     // Prefer NWS Weather.gov for US cities (zero rate limits, CORS *), fallback to Open-Meteo
     if (m.state !== "ON") {
