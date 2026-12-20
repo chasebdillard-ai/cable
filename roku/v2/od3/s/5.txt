@@ -1,8 +1,3 @@
-1980 winter olympics day 10 part 2	69601
-1980 winter olympics day 10 part 3	69602
-battlebots s4 e2	69603
-1986 world series game 6 boston red sox at new york mets	69604
-1990 budweiser 500 raw satellite feed	69605
 1986 indianapolis 500 abc full race	69606
 baseball a film by ken burns eighth inning	69607
 1976 nba finals game 5 celtics vs suns	69608
@@ -3998,3 +3993,8 @@ spongebob squarepants	73598
 rugrats s3 e17 mommys little assets & chuckies wonderful life	73599
 clarissa explains it all s2 e12 the great debate	73600
 hey dude s2 e9 dan the man	73601
+the ren & stimpy show s3 e1 to salve and salve not dd2 0 reaper6038	73602
+double dare the dream warriors vs the supersonic brainstorms	73603
+the angry beavers s2 e15 lumberjacks delight	73604
+nickelodeon guts s2 e14 brandon jaime meri	73605
+spongebob squarepants	73606

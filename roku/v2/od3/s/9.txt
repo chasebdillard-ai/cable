@@ -1,8 +1,3 @@
-cinematech s0 e39	85604
-cinematech s0 e41	85605
-cinematech s0 e42	85606
-cinematech s0 e43	85607
-cinematech s0 e44	85608
 cinematech s0 e45	85609
 cinematech s0 e46	85610
 cinematech s0 e47	85611
@@ -3998,3 +3993,8 @@ season one the adventures of ozzie and harriet	89601
 season one the adventures of ozzie and harriet	89602
 season one the adventures of ozzie and harriet	89603
 season one the adventures of ozzie and harriet	89604
+season one the adventures of ozzie and harriet	89605
+season one the adventures of ozzie and harriet	89606
+season one the adventures of ozzie and harriet	89607
+season one the adventures of ozzie and harriet	89608
+season one the adventures of ozzie and harriet	89609

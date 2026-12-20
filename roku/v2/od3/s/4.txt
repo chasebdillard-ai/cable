@@ -1,4 +1,3 @@
-biography carl sagan a cosmic celebrity	65598
 biography cary grant	65599
 biography bette davis	65600
 biography thomas jefferson	65601
@@ -701,8 +700,6 @@ cheers s1 e19 pick a con any con	66299
 cheers s1 e20 someone single someone blue	66300
 diffrent strokes s1 e1 movin in	66301
 diffrent strokes s1 e2 the social worker	66302
-diffrent strokes s1 e3 mothers last visit	66303
-diffrent strokes s1 e4 prep school	66304
 diffrent strokes s1 e5 the spanking	66305
 diffrent strokes s1 e6 goodbye dolly	66306
 diffrent strokes s1 e7 the trial	66307
@@ -3214,8 +3211,6 @@ the corner part 3 frans blues	68813
 the corner part 4 dope fiends blues	68814
 the corner part 5 corner boy blues	68815
 the corner part 6 everymans blues	68816
-the sopranos s1 e1 the sopranos	68817
-the sopranos s2 e1 guy walks into a psychiatrists office	68818
 the sopranos s3 e1 mr ruggerios neighborhood	68819
 the sopranos s4 e1 for all debts public and private	68820
 the sopranos s5 e1 two tonys	68821
@@ -3998,3 +3993,8 @@ battlebots s4 e1	69595
 1975 world series game 6 reds at red sox	69598
 nascar on cbs 1999 kmart 400	69599
 1980 winter olympics day 10 part 1	69600
+1980 winter olympics day 10 part 2	69601
+1980 winter olympics day 10 part 3	69602
+battlebots s4 e2	69603
+1986 world series game 6 boston red sox at new york mets	69604
+1990 budweiser 500 raw satellite feed	69605
