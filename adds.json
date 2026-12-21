@@ -10604,6 +10604,22 @@
      "minutes": 0
     }
    ]
+  },
+  {
+   "name": "The Morning Show",
+   "year": 2019,
+   "network": "Apple TV+",
+   "genre": "Drama",
+   "summary": "Morning-show anchor Alex Levy's world collapses when her co-host Mitch Kessler is fired. Jennifer Aniston, Reese Witherspoon and Steve Carell star.",
+   "episodes": [
+    {
+     "s": 1,
+     "e": 1,
+     "title": "In the Dark Night of the Soul It's Always 3:30 in the Morning",
+     "link": "https://archive.org/download/the-morning-show-2019-2017/The%20Morning%20Show%20S01E01.ia.mp4",
+     "minutes": 64
+    }
+   ]
   }
  ],
  "air": [
