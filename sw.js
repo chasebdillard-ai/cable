@@ -15,7 +15,7 @@ try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")
    - epg.json: stale-while-revalidate (instant guide + silent background refresh)
    - versioned files (?v=<hash>: app.js, app.css, live.json, catalog.json ...), logos, fonts, icons: cache first
    - everything else (YouTube, video streams, guide APIs, Supabase, relays): not touched */
-var V = "cable-plus-v55";
+var V = "cable-plus-v56";
 /* S: long-lived cache for logos, fonts, images and ?v=<hash> files. It is NOT wiped when V changes,
    so a lineup push no longer forces every TV to re-download 600+ logos and the 1.7 MB catalog.
    Old ?v= copies of the same file are pruned when a new one is stored. */
@@ -152,6 +152,33 @@ function cacheFirst(req) {
     });
   });
 }
+/* 2026-12-21 offline downloads: downloads.js stores On Demand files in the "offline-downloads-v1" cache (its name does not
+   start with "cable-", so updates never wipe it), keyed by the program's own archive.org/download/... URL. When the player
+   asks for that URL, it is answered from the cache, with byte ranges so seeking works, online or offline. */
+var DL = "offline-downloads-v1", DLSET = {};
+function dlLoad() { return caches.open(DL).then(function (c) { return c.keys(); }).then(function (ks) { var o = {}; ks.forEach(function (k) { o[k.url] = 1; }); DLSET = o; }).catch(function () {}); }
+dlLoad();
+self.addEventListener("message", function (e) { if (e.data && e.data.cableDL) e.waitUntil ? e.waitUntil(dlLoad()) : dlLoad(); });
+function dlKey(u) { return String(u).split("#")[0]; }
+function dlServe(req) {
+  return caches.open(DL).then(function (c) { return c.match(dlKey(req.url)); }).then(function (hit) {
+    if (!hit) return fetch(req);
+    return hit.blob().then(function (b) {
+      var range = req.headers.get("range"), type = hit.headers.get("content-type") || "video/mp4", m = range && /bytes=(\d*)-(\d*)/.exec(range);
+      if (!m) return new Response(b, { status: 200, headers: { "Content-Type": type, "Content-Length": String(b.size), "Accept-Ranges": "bytes" } });
+      var start = m[1] === "" ? Math.max(0, b.size - (+m[2] || 0)) : +m[1], end = m[1] !== "" && m[2] !== "" ? Math.min(+m[2], b.size - 1) : b.size - 1;
+      if (start >= b.size) return new Response("", { status: 416, headers: { "Content-Range": "bytes */" + b.size } });
+      var part = b.slice(start, end + 1);
+      return new Response(part, { status: 206, headers: { "Content-Type": type, "Content-Length": String(part.size), "Content-Range": "bytes " + start + "-" + end + "/" + b.size, "Accept-Ranges": "bytes" } });
+    });
+  });
+}
+self.addEventListener("fetch", function (e) {
+  var u = e.request.url;
+  if (e.request.method !== "GET" || !/^https:\/\/archive\.org\/download\//.test(u)) return;
+  if (DLSET[dlKey(u)] || (self.navigator && self.navigator.onLine === false)) e.respondWith(dlServe(e.request));
+});
+
 self.addEventListener("fetch", function (e) {
   var r = e.request; if (r.method !== "GET") return;
   var u = new URL(r.url); if (u.origin !== location.origin) return;
