@@ -1,128 +1,3 @@
-biography cary grant	65192
-biography bette davis	65193
-biography thomas jefferson	65194
-biography dr martin luther king	65195
-biography andrew jackson	65196
-biography jeffrey dahmer	65197
-biography theodore roosevelt	65198
-biography the hunchback of notre dame	65199
-biography fidel castro	65200
-biography evita the woman behind the myth	65201
-biography ayatollah khomeini	65202
-biography edgar cayce	65203
-biography john f kennedy jr	65204
-biography john & abigail adams	65205
-biography the green river killer	65206
-biography bram stoker	65207
-biography james joyce	65208
-biography doc holliday	65209
-biography tchaikovsky	65210
-biography dorothy stratten	65211
-biography frida kahlo	65212
-biography ian fleming	65213
-biography anne rice	65214
-biography anwar sadat	65215
-biography buster keaton	65216
-biography gene autry	65217
-biography steve allen hi ho steverino	65218
-biography loretta lynn true story of a coal miners daughter	65219
-biography howard stern	65220
-biography hank williams the lonesome heart of country	65221
-biography elizabeth montgomery a touch of magic	65222
-biography clint eastwood	65223
-biography colonel sanders americas chicken king	65224
-biography elizabeth i the virgin queen	65225
-biography george custer showdown at little big horn	65226
-biography jane austen	65227
-biography johnny cash	65228
-biography john mccain	65229
-biography max factor	65230
-biography pervez musharraf	65231
-biography the kennedys part 5	65232
-biography the kennedys part 6	65233
-biography david bowie	65234
-biography johnny depp	65235
-biography snl close up	65236
-biography alan alda	65237
-biography billy joel	65238
-biography denzel washington	65239
-biography henry winkler	65240
-biography kris kristofferson	65241
-biography m a s h	65242
-biography michael douglas	65243
-biography mickey rooney	65244
-biography nelson mandela	65245
-biography ron howard	65246
-biography stevie wonder	65247
-biography the munsters	65248
-biography toby keith	65249
-biography tyler perry	65250
-biography willie nelson	65251
-biography bob dylan	65252
-biography abba	65253
-biography james garner	65254
-biography robert kennedy	65255
-biography tina turner	65256
-biography admiral chester nimitz	65257
-biography eva evita peron	65258
-biography george marshall	65259
-biography grace kelly	65260
-biography helen keller	65261
-biography harry truman early years	65262
-biography harry truman presidency	65263
-biography princess margaret	65264
-biography buffalo bob smith	65265
-biography weird al yankovic	65266
-biography meatloaf	65267
-biography david brinkley	65268
-biography admiral william halsey	65269
-biography dag hammarskjold	65270
-biography jack benny	65271
-biography jacqueline kennedy onassis	65272
-biography jim carrey	65273
-biography milton berle	65274
-biography charles lindbergh	65275
-biography francisco franco	65276
-biography j robert oppenheimer the father of the atomic bomb	65277
-biography rommel the last knight	65278
-biography val kilmer	65279
-biography billy mitchell	65280
-biography josef goebbels	65281
-biography wendell willkie	65282
-biography wwe legends the von erich family part 1	65283
-biography wwe legends the von erich family part 2	65284
-biography wwe legends the road warriors	65285
-biography wwe legends stone cold steve austin	65286
-biography wwe legends the bella twins	65287
-biography wwe legends undertaker	65288
-biography wwe legends the four horsemen	65289
-biography amadeus mozart	65290
-biography karl marx	65291
-biography king edward vii part 1	65292
-biography king edward vii part 2	65293
-biography king george v	65294
-biography napoleon part 2 mastering luck	65295
-biography napoleon part 3 summit of greatness	65296
-biography napoleon part 4 the end	65297
-biography napoleon part 1	65298
-biography chiang kai shek and the battle for china	65299
-biography hj heinz	65300
-biography woolworths the five and ten empire	65301
-haym solomon sons of liberty 1939 short	65302
-biography bruce lee	65303
-biography burt bacharach	65304
-biography phil spector	65305
-biography dr seuss	65306
-biography frank sinatra	65307
-biography the gallo brothers	65308
-biography james earl jones	65309
-biography john wayne	65310
-johnny cashs america	65311
-biography joseph stalin red terror	65312
-biography madalyn murray ohair	65313
-biography paul reubens pee wee herman	65314
-biography robert mitchum	65315
-biography shakespeare life of drama	65316
 shatners raw nerve leonard nimoy	65317
 biography steven spielberg	65318
 the bee gees a video music biography 1967 1978	65319
@@ -700,7 +575,6 @@ cheers s1 e19 pick a con any con	65892
 cheers s1 e20 someone single someone blue	65893
 diffrent strokes s1 e1 movin in	65894
 diffrent strokes s1 e2 the social worker	65895
-diffrent strokes s1 e5 the spanking	65898
 diffrent strokes s1 e6 goodbye dolly	65899
 diffrent strokes s1 e7 the trial	65900
 diffrent strokes s1 e8 retrospective	65901
@@ -2247,10 +2121,6 @@ star trek the next generation s1 e6 where no one has gone before	67442
 star trek the next generation s1 e7 lonely among us	67443
 star trek the next generation s1 e8 justice	67444
 star trek the next generation s1 e9 the battle	67445
-star trek the next generation s1 e10 hide and q	67446
-star trek the next generation s1 e11 haven	67447
-star trek the next generation s1 e12 the big goodbye	67448
-star trek the next generation s1 e13 datalore	67449
 star trek the next generation s1 e14 angel one	67450
 star trek the next generation s1 e15 11001001	67451
 star trek the next generation s1 e16 too short a season	67452
@@ -3998,3 +3868,133 @@ battlebots s4 e2	69195
 1990 budweiser 500 raw satellite feed	69197
 1986 indianapolis 500 abc full race	69198
 baseball a film by ken burns eighth inning	69199
+1976 nba finals game 5 celtics vs suns	69200
+battlebots s4 e3	69201
+1998 nba finals game 5 bulls vs jazz	69202
+1996 ncaa final four mississippi state vs syracuse national semifinal	69203
+battlebots s4 e4	69204
+1980 winter olympics day 11 part 1	69205
+1980 winter olympics day 11 part 2	69206
+battlebots s4 e5	69207
+wimbledon 2009 mens final federer vs roddick	69208
+1990 banquet frozen foods 300	69209
+battlebots s4 e6	69210
+1975 world series game 7 reds at red sox	69211
+1991 ncaa final four north carolina vs kansas national semifinal	69212
+baseball a film by ken burns ninth inning	69213
+battlebots s4 e7	69214
+super bowl xxii redskins vs broncos 1988 part 1	69215
+super bowl xxii redskins vs broncos 1988 part 2	69216
+super bowl xxii redskins vs broncos 1988 part 3	69217
+super bowl xxii redskins vs broncos 1988 part 4	69218
+1986 nba finals game 6 celtics vs rockets	69219
+1991 nba finals game 5 bulls at lakers	69220
+1986 world series game 7 boston red sox at new york mets	69221
+nascar on cbs 1999 pepsi 400	69222
+1992 ncaa final four cincinnati vs michigan national semifinal	69223
+battlebots s4 e8	69224
+1980 winter olympics day 12 part 1	69225
+1980 winter olympics day 12 part 2	69226
+1980 winter olympics day 12 part 3	69227
+1990 miller genuine draft 500	69228
+1984 summer olympics on abc tape 2	69229
+1976 nba finals game 6 celtics vs suns	69230
+super bowl xl steelers vs seahawks 2006 part 1	69231
+super bowl xl steelers vs seahawks 2006 part 2	69232
+2009 stanley cup final game 7 penguins vs red wings	69233
+battlebots s4 e9	69234
+1999 stanley cup final game 1 sabres at stars	69235
+super bowl xxxii packers vs broncos nbc 1998	69236
+1998 nba finals game 6 bulls vs jazz	69237
+battlebots s4 e10	69238
+the simple life s1 e1 ro day o vs ro dee o	69239
+fear factor s1 e1	69240
+survivor borneo finale & reunion 2000	69241
+supernanny s1 e1 the jeans family	69242
+american idol s1 e1 auditions	69243
+trading spaces austin wyoming valley drive	69244
+the simple life s1 e2 dairy farmin divas	69245
+the mole s1 e1 skydiving	69246
+dirty jobs discovery airing oct 22 2025 9 pm	69247
+extreme makeover home edition s1 e1 powers family	69248
+fear factor s1 e2	69249
+the apprentice s1 e1 meet the billionaire	69250
+the simple life s1 e3 sonic burger shenanigans	69251
+supernanny s1 e2 the bullard family	69252
+nanny 911 s1 e1 the rock family	69253
+american idol s1 e2 hollywood	69254
+fear factor s1 e3	69255
+the simple life s1 e4 the one about the rumors	69256
+the mole s1 e2 hostage rescue	69257
+supernanny s1 e3 the orm family	69258
+overhaulin s1 e1	69259
+the simple life s1 e5 shopaholics	69260
+trading spaces chicago fairview avenue	69261
+fear factor s1 e4	69262
+american idol s1 e3 group 1	69263
+murder in small town x e1	69264
+extreme makeover home edition s1 e2 woslum family	69265
+the simple life s1 e6 boy crazy	69266
+the apprentice s1 e2 sex lies and altitude	69267
+nanny 911 s1 e2 the mccray family	69268
+supernanny s1 e4 the wischmeyer family	69269
+fear factor s1 e5	69270
+the mole s1 e3 bullfight	69271
+the simple life s1 e7 goodbye and good luck	69272
+american idol s1 e4 group 1 results	69273
+dirty jobs discovery airing oct 23 2025 1 am	69274
+the simple life s2 e1 proper	69275
+fear factor s1 e6	69276
+supernanny s1 e5 the weston family	69277
+trading spaces massachusetts indian ridge road	69278
+the simple life s2 e2 proper	69279
+the mole s1 e4 laser tag brain teasers 5 minute telephone call & interview test	69280
+fear factor s1 e7	69281
+nanny 911 s1 e3 the mcroberts family	69282
+extreme makeover home edition s1 e3 cox family	69283
+overhaulin s1 e2	69284
+the apprentice s1 e3 respect	69285
+supernanny s1 e6 the bailey family	69286
+american idol s1 e5 group 2	69287
+the simple life s2 e3 proper	69288
+fear factor s1 e8	69289
+the simple life s2 e4 proper	69290
+supernanny s1 e7 the gorbea family	69291
+the mole s1 e5 three routes	69292
+american idol s1 e6 group 2 results	69293
+the simple life s2 e5 proper	69294
+trading spaces miramar avenue	69295
+fear factor s1 e9	69296
+murder in small town x e2	69297
+nanny 911 s1 e4 the priore family	69298
+the simple life s2 e6 proper	69299
+the apprentice s1 e4 ethics shmethics	69300
+supernanny s1 e8 the ririe family	69301
+extreme makeover home edition s1 e4 mendoza family	69302
+dirty jobs discovery airing dec 25 2025 6 pm	69303
+fear factor s2 e1	69304
+the mole s1 e6 penalty fortress test & horse drawn carriage ride	69305
+the simple life s2 e7 proper	69306
+american idol s1 e7 group 3	69307
+overhaulin s1 e3	69308
+supernanny s1 e9 the collins family	69309
+the simple life s2 e8 proper	69310
+fear factor s2 e2	69311
+trading spaces new york taft avenue	69312
+nanny 911 s1 e5 the lorimor family	69313
+the simple life s2 e9 proper	69314
+american idol s1 e8 group 3 results	69315
+the mole s1 e7 sheep herding art & trust	69316
+fear factor s2 e3	69317
+supernanny s1 e10 the burnett family	69318
+the apprentice s1 e5 trading places	69319
+the simple life s2 e10 proper	69320
+extreme makeover home edition s1 e5 mccrory family	69321
+hells kitchen s2 e1 day one	69322
+fear factor s2 e4	69323
+the simple life s3 e1	69324
+supernanny s1 e11 the christiansen family	69325
+american idol s1 e9 wildcard show	69326
+the mole s1 e8 3 questions 3 hotel rooms	69327
+nanny 911 s1 e6 the johnston family	69328
+murder in small town x e3	69329
