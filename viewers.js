@@ -207,7 +207,7 @@
     var now = Date.now(), c = leave ? "" : want(), full = leave ? false : needFull();
     if (!leave && (inflight || now < cNext)) return;
     lastHb = now; if (!leave) inflight = true;
-    var body = JSON.stringify({ d: SCR, c: c, f: full });
+    var body = JSON.stringify({ d: SCR, c: c, f: full, p: c ? prog(c) : "" });
     if (leave) { prevReg = reg; reg = ""; moveSrv = 0; }
     try { var pr = fetch(RPC, { method: "POST", keepalive: !!leave, cache: "no-store", headers: { "Content-Type": "text/plain" }, body: body }); } catch (e) { inflight = false; return; }
     if (leave) { pr.catch(function () {}); return; }
