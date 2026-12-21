@@ -18,8 +18,9 @@
     var h = hashOf(code);
     if (!norm(code)) return "Type your code first.";
     if ((cfg.revoked || []).indexOf(h) >= 0) return "That code has been turned off.";
-    if ((cfg.codes_ad || []).indexOf(h) < 0) return "That isn't a Cable After Dark code. Check it and try again.";
-    var keep = ad && ad.h === h && ad.until > Date.now() ? ad.until : Date.now() + 31 * DAY;
+    var adLife = (cfg.forever_ad || []).indexOf(h) >= 0; // founder: never expires
+    if (!adLife && (cfg.codes_ad || []).indexOf(h) < 0) return "That isn't a Cable After Dark code. Check it and try again.";
+    var keep = adLife ? 8.64e15 : ad && ad.h === h && ad.until > Date.now() ? ad.until : Date.now() + 31 * DAY;
     ad = { h: h, until: keep, at: Date.now() }; write(LS_AD, ad);
     try { W.dispatchEvent(new CustomEvent("cable-afterdark", { detail: { on: true } })); } catch (e) {}
     return "";
@@ -53,7 +54,7 @@
       if (!j) return;
       for (var k in j) cfg[k] = j[k];
       if (st && st.h && ((termOf(st.h) < 0 && (cfg.forever || []).indexOf(st.h) < 0) || cfg.revoked.indexOf(st.h) >= 0)) { st = {}; write(LS, null); }
-      if (ad && ad.h && (cfg.codes_ad || []).indexOf(ad.h) < 0 && (cfg.codes_ad || []).length) { ad = {}; write(LS_AD, null); }
+      if (ad && ad.h && (cfg.codes_ad || []).indexOf(ad.h) < 0 && (cfg.forever_ad || []).indexOf(ad.h) < 0 && (cfg.codes_ad || []).length) { ad = {}; write(LS_AD, null); }
       if (ad && ad.h && (cfg.revoked || []).indexOf(ad.h) >= 0) { ad = {}; write(LS_AD, null); }
       if (box) render();
     }).catch(function () {});

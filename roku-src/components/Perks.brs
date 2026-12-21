@@ -31,7 +31,7 @@ sub onPerksCfg(ev as Object)
         return
     end if
     m.perksCfg = t.obj
-    for each k in ["codes", "codes90", "codes365", "codes_ad", "forever", "revoked", "donors", "polls"]
+    for each k in ["codes", "codes90", "codes365", "codes_ad", "forever_ad", "forever", "revoked", "donors", "polls"]
         if type(m.perksCfg[k]) <> "roArray" then m.perksCfg[k] = []
     end for
     st = m.perksSt
@@ -51,7 +51,7 @@ sub onPerksCfg(ev as Object)
     end if
     ad = cbRegGet("cable3", "ad")
     if type(ad) = "roAssociativeArray" and ad.h <> invalid
-        if not cbInList(m.perksCfg.codes_ad, cbStr(ad.h)) or cbInList(m.perksCfg.revoked, cbStr(ad.h)) then cbRegDel("cable3", "ad")
+        if (not cbInList(m.perksCfg.codes_ad, cbStr(ad.h)) and not cbInList(m.perksCfg.forever_ad, cbStr(ad.h))) or cbInList(m.perksCfg.revoked, cbStr(ad.h)) then cbRegDel("cable3", "ad")
     end if
     if m.perksPending <> ""
         c = m.perksPending
@@ -685,12 +685,14 @@ sub adEnter(code as String)
         modalInfo("Cable After Dark", "That code has been turned off.")
         return
     end if
-    if not cbInList(m.perksCfg.codes_ad, h)
+    adLife = cbInList(m.perksCfg.forever_ad, h)
+    if not adLife and not cbInList(m.perksCfg.codes_ad, h)
         modalInfo("Cable After Dark", "That isn" + Chr(8217) + "t a Cable After Dark code. Check it and try again.")
         return
     end if
     now = cbNowSec()
     keep = now + 31 * 86400
+    if adLife then keep = 4000000000
     old = cbRegGet("cable3", "ad")
     if type(old) = "roAssociativeArray" and cbStr(old.h) = h and cbNum(old.until) > now then keep = cbNum(old.until)
     cbRegPut("cable3", "ad", {h: h, until: keep, at: now})
