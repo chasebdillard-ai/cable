@@ -9951,6 +9951,652 @@
      "minutes": 41
     }
    ]
+  },
+  {
+   "name": "Roseanne",
+   "year": 1988,
+   "network": "ABC",
+   "genre": "Sitcom",
+   "summary": "Roseanne Barr and John Goodman lead the working-class Conner family in Lanford, Illinois.",
+   "episodes": [
+    {
+     "s": 1,
+     "e": 1,
+     "title": "Life and Stuff",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E01.Life.and.Stuff.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 2,
+     "title": "Were in the Money",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E02.Were.in.the.Money.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 3,
+     "title": "D-I-V-O-R-C-E",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E03.D-I-V-O-R-C-E.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 4,
+     "title": "Language Lessons",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E04.Language.Lessons.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 5,
+     "title": "Radio Days",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E05.Radio.Days.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 6,
+     "title": "Lovers Lane",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E06.Lovers.Lane.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 7,
+     "title": "The Memory Game",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E07.The.Memory.Game.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 8,
+     "title": "Heres to Good Friends",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E08.Heres.to.Good.Friends.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 9,
+     "title": "Dans Birthday Bash",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E09.Dans.Birthday.Bash.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 10,
+     "title": "Saturday",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E10.Saturday.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 11,
+     "title": "Canoga Time",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E11.Canoga.Time.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 12,
+     "title": "The Monday Through Friday Show",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E12.The.Monday.Through.Friday.Show.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 13,
+     "title": "Bridge Over Troubled Sonny",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E13.Bridge.Over.Troubled.Sonny.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 14,
+     "title": "Fathers Day",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E14.Fathers.Day.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 15,
+     "title": "Nightmare on Oak Street",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E15.Nightmare.on.Oak.Street.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 16,
+     "title": "Mall Story",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E16.Mall.Story.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 17,
+     "title": "Beckys Choice",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E17.Beckys.Choice.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 18,
+     "title": "The Slice of Life",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E18.The.Slice.of.Life.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 19,
+     "title": "Workin Overtime",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E19.Workin.Overtime.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 20,
+     "title": "Toto Were Not in Kansas Anymore",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E20.Toto.Were.Not.in.Kansas.Anymore.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 21,
+     "title": "Death and Stuff",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E21.Death.and.Stuff.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 22,
+     "title": "Dear Mom and Dad",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E22.Dear.Mom.and.Dad.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 23,
+     "title": "Lets Call It Quits",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S01E23.Lets.Call.It.Quits.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 1,
+     "title": "Inherit the Wind",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E01.Inherit.the.Wind.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 2,
+     "title": "The Little Sister",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E02.The.Little.Sister.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 3,
+     "title": "Guilt by Disassociation",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E03.Guilt.by.Disassociation.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 4,
+     "title": "Somebody Stole My Gal",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E04.Somebody.Stole.My.Gal.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 5,
+     "title": "House of Grown-Ups",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E05.House.of.Grown-Ups.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 6,
+     "title": "Five of a Kind",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E06.Five.of.a.Kind.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 7,
+     "title": "BOO",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E07.BOO.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 8,
+     "title": "Sweet Dreams",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E08.Sweet.Dreams.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 9,
+     "title": "We Gather Together",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E09.We.Gather.Together.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 10,
+     "title": "Brain-Dead Poets Society",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E10.Brain-Dead.Poets.Society.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 11,
+     "title": "Lobocop",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E11.Lobocop.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 12,
+     "title": "No Talking",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E12.No.Talking.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 13,
+     "title": "Chicken Hearts",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E13.Chicken.Hearts.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 14,
+     "title": "One for the Road",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E14.One.for.the.Road.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 15,
+     "title": "An Officer and a Gentleman",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E15.An.Officer.and.a.Gentleman.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 16,
+     "title": "Born to Be Wild",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E16.Born.to.Be.Wild.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 17,
+     "title": "Hair",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E17.Hair.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 2,
+     "e": 18,
+     "title": "Im Hungry",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E18.Im.Hungry.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 2,
+     "e": 19,
+     "title": "All of Me 1",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E19.All.of.Me.1.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 2,
+     "e": 20,
+     "title": "To Tell the Truth 2",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E20.To.Tell.the.Truth.2.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 2,
+     "e": 21,
+     "title": "Fender Bender",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E21.Fender.Bender.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 2,
+     "e": 22,
+     "title": "April Fools Day",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E22.April.Fools.Day.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 2,
+     "e": 23,
+     "title": "Fathers and Daughters",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E23.Fathers.and.Daughters.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 2,
+     "e": 24,
+     "title": "Happy Birthday",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S02E24.Happy.Birthday.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 1,
+     "title": "The Test",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E01.The.Test.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 2,
+     "title": "Friends and Relatives",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E02.Friends.and.Relatives.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 3,
+     "title": "Like a Virgin",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E03.Like.a.Virgin.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 4,
+     "title": "Like a New Job",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E04.Like.a.New.Job.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 5,
+     "title": "Goodbye Mr Right",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E05.Goodbye.Mr.Right.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 6,
+     "title": "Becky Beds and Boys",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E06.Becky.Beds.and.Boys.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 7,
+     "title": "Trick or Treat",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E07.Trick.or.Treat.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 8,
+     "title": "PMS I Love You",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E08.PMS.I.Love.You.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 9,
+     "title": "Bird is the Word",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E09.Bird.is.the.Word.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 10,
+     "title": "Dream Lover",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E10.Dream.Lover.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 11,
+     "title": "Do You Know Where Your Parents Are",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E11.Do.You.Know.Where.Your.Parents.Are.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 12,
+     "title": "Confessions",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E12.Confessions.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 13,
+     "title": "The Courtship of Eddie Dans Father",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E13.The.Courtship.of.Eddie.Dans.Father.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 14,
+     "title": "The Wedding",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E14.The.Wedding.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 15,
+     "title": "Becky Doesnt Live Here Anymore",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E15.Becky.Doesnt.Live.Here.Anymore.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 16,
+     "title": "Home-Ec",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E16.Home-Ec.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 17,
+     "title": "Valentines Day",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E17.Valentines.Day.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 18,
+     "title": "Communicable Theater",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E18.Communicable.Theater.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 19,
+     "title": "Vegas Interruptus",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E19.Vegas.Interruptus.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 20,
+     "title": "Her Boyfriends Back",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E20.Her.Boyfriends.Back.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 21,
+     "title": "Troubles with the Rubbles",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E21.Troubles.with.the.Rubbles.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 22,
+     "title": "Second Time Around",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E22.Second.Time.Around.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 23,
+     "title": "Dances with Darlene",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E23.Dances.with.Darlene.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 24,
+     "title": "Scenes from a Barbecue",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E24.Scenes.from.a.Barbecue.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 3,
+     "e": 25,
+     "title": "The Pied Piper of Lanford",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S03E25.The.Pied.Piper.of.Lanford.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 1,
+     "title": "A Bitter Pill to Swallow",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E01.A.Bitter.Pill.to.Swallow.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 2,
+     "title": "Take My Bike Please",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E02.Take.My.Bike.Please.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 3,
+     "title": "Why Jackie Becomes a Trucker",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E03.Why.Jackie.Becomes.a.Trucker.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 4,
+     "title": "Darlene Fades to Black",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E04.Darlene.Fades.to.Black.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 5,
+     "title": "Tolerate Thy Neighbor",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E05.Tolerate.Thy.Neighbor.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 6,
+     "title": "Trick Me Up Trick Me Down",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E06.Trick.Me.Up.Trick.Me.Down.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 7,
+     "title": "Vegas",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E07.Vegas.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 8,
+     "title": "Vegas Vegas",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E08.Vegas.Vegas.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 9,
+     "title": "Stressed to Kill",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E09.Stressed.to.Kill.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 10,
+     "title": "Thanksgiving 1991",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E10.Thanksgiving.1991.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 11,
+     "title": "Kansas City Here We Come",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E11.Kansas.City.Here.We.Come.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 12,
+     "title": "Santa Claus",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E12.Santa.Claus.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 13,
+     "title": "Bingo",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E13.Bingo.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 14,
+     "title": "Bowling",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E14.Bowling.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 15,
+     "title": "The Back Story",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E15.The.Back.Story.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 16,
+     "title": "Less Is More",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E16.Less.Is.More.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 17,
+     "title": "Breaking Up Is Hard to Do",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E17.Breaking.Up.Is.Hard.to.Do.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 18,
+     "title": "This Old House",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E18.This.Old.House.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    },
+    {
+     "s": 4,
+     "e": 19,
+     "title": "The Commercial Show",
+     "link": "https://archive.org/download/roseanne_1988-1997_2018/Roseanne.S04E19.The.Commercial.Show.720p.WEB-HD.x264-Pahe.in.mp4",
+     "minutes": 0
+    }
+   ]
   }
  ],
  "air": [],
