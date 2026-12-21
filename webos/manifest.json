@@ -1,0 +1,15 @@
+{
+  "id": "io.github.chasebdillardai.cable",
+  "version": "1.0.0",
+  "type": "web",
+  "title": "Cable",
+  "appDescription": "Cable: free live TV with a channel guide, plus thousands of On Demand movies and shows.",
+  "iconUri": "https://chasebdillard-ai.github.io/cable/webos/app/icon130.png",
+  "sourceUrl": "https://github.com/chasebdillard-ai/cable",
+  "rootRequired": false,
+  "ipkUrl": "https://chasebdillard-ai.github.io/cable/webos/cable-webos.ipk",
+  "ipkHash": {
+    "sha256": "1feb0318e8202ac9a89efd04cd56755147aaf8d1a1ec4ce4008312d3a8987cbf"
+  },
+  "ipkSize": 531704
+}

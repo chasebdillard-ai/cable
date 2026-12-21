@@ -1,0 +1,711 @@
+#NAME Cable
+#SERVICE 4097:0:1:C000:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/playlist.m3u8:7 ION
+#DESCRIPTION 7 ION
+#SERVICE 4097:0:1:C001:0:0:0:0:0:0:https%3A//fast-channels.sinclairstoryline.com/THENEST/index.m3u8:10 The Nest
+#DESCRIPTION 10 The Nest
+#SERVICE 4097:0:1:C002:0:0:0:0:0:0:https%3A//linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8:15 America's Funniest Videos
+#DESCRIPTION 15 America's Funniest Videos
+#SERVICE 4097:0:1:C003:0:0:0:0:0:0:https%3A//2fa38f3b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQmxvb21iZXJnT3JpZ2luYWxzLTFfSExT/playlist.m3u8:16 Bloomberg Originals
+#DESCRIPTION 16 Bloomberg Originals
+#SERVICE 4097:0:1:C004:0:0:0:0:0:0:https%3A//wurl120sports.global.transmit.live/hls/6865b0ce3b41686108809e5a/v1/stadium_gracenote/vizio_us/latest/main/hls/playlist.m3u8:18 Stadium
+#DESCRIPTION 18 Stadium
+#SERVICE 4097:0:1:C005:0:0:0:0:0:0:https%3A//sis-global.prod.samsungtv.plus/v1/tvpprd/sc-ka1ld8dymxh90.m3u8?ads.service_id=US1000003G8&coppa=1:20 Yu-Gi-Oh!
+#DESCRIPTION 20 Yu-Gi-Oh!
+#SERVICE 4097:0:1:C006:0:0:0:0:0:0:https%3A//amc-amcpresents-1-us.xumo.wurl.tv/playlist.m3u8:21 Stories by AMC
+#DESCRIPTION 21 Stories by AMC
+#SERVICE 4097:0:1:C007:0:0:0:0:0:0:https%3A//482d9335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRmFpbEFybXlfSExT/playlist.m3u8:22 FailArmy
+#DESCRIPTION 22 FailArmy
+#SERVICE 4097:0:1:C008:0:0:0:0:0:0:https%3A//d1rqk90j7lor6l.cloudfront.net/bbb/swacbbb/swacbbb.m3u8:24 SWAC TV
+#DESCRIPTION 24 SWAC TV
+#SERVICE 4097:0:1:C009:0:0:0:0:0:0:https%3A//d1sknsnbkyvie.cloudfront.net/playlist.m3u8:27 CW Forever
+#DESCRIPTION 27 CW Forever
+#SERVICE 4097:0:1:C00A:0:0:0:0:0:0:https%3A//amg00136-wbd-amg00136c81-vizio-us-9385.playouts.now.amagi.tv/playlist.m3u8:28 Best of Bobby Flay
+#DESCRIPTION 28 Best of Bobby Flay
+#SERVICE 4097:0:1:C00B:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionmystery-tablo/playlist.m3u8:30 ION Mystery
+#DESCRIPTION 30 ION Mystery
+#SERVICE 4097:0:1:C00C:0:0:0:0:0:0:https%3A//videoelephantlimited-travelescapes-1-us.ohlscdn.wurl.tv/playlist.m3u8:31 Travel Escapes
+#DESCRIPTION 31 Travel Escapes
+#SERVICE 4097:0:1:C00D:0:0:0:0:0:0:https%3A//d2txch11vtz7ov.cloudfront.net/playlist.m3u8:32 get.
+#DESCRIPTION 32 get.
+#SERVICE 4097:0:1:C00E:0:0:0:0:0:0:https%3A//amc-rushbyamc-1-us.vizio.wurl.tv/playlist.m3u8:33 AMC Thrillers
+#DESCRIPTION 33 AMC Thrillers
+#SERVICE 4097:0:1:C00F:0:0:0:0:0:0:https%3A//fast-channels.sinclairstoryline.com/COMET/index.m3u8:43 COMET
+#DESCRIPTION 43 COMET
+#SERVICE 4097:0:1:C010:0:0:0:0:0:0:https%3A//xumo-xumoent-vc-121-ghge7.fast.nbcuni.com/live/master.m3u8:44 Little House on the Prairie
+#DESCRIPTION 44 Little House on the Prairie
+#SERVICE 4097:0:1:C011:0:0:0:0:0:0:https%3A//sis-global.prod.samsungtv.plus/v1/tvpprd/sc-yjfh9u7nzg0ag.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=US400221W2:45 Scripps Sports Network
+#DESCRIPTION 45 Scripps Sports Network
+#SERVICE 4097:0:1:C012:0:0:0:0:0:0:https%3A//rpn.bozztv.com/gusa/gusa-tvscomedy/index.m3u8:46 TVS Comedy Network
+#DESCRIPTION 46 TVS Comedy Network
+#SERVICE 4097:0:1:C013:0:0:0:0:0:0:https%3A//timeline-samsung-uk.amagi.tv/playlist.m3u8:47 History Hit
+#DESCRIPTION 47 History Hit
+#SERVICE 4097:0:1:C014:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-65621e98b7d737841f30a4f9.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:48 TruBlu
+#DESCRIPTION 48 TruBlu
+#SERVICE 4097:0:1:C015:0:0:0:0:0:0:https%3A//d7vulbd7rxo7j.cloudfront.net/Yahoo_Sports_Network.m3u8:52 Yahoo Sports Network
+#DESCRIPTION 52 Yahoo Sports Network
+#SERVICE 4097:0:1:C016:0:0:0:0:0:0:https%3A//plex-xumoent-ch485-e7l5l.fast.nbcuni.com/live/master_5.m3u8:53 NBC LX Home
+#DESCRIPTION 53 NBC LX Home
+#SERVICE 4097:0:1:C017:0:0:0:0:0:0:https%3A//livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est.m3u8:54 PBS Kids
+#DESCRIPTION 54 PBS Kids
+#SERVICE 4097:0:1:C018:0:0:0:0:0:0:https%3A//fast-channels.sinclairstoryline.com/CHARGE/index.m3u8:55 Charge!
+#DESCRIPTION 55 Charge!
+#SERVICE 4097:0:1:C019:0:0:0:0:0:0:https%3A//d1d726ny1vain2.cloudfront.net/playlist.m3u8:56 CW Gold
+#DESCRIPTION 56 CW Gold
+#SERVICE 4097:0:1:C01A:0:0:0:0:0:0:https%3A//fast-channels.sinclairstoryline.com/TBD/index.m3u8:59 ROAR
+#DESCRIPTION 59 ROAR
+#SERVICE 4097:0:1:C01B:0:0:0:0:0:0:https%3A//xumo-xumoent-vc-119-t7wx7.fast.nbcuni.com/live/master.m3u8:60 She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote
+#DESCRIPTION 60 She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote
+#SERVICE 4097:0:1:C01C:0:0:0:0:0:0:https%3A//d3s3a5c7f101eb.cloudfront.net/playlist.m3u8:61 Journy
+#DESCRIPTION 61 Journy
+#SERVICE 4097:0:1:C01D:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8:62 Court TV
+#DESCRIPTION 62 Court TV
+#SERVICE 4097:0:1:C01E:0:0:0:0:0:0:https%3A//d3mr43kyql7wgk.cloudfront.net/PBS_Nature.m3u8:64 PBS Nature
+#DESCRIPTION 64 PBS Nature
+#SERVICE 4097:0:1:C01F:0:0:0:0:0:0:https%3A//amg02507-giantpictures-tribeca-xumo-ey2b7.amagi.tv/playlist.m3u8:65 Tribeca Channel
+#DESCRIPTION 65 Tribeca Channel
+#SERVICE 4097:0:1:C020:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-bouncexl-tablo/playlist.m3u8:67 Bounce XL
+#DESCRIPTION 67 Bounce XL
+#SERVICE 4097:0:1:C021:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-gritxtra-tablo/playlist.m3u8:68 GRIT Xtra
+#DESCRIPTION 68 GRIT Xtra
+#SERVICE 4097:0:1:C022:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-laffmore-tablo/playlist.m3u8:69 Laff More
+#DESCRIPTION 69 Laff More
+#SERVICE 4097:0:1:C023:0:0:0:0:0:0:https%3A//d1ocru52bkg5e9.cloudfront.net/VICE.m3u8:70 VICE
+#DESCRIPTION 70 VICE
+#SERVICE 4097:0:1:C024:0:0:0:0:0:0:https%3A//xumo-xumoent-vc-107-xmuvk.fast.nbcuni.com/live/master.m3u8:71 Universal Crime
+#DESCRIPTION 71 Universal Crime
+#SERVICE 4097:0:1:C025:0:0:0:0:0:0:https%3A//amg00353-lionsgatestudios-amg00353c12-vizio-us-1086.playouts.now.amagi.tv/playlist.m3u8:73 Ebony TV by Lionsgate
+#DESCRIPTION 73 Ebony TV by Lionsgate
+#SERVICE 4097:0:1:C026:0:0:0:0:0:0:https%3A//stream-us-east-1.getpublica.com/playlist.m3u8?network_id=2246:74 Watch it SCREAM!
+#DESCRIPTION 74 Watch it SCREAM!
+#SERVICE 4097:0:1:C027:0:0:0:0:0:0:https%3A//amg00378-mavtv-amg00378c2-rakuten-us-1048.playouts.now.amagi.tv/playlist/amg00378-mavtvfast-motorsportsnetwork-rakutenus/playlist.m3u8:77 Racer Network
+#DESCRIPTION 77 Racer Network
+#SERVICE 4097:0:1:C028:0:0:0:0:0:0:https%3A//c.streamhoster.com/link/hls/W5s34R/iy5W5v6sHOT/i2TGEWs0VKK_5/playlist.m3u8:78 Right Now TV
+#DESCRIPTION 78 Right Now TV
+#SERVICE 4097:0:1:C029:0:0:0:0:0:0:https%3A//cdn.whiplash.cc/whiplash-cinema/index.m3u8:82 Whiplash Cinema
+#DESCRIPTION 82 Whiplash Cinema
+#SERVICE 4097:0:1:C02A:0:0:0:0:0:0:https%3A//pb-w5d3w3kisxahy.akamaized.net/playlist.m3u8:83 Miramax Movie Channel
+#DESCRIPTION 83 Miramax Movie Channel
+#SERVICE 4097:0:1:C02B:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99991621/hls/master.m3u8?ads.xumo_channelId=99991621:84 Universal Movies
+#DESCRIPTION 84 Universal Movies
+#SERVICE 4097:0:1:C02C:0:0:0:0:0:0:https%3A//d3a6p9masi26ag.cloudfront.net/10001/99951536/hls/playlist.m3u8?ads.xumo_channelId=99951536:85 El Rey Rebel
+#DESCRIPTION 85 El Rey Rebel
+#SERVICE 4097:0:1:C02D:0:0:0:0:0:0:https%3A//pac12-samsungus.amagi.tv/playlist.m3u8:86 Pac-12 Insider
+#DESCRIPTION 86 Pac-12 Insider
+#SERVICE 4097:0:1:C02E:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/d04b9af6-41da-4768-88ed-5b2225bbfb60/t2-origin/out/v1/live.m3u8:87 FilmRise British TV
+#DESCRIPTION 87 FilmRise British TV
+#SERVICE 4097:0:1:C02F:0:0:0:0:0:0:https%3A//xumo-xumoent-ch825-ku23q.fast.nbcuni.com/live/master.m3u8:88 Alfred Hitchcock Presents
+#DESCRIPTION 88 Alfred Hitchcock Presents
+#SERVICE 4097:0:1:C030:0:0:0:0:0:0:https%3A//pb-kdyzf3w51y7oz.akamaized.net/master.m3u8:89 American Crimes
+#DESCRIPTION 89 American Crimes
+#SERVICE 4097:0:1:C031:0:0:0:0:0:0:https%3A//amg02333-pbs-amg02333c6-vizio-us-4416.playouts.now.amagi.tv/playlist.m3u8:90 PBS Retro
+#DESCRIPTION 90 PBS Retro
+#SERVICE 4097:0:1:C032:0:0:0:0:0:0:https%3A//amg02713-amg02713c11-amgplt0852.playout.now3.amagi.tv/ts-us-e2-n2/playlist/amg02713-amg02713c11-amgplt0852/playlist.m3u8:91 Hasbro Legends
+#DESCRIPTION 91 Hasbro Legends
+#SERVICE 4097:0:1:C033:0:0:0:0:0:0:https%3A//amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8minother-vizious/playlist.m3u8:92 BBC Top Gear
+#DESCRIPTION 92 BBC Top Gear
+#SERVICE 4097:0:1:C034:0:0:0:0:0:0:https%3A//sis-global.prod.samsungtv.plus/v1/tvpprd/sc-85pva74907whw.m3u8?ads.service_id=USBA300032J7:93 FOX SOUL
+#DESCRIPTION 93 FOX SOUL
+#SERVICE 4097:0:1:C035:0:0:0:0:0:0:https%3A//bbc-classicdrwho-1-us.roku.wurl.tv/playlist.m3u8:94 Doctor Who Classic
+#DESCRIPTION 94 Doctor Who Classic
+#SERVICE 4097:0:1:C036:0:0:0:0:0:0:https%3A//d1jzu95oc8fgt3.cloudfront.net/FOX_Sports.m3u8:95 FOX Sports
+#DESCRIPTION 95 FOX Sports
+#SERVICE 4097:0:1:C037:0:0:0:0:0:0:https%3A//rpn.bozztv.com/gusa/gusa-tvsboxing/index.m3u8:96 TVS Boxing
+#DESCRIPTION 96 TVS Boxing
+#SERVICE 4097:0:1:C038:0:0:0:0:0:0:https%3A//rpn.bozztv.com/gusa/gusa-TVSFamilyChannel/index.m3u8:97 TVS Family Channel
+#DESCRIPTION 97 TVS Family Channel
+#SERVICE 4097:0:1:C039:0:0:0:0:0:0:https%3A//adultswim-vodlive.cdn.turner.com/live/robot-chicken/stream.m3u8:100 Robot Chicken
+#DESCRIPTION 100 Robot Chicken
+#SERVICE 4097:0:1:C03A:0:0:0:0:0:0:https%3A//adultswim-vodlive.cdn.turner.com/live/aqua-teen/stream.m3u8:101 Aqua Teen Hunger Force
+#DESCRIPTION 101 Aqua Teen Hunger Force
+#SERVICE 4097:0:1:C03B:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951329/hls/playlist.m3u8?ads.xumo_channelId=99951329:102 The Conners
+#DESCRIPTION 102 The Conners
+#SERVICE 4097:0:1:C03C:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99991648/hls/playlist.m3u8?ads.xumo_channelId=99991648:103 PursuitUP
+#DESCRIPTION 103 PursuitUP
+#SERVICE 4097:0:1:C03D:0:0:0:0:0:0:https%3A//wurl-answer-media-llc.global.transmit.live/hls/6a0759874041adfca30b6a63/v1/answer_media_veepsconcertpass_1/lg_us/latest/main/hls/playlist.m3u8?wurl_channel=2215&wurl_name=VEEPS:104 VEEPS Concert Pass
+#DESCRIPTION 104 VEEPS Concert Pass
+#SERVICE 4097:0:1:C03E:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99991696/hls/playlist.m3u8?ads.xumo_channelId=99991696:105 Swerve Combat
+#DESCRIPTION 105 Swerve Combat
+#SERVICE 4097:0:1:C03F:0:0:0:0:0:0:https%3A//amg16221-amg16221c1-amgplt0023.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg16221-amg16221c1-amgplt0023/playlist.m3u8:106 WatchAEW
+#DESCRIPTION 106 WatchAEW
+#SERVICE 4097:0:1:C040:0:0:0:0:0:0:https%3A//d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8:107 beIN SPORTS XTRA
+#DESCRIPTION 107 beIN SPORTS XTRA
+#SERVICE 4097:0:1:C041:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951213/hls/playlist.m3u8?ads.xumo_channelId=99951213:108 BritBox Mysteries
+#DESCRIPTION 108 BritBox Mysteries
+#SERVICE 4097:0:1:C042:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99991368/hls/playlist.m3u8?ads.xumo_channelId=99991368:109 REELZ Famous & Infamous
+#DESCRIPTION 109 REELZ Famous & Infamous
+#SERVICE 4097:0:1:C043:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99991746/hls/xumo.m3u8?ads.xumo_channelId=99991746:110 Estrella TV
+#DESCRIPTION 110 Estrella TV
+#SERVICE 4097:0:1:C044:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/279f674f-90db-4ecc-9310-2125f308dd6a/t2-origin/out/v1/live.m3u8:111 Iron Chef
+#DESCRIPTION 111 Iron Chef
+#SERVICE 4097:0:1:C045:0:0:0:0:0:0:https%3A//amg00136-wbd-amg00136c79-vizio-us-9382.playouts.now.amagi.tv/playlist.m3u8:112 Home Cooking by Food Network
+#DESCRIPTION 112 Home Cooking by Food Network
+#SERVICE 4097:0:1:C046:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99951465/hls/master.m3u8?ads.xumo_channelId=99951465:113 E! Keeping Up
+#DESCRIPTION 113 E! Keeping Up
+#SERVICE 4097:0:1:C047:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99951467/hls/master.m3u8?ads.xumo_channelId=99951467:114 Bad Girls Club
+#DESCRIPTION 114 Bad Girls Club
+#SERVICE 4097:0:1:C048:0:0:0:0:0:0:https%3A//d3a6p9masi26ag.cloudfront.net/10001/99991303/hls/playlist.m3u8?ads.xumo_channelId=99991303:115 Complex TV
+#DESCRIPTION 115 Complex TV
+#SERVICE 4097:0:1:C049:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99951253/hls/master.m3u8?ads.xumo_channelId=99951253:116 NBC Sports NOW
+#DESCRIPTION 116 NBC Sports NOW
+#SERVICE 4097:0:1:C04A:0:0:0:0:0:0:https%3A//sportsgrid-lg-us.amagi.tv/hls/amagi_hls_data_sportsgri-sportsgrid-lgus/CDN/master.m3u8:117 SportsGrid
+#DESCRIPTION 117 SportsGrid
+#SERVICE 4097:0:1:C04B:0:0:0:0:0:0:https%3A//pb-we3ltka9xobj6.akamaized.net/master.m3u8:118 NFL Channel
+#DESCRIPTION 118 NFL Channel
+#SERVICE 4097:0:1:C04C:0:0:0:0:0:0:https%3A//amg00627-amg00627c24-amgplt0022-zs.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00627-banijaygroup-fearfactor-vizious/playlist.m3u8:119 Fear Factor
+#DESCRIPTION 119 Fear Factor
+#SERVICE 4097:0:1:C04D:0:0:0:0:0:0:https%3A//amg00497-amg00497c24-amgplt0023.playout.now3.amagi.tv/playlist/amg00497-amg00497c24-amgplt0023/playlist.m3u8:120 ESPN8 The Ocho
+#DESCRIPTION 120 ESPN8 The Ocho
+#SERVICE 4097:0:1:C04E:0:0:0:0:0:0:https%3A//d2w9q46ikgrcwx.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-of5cbk3sav3w5/v1/sysdata_s_p_a_fifa_7/samsungheadend_us/latest/main/hls/playlist.m3u8:121 FIFA+
+#DESCRIPTION 121 FIFA+
+#SERVICE 4097:0:1:C04F:0:0:0:0:0:0:https%3A//d3f088nnrrvkwf.cloudfront.net/v1/amc_anime_x_hidive_1/samsungheadend_us/latest/main/hls/playlist.m3u8:123 Anime x HIDIVE
+#DESCRIPTION 123 Anime x HIDIVE
+#SERVICE 4097:0:1:C050:0:0:0:0:0:0:https%3A//2-fss-1.streamhoster.com/pl_122/amlst%3A201814-2122456/playlist.m3u8:126 Create
+#DESCRIPTION 126 Create
+#SERVICE 4097:0:1:C051:0:0:0:0:0:0:https%3A//cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8:127 FIFA+ Women
+#DESCRIPTION 127 FIFA+ Women
+#SERVICE 4097:0:1:C052:0:0:0:0:0:0:https%3A//stream-us-east-1.getpublica.com/playlist.m3u8?livestream=1&live=1&hls_marker=1&network_id=16767&pod_duration=121&min_ad_duration=6&max_ad_duration=120&site_name=GalxyTV&site_page=galxy.tv&position=2&placement=1&device_type=2&content_cat=IAB3-1%3ASPSFQ0&content_channel=YTA&content_genre=entertainment%2CTV&content_language=en&content_network=GalxyTV&content_keywords=YTA%2CTV%2Cbroadcast%2Cmovies&content_rating=TV-G:129 YTA
+#DESCRIPTION 129 YTA
+#SERVICE 4097:0:1:C053:0:0:0:0:0:0:https%3A//stream-us-east-1.getpublica.com/playlist.m3u8?livestream=1&live=1&hls_marker=1&network_id=16764&pod_duration=121&min_ad_duration=6&max_ad_duration=120&site_name=GalxyTV&site_page=galxy.tv&position=2&placement=1&device_type=2&content_cat=IAB3-1%3ASPSFT3&content_channel=Adventures%20of%20Sonic%20the%20Hedgehog&content_genre=cartoon%2Canimation&content_language=en&content_network=GalxyTV&content_rating=TV-G:130 Adventures of Sonic the Hedgehog
+#DESCRIPTION 130 Adventures of Sonic the Hedgehog
+#SERVICE 4097:0:1:C054:0:0:0:0:0:0:https%3A//amc-twdfanexperience-1-us.vizio.wurl.tv/playlist.m3u8:131 The Walking Dead Universe
+#DESCRIPTION 131 The Walking Dead Universe
+#SERVICE 4097:0:1:C055:0:0:0:0:0:0:https%3A//d9069ugodwkju.cloudfront.net/Merit_Street.m3u8:132 Merit Street
+#DESCRIPTION 132 Merit Street
+#SERVICE 4097:0:1:C056:0:0:0:0:0:0:https%3A//6c849fb3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctbXhfRklGQVBsdXNTcGFuaXNoLTFfSExT/playlist.m3u8:133 FIFA+ en Español
+#DESCRIPTION 133 FIFA+ en Español
+#SERVICE 4097:0:1:C057:0:0:0:0:0:0:https%3A//enterbcef94b.airspace-cdn.cbsivideo.com/master.m3u8:134 Entertainment Tonight
+#DESCRIPTION 134 Entertainment Tonight
+#SERVICE 4097:0:1:C058:0:0:0:0:0:0:https%3A//0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-644-WORBUSENFAST-LG_US/644/lgtv/hls/master/playlist.m3u8:135 Red Bull TV
+#DESCRIPTION 135 Red Bull TV
+#SERVICE 4097:0:1:C059:0:0:0:0:0:0:https%3A//linear-1287.frequency.stream/mt/vizio/1287/hls/master/playlist.m3u8:136 On Patrol: Live
+#DESCRIPTION 136 On Patrol: Live
+#SERVICE 4097:0:1:C05A:0:0:0:0:0:0:https%3A//f82e592c.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQ3JpbWUzNjBfSExT/playlist.m3u8:137 Crime 360
+#DESCRIPTION 137 Crime 360
+#SERVICE 4097:0:1:C05B:0:0:0:0:0:0:https%3A//2-fss-1.streamhoster.com/pl_122/206858-4412976-1/chunklist.m3u8:138 Story Television
+#DESCRIPTION 138 Story Television
+#SERVICE 4097:0:1:C05C:0:0:0:0:0:0:https%3A//sr-live-weigel1.akamaized.net/out/v1/0d1dbf29e64e47bc991796cc24fbeb97/index_2.m3u8:139 MeTV Toons
+#DESCRIPTION 139 MeTV Toons
+#SERVICE 4097:0:1:C05D:0:0:0:0:0:0:https%3A//dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8:140 beIN SPORTS XTRA en Español
+#DESCRIPTION 140 beIN SPORTS XTRA en Español
+#SERVICE 4097:0:1:C05E:0:0:0:0:0:0:https%3A//cdn3.wowza.com/5/dk84U1p2UUdoMGxT/sandiego/G1826_005/playlist.m3u8:141 CityTV San Diego
+#DESCRIPTION 141 CityTV San Diego
+#SERVICE 4097:0:1:C05F:0:0:0:0:0:0:https%3A//video.oct.dc.gov/out/u/DCN.m3u8:142 District of Columbia Network
+#DESCRIPTION 142 District of Columbia Network
+#SERVICE 4097:0:1:C060:0:0:0:0:0:0:https%3A//dlttx48mxf9m3.cloudfront.net/vod_clients/amp/live/ch5/video.m3u8:143 The Peninsula Channel
+#DESCRIPTION 143 The Peninsula Channel
+#SERVICE 4097:0:1:C061:0:0:0:0:0:0:https%3A//af7a8b4e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfdGFsa1NQT1JUX0hMUw/playlist.m3u8:144 talkSPORT
+#DESCRIPTION 144 talkSPORT
+#SERVICE 4097:0:1:C062:0:0:0:0:0:0:https%3A//raycom-accdn-firetv.amagi.tv/playlist.m3u8:145 ACC Digital Network
+#DESCRIPTION 145 ACC Digital Network
+#SERVICE 4097:0:1:C063:0:0:0:0:0:0:https%3A//d21vn5eki5qsdi.cloudfront.net/playlist.m3u8:146 Naruto
+#DESCRIPTION 146 Naruto
+#SERVICE 4097:0:1:C064:0:0:0:0:0:0:https%3A//na.linear.zype.com/e0bd0e23-a958-4e43-8164-4f2fef8876a8/fd3614bd-90bf-4530-a277-65ae3a1720c8-zype/live.m3u8:147 DraftKings Network
+#DESCRIPTION 147 DraftKings Network
+#SERVICE 4097:0:1:C065:0:0:0:0:0:0:https%3A//d3d85c7qkywguj.cloudfront.net/scheduler/scheduleMaster/263.m3u8:148 FITE 24/7
+#DESCRIPTION 148 FITE 24/7
+#SERVICE 4097:0:1:C066:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99993017/hls/master.m3u8?ads.xumo_channelId=99993017:149 SNL Vault
+#DESCRIPTION 149 SNL Vault
+#SERVICE 4097:0:1:C067:0:0:0:0:0:0:https%3A//amg00136-amg00136c177-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c177-amgplt0022/playlist.m3u8:154 MADtv by WBTV
+#DESCRIPTION 154 MADtv by WBTV
+#SERVICE 4097:0:1:C068:0:0:0:0:0:0:https%3A//amg00979-amg00979c1-firetv-us-3622.playouts.now.amagi.tv/playlist.m3u8:155 True Crime Network
+#DESCRIPTION 155 True Crime Network
+#SERVICE 4097:0:1:C069:0:0:0:0:0:0:https%3A//freecast-lukentvlive.vgcdn.net/out/v1/665e9f91614b43b0a0654e9317f1d9f3/index.m3u8:156 Retro TV
+#DESCRIPTION 156 Retro TV
+#SERVICE 4097:0:1:C06A:0:0:0:0:0:0:https%3A//freecast-lukentvlive.vgcdn.net/out/v1/a4f31f297fc5440f814bd2cffd77e689/index.m3u8:157 Rev’n Action
+#DESCRIPTION 157 Rev’n Action
+#SERVICE 4097:0:1:C06B:0:0:0:0:0:0:https%3A//e64a9686.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UGxleF9PdXRsYXdfSExT/playlist.m3u8:158 Outlaw
+#DESCRIPTION 158 Outlaw
+#SERVICE 4097:0:1:C06C:0:0:0:0:0:0:https%3A//2-fss-2.streamhoster.com/pl_120/206858-4412962-1/playlist.m3u8:159 Movies!
+#DESCRIPTION 159 Movies!
+#SERVICE 4097:0:1:C06D:0:0:0:0:0:0:https%3A//streaming-live-fcdn.api.prd.univisionnow.com/unieast/unieast.isml/hls/unieast.m3u8:160 Univision
+#DESCRIPTION 160 Univision
+#SERVICE 4097:0:1:C06E:0:0:0:0:0:0:https%3A//pb-2x6wv5qbedghk.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/pb-2x6wv5qbedghk/CTV_Home.m3u8?ads.ads_cdn=ak&ads.cdn=ak&ads.service_id=CA14000028T&ads.ssai_vendor=SSSLIVE&pb_type=pb-2x6wv5qbedghk_akamai_mediatailor:161 CTV @ Home
+#DESCRIPTION 161 CTV @ Home
+#SERVICE 4097:0:1:C06F:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/561f1bfe-04c8-4109-978e-b5f17483d2f5/t2-origin/out/v1/live.m3u8:162 Places & Spaces
+#DESCRIPTION 162 Places & Spaces
+#SERVICE 4097:0:1:C070:0:0:0:0:0:0:https%3A//wurljansonmedia.global.transmit.live/hls/67910ced0b2848c81efe74d1/playlist.m3u8?wurl_channel=1162&wurl_name=TodaysHomeowner&coppa=0&uid=&rdid=&ifatype=&dnt=&donotsell=&isgdpr=&gdpr=&country=&pr=&appstoreurl=&bundleid=&appname=&appversion=&dt=&make=&model=&targetad=&fck=&viewsize=&nonce=:163 Today's Homeowner
+#DESCRIPTION 163 Today's Homeowner
+#SERVICE 4097:0:1:C071:0:0:0:0:0:0:https%3A//cdn3.wowza.com/5/ZWQ1K2NYTmpFbGsr/BEK-WOWZA-1/smil%3ABEKPRIMEW.smil/playlist.m3u8:164 BEK Sports West
+#DESCRIPTION 164 BEK Sports West
+#SERVICE 4097:0:1:C072:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99951459/hls/master.m3u8?ads.xumo_channelId=99951459:165 Telemundo Deportes Ahora
+#DESCRIPTION 165 Telemundo Deportes Ahora
+#SERVICE 4097:0:1:C073:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/5fdbb387-8826-46a0-b77c-5e17a37aa54d/t2-origin/out/v1/live.m3u8:166 EarthDay 365
+#DESCRIPTION 166 EarthDay 365
+#SERVICE 4097:0:1:C074:0:0:0:0:0:0:https%3A//alt-al.otteravision.com/alt/al/al.m3u8:167 AfroLandTV
+#DESCRIPTION 167 AfroLandTV
+#SERVICE 4097:0:1:C075:0:0:0:0:0:0:https%3A//dai.google.com/linear/hls/event/7f3Wv6f7QEKfQna22jHqLQ/master.m3u8:168 CBS Sports Golazo Network
+#DESCRIPTION 168 CBS Sports Golazo Network
+#SERVICE 4097:0:1:C076:0:0:0:0:0:0:https%3A//linear-43.frequency.stream/dist/24i/43/hls/master/playlist.m3u8:169 Revry
+#DESCRIPTION 169 Revry
+#SERVICE 4097:0:1:C077:0:0:0:0:0:0:https%3A//vsin-sgrewind.streamguys1.com/scte/live-2k/playlist.m3u8:170 VSiN
+#DESCRIPTION 170 VSiN
+#SERVICE 4097:0:1:C078:0:0:0:0:0:0:https%3A//3a542e42.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfSGlzdG9yaWFuX0hMUw/playlist.m3u8:171 Historian
+#DESCRIPTION 171 Historian
+#SERVICE 4097:0:1:C079:0:0:0:0:0:0:https%3A//amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8:178 FUEL TV
+#DESCRIPTION 178 FUEL TV
+#SERVICE 4097:0:1:C07A:0:0:0:0:0:0:https%3A//a-cdn.klowdtv.com/live2/fntsy_720p/playlist.m3u8:179 Game+
+#DESCRIPTION 179 Game+
+#SERVICE 4097:0:1:C07B:0:0:0:0:0:0:https%3A//amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8:180 GREAT! Movies
+#DESCRIPTION 180 GREAT! Movies
+#SERVICE 4097:0:1:C07C:0:0:0:0:0:0:https%3A//c.mjh.nz/abc-kids.m3u8:181 ABC Kids
+#DESCRIPTION 181 ABC Kids
+#SERVICE 4097:0:1:C07D:0:0:0:0:0:0:https%3A//d11r33s5i066xh.cloudfront.net/playlist.m3u8:182 BBC Home & Garden
+#DESCRIPTION 182 BBC Home & Garden
+#SERVICE 4097:0:1:C07E:0:0:0:0:0:0:https%3A//653db23c.wurl.com/v1/qvc_samsung/vizio_us/latest/main/hls/playlist.m3u8:183 QVC
+#DESCRIPTION 183 QVC
+#SERVICE 4097:0:1:C07F:0:0:0:0:0:0:https%3A//986a99ca.wurl.com/v1/hsn_samsung/vizio_us/latest/main/hls/playlist.m3u8:184 HSN
+#DESCRIPTION 184 HSN
+#SERVICE 4097:0:1:C080:0:0:0:0:0:0:https%3A//d3hqevbyoxtkoi.cloudfront.net/PBS_Travel.m3u8:185 PBS Travel
+#DESCRIPTION 185 PBS Travel
+#SERVICE 4097:0:1:C081:0:0:0:0:0:0:https%3A//all3media-international-undercoverboss-1-au.samsung.wurl.tv/playlist.m3u8:186 Undercover Boss
+#DESCRIPTION 186 Undercover Boss
+#SERVICE 4097:0:1:C082:0:0:0:0:0:0:https%3A//wurlrainbowmedia.global.transmit.live/hls/68c49d5a192b2a4e99da1da4/v1/amc_overtime_1/lg_us/latest/main/hls/playlist.m3u8:187 Overtime
+#DESCRIPTION 187 Overtime
+#SERVICE 4097:0:1:C083:0:0:0:0:0:0:https%3A//a-cdn.klowdtv.com/live3/swervewomenssports_720p/playlist.m3u8:188 Swerve Sports
+#DESCRIPTION 188 Swerve Sports
+#SERVICE 4097:0:1:C084:0:0:0:0:0:0:https%3A//d7fab335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGF3YW5kQ3JpbWUtMV9ITFM/playlist-absolute_scte_v2.m3u8:189 Law&Crime
+#DESCRIPTION 189 Law&Crime
+#SERVICE 4097:0:1:C085:0:0:0:0:0:0:https%3A//amg00376-magellan-amg00376c1-vizio-us-1377.playouts.now.amagi.tv/playlist/amg00376-magellantv-magellantvnowmainus-vizious/playlist.m3u8:190 MagellanTV Now
+#DESCRIPTION 190 MagellanTV Now
+#SERVICE 4097:0:1:C086:0:0:0:0:0:0:https%3A//amg00861-amg00861c7-stirr-us-8227.playouts.now.amagi.tv/playlist.m3u8:191 INWILD
+#DESCRIPTION 191 INWILD
+#SERVICE 4097:0:1:C087:0:0:0:0:0:0:https%3A//amc-absolutereality-1-us.plex.wurl.tv/playlist.m3u8:192 Absolute Reality by WE tv
+#DESCRIPTION 192 Absolute Reality by WE tv
+#SERVICE 4097:0:1:C088:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951160/hls/master.m3u8?ads.xumo_channelId=99951160:193 Western Bound
+#DESCRIPTION 193 Western Bound
+#SERVICE 4097:0:1:C089:0:0:0:0:0:0:https%3A//d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992257:197 Unsolved Mysteries
+#DESCRIPTION 197 Unsolved Mysteries
+#SERVICE 4097:0:1:C08A:0:0:0:0:0:0:https%3A//amc-allblk-gems-1-us.vizio.wurl.tv/playlist.m3u8:199 ALLBLK Gems
+#DESCRIPTION 199 ALLBLK Gems
+#SERVICE 4097:0:1:C08B:0:0:0:0:0:0:https%3A//amg00136-amg00136c15-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00136-amg00136c15-amgplt0022/playlist.m3u8:200 Crime Scenes by WBTV
+#DESCRIPTION 200 Crime Scenes by WBTV
+#SERVICE 4097:0:1:C08C:0:0:0:0:0:0:https%3A//pb-ryciga1q62u8o.akamaized.net/TMZ.m3u8:201 TMZ
+#DESCRIPTION 201 TMZ
+#SERVICE 4097:0:1:C08D:0:0:0:0:0:0:https%3A//wurlcineverse.global.transmit.live/hls/678864b20b2848c81efe74be/v1/cinedigm_entertainment_corp_screamboxtv_1/vizio_us/latest/main/hls/playlist.m3u8:202 ScreamBox TV
+#DESCRIPTION 202 ScreamBox TV
+#SERVICE 4097:0:1:C08E:0:0:0:0:0:0:https%3A//dpltey7dr5q2g.cloudfront.net/TNA_Wrestling.m3u8:203 TNA Wrestling Channel
+#DESCRIPTION 203 TNA Wrestling Channel
+#SERVICE 4097:0:1:C08F:0:0:0:0:0:0:https%3A//amg00136-amg00136c3-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c3-amgplt0022/playlist.m3u8:204 At The Movies by WBTV
+#DESCRIPTION 204 At The Movies by WBTV
+#SERVICE 4097:0:1:C090:0:0:0:0:0:0:https%3A//d14kyo3ex6k293.cloudfront.net/playlist.m3u8:205 Operation Repo
+#DESCRIPTION 205 Operation Repo
+#SERVICE 4097:0:1:C091:0:0:0:0:0:0:https%3A//d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?ads.xumo_channelId=99951601:206 Sports Illustrated TV
+#DESCRIPTION 206 Sports Illustrated TV
+#SERVICE 4097:0:1:C092:0:0:0:0:0:0:https%3A//nosey-intl-1-lg-us.amagi.tv/hls/amagi_hls_data_noseyAAAA-noseyintl1-lg-us/CDN/master.m3u8:209 Nosey
+#DESCRIPTION 209 Nosey
+#SERVICE 4097:0:1:C093:0:0:0:0:0:0:https%3A//amg00136-amg00136c12-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c12-amgplt0022/playlist.m3u8:210 Family Unscripted by WBTV
+#DESCRIPTION 210 Family Unscripted by WBTV
+#SERVICE 4097:0:1:C094:0:0:0:0:0:0:https%3A//linear-59.frequency.stream/dist/plex/59/hls/master/playlist.m3u8:214 Hi-YAH!
+#DESCRIPTION 214 Hi-YAH!
+#SERVICE 4097:0:1:C095:0:0:0:0:0:0:https%3A//wurlgameshownetwork.global.transmit.live/hls/68d1741991b992ec0d46bfea/v1/gsn_crunchyroll_1/lg_us/latest/main/hls/playlist.m3u8?wurl_channel=1467&wurl_name=Crunchyroll:215 Crunchyroll
+#DESCRIPTION 215 Crunchyroll
+#SERVICE 4097:0:1:C096:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951134/hls/playlist.m3u8?ads.xumo_channelId=99951134:216 UFC
+#DESCRIPTION 216 UFC
+#SERVICE 4097:0:1:C097:0:0:0:0:0:0:https%3A//amg00136-amg00136c41-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n2/playlist/amg00136-amg00136c41-amgplt0022/playlist.m3u8:217 HBO Boxing by WBTV
+#DESCRIPTION 217 HBO Boxing by WBTV
+#SERVICE 4097:0:1:C098:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951530/hls/master.m3u8?ads.xumo_channelId=99951530:218 ONE Championship TV
+#DESCRIPTION 218 ONE Championship TV
+#SERVICE 4097:0:1:C099:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951383/hls/playlist.m3u8?ads.xumo_channelId=99951383:219 The NBA Channel
+#DESCRIPTION 219 The NBA Channel
+#SERVICE 4097:0:1:C09A:0:0:0:0:0:0:https%3A//pb-2y9ox4r1fy550.akamaized.net/playlist.m3u8:220 MLB
+#DESCRIPTION 220 MLB
+#SERVICE 4097:0:1:C09B:0:0:0:0:0:0:https%3A//wurlrainbowmedia.global.transmit.live/hls/68c4987e18e2a74e37774fb6/v1/amc_msgsportszone_1/lg_us/latest/main/hls/playlist.m3u8:221 MSG SportsZone
+#DESCRIPTION 221 MSG SportsZone
+#SERVICE 4097:0:1:C09C:0:0:0:0:0:0:https%3A//d3ialx0k0mla2a.cloudfront.net/Roku_Sports_Channel.m3u8:222 Roku Sports Channel
+#DESCRIPTION 222 Roku Sports Channel
+#SERVICE 4097:0:1:C09D:0:0:0:0:0:0:https%3A//amg01258-raycom-amg01258c1-lg-us-886.playouts.now.amagi.tv/playlist/amg01258-raycomsportsfast-powernation-lgus/playlist.m3u8:223 PowerNation
+#DESCRIPTION 223 PowerNation
+#SERVICE 4097:0:1:C09E:0:0:0:0:0:0:https%3A//amg00136-amg00136c24-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c24-amgplt0022/playlist.m3u8:224 In The Garage by WBTV
+#DESCRIPTION 224 In The Garage by WBTV
+#SERVICE 4097:0:1:C09F:0:0:0:0:0:0:https%3A//linear-900.frequency.stream/dist/cineverse/900/hls/master/playlist.m3u8:225 AsianCrush
+#DESCRIPTION 225 AsianCrush
+#SERVICE 4097:0:1:C0A0:0:0:0:0:0:0:https%3A//d2q0mzb9bm4w5z.cloudfront.net/68fee8e1_605a_437b_b968_244c3c0d5f24/hls/playlist.m3u8:227 K-Content by CJ ENM
+#DESCRIPTION 227 K-Content by CJ ENM
+#SERVICE 4097:0:1:C0A1:0:0:0:0:0:0:https%3A//stream-us-east-1.getpublica.com/playlist.m3u8?network_id=2247:228 XFC TV
+#DESCRIPTION 228 XFC TV
+#SERVICE 4097:0:1:C0A2:0:0:0:0:0:0:https%3A//propee33f9c2.airspace-cdn.cbsivideo.com/index.m3u8:229 CBS Sports HQ
+#DESCRIPTION 229 CBS Sports HQ
+#SERVICE 4097:0:1:C0A3:0:0:0:0:0:0:https%3A//amg27125-amg27125c1-amgplt0022.playout.now3.amagi.tv/playlist/amg27125-amg27125c1-amgplt0022/playlist.m3u8:230 Ryz Sports Network
+#DESCRIPTION 230 Ryz Sports Network
+#SERVICE 4097:0:1:C0A4:0:0:0:0:0:0:https%3A//d2w9b8sam7j3zv.cloudfront.net/v1/pfl_pflmma_1/samsungheadend_us/latest/main/hls/playlist.m3u8:231 PFL MMA
+#DESCRIPTION 231 PFL MMA
+#SERVICE 4097:0:1:C0A5:0:0:0:0:0:0:https%3A//dpv6ceilvhyrw.cloudfront.net/playlist.m3u8:232 WWE Superstar Central
+#DESCRIPTION 232 WWE Superstar Central
+#SERVICE 4097:0:1:C0A6:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg00145-fremantlemedian-buzzr-lgus/playlist.m3u8:233 Buzzr
+#DESCRIPTION 233 Buzzr
+#SERVICE 4097:0:1:C0A7:0:0:0:0:0:0:https%3A//linear-897.frequency.stream/dist/cineverse/897/hls/master/playlist.m3u8:235 Midnight Pulp
+#DESCRIPTION 235 Midnight Pulp
+#SERVICE 4097:0:1:C0A8:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg00047-tastemade-tastemadefreetv16-tablo/playlist.m3u8:236 Tastemade
+#DESCRIPTION 236 Tastemade
+#SERVICE 4097:0:1:C0A9:0:0:0:0:0:0:https%3A//d265y4sk8257lt.cloudfront.net/nh.m3u8:238 NHRA TV
+#DESCRIPTION 238 NHRA TV
+#SERVICE 4097:0:1:C0AA:0:0:0:0:0:0:https%3A//d6b383jzkrtyn.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992286&ads.xumo_streamId=99992286&ads.channelId=99992286&ads.csid=lgchannels_us_xumofreeactionmovies_ssai&ads.caid=XumoFreeActionMovies&ads.channelName=xumofreeactionmovies_us&ads._fw_coppa=0&ads.xumo_contentName=XumoAggregate&ads.xumo_contentId=5&ads._fw_content_rating=tv-14&ads.xumo_providerName=XumoAggregate&ads.xumo_providerId=5&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Movies&ads._fw_content_language=en&ads.xumo_imdb_genre=Action&ads.amznappId=51a04667c92e45fd94bae191cb9c6e16&ads.amznslotId=b187c68c-9a6f-4d25-9a9c-b95b42d440af&includeAssetTags=true&ads.lat=&ads.lon=&ads.osv=&ads.os=webOS&ads.xumo_platform=lg&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads._fw_is_lat=&ads._fw_us_privacy=&ads._fw_did=&ads._fw_deviceMake=&ads._fw_device_model=&ads._fw_gdpr=&ads._fw_gdpr_consent=&ads._fw_h_x_country=&ads.appName=&ads.fck=&ads.viewsize=&ads.givn=&ads._fw_app_store_url=&ads._fw_app_bundle=&ads.appVersion=:239 Xumo Free Action Movies
+#DESCRIPTION 239 Xumo Free Action Movies
+#SERVICE 4097:0:1:C0AB:0:0:0:0:0:0:https%3A//linear-599.frequency.stream/dist/stirr/599/hls/master/playlist.m3u8:240 Speed Sport 1
+#DESCRIPTION 240 Speed Sport 1
+#SERVICE 4097:0:1:C0AC:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/53742513-8206-4028-a9f9-f4fdcdd3a9cc/t2-origin/out/v1/live.m3u8:241 The Dick Van Dyke Show Channel
+#DESCRIPTION 241 The Dick Van Dyke Show Channel
+#SERVICE 4097:0:1:C0AD:0:0:0:0:0:0:https%3A//amg00136-wbd-amg00136c25-vizio-us-1807.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-warnerbrostvlivingwithevil-vizious/playlist.m3u8:242 Living With Evil by WBTV
+#DESCRIPTION 242 Living With Evil by WBTV
+#SERVICE 4097:0:1:C0AE:0:0:0:0:0:0:https%3A//amg00276-aenetwork-amg00276c3-lg-us-1235.playouts.now.amagi.tv/playlist/amg00276-aetelevisionnetworksfast-coldcasefiles-lgus/playlist.m3u8:243 Cold Case Files by A&E
+#DESCRIPTION 243 Cold Case Files by A&E
+#SERVICE 4097:0:1:C0AF:0:0:0:0:0:0:https%3A//cdn-ue1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realcrime-tcl/playlist.m3u8:244 Real Crime
+#DESCRIPTION 244 Real Crime
+#SERVICE 4097:0:1:C0B0:0:0:0:0:0:0:https%3A//amg01258-raycom-amg01258c7-vizio-us-5676.playouts.now.amagi.tv/playlist/amg01258-raycomsportsfast-big12network-vizious/playlist.m3u8:245 XII Studios
+#DESCRIPTION 245 XII Studios
+#SERVICE 4097:0:1:C0B1:0:0:0:0:0:0:https%3A//amg01874-nhl-amg01874c1-lg-us-5458.playouts.now.amagi.tv/playlist/amg01874-nhlinteractivecyberenterprisesllcfast-nhl-lgus/playlist.m3u8:246 NHL
+#DESCRIPTION 246 NHL
+#SERVICE 4097:0:1:C0B2:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951569/hls/playlist.m3u8?ads.xumo_channelId=99951569:247 NESN Nation
+#DESCRIPTION 247 NESN Nation
+#SERVICE 4097:0:1:C0B3:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951475/hls/playlist.m3u8?ads.xumo_channelId=99951475:248 Storage Wars by A&E
+#DESCRIPTION 248 Storage Wars by A&E
+#SERVICE 4097:0:1:C0B4:0:0:0:0:0:0:https%3A//dai.google.com/linear/hls/event/Y2DMgfclT3S2nNxANeIawA/master.m3u8:249 Inside Edition
+#DESCRIPTION 249 Inside Edition
+#SERVICE 4097:0:1:C0B5:0:0:0:0:0:0:https%3A//amc-slightly-off-by-amc-1-us.roku.wurl.tv/playlist.m3u8:250 Slightly Off IFC
+#DESCRIPTION 250 Slightly Off IFC
+#SERVICE 4097:0:1:C0B6:0:0:0:0:0:0:https%3A//amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv/playlist/amg12058-c15medianetworkslimitedfast-formula1tv-lgus/playlist.m3u8:251 F1 Channel
+#DESCRIPTION 251 F1 Channel
+#SERVICE 4097:0:1:C0B7:0:0:0:0:0:0:https%3A//aenetworks.global.transmit.live/hls/68b780622bcf083f5d65623d/v1/aenetworks_tinyhousenation_1/lg_us/latest/main/hls/playlist.m3u8?wurl_channel=675&wurl_name=TinyHouseNation:252 Tiny House Nation
+#DESCRIPTION 252 Tiny House Nation
+#SERVICE 4097:0:1:C0B8:0:0:0:0:0:0:https%3A//thisoldhouse-2-us.roku.wurl.tv/playlist.m3u8:253 This Old House
+#DESCRIPTION 253 This Old House
+#SERVICE 4097:0:1:C0B9:0:0:0:0:0:0:https%3A//amg00136-wbd-amg00136c80-vizio-us-9384.playouts.now.amagi.tv/playlist/amg00136-warnerbrothersdiscovery-deliciouseats-vizious/playlist.m3u8:254 Delicious Eats by WBTV
+#DESCRIPTION 254 Delicious Eats by WBTV
+#SERVICE 4097:0:1:C0BA:0:0:0:0:0:0:https%3A//amg17902-amg17902c2-amgplt0022.playout.now3.amagi.tv/playlist/amg17902-amg17902c2-amgplt0022/playlist.m3u8:255 The Emeril Lagasse Channel
+#DESCRIPTION 255 The Emeril Lagasse Channel
+#SERVICE 4097:0:1:C0BB:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99951318/hls/master.m3u8?ads.xumo_channelId=99951318:256 American Ninja Warrior
+#DESCRIPTION 256 American Ninja Warrior
+#SERVICE 4097:0:1:C0BC:0:0:0:0:0:0:https%3A//linear-1106.frequency.stream/mt/roku/1106/hls/master/playlist.m3u8:257 American Gladiators by MGM
+#DESCRIPTION 257 American Gladiators by MGM
+#SERVICE 4097:0:1:C0BD:0:0:0:0:0:0:https%3A//na.linear.zype.com/aa803217-d84e-4a96-a28e-0db44336cb8b/9f159862-57e9-431d-8186-e1933eaf2bc2-hls3/live.m3u8:258 CHGO
+#DESCRIPTION 258 CHGO
+#SERVICE 4097:0:1:C0BE:0:0:0:0:0:0:https%3A//a-cdn.klowdtv.com/live2/nost_720p/playlist.m3u8:259 NOST
+#DESCRIPTION 259 NOST
+#SERVICE 4097:0:1:C0BF:0:0:0:0:0:0:https%3A//xumo-xumoent-ch828-w6val.fast.nbcuni.com/live/master.m3u8:260 Universal Action
+#DESCRIPTION 260 Universal Action
+#SERVICE 4097:0:1:C0C0:0:0:0:0:0:0:https%3A//xumo-xumoent-ch834-iwtka.fast.nbcuni.com/live/master.m3u8:261 Universal Westerns
+#DESCRIPTION 261 Universal Westerns
+#SERVICE 4097:0:1:C0C1:0:0:0:0:0:0:https%3A//amg01515-amg01515c89-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg01515-amg01515c89-amgplt0022/playlist.m3u8:262 History & Warfare
+#DESCRIPTION 262 History & Warfare
+#SERVICE 4097:0:1:C0C2:0:0:0:0:0:0:https%3A//aenetworks.global.transmit.live/hls/67be3e4696054518835e5d04/v1/aenetworks_iceroadtruckers_1/vizio_us/latest/main/hls/playlist.m3u8:263 History: Ice Road Truckers
+#DESCRIPTION 263 History: Ice Road Truckers
+#SERVICE 4097:0:1:C0C3:0:0:0:0:0:0:https%3A//2-fss-2.streamhoster.com/pl_120/201950-2724904-1/playlist.m3u8:264 The Heartland Network
+#DESCRIPTION 264 The Heartland Network
+#SERVICE 4097:0:1:C0C4:0:0:0:0:0:0:https%3A//d1t5afz6qed3xk.cloudfront.net/Unbeaten.m3u8:265 Unbeaten
+#DESCRIPTION 265 Unbeaten
+#SERVICE 4097:0:1:C0C5:0:0:0:0:0:0:https%3A//a-cdn.klowdtv.com/live3/hbcugo_720p/playlist.m3u8:266 HBCU GO
+#DESCRIPTION 266 HBCU GO
+#SERVICE 4097:0:1:C0C6:0:0:0:0:0:0:https%3A//d1e354daam8g5r.cloudfront.net/playlist.m3u8:267 Outdoor America
+#DESCRIPTION 267 Outdoor America
+#SERVICE 4097:0:1:C0C7:0:0:0:0:0:0:https%3A//a-cdn.klowdtv.com/live2/mydestinationtv_720p/playlist.m3u8:268 MyDestination.TV
+#DESCRIPTION 268 MyDestination.TV
+#SERVICE 4097:0:1:C0C8:0:0:0:0:0:0:https%3A//d13j8jpstr8iqz.cloudfront.net/BYUtv.m3u8:269 BYUtv
+#DESCRIPTION 269 BYUtv
+#SERVICE 4097:0:1:C0C9:0:0:0:0:0:0:https%3A//gsn-cinevault-80s-2-us.roku.wurl.tv/playlist.m3u8:271 Cinevault '80s
+#DESCRIPTION 271 Cinevault '80s
+#SERVICE 4097:0:1:C0CA:0:0:0:0:0:0:https%3A//dqi7ayt2o24fn.cloudfront.net/playlist.m3u8:272 DUST
+#DESCRIPTION 272 DUST
+#SERVICE 4097:0:1:C0CB:0:0:0:0:0:0:https%3A//wurltricoast.global.transmit.live/hls/67f032bce3ed1615e41629bf/playlist.m3u8:273 Dark Matter TV
+#DESCRIPTION 273 Dark Matter TV
+#SERVICE 4097:0:1:C0CC:0:0:0:0:0:0:https%3A//xumo-xumoent-ch824-d4q5c.fast.nbcuni.com/live/master.m3u8:274 Universal Monsters
+#DESCRIPTION 274 Universal Monsters
+#SERVICE 4097:0:1:C0CD:0:0:0:0:0:0:https%3A//dltiqboxjw21d.cloudfront.net/index.m3u8:275 LEGO Channel
+#DESCRIPTION 275 LEGO Channel
+#SERVICE 4097:0:1:C0CE:0:0:0:0:0:0:https%3A//amg00793-amg00793c6-vizio-us-2670.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbcearthaall-vizious/playlist.m3u8:276 BBC Earth
+#DESCRIPTION 276 BBC Earth
+#SERVICE 4097:0:1:C0CF:0:0:0:0:0:0:https%3A//3cfa9d89.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGl2ZWx5UGxhY2VfSExT/playlist.m3u8:277 Home. Made. Nation.
+#DESCRIPTION 277 Home. Made. Nation.
+#SERVICE 4097:0:1:C0D0:0:0:0:0:0:0:https%3A//amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlist.m3u8:278 The Design Network
+#DESCRIPTION 278 The Design Network
+#SERVICE 4097:0:1:C0D1:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99991328/hls/playlist.m3u8?ads.xumo_channelId=99991328&ads.caid=GustoTV&ads.csid=xumo__GustoTV_ssai&ads._fw_coppa=0&ads.xumo_contentId=272&ads.xumo_contentName=GustoTV&ads.xumo_providerId=272&ads.xumo_providerName=GustoTV&ads.channelId=99991328&ads.appName=xumo:279 GustoTV
+#DESCRIPTION 279 GustoTV
+#SERVICE 4097:0:1:C0D2:0:0:0:0:0:0:https%3A//d3pxo1qcgzxtxs.cloudfront.net/10005/99951480/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951480&ads.xumo_streamId=99951480&ads.channelId=99951480&ads.channelName=AMCGrowingUpHipHopWeTV_us&ads._fw_coppa=0&ads._fw_content_genre=Reality-TV&ads.xumo_contentId=4362&ads.xumo_contentName=AMCGrowingUpHipHopWeTV&ads.xumo_providerId=4362&ads.xumo_providerName=AMCGrowingUpHipHopWeTV&ads._fw_deviceType=3-Connected_TV:280 Growing Up Hip Hop WeTV
+#DESCRIPTION 280 Growing Up Hip Hop WeTV
+#SERVICE 4097:0:1:C0D3:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991709:281 Hallmark Movies & More
+#DESCRIPTION 281 Hallmark Movies & More
+#SERVICE 4097:0:1:C0D4:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951385/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951385&ads.xumo_streamId=99951385&ads.channelId=99951385&ads.channelName=WBDSweetEscapes&ads.caid=WBDSweetEscapes&ads.csid=xumo__WBDSweetEscapes_ssai&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=0&ads.xumo_contentId=4192&ads.xumo_contentName=WBDSweetEscapes&ads.xumo_providerId=4192&ads.xumo_providerName=WBDSweetEscapes&ads.xumo_channelName=WBDSweetEscapes&ads._fw_h_x_country=US&ads.appName=xumo:282 Sweet Escapes by WBTV
+#DESCRIPTION 282 Sweet Escapes by WBTV
+#SERVICE 4097:0:1:C0D5:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99991337/hls/master.m3u8?ads.xumo_channelId=99991337:283 Christmastown
+#DESCRIPTION 283 Christmastown
+#SERVICE 4097:0:1:C0D6:0:0:0:0:0:0:https%3A//magnolia-xumo-us.amagi.tv/hls/amagi_hls_data_magnoliaA-cinelife-xumo/CDN/master.m3u8:285 Magnolia Selects
+#DESCRIPTION 285 Magnolia Selects
+#SERVICE 4097:0:1:C0D7:0:0:0:0:0:0:https%3A//ads.its-newid.net/api/manifest.m3u8?ads.service_id=USAJ30000122O&channel_id=newid_342&tp=samsung_tvplus:286 NEW Korean Movies & Series
+#DESCRIPTION 286 NEW Korean Movies & Series
+#SERVICE 4097:0:1:C0D8:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99991300/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99991300&ads.caid=Alice&ads._fw_coppa=0&ads.genre=Movie%2CMovies%2CFF%2CEntertainment%2CRomance%2CDocumentary%2CAction%2CGV%2CDrama%2CGD%2CDO&ads._fw_content_genre=Movie%2CMovies%2CFF%2CEntertainment%2CRomance%2CDocumentary%2CAction%2CGV%2CDrama%2CGD%2CDO&ads.xumo_contentId=2492&ads.xumo_contentName=Alice&ads.xumo_providerId=2492&ads.xumo_providerName=Alice&ads.channelId=99991300&ads.appName=xumo:287 Stash TV
+#DESCRIPTION 287 Stash TV
+#SERVICE 4097:0:1:C0D9:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951597/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951597&ads.xumo_streamId=99951597&ads.channelId=99951597&ads.channelName=SpaceMobMonsterJam&ads.caid=SpaceMobMonsterJam&ads.csid=xumo__SpaceMobMonsterJam_ssai&ads.genre=Entertainment%2CDocumentary%2CGV%2CDO&ads._fw_content_genre=Entertainment%2CDocumentary%2CGV%2CDO&ads._fw_coppa=0&ads.xumo_contentId=4539&ads.xumo_contentName=SpaceMobMonsterJam&ads.xumo_providerId=4539&ads.xumo_providerName=SpaceMobMonsterJam&ads.xumo_channelName=SpaceMobMonsterJam&ads._fw_h_x_country=US&ads.appName=xumo:288 Monster Jam
+#DESCRIPTION 288 Monster Jam
+#SERVICE 4097:0:1:C0DA:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951551/hls/playlist.m3u8?ads.xumo_channelId=99951551&ads.xumo_streamId=99951551&ads.channelId=99951551&ads.channelName=AETorque_us&ads.xumo_channelName=AETorque&ads.caid=AETorque&ads.csid=xumo__AETorque_ssai&ads.genre=Reality-TV%2CIAB2%2CIAB9&ads._fw_content_genre=Reality-TV%2CIAB2%2CIAB9&ads._fw_coppa=0&ads.xumo_contentId=4451&ads.xumo_contentName=AETorque&ads.xumo_providerId=4451&ads.xumo_providerName=AETorque&ads.appName=XumoPlay:289 Torque by History
+#DESCRIPTION 289 Torque by History
+#SERVICE 4097:0:1:C0DB:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951268/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951268&ads.xumo_streamId=99951268&ads.channelId=99951268&ads.channelName=SPEEDVISION&ads.caid=SPEEDVISION&ads.csid=xumo__SPEEDVISION_ssai&ads.genre=Sports%2CSport%2CSE%2CSN&ads._fw_content_genre=Sports%2CSport%2CSE%2CSN&ads._fw_coppa=0&ads.xumo_contentId=3973&ads.xumo_contentName=SPEEDVISION&ads.xumo_providerId=3973&ads.xumo_providerName=SPEEDVISION&ads.xumo_channelName=SPEEDVISION&ads._fw_h_x_country=US&ads.appName=xumo:290 Speedvision
+#DESCRIPTION 290 Speedvision
+#SERVICE 4097:0:1:C0DC:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951207/hls/master.m3u8?includeAssetTags=true&ads.xumo_channelId=99951207&ads.caid=All3MediaFifthGear&ads._fw_coppa=0&ads.xumo_contentId=3867&ads.xumo_contentName=All3MediaFifthGear&ads.xumo_providerId=3867&ads.xumo_providerName=All3MediaFifthGear&ads.channelId=99951207&ads.appName=xumo:291 Fifth Gear
+#DESCRIPTION 291 Fifth Gear
+#SERVICE 4097:0:1:C0DD:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951493/hls/GOLDENTV_SCTE.m3u8?includeAssetTags=true&ads.xumo_channelId=99951493&ads.xumo_streamId=99951493&ads.channelId=99951493&ads.channelName=TripleBGoldenTV&ads.caid=TripleBGoldenTV&ads.csid=xumo__TripleBGoldenTV_ssai&ads.genre=ArtsEntertainment%2CTelevision%2CMulticultural&ads._fw_content_genre=ArtsEntertainment%2CTelevision%2CMulticultural&ads._fw_coppa=0&ads.xumo_contentId=4338&ads.xumo_contentName=TripleBGoldenTV&ads.xumo_providerId=4338&ads.xumo_providerName=TripleBGoldenTV&ads.xumo_channelName=TripleBGoldenTV&ads._fw_h_x_country=US&ads.appName=xumo:292 GoldenTV
+#DESCRIPTION 292 GoldenTV
+#SERVICE 4097:0:1:C0DE:0:0:0:0:0:0:https%3A//d3s08lnvd4zcd7.cloudfront.net/webvtt/v1/18584c3f3a2a4df8/88886061/master.m3u8:293 Bizaar
+#DESCRIPTION 293 Bizaar
+#SERVICE 4097:0:1:C0DF:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991349:294 It's Showtime at the Apollo
+#DESCRIPTION 294 It's Showtime at the Apollo
+#SERVICE 4097:0:1:C0E0:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951508/hls/playlist.m3u8?ads.xumo_channelId=99951508&ads.xumo_streamId=99951508&ads.channelId=99951508&ads.channelName=ITVWorldofLoveIsland_us&ads.caid=ITVWorldofLoveIsland&ads._fw_coppa=0&ads.xumo_contentId=4374&ads.xumo_contentName=ITVWorldofLoveIsland&ads.xumo_providerId=4374&ads.xumo_providerName=ITVWorldofLoveIsland&ads.appName=XumoPlay:295 World of Love Island
+#DESCRIPTION 295 World of Love Island
+#SERVICE 4097:0:1:C0E1:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951509/hls/master.m3u8?ads.xumo_channelId=99951509&ads.xumo_streamId=99951509&ads.channelId=99951509&ads.channelName=BanijayHighwayThruHell_us&ads.caid=BanijayHighwayThruHell&ads._fw_coppa=0&ads.xumo_contentId=4375&ads.xumo_contentName=BanijayHighwayThruHell&ads.xumo_providerId=4375&ads.xumo_providerName=BanijayHighwayThruHell&ads.appName=XumoPlay:296 Highway Thru Hell
+#DESCRIPTION 296 Highway Thru Hell
+#SERVICE 4097:0:1:C0E2:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99991650/hls/playlist.m3u8?ads.xumo_channelId=99991650&ads.caid=TrueHistory&ads._fw_coppa=0&ads.xumo_contentId=2773&ads.xumo_contentName=TrueHistory&ads.xumo_providerId=2773&ads.xumo_providerName=TrueHistory&ads.channelId=99991650&ads.appName=xumo:297 True History
+#DESCRIPTION 297 True History
+#SERVICE 4097:0:1:C0E3:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951345/hls/8-9-4433.m3u8?includeAssetTags=true&ads.xumo_channelId=99951345&ads.xumo_streamId=99951345&ads.channelId=99951345&ads.channelName=AlliantContentSpaceScienceNow&ads.caid=AlliantContentSpaceScienceNow&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=0&ads.xumo_contentId=4092&ads.xumo_contentName=AlliantContentSpaceScienceNow&ads.xumo_providerId=4092&ads.xumo_providerName=AlliantContentSpaceScienceNow&ads.xumo_channelName=AlliantContentSpaceScienceNow&ads._fw_h_x_country=US&ads.appName=xumo:298 Cosmic Frontiers
+#DESCRIPTION 298 Cosmic Frontiers
+#SERVICE 4097:0:1:C0E4:0:0:0:0:0:0:https%3A//dv8lsrd8fecw9.cloudfront.net/master.m3u8:299 Teletubbies
+#DESCRIPTION 299 Teletubbies
+#SERVICE 4097:0:1:C0E5:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951280/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951280&ads.xumo_streamId=99951280&ads.channelId=99951280&ads.channelName=CommonSenseNetworksSensicalJr&ads.caid=CommonSenseNetworksSensicalJr&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=1&ads.xumo_contentId=3979&ads.xumo_contentName=CommonSenseNetworksSensicalJr&ads.xumo_providerId=3979&ads.xumo_providerName=CommonSenseNetworksSensicalJr&ads.xumo_channelName=CommonSenseNetworksSensicalJr&ads._fw_h_x_country=US&ads.appName=xumo:300 Sensical Jr.
+#DESCRIPTION 300 Sensical Jr.
+#SERVICE 4097:0:1:C0E6:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951441/hls/8-9-6768.m3u8?includeAssetTags=true&ads.xumo_channelId=99951441&ads.xumo_streamId=99951441&ads.channelId=99951441&ads.channelName=HasbroPowerRangers&ads.caid=HasbroPowerRangers&ads.genre=Entertainment&ads._fw_content_genre=Entertainment&ads._fw_coppa=1&ads.xumo_contentId=4258&ads.xumo_contentName=HasbroPowerRangers&ads.xumo_providerId=4258&ads.xumo_providerName=HasbroPowerRangers&ads.xumo_channelName=HasbroPowerRangers&ads._fw_h_x_country=US&ads.appName=xumo:301 Power Rangers
+#DESCRIPTION 301 Power Rangers
+#SERVICE 4097:0:1:C0E7:0:0:0:0:0:0:https%3A//d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951595&ads.xumo_streamId=99951595&ads.channelId=99951595&ads.caid=CricketMediaSesameStreet&ads._fw_coppa=1&ads.xumo_contentId=4536&ads.xumo_contentName=CricketMediaSesameStreet&ads.xumo_providerId=4536&ads.xumo_providerName=CricketMediaSesameStreet&ads.channelName=CricketMediaSesameStreet&ads.appName=xumo:302 Sesame Street
+#DESCRIPTION 302 Sesame Street
+#SERVICE 4097:0:1:C0E8:0:0:0:0:0:0:https%3A//d6b383jzkrtyn.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992288&ads.xumo_streamId=99992288&ads.channelId=99992288&ads.csid=lgchannels_us_xumofreeblackcinema_ssai&ads.caid=XumoFreeBlackCinema&ads.channelName=xumofreeblackcinema_us&ads._fw_coppa=0&ads.xumo_contentName=XumoAggregate&ads.xumo_contentId=5&ads._fw_content_rating=tv-14&ads.xumo_providerName=XumoAggregate&ads.xumo_providerId=5&ads._fw_content_category=IAB1-7&ads._fw_content_genre=Movies&ads._fw_content_language=en&ads.xumo_imdb_genre=Comedy&ads.amznappId=51a04667c92e45fd94bae191cb9c6e16&ads.amznslotId=b187c68c-9a6f-4d25-9a9c-b95b42d440af&includeAssetTags=true&ads.lat=&ads.lon=&ads.osv=&ads.os=webOS&ads.xumo_platform=lg&ads.xumo_adsystem=mediatailor&ads.tpcl=MIDROLL&ads._fw_is_lat=&ads._fw_us_privacy=&ads._fw_did=&ads._fw_deviceMake=&ads._fw_device_model=&ads._fw_gdpr=&ads._fw_gdpr_consent=&ads._fw_h_x_country=&ads.appName=&ads.fck=&ads.viewsize=&ads.givn=&ads._fw_app_store_url=&ads._fw_app_bundle=&ads.appVersion=:303 Xumo Free Black Cinema
+#DESCRIPTION 303 Xumo Free Black Cinema
+#SERVICE 4097:0:1:C0E9:0:0:0:0:0:0:https%3A//amg00735-amg00735c45-samsung-in-11524.playouts.now.amagi.tv/ts-ap-s1-n1/playlist/amg00735-videosolutionsagfast-wedosportsasia-samsungin/playlist.m3u8:304 wedotv Sports
+#DESCRIPTION 304 wedotv Sports
+#SERVICE 4097:0:1:C0EA:0:0:0:0:0:0:https%3A//wurljansonmedia.global.transmit.live/hls/69029561e0b3f0f215eef867/playlist.m3u8?wurl_channel=1379&wurl_name=KidsTV&coppa=1&uid=&rdid=&ifatype=&dnt=&donotsell=&isgdpr=&gdpr=&country=&pr=&appstoreurl=&bundleid=&appname=&appversion=&dt=&make=&model=&targetad=&fck=&viewsize=&nonce=:306 Kids TV
+#DESCRIPTION 306 Kids TV
+#SERVICE 4097:0:1:C0EB:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/4c394a43-2ae4-493b-acce-7dd7700495ef/t2-origin/out/v1/live.m3u8:307 Super Mario Bros.
+#DESCRIPTION 307 Super Mario Bros.
+#SERVICE 4097:0:1:C0EC:0:0:0:0:0:0:https%3A//dnmfq3sh1jipj.cloudfront.net/DisneyLocalish.m3u8:308 Localish
+#DESCRIPTION 308 Localish
+#SERVICE 4097:0:1:C0ED:0:0:0:0:0:0:https%3A//amg00136-amg00136c8-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00136-amg00136c8-amgplt0022/playlist.m3u8:309 Strangely Addicting by WBTV
+#DESCRIPTION 309 Strangely Addicting by WBTV
+#SERVICE 4097:0:1:C0EE:0:0:0:0:0:0:https%3A//d37kx062o4ii0p.cloudfront.net/master.m3u8:310 TODAY All Day
+#DESCRIPTION 310 TODAY All Day
+#SERVICE 4097:0:1:C0EF:0:0:0:0:0:0:https%3A//a-cdn.klowdtv.com/live3/cowboy_720p/playlist.m3u8:311 Cowboy+ Sports
+#DESCRIPTION 311 Cowboy+ Sports
+#SERVICE 4097:0:1:C0F0:0:0:0:0:0:0:https%3A//d11k1mnrgfposz.cloudfront.net/playlist.m3u8:312 PGA TOUR
+#DESCRIPTION 312 PGA TOUR
+#SERVICE 4097:0:1:C0F1:0:0:0:0:0:0:https%3A//d39accvx65hq9o.cloudfront.net/Womens_Sports_Network.m3u8:313 Women's Sports Network
+#DESCRIPTION 313 Women's Sports Network
+#SERVICE 4097:0:1:C0F2:0:0:0:0:0:0:https%3A//maverick-maverick-black-cinema-3-us.roku.wurl.tv/playlist.m3u8:314 Maverick Black Cinema
+#DESCRIPTION 314 Maverick Black Cinema
+#SERVICE 4097:0:1:C0F3:0:0:0:0:0:0:https%3A//sis-global.prod.samsungtv.plus/v1/tvpprd/sc-xtacnweh8v9x6.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=US3000006DF:315 HerSphere by Lionsgate
+#DESCRIPTION 315 HerSphere by Lionsgate
+#SERVICE 4097:0:1:C0F4:0:0:0:0:0:0:https%3A//vizioaaaa-carol-burnett-vizio-xam92.amagi.tv/playlist/vizioAAAA-carol-burnett-vizio/playlist.m3u8:316 The Carol Burnett Show
+#DESCRIPTION 316 The Carol Burnett Show
+#SERVICE 4097:0:1:C0F5:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-60d4edd6b2fdec002c141123.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:317 Johnny Carson TV
+#DESCRIPTION 317 Johnny Carson TV
+#SERVICE 4097:0:1:C0F6:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-61ddcc6023daf618ed44c29f.m3u8?X-Plex-Token=QaHnz31NryYUZ6zNJXRm:318 Wanted: Dead or Alive
+#DESCRIPTION 318 Wanted: Dead or Alive
+#SERVICE 4097:0:1:C0F7:0:0:0:0:0:0:https%3A//amg00145-buzzr-bigballs-baywatch-rokuus-qq7iy.amagi.tv/playlist/amg00145-buzzr-bigballs-baywatch-rokuus/playlist.m3u8:319 Baywatch
+#DESCRIPTION 319 Baywatch
+#SERVICE 4097:0:1:C0F8:0:0:0:0:0:0:https%3A//amg00136-amg00136c62-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n2/playlist/amg00136-amg00136c62-amgplt0022/playlist.m3u8:320 Hit Sitcoms by WBTV
+#DESCRIPTION 320 Hit Sitcoms by WBTV
+#SERVICE 4097:0:1:C0F9:0:0:0:0:0:0:https%3A//amg00136-amg00136c176-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00136-amg00136c176-amgplt0022/playlist.m3u8:321 Retro Black Laughs by WBTV
+#DESCRIPTION 321 Retro Black Laughs by WBTV
+#SERVICE 4097:0:1:C0FA:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-6303ca568a01b5d4dae57d0e.m3u8?X-Plex-Token=QaHnz31NryYUZ6zNJXRm:322 Anger Management
+#DESCRIPTION 322 Anger Management
+#SERVICE 4097:0:1:C0FB:0:0:0:0:0:0:https%3A//amg00353-lionsgatestudio-arewethereyet-vizious-1b2pj.amagi.tv/playlist/amg00353-lionsgatestudio-arewethereyet-vizious/playlist.m3u8:323 Are We There Yet?
+#DESCRIPTION 323 Are We There Yet?
+#SERVICE 4097:0:1:C0FC:0:0:0:0:0:0:https%3A//d1q33ot7gjytx7.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-jn0otesexa17w/master.m3u8?useRelativeUrls=true&skipBeacons=true&declaredCC1Language=en&ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.private1=%7BPRIVATE1%7D&ads.service_id=US5000053YV:324 Family Feud
+#DESCRIPTION 324 Family Feud
+#SERVICE 4097:0:1:C0FD:0:0:0:0:0:0:https%3A//amg00145-buzzr-bigballs-supermarket-rokuus-iqx8g.amagi.tv/playlist/amg00145-buzzr-bigballs-supermarket-rokuus/playlist.m3u8:325 Supermarket Sweep
+#DESCRIPTION 325 Supermarket Sweep
+#SERVICE 4097:0:1:C0FE:0:0:0:0:0:0:https%3A//pb-zwcfuzg8t5abc.akamaized.net/Americas_Test_Kitchen.m3u8:326 America's Test Kitchen
+#DESCRIPTION 326 America's Test Kitchen
+#SERVICE 4097:0:1:C0FF:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/271cb9b3-1f2d-4762-ae19-0ddb576a7973/t2-origin/out/v1/live.m3u8:327 Gordon Ramsay: Hell's Kitchen | Kitchen Nightmares
+#DESCRIPTION 327 Gordon Ramsay: Hell's Kitchen | Kitchen Nightmares
+#SERVICE 4097:0:1:C100:0:0:0:0:0:0:https%3A//hlspackager.akamaized.net/live/DB/KARTOON_CHANNEL/HLS/KARTOON_CHANNEL.m3u8:328 Kartoon Channel!
+#DESCRIPTION 328 Kartoon Channel!
+#SERVICE 4097:0:1:C101:0:0:0:0:0:0:https%3A//live-manifest.production-public.tubi.io/live/c9a11be6-98bc-4a1b-a8f0-6236bffa7286/playlist.m3u8:329 Classic Cinema by WBTV
+#DESCRIPTION 329 Classic Cinema by WBTV
+#SERVICE 4097:0:1:C102:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-656235425dbccec83a87b645.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:330 BBC Silent Witness & New Tricks
+#DESCRIPTION 330 BBC Silent Witness & New Tricks
+#SERVICE 4097:0:1:C103:0:0:0:0:0:0:https%3A//vizioaaaa-litton-jackhannah-vizio-pjjjf.amagi.tv/playlist/vizioAAAA-litton-jackhannah-vizio/playlist.m3u8:331 The Jack Hanna Channel
+#DESCRIPTION 331 The Jack Hanna Channel
+#SERVICE 4097:0:1:C104:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-63c97410187b3c9f3581fdf4.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:332 Crimes Cults Killers by A&E
+#DESCRIPTION 332 Crimes Cults Killers by A&E
+#SERVICE 4097:0:1:C105:0:0:0:0:0:0:https%3A//cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8:333 Euronews English
+#DESCRIPTION 333 Euronews English
+#SERVICE 4097:0:1:C106:0:0:0:0:0:0:https%3A//sis-global.prod.samsungtv.plus/v1/tvpprd/sc-jcst5cimx5z92.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBC3900018K6:334 MyTime Movie Network
+#DESCRIPTION 334 MyTime Movie Network
+#SERVICE 4097:0:1:C107:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-66bfb17c144c201b8b61c10d.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:335 RCM
+#DESCRIPTION 335 RCM
+#SERVICE 4097:0:1:C108:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-69b845bb8b510f5b7fff04b2.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:337 SLVR Sports & Entertainment
+#DESCRIPTION 337 SLVR Sports & Entertainment
+#SERVICE 4097:0:1:C109:0:0:0:0:0:0:https%3A//rally-tv-live.akamaized.net/hls/live/2117704/RallyTV-Pri/master.m3u8:338 WRC Channel
+#DESCRIPTION 338 WRC Channel
+#SERVICE 4097:0:1:C10A:0:0:0:0:0:0:https%3A//d1kqz1q7knpsue.cloudfront.net/MotoGP.m3u8:339 MotoGP Channel
+#DESCRIPTION 339 MotoGP Channel
+#SERVICE 4097:0:1:C10B:0:0:0:0:0:0:https%3A//1593604785.rsc.cdn77.org/FTF/FTF_SCTE.m3u8:340 FTF Sports
+#DESCRIPTION 340 FTF Sports
+#SERVICE 4097:0:1:C10C:0:0:0:0:0:0:https%3A//amg00136-amg00136c57-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00136-amg00136c57-amgplt0022/playlist.m3u8:346 Survive or Die by WBTV
+#DESCRIPTION 346 Survive or Die by WBTV
+#SERVICE 4097:0:1:C10D:0:0:0:0:0:0:https%3A//dxagbr7yc4m1d.cloudfront.net/v1/aenetworks_skills_thrills_1/samsungheadend_us/latest/main/hls/playlist.m3u8:347 Xtreme Outdoor by HISTORY
+#DESCRIPTION 347 Xtreme Outdoor by HISTORY
+#SERVICE 4097:0:1:C10E:0:0:0:0:0:0:https%3A//d1vx4007e1im6x.cloudfront.net/playlist.m3u8:348 Mayday: Air Disaster
+#DESCRIPTION 348 Mayday: Air Disaster
+#SERVICE 4097:0:1:C10F:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-6aa9bc040832270987394353.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:349 Real Emergency
+#DESCRIPTION 349 Real Emergency
+#SERVICE 4097:0:1:C110:0:0:0:0:0:0:https%3A//amg00276-amg00276c19-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n2/playlist/amg00276-amg00276c19-amgplt0022/playlist.m3u8:350 Chaos on Cam by A&E
+#DESCRIPTION 350 Chaos on Cam by A&E
+#SERVICE 4097:0:1:C111:0:0:0:0:0:0:https%3A//d3czphc6lk67kh.cloudfront.net/RIG_TV.m3u8:351 RIG TV
+#DESCRIPTION 351 RIG TV
+#SERVICE 4097:0:1:C112:0:0:0:0:0:0:https%3A//all3media-soreal-1-gb.samsung.wurl.tv/playlist.m3u8:352 So... Real
+#DESCRIPTION 352 So... Real
+#SERVICE 4097:0:1:C113:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-66ce3fc059062698a13c39e1.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:353 The Sherlock Holmes Channel
+#DESCRIPTION 353 The Sherlock Holmes Channel
+#SERVICE 4097:0:1:C114:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-689fb7110a486aeba3c7917c.m3u8?X-Plex-Token=QaHnz31NryYUZ6zNJXRm:354 The Addams Family by MGM
+#DESCRIPTION 354 The Addams Family by MGM
+#SERVICE 4097:0:1:C115:0:0:0:0:0:0:https%3A//d1oefjzrirx6fc.cloudfront.net/21_Jump_Street_SONO6.m3u8:355 21 Jump Street
+#DESCRIPTION 355 21 Jump Street
+#SERVICE 4097:0:1:C116:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-65bd5a538314c24e11553543.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:356 Non-Stop '90s
+#DESCRIPTION 356 Non-Stop '90s
+#SERVICE 4097:0:1:C117:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-65fca98c60dc164e8f272332.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:357 80's Sitcom Flashback
+#DESCRIPTION 357 80's Sitcom Flashback
+#SERVICE 4097:0:1:C118:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/83be34ec-2fb9-4794-8569-260f8e790045/t2-origin/out/v1/live.m3u8:358 ALF
+#DESCRIPTION 358 ALF
+#SERVICE 4097:0:1:C119:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/3a3ee0fd-c506-40fe-8837-0222bfa1fcdb/t2-origin/out/v1/live.m3u8:359 The Ed Sullivan Show
+#DESCRIPTION 359 The Ed Sullivan Show
+#SERVICE 4097:0:1:C11A:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-65622ac05dbccec83a87b641.m3u8?X-Plex-Token=QaHnz31NryYUZ6zNJXRm:360 BBC Sci-Fi
+#DESCRIPTION 360 BBC Sci-Fi
+#SERVICE 4097:0:1:C11B:0:0:0:0:0:0:https%3A//amg00136-amg00136c71-amgplt0022.playout.now3.amagi.tv/ts-us-w2-n2/playlist/amg00136-amg00136c71-amgplt0022/playlist.m3u8:361 Primetime Soaps by WBTV
+#DESCRIPTION 361 Primetime Soaps by WBTV
+#SERVICE 4097:0:1:C11C:0:0:0:0:0:0:https%3A//d1nhni5l2n8hjt.cloudfront.net/gf.m3u8:363 Get.factual
+#DESCRIPTION 363 Get.factual
+#SERVICE 4097:0:1:C11D:0:0:0:0:0:0:https%3A//azt-mun.otteravision.com/azt/mun/mun.m3u8:364 Azteca Internacional
+#DESCRIPTION 364 Azteca Internacional
+#SERVICE 4097:0:1:C11E:0:0:0:0:0:0:https%3A//amc-twdfanexperience-1-us.xumo.wurl.tv/playlist.m3u8:365 The Walking Dead Español
+#DESCRIPTION 365 The Walking Dead Español
+#SERVICE 4097:0:1:C11F:0:0:0:0:0:0:https%3A//amc-amcespanol-1-us.plex.wurl.tv/playlist.m3u8:366 AMC en Español
+#DESCRIPTION 366 AMC en Español
+#SERVICE 4097:0:1:C120:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-6ae281bf2db2c23c6e881093.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R:367 JAIL en Español
+#DESCRIPTION 367 JAIL en Español
+#SERVICE 4097:0:1:C121:0:0:0:0:0:0:https%3A//jmp2.uk/plex-697140a85d851f5e69414688-6154a863e3e4d9577f96b31a.m3u8:368 Nosey Escándalos
+#DESCRIPTION 368 Nosey Escándalos
+#SERVICE 4097:0:1:C122:0:0:0:0:0:0:https%3A//epg.provider.plex.tv/library/parts/647f8d22a2fc3fadb4721685-6838eb6a38304666c89d4e3d.m3u8?X-Plex-Token=QaHnz31NryYUZ6zNJXRm:369 Amasian TV
+#DESCRIPTION 369 Amasian TV
+#SERVICE 4097:0:1:C123:0:0:0:0:0:0:https%3A//amg00353-lionsgatestudios-amg00353c2-vizio-us-801.playouts.now.amagi.tv/playlist/amg00353-lionsgatetvfast-moviesphere-vizious/playlist.m3u8:372 MovieSphere by Lionsgate
+#DESCRIPTION 372 MovieSphere by Lionsgate
+#SERVICE 4097:0:1:C124:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99951321/hls/master.m3u8?ads.xumo_channelId=99951321:377 Noticias Telemundo Ahora
+#DESCRIPTION 377 Noticias Telemundo Ahora
+#SERVICE 4097:0:1:C125:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99991747/hls/playlist.m3u8?ads.xumo_channelId=99991747:378 Telemundo Al Día
+#DESCRIPTION 378 Telemundo Al Día
+#SERVICE 4097:0:1:C126:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99991745/hls/master.m3u8?ads.xumo_channelId=99991745:379 The Wu-Tang Collection
+#DESCRIPTION 379 The Wu-Tang Collection
+#SERVICE 4097:0:1:C127:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951247/hls/master.m3u8?ads.xumo_channelId=99951247:380 Saved by the Bell
+#DESCRIPTION 380 Saved by the Bell
+#SERVICE 4097:0:1:C128:0:0:0:0:0:0:https%3A//sis-global.prod.samsungtv.plus/v1/tvpprd/sc-gidyighcmcguy.m3u8?ads.service_id=US39000221B:381 Tales from the Crypt
+#DESCRIPTION 381 Tales from the Crypt
+#SERVICE 4097:0:1:C129:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951563/hls/playlist.m3u8?ads.xumo_channelId=99951563:382 Zona TUDN
+#DESCRIPTION 382 Zona TUDN
+#SERVICE 4097:0:1:C12A:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951406/hls/playlist.m3u8?ads.xumo_channelId=99951406:383 Willow Sports
+#DESCRIPTION 383 Willow Sports
+#SERVICE 4097:0:1:C12B:0:0:0:0:0:0:https%3A//pb-xs4ais85724vy.akamaized.net/Pokeman.m3u8:386 Pokémon
+#DESCRIPTION 386 Pokémon
+#SERVICE 4097:0:1:C12C:0:0:0:0:0:0:https%3A//amg00136-wbd-amg00136c57-vizio-us-8927.playouts.now.amagi.tv/playlist.m3u8:387 Discovery Turbo TV
+#DESCRIPTION 387 Discovery Turbo TV
+#SERVICE 4097:0:1:C12D:0:0:0:0:0:0:https%3A//playout.fubo.tv/plex/3.m3u8:391 Fubo Sports Network
+#DESCRIPTION 391 Fubo Sports Network
+#SERVICE 4097:0:1:C12E:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/55a81417-dfad-49bc-9944-4279034c3b82/t2-origin/out/v1/live.m3u8:394 The Price Is Right
+#DESCRIPTION 394 The Price Is Right
+#SERVICE 4097:0:1:C12F:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ionplus-tablo/playlist.m3u8:399 ION Plus
+#DESCRIPTION 399 ION Plus
+#SERVICE 4097:0:1:C130:0:0:0:0:0:0:https%3A//abcnews-streams.akamaized.net/hls/live/2023570/abcnewslive_applenews/master.m3u8:1100 ABC News Live
+#DESCRIPTION 1100 ABC News Live
+#SERVICE 4097:0:1:C131:0:0:0:0:0:0:https%3A//cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8:1101 CBS News 24/7
+#DESCRIPTION 1101 CBS News 24/7
+#SERVICE 4097:0:1:C132:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99991247/hls/master.m3u8?ads.xumo_channelId=99991247:1102 NBC News NOW
+#DESCRIPTION 1102 NBC News NOW
+#SERVICE 4097:0:1:C133:0:0:0:0:0:0:https%3A//amg00488-foxdigital-livenowbyfox-lgus-y0a81.amagi.tv/playlist/amg00488-foxdigital-livenowbyfox-lgus/playlist.m3u8:1103 LiveNOW from FOX
+#DESCRIPTION 1103 LiveNOW from FOX
+#SERVICE 4097:0:1:C134:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-scrippsnews-tablo/playlist.m3u8:1104 Scripps News
+#DESCRIPTION 1104 Scripps News
+#SERVICE 4097:0:1:C135:0:0:0:0:0:0:https%3A//amg00453-reuters-amg00453c1-vizio-us-2107.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-vizious/playlist.m3u8:1105 Reuters Now
+#DESCRIPTION 1105 Reuters Now
+#SERVICE 4097:0:1:C136:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951223/hls/master.m3u8?ads.xumo_channelId=99951223:1106 Sky News
+#DESCRIPTION 1106 Sky News
+#SERVICE 4097:0:1:C137:0:0:0:0:0:0:https%3A//media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8:1107 NHK WORLD-JAPAN
+#DESCRIPTION 1107 NHK WORLD-JAPAN
+#SERVICE 4097:0:1:C138:0:0:0:0:0:0:https%3A//n2ctsota.akamaized.net/hls/live/2113130/Live_1/index.m3u8:1108 Newsmax2
+#DESCRIPTION 1108 Newsmax2
+#SERVICE 4097:0:1:C139:0:0:0:0:0:0:https%3A//a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8:1109 OAN Plus
+#DESCRIPTION 1109 OAN Plus
+#SERVICE 4097:0:1:C13A:0:0:0:0:0:0:https%3A//na.linear.zype.com/f2f02a72-71d0-45f3-829f-4ae51f721102/86ef0177-697d-41c4-be57-c4d1a2b83cad-hls4/live.m3u8:1110 Free Speech TV
+#DESCRIPTION 1110 Free Speech TV
+#SERVICE 4097:0:1:C13B:0:0:0:0:0:0:https%3A//amg17596-ntdtv-amg17596c1-rakuten-gb-6741.playouts.now.amagi.tv/playlist/amg17596-newtangdynastytelevision-ntdtv-rakutengb/playlist.m3u8:1111 NTD TV
+#DESCRIPTION 1111 NTD TV
+#SERVICE 4097:0:1:C13C:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951283/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951283&ads.xumo_streamId=99951283&ads.channelId=99951283&ads.channelName=SalemNewsChannel&ads.caid=SalemNewsChannel&ads.csid=xumo__SalemNewsChannel_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=3997&ads.xumo_contentName=SalemNewsChannel&ads.xumo_providerId=3997&ads.xumo_providerName=SalemNewsChannel&ads.xumo_channelName=SalemNewsChannel&ads._fw_h_x_country=US&ads.appName=xumo:1112 Salem News Channel
+#DESCRIPTION 1112 Salem News Channel
+#SERVICE 4097:0:1:C13D:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951337/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951337&ads.xumo_streamId=99951337&ads.channelId=99951337&ads.channelName=SpectrumNewsPlus&ads.caid=SpectrumNewsPlus&ads.csid=xumo__SpectrumNewsPlus_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=4087&ads.xumo_contentName=SpectrumNewsPlus&ads.xumo_providerId=4087&ads.xumo_providerName=SpectrumNewsPlus&ads.xumo_channelName=SpectrumNewsPlus&ads._fw_h_x_country=US&ads.appName=xumo:1113 Spectrum News+
+#DESCRIPTION 1113 Spectrum News+
+#SERVICE 4097:0:1:C13E:0:0:0:0:0:0:https%3A//blacknewschannel-xumo-us.amagi.tv/playlist.m3u8:1114 TheGrio TV
+#DESCRIPTION 1114 TheGrio TV
+#SERVICE 4097:0:1:C13F:0:0:0:0:0:0:https%3A//hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8:1115 Cheddar News
+#DESCRIPTION 1115 Cheddar News
+#SERVICE 4097:0:1:C140:0:0:0:0:0:0:https%3A//yahoo-samsung.amagi.tv/playlist.m3u8:1116 Yahoo Finance
+#DESCRIPTION 1116 Yahoo Finance
+#SERVICE 4097:0:1:C141:0:0:0:0:0:0:https%3A//chasebdillard-ai.github.io/cable/twc.m3u8:1117 The Weather Channel
+#DESCRIPTION 1117 The Weather Channel
+#SERVICE 4097:0:1:C142:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8:1118 FOX Weather
+#DESCRIPTION 1118 FOX Weather
+#SERVICE 4097:0:1:C143:0:0:0:0:0:0:https%3A//npr-ice.streamguys1.com/live.mp3:2000 NPR News
+#DESCRIPTION 2000 NPR News
+#SERVICE 4097:0:1:C144:0:0:0:0:0:0:https%3A//a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_world_service.m3u8:2001 BBC World Service
+#DESCRIPTION 2001 BBC World Service
+#SERVICE 4097:0:1:C145:0:0:0:0:0:0:https%3A//playerservices.streamtheworld.com/api/livestream-redirect/CSPANRADIOAAC.aac:2002 C-SPAN Radio 90.1 FM
+#DESCRIPTION 2002 C-SPAN Radio 90.1 FM
+#SERVICE 4097:0:1:C146:0:0:0:0:0:0:https%3A//fm939.wnyc.org/wnycfm:2003 WNYC 93.9 FM
+#DESCRIPTION 2003 WNYC 93.9 FM
+#SERVICE 4097:0:1:C147:0:0:0:0:0:0:https%3A//streams.kqed.org/kqedradio:2004 KQED 88.5 FM
+#DESCRIPTION 2004 KQED 88.5 FM
+#SERVICE 4097:0:1:C148:0:0:0:0:0:0:https%3A//stream.wbez.org/wbez128.mp3:2005 WBEZ 91.5 FM
+#DESCRIPTION 2005 WBEZ 91.5 FM
+#SERVICE 4097:0:1:C149:0:0:0:0:0:0:https%3A//kexp-mp3-128.streamguys1.com/kexp128.mp3:2006 KEXP 90.3 FM
+#DESCRIPTION 2006 KEXP 90.3 FM
+#SERVICE 4097:0:1:C14A:0:0:0:0:0:0:https%3A//streams.kcrw.com/kcrw_mp3:2007 KCRW 89.9 FM
+#DESCRIPTION 2007 KCRW 89.9 FM
+#SERVICE 4097:0:1:C14B:0:0:0:0:0:0:https%3A//streams.kcrw.com/e24_mp3:2008 KCRW Eclectic24
+#DESCRIPTION 2008 KCRW Eclectic24
+#SERVICE 4097:0:1:C14C:0:0:0:0:0:0:https%3A//streams.kut.org/4428_192.mp3:2009 KUTX 98.9 FM
+#DESCRIPTION 2009 KUTX 98.9 FM
+#SERVICE 4097:0:1:C14D:0:0:0:0:0:0:https%3A//wxpnhi.xpn.org/xpnhi:2010 WXPN 88.5 FM
+#DESCRIPTION 2010 WXPN 88.5 FM
+#SERVICE 4097:0:1:C14E:0:0:0:0:0:0:https%3A//stream0.wfmu.org/freeform-128k:2011 WFMU 91.1 FM
+#DESCRIPTION 2011 WFMU 91.1 FM
+#SERVICE 4097:0:1:C14F:0:0:0:0:0:0:https%3A//wwoz-sc.streamguys1.com/wwoz-hi.mp3:2012 WWOZ 90.7 FM
+#DESCRIPTION 2012 WWOZ 90.7 FM
+#SERVICE 4097:0:1:C150:0:0:0:0:0:0:https%3A//listen.181fm.com/181-power_128k.mp3:2013 Power 181 Top 40
+#DESCRIPTION 2013 Power 181 Top 40
+#SERVICE 4097:0:1:C151:0:0:0:0:0:0:https%3A//live.powerhitz.com/hot108:2014 Hot 108 Jamz
+#DESCRIPTION 2014 Hot 108 Jamz
+#SERVICE 4097:0:1:C152:0:0:0:0:0:0:https%3A//listen.181fm.com/181-beat_128k.mp3:2015 The Beat Hip-Hop & R&B
+#DESCRIPTION 2015 The Beat Hip-Hop & R&B
+#SERVICE 4097:0:1:C153:0:0:0:0:0:0:https%3A//listen.181fm.com/181-eagle_128k.mp3:2016 The Eagle Classic Rock
+#DESCRIPTION 2016 The Eagle Classic Rock
+#SERVICE 4097:0:1:C154:0:0:0:0:0:0:https%3A//listen.181fm.com/181-awesome80s_128k.mp3:2017 Awesome 80's Radio
+#DESCRIPTION 2017 Awesome 80's Radio
+#SERVICE 4097:0:1:C155:0:0:0:0:0:0:https%3A//listen.181fm.com/181-90salt_128k.mp3:2018 90's Alternative Radio
+#DESCRIPTION 2018 90's Alternative Radio
+#SERVICE 4097:0:1:C156:0:0:0:0:0:0:https%3A//listen.181fm.com/181-kickincountry_128k.mp3:2019 Kickin' Country
+#DESCRIPTION 2019 Kickin' Country
+#SERVICE 4097:0:1:C157:0:0:0:0:0:0:https%3A//listen.181fm.com/181-highway_128k.mp3:2020 Highway 181 Classic Country
+#DESCRIPTION 2020 Highway 181 Classic Country
+#SERVICE 4097:0:1:C158:0:0:0:0:0:0:https%3A//listen.181fm.com/181-comedy_128k.mp3:2021 Comedy Club Radio
+#DESCRIPTION 2021 Comedy Club Radio
+#SERVICE 4097:0:1:C159:0:0:0:0:0:0:https%3A//stream.radioparadise.com/aac-128:2022 Radio Paradise Main Mix
+#DESCRIPTION 2022 Radio Paradise Main Mix
+#SERVICE 4097:0:1:C15A:0:0:0:0:0:0:https%3A//stream.radioparadise.com/mellow-128:2023 Radio Paradise Mellow Mix
+#DESCRIPTION 2023 Radio Paradise Mellow Mix
+#SERVICE 4097:0:1:C15B:0:0:0:0:0:0:https%3A//stream.nightride.fm/chillsynth.mp3:2024 Chillsynth FM
+#DESCRIPTION 2024 Chillsynth FM
+#SERVICE 4097:0:1:C15C:0:0:0:0:0:0:https%3A//icecast.radiofrance.fr/fip-midfi.mp3:2025 FIP Radio France
+#DESCRIPTION 2025 FIP Radio France
+#SERVICE 4097:0:1:C15D:0:0:0:0:0:0:https%3A//stream.nightride.fm/nightride.mp3:2026 Nightride FM
+#DESCRIPTION 2026 Nightride FM
+#SERVICE 4097:0:1:C15E:0:0:0:0:0:0:https%3A//stream-relay-geo.ntslive.net/stream:2027 NTS Radio 1
+#DESCRIPTION 2027 NTS Radio 1
+#SERVICE 4097:0:1:C15F:0:0:0:0:0:0:https%3A//ais-sa8.cdnstream1.com/3629_128.mp3:2028 WBGO 88.3 FM Jazz
+#DESCRIPTION 2028 WBGO 88.3 FM Jazz
+#SERVICE 4097:0:1:C160:0:0:0:0:0:0:https%3A//stream.wqxr.org/wqxr:2029 WQXR 105.9 FM Classical
+#DESCRIPTION 2029 WQXR 105.9 FM Classical
+#SERVICE 4097:0:1:C161:0:0:0:0:0:0:https%3A//playerservices.streamtheworld.com/api/livestream-redirect/WZPLFMAAC.aac:2030 99.5 WZPL
+#DESCRIPTION 2030 99.5 WZPL
+#SERVICE 4097:0:1:C162:0:0:0:0:0:0:https%3A//playerservices.streamtheworld.com/api/livestream-redirect/WJJKFMAAC.aac:2031 104.5 WJJK
+#DESCRIPTION 2031 104.5 WJJK
