@@ -11,6 +11,19 @@
   var LS = "cable_perks", LS_OWN = "cable_perks_own", LS_LINE = "cable_perks_lineup", LIST = null, SLOT = 0, LS_VOTE = "cable_perks_votes", LS_NAME = "cable_perks_name", DAY = 864e5, TERM = 31 * DAY;
   var cfg = { codes: [], revoked: [], donors: [], polls: [], contact: {}, price: "$10", cashtag: "$cableOfficial", venmo: "@OfficialCable" };
   var st = read(LS) || {}, box = null, fi = 0, view = "home";
+  // Cable After Dark (ch 900): a separate $3 / 31-day add-on anyone can buy (no Perks needed). AD- codes, hashes in perks.json codes_ad.
+  var LS_AD = "cable_ad", ad = read(LS_AD) || {};
+  function adOn() { return !!(ad && ad.h && ad.until > Date.now()); }
+  function adUnlock(code) {
+    var h = hashOf(code);
+    if (!norm(code)) return "Type your code first.";
+    if ((cfg.revoked || []).indexOf(h) >= 0) return "That code has been turned off.";
+    if ((cfg.codes_ad || []).indexOf(h) < 0) return "That isn't a Cable After Dark code. Check it and try again.";
+    var keep = ad && ad.h === h && ad.until > Date.now() ? ad.until : Date.now() + 31 * DAY;
+    ad = { h: h, until: keep, at: Date.now() }; write(LS_AD, ad);
+    try { W.dispatchEvent(new CustomEvent("cable-afterdark", { detail: { on: true } })); } catch (e) {}
+    return "";
+  }
 
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function write(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -40,6 +53,8 @@
       if (!j) return;
       for (var k in j) cfg[k] = j[k];
       if (st && st.h && ((termOf(st.h) < 0 && (cfg.forever || []).indexOf(st.h) < 0) || cfg.revoked.indexOf(st.h) >= 0)) { st = {}; write(LS, null); }
+      if (ad && ad.h && (cfg.codes_ad || []).indexOf(ad.h) < 0 && (cfg.codes_ad || []).length) { ad = {}; write(LS_AD, null); }
+      if (ad && ad.h && (cfg.revoked || []).indexOf(ad.h) >= 0) { ad = {}; write(LS_AD, null); }
       if (box) render();
     }).catch(function () {});
   }
@@ -336,6 +351,7 @@
     switch (v) {
       case "join": return joinHTML();
       case "unlock": return formHTML("Enter your Cable Perks code", "", [["code", "Code", "", "CP-XXXX-XXXX"]], "dounlock", "Unlock");
+      case "adunlock": return formHTML("Cable After Dark \u00b7 18+", "Channel 900 is a $3 add-on for 31 days, and anyone can get it (no Perks needed). Send $3 to Cash App " + esc(cfg.cashtag) + (cfg.venmo ? " or Venmo " + esc(cfg.venmo) : "") + " with the note \u201cAfter Dark\u201d, and you'll get an AD- code. Enter it here, then confirm you're 18 or older.", [["code", "After Dark code", "", "AD-XXXX-XXXX"]], "doadunlock", "Unlock After Dark");
       case "mych": return mychHTML();
       case "lineup": return lineupHTML();
       case "slot": return formHTML("My Channel " + (SLOT + 1), "Paste a YouTube playlist link, a YouTube channel link (youtube.com/channel/UC\u2026), or an .m3u8 stream. It plays 24/7 on channel " + (9999 - SLOT) + ".",
@@ -396,6 +412,7 @@
       case "welcome": case "lineup": case "home": case "join": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
       case "cash": if (W.HKDonate) { if (isTV()) W.HKDonate.open(); else W.HKDonate.go(); } return;
       case "proof": return send("Proof of donation", "Hi! I donated (" + plansTxt() + ") to " + cfg.cashtag + (cfg.venmo ? " / " + cfg.venmo : "") + " for Cable Perks. My payment screenshot is attached.\n\nCash App or Venmo name on the payment: ", "Attach your screenshot and send.");
+      case "doadunlock": var ea = adUnlock(val("code")); if (ea) return msg(ea); toast("\u2714 Cable After Dark unlocked for 31 days. Tune to 900.", 4000); close(); return;
       case "dounlock": var e = unlock(val("code")); if (e) return msg(e); toast("\u2714 Cable Perks unlocked. Thank you!", 3500); return go(read(LS_NAME) ? "home" : "welcome");
       case "savename":
         var wn = val("nm").replace(/\s+/g, " ").slice(0, 24); write(LS_NAME, wn || null);
@@ -507,5 +524,5 @@
   setInterval(hookBack, 700);
   loadCfg();
 
-  W.CABLE_PERKS = { welcome: welcome, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf };
+  W.CABLE_PERKS = { welcome: welcome, adOn: adOn, adDaysLeft: function () { return adOn() ? Math.ceil((ad.until - Date.now()) / DAY) : 0; }, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf };
 })(window, document);

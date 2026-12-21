@@ -868,6 +868,12 @@ function parentalOk(c as Object, act as String, arg as String) as Boolean
         toast("That channel isn" + Chr(8217) + "t in the Kids lineup")
         return false
     end if
+    if cbTrue(c.adult) and not adOn()
+        m.pcPend = c
+        m.pcPendAct = act
+        adAsk()
+        return false
+    end if
     if cbTrue(c.adult) and not cbTrue(m.devset.a18)
         m.pcPend = c
         m.pcPendAct = act

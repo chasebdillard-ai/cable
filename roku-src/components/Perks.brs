@@ -6,6 +6,7 @@
 sub perksInit()
     m.perksCfg = invalid
     m.perksPending = ""
+    m.adPending = ""
     m.perksSt = cbRegGet("cable3", "perks")
     if type(m.perksSt) <> "roAssociativeArray"
         m.perksSt = cbRegGet("cable2", "perks") ' 2.1 code carries over
@@ -22,6 +23,7 @@ end sub
 sub onPerksCfg(ev as Object)
     t = takeTask(ev)
     if t.error <> "" or t.obj = invalid
+        m.adPending = ""
         if m.perksPending <> ""
             m.perksPending = ""
             modalInfo("Couldn" + Chr(8217) + "t check your code", "Cable couldn" + Chr(8217) + "t reach the Perks list (" + t.error + "). Check the internet connection and try again.")
@@ -29,7 +31,7 @@ sub onPerksCfg(ev as Object)
         return
     end if
     m.perksCfg = t.obj
-    for each k in ["codes", "codes90", "codes365", "forever", "revoked", "donors", "polls"]
+    for each k in ["codes", "codes90", "codes365", "codes_ad", "forever", "revoked", "donors", "polls"]
         if type(m.perksCfg[k]) <> "roArray" then m.perksCfg[k] = []
     end for
     st = m.perksSt
@@ -47,10 +49,19 @@ sub onPerksCfg(ev as Object)
             end if
         end if
     end if
+    ad = cbRegGet("cable3", "ad")
+    if type(ad) = "roAssociativeArray" and ad.h <> invalid
+        if not cbInList(m.perksCfg.codes_ad, cbStr(ad.h)) or cbInList(m.perksCfg.revoked, cbStr(ad.h)) then cbRegDel("cable3", "ad")
+    end if
     if m.perksPending <> ""
         c = m.perksPending
         m.perksPending = ""
         perksEnter(c)
+    end if
+    if m.adPending <> ""
+        c = m.adPending
+        m.adPending = ""
+        adEnter(c)
     end if
     md = modalTop()
     if md <> invalid and md.action = "perks" then modalDraw(md)
@@ -347,6 +358,8 @@ end sub
 sub perksModalDone(action as String, choice as Integer, value as Dynamic)
     if action = "perksCode" and choice = 0
         perksEnter(cbStr(value))
+    else if action = "adCode" and choice = 0
+        adEnter(cbStr(value))
     else if action = "perksClear" and choice = 1
         perksClear()
         md = modalTop()
@@ -637,5 +650,52 @@ sub themeModalDone(action as String, choice as Integer, value as Dynamic)
     if action = "theme" and choice = 0
         modalCloseAll()
         themeApply(cbStr(value))
+    end if
+end sub
+
+' ---------- Cable After Dark (ch 900): $3 / 31-day add-on, anyone can buy (perks.js adUnlock) ----------
+function adOn() as Boolean
+    ad = cbRegGet("cable3", "ad")
+    if type(ad) <> "roAssociativeArray" or ad.h = invalid then return false
+    return cbNum(ad.until) > cbNowSec()
+end function
+
+sub adAsk()
+    pk = "Cash App $cableOfficial or Venmo @OfficialCable"
+    if m.perksCfg <> invalid
+        pk = "Cash App " + cbStr(m.perksCfg.cashtag)
+        if cbStr(m.perksCfg.venmo) <> "" then pk = pk + " or Venmo " + cbStr(m.perksCfg.venmo)
+    end if
+    modalKbd("Cable After Dark " + Chr(183) + " 18+", "A $3 add-on for 31 days, no Perks needed. Send $3 to " + pk + " with the note After Dark, then type the AD- code you get.", "", "adCode", {max: 30})
+end sub
+
+sub adEnter(code as String)
+    if cbNormCode(code) = ""
+        modalInfo("Cable After Dark", "Type your code first.")
+        return
+    end if
+    if m.perksCfg = invalid
+        m.adPending = code
+        toast("Checking your code" + Chr(8230))
+        fetchJson(m.perksUrl, "perks", "onPerksCfg")
+        return
+    end if
+    h = cbPerksHash(code)
+    if cbInList(m.perksCfg.revoked, h)
+        modalInfo("Cable After Dark", "That code has been turned off.")
+        return
+    end if
+    if not cbInList(m.perksCfg.codes_ad, h)
+        modalInfo("Cable After Dark", "That isn" + Chr(8217) + "t a Cable After Dark code. Check it and try again.")
+        return
+    end if
+    now = cbNowSec()
+    keep = now + 31 * 86400
+    old = cbRegGet("cable3", "ad")
+    if type(old) = "roAssociativeArray" and cbStr(old.h) = h and cbNum(old.until) > now then keep = cbNum(old.until)
+    cbRegPut("cable3", "ad", {h: h, until: keep, at: now})
+    toast(Chr(10004) + " Cable After Dark unlocked for 31 days", 3500)
+    if m.pcPend <> invalid
+        if parentalOk(m.pcPend, "tune", m.pcPend.id) then tune(m.pcPend)
     end if
 end sub

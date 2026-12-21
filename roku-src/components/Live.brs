@@ -52,7 +52,7 @@ sub previewPlay(c as Object, slot as String)
         liveSlate("lock", c)
         return
     end if
-    if cbTrue(c.adult) and not cbTrue(m.devset.a18)
+    if cbTrue(c.adult) and (not adOn() or not cbTrue(m.devset.a18))
         m.video.control = "stop"
         m.playCh = c
         liveSlate("a18", c)
@@ -377,7 +377,7 @@ sub slateDraw()
         t2 = "This channel is a Cable Perks feature. Open Donors to unlock it."
     else if kind = "a18"
         t1 = "Adults only " + Chr(183) + " 18+"
-        t2 = "Press OK and confirm your age to watch."
+        t2 = "A $3 add-on. Press OK to enter your code and confirm your age."
     else if kind = "pc"
         t1 = "Locked by parental controls"
         t2 = "Press OK and enter the PIN to watch."

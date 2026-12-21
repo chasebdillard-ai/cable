@@ -19,7 +19,7 @@ def h(code): return cyrb53("cableperks:" + norm(code))
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 25
     plan = sys.argv[2] if len(sys.argv) > 2 else "31"
-    key, pre = {"31": ("codes", "CP-"), "90": ("codes90", "CP3M-"), "365": ("codes365", "CP1Y-")}[plan]
+    key, pre = {"31": ("codes", "CP-"), "90": ("codes90", "CP3M-"), "365": ("codes365", "CP1Y-"), "ad": ("codes_ad", "AD-")}[plan]
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     p = os.path.join(root, "perks.json"); cfg = json.load(open(p))
     codes = [pre + "".join(secrets.choice(A) for _ in range(4)) + "-" + "".join(secrets.choice(A) for _ in range(4)) for _ in range(n)]
