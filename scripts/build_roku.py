@@ -570,7 +570,7 @@ class Gen(V3):
             cid = c["id"]
             if c.get("radio") and not c.get("hls"):
                 left_out.append((c["n"], cid, "radio")); continue
-            lock = 1 if c.get("perks") else 0
+            lock = 1 if (c.get("perks") or c.get("adult")) else 0  # adult: old Roku builds (no 18+ gate) see it as members-only
             hls = [u for u in (c.get("hls") or [])]
             ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": "tl" if c.get("bugpos") == "tl" else "br", "bs": c.get("bugsz") or 0}
             if c.get("adult"):
