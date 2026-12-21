@@ -42,7 +42,7 @@ sub homeHeroList()
     lu = lineup("all")
     i = 0
     while l.count() < 2 and i < lu.count()
-        if seen[lu[i].id] = invalid and not lu[i].lock then l.push(lu[i])
+        if seen[lu[i].id] = invalid and not lu[i].lock and not cbTrue(lu[i].adult) then l.push(lu[i])
         i = i + 1
     end while
     m.hHeroL = l

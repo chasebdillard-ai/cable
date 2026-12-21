@@ -311,8 +311,6 @@ class Gen(V3):
         self.now = int(now)
         self.days = days
         self.live = load("live.json")
-        # adults-only channels (live.json "adult": 1) stay off Roku, which has no 18+ gate
-        self.live["ch"] = [c for c in self.live["ch"] if not c.get("adult")]
         self.cat = load("catalog.json")
         self.perks = load("perks.json", {}) or {}
         dead = load("dead.json", {}) or {}
@@ -575,6 +573,8 @@ class Gen(V3):
             lock = 1 if c.get("perks") else 0
             hls = [u for u in (c.get("hls") or [])]
             ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": "tl" if c.get("bugpos") == "tl" else "br", "bs": c.get("bugsz") or 0}
+            if c.get("adult"):
+                ent["adult"] = 1  # 18+ birth-year gate on Roku (Features.brs parentalOk)
             ent.update(self.v3_guide(c))
             if hls:
                 ent["k"] = "web" if c.get("radio") else "hls"  # radio: k web keeps 2.1 away; 3.0 plays it (radio=1)

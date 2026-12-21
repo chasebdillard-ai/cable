@@ -173,6 +173,21 @@ sub featureModalDone(action as String, choice as Integer, value as Dynamic)
         tune(m.playCh, {ts: cbNowSec() - value.p.start})
     else if action = "sleep" and choice >= 0
         sleepSet(value.v)
+    else if action = "a18" and choice = 0
+        yr = Int(Val(cbStr(value)))
+        dt = CreateObject("roDateTime")
+        if yr > 1900 and dt.GetYear() - yr >= 18
+            m.devset.a18 = true
+            devSave()
+            toast("Confirmed 18+ on this Roku")
+            if m.pcPend <> invalid
+                if parentalOk(m.pcPend, m.pcPendAct, m.pcPend.id)
+                    if m.mode = "tv" or m.pcPendAct = "tune" then tune(m.pcPend)
+                end if
+            end if
+        else
+            toast("Sorry, this channel is for adults 18 and older")
+        end if
     else if action = "pcTune" and choice = 0
         if cbPinHash("cable-pin:", cbStr(value)) = m.devset.pcpin
             m.pcOk[m.pcPend.id] = true
@@ -849,6 +864,16 @@ function isMature(c as Object) as Boolean
 end function
 
 function parentalOk(c as Object, act as String, arg as String) as Boolean
+    if cbTrue(c.adult) and pfIsKids()
+        toast("That channel isn" + Chr(8217) + "t in the Kids lineup")
+        return false
+    end if
+    if cbTrue(c.adult) and not cbTrue(m.devset.a18)
+        m.pcPend = c
+        m.pcPendAct = act
+        modalPin("Adults only " + Chr(183) + " 18+", c.name + " has nudity and strong sexual content. Enter the year you were born.", "a18")
+        return false
+    end if
     if pfIsKids() and not c.kids and not (m.kidOk <> invalid and cbTrue(m.kidOk[c.id]))
         toast("That channel isn" + Chr(8217) + "t in the Kids lineup")
         return false

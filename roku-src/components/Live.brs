@@ -52,6 +52,12 @@ sub previewPlay(c as Object, slot as String)
         liveSlate("lock", c)
         return
     end if
+    if cbTrue(c.adult) and not cbTrue(m.devset.a18)
+        m.video.control = "stop"
+        m.playCh = c
+        liveSlate("a18", c)
+        return
+    end if
     if isMature(c) and cbTrue(m.devset.pc) and not cbTrue(m.pcOk[c.id])
         m.video.control = "stop"
         m.playCh = c
@@ -369,6 +375,9 @@ sub slateDraw()
     else if kind = "lock"
         t1 = "Members only"
         t2 = "This channel is a Cable Perks feature. Open Donors to unlock it."
+    else if kind = "a18"
+        t1 = "Adults only " + Chr(183) + " 18+"
+        t2 = "Press OK and confirm your age to watch."
     else if kind = "pc"
         t1 = "Locked by parental controls"
         t2 = "Press OK and enter the PIN to watch."
@@ -581,8 +590,8 @@ sub liveKey(k as String)
             launchYouTube(m.liveP.src)
         else if m.slateKind = "lock"
             perksNag("Members-Only channels")
-        else if m.slateKind = "pc"
-            parentalOk(m.playCh, "tune", m.playCh.id)
+        else if m.slateKind = "pc" or m.slateKind = "a18"
+            if parentalOk(m.playCh, "tune", m.playCh.id) then tune(m.playCh)
         else
             remoteOpen()
         end if
