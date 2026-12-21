@@ -572,7 +572,7 @@ class Gen(V3):
                 left_out.append((c["n"], cid, "radio")); continue
             lock = 1 if c.get("perks") else 0
             hls = [u for u in (c.get("hls") or [])]
-            ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": "tl" if c.get("bugpos") == "tl" else "br"}
+            ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": "tl" if c.get("bugpos") == "tl" else "br", "bs": c.get("bugsz") or 0}
             ent.update(self.v3_guide(c))
             if hls:
                 ent["k"] = "web" if c.get("radio") else "hls"  # radio: k web keeps 2.1 away; 3.0 plays it (radio=1)

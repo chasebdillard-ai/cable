@@ -394,7 +394,17 @@ sub bugDraw()
         x = 77
         y = 54
     end if
-    b = mkPoster(m.vover, c.bug, x, y, 157, 81)
+    w = 157
+    h = 81
+    if c.bs <> invalid and c.bs > 0
+        w = Int(157 * c.bs)
+        h = Int(81 * c.bs)
+        if c.bp <> "tl"
+            x = 1686 + 157 - w
+            y = y + 81 - h
+        end if
+    end if
+    b = mkPoster(m.vover, c.bug, x, y, w, h)
     b.opacity = 0.42
 end sub
 
