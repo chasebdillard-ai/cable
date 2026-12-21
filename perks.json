@@ -331,5 +331,11 @@
   ],
   "forever_ad": [
     "32d781daafdf"
-  ]
+  ],
+  "sale": {
+    "price": "$5",
+    "was": "$10",
+    "until": "2026-12-25T00:00:00-05:00",
+    "label": "50% off through Christmas Eve"
+  }
 }

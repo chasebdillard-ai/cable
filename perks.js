@@ -53,6 +53,13 @@
     return fetch("perks.json?" + Math.floor(Date.now() / 6e4), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j) return;
       for (var k in j) cfg[k] = j[k];
+      // 2026-12-21 sales: perks.json "sale": {"price":"$5","was":"$10","until":"<ISO time>","label":"..."} changes the 31-day
+      // price until that moment, then the regular price comes back on its own (no second push needed).
+      var sl = cfg.sale;
+      if (sl && sl.price && Date.now() < Date.parse(sl.until || "")) {
+        cfg.price = sl.price;
+        if (cfg.plans && cfg.plans[0]) { cfg.plans = cfg.plans.slice(); cfg.plans[0] = { price: sl.price + " (" + (sl.label || "sale") + ", was " + (sl.was || cfg.plans[0].price) + ")", label: cfg.plans[0].label }; }
+      }
       if (st && st.h && ((termOf(st.h) < 0 && (cfg.forever || []).indexOf(st.h) < 0) || cfg.revoked.indexOf(st.h) >= 0)) { st = {}; write(LS, null); }
       if (ad && ad.h && (cfg.codes_ad || []).indexOf(ad.h) < 0 && (cfg.forever_ad || []).indexOf(ad.h) < 0 && (cfg.codes_ad || []).length) { ad = {}; write(LS_AD, null); }
       if (ad && ad.h && (cfg.revoked || []).indexOf(ad.h) >= 0) { ad = {}; write(LS_AD, null); }
