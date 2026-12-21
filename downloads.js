@@ -112,6 +112,7 @@
     if (!W.CX || !W.CX.on) return false;
     W.CX.on("odItems", function (items) {
       if (!items || !items.length) return;
+      lastItems = items; setTimeout(rowBtns, 0);
       var out = null;
       for (var k = 0; k < items.length; k++) {
         var it = items[k];
@@ -134,8 +135,41 @@
     return true;
   }
   if (!hook()) { var hn = 0, ht = setInterval(function () { if (hook() || ++hn > 40) clearInterval(ht); }, 250); }
+  /* Phones/tablets/computers (2026-12-21): a Download icon right on each On Demand row, since the info panel's button is
+     out of reach on phones (tapping a row plays it). TVs keep the info-panel button and the D key. */
+  var lastItems = null, obs = null;
+  function rowLab(u) { return busy[u] ? "&#8595; " + Math.round((prog[u] || 0) * 100) + "%" : has(u) ? "&#10003;" : "&#8595;"; }
+  function rowBtns() {
+    try {
+      if (D.documentElement.classList.contains("tv")) return;
+      var box = D.getElementById("odlist"); if (!box) return;
+      if (!obs && W.MutationObserver) { obs = new MutationObserver(function () { setTimeout(rowBtns, 0); }); obs.observe(box, { childList: true }); }
+      if (!lastItems) return;
+      var byLab = {};
+      for (var k = 0; k < lastItems.length; k++) { var it = lastItems[k]; if (it && typeof it.vi === "number" && it.label) byLab[it.label] = it.vi; }
+      var rows = box.querySelectorAll(".od-item");
+      for (var j = 0; j < rows.length; j++) {
+        var el = rows[j]; if (el.querySelector(".cx-dlrow")) continue;
+        var t = el.querySelector(".t"), tx = t ? t.textContent : "";
+        var n = +el.getAttribute("data-n"), cand = lastItems[n], vi = cand && typeof cand.vi === "number" && cand.label === tx ? cand.vi : byLab[tx];
+        if (typeof vi !== "number") continue;
+        var r = row(vi); if (!r || !canDL(r[0])) continue;
+        var s2 = D.createElement("span");
+        s2.className = "cx-dlrow" + (has(r[0]) ? " on" : ""); s2.setAttribute("role", "button"); s2.setAttribute("data-dl", String(vi));
+        s2.setAttribute("aria-label", has(r[0]) ? "Downloaded" : "Download for offline"); s2.title = s2.getAttribute("aria-label");
+        s2.innerHTML = rowLab(r[0]);
+        el.appendChild(s2);
+      }
+    } catch (e) {}
+  }
+  (function css() {
+    var st = D.createElement("style");
+    st.textContent = ".cx-dlrow{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;height:2.2em;margin:-.4em -.5em -.4em .2em;padding:0 .5em;border-radius:999px;background:rgba(255,255,255,.1);color:var(--tx,#fff);font-weight:700;font-size:.9rem;cursor:pointer}" +
+      ".cx-dlrow:active{background:rgba(255,255,255,.25)}.cx-dlrow.on{color:#3ddc84}html.tv .cx-dlrow{display:none}";
+    (D.head || D.documentElement).appendChild(st);
+  })();
   function refresh() {
-    try { var bs = D.querySelectorAll("[data-dl]"); for (var k = 0; k < bs.length; k++) { var i = +bs[k].getAttribute("data-dl"), r = row(i); if (!r) continue; var u = r[0]; bs[k].innerHTML = busy[u] ? "&#8595; Downloading " + Math.round((prog[u] || 0) * 100) + "%" : has(u) ? "&#10003; Downloaded" : "&#8595; Download"; } } catch (e) {}
+    try { var bs = D.querySelectorAll("[data-dl]"); for (var k = 0; k < bs.length; k++) { var i = +bs[k].getAttribute("data-dl"), r = row(i); if (!r) continue; var u = r[0]; if (bs[k].className.indexOf("cx-dlrow") >= 0) { bs[k].innerHTML = rowLab(u); bs[k].className = "cx-dlrow" + (has(u) ? " on" : ""); continue; } bs[k].innerHTML = busy[u] ? "&#8595; Downloading " + Math.round((prog[u] || 0) * 100) + "%" : has(u) ? "&#10003; Downloaded" : "&#8595; Download"; } } catch (e) {}
   }
   D.addEventListener("click", function (ev) {
     var t = ev.target && ev.target.closest ? ev.target.closest("[data-dl],[data-dlplay],[data-dldel]") : null;
