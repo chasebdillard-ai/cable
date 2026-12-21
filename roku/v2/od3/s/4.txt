@@ -1150,7 +1150,6 @@ ernest saves christmas 1988	66344
 mannequin 1987	66345
 cant buy me love 1987	66346
 ghost dad 1990	66347
-beetlejuice 1988	66348
 crocodile dundee 1986	66349
 bull durham 1988	66350
 honey i shrunk the kids 1989	66351
@@ -3998,3 +3997,4 @@ nascar on cbs 1999 kmart 400	69192
 battlebots s4 e2	69196
 1986 world series game 6 boston red sox at new york mets	69197
 1990 budweiser 500 raw satellite feed	69198
+1986 indianapolis 500 abc full race	69199

@@ -1,4 +1,3 @@
-1986 indianapolis 500 abc full race	69199
 baseball a film by ken burns eighth inning	69200
 1976 nba finals game 5 celtics vs suns	69201
 battlebots s4 e3	69202
@@ -3998,3 +3997,4 @@ double dare the dream warriors vs the supersonic brainstorms	73196
 the angry beavers s2 e15 lumberjacks delight	73197
 nickelodeon guts s2 e14 brandon jaime meri	73198
 spongebob squarepants	73199
+the fairly oddparents s5 e1 you doo just desserts	73200
