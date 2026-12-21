@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will Cable work on this TV? - Cable</title><meta name="robots" content="noindex">
+<meta name="description" content="Open this page on any TV, stick or browser to see if Cable will run on it.">
+<style>
+body{margin:0;background:#0b0e17;color:#eef;font:16px/1.45 Helvetica,Arial,sans-serif}
+.w{max-width:980px;margin:0 auto;padding:22px}
+h1{font-size:28px;margin:6px 0 4px}h2{font-size:19px;margin:22px 0 8px;color:#9aa3ff}
+.sub{color:#aab}
+#verdict{margin:16px 0;padding:16px 18px;border-radius:14px;font-size:20px;font-weight:bold;background:#1b2140;border:2px solid #444}
+#verdict.ok{border-color:#3ecf6e;background:#10301c}#verdict.warn{border-color:#f0c040;background:#33290c}#verdict.bad{border-color:#ff5a5a;background:#3a1212}
+#verdict small{display:block;font-size:15px;font-weight:normal;margin-top:6px;color:#dde}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 9px;border-bottom:1px solid #263055;vertical-align:top}
+td.r{width:92px;font-weight:bold;white-space:nowrap}
+.ok td.r{color:#3ecf6e}.warn td.r{color:#f0c040}.bad td.r{color:#ff6b6b}.info td.r{color:#9aa3ff}
+.btn{display:inline-block;margin:6px 8px 6px 0;padding:11px 18px;border-radius:999px;background:#5b5bf0;color:#fff;font-weight:bold;border:0;font-size:16px;text-decoration:none;cursor:pointer}
+.btn:focus,.btn:hover{outline:3px solid #ffd54a;outline-offset:2px}
+textarea{width:100%;height:130px;background:#11152a;color:#cfd;border:1px solid #334;border-radius:8px;font:12px monospace;box-sizing:border-box}
+#sent{color:#3ecf6e;font-weight:bold}
+</style></head><body><div class="w">
+<h1>Will Cable work on this TV?</h1>
+<div class="sub">This page tests this exact browser: what it supports, which video formats it plays, and whether Cable runs fully, with fallbacks, or not at all. Nothing is sent unless you press Send report.</div>
+<div id="verdict">Checking&hellip;</div>
+<a class="btn" id="go" href="./?tv=1">Open Cable</a>
+<button class="btn" id="send" type="button">Send report to Cable</button>
+<button class="btn" id="copy" type="button">Show report text</button> <span id="sent"></span>
+<h2>Results</h2>
+<table id="t"></table>
+<h2>Recent Cable errors on this device</h2>
+<table id="errs"></table>
+<textarea id="txt" hidden readonly></textarea>
+</div>
+<script>
+/* Cable compatibility check (2026-12-21, Chase). Plain ES5 - it has to run on the oldest TVs too. */
+(function(W,D){
+  var rows=[],fatal=[],warn=[],nav=navigator,ua=nav.userAgent||"";
+  function add(name,res,detail){rows.push([name,res,detail||""]);if(res==="Missing"&&fatal.length<9&&add.fatalNow)fatal.push(name);if(res==="Fallback"||res==="Limited")warn.push(name);}
+  function need(name,ok,detail){add.fatalNow=true;add(name,ok?"OK":"Missing",detail);add.fatalNow=false;}
+  function soft(name,ok,detail,lvl){add(name,ok?"OK":(lvl||"Fallback"),detail);}
+  function info(name,v){add(name,"Info",v);}
+  function sup(p,v){try{return!!(W.CSS&&CSS.supports&&CSS.supports(p,v));}catch(e){return false;}}
+  function es(code){try{return!!(new Function(code))();}catch(e){return false;}}
+  /* device */
+  var kind=/Tizen/.test(ua)?"Samsung TV (Tizen)":/Web0S|webOS/.test(ua)?"LG TV (webOS)":/AFT/.test(ua)?"Amazon Fire TV":/CrKey|GoogleTV|Android TV|BRAVIA/.test(ua)?"Google / Android TV":/Roku/.test(ua)?"Roku":/iPhone|iPad/.test(ua)?"iPhone / iPad":/Android/.test(ua)?"Android":/Macintosh/.test(ua)?"Mac":/Windows/.test(ua)?"Windows PC":/Linux/.test(ua)?"Linux":"Unknown";
+  var eng=(ua.match(/Chrome\/(\d+)/)||[])[1],saf=(ua.match(/Version\/(\d+)[\d.]* Safari/)||[])[1];
+  info("Device",kind);
+  info("Browser engine",eng?"Chromium "+eng:saf?"Safari "+saf:"other");
+  info("Screen",(screen.width||"?")+" x "+(screen.height||"?")+" at "+(W.devicePixelRatio||1)+"x, window "+W.innerWidth+" x "+W.innerHeight);
+  info("Processor / memory",(nav.hardwareConcurrency||"?")+" cores, "+(nav.deviceMemory?nav.deviceMemory+" GB":"memory not reported"));
+  try{var c=nav.connection;if(c)info("Connection",(c.effectiveType||"?")+(c.downlink?", about "+c.downlink+" Mbps":""));}catch(e){}
+  /* must-haves */
+  need("JavaScript (ES5)",es("return [1,2].map(function(x){return x*2}).length===2&&!!JSON&&!!Object.keys"));
+  need("Promises",typeof W.Promise==="function");
+  need("Fetch",typeof W.fetch==="function","loads the lineup and guide");
+  var st=false;try{localStorage.setItem("cxk","1");localStorage.removeItem("cxk");st=true;}catch(e){}
+  need("Local storage",st,"remembers your channel, favorites and profiles");
+  var v=D.createElement("video"),native=!!(v.canPlayType&&v.canPlayType("application/vnd.apple.mpegurl"));
+  var MS=W.MediaSource||W.WebKitMediaSource,mse=!!(MS&&MS.isTypeSupported&&MS.isTypeSupported('video/mp4; codecs="avc1.42E01E,mp4a.40.2"'));
+  need("Live TV streaming (HLS)",native||mse,native&&mse?"built-in HLS and Media Source":native?"built-in HLS":mse?"Media Source (hls.js)":"no HLS and no Media Source");
+  /* video formats */
+  function cp(t){try{return v.canPlayType(t)||"";}catch(e){return"";}}
+  need("H.264 video (MP4)",!!cp('video/mp4; codecs="avc1.42E01E"')||mse,"most channels and On Demand");
+  soft("AAC audio",!!cp('audio/mp4; codecs="mp4a.40.2"')||mse,"");
+  var hevc=!!cp('video/mp4; codecs="hvc1.1.6.L93.B0"')||!!(MS&&MS.isTypeSupported&&MS.isTypeSupported('video/mp4; codecs="hvc1.1.6.L93.B0"'));
+  soft("HEVC / H.265",hevc,"a few channels use it; the rest play without it","Limited");
+  soft("WebM / VP9",!!cp('video/webm; codecs="vp9"'),"used by some YouTube channels","Limited");
+  /* layout features (compat.css fills these in) */
+  soft("CSS flexbox gap",(function(){try{var f=D.createElement("div");f.style.cssText="display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden";f.appendChild(D.createElement("div"));f.appendChild(D.createElement("div"));D.body.appendChild(f);var ok=f.scrollHeight===1;D.body.removeChild(f);return ok;}catch(e){return false;}})(),"Cable switches to a fallback layout");
+  soft("CSS grid",sup("display","grid"),"Cable switches to a fallback layout");
+  soft("CSS inset",sup("inset","0"),"Cable switches to a fallback layout");
+  soft("CSS aspect-ratio",sup("aspect-ratio","1/1"),"Cable sizes tiles with a script instead");
+  soft("Blur effects",sup("backdrop-filter","blur(2px)")||sup("-webkit-backdrop-filter","blur(2px)"),"menus use solid backgrounds instead","Limited");
+  /* extras */
+  soft("Offline cache (service worker)","serviceWorker" in nav,"opens faster and keeps the Guide when Wi-Fi drops","Limited");
+  soft("Captions",!!(v.textTracks!==undefined),"");
+  soft("Saved recordings (IndexedDB)",!!W.indexedDB,"Cable Perks DVR","Limited");
+  soft("Modern JavaScript (ES2015)",es("let a=()=>1;class B{};return a()===1"),"not needed: Cable is written in ES5","Limited");
+  /* verdict */
+  var vd=D.getElementById("verdict");
+  if(fatal.length){vd.className="bad";vd.innerHTML="Cable won't run in this browser.<small>Missing: "+fatal.join(", ")+". Try the TV's app store browser, a Fire TV / Google TV stick, or the Roku app.</small>";}
+  else if(warn.length){vd.className="warn";vd.innerHTML="Cable works here, with a few fallbacks.<small>"+warn.join(", ")+" "+(warn.length===1?"is":"are")+" handled automatically. Everything important plays.</small>";}
+  else{vd.className="ok";vd.innerHTML="Cable runs fully on this device.<small>Every check passed.</small>";}
+  var t=D.getElementById("t"),h="";
+  for(var i=0;i<rows.length;i++){var r=rows[i],cls=r[1]==="OK"?"ok":r[1]==="Info"?"info":r[1]==="Missing"?"bad":"warn";
+    h+='<tr class="'+cls+'"><td>'+r[0]+'</td><td class="r">'+(r[1]==="Info"?"":r[1])+'</td><td>'+String(r[2]).replace(/</g,"&lt;")+'</td></tr>';}
+  t.innerHTML=h;
+  var log=[];try{log=JSON.parse(localStorage.getItem("cable_crash")||"[]");}catch(e){}
+  var eh="";for(var j=0;j<log.length&&j<10;j++){var e=log[j];eh+='<tr class="warn"><td class="r">'+new Date(e.t).toLocaleString()+'</td><td>'+String(e.m).replace(/</g,"&lt;")+(e.at?' <span class="sub">('+e.at+')</span>':"")+'</td></tr>';}
+  D.getElementById("errs").innerHTML=eh||'<tr class="ok"><td>No Cable errors recorded on this device.</td></tr>';
+  function report(){var s="Cable compatibility report "+new Date().toISOString()+"\nVerdict: "+vd.textContent+"\n";for(var i=0;i<rows.length;i++)s+=rows[i][0]+": "+rows[i][1]+(rows[i][2]?" - "+rows[i][2]:"")+"\n";s+="Recent errors: "+log.length+(log[0]?" (latest: "+log[0].m+")":"")+"\nUA: "+ua;return s;}
+  D.getElementById("copy").onclick=function(){var x=D.getElementById("txt");x.hidden=false;x.value=report();try{x.focus();x.select();}catch(e){}};
+  D.getElementById("send").onclick=function(){var b=this;b.disabled=true;try{var x=new XMLHttpRequest();x.open("POST","https://ntfy.sh/cable-crash-7q4xk2m9vd",true);try{x.setRequestHeader("Title","Cable compatibility report - "+kind);x.setRequestHeader("Tags","tv");}catch(e){}
+    x.onload=function(){D.getElementById("sent").textContent="Sent. Thank you!";};x.onerror=function(){D.getElementById("sent").textContent="Couldn't send - use Show report text instead.";b.disabled=false;};x.send(report());}catch(e){b.disabled=false;}};
+  try{D.getElementById("go").focus();}catch(e){}
+})(window,document);
+</script>
+</body></html>
