@@ -17,7 +17,7 @@
   if (!CX || !PF || W.CABLE_KIDS) return;
   var IN = ["Kids", "Children", "Cartoons", "Cartoon"], FAM_NO = ["Reality", "Comedy", "Drama", "Talk Show", "Talk"];
   var BAD = ["Horror", "True Crime", "Crime", "MMA", "Combat", "Wrestling", "Boxing", "PPV", "Cult", "Adult"];
-  var VBAD = ["Horror", "Crime", "True Crime", "Thriller", "War", "MMA", "Combat", "Wrestling"], VIN = ["Kids", "Family", "Animation"];
+  var VBAD = ["Horror", "Crime", "True Crime", "Thriller", "War", "MMA", "Combat", "Wrestling", "Adult"], VIN = ["Kids", "Family", "Animation"];
   var okCh = {}, setUntil = 0, chMemo = {}, vMemo = {}, kidSrc = null;
 
   function kids() { return PF.isKids(); }

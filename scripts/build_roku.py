@@ -311,6 +311,8 @@ class Gen(V3):
         self.now = int(now)
         self.days = days
         self.live = load("live.json")
+        # adults-only channels (live.json "adult": 1) stay off Roku, which has no 18+ gate
+        self.live["ch"] = [c for c in self.live["ch"] if not c.get("adult")]
         self.cat = load("catalog.json")
         self.perks = load("perks.json", {}) or {}
         dead = load("dead.json", {}) or {}
@@ -694,8 +696,8 @@ class Gen(V3):
                 kind = "hls" if re.search(r"\.m3u8(\?|$)", vid, re.I) else "mp4"
             else:
                 continue  # no YouTube in On Demand (Chase, 2026-12-18)
-            if re.search(r"youtube|youtu\.be", vid, re.I):
-                continue
+            if re.search(r"youtube|youtu\.be", vid, re.I) or vid.endswith("#ad"):
+                continue  # "#ad" = Cable After Dark, live-only and 18+ gated, never On Demand
             by.setdefault(v[4], []).append((i, v, kind))
         index, used, written = [], set(), set()
         for sh in sorted(by, key=lambda s: shows[s]["n"].lower()):

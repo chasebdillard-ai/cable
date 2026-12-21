@@ -267,7 +267,7 @@ class V3:
 
         def nood(i):  # no YouTube in On Demand (Chase, 2026-12-18); live channels still play their seq
             vid = g[i][0] or ""
-            return bad(i) or not vid.startswith("http") or bool(re.search(r"youtube|youtu\.be", vid, re.I))
+            return bad(i) or not vid.startswith("http") or vid.endswith("#ad") or bool(re.search(r"youtube|youtu\.be", vid, re.I))
         # ---- indexes (app.js CABLE_IDX), dead titles hidden like heal.js
         byShow, byPerson, byGenre, byDec, byType, bySrc = {}, {}, {}, {}, {}, {}
         for i, v in enumerate(g):
