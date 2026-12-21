@@ -162,7 +162,7 @@
   var BURL = SB + "/realtime/v1/api/broadcast", lastTrack = 0, lastKey = null, lastHB = 0, failN = 0, nextTry = 0;
   function post(ev, p) {
     if (Date.now() < nextTry) return;
-    try { fetch(BURL, { method: "POST", keepalive: true, headers: { apikey: SBK, "Content-Type": "application/json" },
+    try { fetch(BURL, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
       body: JSON.stringify({ messages: [{ topic: "cable-viewers", event: ev, payload: p, private: false }] }) })
       .then(function (r) { if (r.ok) failN = 0; else if (++failN >= 3) { failN = 0; nextTry = Date.now() + 300000; } })
       .catch(function () { if (++failN >= 3) { failN = 0; nextTry = Date.now() + 300000; } }); } catch (e) {}
@@ -190,7 +190,7 @@
      anyone, so cost grows linearly with screens. Full-screen players ask for just their own channel (f=false).
      The last full counts are cached in localStorage (30 min) so the guide has numbers the instant it opens.
      Until the backend has answered (or after 3 min without an answer) counts are hidden, never guessed. ---------- */
-  var RPC = SB + "/rest/v1/rpc/cable_hb", HBMS = 45000, CKEY = "cable_vw";
+  var RPC = "https://cable-counts.cable-tv.workers.dev/", HBMS = 150000, CKEY = "cable_vw";
   var TAB = (function () { try { var k = sessionStorage.getItem("cable_vtab"); if (!k) { k = Math.random().toString(36).slice(2, 8); sessionStorage.setItem("cable_vtab", k); } return k; } catch (e) { return id.slice(1, 7); } })();
   var SCR = (DV + "." + TAB).replace(/[^A-Za-z0-9._-]/g, "").slice(0, 64);
   var raw = {}, AT = 0, okAt = 0, LIVE = false, reg = "", prevReg = "", moveSrv = 0, lastHb = 0, lastFull = 0, inflight = false, cFail = 0, cNext = 0;
@@ -209,12 +209,12 @@
     lastHb = now; if (!leave) inflight = true;
     var body = JSON.stringify({ d: SCR, c: c, f: full });
     if (leave) { prevReg = reg; reg = ""; moveSrv = 0; }
-    try { var pr = fetch(RPC, { method: "POST", keepalive: !!leave, cache: "no-store", headers: { apikey: SBK, "Content-Type": "application/json" }, body: body }); } catch (e) { inflight = false; return; }
+    try { var pr = fetch(RPC, { method: "POST", keepalive: !!leave, cache: "no-store", headers: { "Content-Type": "text/plain" }, body: body }); } catch (e) { inflight = false; return; }
     if (leave) { pr.catch(function () {}); return; }
     pr.then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
       inflight = false; if (!j || typeof j.n !== "object" || !j.n) throw 0;
       var t = Date.now(); cFail = 0; cNext = 0; okAt = t; LIVE = true;
-      if (c !== reg) { prevReg = t - lastOk < 85000 ? reg : ""; reg = c; moveSrv = +j.now || 0; }
+      if (c !== reg) { prevReg = t - lastOk < 320000 ? reg : ""; reg = c; moveSrv = +j.now || 0; }
       lastOk = t;
       if (full) { raw = j.n; lastFull = t; } else for (var k in j.n) raw[k] = j.n[k];
       AT = +j.at || 0; N = adjust();
@@ -231,7 +231,7 @@
   function vtick() {
     if (document.hidden) return;
     var now = Date.now();
-    if (LIVE && now - okAt > 180000) { LIVE = false; try { paint(); } catch (e) {} } // stale: hide rather than mislead
+    if (LIVE && now - okAt > 420000) { LIVE = false; try { paint(); } catch (e) {} } // stale: hide rather than mislead
     var md = mode(), opened = md !== lastMode && (md === "guide" || md === "home"); lastMode = md;
     if (opened && now - lastFull > 10000) lastHb = 0; // guide / Home just opened: fresh numbers now (cached ones show meanwhile)
     if (now - lastHb >= HBMS || want() !== reg && now - lastHb > 1500) hb();

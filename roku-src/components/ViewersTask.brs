@@ -25,7 +25,7 @@ sub vwLoop()
         now = clock.TotalSeconds()
         c = m.top.ch
         if c = invalid then c = ""
-        due = now - last >= 45 or (c <> m.reg and now - last >= 2)
+        due = now - last >= 150 or (c <> m.reg and now - last >= 2)
         if due and now >= backoff
             last = now
             if vwSend(c, now)
@@ -34,7 +34,7 @@ sub vwLoop()
                 backoff = now + 30
             end if
         end if
-        if m.top.ok and now - m.okAt > 180
+        if m.top.ok and now - m.okAt > 420
             m.top.ok = false
             m.top.rev = m.top.rev + 1
         end if
@@ -45,10 +45,9 @@ function vwSend(c as String, now as Integer) as Boolean
     port = CreateObject("roMessagePort")
     ut = CreateObject("roUrlTransfer")
     ut.SetMessagePort(port)
-    ut.SetUrl("https://cubbuiahnhgfpdeubldu.supabase.co/rest/v1/rpc/cable_hb")
+    ut.SetUrl("https://cable-counts.cable-tv.workers.dev/")
     ut.SetCertificatesFile("common:/certs/ca-bundle.crt")
     ut.InitClientCertificates()
-    ut.AddHeader("apikey", "sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi")
     ut.AddHeader("Content-Type", "application/json")
     if not ut.AsyncPostFromString(FormatJson({d: m.scr, c: c, f: true})) then return false
     msg = wait(15000, port)
@@ -60,7 +59,7 @@ function vwSend(c as String, now as Integer) as Boolean
     j = ParseJson(msg.GetString())
     if j = invalid or type(j.n) <> "roAssociativeArray" then return false
     if c <> m.reg
-        if now - m.okAt < 85 then m.prevReg = m.reg else m.prevReg = ""
+        if now - m.okAt < 320 then m.prevReg = m.reg else m.prevReg = ""
         m.reg = c
         m.moveSrv = vwNum(j.now)
     end if
