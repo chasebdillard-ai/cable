@@ -226,6 +226,9 @@ end sub
 
 ' the brand logo for the current theme (Settings > Logo can override it)
 function logoUri() as String
+    ' 2026-12-21: Christmas logo through Christmas night 11:59 PM ET (until 2026-12-26 00:00 ET = 1798261200 UTC seconds)
+    dt = CreateObject("roDateTime")
+    if dt.AsSeconds() < 1798261200 then return "pkg:/images/logo/cable-logo-xmas.png"
     lg = "auto"
     if m.devset <> invalid and m.devset.logo <> invalid then lg = m.devset.logo
     if lg = "auto" then lg = m.T.logo
