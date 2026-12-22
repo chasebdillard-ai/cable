@@ -5,6 +5,7 @@
 <component name="ViewersTask" extends="Task">
   <interface>
     <field id="ch" type="string" />
+    <field id="od" type="assocarray" />
     <field id="counts" type="assocarray" />
     <field id="ok" type="boolean" />
     <field id="rev" type="integer" alwaysNotify="true" />

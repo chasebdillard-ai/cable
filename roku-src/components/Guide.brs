@@ -587,6 +587,11 @@ end sub
 sub vwSyncRun()
     c = ""
     if m.vmode = "live" and m.playCh <> invalid then c = m.playCh.id
+    ' On Demand playing: "od:<key>" plus what it is (ViewersTask sends c:"od" with these fields)
+    if m.vmode = "vod" and m.vodItem <> invalid and m.vodItem.odk <> invalid
+        c = m.vodItem.odk
+        if m.vwT <> invalid and m.vwT.ch <> c then m.vwT.od = m.vodItem.od
+    end if
     if m.vwT <> invalid and m.vwT.ch <> c then m.vwT.ch = c
 end sub
 

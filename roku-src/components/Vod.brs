@@ -39,6 +39,16 @@ sub vodStart(o as Object)
         return
     end if
     m.vodItem = {t: t, ci: o.i, src: o.id, kind: kind, so: 0, dur: o.d, sub: vodSubOf(o), art: o.art, ctx: pd.ctx}
+    ' 2026-12-22 On Demand ratings (ViewersTask reports c:"od"): series (the title itself for a movie), title, season/episode, type
+    sn = showName(o.sh)
+    if o.ty = "M" or sn = ""
+        if o.ty = "M" then oy = "movie" else oy = "other"
+        m.vodItem.od = {s: o.t, t: o.t, se: 0, ep: 0, y: oy}
+    else
+        m.vodItem.od = {s: sn, t: o.t, se: o.s, ep: o.e, y: "episode"}
+    end if
+    if Right(cbStr(o.id), 3) = "#ad" then m.vodItem.od = {s: "After Dark", t: "After Dark", se: 0, ep: 0, y: "other", a: 1}
+    m.vodItem.odk = "od:" + o.i.toStr()
     ' 4.0: this profile's watch history feeds Because you watched / top-genre rows
     hk = ""
     hr = -1
@@ -75,6 +85,8 @@ sub vodPlayRaw(it as Object, rpos as Double)
         return
     end if
     m.vodItem = it
+    if it.od = invalid then it.od = {s: cbStr(it.t), t: cbStr(it.t), se: 0, ep: 0, y: "dvr"}
+    if it.odk = invalid then it.odk = "od:raw:" + Left(cbStr(it.src), 60)
     vodGo(rpos)
 end sub
 

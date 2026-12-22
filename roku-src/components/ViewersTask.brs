@@ -14,6 +14,7 @@ sub vwLoop()
     ba.FromAsciiString("cable-vw:" + di.GetChannelClientId())
     m.scr = "roku" + Left(LCase(d.Process(ba)), 16)
     m.reg = ""
+    m.sentC = ""
     m.prevReg = ""
     m.moveSrv = 0#
     m.okAt = -1000
@@ -25,7 +26,7 @@ sub vwLoop()
         now = clock.TotalSeconds()
         c = m.top.ch
         if c = invalid then c = ""
-        due = now - last >= 150 or (c <> m.reg and now - last >= 2)
+        due = now - last >= 150 or (c <> m.sentC and now - last >= 2)
         if due and now >= backoff
             last = now
             if vwSend(c, now)
@@ -49,7 +50,20 @@ function vwSend(c as String, now as Integer) as Boolean
     ut.SetCertificatesFile("common:/certs/ca-bundle.crt")
     ut.InitClientCertificates()
     ut.AddHeader("Content-Type", "application/json")
-    if not ut.AsyncPostFromString(FormatJson({d: m.scr, c: c, f: true})) then return false
+    ' 2026-12-22: c = "od:<key>" while On Demand plays -> {c:"od", s, t, se, ep, y[, a]} (same 150 s heartbeat)
+    sc = c
+    body = {d: m.scr, c: c, f: true}
+    if Left(c, 3) = "od:"
+        sc = ""
+        body.c = "od"
+        o = m.top.od
+        if o <> invalid
+            for each k in ["s", "t", "se", "ep", "y", "a"]
+                if o.DoesExist(k) and o[k] <> invalid then body[k] = o[k]
+            end for
+        end if
+    end if
+    if not ut.AsyncPostFromString(FormatJson(body)) then return false
     msg = wait(15000, port)
     if type(msg) <> "roUrlEvent"
         ut.AsyncCancel()
@@ -58,9 +72,10 @@ function vwSend(c as String, now as Integer) as Boolean
     if msg.GetResponseCode() <> 200 then return false
     j = ParseJson(msg.GetString())
     if j = invalid or type(j.n) <> "roAssociativeArray" then return false
-    if c <> m.reg
+    m.sentC = c
+    if sc <> m.reg
         if now - m.okAt < 320 then m.prevReg = m.reg else m.prevReg = ""
-        m.reg = c
+        m.reg = sc
         m.moveSrv = vwNum(j.now)
     end if
     m.okAt = now
