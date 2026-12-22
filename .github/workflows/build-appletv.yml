@@ -14,7 +14,7 @@ permissions:
 jobs:
   build-tvos:
     name: Build CableTV.ipa (tvOS)
-    runs-on: macos-15
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
