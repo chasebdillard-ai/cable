@@ -12150,6 +12150,85 @@
      "minutes": 59
     }
    ]
+  },
+  {
+   "name": "WWE Cruiserweight Classic",
+   "year": 2016,
+   "network": "WWE",
+   "genre": "Wrestling",
+   "summary": "32 of the world's best cruiserweights in a single-elimination tournament, from WWE in 2016.",
+   "episodes": [
+    {
+     "s": 1,
+     "e": 1,
+     "title": "Week 1",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E01_Week%201.mp4",
+     "minutes": 52.6
+    },
+    {
+     "s": 1,
+     "e": 2,
+     "title": "Week 2",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E02_Week%202.mp4",
+     "minutes": 56.7
+    },
+    {
+     "s": 1,
+     "e": 3,
+     "title": "Week 3",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E03_Week%203.mp4",
+     "minutes": 56.7
+    },
+    {
+     "s": 1,
+     "e": 4,
+     "title": "Week 4",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E04_Week%204.mp4",
+     "minutes": 59.5
+    },
+    {
+     "s": 1,
+     "e": 5,
+     "title": "Week 5",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E05_Week%205.mp4",
+     "minutes": 47.2
+    },
+    {
+     "s": 1,
+     "e": 6,
+     "title": "Week 6",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E06_Week%206.mp4",
+     "minutes": 57.5
+    },
+    {
+     "s": 1,
+     "e": 7,
+     "title": "Week 7",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E07_Week%207.mp4",
+     "minutes": 59.4
+    },
+    {
+     "s": 1,
+     "e": 8,
+     "title": "Week 8",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E08_Week%208.mp4",
+     "minutes": 53.4
+    },
+    {
+     "s": 1,
+     "e": 9,
+     "title": "Week 9",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E09_Week%209.mp4",
+     "minutes": 55.6
+    },
+    {
+     "s": 1,
+     "e": 10,
+     "title": "Week 10: Finals",
+     "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E10_Week%2010_%20Finals.mp4",
+     "minutes": 112.6
+    }
+   ]
   }
  ],
  "air": [
@@ -12173,6 +12252,116 @@
    "date": "2026-12-24",
    "time": "20:00",
    "minutes": 80.9,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 1",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E01_Week%201.mp4",
+   "date": "2026-12-22",
+   "time": "22:05",
+   "minutes": 52.6,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 2",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E02_Week%202.mp4",
+   "date": "2026-12-29",
+   "time": "22:05",
+   "minutes": 56.7,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 3",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E03_Week%203.mp4",
+   "date": "2027-01-05",
+   "time": "22:05",
+   "minutes": 56.7,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 4",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E04_Week%204.mp4",
+   "date": "2027-01-12",
+   "time": "22:05",
+   "minutes": 59.5,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 5",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E05_Week%205.mp4",
+   "date": "2027-01-19",
+   "time": "22:05",
+   "minutes": 47.2,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 6",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E06_Week%206.mp4",
+   "date": "2027-01-26",
+   "time": "22:05",
+   "minutes": 57.5,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 7",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E07_Week%207.mp4",
+   "date": "2027-02-02",
+   "time": "22:05",
+   "minutes": 59.4,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 8",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E08_Week%208.mp4",
+   "date": "2027-02-09",
+   "time": "22:05",
+   "minutes": 53.4,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 9",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E09_Week%209.mp4",
+   "date": "2027-02-16",
+   "time": "22:05",
+   "minutes": 55.6,
+   "ondemand": false
+  },
+  {
+   "channel": "wrestlingnet",
+   "title": "WWE Cruiserweight Classic",
+   "episode": "Week 10: Finals",
+   "network": "WWE",
+   "link": "https://archive.org/download/wwe-cruiserweight-classic-wwearchivist/Cruiserweight%20Classic_S01E10_Week%2010_%20Finals.mp4",
+   "date": "2027-02-23",
+   "time": "22:05",
+   "minutes": 112.6,
    "ondemand": false
   }
  ],
