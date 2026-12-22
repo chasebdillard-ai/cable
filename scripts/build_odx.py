@@ -398,7 +398,8 @@ def build_odx(c) -> dict:
     other = [[i, [CI[x] for x in raw_g(t[10], t[3]) if x in CI][:4]] for i, t in enumerate(v)
              if ok_item(t) and i not in inser and i not in inmv]
     out = {"ver": 1, "built": c.get("built", ""), "n": len(v), "genres": CANON, "series": series, "movies": movies,
-           "other": other, "people": ppl}
+           "other": other, "people": ppl,
+           "src": [x[1] if len(x) > 1 else "" for x in src]}
     return {OUT: json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8")}
 
 
