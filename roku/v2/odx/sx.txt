@@ -15046,12 +15046,15 @@ luck	m	1458	1	Luck	2022
 the gorge	m	1459	0	The Gorge	2025
 the family plan	m	1460	0	The Family Plan	2023
 home alone the anime	m	1461	1	Home Alone: The Anime	2026
+american nightmare becoming cody rhodes	m	1462	0	American Nightmare: Becoming Cody Rhodes	2023
+woooooo becoming ric flair	m	1463	0	Woooooo! Becoming Ric Flair	2022
+bray wyatt becoming immortal	m	1464	0	Bray Wyatt: Becoming Immortal	2024
 action	g	0	0	Action	639
 adventure	g	1	0	Adventure	362
 animation	g	2	1	Animation	290
 comedy	g	3	0	Comedy	1010
 crime	g	4	0	Crime	280
-documentary	g	5	0	Documentary	76
+documentary	g	5	0	Documentary	79
 drama	g	6	0	Drama	701
 family	g	7	1	Family	288
 fantasy	g	8	0	Fantasy	294
