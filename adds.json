@@ -19454,6 +19454,106 @@
      "minutes": 22
     }
    ]
+  },
+  {
+   "name": "That '80s Show",
+   "year": 2002,
+   "network": "FOX",
+   "genre": "Comedy",
+   "summary": "Fox's 1984-set sitcom from the That '70s Show team, following Corey Howard and friends in San Diego. All 13 episodes.",
+   "episodes": [
+    {
+     "s": 1,
+     "e": 1,
+     "title": "Pilot",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E01%20%28Pilot%29.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 2,
+     "title": "Valentine's Day",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E02%20%28Valentine%27s%20Day%29.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 3,
+     "title": "Tuesday Comes Over",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E03%20%28Tuesday%20Comes%20Over%29.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 4,
+     "title": "Corey's Remix",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E04%20%28Corey%27s%20Remix%29.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 5,
+     "title": "My Dear Friend",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E05%20%28My%20Dear%20Friend%29.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 6,
+     "title": "Spring Break '84",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E06%20%28Spring%20Break%20%2784%29.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 7,
+     "title": "Katie's Birthday",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E07%20%28Katie%27s%20Birthday%29.mp4",
+     "minutes": 26
+    },
+    {
+     "s": 1,
+     "e": 8,
+     "title": "After the Kiss",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E08%20%28After%20the%20Kiss%29.mp4",
+     "minutes": 21
+    },
+    {
+     "s": 1,
+     "e": 9,
+     "title": "Double Date",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E09%20%28Double%20Date%29.mp4",
+     "minutes": 19
+    },
+    {
+     "s": 1,
+     "e": 10,
+     "title": "Punk Club",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E10%20%28Punk%20Club%29.mp4",
+     "minutes": 24
+    },
+    {
+     "s": 1,
+     "e": 11,
+     "title": "Road Trip",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E11%20%28Road%20Trip%29.mp4",
+     "minutes": 21
+    },
+    {
+     "s": 1,
+     "e": 12,
+     "title": "Sophia's Depressed",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E12%20%28Sophia%27s%20Depressed%29.mp4",
+     "minutes": 20
+    },
+    {
+     "s": 1,
+     "e": 13,
+     "title": "Beach Party",
+     "link": "https://archive.org/download/that-80s-show-Lando18/That%2080%27s%20Show%20E13%20%28Beach%20Party%29.mp4",
+     "minutes": 21
+    }
+   ]
   }
  ],
  "air": [
