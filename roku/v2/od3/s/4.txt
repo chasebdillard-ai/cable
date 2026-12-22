@@ -1,35 +1,3 @@
-the hollywood collection shirley temple americas little darling	65341
-the hollywood collection steve mcqueen man on the edge	65342
-the hollywood collection marilyn monroe beyond the legend	65343
-the hollywood collection the story of lassie	65344
-the hollywood collection the worlds of harry connick jr	65345
-the hollywood collection walter matthau diamond in the rough	65346
-the hollywood collection william holden the golden boy	65347
-the hollywood collection yul brynner the man who was king	65348
-biography the hustons hollywoods maverick dynasty	65349
-undertaker the legend behind the iconic character	65350
-e true hollywood story gary busey	65352
-e true hollywood story al adamson	65353
-e true hollywood story batman unmasked	65354
-e true hollywood story chuck barris & the gong show	65355
-e true hollywood story courtney love	65356
-e true hollywood story drew barrymore	65357
-e true hollywood story alfred hitchcock	65358
-e true hollywood story andy kaufman	65359
-e true hollywood story arnold schwarzenegger	65360
-e true hollywood story baywatch	65361
-e true hollywood story bettie page from pin up to sex queen	65362
-e true hollywood story bewitched	65363
-e true hollywood story cheech & chong	65364
-e true hollywood story corey haim & feldman	65365
-e true hollywood story the curse of the little rascals	65366
-e true hollywood story divine	65367
-e true hollywood story the price is right	65368
-e true hollywood story the gong show	65369
-e true hollywood story family feud	65370
-e true hollywood story hollywood squares	65371
-e true hollywood story home improvement	65372
-e true hollywood story jerry lewis	65373
 e true hollywood story john belushi	65374
 e true hollywood story linda lovelace	65375
 e true hollywood story nick nolte	65376
@@ -2096,7 +2064,6 @@ star trek the next generation s1 e6 where no one has gone before	67442
 star trek the next generation s1 e7 lonely among us	67443
 star trek the next generation s1 e8 justice	67444
 star trek the next generation s1 e9 the battle	67445
-star trek the next generation s1 e14 angel one	67450
 star trek the next generation s1 e15 11001001	67451
 star trek the next generation s1 e16 too short a season	67452
 star trek the next generation s1 e17 when the bough breaks	67453
@@ -3998,3 +3965,36 @@ hells kitchen s2 e4 day four	69351
 the simple life s3 e7	69352
 supernanny s2 e2 the webb family	69353
 the mole s2 e1 born leaders	69354
+fear factor s2 e8	69355
+the apprentice s1 e7 dupe lex	69356
+overhaulin s1 e5	69357
+the simple life s3 e8	69358
+hells kitchen s2 e5 day five	69359
+american idol s1 e12 top 8 finalists	69360
+extreme makeover home edition s1 e7 zitek family	69361
+nanny 911 s1 e8 the sterneman family	69362
+fear factor s2 e9	69363
+supernanny s2 e3 the mcmillion family	69364
+the simple life s3 e9	69365
+dirty jobs discovery airing dec 25 2025 9 pm	69366
+murder in small town x e4	69367
+the mole s2 e2 clothesline game high roller game & blueberry game	69368
+hells kitchen s2 e6 day six	69369
+trading spaces town & country	69370
+the simple life s3 e10	69371
+fear factor s2 e10	69372
+american idol s1 e13 top 8 results	69373
+supernanny s2 e4 the larmer family	69374
+the apprentice s1 e8 ice escapades	69375
+the simple life s3 e11	69376
+hells kitchen s2 e7 day seven	69377
+fear factor s2 e11	69378
+nanny 911 s1 e9 the finck family	69379
+the simple life s3 e12	69380
+the mole s2 e3 journal switch neutralizer little jon & little jane & exemption to spare	69381
+extreme makeover home edition s1 e8 hardin family	69382
+supernanny s2 e5 the cooke family	69383
+overhaulin s1 e6	69384
+american idol s1 e14 top 7 finalists	69385
+the simple life s3 e13	69386
+fear factor s2 e13	69387

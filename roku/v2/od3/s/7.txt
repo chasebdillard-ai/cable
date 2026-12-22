@@ -1,36 +1,3 @@
-wild discovery 1999 06 05 wild and weird wild sex	77359
-mythbusters valkyrie boom slap some sense	77360
-wild discovery 1999 06 10 natural born winners	77361
-mythbusters walking straight binary fender bender	77362
-wild discovery 1999 06 20 anaconda giant snake of the amazon	77363
-mythbusters waterslide wipeout left hand turn	77364
-wild discovery 1999 07 13 wildest asia	77365
-mythbusters wheel of mythfortune	77366
-wild discovery 1999 07 28 in broad daylight diurnal predators aka wild pursuit	77367
-mythbusters whirlpool of death snow plow	77368
-wild discovery 1999 07 28 wild pursuit	77369
-mythbusters wrecking ball baloney bird balance	77370
-wild discovery 1999 09 21 australias reef warriors broadcast	77371
-mythbusters e04 helium football	77372
-wild discovery 1999 10 02 swamp hogs	77373
-mythbusters e07 bullets fired up	77374
-wild discovery 1999 10 23 the amazing octopus	77375
-mythbusters e10 exploding pants	77376
-wild discovery 1999 12 11 sea serpents	77377
-mythbusters e11 crimes and myth demeanors	77378
-wild discovery 1999 12 20 the great white in search of giants	77379
-mythbusters e13 killer whirlpool	77380
-wild discovery 2000 01 10 riddle of the rays broadcast	77381
-mythbusters e21 more myths revisited	77382
-wild discovery 2000 02 26 meerkats a kalahari saga	77383
-mythbusters s22 e0 0 feet fall lights on or off	77384
-wild discovery 2000 03 04 frogs the movie	77385
-wild discovery 2000 03 20 sharks of the deep blue	77386
-wild discovery 2000 04 08 why dogs smile primary emotions	77387
-wild discovery 2000 04 09 why dogs smile emotionally speaking	77388
-wild discovery 2000 04 25 the ultimate guide ants	77389
-wild discovery 2000 07 01 midway island of life	77390
-wild discovery 2000 07 21 wild pursuit	77391
 wild discovery 2000 07 22 creatures of the abyss	77392
 wild discovery 2000 08 18 jaws in the mediterranean	77393
 wild discovery 2000 08 23 life upside down	77394
@@ -1470,7 +1437,6 @@ kick buttowski s1 e19	78827
 kid vs kat s1 e10 one big happy family happy campers	78828
 motorcity ep 18	78829
 pair of kings s3 e11 im gonna git you sponge sucka	78830
-phineas and ferb s2 e19 e20 just passing through & candaces big day	78831
 pickle and peanut s1 e10 haunted couch	78832
 randy cunningham 9th grade ninja s1 e23	78833
 star vs the forces of evil s1 e11	78834
@@ -1488,7 +1454,6 @@ kick buttowski s1 e21	78845
 kid vs kat s1 e11 uf float play nice	78846
 motorcity ep 19	78847
 pair of kings s3 e12 bond of brothers	78848
-phineas and ferb s2 e21 e22 lets take a quiz & at the car wash	78849
 pickle and peanut s1 e11 body spray	78850
 randy cunningham 9th grade ninja s1 e29	78851
 star vs the forces of evil s1 e13	78852
@@ -1505,7 +1470,6 @@ kick buttowski s1 e23	78862
 kid vs kat s1 e12 house of scream planters wrap	78863
 motorcity ep 2	78864
 pair of kings s3 e13 king vs wild	78865
-phineas and ferb s2 e23 e24 lizard whisperer & robot rodeo	78866
 pickle and peanut s1 e12 luxury car service	78867
 randy cunningham 9th grade ninja s1 e31	78868
 star vs the forces of evil s1 e15	78869
@@ -1522,7 +1486,6 @@ kick buttowski s1 e25	78879
 kid vs kat s1 e13 curse of tutankittys tomb pet peeved	78880
 motorcity ep 20	78881
 pair of kings s3 e14 inconvenient tooth	78882
-phineas and ferb s2 e25 e26 make play & candace gets busted	78883
 pickle and peanut s1 e13 cookie racket	78884
 randy cunningham 9th grade ninja s1 e37	78885
 star vs the forces of evil s1 e16	78886
@@ -1539,7 +1502,6 @@ kick buttowski s1 e27	78896
 kid vs kat s1 e14 dont give me no static storm drained	78897
 motorcity ep 3	78898
 pair of kings s3 e15 the oogli stick	78899
-phineas and ferb s2 e27 nerds of a feather	78900
 pickle and peanut s1 e14 busted arm	78901
 randy cunningham 9th grade ninja s1 e39	78902
 star vs the forces of evil s1 e17	78903
@@ -1556,7 +1518,6 @@ kick buttowski s1 e29	78913
 kid vs kat s1 e15 fishy frisky business teed off	78914
 motorcity ep 4	78915
 pair of kings s3 e16 thumb & thumber	78916
-phineas and ferb s2 e28 e29 no more bunny business & spa day	78917
 pickle and peanut s1 e15 pigfoot	78918
 randy cunningham 9th grade ninja s1 e43	78919
 star vs the forces of evil s1 e18	78920
@@ -3674,7 +3635,6 @@ spider man 1981 spider man 1981 e11 triangle of evil	81031
 spider man unlimited e11 one is the lonliest number	81032
 spider woman s1 e11 the spider woman and the fly	81033
 the incredible hulk 1982 the incredible hulk 1982 episode 11 enter she hulk	81034
-the incredible hulk 1996 episode 11 darkness & light part 1	81035
 the marvel super heroes s1 e11 the mighty thor enter hercules when meet the immortals whom the gods would destroy	81036
 the spectacular spider man s1 e11 group therapy pahe in	81037
 wolverine and the x men ep 11 past discretions	81038
@@ -3688,7 +3648,6 @@ spider man 1981 spider man 1981 e12 the abcs of doom	81045
 spider man unlimited e12 sins of the fathers	81046
 spider woman s1 e12 invasion of the black hole	81047
 the incredible hulk 1982 the incredible hulk 1982 episode 12 the boy who saw tomorrow	81048
-the incredible hulk 1996 episode 12 darkness & light part 2	81049
 the marvel super heroes s1 e12 the mighty thor the power of pluto the verdict of zeus thunder in the netherworld	81050
 the spectacular spider man s1 e12 intervention pahe in	81051
 wolverine and the x men ep 12 excessive force	81052
@@ -3702,7 +3661,6 @@ spider man 1981 spider man 1981 e13 the sidewinder strikes	81059
 spider man unlimited e13 destiny unleashed	81060
 spider woman s1 e13 the great magini	81061
 the incredible hulk 1982 the incredible hulk 1982 episode 13 the hulk destroys bruce banner	81062
-the incredible hulk 1996 episode 13 darkness & light part 3	81063
 the marvel super heroes s1 e13 the mighty thor molto the lava man invasion of the lava men living rock	81064
 the spectacular spider man s1 e13 nature vs nurture pahe in	81065
 wolverine and the x men ep 13 battle lines	81066
@@ -3713,7 +3671,6 @@ iron man episode 14 the beast within	81070
 spider man 1967 16b the dark terrors	81071
 spider man 1981 spider man 1981 e14 the hunter and the hunted	81072
 spider woman s1 e14 a crime in time	81073
-the incredible hulk 1996 episode 14 hulk of a different color	81074
 the marvel super heroes s2 e1 prince namor the sub mariner peril in the surface world so spreads the net the unveiling	81075
 the spectacular spider man s2 e1 blueprints pahe in	81076
 wolverine and the x men ep 14 stolen lives	81077
@@ -3724,7 +3681,6 @@ iron man episode 15 fire and rain	81081
 spider man 1967 17a the terrible triumph of dr octopus	81082
 spider man 1981 spider man 1981 e15 the incredible shrinking spider	81083
 spider woman s1 e15 return of the spider queen	81084
-the incredible hulk 1996 episode 15 down memory lane	81085
 the marvel super heroes s2 e2 prince namor the sub mariner the start of the quest escape to nowhere a prince there was	81086
 the spectacular spider man s2 e2 destructive testing pahe in	81087
 wolverine and the x men ep 15 hunting grounds	81088
@@ -3735,7 +3691,6 @@ iron man episode 16 cell of iron	81092
 spider man 1967 17b magic malice	81093
 spider man 1981 spider man 1981 e16 the unfathomable professor gizmo	81094
 spider woman s1 e16 a deadly dream	81095
-the incredible hulk 1996 episode 16 mind over anti matter	81096
 the marvel super heroes s2 e3 prince namor the sub mariner not all my power can save me when fails the quest the end of the quest	81097
 the spectacular spider man s2 e3 reinforcement pahe in	81098
 wolverine and the x men ep 16 badlands	81099
@@ -3745,7 +3700,6 @@ fantastic four 1967 the fantastic four episode 17	81102
 iron man episode 17 not far from the tree	81103
 spider man 1967 18a fountain of terror	81104
 spider man 1981 spider man 1981 e17 cannon of doom	81105
-the incredible hulk 1996 episode 17 they call me mr fixit	81106
 the marvel super heroes s2 e4 prince namor the sub mariner atlantis under attack the sands of terror the iron idol of infamy	81107
 the spectacular spider man s2 e4 shear strength pahe in	81108
 wolverine and the x men ep 17 code of conduct	81109
@@ -3998,3 +3952,49 @@ spider man 1967 s1 e1 b sub zero for spidey	81355
 spider man 1967 s1 e2 a where crawls the lizard	81356
 spider man 1967 s1 e2 b electro the human lightning bolt	81357
 spider man 1967 s1 e3 the menace of mysterio	81358
+spider man 1967 s1 e4 a the sky is falling	81359
+spider man 1967 s1 e4 b captured by j jonah jameson	81360
+spider man 1967 s1 e5 a never step on a scorpion	81361
+spider man 1967 s1 e5 b sands of crime	81362
+spider man 1967 s1 e6 a diet of destruction	81363
+spider man 1967 s1 e6 b the witching hour	81364
+spider man 1967 s1 e7 a kilowatt kaper	81365
+spider man 1967 s1 e7 b the peril of parafino	81366
+spider man 1967 s1 e8 horn of the rhino	81367
+spider man 1967 s1 e9 a the one eyed idol	81368
+spider man 1967 s1 e9 b fifth avenue phantom	81369
+spider man 1967 s1 e10 a the revenge of dr magneto	81370
+spider man 1967 s1 e10 b the sinister prime minister	81371
+spider man 1967 s1 e11 a the night of the villains	81372
+spider man 1967 s1 e11 b here comes trubble	81373
+spider man 1967 s1 e12 a spider man meets doctor noah boddy	81374
+spider man 1967 s1 e12 b the fantastic fakir	81375
+spider man 1967 s1 e13 a return of the flying dutchman	81376
+spider man 1967 s1 e13 b farewell performance	81377
+spider man 1967 s1 e14 a the golden rhino	81378
+spider man 1967 s1 e15 a the spider and the fly	81379
+spider man 1967 s1 e15 b the slippery doctor von schlick	81380
+spider man 1967 s1 e16 a the vultures prey	81381
+spider man 1967 s1 e16 b the dark terrors	81382
+spider man 1967 s1 e17 a the terrible triumph of dr octopus	81383
+spider man 1967 s1 e17 b magic malice	81384
+spider man 1967 s1 e18 a fountain of terror	81385
+spider man 1967 s1 e18 b fiddler on the loose	81386
+spider man 1967 s1 e19 a to catch a spider	81387
+spider man 1967 s1 e19 b double identity	81388
+spider man 1967 s1 e20 a sting of the scorpion	81389
+spider man 1967 s1 e20 b trick or treachery	81390
+spider man 1967 s2 e2 king pinned	81391
+spider man 1967 s2 e5 menace from the bottom of the world	81392
+spider man 1967 s3 e1 a the winged thing	81393
+spider man 1967 s3 e1 b conners reptiles	81394
+spider man 1967 s3 e6 a knight must fall	81395
+superman 1978	81396
+superman ii the richard donner cut 1980	81397
+superman ii 1980	81398
+superman iii 1983	81399
+superman iv the quest for peace 1987	81400
+supergirl 1984	81401
+batman the movie 1966	81402
+the return of swamp thing 1989	81403
+v for vendetta 2005	81404

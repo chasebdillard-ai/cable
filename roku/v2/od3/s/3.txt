@@ -1,35 +1,3 @@
-the twilight zone s1 e9	61321
-the twilight zone s1 e10	61322
-the twilight zone s1 e11	61323
-the twilight zone s1 e12	61324
-the twilight zone s1 e13	61325
-the twilight zone s1 e14	61326
-the twilight zone s1 e15	61327
-the twilight zone s1 e16	61328
-the twilight zone s1 e17	61329
-the twilight zone s1 e18	61330
-the twilight zone s1 e19	61331
-the twilight zone s1 e20	61332
-the twilight zone s1 e21	61333
-the twilight zone s1 e22	61334
-the twilight zone s1 e23	61335
-the twilight zone s1 e24	61336
-the twilight zone s1 e25	61337
-the twilight zone s1 e26	61338
-the twilight zone s1 e27	61339
-the twilight zone s1 e28	61340
-the twilight zone s1 e29	61341
-the twilight zone s1 e30	61342
-the twilight zone s1 e31	61343
-the twilight zone s1 e32	61344
-the twilight zone s1 e33	61345
-the twilight zone s1 e34	61346
-the twilight zone s1 e35	61347
-the twilight zone s1 e36	61348
-the twilight zone s1 e37	61349
-the twilight zone s1 e38	61350
-the twilight zone s1 e39	61351
-the twilight zone s1 e40	61352
 the twilight zone s1 e41	61353
 the twilight zone s1 e42	61354
 the twilight zone s1 e43	61355
@@ -3998,3 +3966,35 @@ the hollywood collection michael caine breaking the mold	65337
 the hollywood collection robert mitchum the reluctant star	65338
 the hollywood collection roger moore a matter of class	65339
 the hollywood collection shirley maclaine kicking up her heels	65340
+the hollywood collection shirley temple americas little darling	65341
+the hollywood collection steve mcqueen man on the edge	65342
+the hollywood collection marilyn monroe beyond the legend	65343
+the hollywood collection the story of lassie	65344
+the hollywood collection the worlds of harry connick jr	65345
+the hollywood collection walter matthau diamond in the rough	65346
+the hollywood collection william holden the golden boy	65347
+the hollywood collection yul brynner the man who was king	65348
+biography the hustons hollywoods maverick dynasty	65349
+undertaker the legend behind the iconic character	65350
+e true hollywood story gary busey	65352
+e true hollywood story al adamson	65353
+e true hollywood story batman unmasked	65354
+e true hollywood story chuck barris & the gong show	65355
+e true hollywood story courtney love	65356
+e true hollywood story drew barrymore	65357
+e true hollywood story alfred hitchcock	65358
+e true hollywood story andy kaufman	65359
+e true hollywood story arnold schwarzenegger	65360
+e true hollywood story baywatch	65361
+e true hollywood story bettie page from pin up to sex queen	65362
+e true hollywood story bewitched	65363
+e true hollywood story cheech & chong	65364
+e true hollywood story corey haim & feldman	65365
+e true hollywood story the curse of the little rascals	65366
+e true hollywood story divine	65367
+e true hollywood story the price is right	65368
+e true hollywood story the gong show	65369
+e true hollywood story family feud	65370
+e true hollywood story hollywood squares	65371
+e true hollywood story home improvement	65372
+e true hollywood story jerry lewis	65373
