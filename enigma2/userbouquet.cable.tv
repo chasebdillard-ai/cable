@@ -791,105 +791,111 @@
 #DESCRIPTION 595 CBC News Network
 #SERVICE 4097:0:1:C18B:0:0:0:0:0:0:https%3A//amdici.akamaized.net/hls/live/873426/ICI-Live-Stream/master.m3u8:596 ICI Télé Montréal
 #DESCRIPTION 596 ICI Télé Montréal
-#SERVICE 4097:0:1:C18C:0:0:0:0:0:0:https%3A//abcnews-streams.akamaized.net/hls/live/2023570/abcnewslive_applenews/master.m3u8:1100 ABC News Live
+#SERVICE 4097:0:1:C18C:0:0:0:0:0:0:https%3A//live-streaming-mcdn.api.graylive.quickplay.com/wmc-xos1-input-1/wmc-xos1-input-1.isml/index.m3u8:597 Action News 5 Memphis
+#DESCRIPTION 597 Action News 5 Memphis
+#SERVICE 4097:0:1:C18D:0:0:0:0:0:0:https%3A//live-streaming-mcdn.api.graylive.quickplay.com/wmc-xos1-input-2/wmc-xos1-input-2.isml/index.m3u8:598 Action News 5 Weather
+#DESCRIPTION 598 Action News 5 Weather
+#SERVICE 4097:0:1:C18E:0:0:0:0:0:0:https%3A//live-streaming-mcdn.api.graylive.quickplay.com/wvue-xos1-input-4/wvue-xos1-input-4.isml/index.m3u8:599 InvestigateTV+
+#DESCRIPTION 599 InvestigateTV+
+#SERVICE 4097:0:1:C18F:0:0:0:0:0:0:https%3A//abcnews-streams.akamaized.net/hls/live/2023570/abcnewslive_applenews/master.m3u8:1100 ABC News Live
 #DESCRIPTION 1100 ABC News Live
-#SERVICE 4097:0:1:C18D:0:0:0:0:0:0:https%3A//cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8:1101 CBS News 24/7
+#SERVICE 4097:0:1:C190:0:0:0:0:0:0:https%3A//cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8:1101 CBS News 24/7
 #DESCRIPTION 1101 CBS News 24/7
-#SERVICE 4097:0:1:C18E:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99991247/hls/master.m3u8?ads.xumo_channelId=99991247:1102 NBC News NOW
+#SERVICE 4097:0:1:C191:0:0:0:0:0:0:https%3A//d4whmvwm0rdvi.cloudfront.net/10007/99991247/hls/master.m3u8?ads.xumo_channelId=99991247:1102 NBC News NOW
 #DESCRIPTION 1102 NBC News NOW
-#SERVICE 4097:0:1:C18F:0:0:0:0:0:0:https%3A//amg00488-foxdigital-livenowbyfox-lgus-y0a81.amagi.tv/playlist/amg00488-foxdigital-livenowbyfox-lgus/playlist.m3u8:1103 LiveNOW from FOX
+#SERVICE 4097:0:1:C192:0:0:0:0:0:0:https%3A//amg00488-foxdigital-livenowbyfox-lgus-y0a81.amagi.tv/playlist/amg00488-foxdigital-livenowbyfox-lgus/playlist.m3u8:1103 LiveNOW from FOX
 #DESCRIPTION 1103 LiveNOW from FOX
-#SERVICE 4097:0:1:C190:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-scrippsnews-tablo/playlist.m3u8:1104 Scripps News
+#SERVICE 4097:0:1:C193:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-scrippsnews-tablo/playlist.m3u8:1104 Scripps News
 #DESCRIPTION 1104 Scripps News
-#SERVICE 4097:0:1:C191:0:0:0:0:0:0:https%3A//amg00453-reuters-amg00453c1-vizio-us-2107.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-vizious/playlist.m3u8:1105 Reuters Now
+#SERVICE 4097:0:1:C194:0:0:0:0:0:0:https%3A//amg00453-reuters-amg00453c1-vizio-us-2107.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-vizious/playlist.m3u8:1105 Reuters Now
 #DESCRIPTION 1105 Reuters Now
-#SERVICE 4097:0:1:C192:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951223/hls/master.m3u8?ads.xumo_channelId=99951223:1106 Sky News
+#SERVICE 4097:0:1:C195:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951223/hls/master.m3u8?ads.xumo_channelId=99951223:1106 Sky News
 #DESCRIPTION 1106 Sky News
-#SERVICE 4097:0:1:C193:0:0:0:0:0:0:https%3A//media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8:1107 NHK WORLD-JAPAN
+#SERVICE 4097:0:1:C196:0:0:0:0:0:0:https%3A//media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8:1107 NHK WORLD-JAPAN
 #DESCRIPTION 1107 NHK WORLD-JAPAN
-#SERVICE 4097:0:1:C194:0:0:0:0:0:0:https%3A//n2ctsota.akamaized.net/hls/live/2113130/Live_1/index.m3u8:1108 Newsmax2
+#SERVICE 4097:0:1:C197:0:0:0:0:0:0:https%3A//n2ctsota.akamaized.net/hls/live/2113130/Live_1/index.m3u8:1108 Newsmax2
 #DESCRIPTION 1108 Newsmax2
-#SERVICE 4097:0:1:C195:0:0:0:0:0:0:https%3A//a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8:1109 OAN Plus
+#SERVICE 4097:0:1:C198:0:0:0:0:0:0:https%3A//a-cdn.herringnetwork.com/affiliate/oane/playlist.m3u8:1109 OAN Plus
 #DESCRIPTION 1109 OAN Plus
-#SERVICE 4097:0:1:C196:0:0:0:0:0:0:https%3A//na.linear.zype.com/f2f02a72-71d0-45f3-829f-4ae51f721102/86ef0177-697d-41c4-be57-c4d1a2b83cad-hls4/live.m3u8:1110 Free Speech TV
+#SERVICE 4097:0:1:C199:0:0:0:0:0:0:https%3A//na.linear.zype.com/f2f02a72-71d0-45f3-829f-4ae51f721102/86ef0177-697d-41c4-be57-c4d1a2b83cad-hls4/live.m3u8:1110 Free Speech TV
 #DESCRIPTION 1110 Free Speech TV
-#SERVICE 4097:0:1:C197:0:0:0:0:0:0:https%3A//amg17596-ntdtv-amg17596c1-rakuten-gb-6741.playouts.now.amagi.tv/playlist/amg17596-newtangdynastytelevision-ntdtv-rakutengb/playlist.m3u8:1111 NTD TV
+#SERVICE 4097:0:1:C19A:0:0:0:0:0:0:https%3A//amg17596-ntdtv-amg17596c1-rakuten-gb-6741.playouts.now.amagi.tv/playlist/amg17596-newtangdynastytelevision-ntdtv-rakutengb/playlist.m3u8:1111 NTD TV
 #DESCRIPTION 1111 NTD TV
-#SERVICE 4097:0:1:C198:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951283/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951283&ads.xumo_streamId=99951283&ads.channelId=99951283&ads.channelName=SalemNewsChannel&ads.caid=SalemNewsChannel&ads.csid=xumo__SalemNewsChannel_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=3997&ads.xumo_contentName=SalemNewsChannel&ads.xumo_providerId=3997&ads.xumo_providerName=SalemNewsChannel&ads.xumo_channelName=SalemNewsChannel&ads._fw_h_x_country=US&ads.appName=xumo:1112 Salem News Channel
+#SERVICE 4097:0:1:C19B:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951283/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951283&ads.xumo_streamId=99951283&ads.channelId=99951283&ads.channelName=SalemNewsChannel&ads.caid=SalemNewsChannel&ads.csid=xumo__SalemNewsChannel_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=3997&ads.xumo_contentName=SalemNewsChannel&ads.xumo_providerId=3997&ads.xumo_providerName=SalemNewsChannel&ads.xumo_channelName=SalemNewsChannel&ads._fw_h_x_country=US&ads.appName=xumo:1112 Salem News Channel
 #DESCRIPTION 1112 Salem News Channel
-#SERVICE 4097:0:1:C199:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951337/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951337&ads.xumo_streamId=99951337&ads.channelId=99951337&ads.channelName=SpectrumNewsPlus&ads.caid=SpectrumNewsPlus&ads.csid=xumo__SpectrumNewsPlus_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=4087&ads.xumo_contentName=SpectrumNewsPlus&ads.xumo_providerId=4087&ads.xumo_providerName=SpectrumNewsPlus&ads.xumo_channelName=SpectrumNewsPlus&ads._fw_h_x_country=US&ads.appName=xumo:1113 Spectrum News+
+#SERVICE 4097:0:1:C19C:0:0:0:0:0:0:https%3A//dbrb49pjoymg4.cloudfront.net/10001/99951337/hls/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951337&ads.xumo_streamId=99951337&ads.channelId=99951337&ads.channelName=SpectrumNewsPlus&ads.caid=SpectrumNewsPlus&ads.csid=xumo__SpectrumNewsPlus_ssai&ads.genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_content_genre=News%2CN%2CDN%2CLocal%2CLocalNews%2CNews-Local&ads._fw_coppa=0&ads.xumo_contentId=4087&ads.xumo_contentName=SpectrumNewsPlus&ads.xumo_providerId=4087&ads.xumo_providerName=SpectrumNewsPlus&ads.xumo_channelName=SpectrumNewsPlus&ads._fw_h_x_country=US&ads.appName=xumo:1113 Spectrum News+
 #DESCRIPTION 1113 Spectrum News+
-#SERVICE 4097:0:1:C19A:0:0:0:0:0:0:https%3A//blacknewschannel-xumo-us.amagi.tv/playlist.m3u8:1114 TheGrio TV
+#SERVICE 4097:0:1:C19D:0:0:0:0:0:0:https%3A//blacknewschannel-xumo-us.amagi.tv/playlist.m3u8:1114 TheGrio TV
 #DESCRIPTION 1114 TheGrio TV
-#SERVICE 4097:0:1:C19B:0:0:0:0:0:0:https%3A//hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8:1115 Cheddar News
+#SERVICE 4097:0:1:C19E:0:0:0:0:0:0:https%3A//hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8:1115 Cheddar News
 #DESCRIPTION 1115 Cheddar News
-#SERVICE 4097:0:1:C19C:0:0:0:0:0:0:https%3A//yahoo-samsung.amagi.tv/playlist.m3u8:1116 Yahoo Finance
+#SERVICE 4097:0:1:C19F:0:0:0:0:0:0:https%3A//yahoo-samsung.amagi.tv/playlist.m3u8:1116 Yahoo Finance
 #DESCRIPTION 1116 Yahoo Finance
-#SERVICE 4097:0:1:C19D:0:0:0:0:0:0:https%3A//chasebdillard-ai.github.io/cable/twc.m3u8:1117 The Weather Channel
+#SERVICE 4097:0:1:C1A0:0:0:0:0:0:0:https%3A//chasebdillard-ai.github.io/cable/twc.m3u8:1117 The Weather Channel
 #DESCRIPTION 1117 The Weather Channel
-#SERVICE 4097:0:1:C19E:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8:1118 FOX Weather
+#SERVICE 4097:0:1:C1A1:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8:1118 FOX Weather
 #DESCRIPTION 1118 FOX Weather
-#SERVICE 4097:0:1:C19F:0:0:0:0:0:0:https%3A//npr-ice.streamguys1.com/live.mp3:2000 NPR News
+#SERVICE 4097:0:1:C1A2:0:0:0:0:0:0:https%3A//npr-ice.streamguys1.com/live.mp3:2000 NPR News
 #DESCRIPTION 2000 NPR News
-#SERVICE 4097:0:1:C1A0:0:0:0:0:0:0:https%3A//a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_world_service.m3u8:2001 BBC World Service
+#SERVICE 4097:0:1:C1A3:0:0:0:0:0:0:https%3A//a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/ak/bbc_world_service.m3u8:2001 BBC World Service
 #DESCRIPTION 2001 BBC World Service
-#SERVICE 4097:0:1:C1A1:0:0:0:0:0:0:https%3A//playerservices.streamtheworld.com/api/livestream-redirect/CSPANRADIOAAC.aac:2002 C-SPAN Radio 90.1 FM
+#SERVICE 4097:0:1:C1A4:0:0:0:0:0:0:https%3A//playerservices.streamtheworld.com/api/livestream-redirect/CSPANRADIOAAC.aac:2002 C-SPAN Radio 90.1 FM
 #DESCRIPTION 2002 C-SPAN Radio 90.1 FM
-#SERVICE 4097:0:1:C1A2:0:0:0:0:0:0:https%3A//fm939.wnyc.org/wnycfm:2003 WNYC 93.9 FM
+#SERVICE 4097:0:1:C1A5:0:0:0:0:0:0:https%3A//fm939.wnyc.org/wnycfm:2003 WNYC 93.9 FM
 #DESCRIPTION 2003 WNYC 93.9 FM
-#SERVICE 4097:0:1:C1A3:0:0:0:0:0:0:https%3A//streams.kqed.org/kqedradio:2004 KQED 88.5 FM
+#SERVICE 4097:0:1:C1A6:0:0:0:0:0:0:https%3A//streams.kqed.org/kqedradio:2004 KQED 88.5 FM
 #DESCRIPTION 2004 KQED 88.5 FM
-#SERVICE 4097:0:1:C1A4:0:0:0:0:0:0:https%3A//stream.wbez.org/wbez128.mp3:2005 WBEZ 91.5 FM
+#SERVICE 4097:0:1:C1A7:0:0:0:0:0:0:https%3A//stream.wbez.org/wbez128.mp3:2005 WBEZ 91.5 FM
 #DESCRIPTION 2005 WBEZ 91.5 FM
-#SERVICE 4097:0:1:C1A5:0:0:0:0:0:0:https%3A//kexp-mp3-128.streamguys1.com/kexp128.mp3:2006 KEXP 90.3 FM
+#SERVICE 4097:0:1:C1A8:0:0:0:0:0:0:https%3A//kexp-mp3-128.streamguys1.com/kexp128.mp3:2006 KEXP 90.3 FM
 #DESCRIPTION 2006 KEXP 90.3 FM
-#SERVICE 4097:0:1:C1A6:0:0:0:0:0:0:https%3A//streams.kcrw.com/kcrw_mp3:2007 KCRW 89.9 FM
+#SERVICE 4097:0:1:C1A9:0:0:0:0:0:0:https%3A//streams.kcrw.com/kcrw_mp3:2007 KCRW 89.9 FM
 #DESCRIPTION 2007 KCRW 89.9 FM
-#SERVICE 4097:0:1:C1A7:0:0:0:0:0:0:https%3A//streams.kcrw.com/e24_mp3:2008 KCRW Eclectic24
+#SERVICE 4097:0:1:C1AA:0:0:0:0:0:0:https%3A//streams.kcrw.com/e24_mp3:2008 KCRW Eclectic24
 #DESCRIPTION 2008 KCRW Eclectic24
-#SERVICE 4097:0:1:C1A8:0:0:0:0:0:0:https%3A//streams.kut.org/4428_192.mp3:2009 KUTX 98.9 FM
+#SERVICE 4097:0:1:C1AB:0:0:0:0:0:0:https%3A//streams.kut.org/4428_192.mp3:2009 KUTX 98.9 FM
 #DESCRIPTION 2009 KUTX 98.9 FM
-#SERVICE 4097:0:1:C1A9:0:0:0:0:0:0:https%3A//wxpnhi.xpn.org/xpnhi:2010 WXPN 88.5 FM
+#SERVICE 4097:0:1:C1AC:0:0:0:0:0:0:https%3A//wxpnhi.xpn.org/xpnhi:2010 WXPN 88.5 FM
 #DESCRIPTION 2010 WXPN 88.5 FM
-#SERVICE 4097:0:1:C1AA:0:0:0:0:0:0:https%3A//stream0.wfmu.org/freeform-128k:2011 WFMU 91.1 FM
+#SERVICE 4097:0:1:C1AD:0:0:0:0:0:0:https%3A//stream0.wfmu.org/freeform-128k:2011 WFMU 91.1 FM
 #DESCRIPTION 2011 WFMU 91.1 FM
-#SERVICE 4097:0:1:C1AB:0:0:0:0:0:0:https%3A//wwoz-sc.streamguys1.com/wwoz-hi.mp3:2012 WWOZ 90.7 FM
+#SERVICE 4097:0:1:C1AE:0:0:0:0:0:0:https%3A//wwoz-sc.streamguys1.com/wwoz-hi.mp3:2012 WWOZ 90.7 FM
 #DESCRIPTION 2012 WWOZ 90.7 FM
-#SERVICE 4097:0:1:C1AC:0:0:0:0:0:0:https%3A//listen.181fm.com/181-power_128k.mp3:2013 Power 181 Top 40
+#SERVICE 4097:0:1:C1AF:0:0:0:0:0:0:https%3A//listen.181fm.com/181-power_128k.mp3:2013 Power 181 Top 40
 #DESCRIPTION 2013 Power 181 Top 40
-#SERVICE 4097:0:1:C1AD:0:0:0:0:0:0:https%3A//live.powerhitz.com/hot108:2014 Hot 108 Jamz
+#SERVICE 4097:0:1:C1B0:0:0:0:0:0:0:https%3A//live.powerhitz.com/hot108:2014 Hot 108 Jamz
 #DESCRIPTION 2014 Hot 108 Jamz
-#SERVICE 4097:0:1:C1AE:0:0:0:0:0:0:https%3A//listen.181fm.com/181-beat_128k.mp3:2015 The Beat Hip-Hop & R&B
+#SERVICE 4097:0:1:C1B1:0:0:0:0:0:0:https%3A//listen.181fm.com/181-beat_128k.mp3:2015 The Beat Hip-Hop & R&B
 #DESCRIPTION 2015 The Beat Hip-Hop & R&B
-#SERVICE 4097:0:1:C1AF:0:0:0:0:0:0:https%3A//listen.181fm.com/181-eagle_128k.mp3:2016 The Eagle Classic Rock
+#SERVICE 4097:0:1:C1B2:0:0:0:0:0:0:https%3A//listen.181fm.com/181-eagle_128k.mp3:2016 The Eagle Classic Rock
 #DESCRIPTION 2016 The Eagle Classic Rock
-#SERVICE 4097:0:1:C1B0:0:0:0:0:0:0:https%3A//listen.181fm.com/181-awesome80s_128k.mp3:2017 Awesome 80's Radio
+#SERVICE 4097:0:1:C1B3:0:0:0:0:0:0:https%3A//listen.181fm.com/181-awesome80s_128k.mp3:2017 Awesome 80's Radio
 #DESCRIPTION 2017 Awesome 80's Radio
-#SERVICE 4097:0:1:C1B1:0:0:0:0:0:0:https%3A//listen.181fm.com/181-90salt_128k.mp3:2018 90's Alternative Radio
+#SERVICE 4097:0:1:C1B4:0:0:0:0:0:0:https%3A//listen.181fm.com/181-90salt_128k.mp3:2018 90's Alternative Radio
 #DESCRIPTION 2018 90's Alternative Radio
-#SERVICE 4097:0:1:C1B2:0:0:0:0:0:0:https%3A//listen.181fm.com/181-kickincountry_128k.mp3:2019 Kickin' Country
+#SERVICE 4097:0:1:C1B5:0:0:0:0:0:0:https%3A//listen.181fm.com/181-kickincountry_128k.mp3:2019 Kickin' Country
 #DESCRIPTION 2019 Kickin' Country
-#SERVICE 4097:0:1:C1B3:0:0:0:0:0:0:https%3A//listen.181fm.com/181-highway_128k.mp3:2020 Highway 181 Classic Country
+#SERVICE 4097:0:1:C1B6:0:0:0:0:0:0:https%3A//listen.181fm.com/181-highway_128k.mp3:2020 Highway 181 Classic Country
 #DESCRIPTION 2020 Highway 181 Classic Country
-#SERVICE 4097:0:1:C1B4:0:0:0:0:0:0:https%3A//listen.181fm.com/181-comedy_128k.mp3:2021 Comedy Club Radio
+#SERVICE 4097:0:1:C1B7:0:0:0:0:0:0:https%3A//listen.181fm.com/181-comedy_128k.mp3:2021 Comedy Club Radio
 #DESCRIPTION 2021 Comedy Club Radio
-#SERVICE 4097:0:1:C1B5:0:0:0:0:0:0:https%3A//stream.radioparadise.com/aac-128:2022 Radio Paradise Main Mix
+#SERVICE 4097:0:1:C1B8:0:0:0:0:0:0:https%3A//stream.radioparadise.com/aac-128:2022 Radio Paradise Main Mix
 #DESCRIPTION 2022 Radio Paradise Main Mix
-#SERVICE 4097:0:1:C1B6:0:0:0:0:0:0:https%3A//stream.radioparadise.com/mellow-128:2023 Radio Paradise Mellow Mix
+#SERVICE 4097:0:1:C1B9:0:0:0:0:0:0:https%3A//stream.radioparadise.com/mellow-128:2023 Radio Paradise Mellow Mix
 #DESCRIPTION 2023 Radio Paradise Mellow Mix
-#SERVICE 4097:0:1:C1B7:0:0:0:0:0:0:https%3A//stream.nightride.fm/chillsynth.mp3:2024 Chillsynth FM
+#SERVICE 4097:0:1:C1BA:0:0:0:0:0:0:https%3A//stream.nightride.fm/chillsynth.mp3:2024 Chillsynth FM
 #DESCRIPTION 2024 Chillsynth FM
-#SERVICE 4097:0:1:C1B8:0:0:0:0:0:0:https%3A//icecast.radiofrance.fr/fip-midfi.mp3:2025 FIP Radio France
+#SERVICE 4097:0:1:C1BB:0:0:0:0:0:0:https%3A//icecast.radiofrance.fr/fip-midfi.mp3:2025 FIP Radio France
 #DESCRIPTION 2025 FIP Radio France
-#SERVICE 4097:0:1:C1B9:0:0:0:0:0:0:https%3A//stream.nightride.fm/nightride.mp3:2026 Nightride FM
+#SERVICE 4097:0:1:C1BC:0:0:0:0:0:0:https%3A//stream.nightride.fm/nightride.mp3:2026 Nightride FM
 #DESCRIPTION 2026 Nightride FM
-#SERVICE 4097:0:1:C1BA:0:0:0:0:0:0:https%3A//stream-relay-geo.ntslive.net/stream:2027 NTS Radio 1
+#SERVICE 4097:0:1:C1BD:0:0:0:0:0:0:https%3A//stream-relay-geo.ntslive.net/stream:2027 NTS Radio 1
 #DESCRIPTION 2027 NTS Radio 1
-#SERVICE 4097:0:1:C1BB:0:0:0:0:0:0:https%3A//ais-sa8.cdnstream1.com/3629_128.mp3:2028 WBGO 88.3 FM Jazz
+#SERVICE 4097:0:1:C1BE:0:0:0:0:0:0:https%3A//ais-sa8.cdnstream1.com/3629_128.mp3:2028 WBGO 88.3 FM Jazz
 #DESCRIPTION 2028 WBGO 88.3 FM Jazz
-#SERVICE 4097:0:1:C1BC:0:0:0:0:0:0:https%3A//stream.wqxr.org/wqxr:2029 WQXR 105.9 FM Classical
+#SERVICE 4097:0:1:C1BF:0:0:0:0:0:0:https%3A//stream.wqxr.org/wqxr:2029 WQXR 105.9 FM Classical
 #DESCRIPTION 2029 WQXR 105.9 FM Classical
-#SERVICE 4097:0:1:C1BD:0:0:0:0:0:0:https%3A//playerservices.streamtheworld.com/api/livestream-redirect/WZPLFMAAC.aac:2030 99.5 WZPL
+#SERVICE 4097:0:1:C1C0:0:0:0:0:0:0:https%3A//playerservices.streamtheworld.com/api/livestream-redirect/WZPLFMAAC.aac:2030 99.5 WZPL
 #DESCRIPTION 2030 99.5 WZPL
-#SERVICE 4097:0:1:C1BE:0:0:0:0:0:0:https%3A//playerservices.streamtheworld.com/api/livestream-redirect/WJJKFMAAC.aac:2031 104.5 WJJK
+#SERVICE 4097:0:1:C1C1:0:0:0:0:0:0:https%3A//playerservices.streamtheworld.com/api/livestream-redirect/WJJKFMAAC.aac:2031 104.5 WJJK
 #DESCRIPTION 2031 104.5 WJJK

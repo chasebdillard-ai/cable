@@ -791,6 +791,12 @@ https://live.11-cdn.com/TeleOnce/3fc63fe00050c646635f16b071cd33e2.sdp/playlist.m
 https://aka-live1050.delivery.roku.com/0c24a9ef-e9c3-485c-bf68-3f1ae5ef3e85/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="icimontreal" tvg-chno="596" channel-number="596" tvg-name="ICI Télé Montréal" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/icimontreal.png" group-title="News",ICI Télé Montréal
 https://amdici.akamaized.net/hls/live/873426/ICI-Live-Stream/master.m3u8
+#EXTINF:-1 tvg-id="wmc" tvg-chno="597" channel-number="597" tvg-name="Action News 5 Memphis" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wmc.png" group-title="News",Action News 5 Memphis
+https://live-streaming-mcdn.api.graylive.quickplay.com/wmc-xos1-input-1/wmc-xos1-input-1.isml/index.m3u8
+#EXTINF:-1 tvg-id="wmcweather" tvg-chno="598" channel-number="598" tvg-name="Action News 5 Weather" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/wmcweather.png" group-title="News",Action News 5 Weather
+https://live-streaming-mcdn.api.graylive.quickplay.com/wmc-xos1-input-2/wmc-xos1-input-2.isml/index.m3u8
+#EXTINF:-1 tvg-id="investigatetv" tvg-chno="599" channel-number="599" tvg-name="InvestigateTV+" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/investigatetv.png" group-title="News",InvestigateTV+
+https://live-streaming-mcdn.api.graylive.quickplay.com/wvue-xos1-input-4/wvue-xos1-input-4.isml/index.m3u8
 #EXTINF:-1 tvg-id="abcnewslive" tvg-chno="1100" channel-number="1100" tvg-name="ABC News Live" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/abcnewslive.png" group-title="News",ABC News Live
 https://abcnews-streams.akamaized.net/hls/live/2023570/abcnewslive_applenews/master.m3u8
 #EXTINF:-1 tvg-id="cbsnews247" tvg-chno="1101" channel-number="1101" tvg-name="CBS News 24/7" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/cbsnews247.png" group-title="News",CBS News 24/7
