@@ -189,6 +189,27 @@
    "link": "https://watch.cable-tv.workers.dev/od/home-alone-anime/index.m3u8",
    "minutes": 81,
    "genre": "Animation"
+  },
+  {
+   "title": "American Nightmare: Becoming Cody Rhodes",
+   "year": 2023,
+   "link": "https://archive.org/download/american-nightmare-becoming-cody-rhodes/American%20Nightmare_%20Becoming%20Cody%20Rhodes.mp4",
+   "minutes": 119,
+   "genre": "Documentary"
+  },
+  {
+   "title": "Woooooo! Becoming Ric Flair",
+   "year": 2022,
+   "link": "https://archive.org/download/woooooo-becoming-ric-flair/Woooooo%21%20Becoming%20Ric%20Flair.mp4",
+   "minutes": 112,
+   "genre": "Documentary"
+  },
+  {
+   "title": "Bray Wyatt: Becoming Immortal",
+   "year": 2024,
+   "link": "https://archive.org/download/bray-wyatt-becoming-immortal/Bray%20Wyatt_%20Becoming%20Immortal.mp4",
+   "minutes": 123,
+   "genre": "Documentary"
   }
  ],
  "series": [
