@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <sources>
   <sourcecat sourcecatname="Cable">
-    <source type="gen_xmltv" nocheck="1" channels="https://chasebdillard-ai.github.io/cable/enigma2/cable.channels.xml">
+    <source type="gen_xmltv" nocheck="1" channels="https://watch.cable-tv.workers.dev/enigma2/cable.channels.xml">
       <description>Cable TV guide</description>
-      <url>https://chasebdillard-ai.github.io/cable/epg.xml</url>
+      <url>https://watch.cable-tv.workers.dev/epg.xml</url>
     </source>
   </sourcecat>
 </sources>

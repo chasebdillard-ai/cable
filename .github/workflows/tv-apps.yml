@@ -37,9 +37,9 @@ jobs:
           NOTES="Cable for Samsung and LG smart TVs.
 
           **Samsung (Tizen, 2017 or newer) - easiest:** install TizenBrew Installer on a computer (https://github.com/reisxd/TizenBrewInstaller/releases/latest), turn on Developer Mode on the TV (Apps, then 1-2-3-4-5), connect, choose Install from GitHub and enter \`chasebdillard-ai/cable\`. Cable appears on your Samsung home screen.
-          **Samsung, no install:** open the TV's Internet app and go to chasebdillard-ai.github.io/cable/?tv=1
+          **Samsung, no install:** open the TV's Internet app and go to watch.cable-tv.workers.dev/?tv=1
 
-          **LG (webOS):** install \`Cable-webOS.ipk\` with webOS Dev Manager or the Homebrew Channel, or open the TV's Web Browser and go to chasebdillard-ai.github.io/cable/?tv=1"
+          **LG (webOS):** install \`Cable-webOS.ipk\` with webOS Dev Manager or the Homebrew Channel, or open the TV's Web Browser and go to watch.cable-tv.workers.dev/?tv=1"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/Cable.wgt dist/Cable-webOS.ipk --clobber
             gh release edit "$TAG" --title "Cable for Samsung & LG TVs" --notes "$NOTES" --latest

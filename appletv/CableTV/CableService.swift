@@ -3,8 +3,8 @@ import Combine
 
 @MainActor
 final class CableService: ObservableObject {
-    static let liveURL = URL(string: "https://chasebdillard-ai.github.io/cable/live.json")!
-    static let epgURL = URL(string: "https://chasebdillard-ai.github.io/cable/epg.json")!
+    static let liveURL = URL(string: "https://watch.cable-tv.workers.dev/live.json")!
+    static let epgURL = URL(string: "https://watch.cable-tv.workers.dev/epg.json")!
 
     @Published private(set) var channels: [Channel] = []
     @Published private(set) var epgChannels: [String: [EPGProgram]] = [:]

@@ -27,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 YT_RE = re.compile(r"^[\w-]{11}$")
 FILE_RE = re.compile(r"\.(mp4|m4v|webm|mkv|mov|ogv|mp3|m4a)(\?|#|$)", re.I)
 UA = "Mozilla/5.0 (X11; Linux x86_64) CableLineupCheck/1.0 (+https://github.com/chasebdillard-ai/cable)"
-ORIGIN = "https://chasebdillard-ai.github.io"
+ORIGIN = "https://watch.cable-tv.workers.dev"
 DEAD_YT = {400, 401, 403, 404}
 DEAD_FILE = {401, 403, 404, 410, 451}
 

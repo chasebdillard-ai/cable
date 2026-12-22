@@ -103,7 +103,7 @@ def main():
     chs = channels()
     fmt = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y%m%d%H%M%S +0000")
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<tv generator-info-name="Cable" generator-info-url="https://chasebdillard-ai.github.io/cable/">']
+           '<tv generator-info-name="Cable" generator-info-url="https://watch.cable-tv.workers.dev/">']
     for c in chs:
         out.append(f'  <channel id={quoteattr(c["id"])}><display-name>{escape(c["name"])}</display-name>'
                    f'<display-name>{escape(c["no"])}</display-name><icon src={quoteattr(c["logo"])} /></channel>')

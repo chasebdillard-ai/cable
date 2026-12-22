@@ -27,7 +27,7 @@ sub openPair()
     for i = 1 to 6
         sp = sp + Mid(code, i, 1) + "  "
     end for
-    modalChoose("Phone Remote", "On your phone, open  chasebdillard-ai.github.io/cable/remote  and enter this code:" + Chr(10) + Chr(10) + sp + Chr(10) + Chr(10) + "Your phone then works as this Roku's remote while Cable is open: arrows, OK, Back, play/pause and volume.", ["Done"], "pair")
+    modalChoose("Phone Remote", "On your phone, open  watch.cable-tv.workers.dev/remote  and enter this code:" + Chr(10) + Chr(10) + sp + Chr(10) + Chr(10) + "Your phone then works as this Roku's remote while Cable is open: arrows, OK, Back, play/pause and volume.", ["Done"], "pair")
 end sub
 
 sub endPair()

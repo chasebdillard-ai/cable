@@ -13,7 +13,7 @@
   var DEFAULT_CAST_APP = "CC1AD845"; // Google Default Media Receiver (plays HLS natively on all Cast devices)
   var CUSTOM_NS = "urn:x-cast:com.chasebdillard.cable";
   var BASE_URL = (function () {
-    try { return new URL(".", location.href).href; } catch (e) { return "https://chasebdillard-ai.github.io/cable/"; }
+    try { return new URL(".", location.href).href; } catch (e) { return "https://watch.cable-tv.workers.dev/"; }
   })();
 
   var ua = navigator.userAgent || "";

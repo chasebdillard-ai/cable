@@ -2,7 +2,7 @@
 """Deep health check: every channel, every source. For HLS: manifest + CORS + ffprobe for video/audio streams.
 For seq channels: YouTube oEmbed of each video. For web: reachability."""
 import json, re, ssl, subprocess, sys, urllib.request, urllib.error, concurrent.futures as cf, time
-ORIGIN = "https://chasebdillard-ai.github.io"
+ORIGIN = "https://watch.cable-tv.workers.dev"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 ctx = ssl.create_default_context()
 

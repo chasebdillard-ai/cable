@@ -353,7 +353,7 @@ sub odGo(a as String, it as Object)
     else if a = "account"
         syncMenu()
     else if a = "app"
-        modalInfo("Get the App / Watch on TV", "Cable is on Fire TV, Google TV, Android TV, phones, tablets, iPhone and iPad." + Chr(10) + Chr(10) + "Fire TV / Google TV: Downloader code 4793854" + Chr(10) + "Everywhere else: chasebdillard-ai.github.io/cable")
+        modalInfo("Get the App / Watch on TV", "Cable is on Fire TV, Google TV, Android TV, phones, tablets, iPhone and iPad." + Chr(10) + Chr(10) + "Fire TV / Google TV: Downloader code 4793854" + Chr(10) + "Everywhere else: watch.cable-tv.workers.dev")
     else if a = "favshow"
         nm = showName(Int(cbNum(it.show)))
         if nm = ""

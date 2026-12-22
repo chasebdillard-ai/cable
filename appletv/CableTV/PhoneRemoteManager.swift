@@ -5,11 +5,11 @@ import CoreImage.CIFilterBuiltins
 import UIKit
 
 /// Native Apple TV implementation of Cable's zero-account Phone Remote protocol (rlink.js / remote-tv.js).
-/// Pairs via QR code or 6-character code at https://chasebdillard-ai.github.io/cable/remote/ over ntfy.sh
+/// Pairs via QR code or 6-character code at https://watch.cable-tv.workers.dev/remote/ over ntfy.sh
 /// with HMAC-SHA256 command authentication.
 @MainActor
 final class PhoneRemoteManager: ObservableObject {
-    static let remoteBaseURL = "https://chasebdillard-ai.github.io/cable/remote/"
+    static let remoteBaseURL = "https://watch.cable-tv.workers.dev/remote/"
     private static let keyChars = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")
     private static let codeChars = Array("ACDEFGHJKMNPQRTUVWXY34679")
 

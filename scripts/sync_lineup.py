@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE_URL = "https://chasebdillard-ai.github.io/cable"
+BASE_URL = "https://watch.cable-tv.workers.dev"
 
 
 def md5_8(path: Path) -> str:

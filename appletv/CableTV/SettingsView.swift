@@ -147,7 +147,7 @@ struct PhoneRemotePairingView: View {
                         .font(.system(size: 23))
                         .foregroundColor(CableTheme.tx2)
 
-                    Text("2. Or open chasebdillard-ai.github.io/cable/remote and enter:")
+                    Text("2. Or open watch.cable-tv.workers.dev/remote and enter:")
                         .font(.system(size: 23))
                         .foregroundColor(CableTheme.tx2)
 

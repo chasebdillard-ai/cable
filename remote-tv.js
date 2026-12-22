@@ -76,7 +76,7 @@
     ov = D.createElement("div"); ov.id = "cable-pair"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Pair a phone remote");
     ov.innerHTML = '<div class="cp-box"><div class="cp-qr" aria-label="QR code: open the Cable Remote on your phone"></div><div class="cp-tx">' +
       '<h2>&#9783; Phone <b>Remote</b></h2><p><b>1.</b> Point your phone\u2019s camera at the code and tap the link.</p>' +
-      '<p><b>2.</b> Or open <span class="cp-url">chasebdillard-ai.github.io/cable/remote</span> and enter:</p><div class="cp-code"></div>' +
+      '<p><b>2.</b> Or open <span class="cp-url">watch.cable-tv.workers.dev/remote</span> and enter:</p><div class="cp-code"></div>' +
       '<div class="cp-st">Connecting\u2026</div><div class="cp-btns"><button type="button" data-p="done">Done</button><button type="button" data-p="reset">Unpair all phones</button></div></div></div>';
     D.body.appendChild(ov); sel = 0; hi();
     ov.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-p]"); if (b) act(b.dataset.p); else if (e.target === ov) closeOv(); });

@@ -1,10 +1,10 @@
 #!/bin/sh
 # Cable for Enigma2 (VU+, Dreambox, Zgemma, Octagon, GigaBlue, Edision ...). 2026-12-21.
 # Run on the box (Telnet/SSH as root):
-#   wget -qO- https://chasebdillard-ai.github.io/cable/enigma2/install.sh | sh
+#   wget -qO- https://watch.cable-tv.workers.dev/enigma2/install.sh | sh
 # Optional: ... | sh -s exteplayer   (use exteplayer3 / service 5001 instead of GStreamer 4097)
 # Adds the "Cable" bouquet (every live channel) and the Cable TV guide for EPGImport. Re-run any time to update.
-BASE="https://chasebdillard-ai.github.io/cable/enigma2"
+BASE="https://watch.cable-tv.workers.dev/enigma2"
 E2=/etc/enigma2
 set -e
 echo "Cable: downloading channel list..."

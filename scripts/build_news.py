@@ -22,7 +22,7 @@ import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
-UA = "Mozilla/5.0 (compatible; CableNewsBot/1.0; +https://chasebdillard-ai.github.io/cable/)"
+UA = "Mozilla/5.0 (compatible; CableNewsBot/1.0; +https://watch.cable-tv.workers.dev/)"
 # (source, url, kind, place) kind: top | nat | biz | sports | ent | wx | loc
 NATIONAL = [
     ("AP", "https://feedx.net/rss/ap.xml", "top", None),

@@ -7,7 +7,7 @@ Turn any Raspberry Pi (**Pi 4**, **Pi 5**, **Pi 3B+**, or **Pi Zero 2 W**) plugg
 Flash **Raspberry Pi OS (Desktop)** onto a microSD card, connect to Wi-Fi/Ethernet, open a Terminal on the Pi (or via SSH), and run:
 
 ```bash
-curl -fsSL https://chasebdillard-ai.github.io/cable/pi/install.sh | bash
+curl -fsSL https://watch.cable-tv.workers.dev/pi/install.sh | bash
 ```
 
 Then reboot:

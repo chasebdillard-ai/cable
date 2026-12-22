@@ -1,6 +1,6 @@
 // Strict origin allowlist + security headers shared across Cable PPV Edge Functions.
 const ALLOWED_ORIGINS = new Set([
-  "https://chasebdillard-ai.github.io",
+  "https://chasebdillard-ai.github.io", "https://watch.cable-tv.workers.dev",
   "http://localhost:8000",
   "http://localhost:3000",
   "http://127.0.0.1:8000",

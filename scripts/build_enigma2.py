@@ -14,7 +14,7 @@ from urllib.parse import quote
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://chasebdillard-ai.github.io/cable"
+BASE = "https://watch.cable-tv.workers.dev"
 
 
 def main():

@@ -233,7 +233,7 @@ sub settingsOpen(k as String)
     else if k = "remote"
         openPair()
     else if k = "account"
-        modalInfo("Sign in / create account", "Cable accounts live in the web app (chasebdillard-ai.github.io/cable > Settings > Sign in). Once you" + Chr(8217) + "re signed in there, open Sync profiles on your phone to get a code, then enter it here under Sync profiles to bring your profiles and favorites to this Roku.")
+        modalInfo("Sign in / create account", "Cable accounts live in the web app (watch.cable-tv.workers.dev > Settings > Sign in). Once you" + Chr(8217) + "re signed in there, open Sync profiles on your phone to get a code, then enter it here under Sync profiles to bring your profiles and favorites to this Roku.")
     else if k = "app"
         odGo("app", {})
     else if k = "donate"
@@ -243,7 +243,7 @@ sub settingsOpen(k as String)
     else if k = "clrrec"
         modalChoose("Clear recent channels?", "", ["Cancel", "Clear"], "clrrec")
     else if k = "about"
-        modalInfo("About Cable", "Free TV, the way it used to be. " + setItems()[setItems().count() - 1].v + "." + Chr(10) + Chr(10) + "chasebdillard-ai.github.io/cable" + Chr(10) + "Contact: OfficialCable@protonmail.com")
+        modalInfo("About Cable", "Free TV, the way it used to be. " + setItems()[setItems().count() - 1].v + "." + Chr(10) + Chr(10) + "watch.cable-tv.workers.dev" + Chr(10) + "Contact: OfficialCable@protonmail.com")
     end if
 end sub
 

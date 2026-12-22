@@ -2,10 +2,10 @@
 # Cable Box for Raspberry Pi — 1-command turnkey kiosk installer
 # Works on Raspberry Pi OS Desktop (Pi 3B+, Pi 4, Pi 5, Zero 2 W; X11 & Wayland).
 # Usage:
-#   curl -fsSL https://chasebdillard-ai.github.io/cable/pi/install.sh | bash
+#   curl -fsSL https://watch.cable-tv.workers.dev/pi/install.sh | bash
 set -euo pipefail
 
-CABLE_URL="${CABLE_URL:-https://chasebdillard-ai.github.io/cable/?tv=1&pi=1}"
+CABLE_URL="${CABLE_URL:-https://watch.cable-tv.workers.dev/?tv=1&pi=1}"
 BOX_DIR="$HOME/cable-box"
 AUTOSTART_DIR="$HOME/.config/autostart"
 
@@ -86,7 +86,7 @@ export DISPLAY="\${DISPLAY:-:0}"
 
 # Wait briefly for Wi-Fi / Ethernet on boot
 for _ in 1 2 3 4 5 6 7 8 9 10; do
-  curl -fsSI --max-time 2 "https://chasebdillard-ai.github.io/cable/" >/dev/null 2>&1 && break
+  curl -fsSI --max-time 2 "https://watch.cable-tv.workers.dev/" >/dev/null 2>&1 && break
   sleep 1
 done
 

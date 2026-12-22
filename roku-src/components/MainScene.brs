@@ -2,9 +2,9 @@
 sub init()
     info = CreateObject("roAppInfo")
     m.base = info.GetValue("feed_base")
-    if m.base = "" then m.base = "https://chasebdillard-ai.github.io/cable/roku/v2/"
+    if m.base = "" then m.base = "https://watch.cable-tv.workers.dev/roku/v2/"
     if Right(m.base, 1) <> "/" then m.base = m.base + "/"
-    m.site = "https://chasebdillard-ai.github.io/cable/"
+    m.site = "https://watch.cable-tv.workers.dev/"
     m.perksUrl = info.GetValue("perks_url")
     if m.perksUrl = "" then m.perksUrl = m.site + "perks.json"
     m.version = info.GetVersion()

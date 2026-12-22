@@ -55,7 +55,7 @@ NETLOGO = {"AnimalPlanet": "animalplanet", "COPSFE": "code3", "OPLive": "code3",
            "BET": "bet", "PokemonTV": "kidswb", "Pokemon": "kidswb", "RegularShow": "cn", "TotalDrama": "cn", "AquaTeen": "cn", "RickMorty": "cn",
            "PBSKids": "pbskids", "DC": "dc", "Crunchyroll": "anime", "CrunchyrollDubs": "anime",
            "AvatarLegends": "anime", "TCM": "tcmplus", "Friends": "friends", "TVGuide": "tvguide"}
-SITE = "https://chasebdillard-ai.github.io/cable/"
+SITE = "https://watch.cable-tv.workers.dev/"
 
 
 def _has(g, L):

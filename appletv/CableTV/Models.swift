@@ -67,11 +67,11 @@ struct Channel: Identifiable, Hashable, Decodable {
     }
 
     var logoURL: URL? {
-        URL(string: "https://chasebdillard-ai.github.io/cable/logos/\(id).png")
+        URL(string: "https://watch.cable-tv.workers.dev/logos/\(id).png")
     }
 
     var whiteLogoURL: URL? {
-        URL(string: "https://chasebdillard-ai.github.io/cable/logos/\(id)-w.png")
+        URL(string: "https://watch.cable-tv.workers.dev/logos/\(id)-w.png")
     }
 
     var displayCall: String {

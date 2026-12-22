@@ -910,7 +910,7 @@
   <channel id="cheddar">4097:0:1:C1C5:0:0:0:0:0:0:</channel>
   <channel id="yahoofinance">4097:0:1:C1C6:0:0:0:0:0:0:https%3A//yahoo-samsung.amagi.tv/playlist.m3u8</channel>
   <channel id="yahoofinance">4097:0:1:C1C6:0:0:0:0:0:0:</channel>
-  <channel id="weatherchannel">4097:0:1:C1C7:0:0:0:0:0:0:https%3A//chasebdillard-ai.github.io/cable/twc.m3u8</channel>
+  <channel id="weatherchannel">4097:0:1:C1C7:0:0:0:0:0:0:https%3A//watch.cable-tv.workers.dev/twc.m3u8</channel>
   <channel id="weatherchannel">4097:0:1:C1C7:0:0:0:0:0:0:</channel>
   <channel id="foxweather">4097:0:1:C1C8:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8</channel>
   <channel id="foxweather">4097:0:1:C1C8:0:0:0:0:0:0:</channel>

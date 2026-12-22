@@ -140,7 +140,7 @@ insert into public.ppv_events (
   'Cable Main Event — Live Special',
   'Live HD Broadcast + 72-Hour On Demand Replay',
   'Replace this draft with your first licensed live PPV event, attach a Cloudflare Stream UID in ppv_streams, and switch status to upcoming or live.',
-  'https://chasebdillard-ai.github.io/cable/og.png',
+  'https://watch.cable-tv.workers.dev/og.png',
   1499,
   'usd',
   now() + interval '7 days',

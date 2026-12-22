@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<widget xmlns:tizen="http://tizen.org/ns/widgets" xmlns="http://www.w3.org/ns/widgets" id="https://chasebdillard-ai.github.io/cable" version="1.1.0" viewmodes="maximized">
+<widget xmlns:tizen="http://tizen.org/ns/widgets" xmlns="http://www.w3.org/ns/widgets" id="https://watch.cable-tv.workers.dev" version="1.1.0" viewmodes="maximized">
   <tizen:application id="CableTVApp.Cable" package="CableTVApp" required_version="3.0"/>
-  <author href="https://chasebdillard-ai.github.io/cable">Cable</author>
+  <author href="https://watch.cable-tv.workers.dev">Cable</author>
   <content src="index.html"/>
   <description>Cable - 600+ Free Live TV Channels, Program Guide &amp; On Demand</description>
   <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
@@ -13,5 +13,5 @@
   <tizen:profile name="tv-samsung"/>
   <tizen:setting screen-orientation="landscape" context-menu="enable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
   <access origin="*" subdomains="true"/>
-  <tizen:allow-navigation>chasebdillard-ai.github.io</tizen:allow-navigation>
+  <tizen:allow-navigation>chasebdillard-ai.github.io watch.cable-tv.workers.dev</tizen:allow-navigation>
 </widget>

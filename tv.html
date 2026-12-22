@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* Cable moved to Cloudflare (2026-12-21): github.io forwards browsers to watch.cable-tv.workers.dev and carries this device's saved data (profiles, Perks/After Dark unlocks, favorites, settings) in the hop. ES5. */(function(){try{var L=location,h=L.hostname;if(h==="chasebdillard-ai.github.io"&&!/[?&]nomove=1/.test(L.search)){var d={},i,k;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);d[k]=localStorage.getItem(k)}}catch(e){}var p=L.pathname.replace(/^\/cable/,"")||"/",j=JSON.stringify(d),q="";if(j.length>2&&j.length<1500000){q="#lsmig="+encodeURIComponent(j)}else if(L.hash){q=L.hash}L.replace("https://watch.cable-tv.workers.dev"+p+L.search+q);return}if(/^#lsmig=/.test(L.hash)){var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o){if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k])}}localStorage.setItem("cable_moved","1");history.replaceState(null,"",L.pathname+L.search)}}catch(e){}})();</script>
+
 <meta charset="utf-8">
 <script src="gate.js?v=7e1be65d"></script>
 <script src="donate.js?v=869e0517"></script>
@@ -94,7 +96,7 @@ th{background:#eef1f6;color:#0b0e17}
         <li>Press <b>Install</b>, then <b>Open</b>. Cable shows up in Your Apps &amp; Channels &mdash; move it to the front row if you like.</li>
       </ol>
       <p>Cable powers on to your last channel with sound. The screen stays awake while you watch. Use the remote as listed under <a href="#remote">Remote buttons</a>: <b>Menu (&#9776;)</b> opens the Guide, <b>&#9654;&#9654; / &#9664;&#9664;</b> change channels.</p>
-      <p class="note">Direct link (if you'd rather not use the code): <code>https://chasebdillard-ai.github.io/tv-apps/cable.apk</code></p>
+      <p class="note">Direct link (if you'd rather not use the code): <code>https://watch.cable-tv.workers.dev/app/cable.apk</code></p>
     </div></div>
 
     <div class="box" id="googletv"><h2>Google TV / TCL / Walmart Onn 4K / Android TV <small>Same app &middot; code 4793854</small></h2><div class="in">
@@ -108,7 +110,7 @@ th{background:#eef1f6;color:#0b0e17}
       <p>Cable appears in the Apps row with its own TV banner and includes all 456 channels, the full Guide, and On Demand. On the TV remote: <b>OK</b> = Info, <b>&#9650;&#9660;</b> = channels, <b>Back</b> closes menus (press twice on live TV to leave the app).</p>
     </div></div>
 
-        <div class="box" id="check"><h2>Will Cable work on my TV? <small>One-minute test</small></h2><div class="in"><p>Open <code>chasebdillard-ai.github.io/cable/check.html</code> in your TV's browser. It tests that exact TV and tells you if Cable runs fully, runs with fallbacks, or won't run, and lets you send the results to us. <a class="btn" href="check.html">Open the check</a></p></div></div>
+        <div class="box" id="check"><h2>Will Cable work on my TV? <small>One-minute test</small></h2><div class="in"><p>Open <code>watch.cable-tv.workers.dev/check.html</code> in your TV's browser. It tests that exact TV and tells you if Cable runs fully, runs with fallbacks, or won't run, and lets you send the results to us. <a class="btn" href="check.html">Open the check</a></p></div></div>
 <div class="box" id="samsung"><h2>Samsung Smart TVs (Tizen) <small>Native .wgt App, Built-In Browser, or M3U</small></h2><div class="in">
       <p><b>Option A &mdash; Samsung Home-Screen App (full screen, all 456 channels, hardware remote keys):</b></p>
       <ol>
@@ -117,14 +119,14 @@ th{background:#eef1f6;color:#0b0e17}
         <li>Choose <b>Install from GitHub</b> and type <code>chasebdillard-ai/cable</code>. It installs and signs Cable for your TV automatically (no Tizen Studio, no certificates). Prefer a file? <a class="btn" href="https://github.com/chasebdillard-ai/cable/releases/download/tv-apps/Cable.wgt">Download Cable.wgt</a></li>
         <li><b>Cable</b> appears directly on your Samsung Smart Hub with full Samsung remote support (arrows, OK, Back, CH +/&minus;, numbers 0&ndash;9, and Red/Green/Yellow/Blue buttons).</li>
       </ol>
-      <p><b>Option B &mdash; Samsung Internet Browser (zero install, all 456 channels):</b> Open Samsung's built-in <b>Internet</b> app &rarr; go to <span class="pill">aftv.news/9792225</span> (or <code>chasebdillard-ai.github.io/cable/?tv=1</code>) &rarr; bookmark it &rarr; press <b>OK</b> on <b>Press OK to start</b>.</p>
-      <p><b>Option C &mdash; Samsung App Store M3U Player (355 live streaming channels):</b> Load <code>https://chasebdillard-ai.github.io/cable/cable.m3u</code> and <code>https://chasebdillard-ai.github.io/cable/epg.xml</code> in any Tizen IPTV player (e.g., <i>IBO Player</i> or <i>Smart IPTV</i>).</p>
+      <p><b>Option B &mdash; Samsung Internet Browser (zero install, all 456 channels):</b> Open Samsung's built-in <b>Internet</b> app &rarr; go to <span class="pill">aftv.news/9792225</span> (or <code>watch.cable-tv.workers.dev/?tv=1</code>) &rarr; bookmark it &rarr; press <b>OK</b> on <b>Press OK to start</b>.</p>
+      <p><b>Option C &mdash; Samsung App Store M3U Player (355 live streaming channels):</b> Load <code>https://watch.cable-tv.workers.dev/cable.m3u</code> and <code>https://watch.cable-tv.workers.dev/epg.xml</code> in any Tizen IPTV player (e.g., <i>IBO Player</i> or <i>Smart IPTV</i>).</p>
     </div></div>
 
     <div class="box" id="lg"><h2>LG Smart TVs (webOS) <small>Web Browser, Homebrew Channel, or Developer Mode</small></h2><div class="in">
-      <p><b>Option A &mdash; LG Web Browser (zero install, every LG TV):</b> open LG's <b>Web Browser</b> app and go to <code>chasebdillard-ai.github.io/cable/?tv=1</code>. Press OK on &ldquo;Press OK to start&rdquo;. Tip: add it to your Bookmarks so it's one click next time. Not sure your TV can run it? Open <code>chasebdillard-ai.github.io/cable/check.html</code> first.</p>
+      <p><b>Option A &mdash; LG Web Browser (zero install, every LG TV):</b> open LG's <b>Web Browser</b> app and go to <code>watch.cable-tv.workers.dev/?tv=1</code>. Press OK on &ldquo;Press OK to start&rdquo;. Tip: add it to your Bookmarks so it's one click next time. Not sure your TV can run it? Open <code>watch.cable-tv.workers.dev/check.html</code> first.</p>
       <p><b>Option B &mdash; Home-screen app with the Homebrew Channel (one step):</b> if your LG already has the <b>webOS Homebrew Channel</b>, open it &rarr; <b>Settings</b> &rarr; <b>Add repository</b> and enter:</p>
-      <p><code>https://chasebdillard-ai.github.io/cable/webos/repo.json</code></p>
+      <p><code>https://watch.cable-tv.workers.dev/webos/repo.json</code></p>
       <p>Cable then shows up in the Homebrew Channel's app list: select it and press <b>Install</b>. Cable appears on your Home bar, full screen, with Magic Remote support (arrows, OK, Back, CH +/&minus;, numbers and color buttons), and it updates itself because the app always opens the latest Cable.</p>
       <p><b>Option C &mdash; Home-screen app with Developer Mode (no Homebrew Channel needed):</b></p>
       <ol>
@@ -133,18 +135,18 @@ th{background:#eef1f6;color:#0b0e17}
         <li>On your computer, open <b>webOS Dev Manager</b> (free), add your TV, click <b>Install</b>, and pick <code>cable-webos.ipk</code>.</li>
         <li>Developer Mode sessions run out: open the Developer Mode app every few weeks and press <b>Extend</b>, or LG removes the app.</li>
       </ol>
-      <p><b>Option D &mdash; Any IPTV/M3U player from the LG Content Store (live channels only):</b> playlist <code>https://chasebdillard-ai.github.io/cable/cable.m3u</code> and guide <code>https://chasebdillard-ai.github.io/cable/epg.xml</code>.</p>
+      <p><b>Option D &mdash; Any IPTV/M3U player from the LG Content Store (live channels only):</b> playlist <code>https://watch.cable-tv.workers.dev/cable.m3u</code> and guide <code>https://watch.cable-tv.workers.dev/epg.xml</code>.</p>
     </div></div>
     <div class="box" id="enigma2"><h2>Enigma2 boxes <small>VU+, Dreambox, Zgemma, Octagon, GigaBlue, Edision &amp; more</small></h2><div class="in">
       <p>Cable's live channels come to your Enigma2 receiver as a normal <b>Cable</b> bouquet, with a TV guide.</p>
       <ol>
         <li>Connect to your box with Telnet or SSH (PuTTY on Windows, Terminal on Mac) as <code>root</code>, at the box's IP address.</li>
-        <li>Paste this and press Enter:<br><code>wget -qO- https://chasebdillard-ai.github.io/cable/enigma2/install.sh | sh</code></li>
+        <li>Paste this and press Enter:<br><code>wget -qO- https://watch.cable-tv.workers.dev/enigma2/install.sh | sh</code></li>
         <li>Press OK on your remote, open the bouquet list, and pick <b>Cable</b>. Channels are numbered like they are on Cable.</li>
         <li>TV guide: install <b>EPGImport</b> (Plugins &rarr; Download plugins &rarr; Extensions) if you don't have it, then in EPGImport &rarr; Sources tick <b>Cable</b> and run <b>Manual import</b>. The guide refreshes every 6 hours.</li>
       </ol>
-      <p>Channels stutter or won't play? Run the installer with exteplayer3 instead: <code>wget -qO- https://chasebdillard-ai.github.io/cable/enigma2/install.sh | sh -s exteplayer</code> (needs ServiceApp + exteplayer3). Run the installer again any time to pick up new channels.</p>
-      <p>Prefer an IPTV plugin (e2m3u2bouquet, Jedi Maker Xtream, XStreamity, IPTV Player)? Use <code>https://chasebdillard-ai.github.io/cable/cable.m3u</code> with the guide <code>https://chasebdillard-ai.github.io/cable/epg.xml</code>.</p>
+      <p>Channels stutter or won't play? Run the installer with exteplayer3 instead: <code>wget -qO- https://watch.cable-tv.workers.dev/enigma2/install.sh | sh -s exteplayer</code> (needs ServiceApp + exteplayer3). Run the installer again any time to pick up new channels.</p>
+      <p>Prefer an IPTV plugin (e2m3u2bouquet, Jedi Maker Xtream, XStreamity, IPTV Player)? Use <code>https://watch.cable-tv.workers.dev/cable.m3u</code> with the guide <code>https://watch.cable-tv.workers.dev/epg.xml</code>.</p>
       <p class="note">Enigma2 plays Cable's live streaming channels. Cable's own scheduled channels (like Chase's Channel and A&amp;E) and On Demand play in the Cable app or web player.</p>
     </div></div>
 
@@ -153,12 +155,12 @@ th{background:#eef1f6;color:#0b0e17}
       <p><b>Option A &mdash; Full Cable (All 456 channels, Guide, On Demand &amp; YouTube channels) in Microsoft Edge:</b></p>
       <ol>
         <li>Open the pre-installed <b>Microsoft Edge</b> app on your Xbox.</li>
-        <li>Go to <code>chasebdillard-ai.github.io/cable</code> (or <span class="pill">aftv.news/9792225</span>). Cable automatically switches into full 10-foot TV mode.</li>
+        <li>Go to <code>watch.cable-tv.workers.dev</code> (or <span class="pill">aftv.news/9792225</span>). Cable automatically switches into full 10-foot TV mode.</li>
         <li>Press <b>A</b> on <b>Press OK to start</b>. Pin the page to Favorites (or pin Edge to Home) for 1-click access.</li>
         <li>Tip: In Edge, press <b>Menu (&#9776;) &rarr; Full screen</b> (or click Full screen in Cable's controls) to hide the address bar.</li>
       </ol>
       <p><b>Xbox Controller Controls (built into Cable):</b> <b>D-pad / Left Stick</b> = navigate, <b>A</b> = OK / Tune, <b>B</b> = Back, <b>X</b> = Program Guide, <b>Y</b> = Home, <b>LB / RB</b> = Channel &minus;/+ (or page up/down in Guide), <b>LT / RT</b> = Rewind / Fast-forward, <b>View</b> = Info banner, <b>Menu</b> = Channel list, <b>L3</b> = Captions, <b>R3</b> = Last channel.</p>
-      <p><b>Option B &mdash; Native Store App via Kodi (355 HLS Live Channels):</b> Install <b>Kodi</b> from the Xbox Microsoft Store &rarr; Add-ons &rarr; <b>PVR IPTV Simple Client</b> &rarr; set M3U URL to <code>https://chasebdillard-ai.github.io/cable/cable.m3u</code> and XMLTV Guide URL to <code>https://chasebdillard-ai.github.io/cable/epg.xml</code>.</p>
+      <p><b>Option B &mdash; Native Store App via Kodi (355 HLS Live Channels):</b> Install <b>Kodi</b> from the Xbox Microsoft Store &rarr; Add-ons &rarr; <b>PVR IPTV Simple Client</b> &rarr; set M3U URL to <code>https://watch.cable-tv.workers.dev/cable.m3u</code> and XMLTV Guide URL to <code>https://watch.cable-tv.workers.dev/epg.xml</code>.</p>
     </div></div>
 
     <div class="box" id="roku"><h2>Roku &amp; TCL Roku TV <small>355 Live HLS Channels + Phone Remote</small></h2><div class="in">
@@ -184,8 +186,8 @@ th{background:#eef1f6;color:#0b0e17}
         <li><b>Plex Live TV &amp; DVR (355 live streaming channels):</b> Run <b>Threadfin</b> (or xTeVe) alongside Plex Media Server (requires Plex Pass), paste the URLs below, then add the virtual tuner under <b>Plex Settings &rarr; Live TV &amp; DVR</b>. Watch in the official Plex app on <b>PS5, PS4, Apple TV, Roku, LG, Samsung, Xbox, iOS &amp; Android</b>.</li>
         <li><b>Jellyfin Live TV (355 HLS channels &mdash; free, no tuner bridge):</b> In Jellyfin Dashboard &rarr; <b>Live TV &rarr; Add Tuner (M3U)</b> and <b>Add Guide Data (XMLTV)</b> using the exact same URLs below!</li>
       </ul>
-      <p>M3U Playlist: <code>https://chasebdillard-ai.github.io/cable/cable.m3u</code><br>
-         XMLTV Guide: <code>https://chasebdillard-ai.github.io/cable/epg.xml</code></p>
+      <p>M3U Playlist: <code>https://watch.cable-tv.workers.dev/cable.m3u</code><br>
+         XMLTV Guide: <code>https://watch.cable-tv.workers.dev/epg.xml</code></p>
       <p class="note">PlayStation note: Sony does not include a public web browser on PS5, so Plex is the cleanest way to watch inside PS4/PS5 (or run Cable directly on your <a href="#samsung">Samsung</a>, <a href="#lg">LG</a>, <a href="#googletv">TCL / Google TV</a>, or <a href="#xbox">Xbox</a> for all 456 channels).</p>
     </div></div>
 
@@ -222,7 +224,7 @@ th{background:#eef1f6;color:#0b0e17}
       <ul>
         <li>Open Cable in <b>Chrome or Edge</b> (computer or Android) and tap the built-in <b>Cast</b> button on the player bar to stream any of Cable's <b>355 live HLS channels</b> natively to any <b>Chromecast, Vizio SmartCast TV, Google Nest Hub, or Cast-enabled TV</b>.</li>
         <li>Your phone/laptop automatically switches into a live <b>Cast Remote</b> (CH +/-, Guide, Mute, CC, Disconnect) and stays in sync as you flip channels!</li>
-        <li>Want a custom Cable-branded Cast receiver screen? Register <code>https://chasebdillard-ai.github.io/cable/cast/receiver.html</code> in the Google Cast SDK Console and pass <code>?castapp=YOUR_ID</code>.</li>
+        <li>Want a custom Cable-branded Cast receiver screen? Register <code>https://watch.cable-tv.workers.dev/cast/receiver.html</code> in the Google Cast SDK Console and pass <code>?castapp=YOUR_ID</code>.</li>
       </ul>
       <p class="note">For Chromecast with Google TV / Google TV Streamer, you can also install the standalone Android TV app (see <a href="#googletv">Google TV</a>) for all 456 channels + On Demand.</p>
     </div></div>
@@ -230,7 +232,7 @@ th{background:#eef1f6;color:#0b0e17}
     <div class="box" id="desktop"><h2>Windows, Mac &amp; Chromebook Desktop App <small>Standalone App + Quick Shortcuts</small></h2><div class="in">
       <p>Install Cable directly onto your <b>Windows taskbar</b>, <b>macOS Dock</b>, or <b>Chromebook shelf</b> as a standalone desktop app (all 456 channels, keyboard shortcuts, and Bluetooth controller support):</p>
       <ul>
-        <li><b>Chrome / Edge (Windows, Mac, Linux, Chromebook):</b> Open <code>chasebdillard-ai.github.io/cable</code> and click the <b>Install Cable</b> icon in the right side of the address bar (or menu &rarr; <b>Save and share / Apps &rarr; Install Cable</b>).</li>
+        <li><b>Chrome / Edge (Windows, Mac, Linux, Chromebook):</b> Open <code>watch.cable-tv.workers.dev</code> and click the <b>Install Cable</b> icon in the right side of the address bar (or menu &rarr; <b>Save and share / Apps &rarr; Install Cable</b>).</li>
         <li><b>Safari (macOS Sonoma+):</b> Open Cable &rarr; <b>File &rarr; Add to Dock&hellip;</b> &rarr; <b>Add</b>.</li>
         <li><b>Right-click App Shortcuts:</b> Right-click the installed Cable icon in your taskbar/dock to jump straight into <b>Live TV</b> (<code>?start=tv</code>), <b>Program Guide</b> (<code>?start=guide</code>), <b>On Demand</b> (<code>?start=od</code>), or <b>Search</b> (<code>?start=search</code>).</li>
       </ul>
@@ -239,15 +241,15 @@ th{background:#eef1f6;color:#0b0e17}
 
     <div class="box" id="vr"><h2>Meta Quest &amp; Apple Vision Pro <small>Giant Spatial Cinema &middot; All 456 Channels</small></h2><div class="in">
       <ul>
-        <li><b>Meta Quest (Quest 2, Quest 3, Quest 3S &amp; Quest Pro):</b> Open the built-in <b>Meta Quest Browser</b> &rarr; go to <code>chasebdillard-ai.github.io/cable</code> &rarr; tap <b>Press OK to start</b> &rarr; resize the browser panel into a giant curved theater screen (or toggle full-screen Cinema mode). Supports Quest Touch pointer, hand tracking, and paired Bluetooth controllers &mdash; <b>all 456 channels + On Demand</b> play natively.</li>
-        <li><b>Apple Vision Pro (visionOS):</b> Open <b>Safari</b> &rarr; go to <code>chasebdillard-ai.github.io/cable</code> &rarr; pinch <b>Press OK to start</b> and place the floating Cable screen anywhere in your room (all 456 channels + On Demand).</li>
+        <li><b>Meta Quest (Quest 2, Quest 3, Quest 3S &amp; Quest Pro):</b> Open the built-in <b>Meta Quest Browser</b> &rarr; go to <code>watch.cable-tv.workers.dev</code> &rarr; tap <b>Press OK to start</b> &rarr; resize the browser panel into a giant curved theater screen (or toggle full-screen Cinema mode). Supports Quest Touch pointer, hand tracking, and paired Bluetooth controllers &mdash; <b>all 456 channels + On Demand</b> play natively.</li>
+        <li><b>Apple Vision Pro (visionOS):</b> Open <b>Safari</b> &rarr; go to <code>watch.cable-tv.workers.dev</code> &rarr; pinch <b>Press OK to start</b> and place the floating Cable screen anywhere in your room (all 456 channels + On Demand).</li>
       </ul>
     </div></div>
 
     <div class="box" id="tesla"><h2>Tesla &amp; In-Car Screens <small>Parked &amp; Supercharging &middot; All 456 Channels</small></h2><div class="in">
       <ol>
-        <li>While parked, open your Tesla's built-in <b>Browser</b> app and go to <code>chasebdillard-ai.github.io/cable</code> (bookmark it for quick access at Superchargers).</li>
-        <li><b>Full-screen Theater Mode tip:</b> Open the <b>YouTube</b> app in Tesla Theater (or a fullscreen shortcut site such as <i>FullScreenTesla</i>), navigate to <code>chasebdillard-ai.github.io/cable</code>, and tap <b>Press OK to start</b> to watch all 456 channels edge-to-edge on the center display!</li>
+        <li>While parked, open your Tesla's built-in <b>Browser</b> app and go to <code>watch.cable-tv.workers.dev</code> (bookmark it for quick access at Superchargers).</li>
+        <li><b>Full-screen Theater Mode tip:</b> Open the <b>YouTube</b> app in Tesla Theater (or a fullscreen shortcut site such as <i>FullScreenTesla</i>), navigate to <code>watch.cable-tv.workers.dev</code>, and tap <b>Press OK to start</b> to watch all 456 channels edge-to-edge on the center display!</li>
       </ol>
       <p class="note">Also works in <b>Android Automotive</b> vehicles (Polestar, Volvo, GM, Honda, Rivian) via the parked Chrome/Vivaldi browser. Always watch only while parked.</p>
     </div></div>
@@ -257,7 +259,7 @@ th{background:#eef1f6;color:#0b0e17}
       <ol>
         <li>Flash <b>Raspberry Pi OS (Desktop)</b> onto a microSD card and connect your Pi to Wi-Fi or Ethernet.</li>
         <li>Open a Terminal on the Pi (or connect over SSH) and run this 1-line installer:<br>
-          <code>curl -fsSL https://chasebdillard-ai.github.io/cable/pi/install.sh | bash</code></li>
+          <code>curl -fsSL https://watch.cable-tv.workers.dev/pi/install.sh | bash</code></li>
         <li>Reboot (<code>sudo reboot</code>). Your Pi now boots straight into Cable in full-screen 10-foot TV mode!</li>
       </ol>
       <p><a class="btn" href="pi/install.sh">View install.sh</a> <a class="btn" href="pi/README.md">Read Setup Guide</a></p>
@@ -267,16 +269,16 @@ th{background:#eef1f6;color:#0b0e17}
     <div class="box" id="android"><h2>Android phones &amp; tablets <small>App or Home-screen shortcut</small></h2><div class="in">
       <p><b>Option A &mdash; the app</b> (same file as the TV app; it turns itself into the phone layout):</p>
       <ol>
-        <li>On the phone, open <a class="btn" href="https://chasebdillard-ai.github.io/tv-apps/cable.apk">Download Cable for Android</a> and tap the download when it finishes.</li>
+        <li>On the phone, open <a class="btn" href="https://watch.cable-tv.workers.dev/app/cable.apk">Download Cable for Android</a> and tap the download when it finishes.</li>
         <li>If asked, allow your browser to <b>install unknown apps</b>, then tap <b>Install</b>.</li>
       </ol>
-      <p><b>Option B &mdash; no install:</b> open <code>chasebdillard-ai.github.io/cable</code> in <b>Chrome</b>, tap <b>&#8942; &rarr; Install app</b> (or <b>Add to Home screen</b>). Cable opens full screen with its own icon, like an app. Samsung Internet: <b>&#9776; &rarr; Add page to &rarr; Home screen</b>.</p>
+      <p><b>Option B &mdash; no install:</b> open <code>watch.cable-tv.workers.dev</code> in <b>Chrome</b>, tap <b>&#8942; &rarr; Install app</b> (or <b>Add to Home screen</b>). Cable opens full screen with its own icon, like an app. Samsung Internet: <b>&#9776; &rarr; Add page to &rarr; Home screen</b>.</p>
       <p class="note">Adapts cleanly to every phone size, including foldables (Galaxy Z Fold, Pixel Fold, iPhone Duo).</p>
     </div></div>
 
     <div class="box" id="ios"><h2>iPhone &amp; iPad <small>Add to Home Screen</small></h2><div class="in">
       <ol>
-        <li>Open <code>chasebdillard-ai.github.io/cable</code> in <b>Safari</b>.</li>
+        <li>Open <code>watch.cable-tv.workers.dev</code> in <b>Safari</b>.</li>
         <li>Tap <b>Share</b> (&#8679;) &rarr; <b>Add to Home Screen</b> &rarr; <b>Add</b>.</li>
         <li>Open <b>Cable</b> from the Home Screen: it runs full screen with no Safari bars and the Cable icon. Tap <b>Press OK to start</b> once to turn sound on (Apple requires one tap).</li>
       </ol>
@@ -302,7 +304,7 @@ th{background:#eef1f6;color:#0b0e17}
       <p>Use your iPhone or Android phone as the remote: arrows + OK, Back, Guide, Menu, CH &#9650;&#9660;, a number pad, Last, mute/volume, play/pause in ON DEMAND, Record and My DVR, plus a channel list with logos and what's on now &mdash; tap to tune.</p>
       <ol>
         <li>On the TV, open Cable &rarr; <b>Main Menu &rsaquo; Phone Remote</b> (Fire TV / Google TV: press <b>OK</b> on live TV and pick <b>PHONE REMOTE</b>; Roku: press <b>&#10033;</b>).</li>
-        <li>Point your phone's camera at the QR code, or open <a href="remote/"><b>chasebdillard-ai.github.io/cable/remote</b></a> and type the 6-character code.</li>
+        <li>Point your phone's camera at the QR code, or open <a href="remote/"><b>watch.cable-tv.workers.dev/remote</b></a> and type the 6-character code.</li>
         <li>That's it &mdash; the phone remembers your TV. iPhone: <b>Share &rsaquo; Add to Home Screen</b> keeps it one tap away.</li>
       </ol>
       <p class="note">Works with Fire TV, Google TV, Samsung Tizen, LG webOS, Xbox, Raspberry Pi, Roku (v1.1), smart-TV browsers and computers. "Unpair all phones" on the TV's Phone Remote screen disconnects every paired phone.</p>

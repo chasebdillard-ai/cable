@@ -1,425 +1,425 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tv generator-info-name="Cable" generator-info-url="https://chasebdillard-ai.github.io/cable/">
-  <channel id="ion"><display-name>ION</display-name><display-name>7</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ion.png" /></channel>
-  <channel id="thenest"><display-name>The Nest</display-name><display-name>10</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/thenest.png" /></channel>
-  <channel id="afv"><display-name>America's Funniest Videos</display-name><display-name>15</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/afv.png" /></channel>
-  <channel id="bloomorig"><display-name>Bloomberg Originals</display-name><display-name>16</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/bloomorig.png" /></channel>
-  <channel id="stadium"><display-name>Stadium</display-name><display-name>18</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/stadium.png" /></channel>
-  <channel id="yugioh"><display-name>Yu-Gi-Oh!</display-name><display-name>20</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/yugioh.png" /></channel>
-  <channel id="storiesamc"><display-name>Stories by AMC</display-name><display-name>21</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/storiesamc.png" /></channel>
-  <channel id="failarmy"><display-name>FailArmy</display-name><display-name>22</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/failarmy.png" /></channel>
-  <channel id="swactv"><display-name>SWAC TV</display-name><display-name>24</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/swactv.png" /></channel>
-  <channel id="cwforever"><display-name>CW Forever</display-name><display-name>27</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/cwforever.png" /></channel>
-  <channel id="bobbyflay"><display-name>Best of Bobby Flay</display-name><display-name>28</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/bobbyflay.png" /></channel>
-  <channel id="ionmystery"><display-name>ION Mystery</display-name><display-name>30</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ionmystery.png" /></channel>
-  <channel id="travelesc"><display-name>Travel Escapes</display-name><display-name>31</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/travelesc.png" /></channel>
-  <channel id="gettv"><display-name>get.</display-name><display-name>32</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/gettv.png" /></channel>
-  <channel id="amcthrillers"><display-name>AMC Thrillers</display-name><display-name>33</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/amcthrillers.png" /></channel>
-  <channel id="comet"><display-name>COMET</display-name><display-name>43</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/comet.png" /></channel>
-  <channel id="littlehouse"><display-name>Little House on the Prairie</display-name><display-name>44</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/littlehouse.png" /></channel>
-  <channel id="scrippssports"><display-name>Scripps Sports Network</display-name><display-name>45</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/scrippssports.png" /></channel>
-  <channel id="tvscomedy"><display-name>TVS Comedy Network</display-name><display-name>46</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tvscomedy.png" /></channel>
-  <channel id="historyhit"><display-name>History Hit</display-name><display-name>47</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/historyhit.png" /></channel>
-  <channel id="trublu"><display-name>TruBlu</display-name><display-name>48</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/trublu.png" /></channel>
-  <channel id="yahoosn"><display-name>Yahoo Sports Network</display-name><display-name>52</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/yahoosn.png" /></channel>
-  <channel id="lxhome"><display-name>NBC LX Home</display-name><display-name>53</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/lxhome.png" /></channel>
-  <channel id="pbskids"><display-name>PBS Kids</display-name><display-name>54</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/pbskids.png" /></channel>
-  <channel id="charge"><display-name>Charge!</display-name><display-name>55</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/charge.png" /></channel>
-  <channel id="cwgold"><display-name>CW Gold</display-name><display-name>56</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/cwgold.png" /></channel>
-  <channel id="roar"><display-name>ROAR</display-name><display-name>59</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/roar.png" /></channel>
-  <channel id="murdershewrote"><display-name>She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</display-name><display-name>60</display-name><icon src="" /></channel>
-  <channel id="journy"><display-name>Journy</display-name><display-name>61</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/journy.png" /></channel>
-  <channel id="courttvlive"><display-name>Court TV</display-name><display-name>62</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/courttvlive.png" /></channel>
-  <channel id="pbsnature"><display-name>PBS Nature</display-name><display-name>64</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/pbsnature.png" /></channel>
-  <channel id="tribeca"><display-name>Tribeca Channel</display-name><display-name>65</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tribeca.png" /></channel>
-  <channel id="bouncexl"><display-name>Bounce XL</display-name><display-name>67</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/bouncexl.png" /></channel>
-  <channel id="grit"><display-name>GRIT Xtra</display-name><display-name>68</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/grit.png" /></channel>
-  <channel id="laff"><display-name>Laff More</display-name><display-name>69</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/laff.png" /></channel>
-  <channel id="vice"><display-name>VICE</display-name><display-name>70</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/vice.png" /></channel>
-  <channel id="ucrime"><display-name>Universal Crime</display-name><display-name>71</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ucrime.png" /></channel>
-  <channel id="ebony"><display-name>Ebony TV by Lionsgate</display-name><display-name>73</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ebony.png" /></channel>
-  <channel id="scream"><display-name>Watch it SCREAM!</display-name><display-name>74</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/scream.png" /></channel>
-  <channel id="racer"><display-name>Racer Network</display-name><display-name>77</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/racer.png" /></channel>
-  <channel id="rightnowtv"><display-name>Right Now TV</display-name><display-name>78</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/rightnowtv.png" /></channel>
-  <channel id="whiplash"><display-name>Whiplash Cinema</display-name><display-name>82</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/whiplash.png" /></channel>
-  <channel id="miramax"><display-name>Miramax Movie Channel</display-name><display-name>83</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/miramax.png" /></channel>
-  <channel id="universalmovies"><display-name>Universal Movies</display-name><display-name>84</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/universalmovies.png" /></channel>
-  <channel id="elreyrebel"><display-name>El Rey Rebel</display-name><display-name>85</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/elreyrebel.png" /></channel>
-  <channel id="pac12"><display-name>Pac-12 Insider</display-name><display-name>86</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/pac12.png" /></channel>
-  <channel id="filmrisebritish"><display-name>FilmRise British TV</display-name><display-name>87</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/filmrisebritish.png" /></channel>
-  <channel id="hitchcock"><display-name>Alfred Hitchcock Presents</display-name><display-name>88</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hitchcock.png" /></channel>
-  <channel id="americancrimes"><display-name>American Crimes</display-name><display-name>89</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/americancrimes.png" /></channel>
-  <channel id="pbsretro"><display-name>PBS Retro</display-name><display-name>90</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/pbsretro.png" /></channel>
-  <channel id="hasbro"><display-name>Hasbro Legends</display-name><display-name>91</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hasbro.png" /></channel>
-  <channel id="topgear"><display-name>BBC Top Gear</display-name><display-name>92</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/topgear.png" /></channel>
-  <channel id="foxsoul"><display-name>FOX SOUL</display-name><display-name>93</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/foxsoul.png" /></channel>
-  <channel id="doctorwho"><display-name>Doctor Who Classic</display-name><display-name>94</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/doctorwho.png" /></channel>
-  <channel id="foxsports"><display-name>FOX Sports</display-name><display-name>95</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/foxsports.png" /></channel>
-  <channel id="tvsboxing"><display-name>TVS Boxing</display-name><display-name>96</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tvsboxing.png" /></channel>
-  <channel id="tvsfamily"><display-name>TVS Family Channel</display-name><display-name>97</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tvsfamily.png" /></channel>
-  <channel id="robotchicken"><display-name>Robot Chicken</display-name><display-name>100</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/robotchicken.png" /></channel>
-  <channel id="athf"><display-name>Aqua Teen Hunger Force</display-name><display-name>101</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/athf.png" /></channel>
-  <channel id="conners"><display-name>The Conners</display-name><display-name>102</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/conners.png" /></channel>
-  <channel id="pursuitup"><display-name>PursuitUP</display-name><display-name>103</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/pursuitup.png" /></channel>
-  <channel id="veeps"><display-name>VEEPS Concert Pass</display-name><display-name>104</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/veeps.png" /></channel>
-  <channel id="swervecombat"><display-name>Swerve Combat</display-name><display-name>105</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/swervecombat.png" /></channel>
-  <channel id="watchaew"><display-name>WatchAEW</display-name><display-name>106</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/watchaew.png" /></channel>
-  <channel id="beinxtra"><display-name>beIN SPORTS XTRA</display-name><display-name>107</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/beinxtra.png" /></channel>
-  <channel id="britboxmysteries"><display-name>BritBox Mysteries</display-name><display-name>108</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/britboxmysteries.png" /></channel>
-  <channel id="reelzfi"><display-name>REELZ Famous &amp; Infamous</display-name><display-name>109</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/reelzfi.png" /></channel>
-  <channel id="estrellatv"><display-name>Estrella TV</display-name><display-name>110</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/estrellatv.png" /></channel>
-  <channel id="ironchef"><display-name>Iron Chef</display-name><display-name>111</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ironchef.png" /></channel>
-  <channel id="homecooking"><display-name>Home Cooking by Food Network</display-name><display-name>112</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/homecooking.png" /></channel>
-  <channel id="ekeepingup"><display-name>E! Keeping Up</display-name><display-name>113</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ekeepingup.png" /></channel>
-  <channel id="badgirlsclub"><display-name>Bad Girls Club</display-name><display-name>114</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/badgirlsclub.png" /></channel>
-  <channel id="complextv"><display-name>Complex TV</display-name><display-name>115</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/complextv.png" /></channel>
-  <channel id="nbcsportsnow"><display-name>NBC Sports NOW</display-name><display-name>116</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nbcsportsnow.png" /></channel>
-  <channel id="sportsgrid"><display-name>SportsGrid</display-name><display-name>117</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/sportsgrid.png" /></channel>
-  <channel id="nflchannel"><display-name>NFL Channel</display-name><display-name>118</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nflchannel.png" /></channel>
-  <channel id="fearfactor"><display-name>Fear Factor</display-name><display-name>119</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fearfactor.png" /></channel>
-  <channel id="espn8ocho"><display-name>ESPN8 The Ocho</display-name><display-name>120</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/espn8ocho.png" /></channel>
-  <channel id="fifaplus"><display-name>FIFA+</display-name><display-name>121</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fifaplus.png" /></channel>
-  <channel id="hidive"><display-name>Anime x HIDIVE</display-name><display-name>123</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hidive.png" /></channel>
-  <channel id="create"><display-name>Create</display-name><display-name>126</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/create.png" /></channel>
-  <channel id="fifawomen"><display-name>FIFA+ Women</display-name><display-name>127</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fifawomen.png" /></channel>
-  <channel id="yta"><display-name>YTA</display-name><display-name>129</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/yta.png" /></channel>
-  <channel id="sonic"><display-name>Adventures of Sonic the Hedgehog</display-name><display-name>130</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/sonic.png" /></channel>
-  <channel id="twdu"><display-name>The Walking Dead Universe</display-name><display-name>131</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/twdu.png" /></channel>
-  <channel id="meritstreet"><display-name>Merit Street</display-name><display-name>132</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/meritstreet.png" /></channel>
-  <channel id="fifaespanol"><display-name>FIFA+ en Español</display-name><display-name>133</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fifaespanol.png" /></channel>
-  <channel id="etonight"><display-name>Entertainment Tonight</display-name><display-name>134</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/etonight.png" /></channel>
-  <channel id="redbulltv"><display-name>Red Bull TV</display-name><display-name>135</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/redbulltv.png" /></channel>
-  <channel id="onpatrol"><display-name>On Patrol: Live</display-name><display-name>136</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/onpatrol.png" /></channel>
-  <channel id="crime360"><display-name>Crime 360</display-name><display-name>137</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/crime360.png" /></channel>
-  <channel id="storytv"><display-name>Story Television</display-name><display-name>138</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/storytv.png" /></channel>
-  <channel id="metvtoons"><display-name>MeTV Toons</display-name><display-name>139</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/metvtoons.png" /></channel>
-  <channel id="beinxtraes"><display-name>beIN SPORTS XTRA en Español</display-name><display-name>140</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/beinxtraes.png" /></channel>
-  <channel id="citytvsd"><display-name>CityTV San Diego</display-name><display-name>141</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/citytvsd.png" /></channel>
-  <channel id="dcnetwork"><display-name>District of Columbia Network</display-name><display-name>142</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/dcnetwork.png" /></channel>
-  <channel id="peninsulach"><display-name>The Peninsula Channel</display-name><display-name>143</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/peninsulach.png" /></channel>
-  <channel id="talksport"><display-name>talkSPORT</display-name><display-name>144</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/talksport.png" /></channel>
-  <channel id="accdn"><display-name>ACC Digital Network</display-name><display-name>145</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/accdn.png" /></channel>
-  <channel id="naruto"><display-name>Naruto</display-name><display-name>146</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/naruto.png" /></channel>
-  <channel id="draftkings"><display-name>DraftKings Network</display-name><display-name>147</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/draftkings.png" /></channel>
-  <channel id="fite247"><display-name>FITE 24/7</display-name><display-name>148</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fite247.png" /></channel>
-  <channel id="snlvault"><display-name>SNL Vault</display-name><display-name>149</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/snlvault.png" /></channel>
-  <channel id="madtv"><display-name>MADtv by WBTV</display-name><display-name>154</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/madtv.png" /></channel>
-  <channel id="truecrimenet"><display-name>True Crime Network</display-name><display-name>155</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/truecrimenet.png" /></channel>
-  <channel id="retrotv"><display-name>Retro TV</display-name><display-name>156</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/retrotv.png" /></channel>
-  <channel id="revnaction"><display-name>Rev’n Action</display-name><display-name>157</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/revnaction.png" /></channel>
-  <channel id="outlaw"><display-name>Outlaw</display-name><display-name>158</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/outlaw.png" /></channel>
-  <channel id="moviesota"><display-name>Movies!</display-name><display-name>159</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/moviesota.png" /></channel>
-  <channel id="univision"><display-name>Univision</display-name><display-name>160</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/univision.png" /></channel>
-  <channel id="ctvhome"><display-name>CTV @ Home</display-name><display-name>161</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ctvhome.png" /></channel>
-  <channel id="placesspaces"><display-name>Places &amp; Spaces</display-name><display-name>162</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/placesspaces.png" /></channel>
-  <channel id="homeowner"><display-name>Today's Homeowner</display-name><display-name>163</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/homeowner.png" /></channel>
-  <channel id="beksports"><display-name>BEK Sports West</display-name><display-name>164</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/beksports.png" /></channel>
-  <channel id="tlmddeportes"><display-name>Telemundo Deportes Ahora</display-name><display-name>165</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tlmddeportes.png" /></channel>
-  <channel id="earthday365"><display-name>EarthDay 365</display-name><display-name>166</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/earthday365.png" /></channel>
-  <channel id="afroland"><display-name>AfroLandTV</display-name><display-name>167</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/afroland.png" /></channel>
-  <channel id="golazo"><display-name>CBS Sports Golazo Network</display-name><display-name>168</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/golazo.png" /></channel>
-  <channel id="revry"><display-name>Revry</display-name><display-name>169</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/revry.png" /></channel>
-  <channel id="vsin"><display-name>VSiN</display-name><display-name>170</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/vsin.png" /></channel>
-  <channel id="historian"><display-name>Historian</display-name><display-name>171</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/historian.png" /></channel>
-  <channel id="fueltv"><display-name>FUEL TV</display-name><display-name>178</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fueltv.png" /></channel>
-  <channel id="gameplus"><display-name>Game+</display-name><display-name>179</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/gameplus.png" /></channel>
-  <channel id="greatmovies"><display-name>GREAT! Movies</display-name><display-name>180</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/greatmovies.png" /></channel>
-  <channel id="abckids"><display-name>ABC Kids</display-name><display-name>181</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/abckids.png" /></channel>
-  <channel id="bbchomegarden"><display-name>BBC Home &amp; Garden</display-name><display-name>182</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/bbchomegarden.png" /></channel>
-  <channel id="qvc"><display-name>QVC</display-name><display-name>183</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/qvc.png" /></channel>
-  <channel id="hsn"><display-name>HSN</display-name><display-name>184</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hsn.png" /></channel>
-  <channel id="pbstravel"><display-name>PBS Travel</display-name><display-name>185</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/pbstravel.png" /></channel>
-  <channel id="undercoverboss"><display-name>Undercover Boss</display-name><display-name>186</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/undercoverboss.png" /></channel>
-  <channel id="overtime"><display-name>Overtime</display-name><display-name>187</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/overtime.png" /></channel>
-  <channel id="swervesports"><display-name>Swerve Sports</display-name><display-name>188</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/swervesports.png" /></channel>
-  <channel id="lawandcrime"><display-name>Law&amp;Crime</display-name><display-name>189</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/lawandcrime.png" /></channel>
-  <channel id="magellantvnow"><display-name>MagellanTV Now</display-name><display-name>190</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/magellantvnow.png" /></channel>
-  <channel id="inwild"><display-name>INWILD</display-name><display-name>191</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/inwild.png" /></channel>
-  <channel id="absolutereality"><display-name>Absolute Reality by WE tv</display-name><display-name>192</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/absolutereality.png" /></channel>
-  <channel id="westernbound"><display-name>Western Bound</display-name><display-name>193</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/westernbound.png" /></channel>
-  <channel id="unsolvedmysteries"><display-name>Unsolved Mysteries</display-name><display-name>197</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/unsolvedmysteries.png" /></channel>
-  <channel id="allblkgems"><display-name>ALLBLK Gems</display-name><display-name>199</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/allblkgems.png" /></channel>
-  <channel id="crimescenes"><display-name>Crime Scenes by WBTV</display-name><display-name>200</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/crimescenes.png" /></channel>
-  <channel id="tmz"><display-name>TMZ</display-name><display-name>201</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tmz.png" /></channel>
-  <channel id="screambox"><display-name>ScreamBox TV</display-name><display-name>202</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/screambox.png" /></channel>
-  <channel id="tnawrestling"><display-name>TNA Wrestling Channel</display-name><display-name>203</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tnawrestling.png" /></channel>
-  <channel id="atthemovies"><display-name>At The Movies by WBTV</display-name><display-name>204</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/atthemovies.png" /></channel>
-  <channel id="operationrepo"><display-name>Operation Repo</display-name><display-name>205</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/operationrepo.png" /></channel>
-  <channel id="sitv"><display-name>Sports Illustrated TV</display-name><display-name>206</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/sitv.png" /></channel>
-  <channel id="nosey"><display-name>Nosey</display-name><display-name>209</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nosey.png" /></channel>
-  <channel id="familyunscripted"><display-name>Family Unscripted by WBTV</display-name><display-name>210</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/familyunscripted.png" /></channel>
-  <channel id="hiyah"><display-name>Hi-YAH!</display-name><display-name>214</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hiyah.png" /></channel>
-  <channel id="crunchyroll"><display-name>Crunchyroll</display-name><display-name>215</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/crunchyroll.png" /></channel>
-  <channel id="ufc"><display-name>UFC</display-name><display-name>216</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ufc.png" /></channel>
-  <channel id="hboboxing"><display-name>HBO Boxing by WBTV</display-name><display-name>217</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hboboxing.png" /></channel>
-  <channel id="onechampionship"><display-name>ONE Championship TV</display-name><display-name>218</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/onechampionship.png" /></channel>
-  <channel id="nbachannel"><display-name>The NBA Channel</display-name><display-name>219</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nbachannel.png" /></channel>
-  <channel id="mlbchannel"><display-name>MLB</display-name><display-name>220</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/mlbchannel.png" /></channel>
-  <channel id="msgsportszone"><display-name>MSG SportsZone</display-name><display-name>221</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/msgsportszone.png" /></channel>
-  <channel id="rokusports"><display-name>Roku Sports Channel</display-name><display-name>222</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/rokusports.png" /></channel>
-  <channel id="powernation"><display-name>PowerNation</display-name><display-name>223</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/powernation.png" /></channel>
-  <channel id="inthegarage"><display-name>In The Garage by WBTV</display-name><display-name>224</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/inthegarage.png" /></channel>
-  <channel id="asiancrush"><display-name>AsianCrush</display-name><display-name>225</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/asiancrush.png" /></channel>
-  <channel id="kcontent"><display-name>K-Content by CJ ENM</display-name><display-name>227</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kcontent.png" /></channel>
-  <channel id="xfctv"><display-name>XFC TV</display-name><display-name>228</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/xfctv.png" /></channel>
-  <channel id="cbssportshq"><display-name>CBS Sports HQ</display-name><display-name>229</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/cbssportshq.png" /></channel>
-  <channel id="ryz"><display-name>Ryz Sports Network</display-name><display-name>230</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ryz.png" /></channel>
-  <channel id="pflmma"><display-name>PFL MMA</display-name><display-name>231</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/pflmma.png" /></channel>
-  <channel id="wwesuperstar"><display-name>WWE Superstar Central</display-name><display-name>232</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wwesuperstar.png" /></channel>
-  <channel id="buzzr"><display-name>Buzzr</display-name><display-name>233</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/buzzr.png" /></channel>
-  <channel id="midnightpulp"><display-name>Midnight Pulp</display-name><display-name>235</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/midnightpulp.png" /></channel>
-  <channel id="tastemade"><display-name>Tastemade</display-name><display-name>236</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tastemade.png" /></channel>
-  <channel id="nhratv"><display-name>NHRA TV</display-name><display-name>238</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nhratv.png" /></channel>
-  <channel id="xfam"><display-name>Xumo Free Action Movies</display-name><display-name>239</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/xfam.png" /></channel>
-  <channel id="speedsport1"><display-name>Speed Sport 1</display-name><display-name>240</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/speedsport1.png" /></channel>
-  <channel id="dickvandyke"><display-name>The Dick Van Dyke Show Channel</display-name><display-name>241</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/dickvandyke.png" /></channel>
-  <channel id="livingwithevil"><display-name>Living With Evil by WBTV</display-name><display-name>242</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/livingwithevil.png" /></channel>
-  <channel id="coldcasefiles"><display-name>Cold Case Files by A&amp;E</display-name><display-name>243</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/coldcasefiles.png" /></channel>
-  <channel id="realcrime"><display-name>Real Crime</display-name><display-name>244</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/realcrime.png" /></channel>
-  <channel id="xiistudios"><display-name>XII Studios</display-name><display-name>245</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/xiistudios.png" /></channel>
-  <channel id="nhl"><display-name>NHL</display-name><display-name>246</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nhl.png" /></channel>
-  <channel id="nesnnation"><display-name>NESN Nation</display-name><display-name>247</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nesnnation.png" /></channel>
-  <channel id="storagewars"><display-name>Storage Wars by A&amp;E</display-name><display-name>248</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/storagewars.png" /></channel>
-  <channel id="insideedition"><display-name>Inside Edition</display-name><display-name>249</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/insideedition.png" /></channel>
-  <channel id="slightlyoffifc"><display-name>Slightly Off IFC</display-name><display-name>250</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/slightlyoffifc.png" /></channel>
-  <channel id="f1channel"><display-name>F1 Channel</display-name><display-name>251</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/f1channel.png" /></channel>
-  <channel id="tinyhousenation"><display-name>Tiny House Nation</display-name><display-name>252</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tinyhousenation.png" /></channel>
-  <channel id="thisoldhouse"><display-name>This Old House</display-name><display-name>253</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/thisoldhouse.png" /></channel>
-  <channel id="deliciouseats"><display-name>Delicious Eats by WBTV</display-name><display-name>254</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/deliciouseats.png" /></channel>
-  <channel id="emeril"><display-name>The Emeril Lagasse Channel</display-name><display-name>255</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/emeril.png" /></channel>
-  <channel id="ninjawarrior"><display-name>American Ninja Warrior</display-name><display-name>256</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ninjawarrior.png" /></channel>
-  <channel id="americangladiators"><display-name>American Gladiators by MGM</display-name><display-name>257</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/americangladiators.png" /></channel>
-  <channel id="chgo"><display-name>CHGO</display-name><display-name>258</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/chgo.png" /></channel>
-  <channel id="nost"><display-name>NOST</display-name><display-name>259</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nost.png" /></channel>
-  <channel id="universalaction"><display-name>Universal Action</display-name><display-name>260</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/universalaction.png" /></channel>
-  <channel id="universalwesterns"><display-name>Universal Westerns</display-name><display-name>261</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/universalwesterns.png" /></channel>
-  <channel id="historywarfare"><display-name>History &amp; Warfare</display-name><display-name>262</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/historywarfare.png" /></channel>
-  <channel id="iceroadtruckers"><display-name>History: Ice Road Truckers</display-name><display-name>263</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/iceroadtruckers.png" /></channel>
-  <channel id="heartland"><display-name>The Heartland Network</display-name><display-name>264</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/heartland.png" /></channel>
-  <channel id="unbeaten"><display-name>Unbeaten</display-name><display-name>265</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/unbeaten.png" /></channel>
-  <channel id="hbcugo"><display-name>HBCU GO</display-name><display-name>266</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hbcugo.png" /></channel>
-  <channel id="outdooramerica"><display-name>Outdoor America</display-name><display-name>267</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/outdooramerica.png" /></channel>
-  <channel id="mydestination"><display-name>MyDestination.TV</display-name><display-name>268</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/mydestination.png" /></channel>
-  <channel id="byutv"><display-name>BYUtv</display-name><display-name>269</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/byutv.png" /></channel>
-  <channel id="cinevault80s"><display-name>Cinevault '80s</display-name><display-name>271</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/cinevault80s.png" /></channel>
-  <channel id="dust"><display-name>DUST</display-name><display-name>272</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/dust.png" /></channel>
-  <channel id="darkmattertv"><display-name>Dark Matter TV</display-name><display-name>273</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/darkmattertv.png" /></channel>
-  <channel id="universalmonsters"><display-name>Universal Monsters</display-name><display-name>274</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/universalmonsters.png" /></channel>
-  <channel id="lego"><display-name>LEGO Channel</display-name><display-name>275</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/lego.png" /></channel>
-  <channel id="bbcearth"><display-name>BBC Earth</display-name><display-name>276</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/bbcearth.png" /></channel>
-  <channel id="homemadenation"><display-name>Home. Made. Nation.</display-name><display-name>277</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/homemadenation.png" /></channel>
-  <channel id="thedesignnetwork"><display-name>The Design Network</display-name><display-name>278</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/thedesignnetwork.png" /></channel>
-  <channel id="gustotv"><display-name>GustoTV</display-name><display-name>279</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/gustotv.png" /></channel>
-  <channel id="growinguphiphop"><display-name>Growing Up Hip Hop WeTV</display-name><display-name>280</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/growinguphiphop.png" /></channel>
-  <channel id="hallmarkmovies"><display-name>Hallmark Movies &amp; More</display-name><display-name>281</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hallmarkmovies.png" /></channel>
-  <channel id="sweetescapes"><display-name>Sweet Escapes by WBTV</display-name><display-name>282</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/sweetescapes.png" /></channel>
-  <channel id="christmastown"><display-name>Christmastown</display-name><display-name>283</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/christmastown.png" /></channel>
-  <channel id="magnoliaselects"><display-name>Magnolia Selects</display-name><display-name>285</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/magnoliaselects.png" /></channel>
-  <channel id="newkmovies"><display-name>NEW Korean Movies &amp; Series</display-name><display-name>286</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/newkmovies.png" /></channel>
-  <channel id="stashtv"><display-name>Stash TV</display-name><display-name>287</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/stashtv.png" /></channel>
-  <channel id="monsterjam"><display-name>Monster Jam</display-name><display-name>288</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/monsterjam.png" /></channel>
-  <channel id="torque"><display-name>Torque by History</display-name><display-name>289</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/torque.png" /></channel>
-  <channel id="speedvision"><display-name>Speedvision</display-name><display-name>290</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/speedvision.png" /></channel>
-  <channel id="fifthgear"><display-name>Fifth Gear</display-name><display-name>291</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fifthgear.png" /></channel>
-  <channel id="goldentv"><display-name>GoldenTV</display-name><display-name>292</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/goldentv.png" /></channel>
-  <channel id="bizaar"><display-name>Bizaar</display-name><display-name>293</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/bizaar.png" /></channel>
-  <channel id="apollo"><display-name>It's Showtime at the Apollo</display-name><display-name>294</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/apollo.png" /></channel>
-  <channel id="loveisland"><display-name>World of Love Island</display-name><display-name>295</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/loveisland.png" /></channel>
-  <channel id="highwaythruhell"><display-name>Highway Thru Hell</display-name><display-name>296</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/highwaythruhell.png" /></channel>
-  <channel id="truehistory"><display-name>True History</display-name><display-name>297</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/truehistory.png" /></channel>
-  <channel id="cosmicfrontiers"><display-name>Cosmic Frontiers</display-name><display-name>298</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/cosmicfrontiers.png" /></channel>
-  <channel id="teletubbies"><display-name>Teletubbies</display-name><display-name>299</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/teletubbies.png" /></channel>
-  <channel id="sensicaljr"><display-name>Sensical Jr.</display-name><display-name>300</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/sensicaljr.png" /></channel>
-  <channel id="powerrangers"><display-name>Power Rangers</display-name><display-name>301</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/powerrangers.png" /></channel>
-  <channel id="sesamestreet"><display-name>Sesame Street</display-name><display-name>302</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/sesamestreet.png" /></channel>
-  <channel id="xfbc"><display-name>Xumo Free Black Cinema</display-name><display-name>303</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/xfbc.png" /></channel>
-  <channel id="wedosports"><display-name>wedotv Sports</display-name><display-name>304</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wedosports.png" /></channel>
-  <channel id="kidstv"><display-name>Kids TV</display-name><display-name>306</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kidstv.png" /></channel>
-  <channel id="mariobros"><display-name>Super Mario Bros.</display-name><display-name>307</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/mariobros.png" /></channel>
-  <channel id="localish"><display-name>Localish</display-name><display-name>308</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/localish.png" /></channel>
-  <channel id="strangelyaddicting"><display-name>Strangely Addicting by WBTV</display-name><display-name>309</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/strangelyaddicting.png" /></channel>
-  <channel id="todayallday"><display-name>TODAY All Day</display-name><display-name>310</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/todayallday.png" /></channel>
-  <channel id="cowboysports"><display-name>Cowboy+ Sports</display-name><display-name>311</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/cowboysports.png" /></channel>
-  <channel id="pgatour"><display-name>PGA TOUR</display-name><display-name>312</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/pgatour.png" /></channel>
-  <channel id="womenssports"><display-name>Women's Sports Network</display-name><display-name>313</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/womenssports.png" /></channel>
-  <channel id="maverickblack"><display-name>Maverick Black Cinema</display-name><display-name>314</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/maverickblack.png" /></channel>
-  <channel id="hersphere"><display-name>HerSphere by Lionsgate</display-name><display-name>315</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hersphere.png" /></channel>
-  <channel id="carolburnett"><display-name>The Carol Burnett Show</display-name><display-name>316</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/carolburnett.png" /></channel>
-  <channel id="johnnycarson"><display-name>Johnny Carson TV</display-name><display-name>317</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/johnnycarson.png" /></channel>
-  <channel id="wanteddoa"><display-name>Wanted: Dead or Alive</display-name><display-name>318</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wanteddoa.png" /></channel>
-  <channel id="baywatch"><display-name>Baywatch</display-name><display-name>319</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/baywatch.png" /></channel>
-  <channel id="hitsitcoms"><display-name>Hit Sitcoms by WBTV</display-name><display-name>320</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hitsitcoms.png" /></channel>
-  <channel id="retroblacklaughs"><display-name>Retro Black Laughs by WBTV</display-name><display-name>321</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/retroblacklaughs.png" /></channel>
-  <channel id="angermgmt"><display-name>Anger Management</display-name><display-name>322</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/angermgmt.png" /></channel>
-  <channel id="arewethereyet"><display-name>Are We There Yet?</display-name><display-name>323</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/arewethereyet.png" /></channel>
-  <channel id="familyfeud"><display-name>Family Feud</display-name><display-name>324</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/familyfeud.png" /></channel>
-  <channel id="supermarketsweep"><display-name>Supermarket Sweep</display-name><display-name>325</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/supermarketsweep.png" /></channel>
-  <channel id="atk"><display-name>America's Test Kitchen</display-name><display-name>326</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/atk.png" /></channel>
-  <channel id="hellskitchen"><display-name>Gordon Ramsay: Hell's Kitchen | Kitchen Nightmares</display-name><display-name>327</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/hellskitchen.png" /></channel>
-  <channel id="kartoon"><display-name>Kartoon Channel!</display-name><display-name>328</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kartoon.png" /></channel>
-  <channel id="classiccinema"><display-name>Classic Cinema by WBTV</display-name><display-name>329</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/classiccinema.png" /></channel>
-  <channel id="silentwitness"><display-name>BBC Silent Witness &amp; New Tricks</display-name><display-name>330</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/silentwitness.png" /></channel>
-  <channel id="jackhanna"><display-name>The Jack Hanna Channel</display-name><display-name>331</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/jackhanna.png" /></channel>
-  <channel id="crimescults"><display-name>Crimes Cults Killers by A&amp;E</display-name><display-name>332</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/crimescults.png" /></channel>
-  <channel id="euronews"><display-name>Euronews English</display-name><display-name>333</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/euronews.png" /></channel>
-  <channel id="mytimemovies"><display-name>MyTime Movie Network</display-name><display-name>334</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/mytimemovies.png" /></channel>
-  <channel id="rcm"><display-name>RCM</display-name><display-name>335</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/rcm.png" /></channel>
-  <channel id="slvr"><display-name>SLVR Sports &amp; Entertainment</display-name><display-name>337</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/slvr.png" /></channel>
-  <channel id="wrcrally"><display-name>WRC Channel</display-name><display-name>338</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wrcrally.png" /></channel>
-  <channel id="motogp"><display-name>MotoGP Channel</display-name><display-name>339</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/motogp.png" /></channel>
-  <channel id="ftfsports"><display-name>FTF Sports</display-name><display-name>340</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ftfsports.png" /></channel>
-  <channel id="surviveordie"><display-name>Survive or Die by WBTV</display-name><display-name>346</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/surviveordie.png" /></channel>
-  <channel id="xtremeoutdoor"><display-name>Xtreme Outdoor by HISTORY</display-name><display-name>347</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/xtremeoutdoor.png" /></channel>
-  <channel id="mayday"><display-name>Mayday: Air Disaster</display-name><display-name>348</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/mayday.png" /></channel>
-  <channel id="realemergency"><display-name>Real Emergency</display-name><display-name>349</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/realemergency.png" /></channel>
-  <channel id="chaosoncam"><display-name>Chaos on Cam by A&amp;E</display-name><display-name>350</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/chaosoncam.png" /></channel>
-  <channel id="rigtv"><display-name>RIG TV</display-name><display-name>351</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/rigtv.png" /></channel>
-  <channel id="soreal"><display-name>So... Real</display-name><display-name>352</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/soreal.png" /></channel>
-  <channel id="sherlock"><display-name>The Sherlock Holmes Channel</display-name><display-name>353</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/sherlock.png" /></channel>
-  <channel id="addamsfamily"><display-name>The Addams Family by MGM</display-name><display-name>354</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/addamsfamily.png" /></channel>
-  <channel id="21jumpstreet"><display-name>21 Jump Street</display-name><display-name>355</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/21jumpstreet.png" /></channel>
-  <channel id="nonstop90s"><display-name>Non-Stop '90s</display-name><display-name>356</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nonstop90s.png" /></channel>
-  <channel id="80ssitcoms"><display-name>80's Sitcom Flashback</display-name><display-name>357</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/80ssitcoms.png" /></channel>
-  <channel id="alf"><display-name>ALF</display-name><display-name>358</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/alf.png" /></channel>
-  <channel id="edsullivan"><display-name>The Ed Sullivan Show</display-name><display-name>359</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/edsullivan.png" /></channel>
-  <channel id="bbcscifi"><display-name>BBC Sci-Fi</display-name><display-name>360</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/bbcscifi.png" /></channel>
-  <channel id="primetimesoaps"><display-name>Primetime Soaps by WBTV</display-name><display-name>361</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/primetimesoaps.png" /></channel>
-  <channel id="getfactual"><display-name>Get.factual</display-name><display-name>363</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/getfactual.png" /></channel>
-  <channel id="aztecaintl"><display-name>Azteca Internacional</display-name><display-name>364</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/aztecaintl.png" /></channel>
-  <channel id="twdespanol"><display-name>The Walking Dead Español</display-name><display-name>365</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/twdespanol.png" /></channel>
-  <channel id="amcespanol"><display-name>AMC en Español</display-name><display-name>366</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/amcespanol.png" /></channel>
-  <channel id="jailespanol"><display-name>JAIL en Español</display-name><display-name>367</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/jailespanol.png" /></channel>
-  <channel id="noseyescandalos"><display-name>Nosey Escándalos</display-name><display-name>368</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/noseyescandalos.png" /></channel>
-  <channel id="amasian"><display-name>Amasian TV</display-name><display-name>369</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/amasian.png" /></channel>
-  <channel id="moviesphere"><display-name>MovieSphere by Lionsgate</display-name><display-name>372</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/moviesphere.png" /></channel>
-  <channel id="noticiastlmd"><display-name>Noticias Telemundo Ahora</display-name><display-name>377</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/noticiastlmd.png" /></channel>
-  <channel id="tlmdaldia"><display-name>Telemundo Al Día</display-name><display-name>378</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tlmdaldia.png" /></channel>
-  <channel id="wutang"><display-name>The Wu-Tang Collection</display-name><display-name>379</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wutang.png" /></channel>
-  <channel id="savedbythebell"><display-name>Saved by the Bell</display-name><display-name>380</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/savedbythebell.png" /></channel>
-  <channel id="talesfromthecrypt"><display-name>Tales from the Crypt</display-name><display-name>381</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/talesfromthecrypt.png" /></channel>
-  <channel id="zonatudn"><display-name>Zona TUDN</display-name><display-name>382</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/zonatudn.png" /></channel>
-  <channel id="willowsports"><display-name>Willow Sports</display-name><display-name>383</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/willowsports.png" /></channel>
-  <channel id="pokemon"><display-name>Pokémon</display-name><display-name>386</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/pokemon.png" /></channel>
-  <channel id="dturbo"><display-name>Discovery Turbo TV</display-name><display-name>387</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/dturbo.png" /></channel>
-  <channel id="fubosn"><display-name>Fubo Sports Network</display-name><display-name>391</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fubosn.png" /></channel>
-  <channel id="tpir"><display-name>The Price Is Right</display-name><display-name>394</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tpir.png" /></channel>
-  <channel id="ionplus"><display-name>ION Plus</display-name><display-name>399</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ionplus.png" /></channel>
-  <channel id="wttg"><display-name>FOX LOCAL DC</display-name><display-name>500</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wttg.png" /></channel>
-  <channel id="ksaz"><display-name>FOX 10 Phoenix</display-name><display-name>501</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ksaz.png" /></channel>
-  <channel id="kdfw"><display-name>FOX 4 Dallas</display-name><display-name>502</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kdfw.png" /></channel>
-  <channel id="kyw"><display-name>CBS News Philadelphia</display-name><display-name>503</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kyw.png" /></channel>
-  <channel id="ktnv"><display-name>KTNV 13 Action News Las Vegas</display-name><display-name>504</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ktnv.png" /></channel>
-  <channel id="charmtv"><display-name>CharmTV</display-name><display-name>506</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/charmtv.png" /></channel>
-  <channel id="wbbm"><display-name>CBS News Chicago</display-name><display-name>508</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wbbm.png" /></channel>
-  <channel id="kovr"><display-name>CBS News Sacramento</display-name><display-name>509</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kovr.png" /></channel>
-  <channel id="wstm"><display-name>NBC 3 Syracuse</display-name><display-name>510</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wstm.png" /></channel>
-  <channel id="wtvh"><display-name>CBS 5 Syracuse</display-name><display-name>511</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wtvh.png" /></channel>
-  <channel id="wcbs"><display-name>CBS News New York</display-name><display-name>512</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wcbs.png" /></channel>
-  <channel id="wnbc"><display-name>NBC 4 New York</display-name><display-name>513</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wnbc.png" /></channel>
-  <channel id="news12ny"><display-name>News 12 New York</display-name><display-name>514</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/news12ny.png" /></channel>
-  <channel id="kcbs"><display-name>CBS News Los Angeles</display-name><display-name>515</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kcbs.png" /></channel>
-  <channel id="knbc"><display-name>NBC 4 Los Angeles</display-name><display-name>516</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/knbc.png" /></channel>
-  <channel id="wwj"><display-name>CBS News Detroit</display-name><display-name>517</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wwj.png" /></channel>
-  <channel id="wxyz"><display-name>WXYZ 7 Action News Detroit</display-name><display-name>518</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wxyz.png" /></channel>
-  <channel id="wdiv"><display-name>Local 4+ Detroit</display-name><display-name>519</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wdiv.png" /></channel>
-  <channel id="wjz"><display-name>CBS News Baltimore</display-name><display-name>520</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wjz.png" /></channel>
-  <channel id="wmar"><display-name>WMAR 2 News Baltimore</display-name><display-name>521</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wmar.png" /></channel>
-  <channel id="wbff"><display-name>FOX45 Baltimore</display-name><display-name>522</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wbff.png" /></channel>
-  <channel id="wcpo"><display-name>WCPO 9 Cincinnati</display-name><display-name>523</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wcpo.png" /></channel>
-  <channel id="wxix"><display-name>FOX19 NOW Cincinnati</display-name><display-name>524</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wxix.png" /></channel>
-  <channel id="wkrc"><display-name>Local 12 Cincinnati</display-name><display-name>525</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wkrc.png" /></channel>
-  <channel id="wpta"><display-name>21Alive Fort Wayne</display-name><display-name>526</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wpta.png" /></channel>
-  <channel id="king"><display-name>KING 5 Seattle</display-name><display-name>527</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/king.png" /></channel>
-  <channel id="komo"><display-name>KOMO 4 Seattle</display-name><display-name>528</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/komo.png" /></channel>
-  <channel id="kiro"><display-name>KIRO 7 NOW Seattle</display-name><display-name>529</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kiro.png" /></channel>
-  <channel id="seattlechannel"><display-name>Seattle Channel 21</display-name><display-name>530</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/seattlechannel.png" /></channel>
-  <channel id="wrcb"><display-name>Local 3 News Chattanooga</display-name><display-name>531</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wrcb.png" /></channel>
-  <channel id="wfie"><display-name>14 News Evansville</display-name><display-name>532</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wfie.png" /></channel>
-  <channel id="wkyc"><display-name>3News WKYC Cleveland</display-name><display-name>533</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wkyc.png" /></channel>
-  <channel id="wftv"><display-name>WFTV 9 Orlando</display-name><display-name>534</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wftv.png" /></channel>
-  <channel id="wesh"><display-name>WESH 2 Orlando</display-name><display-name>535</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wesh.png" /></channel>
-  <channel id="wkmg"><display-name>News 6 WKMG Orlando</display-name><display-name>536</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wkmg.png" /></channel>
-  <channel id="wofl"><display-name>FOX 35 Orlando</display-name><display-name>537</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wofl.png" /></channel>
-  <channel id="whio"><display-name>WHIO 7 Dayton</display-name><display-name>538</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/whio.png" /></channel>
-  <channel id="wkef"><display-name>Dayton 24/7 Now</display-name><display-name>539</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wkef.png" /></channel>
-  <channel id="kpix"><display-name>CBS News Bay Area</display-name><display-name>540</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kpix.png" /></channel>
-  <channel id="kntv"><display-name>NBC Bay Area News</display-name><display-name>541</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kntv.png" /></channel>
-  <channel id="ktvu"><display-name>FOX 2 San Francisco</display-name><display-name>542</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ktvu.png" /></channel>
-  <channel id="kgo"><display-name>ABC7 Bay Area</display-name><display-name>543</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kgo.png" /></channel>
-  <channel id="wishtv"><display-name>WISH-TV 8 Indy / Bloomington</display-name><display-name>544</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wishtv.png" /></channel>
-  <channel id="alabamaweather"><display-name>Alabama Weather Network</display-name><display-name>545</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/alabamaweather.png" /></channel>
-  <channel id="wusa"><display-name>WUSA9</display-name><display-name>546</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wusa.png" /></channel>
-  <channel id="wjla"><display-name>WJLA</display-name><display-name>547</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wjla.png" /></channel>
-  <channel id="wrc"><display-name>NBC Washington</display-name><display-name>548</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wrc.png" /></channel>
-  <channel id="tnd"><display-name>The National Desk</display-name><display-name>549</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/tnd.png" /></channel>
-  <channel id="wxia"><display-name>11Alive Atlanta</display-name><display-name>550</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wxia.png" /></channel>
-  <channel id="wsb"><display-name>WSB-TV 2 Atlanta</display-name><display-name>551</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wsb.png" /></channel>
-  <channel id="anf"><display-name>Atlanta News First</display-name><display-name>552</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/anf.png" /></channel>
-  <channel id="kait"><display-name>KAIT 8 Jonesboro</display-name><display-name>553</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kait.png" /></channel>
-  <channel id="wdef"><display-name>WDEF News 12 Chattanooga</display-name><display-name>554</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wdef.png" /></channel>
-  <channel id="fox29"><display-name>FOX 29 Philadelphia</display-name><display-name>555</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fox29.png" /></channel>
-  <channel id="wbal"><display-name>WBAL-TV 11 Baltimore</display-name><display-name>556</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wbal.png" /></channel>
-  <channel id="wtvc"><display-name>NewsChannel 9 Chattanooga</display-name><display-name>557</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wtvc.png" /></channel>
-  <channel id="wthr"><display-name>13 WTHR</display-name><display-name>558</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wthr.png" /></channel>
-  <channel id="wrtv"><display-name>WRTV RTV6 Indianapolis</display-name><display-name>559</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wrtv.png" /></channel>
-  <channel id="mntwfld"><display-name>MyNetworkTV (WFLD Chicago)</display-name><display-name>560</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/mntwfld.png" /></channel>
-  <channel id="wnyw"><display-name>FOX 5 New York</display-name><display-name>561</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wnyw.png" /></channel>
-  <channel id="kttv"><display-name>FOX 11 Los Angeles</display-name><display-name>562</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/kttv.png" /></channel>
-  <channel id="citynewstoronto"><display-name>CityNews Toronto</display-name><display-name>563</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/citynewstoronto.png" /></channel>
-  <channel id="wpvi"><display-name>6abc Philadelphia</display-name><display-name>564</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wpvi.png" /></channel>
-  <channel id="wfaa"><display-name>WFAA 8 Dallas</display-name><display-name>565</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wfaa.png" /></channel>
-  <channel id="wtsp"><display-name>10 Tampa Bay</display-name><display-name>566</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/wtsp.png" /></channel>
-  <channel id="abcnewslive"><display-name>ABC News Live</display-name><display-name>1100</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/abcnewslive.png" /></channel>
-  <channel id="cbsnews247"><display-name>CBS News 24/7</display-name><display-name>1101</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/cbsnews247.png" /></channel>
-  <channel id="nbcnewsnow"><display-name>NBC News NOW</display-name><display-name>1102</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nbcnewsnow.png" /></channel>
-  <channel id="livenow"><display-name>LiveNOW from FOX</display-name><display-name>1103</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/livenow.png" /></channel>
-  <channel id="scrippsnews"><display-name>Scripps News</display-name><display-name>1104</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/scrippsnews.png" /></channel>
-  <channel id="reutersnow"><display-name>Reuters Now</display-name><display-name>1105</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/reutersnow.png" /></channel>
-  <channel id="skynews"><display-name>Sky News</display-name><display-name>1106</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/skynews.png" /></channel>
-  <channel id="nhkworld"><display-name>NHK WORLD-JAPAN</display-name><display-name>1107</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/nhkworld.png" /></channel>
-  <channel id="newsmax2"><display-name>Newsmax2</display-name><display-name>1108</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/newsmax2.png" /></channel>
-  <channel id="oanplus"><display-name>OAN Plus</display-name><display-name>1109</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/oanplus.png" /></channel>
-  <channel id="fstv"><display-name>Free Speech TV</display-name><display-name>1110</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/fstv.png" /></channel>
-  <channel id="ntdtv"><display-name>NTD TV</display-name><display-name>1111</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/ntdtv.png" /></channel>
-  <channel id="salemnews"><display-name>Salem News Channel</display-name><display-name>1112</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/salemnews.png" /></channel>
-  <channel id="spectrumnews"><display-name>Spectrum News+</display-name><display-name>1113</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/spectrumnews.png" /></channel>
-  <channel id="thegrio"><display-name>TheGrio TV</display-name><display-name>1114</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/thegrio.png" /></channel>
-  <channel id="cheddar"><display-name>Cheddar News</display-name><display-name>1115</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/cheddar.png" /></channel>
-  <channel id="yahoofinance"><display-name>Yahoo Finance</display-name><display-name>1116</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/yahoofinance.png" /></channel>
-  <channel id="weatherchannel"><display-name>The Weather Channel</display-name><display-name>1117</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/weatherchannel.png" /></channel>
-  <channel id="foxweather"><display-name>FOX Weather</display-name><display-name>1118</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/foxweather.png" /></channel>
-  <channel id="radionpr"><display-name>NPR News</display-name><display-name>2000</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radionpr.png" /></channel>
-  <channel id="radiobbcws"><display-name>BBC World Service</display-name><display-name>2001</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiobbcws.png" /></channel>
-  <channel id="radiocspan"><display-name>C-SPAN Radio 90.1 FM</display-name><display-name>2002</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiocspan.png" /></channel>
-  <channel id="radiownyc"><display-name>WNYC 93.9 FM</display-name><display-name>2003</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiownyc.png" /></channel>
-  <channel id="radiokqed"><display-name>KQED 88.5 FM</display-name><display-name>2004</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiokqed.png" /></channel>
-  <channel id="radiowbez"><display-name>WBEZ 91.5 FM</display-name><display-name>2005</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiowbez.png" /></channel>
-  <channel id="radiokexp"><display-name>KEXP 90.3 FM</display-name><display-name>2006</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiokexp.png" /></channel>
-  <channel id="radiokcrw"><display-name>KCRW 89.9 FM</display-name><display-name>2007</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiokcrw.png" /></channel>
-  <channel id="radiokcrwe24"><display-name>KCRW Eclectic24</display-name><display-name>2008</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiokcrwe24.png" /></channel>
-  <channel id="radiokutx"><display-name>KUTX 98.9 FM</display-name><display-name>2009</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiokutx.png" /></channel>
-  <channel id="radiowxpn"><display-name>WXPN 88.5 FM</display-name><display-name>2010</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiowxpn.png" /></channel>
-  <channel id="radiowfmu"><display-name>WFMU 91.1 FM</display-name><display-name>2011</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiowfmu.png" /></channel>
-  <channel id="radiowwoz"><display-name>WWOZ 90.7 FM</display-name><display-name>2012</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiowwoz.png" /></channel>
-  <channel id="radiopower181"><display-name>Power 181 Top 40</display-name><display-name>2013</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiopower181.png" /></channel>
-  <channel id="radiohot108"><display-name>Hot 108 Jamz</display-name><display-name>2014</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiohot108.png" /></channel>
-  <channel id="radiobeat181"><display-name>The Beat Hip-Hop &amp; R&amp;B</display-name><display-name>2015</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiobeat181.png" /></channel>
-  <channel id="radioeagle"><display-name>The Eagle Classic Rock</display-name><display-name>2016</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radioeagle.png" /></channel>
-  <channel id="radio80s"><display-name>Awesome 80's Radio</display-name><display-name>2017</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radio80s.png" /></channel>
-  <channel id="radio90salt"><display-name>90's Alternative Radio</display-name><display-name>2018</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radio90salt.png" /></channel>
-  <channel id="radiocountry"><display-name>Kickin' Country</display-name><display-name>2019</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiocountry.png" /></channel>
-  <channel id="radioclassiccountry"><display-name>Highway 181 Classic Country</display-name><display-name>2020</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radioclassiccountry.png" /></channel>
-  <channel id="radiocomedy"><display-name>Comedy Club Radio</display-name><display-name>2021</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiocomedy.png" /></channel>
-  <channel id="radiorpmain"><display-name>Radio Paradise Main Mix</display-name><display-name>2022</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiorpmain.png" /></channel>
-  <channel id="radiorpmellow"><display-name>Radio Paradise Mellow Mix</display-name><display-name>2023</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiorpmellow.png" /></channel>
-  <channel id="radiochillsynth"><display-name>Chillsynth FM</display-name><display-name>2024</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiochillsynth.png" /></channel>
-  <channel id="radiofip"><display-name>FIP Radio France</display-name><display-name>2025</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiofip.png" /></channel>
-  <channel id="radionightride"><display-name>Nightride FM</display-name><display-name>2026</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radionightride.png" /></channel>
-  <channel id="radionts1"><display-name>NTS Radio 1</display-name><display-name>2027</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radionts1.png" /></channel>
-  <channel id="radiowbgo"><display-name>WBGO 88.3 FM Jazz</display-name><display-name>2028</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiowbgo.png" /></channel>
-  <channel id="radiowqxr"><display-name>WQXR 105.9 FM Classical</display-name><display-name>2029</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiowqxr.png" /></channel>
-  <channel id="radiowzpl"><display-name>99.5 WZPL</display-name><display-name>2030</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiowzpl.png" /></channel>
-  <channel id="radiowjjk"><display-name>104.5 WJJK</display-name><display-name>2031</display-name><icon src="https://chasebdillard-ai.github.io/cable/logos/radiowjjk.png" /></channel>
+<tv generator-info-name="Cable" generator-info-url="https://watch.cable-tv.workers.dev/">
+  <channel id="ion"><display-name>ION</display-name><display-name>7</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ion.png" /></channel>
+  <channel id="thenest"><display-name>The Nest</display-name><display-name>10</display-name><icon src="https://watch.cable-tv.workers.dev/logos/thenest.png" /></channel>
+  <channel id="afv"><display-name>America's Funniest Videos</display-name><display-name>15</display-name><icon src="https://watch.cable-tv.workers.dev/logos/afv.png" /></channel>
+  <channel id="bloomorig"><display-name>Bloomberg Originals</display-name><display-name>16</display-name><icon src="https://watch.cable-tv.workers.dev/logos/bloomorig.png" /></channel>
+  <channel id="stadium"><display-name>Stadium</display-name><display-name>18</display-name><icon src="https://watch.cable-tv.workers.dev/logos/stadium.png" /></channel>
+  <channel id="yugioh"><display-name>Yu-Gi-Oh!</display-name><display-name>20</display-name><icon src="https://watch.cable-tv.workers.dev/logos/yugioh.png" /></channel>
+  <channel id="storiesamc"><display-name>Stories by AMC</display-name><display-name>21</display-name><icon src="https://watch.cable-tv.workers.dev/logos/storiesamc.png" /></channel>
+  <channel id="failarmy"><display-name>FailArmy</display-name><display-name>22</display-name><icon src="https://watch.cable-tv.workers.dev/logos/failarmy.png" /></channel>
+  <channel id="swactv"><display-name>SWAC TV</display-name><display-name>24</display-name><icon src="https://watch.cable-tv.workers.dev/logos/swactv.png" /></channel>
+  <channel id="cwforever"><display-name>CW Forever</display-name><display-name>27</display-name><icon src="https://watch.cable-tv.workers.dev/logos/cwforever.png" /></channel>
+  <channel id="bobbyflay"><display-name>Best of Bobby Flay</display-name><display-name>28</display-name><icon src="https://watch.cable-tv.workers.dev/logos/bobbyflay.png" /></channel>
+  <channel id="ionmystery"><display-name>ION Mystery</display-name><display-name>30</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ionmystery.png" /></channel>
+  <channel id="travelesc"><display-name>Travel Escapes</display-name><display-name>31</display-name><icon src="https://watch.cable-tv.workers.dev/logos/travelesc.png" /></channel>
+  <channel id="gettv"><display-name>get.</display-name><display-name>32</display-name><icon src="https://watch.cable-tv.workers.dev/logos/gettv.png" /></channel>
+  <channel id="amcthrillers"><display-name>AMC Thrillers</display-name><display-name>33</display-name><icon src="https://watch.cable-tv.workers.dev/logos/amcthrillers.png" /></channel>
+  <channel id="comet"><display-name>COMET</display-name><display-name>43</display-name><icon src="https://watch.cable-tv.workers.dev/logos/comet.png" /></channel>
+  <channel id="littlehouse"><display-name>Little House on the Prairie</display-name><display-name>44</display-name><icon src="https://watch.cable-tv.workers.dev/logos/littlehouse.png" /></channel>
+  <channel id="scrippssports"><display-name>Scripps Sports Network</display-name><display-name>45</display-name><icon src="https://watch.cable-tv.workers.dev/logos/scrippssports.png" /></channel>
+  <channel id="tvscomedy"><display-name>TVS Comedy Network</display-name><display-name>46</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tvscomedy.png" /></channel>
+  <channel id="historyhit"><display-name>History Hit</display-name><display-name>47</display-name><icon src="https://watch.cable-tv.workers.dev/logos/historyhit.png" /></channel>
+  <channel id="trublu"><display-name>TruBlu</display-name><display-name>48</display-name><icon src="https://watch.cable-tv.workers.dev/logos/trublu.png" /></channel>
+  <channel id="yahoosn"><display-name>Yahoo Sports Network</display-name><display-name>52</display-name><icon src="https://watch.cable-tv.workers.dev/logos/yahoosn.png" /></channel>
+  <channel id="lxhome"><display-name>NBC LX Home</display-name><display-name>53</display-name><icon src="https://watch.cable-tv.workers.dev/logos/lxhome.png" /></channel>
+  <channel id="pbskids"><display-name>PBS Kids</display-name><display-name>54</display-name><icon src="https://watch.cable-tv.workers.dev/logos/pbskids.png" /></channel>
+  <channel id="charge"><display-name>Charge!</display-name><display-name>55</display-name><icon src="https://watch.cable-tv.workers.dev/logos/charge.png" /></channel>
+  <channel id="cwgold"><display-name>CW Gold</display-name><display-name>56</display-name><icon src="https://watch.cable-tv.workers.dev/logos/cwgold.png" /></channel>
+  <channel id="roar"><display-name>ROAR</display-name><display-name>59</display-name><icon src="https://watch.cable-tv.workers.dev/logos/roar.png" /></channel>
+  <channel id="murdershewrote"><display-name>She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</display-name><display-name>60</display-name><icon src="" /></channel>
+  <channel id="journy"><display-name>Journy</display-name><display-name>61</display-name><icon src="https://watch.cable-tv.workers.dev/logos/journy.png" /></channel>
+  <channel id="courttvlive"><display-name>Court TV</display-name><display-name>62</display-name><icon src="https://watch.cable-tv.workers.dev/logos/courttvlive.png" /></channel>
+  <channel id="pbsnature"><display-name>PBS Nature</display-name><display-name>64</display-name><icon src="https://watch.cable-tv.workers.dev/logos/pbsnature.png" /></channel>
+  <channel id="tribeca"><display-name>Tribeca Channel</display-name><display-name>65</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tribeca.png" /></channel>
+  <channel id="bouncexl"><display-name>Bounce XL</display-name><display-name>67</display-name><icon src="https://watch.cable-tv.workers.dev/logos/bouncexl.png" /></channel>
+  <channel id="grit"><display-name>GRIT Xtra</display-name><display-name>68</display-name><icon src="https://watch.cable-tv.workers.dev/logos/grit.png" /></channel>
+  <channel id="laff"><display-name>Laff More</display-name><display-name>69</display-name><icon src="https://watch.cable-tv.workers.dev/logos/laff.png" /></channel>
+  <channel id="vice"><display-name>VICE</display-name><display-name>70</display-name><icon src="https://watch.cable-tv.workers.dev/logos/vice.png" /></channel>
+  <channel id="ucrime"><display-name>Universal Crime</display-name><display-name>71</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ucrime.png" /></channel>
+  <channel id="ebony"><display-name>Ebony TV by Lionsgate</display-name><display-name>73</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ebony.png" /></channel>
+  <channel id="scream"><display-name>Watch it SCREAM!</display-name><display-name>74</display-name><icon src="https://watch.cable-tv.workers.dev/logos/scream.png" /></channel>
+  <channel id="racer"><display-name>Racer Network</display-name><display-name>77</display-name><icon src="https://watch.cable-tv.workers.dev/logos/racer.png" /></channel>
+  <channel id="rightnowtv"><display-name>Right Now TV</display-name><display-name>78</display-name><icon src="https://watch.cable-tv.workers.dev/logos/rightnowtv.png" /></channel>
+  <channel id="whiplash"><display-name>Whiplash Cinema</display-name><display-name>82</display-name><icon src="https://watch.cable-tv.workers.dev/logos/whiplash.png" /></channel>
+  <channel id="miramax"><display-name>Miramax Movie Channel</display-name><display-name>83</display-name><icon src="https://watch.cable-tv.workers.dev/logos/miramax.png" /></channel>
+  <channel id="universalmovies"><display-name>Universal Movies</display-name><display-name>84</display-name><icon src="https://watch.cable-tv.workers.dev/logos/universalmovies.png" /></channel>
+  <channel id="elreyrebel"><display-name>El Rey Rebel</display-name><display-name>85</display-name><icon src="https://watch.cable-tv.workers.dev/logos/elreyrebel.png" /></channel>
+  <channel id="pac12"><display-name>Pac-12 Insider</display-name><display-name>86</display-name><icon src="https://watch.cable-tv.workers.dev/logos/pac12.png" /></channel>
+  <channel id="filmrisebritish"><display-name>FilmRise British TV</display-name><display-name>87</display-name><icon src="https://watch.cable-tv.workers.dev/logos/filmrisebritish.png" /></channel>
+  <channel id="hitchcock"><display-name>Alfred Hitchcock Presents</display-name><display-name>88</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hitchcock.png" /></channel>
+  <channel id="americancrimes"><display-name>American Crimes</display-name><display-name>89</display-name><icon src="https://watch.cable-tv.workers.dev/logos/americancrimes.png" /></channel>
+  <channel id="pbsretro"><display-name>PBS Retro</display-name><display-name>90</display-name><icon src="https://watch.cable-tv.workers.dev/logos/pbsretro.png" /></channel>
+  <channel id="hasbro"><display-name>Hasbro Legends</display-name><display-name>91</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hasbro.png" /></channel>
+  <channel id="topgear"><display-name>BBC Top Gear</display-name><display-name>92</display-name><icon src="https://watch.cable-tv.workers.dev/logos/topgear.png" /></channel>
+  <channel id="foxsoul"><display-name>FOX SOUL</display-name><display-name>93</display-name><icon src="https://watch.cable-tv.workers.dev/logos/foxsoul.png" /></channel>
+  <channel id="doctorwho"><display-name>Doctor Who Classic</display-name><display-name>94</display-name><icon src="https://watch.cable-tv.workers.dev/logos/doctorwho.png" /></channel>
+  <channel id="foxsports"><display-name>FOX Sports</display-name><display-name>95</display-name><icon src="https://watch.cable-tv.workers.dev/logos/foxsports.png" /></channel>
+  <channel id="tvsboxing"><display-name>TVS Boxing</display-name><display-name>96</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tvsboxing.png" /></channel>
+  <channel id="tvsfamily"><display-name>TVS Family Channel</display-name><display-name>97</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tvsfamily.png" /></channel>
+  <channel id="robotchicken"><display-name>Robot Chicken</display-name><display-name>100</display-name><icon src="https://watch.cable-tv.workers.dev/logos/robotchicken.png" /></channel>
+  <channel id="athf"><display-name>Aqua Teen Hunger Force</display-name><display-name>101</display-name><icon src="https://watch.cable-tv.workers.dev/logos/athf.png" /></channel>
+  <channel id="conners"><display-name>The Conners</display-name><display-name>102</display-name><icon src="https://watch.cable-tv.workers.dev/logos/conners.png" /></channel>
+  <channel id="pursuitup"><display-name>PursuitUP</display-name><display-name>103</display-name><icon src="https://watch.cable-tv.workers.dev/logos/pursuitup.png" /></channel>
+  <channel id="veeps"><display-name>VEEPS Concert Pass</display-name><display-name>104</display-name><icon src="https://watch.cable-tv.workers.dev/logos/veeps.png" /></channel>
+  <channel id="swervecombat"><display-name>Swerve Combat</display-name><display-name>105</display-name><icon src="https://watch.cable-tv.workers.dev/logos/swervecombat.png" /></channel>
+  <channel id="watchaew"><display-name>WatchAEW</display-name><display-name>106</display-name><icon src="https://watch.cable-tv.workers.dev/logos/watchaew.png" /></channel>
+  <channel id="beinxtra"><display-name>beIN SPORTS XTRA</display-name><display-name>107</display-name><icon src="https://watch.cable-tv.workers.dev/logos/beinxtra.png" /></channel>
+  <channel id="britboxmysteries"><display-name>BritBox Mysteries</display-name><display-name>108</display-name><icon src="https://watch.cable-tv.workers.dev/logos/britboxmysteries.png" /></channel>
+  <channel id="reelzfi"><display-name>REELZ Famous &amp; Infamous</display-name><display-name>109</display-name><icon src="https://watch.cable-tv.workers.dev/logos/reelzfi.png" /></channel>
+  <channel id="estrellatv"><display-name>Estrella TV</display-name><display-name>110</display-name><icon src="https://watch.cable-tv.workers.dev/logos/estrellatv.png" /></channel>
+  <channel id="ironchef"><display-name>Iron Chef</display-name><display-name>111</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ironchef.png" /></channel>
+  <channel id="homecooking"><display-name>Home Cooking by Food Network</display-name><display-name>112</display-name><icon src="https://watch.cable-tv.workers.dev/logos/homecooking.png" /></channel>
+  <channel id="ekeepingup"><display-name>E! Keeping Up</display-name><display-name>113</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ekeepingup.png" /></channel>
+  <channel id="badgirlsclub"><display-name>Bad Girls Club</display-name><display-name>114</display-name><icon src="https://watch.cable-tv.workers.dev/logos/badgirlsclub.png" /></channel>
+  <channel id="complextv"><display-name>Complex TV</display-name><display-name>115</display-name><icon src="https://watch.cable-tv.workers.dev/logos/complextv.png" /></channel>
+  <channel id="nbcsportsnow"><display-name>NBC Sports NOW</display-name><display-name>116</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nbcsportsnow.png" /></channel>
+  <channel id="sportsgrid"><display-name>SportsGrid</display-name><display-name>117</display-name><icon src="https://watch.cable-tv.workers.dev/logos/sportsgrid.png" /></channel>
+  <channel id="nflchannel"><display-name>NFL Channel</display-name><display-name>118</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nflchannel.png" /></channel>
+  <channel id="fearfactor"><display-name>Fear Factor</display-name><display-name>119</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fearfactor.png" /></channel>
+  <channel id="espn8ocho"><display-name>ESPN8 The Ocho</display-name><display-name>120</display-name><icon src="https://watch.cable-tv.workers.dev/logos/espn8ocho.png" /></channel>
+  <channel id="fifaplus"><display-name>FIFA+</display-name><display-name>121</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fifaplus.png" /></channel>
+  <channel id="hidive"><display-name>Anime x HIDIVE</display-name><display-name>123</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hidive.png" /></channel>
+  <channel id="create"><display-name>Create</display-name><display-name>126</display-name><icon src="https://watch.cable-tv.workers.dev/logos/create.png" /></channel>
+  <channel id="fifawomen"><display-name>FIFA+ Women</display-name><display-name>127</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fifawomen.png" /></channel>
+  <channel id="yta"><display-name>YTA</display-name><display-name>129</display-name><icon src="https://watch.cable-tv.workers.dev/logos/yta.png" /></channel>
+  <channel id="sonic"><display-name>Adventures of Sonic the Hedgehog</display-name><display-name>130</display-name><icon src="https://watch.cable-tv.workers.dev/logos/sonic.png" /></channel>
+  <channel id="twdu"><display-name>The Walking Dead Universe</display-name><display-name>131</display-name><icon src="https://watch.cable-tv.workers.dev/logos/twdu.png" /></channel>
+  <channel id="meritstreet"><display-name>Merit Street</display-name><display-name>132</display-name><icon src="https://watch.cable-tv.workers.dev/logos/meritstreet.png" /></channel>
+  <channel id="fifaespanol"><display-name>FIFA+ en Español</display-name><display-name>133</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fifaespanol.png" /></channel>
+  <channel id="etonight"><display-name>Entertainment Tonight</display-name><display-name>134</display-name><icon src="https://watch.cable-tv.workers.dev/logos/etonight.png" /></channel>
+  <channel id="redbulltv"><display-name>Red Bull TV</display-name><display-name>135</display-name><icon src="https://watch.cable-tv.workers.dev/logos/redbulltv.png" /></channel>
+  <channel id="onpatrol"><display-name>On Patrol: Live</display-name><display-name>136</display-name><icon src="https://watch.cable-tv.workers.dev/logos/onpatrol.png" /></channel>
+  <channel id="crime360"><display-name>Crime 360</display-name><display-name>137</display-name><icon src="https://watch.cable-tv.workers.dev/logos/crime360.png" /></channel>
+  <channel id="storytv"><display-name>Story Television</display-name><display-name>138</display-name><icon src="https://watch.cable-tv.workers.dev/logos/storytv.png" /></channel>
+  <channel id="metvtoons"><display-name>MeTV Toons</display-name><display-name>139</display-name><icon src="https://watch.cable-tv.workers.dev/logos/metvtoons.png" /></channel>
+  <channel id="beinxtraes"><display-name>beIN SPORTS XTRA en Español</display-name><display-name>140</display-name><icon src="https://watch.cable-tv.workers.dev/logos/beinxtraes.png" /></channel>
+  <channel id="citytvsd"><display-name>CityTV San Diego</display-name><display-name>141</display-name><icon src="https://watch.cable-tv.workers.dev/logos/citytvsd.png" /></channel>
+  <channel id="dcnetwork"><display-name>District of Columbia Network</display-name><display-name>142</display-name><icon src="https://watch.cable-tv.workers.dev/logos/dcnetwork.png" /></channel>
+  <channel id="peninsulach"><display-name>The Peninsula Channel</display-name><display-name>143</display-name><icon src="https://watch.cable-tv.workers.dev/logos/peninsulach.png" /></channel>
+  <channel id="talksport"><display-name>talkSPORT</display-name><display-name>144</display-name><icon src="https://watch.cable-tv.workers.dev/logos/talksport.png" /></channel>
+  <channel id="accdn"><display-name>ACC Digital Network</display-name><display-name>145</display-name><icon src="https://watch.cable-tv.workers.dev/logos/accdn.png" /></channel>
+  <channel id="naruto"><display-name>Naruto</display-name><display-name>146</display-name><icon src="https://watch.cable-tv.workers.dev/logos/naruto.png" /></channel>
+  <channel id="draftkings"><display-name>DraftKings Network</display-name><display-name>147</display-name><icon src="https://watch.cable-tv.workers.dev/logos/draftkings.png" /></channel>
+  <channel id="fite247"><display-name>FITE 24/7</display-name><display-name>148</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fite247.png" /></channel>
+  <channel id="snlvault"><display-name>SNL Vault</display-name><display-name>149</display-name><icon src="https://watch.cable-tv.workers.dev/logos/snlvault.png" /></channel>
+  <channel id="madtv"><display-name>MADtv by WBTV</display-name><display-name>154</display-name><icon src="https://watch.cable-tv.workers.dev/logos/madtv.png" /></channel>
+  <channel id="truecrimenet"><display-name>True Crime Network</display-name><display-name>155</display-name><icon src="https://watch.cable-tv.workers.dev/logos/truecrimenet.png" /></channel>
+  <channel id="retrotv"><display-name>Retro TV</display-name><display-name>156</display-name><icon src="https://watch.cable-tv.workers.dev/logos/retrotv.png" /></channel>
+  <channel id="revnaction"><display-name>Rev’n Action</display-name><display-name>157</display-name><icon src="https://watch.cable-tv.workers.dev/logos/revnaction.png" /></channel>
+  <channel id="outlaw"><display-name>Outlaw</display-name><display-name>158</display-name><icon src="https://watch.cable-tv.workers.dev/logos/outlaw.png" /></channel>
+  <channel id="moviesota"><display-name>Movies!</display-name><display-name>159</display-name><icon src="https://watch.cable-tv.workers.dev/logos/moviesota.png" /></channel>
+  <channel id="univision"><display-name>Univision</display-name><display-name>160</display-name><icon src="https://watch.cable-tv.workers.dev/logos/univision.png" /></channel>
+  <channel id="ctvhome"><display-name>CTV @ Home</display-name><display-name>161</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ctvhome.png" /></channel>
+  <channel id="placesspaces"><display-name>Places &amp; Spaces</display-name><display-name>162</display-name><icon src="https://watch.cable-tv.workers.dev/logos/placesspaces.png" /></channel>
+  <channel id="homeowner"><display-name>Today's Homeowner</display-name><display-name>163</display-name><icon src="https://watch.cable-tv.workers.dev/logos/homeowner.png" /></channel>
+  <channel id="beksports"><display-name>BEK Sports West</display-name><display-name>164</display-name><icon src="https://watch.cable-tv.workers.dev/logos/beksports.png" /></channel>
+  <channel id="tlmddeportes"><display-name>Telemundo Deportes Ahora</display-name><display-name>165</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tlmddeportes.png" /></channel>
+  <channel id="earthday365"><display-name>EarthDay 365</display-name><display-name>166</display-name><icon src="https://watch.cable-tv.workers.dev/logos/earthday365.png" /></channel>
+  <channel id="afroland"><display-name>AfroLandTV</display-name><display-name>167</display-name><icon src="https://watch.cable-tv.workers.dev/logos/afroland.png" /></channel>
+  <channel id="golazo"><display-name>CBS Sports Golazo Network</display-name><display-name>168</display-name><icon src="https://watch.cable-tv.workers.dev/logos/golazo.png" /></channel>
+  <channel id="revry"><display-name>Revry</display-name><display-name>169</display-name><icon src="https://watch.cable-tv.workers.dev/logos/revry.png" /></channel>
+  <channel id="vsin"><display-name>VSiN</display-name><display-name>170</display-name><icon src="https://watch.cable-tv.workers.dev/logos/vsin.png" /></channel>
+  <channel id="historian"><display-name>Historian</display-name><display-name>171</display-name><icon src="https://watch.cable-tv.workers.dev/logos/historian.png" /></channel>
+  <channel id="fueltv"><display-name>FUEL TV</display-name><display-name>178</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fueltv.png" /></channel>
+  <channel id="gameplus"><display-name>Game+</display-name><display-name>179</display-name><icon src="https://watch.cable-tv.workers.dev/logos/gameplus.png" /></channel>
+  <channel id="greatmovies"><display-name>GREAT! Movies</display-name><display-name>180</display-name><icon src="https://watch.cable-tv.workers.dev/logos/greatmovies.png" /></channel>
+  <channel id="abckids"><display-name>ABC Kids</display-name><display-name>181</display-name><icon src="https://watch.cable-tv.workers.dev/logos/abckids.png" /></channel>
+  <channel id="bbchomegarden"><display-name>BBC Home &amp; Garden</display-name><display-name>182</display-name><icon src="https://watch.cable-tv.workers.dev/logos/bbchomegarden.png" /></channel>
+  <channel id="qvc"><display-name>QVC</display-name><display-name>183</display-name><icon src="https://watch.cable-tv.workers.dev/logos/qvc.png" /></channel>
+  <channel id="hsn"><display-name>HSN</display-name><display-name>184</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hsn.png" /></channel>
+  <channel id="pbstravel"><display-name>PBS Travel</display-name><display-name>185</display-name><icon src="https://watch.cable-tv.workers.dev/logos/pbstravel.png" /></channel>
+  <channel id="undercoverboss"><display-name>Undercover Boss</display-name><display-name>186</display-name><icon src="https://watch.cable-tv.workers.dev/logos/undercoverboss.png" /></channel>
+  <channel id="overtime"><display-name>Overtime</display-name><display-name>187</display-name><icon src="https://watch.cable-tv.workers.dev/logos/overtime.png" /></channel>
+  <channel id="swervesports"><display-name>Swerve Sports</display-name><display-name>188</display-name><icon src="https://watch.cable-tv.workers.dev/logos/swervesports.png" /></channel>
+  <channel id="lawandcrime"><display-name>Law&amp;Crime</display-name><display-name>189</display-name><icon src="https://watch.cable-tv.workers.dev/logos/lawandcrime.png" /></channel>
+  <channel id="magellantvnow"><display-name>MagellanTV Now</display-name><display-name>190</display-name><icon src="https://watch.cable-tv.workers.dev/logos/magellantvnow.png" /></channel>
+  <channel id="inwild"><display-name>INWILD</display-name><display-name>191</display-name><icon src="https://watch.cable-tv.workers.dev/logos/inwild.png" /></channel>
+  <channel id="absolutereality"><display-name>Absolute Reality by WE tv</display-name><display-name>192</display-name><icon src="https://watch.cable-tv.workers.dev/logos/absolutereality.png" /></channel>
+  <channel id="westernbound"><display-name>Western Bound</display-name><display-name>193</display-name><icon src="https://watch.cable-tv.workers.dev/logos/westernbound.png" /></channel>
+  <channel id="unsolvedmysteries"><display-name>Unsolved Mysteries</display-name><display-name>197</display-name><icon src="https://watch.cable-tv.workers.dev/logos/unsolvedmysteries.png" /></channel>
+  <channel id="allblkgems"><display-name>ALLBLK Gems</display-name><display-name>199</display-name><icon src="https://watch.cable-tv.workers.dev/logos/allblkgems.png" /></channel>
+  <channel id="crimescenes"><display-name>Crime Scenes by WBTV</display-name><display-name>200</display-name><icon src="https://watch.cable-tv.workers.dev/logos/crimescenes.png" /></channel>
+  <channel id="tmz"><display-name>TMZ</display-name><display-name>201</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tmz.png" /></channel>
+  <channel id="screambox"><display-name>ScreamBox TV</display-name><display-name>202</display-name><icon src="https://watch.cable-tv.workers.dev/logos/screambox.png" /></channel>
+  <channel id="tnawrestling"><display-name>TNA Wrestling Channel</display-name><display-name>203</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tnawrestling.png" /></channel>
+  <channel id="atthemovies"><display-name>At The Movies by WBTV</display-name><display-name>204</display-name><icon src="https://watch.cable-tv.workers.dev/logos/atthemovies.png" /></channel>
+  <channel id="operationrepo"><display-name>Operation Repo</display-name><display-name>205</display-name><icon src="https://watch.cable-tv.workers.dev/logos/operationrepo.png" /></channel>
+  <channel id="sitv"><display-name>Sports Illustrated TV</display-name><display-name>206</display-name><icon src="https://watch.cable-tv.workers.dev/logos/sitv.png" /></channel>
+  <channel id="nosey"><display-name>Nosey</display-name><display-name>209</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nosey.png" /></channel>
+  <channel id="familyunscripted"><display-name>Family Unscripted by WBTV</display-name><display-name>210</display-name><icon src="https://watch.cable-tv.workers.dev/logos/familyunscripted.png" /></channel>
+  <channel id="hiyah"><display-name>Hi-YAH!</display-name><display-name>214</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hiyah.png" /></channel>
+  <channel id="crunchyroll"><display-name>Crunchyroll</display-name><display-name>215</display-name><icon src="https://watch.cable-tv.workers.dev/logos/crunchyroll.png" /></channel>
+  <channel id="ufc"><display-name>UFC</display-name><display-name>216</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ufc.png" /></channel>
+  <channel id="hboboxing"><display-name>HBO Boxing by WBTV</display-name><display-name>217</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hboboxing.png" /></channel>
+  <channel id="onechampionship"><display-name>ONE Championship TV</display-name><display-name>218</display-name><icon src="https://watch.cable-tv.workers.dev/logos/onechampionship.png" /></channel>
+  <channel id="nbachannel"><display-name>The NBA Channel</display-name><display-name>219</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nbachannel.png" /></channel>
+  <channel id="mlbchannel"><display-name>MLB</display-name><display-name>220</display-name><icon src="https://watch.cable-tv.workers.dev/logos/mlbchannel.png" /></channel>
+  <channel id="msgsportszone"><display-name>MSG SportsZone</display-name><display-name>221</display-name><icon src="https://watch.cable-tv.workers.dev/logos/msgsportszone.png" /></channel>
+  <channel id="rokusports"><display-name>Roku Sports Channel</display-name><display-name>222</display-name><icon src="https://watch.cable-tv.workers.dev/logos/rokusports.png" /></channel>
+  <channel id="powernation"><display-name>PowerNation</display-name><display-name>223</display-name><icon src="https://watch.cable-tv.workers.dev/logos/powernation.png" /></channel>
+  <channel id="inthegarage"><display-name>In The Garage by WBTV</display-name><display-name>224</display-name><icon src="https://watch.cable-tv.workers.dev/logos/inthegarage.png" /></channel>
+  <channel id="asiancrush"><display-name>AsianCrush</display-name><display-name>225</display-name><icon src="https://watch.cable-tv.workers.dev/logos/asiancrush.png" /></channel>
+  <channel id="kcontent"><display-name>K-Content by CJ ENM</display-name><display-name>227</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kcontent.png" /></channel>
+  <channel id="xfctv"><display-name>XFC TV</display-name><display-name>228</display-name><icon src="https://watch.cable-tv.workers.dev/logos/xfctv.png" /></channel>
+  <channel id="cbssportshq"><display-name>CBS Sports HQ</display-name><display-name>229</display-name><icon src="https://watch.cable-tv.workers.dev/logos/cbssportshq.png" /></channel>
+  <channel id="ryz"><display-name>Ryz Sports Network</display-name><display-name>230</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ryz.png" /></channel>
+  <channel id="pflmma"><display-name>PFL MMA</display-name><display-name>231</display-name><icon src="https://watch.cable-tv.workers.dev/logos/pflmma.png" /></channel>
+  <channel id="wwesuperstar"><display-name>WWE Superstar Central</display-name><display-name>232</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wwesuperstar.png" /></channel>
+  <channel id="buzzr"><display-name>Buzzr</display-name><display-name>233</display-name><icon src="https://watch.cable-tv.workers.dev/logos/buzzr.png" /></channel>
+  <channel id="midnightpulp"><display-name>Midnight Pulp</display-name><display-name>235</display-name><icon src="https://watch.cable-tv.workers.dev/logos/midnightpulp.png" /></channel>
+  <channel id="tastemade"><display-name>Tastemade</display-name><display-name>236</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tastemade.png" /></channel>
+  <channel id="nhratv"><display-name>NHRA TV</display-name><display-name>238</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nhratv.png" /></channel>
+  <channel id="xfam"><display-name>Xumo Free Action Movies</display-name><display-name>239</display-name><icon src="https://watch.cable-tv.workers.dev/logos/xfam.png" /></channel>
+  <channel id="speedsport1"><display-name>Speed Sport 1</display-name><display-name>240</display-name><icon src="https://watch.cable-tv.workers.dev/logos/speedsport1.png" /></channel>
+  <channel id="dickvandyke"><display-name>The Dick Van Dyke Show Channel</display-name><display-name>241</display-name><icon src="https://watch.cable-tv.workers.dev/logos/dickvandyke.png" /></channel>
+  <channel id="livingwithevil"><display-name>Living With Evil by WBTV</display-name><display-name>242</display-name><icon src="https://watch.cable-tv.workers.dev/logos/livingwithevil.png" /></channel>
+  <channel id="coldcasefiles"><display-name>Cold Case Files by A&amp;E</display-name><display-name>243</display-name><icon src="https://watch.cable-tv.workers.dev/logos/coldcasefiles.png" /></channel>
+  <channel id="realcrime"><display-name>Real Crime</display-name><display-name>244</display-name><icon src="https://watch.cable-tv.workers.dev/logos/realcrime.png" /></channel>
+  <channel id="xiistudios"><display-name>XII Studios</display-name><display-name>245</display-name><icon src="https://watch.cable-tv.workers.dev/logos/xiistudios.png" /></channel>
+  <channel id="nhl"><display-name>NHL</display-name><display-name>246</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nhl.png" /></channel>
+  <channel id="nesnnation"><display-name>NESN Nation</display-name><display-name>247</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nesnnation.png" /></channel>
+  <channel id="storagewars"><display-name>Storage Wars by A&amp;E</display-name><display-name>248</display-name><icon src="https://watch.cable-tv.workers.dev/logos/storagewars.png" /></channel>
+  <channel id="insideedition"><display-name>Inside Edition</display-name><display-name>249</display-name><icon src="https://watch.cable-tv.workers.dev/logos/insideedition.png" /></channel>
+  <channel id="slightlyoffifc"><display-name>Slightly Off IFC</display-name><display-name>250</display-name><icon src="https://watch.cable-tv.workers.dev/logos/slightlyoffifc.png" /></channel>
+  <channel id="f1channel"><display-name>F1 Channel</display-name><display-name>251</display-name><icon src="https://watch.cable-tv.workers.dev/logos/f1channel.png" /></channel>
+  <channel id="tinyhousenation"><display-name>Tiny House Nation</display-name><display-name>252</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tinyhousenation.png" /></channel>
+  <channel id="thisoldhouse"><display-name>This Old House</display-name><display-name>253</display-name><icon src="https://watch.cable-tv.workers.dev/logos/thisoldhouse.png" /></channel>
+  <channel id="deliciouseats"><display-name>Delicious Eats by WBTV</display-name><display-name>254</display-name><icon src="https://watch.cable-tv.workers.dev/logos/deliciouseats.png" /></channel>
+  <channel id="emeril"><display-name>The Emeril Lagasse Channel</display-name><display-name>255</display-name><icon src="https://watch.cable-tv.workers.dev/logos/emeril.png" /></channel>
+  <channel id="ninjawarrior"><display-name>American Ninja Warrior</display-name><display-name>256</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ninjawarrior.png" /></channel>
+  <channel id="americangladiators"><display-name>American Gladiators by MGM</display-name><display-name>257</display-name><icon src="https://watch.cable-tv.workers.dev/logos/americangladiators.png" /></channel>
+  <channel id="chgo"><display-name>CHGO</display-name><display-name>258</display-name><icon src="https://watch.cable-tv.workers.dev/logos/chgo.png" /></channel>
+  <channel id="nost"><display-name>NOST</display-name><display-name>259</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nost.png" /></channel>
+  <channel id="universalaction"><display-name>Universal Action</display-name><display-name>260</display-name><icon src="https://watch.cable-tv.workers.dev/logos/universalaction.png" /></channel>
+  <channel id="universalwesterns"><display-name>Universal Westerns</display-name><display-name>261</display-name><icon src="https://watch.cable-tv.workers.dev/logos/universalwesterns.png" /></channel>
+  <channel id="historywarfare"><display-name>History &amp; Warfare</display-name><display-name>262</display-name><icon src="https://watch.cable-tv.workers.dev/logos/historywarfare.png" /></channel>
+  <channel id="iceroadtruckers"><display-name>History: Ice Road Truckers</display-name><display-name>263</display-name><icon src="https://watch.cable-tv.workers.dev/logos/iceroadtruckers.png" /></channel>
+  <channel id="heartland"><display-name>The Heartland Network</display-name><display-name>264</display-name><icon src="https://watch.cable-tv.workers.dev/logos/heartland.png" /></channel>
+  <channel id="unbeaten"><display-name>Unbeaten</display-name><display-name>265</display-name><icon src="https://watch.cable-tv.workers.dev/logos/unbeaten.png" /></channel>
+  <channel id="hbcugo"><display-name>HBCU GO</display-name><display-name>266</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hbcugo.png" /></channel>
+  <channel id="outdooramerica"><display-name>Outdoor America</display-name><display-name>267</display-name><icon src="https://watch.cable-tv.workers.dev/logos/outdooramerica.png" /></channel>
+  <channel id="mydestination"><display-name>MyDestination.TV</display-name><display-name>268</display-name><icon src="https://watch.cable-tv.workers.dev/logos/mydestination.png" /></channel>
+  <channel id="byutv"><display-name>BYUtv</display-name><display-name>269</display-name><icon src="https://watch.cable-tv.workers.dev/logos/byutv.png" /></channel>
+  <channel id="cinevault80s"><display-name>Cinevault '80s</display-name><display-name>271</display-name><icon src="https://watch.cable-tv.workers.dev/logos/cinevault80s.png" /></channel>
+  <channel id="dust"><display-name>DUST</display-name><display-name>272</display-name><icon src="https://watch.cable-tv.workers.dev/logos/dust.png" /></channel>
+  <channel id="darkmattertv"><display-name>Dark Matter TV</display-name><display-name>273</display-name><icon src="https://watch.cable-tv.workers.dev/logos/darkmattertv.png" /></channel>
+  <channel id="universalmonsters"><display-name>Universal Monsters</display-name><display-name>274</display-name><icon src="https://watch.cable-tv.workers.dev/logos/universalmonsters.png" /></channel>
+  <channel id="lego"><display-name>LEGO Channel</display-name><display-name>275</display-name><icon src="https://watch.cable-tv.workers.dev/logos/lego.png" /></channel>
+  <channel id="bbcearth"><display-name>BBC Earth</display-name><display-name>276</display-name><icon src="https://watch.cable-tv.workers.dev/logos/bbcearth.png" /></channel>
+  <channel id="homemadenation"><display-name>Home. Made. Nation.</display-name><display-name>277</display-name><icon src="https://watch.cable-tv.workers.dev/logos/homemadenation.png" /></channel>
+  <channel id="thedesignnetwork"><display-name>The Design Network</display-name><display-name>278</display-name><icon src="https://watch.cable-tv.workers.dev/logos/thedesignnetwork.png" /></channel>
+  <channel id="gustotv"><display-name>GustoTV</display-name><display-name>279</display-name><icon src="https://watch.cable-tv.workers.dev/logos/gustotv.png" /></channel>
+  <channel id="growinguphiphop"><display-name>Growing Up Hip Hop WeTV</display-name><display-name>280</display-name><icon src="https://watch.cable-tv.workers.dev/logos/growinguphiphop.png" /></channel>
+  <channel id="hallmarkmovies"><display-name>Hallmark Movies &amp; More</display-name><display-name>281</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hallmarkmovies.png" /></channel>
+  <channel id="sweetescapes"><display-name>Sweet Escapes by WBTV</display-name><display-name>282</display-name><icon src="https://watch.cable-tv.workers.dev/logos/sweetescapes.png" /></channel>
+  <channel id="christmastown"><display-name>Christmastown</display-name><display-name>283</display-name><icon src="https://watch.cable-tv.workers.dev/logos/christmastown.png" /></channel>
+  <channel id="magnoliaselects"><display-name>Magnolia Selects</display-name><display-name>285</display-name><icon src="https://watch.cable-tv.workers.dev/logos/magnoliaselects.png" /></channel>
+  <channel id="newkmovies"><display-name>NEW Korean Movies &amp; Series</display-name><display-name>286</display-name><icon src="https://watch.cable-tv.workers.dev/logos/newkmovies.png" /></channel>
+  <channel id="stashtv"><display-name>Stash TV</display-name><display-name>287</display-name><icon src="https://watch.cable-tv.workers.dev/logos/stashtv.png" /></channel>
+  <channel id="monsterjam"><display-name>Monster Jam</display-name><display-name>288</display-name><icon src="https://watch.cable-tv.workers.dev/logos/monsterjam.png" /></channel>
+  <channel id="torque"><display-name>Torque by History</display-name><display-name>289</display-name><icon src="https://watch.cable-tv.workers.dev/logos/torque.png" /></channel>
+  <channel id="speedvision"><display-name>Speedvision</display-name><display-name>290</display-name><icon src="https://watch.cable-tv.workers.dev/logos/speedvision.png" /></channel>
+  <channel id="fifthgear"><display-name>Fifth Gear</display-name><display-name>291</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fifthgear.png" /></channel>
+  <channel id="goldentv"><display-name>GoldenTV</display-name><display-name>292</display-name><icon src="https://watch.cable-tv.workers.dev/logos/goldentv.png" /></channel>
+  <channel id="bizaar"><display-name>Bizaar</display-name><display-name>293</display-name><icon src="https://watch.cable-tv.workers.dev/logos/bizaar.png" /></channel>
+  <channel id="apollo"><display-name>It's Showtime at the Apollo</display-name><display-name>294</display-name><icon src="https://watch.cable-tv.workers.dev/logos/apollo.png" /></channel>
+  <channel id="loveisland"><display-name>World of Love Island</display-name><display-name>295</display-name><icon src="https://watch.cable-tv.workers.dev/logos/loveisland.png" /></channel>
+  <channel id="highwaythruhell"><display-name>Highway Thru Hell</display-name><display-name>296</display-name><icon src="https://watch.cable-tv.workers.dev/logos/highwaythruhell.png" /></channel>
+  <channel id="truehistory"><display-name>True History</display-name><display-name>297</display-name><icon src="https://watch.cable-tv.workers.dev/logos/truehistory.png" /></channel>
+  <channel id="cosmicfrontiers"><display-name>Cosmic Frontiers</display-name><display-name>298</display-name><icon src="https://watch.cable-tv.workers.dev/logos/cosmicfrontiers.png" /></channel>
+  <channel id="teletubbies"><display-name>Teletubbies</display-name><display-name>299</display-name><icon src="https://watch.cable-tv.workers.dev/logos/teletubbies.png" /></channel>
+  <channel id="sensicaljr"><display-name>Sensical Jr.</display-name><display-name>300</display-name><icon src="https://watch.cable-tv.workers.dev/logos/sensicaljr.png" /></channel>
+  <channel id="powerrangers"><display-name>Power Rangers</display-name><display-name>301</display-name><icon src="https://watch.cable-tv.workers.dev/logos/powerrangers.png" /></channel>
+  <channel id="sesamestreet"><display-name>Sesame Street</display-name><display-name>302</display-name><icon src="https://watch.cable-tv.workers.dev/logos/sesamestreet.png" /></channel>
+  <channel id="xfbc"><display-name>Xumo Free Black Cinema</display-name><display-name>303</display-name><icon src="https://watch.cable-tv.workers.dev/logos/xfbc.png" /></channel>
+  <channel id="wedosports"><display-name>wedotv Sports</display-name><display-name>304</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wedosports.png" /></channel>
+  <channel id="kidstv"><display-name>Kids TV</display-name><display-name>306</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kidstv.png" /></channel>
+  <channel id="mariobros"><display-name>Super Mario Bros.</display-name><display-name>307</display-name><icon src="https://watch.cable-tv.workers.dev/logos/mariobros.png" /></channel>
+  <channel id="localish"><display-name>Localish</display-name><display-name>308</display-name><icon src="https://watch.cable-tv.workers.dev/logos/localish.png" /></channel>
+  <channel id="strangelyaddicting"><display-name>Strangely Addicting by WBTV</display-name><display-name>309</display-name><icon src="https://watch.cable-tv.workers.dev/logos/strangelyaddicting.png" /></channel>
+  <channel id="todayallday"><display-name>TODAY All Day</display-name><display-name>310</display-name><icon src="https://watch.cable-tv.workers.dev/logos/todayallday.png" /></channel>
+  <channel id="cowboysports"><display-name>Cowboy+ Sports</display-name><display-name>311</display-name><icon src="https://watch.cable-tv.workers.dev/logos/cowboysports.png" /></channel>
+  <channel id="pgatour"><display-name>PGA TOUR</display-name><display-name>312</display-name><icon src="https://watch.cable-tv.workers.dev/logos/pgatour.png" /></channel>
+  <channel id="womenssports"><display-name>Women's Sports Network</display-name><display-name>313</display-name><icon src="https://watch.cable-tv.workers.dev/logos/womenssports.png" /></channel>
+  <channel id="maverickblack"><display-name>Maverick Black Cinema</display-name><display-name>314</display-name><icon src="https://watch.cable-tv.workers.dev/logos/maverickblack.png" /></channel>
+  <channel id="hersphere"><display-name>HerSphere by Lionsgate</display-name><display-name>315</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hersphere.png" /></channel>
+  <channel id="carolburnett"><display-name>The Carol Burnett Show</display-name><display-name>316</display-name><icon src="https://watch.cable-tv.workers.dev/logos/carolburnett.png" /></channel>
+  <channel id="johnnycarson"><display-name>Johnny Carson TV</display-name><display-name>317</display-name><icon src="https://watch.cable-tv.workers.dev/logos/johnnycarson.png" /></channel>
+  <channel id="wanteddoa"><display-name>Wanted: Dead or Alive</display-name><display-name>318</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wanteddoa.png" /></channel>
+  <channel id="baywatch"><display-name>Baywatch</display-name><display-name>319</display-name><icon src="https://watch.cable-tv.workers.dev/logos/baywatch.png" /></channel>
+  <channel id="hitsitcoms"><display-name>Hit Sitcoms by WBTV</display-name><display-name>320</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hitsitcoms.png" /></channel>
+  <channel id="retroblacklaughs"><display-name>Retro Black Laughs by WBTV</display-name><display-name>321</display-name><icon src="https://watch.cable-tv.workers.dev/logos/retroblacklaughs.png" /></channel>
+  <channel id="angermgmt"><display-name>Anger Management</display-name><display-name>322</display-name><icon src="https://watch.cable-tv.workers.dev/logos/angermgmt.png" /></channel>
+  <channel id="arewethereyet"><display-name>Are We There Yet?</display-name><display-name>323</display-name><icon src="https://watch.cable-tv.workers.dev/logos/arewethereyet.png" /></channel>
+  <channel id="familyfeud"><display-name>Family Feud</display-name><display-name>324</display-name><icon src="https://watch.cable-tv.workers.dev/logos/familyfeud.png" /></channel>
+  <channel id="supermarketsweep"><display-name>Supermarket Sweep</display-name><display-name>325</display-name><icon src="https://watch.cable-tv.workers.dev/logos/supermarketsweep.png" /></channel>
+  <channel id="atk"><display-name>America's Test Kitchen</display-name><display-name>326</display-name><icon src="https://watch.cable-tv.workers.dev/logos/atk.png" /></channel>
+  <channel id="hellskitchen"><display-name>Gordon Ramsay: Hell's Kitchen | Kitchen Nightmares</display-name><display-name>327</display-name><icon src="https://watch.cable-tv.workers.dev/logos/hellskitchen.png" /></channel>
+  <channel id="kartoon"><display-name>Kartoon Channel!</display-name><display-name>328</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kartoon.png" /></channel>
+  <channel id="classiccinema"><display-name>Classic Cinema by WBTV</display-name><display-name>329</display-name><icon src="https://watch.cable-tv.workers.dev/logos/classiccinema.png" /></channel>
+  <channel id="silentwitness"><display-name>BBC Silent Witness &amp; New Tricks</display-name><display-name>330</display-name><icon src="https://watch.cable-tv.workers.dev/logos/silentwitness.png" /></channel>
+  <channel id="jackhanna"><display-name>The Jack Hanna Channel</display-name><display-name>331</display-name><icon src="https://watch.cable-tv.workers.dev/logos/jackhanna.png" /></channel>
+  <channel id="crimescults"><display-name>Crimes Cults Killers by A&amp;E</display-name><display-name>332</display-name><icon src="https://watch.cable-tv.workers.dev/logos/crimescults.png" /></channel>
+  <channel id="euronews"><display-name>Euronews English</display-name><display-name>333</display-name><icon src="https://watch.cable-tv.workers.dev/logos/euronews.png" /></channel>
+  <channel id="mytimemovies"><display-name>MyTime Movie Network</display-name><display-name>334</display-name><icon src="https://watch.cable-tv.workers.dev/logos/mytimemovies.png" /></channel>
+  <channel id="rcm"><display-name>RCM</display-name><display-name>335</display-name><icon src="https://watch.cable-tv.workers.dev/logos/rcm.png" /></channel>
+  <channel id="slvr"><display-name>SLVR Sports &amp; Entertainment</display-name><display-name>337</display-name><icon src="https://watch.cable-tv.workers.dev/logos/slvr.png" /></channel>
+  <channel id="wrcrally"><display-name>WRC Channel</display-name><display-name>338</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wrcrally.png" /></channel>
+  <channel id="motogp"><display-name>MotoGP Channel</display-name><display-name>339</display-name><icon src="https://watch.cable-tv.workers.dev/logos/motogp.png" /></channel>
+  <channel id="ftfsports"><display-name>FTF Sports</display-name><display-name>340</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ftfsports.png" /></channel>
+  <channel id="surviveordie"><display-name>Survive or Die by WBTV</display-name><display-name>346</display-name><icon src="https://watch.cable-tv.workers.dev/logos/surviveordie.png" /></channel>
+  <channel id="xtremeoutdoor"><display-name>Xtreme Outdoor by HISTORY</display-name><display-name>347</display-name><icon src="https://watch.cable-tv.workers.dev/logos/xtremeoutdoor.png" /></channel>
+  <channel id="mayday"><display-name>Mayday: Air Disaster</display-name><display-name>348</display-name><icon src="https://watch.cable-tv.workers.dev/logos/mayday.png" /></channel>
+  <channel id="realemergency"><display-name>Real Emergency</display-name><display-name>349</display-name><icon src="https://watch.cable-tv.workers.dev/logos/realemergency.png" /></channel>
+  <channel id="chaosoncam"><display-name>Chaos on Cam by A&amp;E</display-name><display-name>350</display-name><icon src="https://watch.cable-tv.workers.dev/logos/chaosoncam.png" /></channel>
+  <channel id="rigtv"><display-name>RIG TV</display-name><display-name>351</display-name><icon src="https://watch.cable-tv.workers.dev/logos/rigtv.png" /></channel>
+  <channel id="soreal"><display-name>So... Real</display-name><display-name>352</display-name><icon src="https://watch.cable-tv.workers.dev/logos/soreal.png" /></channel>
+  <channel id="sherlock"><display-name>The Sherlock Holmes Channel</display-name><display-name>353</display-name><icon src="https://watch.cable-tv.workers.dev/logos/sherlock.png" /></channel>
+  <channel id="addamsfamily"><display-name>The Addams Family by MGM</display-name><display-name>354</display-name><icon src="https://watch.cable-tv.workers.dev/logos/addamsfamily.png" /></channel>
+  <channel id="21jumpstreet"><display-name>21 Jump Street</display-name><display-name>355</display-name><icon src="https://watch.cable-tv.workers.dev/logos/21jumpstreet.png" /></channel>
+  <channel id="nonstop90s"><display-name>Non-Stop '90s</display-name><display-name>356</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nonstop90s.png" /></channel>
+  <channel id="80ssitcoms"><display-name>80's Sitcom Flashback</display-name><display-name>357</display-name><icon src="https://watch.cable-tv.workers.dev/logos/80ssitcoms.png" /></channel>
+  <channel id="alf"><display-name>ALF</display-name><display-name>358</display-name><icon src="https://watch.cable-tv.workers.dev/logos/alf.png" /></channel>
+  <channel id="edsullivan"><display-name>The Ed Sullivan Show</display-name><display-name>359</display-name><icon src="https://watch.cable-tv.workers.dev/logos/edsullivan.png" /></channel>
+  <channel id="bbcscifi"><display-name>BBC Sci-Fi</display-name><display-name>360</display-name><icon src="https://watch.cable-tv.workers.dev/logos/bbcscifi.png" /></channel>
+  <channel id="primetimesoaps"><display-name>Primetime Soaps by WBTV</display-name><display-name>361</display-name><icon src="https://watch.cable-tv.workers.dev/logos/primetimesoaps.png" /></channel>
+  <channel id="getfactual"><display-name>Get.factual</display-name><display-name>363</display-name><icon src="https://watch.cable-tv.workers.dev/logos/getfactual.png" /></channel>
+  <channel id="aztecaintl"><display-name>Azteca Internacional</display-name><display-name>364</display-name><icon src="https://watch.cable-tv.workers.dev/logos/aztecaintl.png" /></channel>
+  <channel id="twdespanol"><display-name>The Walking Dead Español</display-name><display-name>365</display-name><icon src="https://watch.cable-tv.workers.dev/logos/twdespanol.png" /></channel>
+  <channel id="amcespanol"><display-name>AMC en Español</display-name><display-name>366</display-name><icon src="https://watch.cable-tv.workers.dev/logos/amcespanol.png" /></channel>
+  <channel id="jailespanol"><display-name>JAIL en Español</display-name><display-name>367</display-name><icon src="https://watch.cable-tv.workers.dev/logos/jailespanol.png" /></channel>
+  <channel id="noseyescandalos"><display-name>Nosey Escándalos</display-name><display-name>368</display-name><icon src="https://watch.cable-tv.workers.dev/logos/noseyescandalos.png" /></channel>
+  <channel id="amasian"><display-name>Amasian TV</display-name><display-name>369</display-name><icon src="https://watch.cable-tv.workers.dev/logos/amasian.png" /></channel>
+  <channel id="moviesphere"><display-name>MovieSphere by Lionsgate</display-name><display-name>372</display-name><icon src="https://watch.cable-tv.workers.dev/logos/moviesphere.png" /></channel>
+  <channel id="noticiastlmd"><display-name>Noticias Telemundo Ahora</display-name><display-name>377</display-name><icon src="https://watch.cable-tv.workers.dev/logos/noticiastlmd.png" /></channel>
+  <channel id="tlmdaldia"><display-name>Telemundo Al Día</display-name><display-name>378</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tlmdaldia.png" /></channel>
+  <channel id="wutang"><display-name>The Wu-Tang Collection</display-name><display-name>379</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wutang.png" /></channel>
+  <channel id="savedbythebell"><display-name>Saved by the Bell</display-name><display-name>380</display-name><icon src="https://watch.cable-tv.workers.dev/logos/savedbythebell.png" /></channel>
+  <channel id="talesfromthecrypt"><display-name>Tales from the Crypt</display-name><display-name>381</display-name><icon src="https://watch.cable-tv.workers.dev/logos/talesfromthecrypt.png" /></channel>
+  <channel id="zonatudn"><display-name>Zona TUDN</display-name><display-name>382</display-name><icon src="https://watch.cable-tv.workers.dev/logos/zonatudn.png" /></channel>
+  <channel id="willowsports"><display-name>Willow Sports</display-name><display-name>383</display-name><icon src="https://watch.cable-tv.workers.dev/logos/willowsports.png" /></channel>
+  <channel id="pokemon"><display-name>Pokémon</display-name><display-name>386</display-name><icon src="https://watch.cable-tv.workers.dev/logos/pokemon.png" /></channel>
+  <channel id="dturbo"><display-name>Discovery Turbo TV</display-name><display-name>387</display-name><icon src="https://watch.cable-tv.workers.dev/logos/dturbo.png" /></channel>
+  <channel id="fubosn"><display-name>Fubo Sports Network</display-name><display-name>391</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fubosn.png" /></channel>
+  <channel id="tpir"><display-name>The Price Is Right</display-name><display-name>394</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tpir.png" /></channel>
+  <channel id="ionplus"><display-name>ION Plus</display-name><display-name>399</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ionplus.png" /></channel>
+  <channel id="wttg"><display-name>FOX LOCAL DC</display-name><display-name>500</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wttg.png" /></channel>
+  <channel id="ksaz"><display-name>FOX 10 Phoenix</display-name><display-name>501</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ksaz.png" /></channel>
+  <channel id="kdfw"><display-name>FOX 4 Dallas</display-name><display-name>502</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kdfw.png" /></channel>
+  <channel id="kyw"><display-name>CBS News Philadelphia</display-name><display-name>503</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kyw.png" /></channel>
+  <channel id="ktnv"><display-name>KTNV 13 Action News Las Vegas</display-name><display-name>504</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ktnv.png" /></channel>
+  <channel id="charmtv"><display-name>CharmTV</display-name><display-name>506</display-name><icon src="https://watch.cable-tv.workers.dev/logos/charmtv.png" /></channel>
+  <channel id="wbbm"><display-name>CBS News Chicago</display-name><display-name>508</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wbbm.png" /></channel>
+  <channel id="kovr"><display-name>CBS News Sacramento</display-name><display-name>509</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kovr.png" /></channel>
+  <channel id="wstm"><display-name>NBC 3 Syracuse</display-name><display-name>510</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wstm.png" /></channel>
+  <channel id="wtvh"><display-name>CBS 5 Syracuse</display-name><display-name>511</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wtvh.png" /></channel>
+  <channel id="wcbs"><display-name>CBS News New York</display-name><display-name>512</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wcbs.png" /></channel>
+  <channel id="wnbc"><display-name>NBC 4 New York</display-name><display-name>513</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wnbc.png" /></channel>
+  <channel id="news12ny"><display-name>News 12 New York</display-name><display-name>514</display-name><icon src="https://watch.cable-tv.workers.dev/logos/news12ny.png" /></channel>
+  <channel id="kcbs"><display-name>CBS News Los Angeles</display-name><display-name>515</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kcbs.png" /></channel>
+  <channel id="knbc"><display-name>NBC 4 Los Angeles</display-name><display-name>516</display-name><icon src="https://watch.cable-tv.workers.dev/logos/knbc.png" /></channel>
+  <channel id="wwj"><display-name>CBS News Detroit</display-name><display-name>517</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wwj.png" /></channel>
+  <channel id="wxyz"><display-name>WXYZ 7 Action News Detroit</display-name><display-name>518</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wxyz.png" /></channel>
+  <channel id="wdiv"><display-name>Local 4+ Detroit</display-name><display-name>519</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wdiv.png" /></channel>
+  <channel id="wjz"><display-name>CBS News Baltimore</display-name><display-name>520</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wjz.png" /></channel>
+  <channel id="wmar"><display-name>WMAR 2 News Baltimore</display-name><display-name>521</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wmar.png" /></channel>
+  <channel id="wbff"><display-name>FOX45 Baltimore</display-name><display-name>522</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wbff.png" /></channel>
+  <channel id="wcpo"><display-name>WCPO 9 Cincinnati</display-name><display-name>523</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wcpo.png" /></channel>
+  <channel id="wxix"><display-name>FOX19 NOW Cincinnati</display-name><display-name>524</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wxix.png" /></channel>
+  <channel id="wkrc"><display-name>Local 12 Cincinnati</display-name><display-name>525</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wkrc.png" /></channel>
+  <channel id="wpta"><display-name>21Alive Fort Wayne</display-name><display-name>526</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wpta.png" /></channel>
+  <channel id="king"><display-name>KING 5 Seattle</display-name><display-name>527</display-name><icon src="https://watch.cable-tv.workers.dev/logos/king.png" /></channel>
+  <channel id="komo"><display-name>KOMO 4 Seattle</display-name><display-name>528</display-name><icon src="https://watch.cable-tv.workers.dev/logos/komo.png" /></channel>
+  <channel id="kiro"><display-name>KIRO 7 NOW Seattle</display-name><display-name>529</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kiro.png" /></channel>
+  <channel id="seattlechannel"><display-name>Seattle Channel 21</display-name><display-name>530</display-name><icon src="https://watch.cable-tv.workers.dev/logos/seattlechannel.png" /></channel>
+  <channel id="wrcb"><display-name>Local 3 News Chattanooga</display-name><display-name>531</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wrcb.png" /></channel>
+  <channel id="wfie"><display-name>14 News Evansville</display-name><display-name>532</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wfie.png" /></channel>
+  <channel id="wkyc"><display-name>3News WKYC Cleveland</display-name><display-name>533</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wkyc.png" /></channel>
+  <channel id="wftv"><display-name>WFTV 9 Orlando</display-name><display-name>534</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wftv.png" /></channel>
+  <channel id="wesh"><display-name>WESH 2 Orlando</display-name><display-name>535</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wesh.png" /></channel>
+  <channel id="wkmg"><display-name>News 6 WKMG Orlando</display-name><display-name>536</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wkmg.png" /></channel>
+  <channel id="wofl"><display-name>FOX 35 Orlando</display-name><display-name>537</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wofl.png" /></channel>
+  <channel id="whio"><display-name>WHIO 7 Dayton</display-name><display-name>538</display-name><icon src="https://watch.cable-tv.workers.dev/logos/whio.png" /></channel>
+  <channel id="wkef"><display-name>Dayton 24/7 Now</display-name><display-name>539</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wkef.png" /></channel>
+  <channel id="kpix"><display-name>CBS News Bay Area</display-name><display-name>540</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kpix.png" /></channel>
+  <channel id="kntv"><display-name>NBC Bay Area News</display-name><display-name>541</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kntv.png" /></channel>
+  <channel id="ktvu"><display-name>FOX 2 San Francisco</display-name><display-name>542</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ktvu.png" /></channel>
+  <channel id="kgo"><display-name>ABC7 Bay Area</display-name><display-name>543</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kgo.png" /></channel>
+  <channel id="wishtv"><display-name>WISH-TV 8 Indy / Bloomington</display-name><display-name>544</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wishtv.png" /></channel>
+  <channel id="alabamaweather"><display-name>Alabama Weather Network</display-name><display-name>545</display-name><icon src="https://watch.cable-tv.workers.dev/logos/alabamaweather.png" /></channel>
+  <channel id="wusa"><display-name>WUSA9</display-name><display-name>546</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wusa.png" /></channel>
+  <channel id="wjla"><display-name>WJLA</display-name><display-name>547</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wjla.png" /></channel>
+  <channel id="wrc"><display-name>NBC Washington</display-name><display-name>548</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wrc.png" /></channel>
+  <channel id="tnd"><display-name>The National Desk</display-name><display-name>549</display-name><icon src="https://watch.cable-tv.workers.dev/logos/tnd.png" /></channel>
+  <channel id="wxia"><display-name>11Alive Atlanta</display-name><display-name>550</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wxia.png" /></channel>
+  <channel id="wsb"><display-name>WSB-TV 2 Atlanta</display-name><display-name>551</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wsb.png" /></channel>
+  <channel id="anf"><display-name>Atlanta News First</display-name><display-name>552</display-name><icon src="https://watch.cable-tv.workers.dev/logos/anf.png" /></channel>
+  <channel id="kait"><display-name>KAIT 8 Jonesboro</display-name><display-name>553</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kait.png" /></channel>
+  <channel id="wdef"><display-name>WDEF News 12 Chattanooga</display-name><display-name>554</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wdef.png" /></channel>
+  <channel id="fox29"><display-name>FOX 29 Philadelphia</display-name><display-name>555</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fox29.png" /></channel>
+  <channel id="wbal"><display-name>WBAL-TV 11 Baltimore</display-name><display-name>556</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wbal.png" /></channel>
+  <channel id="wtvc"><display-name>NewsChannel 9 Chattanooga</display-name><display-name>557</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wtvc.png" /></channel>
+  <channel id="wthr"><display-name>13 WTHR</display-name><display-name>558</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wthr.png" /></channel>
+  <channel id="wrtv"><display-name>WRTV RTV6 Indianapolis</display-name><display-name>559</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wrtv.png" /></channel>
+  <channel id="mntwfld"><display-name>MyNetworkTV (WFLD Chicago)</display-name><display-name>560</display-name><icon src="https://watch.cable-tv.workers.dev/logos/mntwfld.png" /></channel>
+  <channel id="wnyw"><display-name>FOX 5 New York</display-name><display-name>561</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wnyw.png" /></channel>
+  <channel id="kttv"><display-name>FOX 11 Los Angeles</display-name><display-name>562</display-name><icon src="https://watch.cable-tv.workers.dev/logos/kttv.png" /></channel>
+  <channel id="citynewstoronto"><display-name>CityNews Toronto</display-name><display-name>563</display-name><icon src="https://watch.cable-tv.workers.dev/logos/citynewstoronto.png" /></channel>
+  <channel id="wpvi"><display-name>6abc Philadelphia</display-name><display-name>564</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wpvi.png" /></channel>
+  <channel id="wfaa"><display-name>WFAA 8 Dallas</display-name><display-name>565</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wfaa.png" /></channel>
+  <channel id="wtsp"><display-name>10 Tampa Bay</display-name><display-name>566</display-name><icon src="https://watch.cable-tv.workers.dev/logos/wtsp.png" /></channel>
+  <channel id="abcnewslive"><display-name>ABC News Live</display-name><display-name>1100</display-name><icon src="https://watch.cable-tv.workers.dev/logos/abcnewslive.png" /></channel>
+  <channel id="cbsnews247"><display-name>CBS News 24/7</display-name><display-name>1101</display-name><icon src="https://watch.cable-tv.workers.dev/logos/cbsnews247.png" /></channel>
+  <channel id="nbcnewsnow"><display-name>NBC News NOW</display-name><display-name>1102</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nbcnewsnow.png" /></channel>
+  <channel id="livenow"><display-name>LiveNOW from FOX</display-name><display-name>1103</display-name><icon src="https://watch.cable-tv.workers.dev/logos/livenow.png" /></channel>
+  <channel id="scrippsnews"><display-name>Scripps News</display-name><display-name>1104</display-name><icon src="https://watch.cable-tv.workers.dev/logos/scrippsnews.png" /></channel>
+  <channel id="reutersnow"><display-name>Reuters Now</display-name><display-name>1105</display-name><icon src="https://watch.cable-tv.workers.dev/logos/reutersnow.png" /></channel>
+  <channel id="skynews"><display-name>Sky News</display-name><display-name>1106</display-name><icon src="https://watch.cable-tv.workers.dev/logos/skynews.png" /></channel>
+  <channel id="nhkworld"><display-name>NHK WORLD-JAPAN</display-name><display-name>1107</display-name><icon src="https://watch.cable-tv.workers.dev/logos/nhkworld.png" /></channel>
+  <channel id="newsmax2"><display-name>Newsmax2</display-name><display-name>1108</display-name><icon src="https://watch.cable-tv.workers.dev/logos/newsmax2.png" /></channel>
+  <channel id="oanplus"><display-name>OAN Plus</display-name><display-name>1109</display-name><icon src="https://watch.cable-tv.workers.dev/logos/oanplus.png" /></channel>
+  <channel id="fstv"><display-name>Free Speech TV</display-name><display-name>1110</display-name><icon src="https://watch.cable-tv.workers.dev/logos/fstv.png" /></channel>
+  <channel id="ntdtv"><display-name>NTD TV</display-name><display-name>1111</display-name><icon src="https://watch.cable-tv.workers.dev/logos/ntdtv.png" /></channel>
+  <channel id="salemnews"><display-name>Salem News Channel</display-name><display-name>1112</display-name><icon src="https://watch.cable-tv.workers.dev/logos/salemnews.png" /></channel>
+  <channel id="spectrumnews"><display-name>Spectrum News+</display-name><display-name>1113</display-name><icon src="https://watch.cable-tv.workers.dev/logos/spectrumnews.png" /></channel>
+  <channel id="thegrio"><display-name>TheGrio TV</display-name><display-name>1114</display-name><icon src="https://watch.cable-tv.workers.dev/logos/thegrio.png" /></channel>
+  <channel id="cheddar"><display-name>Cheddar News</display-name><display-name>1115</display-name><icon src="https://watch.cable-tv.workers.dev/logos/cheddar.png" /></channel>
+  <channel id="yahoofinance"><display-name>Yahoo Finance</display-name><display-name>1116</display-name><icon src="https://watch.cable-tv.workers.dev/logos/yahoofinance.png" /></channel>
+  <channel id="weatherchannel"><display-name>The Weather Channel</display-name><display-name>1117</display-name><icon src="https://watch.cable-tv.workers.dev/logos/weatherchannel.png" /></channel>
+  <channel id="foxweather"><display-name>FOX Weather</display-name><display-name>1118</display-name><icon src="https://watch.cable-tv.workers.dev/logos/foxweather.png" /></channel>
+  <channel id="radionpr"><display-name>NPR News</display-name><display-name>2000</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radionpr.png" /></channel>
+  <channel id="radiobbcws"><display-name>BBC World Service</display-name><display-name>2001</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiobbcws.png" /></channel>
+  <channel id="radiocspan"><display-name>C-SPAN Radio 90.1 FM</display-name><display-name>2002</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiocspan.png" /></channel>
+  <channel id="radiownyc"><display-name>WNYC 93.9 FM</display-name><display-name>2003</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiownyc.png" /></channel>
+  <channel id="radiokqed"><display-name>KQED 88.5 FM</display-name><display-name>2004</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiokqed.png" /></channel>
+  <channel id="radiowbez"><display-name>WBEZ 91.5 FM</display-name><display-name>2005</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiowbez.png" /></channel>
+  <channel id="radiokexp"><display-name>KEXP 90.3 FM</display-name><display-name>2006</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiokexp.png" /></channel>
+  <channel id="radiokcrw"><display-name>KCRW 89.9 FM</display-name><display-name>2007</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiokcrw.png" /></channel>
+  <channel id="radiokcrwe24"><display-name>KCRW Eclectic24</display-name><display-name>2008</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiokcrwe24.png" /></channel>
+  <channel id="radiokutx"><display-name>KUTX 98.9 FM</display-name><display-name>2009</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiokutx.png" /></channel>
+  <channel id="radiowxpn"><display-name>WXPN 88.5 FM</display-name><display-name>2010</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiowxpn.png" /></channel>
+  <channel id="radiowfmu"><display-name>WFMU 91.1 FM</display-name><display-name>2011</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiowfmu.png" /></channel>
+  <channel id="radiowwoz"><display-name>WWOZ 90.7 FM</display-name><display-name>2012</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiowwoz.png" /></channel>
+  <channel id="radiopower181"><display-name>Power 181 Top 40</display-name><display-name>2013</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiopower181.png" /></channel>
+  <channel id="radiohot108"><display-name>Hot 108 Jamz</display-name><display-name>2014</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiohot108.png" /></channel>
+  <channel id="radiobeat181"><display-name>The Beat Hip-Hop &amp; R&amp;B</display-name><display-name>2015</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiobeat181.png" /></channel>
+  <channel id="radioeagle"><display-name>The Eagle Classic Rock</display-name><display-name>2016</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radioeagle.png" /></channel>
+  <channel id="radio80s"><display-name>Awesome 80's Radio</display-name><display-name>2017</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radio80s.png" /></channel>
+  <channel id="radio90salt"><display-name>90's Alternative Radio</display-name><display-name>2018</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radio90salt.png" /></channel>
+  <channel id="radiocountry"><display-name>Kickin' Country</display-name><display-name>2019</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiocountry.png" /></channel>
+  <channel id="radioclassiccountry"><display-name>Highway 181 Classic Country</display-name><display-name>2020</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radioclassiccountry.png" /></channel>
+  <channel id="radiocomedy"><display-name>Comedy Club Radio</display-name><display-name>2021</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiocomedy.png" /></channel>
+  <channel id="radiorpmain"><display-name>Radio Paradise Main Mix</display-name><display-name>2022</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiorpmain.png" /></channel>
+  <channel id="radiorpmellow"><display-name>Radio Paradise Mellow Mix</display-name><display-name>2023</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiorpmellow.png" /></channel>
+  <channel id="radiochillsynth"><display-name>Chillsynth FM</display-name><display-name>2024</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiochillsynth.png" /></channel>
+  <channel id="radiofip"><display-name>FIP Radio France</display-name><display-name>2025</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiofip.png" /></channel>
+  <channel id="radionightride"><display-name>Nightride FM</display-name><display-name>2026</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radionightride.png" /></channel>
+  <channel id="radionts1"><display-name>NTS Radio 1</display-name><display-name>2027</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radionts1.png" /></channel>
+  <channel id="radiowbgo"><display-name>WBGO 88.3 FM Jazz</display-name><display-name>2028</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiowbgo.png" /></channel>
+  <channel id="radiowqxr"><display-name>WQXR 105.9 FM Classical</display-name><display-name>2029</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiowqxr.png" /></channel>
+  <channel id="radiowzpl"><display-name>99.5 WZPL</display-name><display-name>2030</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiowzpl.png" /></channel>
+  <channel id="radiowjjk"><display-name>104.5 WJJK</display-name><display-name>2031</display-name><icon src="https://watch.cable-tv.workers.dev/logos/radiowjjk.png" /></channel>
   <programme start="20261221180000 +0000" stop="20261221200000 +0000" channel="ion"><title lang="en">ION</title></programme>
   <programme start="20261221200000 +0000" stop="20261221220000 +0000" channel="ion"><title lang="en">ION</title></programme>
   <programme start="20261221220000 +0000" stop="20261222000000 +0000" channel="ion"><title lang="en">ION</title></programme>
@@ -1260,32 +1260,32 @@
   <programme start="20261223160000 +0000" stop="20261223180000 +0000" channel="roar"><title lang="en">ROAR</title></programme>
   <programme start="20261223180000 +0000" stop="20261223200000 +0000" channel="roar"><title lang="en">ROAR</title></programme>
   <programme start="20261223200000 +0000" stop="20261223220000 +0000" channel="roar"><title lang="en">ROAR</title></programme>
-  <programme start="20261221180000 +0000" stop="20261221200000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261221200000 +0000" stop="20261221220000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261221220000 +0000" stop="20261222000000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222000000 +0000" stop="20261222020000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222020000 +0000" stop="20261222040000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222040000 +0000" stop="20261222060000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222060000 +0000" stop="20261222080000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222080000 +0000" stop="20261222100000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222100000 +0000" stop="20261222120000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222120000 +0000" stop="20261222140000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222140000 +0000" stop="20261222160000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222160000 +0000" stop="20261222180000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222180000 +0000" stop="20261222200000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222200000 +0000" stop="20261222220000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261222220000 +0000" stop="20261223000000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223000000 +0000" stop="20261223020000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223020000 +0000" stop="20261223040000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223040000 +0000" stop="20261223060000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223060000 +0000" stop="20261223080000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223080000 +0000" stop="20261223100000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223100000 +0000" stop="20261223120000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223120000 +0000" stop="20261223140000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223140000 +0000" stop="20261223160000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223160000 +0000" stop="20261223180000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223180000 +0000" stop="20261223200000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
-  <programme start="20261223200000 +0000" stop="20261223220000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261221180000 +0000" stop="20261221200000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261221200000 +0000" stop="20261221220000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261221220000 +0000" stop="20261222000000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222000000 +0000" stop="20261222020000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222020000 +0000" stop="20261222040000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222040000 +0000" stop="20261222060000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222060000 +0000" stop="20261222080000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222080000 +0000" stop="20261222100000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222100000 +0000" stop="20261222120000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222120000 +0000" stop="20261222140000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222140000 +0000" stop="20261222160000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222160000 +0000" stop="20261222180000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222180000 +0000" stop="20261222200000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222200000 +0000" stop="20261222220000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261222220000 +0000" stop="20261223000000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223000000 +0000" stop="20261223020000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223020000 +0000" stop="20261223040000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223040000 +0000" stop="20261223060000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223060000 +0000" stop="20261223080000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223080000 +0000" stop="20261223100000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223100000 +0000" stop="20261223120000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223120000 +0000" stop="20261223140000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223140000 +0000" stop="20261223160000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223160000 +0000" stop="20261223180000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223180000 +0000" stop="20261223200000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
+  <programme start="20261223200000 +0000" stop="20261223220000 +0000" channel="murdershewrote"><title lang="en">She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote</title></programme>
   <programme start="20261221180000 +0000" stop="20261221200000 +0000" channel="journy"><title lang="en">Journy</title></programme>
   <programme start="20261221200000 +0000" stop="20261221220000 +0000" channel="journy"><title lang="en">Journy</title></programme>
   <programme start="20261221220000 +0000" stop="20261222000000 +0000" channel="journy"><title lang="en">Journy</title></programme>

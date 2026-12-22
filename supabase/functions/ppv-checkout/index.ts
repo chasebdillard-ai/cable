@@ -7,7 +7,7 @@ import { corsHeaders, jsonResp } from "../_shared/cors.ts";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const STRIPE_SECRET = Deno.env.get("STRIPE_SECRET_KEY")!;
-const CABLE_BASE_URL = (Deno.env.get("CABLE_BASE_URL") || "https://chasebdillard-ai.github.io/cable").replace(/\/+$/, "");
+const CABLE_BASE_URL = (Deno.env.get("CABLE_BASE_URL") || "https://watch.cable-tv.workers.dev").replace(/\/+$/, "");
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {

@@ -23,7 +23,7 @@ import json, math, os, re, sys, time, datetime as dt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "roku", "v2")
-SITE = "https://chasebdillard-ai.github.io/cable/"
+SITE = "https://watch.cable-tv.workers.dev/"
 YT_RE = re.compile(r"^[\w-]{11}$")
 HEVC_RE = re.compile(r"hevc|x265|h\.?265", re.I)
 

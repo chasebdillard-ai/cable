@@ -53,8 +53,8 @@
 #DESCRIPTION 56 CW Gold
 #SERVICE 4097:0:1:C01A:0:0:0:0:0:0:https%3A//fast-channels.sinclairstoryline.com/TBD/index.m3u8:59 ROAR
 #DESCRIPTION 59 ROAR
-#SERVICE 4097:0:1:C01B:0:0:0:0:0:0:https%3A//xumo-xumoent-vc-119-t7wx7.fast.nbcuni.com/live/master.m3u8:60 She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote
-#DESCRIPTION 60 She Wrote" tvg-logo="https://chasebdillard-ai.github.io/cable/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote
+#SERVICE 4097:0:1:C01B:0:0:0:0:0:0:https%3A//xumo-xumoent-vc-119-t7wx7.fast.nbcuni.com/live/master.m3u8:60 She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote
+#DESCRIPTION 60 She Wrote" tvg-logo="https://watch.cable-tv.workers.dev/logos/murdershewrote.png" group-title="Mystery",Murder, She Wrote
 #SERVICE 4097:0:1:C01C:0:0:0:0:0:0:https%3A//d3s3a5c7f101eb.cloudfront.net/playlist.m3u8:61 Journy
 #DESCRIPTION 61 Journy
 #SERVICE 4097:0:1:C01D:0:0:0:0:0:0:https%3A//cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-courttv-tablo/playlist.m3u8:62 Court TV
@@ -909,7 +909,7 @@
 #DESCRIPTION 1115 Cheddar News
 #SERVICE 4097:0:1:C1C6:0:0:0:0:0:0:https%3A//yahoo-samsung.amagi.tv/playlist.m3u8:1116 Yahoo Finance
 #DESCRIPTION 1116 Yahoo Finance
-#SERVICE 4097:0:1:C1C7:0:0:0:0:0:0:https%3A//chasebdillard-ai.github.io/cable/twc.m3u8:1117 The Weather Channel
+#SERVICE 4097:0:1:C1C7:0:0:0:0:0:0:https%3A//watch.cable-tv.workers.dev/twc.m3u8:1117 The Weather Channel
 #DESCRIPTION 1117 The Weather Channel
 #SERVICE 4097:0:1:C1C8:0:0:0:0:0:0:https%3A//aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8:1118 FOX Weather
 #DESCRIPTION 1118 FOX Weather
