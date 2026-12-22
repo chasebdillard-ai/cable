@@ -5,7 +5,8 @@ name: Self-Healing Lineup (dead source check)
 # it so viewers skip dead programs instead of landing on "Technical difficulties".
 on:
   schedule:
-    - cron: "0 9 * * *" # 09:00 UTC = 4 AM EST (5 AM during daylight time)
+    - cron: "0 9 * * *" # 09:00 UTC = 4 AM EST (5 AM during daylight time): schedule + On Demand slice
+    - cron: "30 */3 * * *" # every 3 h (Dec 21 2026, Chase): schedule only, so takedowns leave the guide within hours
   workflow_dispatch:
     inputs:
       hours:
@@ -40,7 +41,7 @@ jobs:
         run: |
           set +e
           python3 scripts/check_dead.py --hours "${{ github.event.inputs.hours || '48' }}" \
-            --catalog-slice "${{ github.event.inputs.catalog_slice || '1500' }}" --workers 12 --timeout 15 | tee check.log
+            --catalog-slice "${{ github.event.inputs.catalog_slice || (github.event.schedule == '30 */3 * * *' && '0' || '1500') }}" --workers 12 --timeout 15 | tee check.log
           rc=${PIPESTATUS[0]}
           {
             echo "### Self-healing lineup check"
