@@ -26,7 +26,7 @@ html.cbeta:not([data-theme]) .row h2 { font-weight:600;font-size:1.32rem;letter-
 html.cbeta:not([data-theme]) .row h2 small { font:500 .82rem var(--ui);color:var(--tx3);letter-spacing:0 }
 
 /* ---------- top bar / tab bar ---------- */
-html.cbeta:not([data-theme]) #nav { background:linear-gradient(180deg,rgba(5,10,28,.94) 0%,rgba(5,10,28,.72) 70%,rgba(5,10,28,0) 100%) }
+html.cbeta:not([data-theme]) #nav { background:linear-gradient(180deg,rgba(5,10,28,.985) 0%,rgba(5,10,28,.96) 74%,rgba(5,10,28,0) 100%) }
 html.cbeta:not([data-theme]) .nv { font-family:var(--ui);font-weight:600;letter-spacing:.005em;color:var(--tx2);transition:background-color .2s var(--fx),color .2s var(--fx),box-shadow .2s var(--fx) }
 html.cbeta:not([data-theme]) .nv.on { color:#fff;background:var(--glass);box-shadow:var(--glass-sh) }
 html.cbeta:not([data-theme]) .nv.focus,html.cbeta:not([data-theme]) .nv:focus-visible { background:var(--porc)!important;color:var(--ink)!important;box-shadow:var(--porc-sh)!important }
@@ -132,6 +132,7 @@ html.cbeta:not([data-theme]) .bx-hx { display:flex;flex-direction:column;gap:.15
 html.cbeta:not([data-theme]) .bx-hx b { font:700 1.45rem/1.15 var(--disp);letter-spacing:-.015em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis }
 html.cbeta:not([data-theme]) .bx-hx small { font:500 .92rem var(--ui);color:var(--tx2) }
 html.cbeta:not([data-theme]) #home .bx-hello + .hm-hero { padding-top:.6rem }
+@media (max-width:760px) { html.cbeta:not([data-theme]):not(.tv) #home .bx-hello + .hm-hero { padding-top:1.1rem } html.cbeta:not([data-theme]):not(.tv) #home .hh-btns { padding-left:.3rem;padding-right:.3rem } }
 @media (max-width:760px) { html.cbeta:not([data-theme]):not(.tv) .bx-hello { padding-top:calc(env(safe-area-inset-top,0px) + .9rem);gap:.75rem } html.cbeta:not([data-theme]):not(.tv) .bx-av { width:2.6rem;height:2.6rem;font-size:1.4rem } html.cbeta:not([data-theme]):not(.tv) .bx-hx b { font-size:1.2rem } html.cbeta:not([data-theme]):not(.tv) .bx-hx small { font-size:.82rem } }
 html.cbeta:not([data-theme]) .card.poster { width:11.5rem }
 html.cbeta:not([data-theme]) .card.poster .art { aspect-ratio:2/3 }
@@ -144,6 +145,9 @@ html.cbeta:not([data-theme]) #od.odx-on .od-crumb { visibility:hidden }
 html.cbeta:not([data-theme]) #od.odx-on .od-side { display:none }
 @media (min-width:761px) {
   html.cbeta:not([data-theme]) #od.odx-on .od-side { display:block;position:fixed;right:var(--sx);bottom:calc(var(--sy) + .4rem);width:clamp(15rem,21vw,24rem);height:auto;z-index:30;pointer-events:none;background:none;padding:0;margin:0 }
+  html.cbeta:not([data-theme]) #od.odx-on .od-side { transition:opacity .2s ease,transform .2s ease }
+  html.cbeta:not([data-theme]) #od.odx-on.odx-pipaway .od-side { opacity:0;transform:translateY(.6rem) }
+  html.cbeta:not([data-theme]) #od.odx-on .odx { padding-bottom:calc(clamp(15rem,21vw,24rem) * .5625 + 2rem) }
   html.cbeta:not([data-theme]) #od.odx-on .od-prev { width:100%;height:auto;aspect-ratio:16/9;border-radius:.9rem;box-shadow:0 0 0 1px rgba(186,206,255,.18),0 1.2rem 2.6rem rgba(0,2,16,.7) }
 }
 html.cbeta:not([data-theme]) #od.odx-on .od-body { display:block }
@@ -279,3 +283,6 @@ html.cbeta:not([data-theme]) .bxs-ch.focus small,html.cbeta:not([data-theme]) .b
 html.cbeta:not([data-theme]) .bxs-pp.focus,html.cbeta:not([data-theme]) .bxs-pp:hover { box-shadow:none!important;transform:translateY(-.2rem) }
 html.cbeta:not([data-theme]) .bxs-pp.focus .bxs-ini,html.cbeta:not([data-theme]) .bxs-pp:hover .bxs-ini { box-shadow:0 0 0 .19rem #fff,0 0 0 .45rem rgba(110,168,255,.42) }
 @media (max-width:760px) { html.cbeta:not([data-theme]):not(.tv) .bxs-top { gap:.9rem } html.cbeta:not([data-theme]):not(.tv) .bxs-ta { width:5.4rem } html.cbeta:not([data-theme]):not(.tv) .bxs-tt b { font-size:1.25rem } html.cbeta:not([data-theme]):not(.tv) .bxs-list { grid-template-columns:1fr } }
+/* 2026-12-22: room for the focused card's lift + ring so rails don't clip it (TV / keyboard) */
+html.cbeta:not([data-theme]) #od .odx .rail { padding:.9rem 1rem!important;margin:-.9rem -1rem!important;scroll-padding:0 1rem }
+html.cbeta:not([data-theme]) #od.odx-on .od-list { box-sizing:border-box;width:calc(100% + 2.4rem);margin-left:-1.2rem;margin-right:-1.2rem;padding-left:1.2rem;padding-right:1.2rem }

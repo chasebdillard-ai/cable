@@ -13,14 +13,14 @@
 
   /* ---------- data helpers ---------- */
   function d() { return BX.d; }
-  function srcName(s) { return (d().src || [])[s] || ""; }
+  function srcName(s) { return String((d().src || [])[s] || "").replace(/\s*\([^)]*\)$/, ""); }
   function gname(g) { return d().genres[g]; }
   function resumeMap() {
     var acc = "guest", s = BX.lsg("hvplus_session", null); if (s && s.user && s.user.id) acc = s.user.id;
     return BX.lsg("cable_resume_" + acc + BX.sfx(), {});
   }
   function okS(s) { return BX.okSeries(s); }
-  function seriesSub(s) { return [srcName(s.s), s.y || "", s.v.length + (s.v.length === 1 ? " episode" : " episodes")].filter(Boolean).join(" · "); }
+  function seriesSub(s) { return [BX.netOf(s), s.y || "", s.v.length + (s.v.length === 1 ? " episode" : " episodes")].filter(Boolean).join(" · "); }
   function isKidsS(s) { var k = d().gi.Kids, a = d().gi.Animation, f = d().gi.Family; return (s.g || []).indexOf(k) >= 0 || (s.g || []).indexOf(a) >= 0 && (s.g || []).indexOf(f) >= 0; }
   function isKidsM(m) { var k = d().gi.Kids, f = d().gi.Family, a = d().gi.Animation; return (m[1] || []).some(function (g) { return g === k || g === f || g === a; }); }
   function seriesList(filter) { return d().series.filter(function (s) { return okS(s) && (!filter || filter(s)); }); }
@@ -32,8 +32,8 @@
       var ss = seriesList(function (s) { return s.i && s.d && s.v.length >= 6 && (!kidsTab || isKidsS(s)); });
       ss.sort(function (a, b) { return b.v.length - a.v.length; });
       BX.shuffle(ss.slice(0, 40), sd + tab.length).slice(0, HERO_N).forEach(function (s) {
-        out.push({ art: BX.seriesArt(s), kick: srcName(s.s) + (s.y ? " \u00b7 " + s.y : ""), title: s.n,
-          meta: (s.g || []).slice(0, 3).map(gname).join(" \u00b7 ") + " \u00b7 " + s.v.length + " episodes", desc: s.d || "", play: "play:" + s.k, det: "sh:" + s.k });
+        out.push({ art: BX.seriesArt(s), kick: [BX.netOf(s), s.y || ""].filter(Boolean).join(" \u00b7 "), title: s.n,
+          meta: (s.g || []).slice(0, 3).map(gname).concat([s.v.length + (s.v.length === 1 ? " episode" : " episodes")]).join(" \u00b7 "), desc: s.d || "", play: "play:" + s.k, det: "sh:" + s.k });
       });
     } else {
       var ms = movieList(function (m) { return m[2] && m[2].length >= 3 && (m[1] || []).length; });
@@ -146,7 +146,7 @@
     });
     function netRow() {
       var cnt = {};
-      seriesList(function (s) { return !kidsOnly || isKidsS(s); }).forEach(function (s) { cnt[s.s] = (cnt[s.s] || 0) + s.v.length; });
+      seriesList(function (s) { return !kidsOnly || isKidsS(s); }).forEach(function (s) { if (BX.netOf(s)) cnt[s.s] = (cnt[s.s] || 0) + s.v.length; });
       var ks = Object.keys(cnt).filter(function (k) { return srcName(+k); }).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 24);
       return '<section class="row bx-row"><h2>Networks</h2><div class="rail bx-chips">' + ks.map(function (k) { return '<button type="button" class="f bx-net" data-bx="net:' + k + '"><b>' + esc(srcName(+k)) + "</b><small>" + cnt[k].toLocaleString() + " episodes</small></button>"; }).join("") + "</div></section>";
     }
@@ -252,7 +252,7 @@
     var first = resumeI != null ? resumeI : (sk.length ? seasons[sk[0]][0] : other[0]);
     var g = (s.g || []).map(function (x) { return '<button type="button" class="chip f" data-bx="g:' + x + ':home">' + esc(gname(x)) + "</button>"; }).join("");
     var html = '<div class="bx-det"><div class="bx-dbg" style="background-image:url(\'' + esc(BX.seriesArt(s)).replace(/'/g, "%27") + '\')"></div><div class="bx-dshade"></div><div class="bx-din"><div class="bx-dpo"><img alt="" src="' + esc(BX.seriesArt(s)) + '"><i class="bx-gloss"></i></div><div class="bx-dtx">' +
-      '<div class="bx-kick">' + esc(srcName(s.s)) + (s.y ? " · " + s.y : "") + " · " + s.v.length + ' episodes</div><h1 class="bx-ht">' + esc(s.n) + "</h1>" + (s.d ? '<p class="bx-hd">' + esc(s.d) + "</p>" : "") +
+      '<div class="bx-kick">' + esc(seriesSub(s)) + '</div><h1 class="bx-ht">' + esc(s.n) + "</h1>" + (s.d ? '<p class="bx-hd">' + esc(s.d) + "</p>" : "") +
       '<div class="bx-hb">' + (first != null ? '<button type="button" class="btn pri f" data-bx="vi:' + first + '" data-ctx="s' + s.k + '"><svg><use href="#i-play"/></svg>' + (resumeI != null ? "Resume" : "Play") + "</button>" : "") + '<button type="button" class="btn f" data-bx="shuf:' + s.k + '">Shuffle</button></div>' +
       (g ? '<div class="bx-chipsrow">' + g + "</div>" : "") + (s.c && s.c.length ? '<div class="bx-castl">Cast</div><div class="bx-chipsrow">' + castChips(s.c) + "</div>" : "") + "</div></div></div>" +
       (sk.length > 1 ? '<div class="bx-seasons">' + sk.map(function (n) { return chip("season:" + n, "Season " + n, n === cur); }).join("") + (other.length ? chip("season:0", "More", false) : "") + "</div>" : "") +
@@ -300,10 +300,32 @@
     v.addEventListener("click", function (e) { var b = e.target.closest("[data-bx]"); if (b) { e.stopPropagation(); act(b); } });
     // remote: start on the remembered element of this page, else the first action
     var c = C(); if (!c) return;
-    var dflt = v.querySelector(".bx-hb .btn.pri") || v.querySelector(".bx-tabs .chip.on") || v.querySelector(".f");
-    if (BX.isTV() || (D.activeElement && D.activeElement !== D.body)) setTimeout(function () { if (dflt && v.isConnected && !c.S.navF) focus(dflt); }, 0);
+    // (looked up after mount: grid pages add their cards after this runs)
+    if (BX.isTV() || (D.activeElement && D.activeElement !== D.body)) setTimeout(function () {
+      var dflt = v.querySelector(".bx-hb .btn.pri") || v.querySelector(".bx-tabs .chip.on") || v.querySelector(".f");
+      if (dflt && v.isConnected && !c.S.navF && !curEl()) focus(dflt);
+    }, 0);
   }
-  function focus(el) { var c = C(); if (c && el) c.tvnav.focus(el, list()); }
+  function focus(el) {
+    var c = C(), L = list(); if (!c || !el) return;
+    c.tvnav.focus(el, L);
+    // near the top of a page: show the page from its top (title, art) instead of scrolling the header off
+    try { var r = el.getBoundingClientRect(), lr = L.getBoundingClientRect(); if (L.scrollTop && r.bottom - lr.top + L.scrollTop < L.clientHeight * 0.62) L.scrollTop = 0; } catch (e) {}
+    dodge(el);
+  }
+  // the floating live preview (desktop / TV) steps aside while the focused or hovered card is under it
+  function dodge(el) {
+    var od = $("#od"), p = od && od.querySelector(".od-prev"); if (!p || !el || !el.getBoundingClientRect) return;
+    var a = p.getBoundingClientRect(), r = el.getBoundingClientRect();
+    var hit = a.width > 0 && r.right > a.left && r.left < a.right && r.bottom > a.top && r.top < a.bottom;
+    if (hit) od.classList.add("odx-pipaway"); else od.classList.remove("odx-pipaway");
+  }
+  (function () {
+    var od = $("#od"); if (!od || od.__bxd) return; od.__bxd = 1;
+    od.addEventListener("mouseover", function (e) { var b = e.target.closest && e.target.closest(".odx .f"); if (b) dodge(b); });
+    od.addEventListener("focusin", function (e) { if (e.target && e.target.closest && e.target.closest(".odx")) dodge(e.target); });
+    var t = 0, L0 = list(); if (L0) L0.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(function () { var c = curEl(); if (c) dodge(c); else od.classList.remove("odx-pipaway"); }, 120); }, true);
+  })();
   function curEl() { var c = C(), e = c && c.tvnav.cur(); return e && list().contains(e) ? e : null; }
   function key(k) {
     var L = list(), v = L.querySelector(".odx"); if (!v) return false;

@@ -42,7 +42,7 @@
     "#cbi .cbi-stage{position:absolute;left:0;right:0;top:50%;width:62vw;max-width:560px;margin:0 auto;-webkit-transform:translateY(-50%);transform:translateY(-50%);transition:transform .85s cubic-bezier(.34,1.32,.5,1)}" +
     "html.tv #cbi .cbi-stage{width:38vw;max-width:none}" +
     "@media (max-width:600px){#cbi .cbi-stage{width:84vw}#cbi.s3 .cbi-stage{-webkit-transform:translateY(-50%) translateY(-23vh) scale(.56);transform:translateY(-50%) translateY(-23vh) scale(.56)}#cbi .cbi-who{top:37%}}" +
-    "#cbi.s3 .cbi-stage{-webkit-transform:translateY(-50%) translateY(-25vh) scale(.46);transform:translateY(-50%) translateY(-25vh) scale(.46)}" +
+    "#cbi.s3 .cbi-stage{-webkit-transform:translateY(-50%) translateY(-23vh) scale(.46);transform:translateY(-50%) translateY(-23vh) scale(.46)}" +
     "#cbi .cbi-drop{position:relative;z-index:2;opacity:0;-webkit-transform:translateY(-120vh);transform:translateY(-120vh)}" +
     "#cbi .cbi-sq{position:relative;-webkit-transform-origin:50% 100%;transform-origin:50% 100%}" +
     "#cbi .cbi-logo{display:block;width:100%;height:auto}" +
@@ -89,7 +89,7 @@
     "#cbi.sk .cbi-drop,#cbi.sk .cbi-sq,#cbi.sk .cbi-shadow,#cbi.sk .cbi-rip,#cbi.sk .cbi-sheen i,#cbi.sk .cbi-glow{-webkit-animation:none!important;animation:none!important}" +
     "#cbi.sk .cbi-drop{opacity:1;-webkit-transform:none;transform:none}#cbi.sk .cbi-glow{opacity:.55;transform:none}" +
     /* who's watching */
-    "#cbi .cbi-who{position:absolute;left:0;right:0;top:39%;display:flex;flex-direction:column;align-items:center;pointer-events:none;visibility:hidden}" +
+    "#cbi .cbi-who{position:absolute;left:0;right:0;top:37.5%;display:flex;flex-direction:column;align-items:center;pointer-events:none;visibility:hidden}" +
     "#cbi.s3 .cbi-who{pointer-events:auto;visibility:visible}" +
     "#cbi .cbi-h{font-family:Sora,Inter,'Segoe UI',system-ui,sans-serif;font-size:clamp(22px,3.1vw,44px);font-weight:700;letter-spacing:-.01em;margin:0 0 3.6vh;opacity:0;transform:translateY(18px)}" +
     "#cbi .cbi-g{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(16px,2.6vw,44px);padding:0 4vw;max-width:96vw}" +
@@ -119,6 +119,8 @@
     "#cbi .cbi-w .l1{font-size:clamp(18px,2.6vw,36px);font-weight:500;color:#b9c4e4}" +
     "#cbi .cbi-w .l2{font-family:Sora,Inter,sans-serif;font-size:clamp(40px,6.6vw,100px);font-weight:800;letter-spacing:-.02em;line-height:1.05;padding:0 5vw;background:linear-gradient(180deg,#fff 30%,#c9d6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}" +
     "#cbi .cbi-w .l3{margin-top:1.8vh;font-size:clamp(11px,1.25vw,17px);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8fb4ff}" +
+    /* phones (2026-12-22): this block comes after the base rules so it wins; the picker sits right under the logo and the pair is centred */
+    "@media (max-width:600px){#cbi.s3 .cbi-stage{-webkit-transform:translateY(-50%) translateY(-17vh) scale(.56);transform:translateY(-50%) translateY(-17vh) scale(.56)}#cbi .cbi-who{top:calc(50% - 17vh + 10vw + 34px)}}" +
     "@media (prefers-reduced-motion:reduce){#cbi .cbi-stage{transition:none}#cbi.s3 .cbi-h,#cbi.s3 .cbi-p,#cbi.s3 .cbi-m{-webkit-animation:none;animation:none;opacity:1;transform:none}#cbi .cbi-w .a{transition:none}}";
   var RM = false; try { RM = !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
 

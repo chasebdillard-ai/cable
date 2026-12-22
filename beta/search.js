@@ -46,7 +46,7 @@
     d.movies.forEach(function (m) { (m[2] || []).forEach(function (p) { pc[p] = (pc[p] || 0) + 1; }); });
     d.people.forEach(function (p, j) { if (pc[j]) add("pp", j, p, Math.log(1 + pc[j]) * 1.5); });
     d.genres.forEach(function (g, j) { if (d.byG[j].s.length + d.byG[j].m.length) add("g", j, g, 2.5); });
-    var nets = {}; d.series.forEach(function (s) { nets[s.s] = (nets[s.s] || 0) + s.v.length; });
+    var nets = {}; d.series.forEach(function (s) { if (BX.netOf(s)) nets[s.s] = (nets[s.s] || 0) + s.v.length; });
     Object.keys(nets).forEach(function (k) { if (d.src[k]) add("net", +k, d.src[k], Math.log(1 + nets[k])); });
     TRI = {};
     L.forEach(function (e, j) { var t = tris(e.n).o; for (var g in t) (TRI[g] = TRI[g] || []).push(j); });
@@ -148,7 +148,7 @@
   function section(title, html, cls) { return html ? '<section class="bxs-sec"><h3>' + esc(title) + '</h3><div class="' + (cls || "rail") + '">' + html + "</div></section>" : ""; }
   function topCard(e) {
     var d = BX.d, art = "", sub = "", title = e.name, kicker = "";
-    if (e.k === "sh") { var s = d.series[e.id]; art = BX.seriesArt(s); kicker = "TV Show"; sub = [d.src[s.s], s.y, s.v.length + " episodes"].filter(Boolean).join(" \u00b7 "); }
+    if (e.k === "sh") { var s = d.series[e.id]; art = BX.seriesArt(s); kicker = "TV Show"; sub = [BX.netOf(s), s.y, s.v.length + (s.v.length === 1 ? " episode" : " episodes")].filter(Boolean).join(" \u00b7 "); }
     else if (e.k === "mv") { var t = BX.item(e.id); art = BX.thumb(t[0]); kicker = "Movie"; sub = (t[8] || "") + " \u00b7 " + BX.dur(t[2]); }
     else if (e.k === "pp") { var r = BX.personItems(e.id); kicker = "Actor"; sub = "Movies & shows with " + e.name + " \u00b7 " + (r.s.length + r.m.length) + " titles"; var f = r.s[0] ? BX.seriesArt(r.s[0]) : r.m[0] != null ? BX.thumb(BX.item(r.m[0])[0]) : ""; art = f; }
     else if (e.k === "ch") { var ch = C().CH[e.id]; kicker = "Live channel " + ch.n; sub = "Watch live now"; art = "logos/" + ch.id + ".png"; }

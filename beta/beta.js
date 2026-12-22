@@ -102,6 +102,9 @@
     var ms = d.movies.filter(function (m) { return (m[2] || []).indexOf(p) >= 0 && BX.okVid(m[0]); }).map(function (m) { return m[0]; });
     return { s: ss, m: ms };
   };
+  // network / channel a series came from; blank when the source is just the show itself ("Friends" on Friends)
+  function nn(x) { return String(x || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]/g, ""); }
+  BX.netOf = function (s) { var n = String((BX.d && BX.d.src || [])[s.s] || "").replace(/\s*\([^)]*\)$/, ""); if (/^Cable On Demand$/i.test(n)) n = ""; return n && nn(n) !== nn(s.n) && nn(s.n).indexOf(nn(n)) !== 0 ? n : ""; };
   BX.seriesArt = function (s) { return s.i || BX.thumb((BX.item(s.v[0]) || [])[0]); };
   BX.dur = function (sec) { sec = +sec || 0; var h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60); return h ? h + "h " + (m ? m + "m" : "") : m + "m"; };
   BX.play = function (i, ctx) { var c = C(); if (c && c.Vi) c.Vi(i, ctx || null); };
@@ -178,7 +181,7 @@
     return '<button type="button" class="card f bx-card' + (poster ? " poster" : "") + '" data-bx="' + kind + ":" + id + '"><div class="art"><img class="th" loading="lazy" decoding="async" alt="" src="' + esc(art) + '"></div><div class="ct">' + esc(title) + '</div><div class="cs">' + esc(sub || "") + "</div></button>";
   }
   BX.card = card;
-  BX.seriesCard = function (s, sub) { return card("sh", s.k, BX.seriesArt(s), s.n, sub || (BX.d.src[s.s] || "") + (s.y ? " · " + s.y : ""), true); };
+  BX.seriesCard = function (s, sub) { return card("sh", s.k, BX.seriesArt(s), s.n, sub || [BX.netOf(s), s.y || ""].filter(Boolean).join(" · "), true); };
   BX.movieCard = function (i, sub) { var t = BX.item(i); if (!t) return ""; return card("mv", i, BX.thumb(t[0]), String(t[1]).replace(/\s*\((19|20)\d\d\)$/, ""), sub || ((t[8] ? t[8] + " · " : "") + BX.dur(t[2])), true); };
   function row(title, small, html) { return html ? '<div class="row bx-row"><h2>' + esc(title) + (small ? " <small>" + esc(small) + "</small>" : "") + '</h2><div class="rail">' + html + "</div></div>" : ""; }
   BX.row = row;
