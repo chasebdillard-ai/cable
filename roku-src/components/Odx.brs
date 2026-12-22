@@ -13,7 +13,7 @@ sub oxNeed(cb as String)
     end if
     if m.oxWait = invalid then m.oxWait = []
     if cbIdxOf(m.oxWait, cb) < 0 then m.oxWait.push(cb)
-    if m.oxLoading = true then return
+    if cbTrue(m.oxLoading) then return
     m.oxLoading = true
     fetchJson(m.base + "odx/idx.json", "oxidx", "onOxIdx")
 end sub
@@ -1086,7 +1086,7 @@ end function
 sub oxShowReady(k as Integer)
     if m.mode = "od" and not cbTrue(m.odClassic) and m.oxP.type = "show" and m.oxP.k = k
         sd = m.oxSD[k.toStr()]
-        if sd <> invalid and m.oxP.seasonSet <> true
+        if sd <> invalid and not cbTrue(m.oxP.seasonSet)
             r = oxShowResume(sd)
             ss = oxSeasons(sd)
             for i = 0 to ss.count() - 1
@@ -1413,7 +1413,7 @@ function oxMovieCast(ci as Integer) as Object
     if m.oxMC = invalid then m.oxMC = {}
     aa = m.oxMC[b]
     if aa = invalid
-        if m.oxMCWait <> b
+        if cbStr(m.oxMCWait) <> b
             m.oxMCWait = b
             fetchJson(m.base + "odx/mc/" + b + ".json", "oxmc:" + b, "onOxMC")
         end if
@@ -1632,7 +1632,7 @@ function oxPerson(name as String) as Dynamic
     if m.oxPP = invalid then m.oxPP = {}
     b = m.oxPP[a]
     if b = invalid
-        if m.oxPPWait <> a
+        if cbStr(m.oxPPWait) <> a
             m.oxPPWait = a
             fetchJson(m.base + "odx/pp/" + a + ".json", "oxpp:" + a, "onOxPP")
         end if

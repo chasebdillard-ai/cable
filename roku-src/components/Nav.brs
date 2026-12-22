@@ -104,6 +104,12 @@ sub navKey(k as String)
         else if it.k = "perks"
             navDraw()
             perksOpen()
+        else if it.k = "od" and m.mode = "od" and (cbTrue(m.odClassic) or (m.oxStack <> invalid and m.oxStack.count() > 1))
+            ' On Demand again from inside it: back to its main page
+            navDraw()
+            m.odClassic = false
+            if m.oxStack <> invalid then m.oxStack = [m.oxStack[0]]
+            oxShow(invalid)
         else if it.k = m.mode
             navDraw()
             screenFocusChanged()
@@ -124,7 +130,9 @@ end sub
 sub screenFocusChanged()
     if m.mode = "home" then homeDrawFocus()
     if m.mode = "guide" then guideRender()
-    if m.mode = "od" then odRender()
+    if m.mode = "od"
+        if cbTrue(m.odClassic) then odRender() else oxRender()
+    end if
     if m.mode = "mine" then mineRender()
     if m.mode = "search" then searchRender()
     if m.mode = "settings" then settingsRender()
