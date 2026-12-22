@@ -19128,6 +19128,332 @@
      "minutes": 126
     }
    ]
+  },
+  {
+   "name": "WWE Mixed Match Challenge",
+   "year": 2018,
+   "network": "WWE",
+   "genre": "Wrestling",
+   "summary": "Raw and SmackDown Superstars team up in mixed tag teams for charity. Season 1 and Season 2 complete.",
+   "episodes": [
+    {
+     "s": 1,
+     "e": 1,
+     "title": "Week 1: Bálor/Sasha vs. Nakamura/Natalya",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E01_Week%201_%20B%C3%A1lor_Sasha%20vs_%20Nakamura_Natalya.mp4",
+     "minutes": 23
+    },
+    {
+     "s": 1,
+     "e": 2,
+     "title": "Week 2: The Miz/Asuka vs. Big E/Carmella",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E02_Week%202_%20The%20Miz_Asuka%20vs_%20Big%20E_Carmella.mp4",
+     "minutes": 20
+    },
+    {
+     "s": 1,
+     "e": 3,
+     "title": "Week 3: Strowman/Bliss vs. Zayn/Lynch",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E03_Week%203_%20Strowman_Bliss%20vs_%20Zayn_Lynch.mp4",
+     "minutes": 23
+    },
+    {
+     "s": 1,
+     "e": 4,
+     "title": "Week 4: Goldust/Rose vs. Uso/Naomi",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E04_Week%204_%20Goldust_Rose%20vs_%20Uso_Naomi.mp4",
+     "minutes": 21
+    },
+    {
+     "s": 1,
+     "e": 5,
+     "title": "Week 5: Elias/Bayley vs. Rusev/Lana",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E05_Week%205_%20Elias_Bayley%20vs_%20Rusev_Lana.mp4",
+     "minutes": 20
+    },
+    {
+     "s": 1,
+     "e": 6,
+     "title": "Week 6: Apollo/Jax vs. Roode/Flair",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E06_Week%206_%20Apollo_Jax%20vs_%20Roode_Flair.mp4",
+     "minutes": 23
+    },
+    {
+     "s": 1,
+     "e": 7,
+     "title": "Week 7: Bálor/Banks vs. The Miz/Asuka",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E07_Week%207_%20B%C3%A1lor_Banks%20vs_%20The%20Miz_Asuka.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 8,
+     "title": "Week 8: Strowman/Bliss vs. Uso/Naomi",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E08_Week%208_%20Strowman_Bliss%20vs_%20Uso_Naomi.mp4",
+     "minutes": 20
+    },
+    {
+     "s": 1,
+     "e": 9,
+     "title": "Week 9: Roode/Flair vs. Rusev/Lana",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E09_Week%209_%20Roode_Flair%20vs_%20Rusev_Lana.mp4",
+     "minutes": 22
+    },
+    {
+     "s": 1,
+     "e": 10,
+     "title": "Week 10: Strowman/Bliss vs. The Miz/Asuka",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E10_Week%2010_%20Strowman_Bliss%20vs_%20The%20Miz_Asuka.mp4",
+     "minutes": 21
+    },
+    {
+     "s": 1,
+     "e": 11,
+     "title": "Week 11: Roode/Lynch vs. Bálor/Banks",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E11_Week%2011_%20Roode_Lynch%20vs_%20B%C3%A1lor_Banks.mp4",
+     "minutes": 20
+    },
+    {
+     "s": 1,
+     "e": 12,
+     "title": "Week 12: Roode/Flair vs. The Miz/Asuka",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-1-2018/WWE%20Mixed%20Match%20Challenge_S01E12_Week%2012_%20Roode_Flair%20vs_%20The%20Miz_Asuka.mp4",
+     "minutes": 25
+    },
+    {
+     "s": 2,
+     "e": 1,
+     "title": "Week 1",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E01_Week%201.mp4",
+     "minutes": 43
+    },
+    {
+     "s": 2,
+     "e": 2,
+     "title": "Week 2",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E02_Week%202.mp4",
+     "minutes": 44
+    },
+    {
+     "s": 2,
+     "e": 3,
+     "title": "Week 3",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E03_Week%203.mp4",
+     "minutes": 43
+    },
+    {
+     "s": 2,
+     "e": 4,
+     "title": "Week 4",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E04_Week%204.mp4",
+     "minutes": 43
+    },
+    {
+     "s": 2,
+     "e": 5,
+     "title": "Week 5",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E05_Week%205.mp4",
+     "minutes": 43
+    },
+    {
+     "s": 2,
+     "e": 6,
+     "title": "Week 6",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E06_Week%206.mp4",
+     "minutes": 43
+    },
+    {
+     "s": 2,
+     "e": 7,
+     "title": "Week 7",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E07_Week%207.mp4",
+     "minutes": 42
+    },
+    {
+     "s": 2,
+     "e": 8,
+     "title": "Week 8",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E08_Week%208.mp4",
+     "minutes": 41
+    },
+    {
+     "s": 2,
+     "e": 9,
+     "title": "Week 9",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E09_Week%209.mp4",
+     "minutes": 43
+    },
+    {
+     "s": 2,
+     "e": 10,
+     "title": "Week 10",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E10_Week%2010.mp4",
+     "minutes": 40
+    },
+    {
+     "s": 2,
+     "e": 11,
+     "title": "Week 11",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E11_Week%2011.mp4",
+     "minutes": 44
+    },
+    {
+     "s": 2,
+     "e": 12,
+     "title": "Week 12",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E12_Week%2012.mp4",
+     "minutes": 43
+    },
+    {
+     "s": 2,
+     "e": 13,
+     "title": "Week 13",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E13_Week%2013.mp4",
+     "minutes": 47
+    },
+    {
+     "s": 2,
+     "e": 14,
+     "title": "Week 14: The Finals",
+     "link": "https://archive.org/download/wwe-mixed-match-challenge-season-2-2018/WWE%20Mixed%20Match%20Challenge_S02E14_Week%2014_%20The%20Finals.mp4",
+     "minutes": 13
+    }
+   ]
+  },
+  {
+   "name": "WWE Mae Young Classic",
+   "year": 2017,
+   "network": "WWE",
+   "genre": "Wrestling",
+   "summary": "WWE's 32-woman global tournament, named for Mae Young. Both tournaments complete, 2017 and 2018.",
+   "episodes": [
+    {
+     "s": 1,
+     "e": 1,
+     "title": "Round One",
+     "link": "https://archive.org/download/the-mae-young-classic-season-1-2017/The%20Mae%20Young%20Classic_S01E01_Round%20One.mp4",
+     "minutes": 49
+    },
+    {
+     "s": 1,
+     "e": 2,
+     "title": "Round One",
+     "link": "https://archive.org/download/the-mae-young-classic-season-1-2017/The%20Mae%20Young%20Classic_S01E02_Round%20One.mp4",
+     "minutes": 47
+    },
+    {
+     "s": 1,
+     "e": 3,
+     "title": "Round One",
+     "link": "https://archive.org/download/the-mae-young-classic-season-1-2017/The%20Mae%20Young%20Classic_S01E03_Round%20One.mp4",
+     "minutes": 48
+    },
+    {
+     "s": 1,
+     "e": 4,
+     "title": "Round One",
+     "link": "https://archive.org/download/the-mae-young-classic-season-1-2017/The%20Mae%20Young%20Classic_S01E04_Round%20One.mp4",
+     "minutes": 51
+    },
+    {
+     "s": 1,
+     "e": 5,
+     "title": "Round Two",
+     "link": "https://archive.org/download/the-mae-young-classic-season-1-2017/The%20Mae%20Young%20Classic_S01E05_Round%20Two.mp4",
+     "minutes": 54
+    },
+    {
+     "s": 1,
+     "e": 6,
+     "title": "Round Two",
+     "link": "https://archive.org/download/the-mae-young-classic-season-1-2017/The%20Mae%20Young%20Classic_S01E06_Round%20Two.mp4",
+     "minutes": 50
+    },
+    {
+     "s": 1,
+     "e": 7,
+     "title": "Quarterfinals",
+     "link": "https://archive.org/download/the-mae-young-classic-season-1-2017/The%20Mae%20Young%20Classic_S01E07_Quarterfinals.mp4",
+     "minutes": 53
+    },
+    {
+     "s": 1,
+     "e": 8,
+     "title": "The Final Four",
+     "link": "https://archive.org/download/the-mae-young-classic-season-1-2017/The%20Mae%20Young%20Classic_S01E08_The%20Final%20Four.mp4",
+     "minutes": 43
+    },
+    {
+     "s": 1,
+     "e": 9,
+     "title": "The Finals",
+     "link": "https://archive.org/download/the-mae-young-classic-season-1-2017/The%20Mae%20Young%20Classic_S01E09_The%20Finals.mp4",
+     "minutes": 32
+    },
+    {
+     "s": 2,
+     "e": 1,
+     "title": "Round One",
+     "link": "https://archive.org/download/the-mae-young-classic-season-2-2018/The%20Mae%20Young%20Classic_S02E01_Round%20One.mp4",
+     "minutes": 54
+    },
+    {
+     "s": 2,
+     "e": 2,
+     "title": "Round One",
+     "link": "https://archive.org/download/the-mae-young-classic-season-2-2018/The%20Mae%20Young%20Classic_S02E02_Round%20One.mp4",
+     "minutes": 48
+    },
+    {
+     "s": 2,
+     "e": 3,
+     "title": "Round One",
+     "link": "https://archive.org/download/the-mae-young-classic-season-2-2018/The%20Mae%20Young%20Classic_S02E03_Round%20One.mp4",
+     "minutes": 53
+    },
+    {
+     "s": 2,
+     "e": 4,
+     "title": "Round One",
+     "link": "https://archive.org/download/the-mae-young-classic-season-2-2018/The%20Mae%20Young%20Classic_S02E04_Round%20One.mp4",
+     "minutes": 54
+    },
+    {
+     "s": 2,
+     "e": 5,
+     "title": "Round Two",
+     "link": "https://archive.org/download/the-mae-young-classic-season-2-2018/The%20Mae%20Young%20Classic_S02E05_Round%20Two.mp4",
+     "minutes": 59
+    },
+    {
+     "s": 2,
+     "e": 6,
+     "title": "Round Two",
+     "link": "https://archive.org/download/the-mae-young-classic-season-2-2018/The%20Mae%20Young%20Classic_S02E06_Round%20Two.mp4",
+     "minutes": 49
+    },
+    {
+     "s": 2,
+     "e": 7,
+     "title": "The Quarterfinals",
+     "link": "https://archive.org/download/the-mae-young-classic-season-2-2018/The%20Mae%20Young%20Classic_S02E07_The%20Quarterfinals.mp4",
+     "minutes": 55
+    },
+    {
+     "s": 2,
+     "e": 8,
+     "title": "The Semifinals",
+     "link": "https://archive.org/download/the-mae-young-classic-season-2-2018/The%20Mae%20Young%20Classic_S02E08_The%20Semifinals.mp4",
+     "minutes": 54
+    },
+    {
+     "s": 2,
+     "e": 9,
+     "title": "The Finals",
+     "link": "https://archive.org/download/the-mae-young-classic-season-2-2018/The%20Mae%20Young%20Classic_S02E09_The%20Finals.mp4",
+     "minutes": 22
+    }
+   ]
   }
  ],
  "air": [
