@@ -3,7 +3,14 @@
    Because you watched, rows per real genre (search/odx.json), networks, decades, Recently Added; show, movie, genre,
    network, decade and actor pages. The classic menus stay one button away ("Classic menus").
    Rides app.js's own On Demand stack (CABLE.openOD / CABLE.push), so Back, the remote, Kids rules and playback are
-   app.js's. Rows render lazily as you scroll; grids render in chunks. Plain ES5. */
+   app.js's. Rows render lazily as you scroll; grids render in chunks. Plain ES5.
+   2026-12-22 (Chase's launch-day report):
+   - Back: every page has a Back button at its top-left; Back (button, phone gesture / browser back via beta.js's
+     BX.nav, Escape / Backspace, TV remotes, gamepad B) goes one page back. Pages opened from Home or Search go back
+     to Home / Search. Coming back restores the page's scroll position and the card the remote was on.
+   - Offline downloads (downloads.js / CABLE_DL, Internet Archive programs only): Download on movie pages and on
+     every episode row (progress, Downloaded, remove), "Download season" on show pages, and a Downloads row + page
+     in On Demand that opens with no connection. */
 (function (W, D) {
   "use strict";
   var BX = W.CABLE_BX; if (!BX || W.CABLE_ODX) return;
@@ -57,6 +64,81 @@
     clean = clean.replace(/^[^:]{2,60}:\s+/, "").trim() || (e ? "Episode " + e : ti);
     return (SEc[i] = [s, e, clean]);
   }
+  /* ---------- offline downloads (downloads.js) ---------- */
+  function DL() { return W.CABLE_DL; }
+  function dlURL(i) { var t = BX.item(i); return t ? t[0] : ""; }
+  function dlOK(i) { var x = DL(); return !!(x && x.can && x.can(dlURL(i))); }
+  var dlArm = {};   // url -> time the "Remove?" confirm was shown
+  function dlState(i) {
+    var x = DL(), u = dlURL(i), st = x.state(u);
+    return st.busy ? "busy" : st.done ? (dlArm[u] && Date.now() - dlArm[u] < 4000 ? "arm" : "done") : x.queued && x.queued(i) ? "queued" : "none";
+  }
+  function dlIconInner(i) {
+    var st = dlState(i), p = DL().state(dlURL(i)).p;
+    return st === "busy" ? '<span class="bx-dlp">' + Math.round(p * 100) + "%</span>" : st === "done" ? "&#10003;" : st === "arm" ? '<span class="bx-dlp">Remove?</span>' : st === "queued" ? '<span class="bx-dlp">&#8230;</span>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 19.5h14"/></svg>';
+  }
+  function dlIconLabel(i) { var st = dlState(i); return st === "busy" ? "Downloading" : st === "done" ? "Downloaded. Press to remove the download" : st === "arm" ? "Press again to remove the download" : st === "queued" ? "Waiting to download" : "Download for Offline Mode"; }
+  function dlIcon(i) {
+    var st = dlState(i);
+    return '<button type="button" class="f bx-dle s-' + st + '" data-bx="dl:' + i + '" data-bxdl="' + i + '" aria-label="' + esc(dlIconLabel(i)) + '" title="' + esc(dlIconLabel(i)) + '">' + dlIconInner(i) + "</button>";
+  }
+  function dlBtnInner(i) {
+    var st = dlState(i), p = DL().state(dlURL(i)).p;
+    return st === "busy" ? "&#8595; Downloading " + Math.round(p * 100) + "%" : st === "done" ? "&#10003; Downloaded" : st === "arm" ? "Press again to remove" : st === "queued" ? "Waiting to download\u2026" : "&#8595; Download";
+  }
+  function dlBtn(i) {
+    if (!dlOK(i)) return "";
+    return '<button type="button" class="btn f bx-dlb s-' + dlState(i) + '" data-bx="dl:' + i + '" data-bxdl="' + i + '" data-big="1">' + dlBtnInner(i) + "</button>";
+  }
+  function dlPaint() {
+    var L = list(); if (!L || !DL()) return;
+    $$("[data-bxdl]", L).forEach(function (b) {
+      var i = +b.getAttribute("data-bxdl"), st = dlState(i), h = b.getAttribute("data-big") ? dlBtnInner(i) : dlIconInner(i);
+      if (b.__h !== h) { b.innerHTML = h; b.__h = h; }
+      b.className = b.className.replace(/\bs-\w+/, "s-" + st);
+      if (!b.getAttribute("data-big")) { b.setAttribute("aria-label", dlIconLabel(i)); b.title = dlIconLabel(i); }
+    });
+    $$(".bx-dlrm", L).forEach(function (b) { var i = +b.getAttribute("data-bx").split(":")[1]; b.hidden = !DL().has(dlURL(i)); });
+    var sb = L.querySelector(".bx-dlseason"), pg = L.__pg;
+    if (sb && pg && pg.dlSeasonLabel) sb.innerHTML = pg.dlSeasonLabel();
+    var dr = L.querySelector(".bx-dlrowod");
+    if (dr) { var h2 = dlRowHTML(); if (dr.__h !== h2) { dr.innerHTML = h2; dr.__h = h2; } }
+    if (pg && pg.dlPage) pg.dlPage(L);
+  }
+  (function () { var x = DL(), t = 0; if (x && x.onChange) x.onChange(function () { clearTimeout(t); t = setTimeout(dlPaint, 120); }); })();
+  function dlTap(i, b) {
+    var x = DL(), u = dlURL(i), st = dlState(i);
+    if (st === "none") { x.start(i); }
+    else if (st === "busy" || st === "queued") { toast(st === "busy" ? "Downloading\u2026 " + Math.round(x.state(u).p * 100) + "% (keep Cable open)" : "Waiting for the other downloads to finish"); }
+    else if (st === "done") { if (b && b.getAttribute("data-big")) return x.play(u); dlArm[u] = Date.now(); setTimeout(dlPaint, 4100); }
+    else if (st === "arm") { delete dlArm[u]; x.remove(u); }
+    dlPaint();
+  }
+  function toast(m) { try { if (W.CX && W.CX.toast) W.CX.toast(m, 3500); } catch (e) {} }
+  function dlItems() { var x = DL(); return x ? x.list().filter(function (y) { return y.done || x.state(y.u).busy; }) : []; }
+  function dlRowHTML() {
+    var cards = BX.dlCards ? BX.dlCards(20) : "";
+    if (!cards) return "";
+    var off = navigator.onLine === false;
+    return '<h2>Downloads <small>' + (off ? "You're offline \u00b7 these play without a connection" : "Saved on this device for Offline Mode") + '</small> <button type="button" class="bx-more f" data-bx="dls:">See all</button></h2><div class="rail">' + cards + "</div>";
+  }
+  function downloadsPage() {
+    var pg = page("Downloads", '<header class="bx-ph"><h1>Downloads</h1><p class="bx-dlsum"></p></header><div class="bx-dllist"></div>', function (L) { pg.dlPage(L); });
+    pg.dlPage = function (L) {
+      var box = L.querySelector(".bx-dllist"), sum = L.querySelector(".bx-dlsum"), x = DL(); if (!box) return;
+      var items = dlItems(), tot = 0;
+      items.forEach(function (y) { tot += y.sz || 0; });
+      if (sum) sum.textContent = items.length ? items.length + (items.length === 1 ? " program" : " programs") + " \u00b7 " + x.mb(tot) + " on this device \u00b7 they play with no connection (Offline Mode)" : "";
+      var h = items.length ? items.map(function (y) {
+        var st = x.state(y.u), ue = esc(y.u);
+        return '<div class="bx-dlit"><button type="button" class="f bx-tile" data-bx="dlp:' + ue + '"><span class="bx-dlth"><img alt="" loading="lazy" src="' + esc(BX.thumb(y.u)) + '" onerror="this.style.visibility=\'hidden\'"></span><span class="bx-tt"><b>' + esc(String(y.t || "Program").replace(/\s*\((19|20)\d\d\)$/, "")) + "</b><small>" + esc(st.busy ? "Downloading " + Math.round(st.p * 100) + "%" : x.mb(y.sz || 0) + " \u00b7 plays offline") + '</small></span><span class="bx-tpl"><svg><use href="#i-play"/></svg></span></button>' +
+          (st.busy ? "" : '<button type="button" class="f btn bx-dlx" data-bx="dlx:' + ue + '">Remove</button>') + "</div>";
+      }).join("") : '<p class="bx-empty">Nothing downloaded yet. Open a movie or a show in On Demand and press <b>Download</b> (Internet Archive programs) to watch it later with no connection.</p>';
+      if (box.__h !== h) { var f = curEl(), fk = f && box.contains(f) ? f.getAttribute("data-bx") : null; box.innerHTML = h; box.__h = h; if (fk) { var nf = box.querySelector('[data-bx="' + fk.replace(/"/g, '\\"') + '"]'); focus(nf || box.querySelector(".f") || L.querySelector(".bx-back")); } }
+    };
+    return pg;
+  }
+
   /* ---------- markup ---------- */
   function sCard(s) { return BX.seriesCard(s, seriesSub(s)); }
   function mCard(i) { return BX.movieCard(i); }
@@ -72,7 +154,9 @@
     var t = BX.item(i); if (!t) return "";
     var x = se(i);
     var pr = res ? '<span class="bx-tp"><i style="width:' + Math.min(100, res[0] / Math.max(1, res[1]) * 100) + '%"></i></span>' : "";
-    return '<button type="button" class="f bx-tile" data-bx="vi:' + i + '"><span class="bx-tn">' + (x[1] || "\u2022") + '</span><span class="bx-tt"><b>' + esc(x[2]) + "</b><small>" + esc((x[0] ? "Season " + x[0] + (x[1] ? ", Episode " + x[1] : "") + " \u00b7 " : "") + BX.dur(t[2]) + (t[8] ? " \u00b7 " + t[8] : "")) + "</small>" + pr + '</span><span class="bx-tpl"><svg><use href="#i-play"/></svg></span></button>';
+    var tile = '<button type="button" class="f bx-tile" data-bx="vi:' + i + '"><span class="bx-tn">' + (x[1] || "\u2022") + '</span><span class="bx-tt"><b>' + esc(x[2]) + "</b><small>" + esc((x[0] ? "Season " + x[0] + (x[1] ? ", Episode " + x[1] : "") + " \u00b7 " : "") + BX.dur(t[2]) + (t[8] ? " \u00b7 " + t[8] : "")) + "</small>" + pr + '</span><span class="bx-tpl"><svg><use href="#i-play"/></svg></span></button>';
+    var dl = dlOK(i) ? dlIcon(i) : "";
+    return dl ? '<div class="bx-epw">' + tile + dl + "</div>" : tile;
   }
   function chip(act, label, on) { return '<button type="button" class="chip f' + (on ? " on" : "") + '" data-bx="' + esc(act) + '">' + esc(label) + "</button>"; }
   function row(title, small, cards, more) {
@@ -165,7 +249,7 @@
     if (!BX.kids()) tabs.push(["kids", "Kids"]);
     var pool = heroPool();
     return '<div class="odx odx-root"><div class="bx-tabs">' + tabs.map(function (x) { return chip("tab:" + x[0], x[1], tab === x[0]); }).join("") +
-      '<span class="bx-sp"></span>' + chip("search:", "Search") + (BX.classic ? chip("classic:", "Classic menus") : "") + "</div>" + heroHTML(pool) + '<div class="bx-rows"></div><div class="bx-sent"></div></div>';
+      '<span class="bx-sp"></span>' + chip("search:", "Search") + chip("dls:", "Downloads") + (BX.classic ? chip("classic:", "Classic menus") : "") + "</div>" + (navigator.onLine === false ? '<section class="row bx-row bx-dlrowod">' + dlRowHTML() + "</section>" + heroHTML(pool) : heroHTML(pool) + '<section class="row bx-row bx-dlrowod">' + dlRowHTML() + "</section>") + '<div class="bx-rows"></div><div class="bx-sent"></div></div>';
   }
 
   function mountRoot(list) {
@@ -179,6 +263,7 @@
     }
     var io = W.IntersectionObserver ? new IntersectionObserver(function (en) { if (en[0].isIntersecting) more(3); }, { root: list, rootMargin: "0px 0px 900px 0px" }) : null;
     more(4); if (io) io.observe(sent); else more(99);
+    list.__fill = function () { if (!q.length) return false; more(3); return true; };
     // hero rotation
     var hero = root.querySelector(".bx-hero"), pool = heroPool(); hero && (hero.__pool = pool);
     if (hero && pool.length) {
@@ -197,9 +282,12 @@
   }
 
   /* ---------- pages ---------- */
+  function backBar(title) {
+    return '<div class="bx-top"><button type="button" class="f bx-back" data-bx="back:" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg><span>Back</span></button><span class="bx-topt">' + esc(title) + "</span></div>";
+  }
   function page(title, html, mount) {
-    var o = { title: title, items: [], kb: true, kbKey: key, pre: '<div class="odx odx-page">' + html + "</div>" };
-    o.after = function (list) { list.__pg = o; after(list); if (mount) mount(list); };
+    var o = { title: title, items: [], kb: true, kbKey: key, pre: '<div class="odx odx-page">' + backBar(title) + html + "</div>" };
+    o.after = function (list) { list.__pg = o; after(list); if (mount) mount(list); restore(list, o); };
     return o;
   }
   function grid(list, items, chunk) {
@@ -208,6 +296,7 @@
     function more() { var h = ""; for (var n = 0; n < chunk && k < items.length; n++, k++) h += items[k](); if (h) g.insertAdjacentHTML("beforeend", h); if (k >= items.length && io) io.disconnect(); }
     var io = W.IntersectionObserver && sent ? new IntersectionObserver(function (en) { if (en[0].isIntersecting) more(); }, { root: list, rootMargin: "0px 0px 1200px 0px" }) : null;
     more(); if (io) io.observe(sent); else while (k < items.length) more();
+    list.__fill = function () { if (k >= items.length) return false; more(); return true; };
   }
   function gridPage(title, sub, items) {
     return page(title, '<header class="bx-ph"><h1>' + esc(title) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + '</header><div class="bx-grid"></div><div class="bx-sent"></div>', function (list) { grid(list, items); });
@@ -250,10 +339,11 @@
     s.v.forEach(function (i) { var t = BX.item(i); var r = t && res[t[0]]; if (r && r[2] > best) { best = r[2]; resumeI = i; } });
     if (resumeI != null && se(resumeI)[0]) cur = se(resumeI)[0];
     var first = resumeI != null ? resumeI : (sk.length ? seasons[sk[0]][0] : other[0]);
+    var anyDL = !!DL() && s.v.some(function (i) { return BX.okVid(i) && dlOK(i); });
     var g = (s.g || []).map(function (x) { return '<button type="button" class="chip f" data-bx="g:' + x + ':home">' + esc(gname(x)) + "</button>"; }).join("");
     var html = '<div class="bx-det"><div class="bx-dbg" style="background-image:url(\'' + esc(BX.seriesArt(s)).replace(/'/g, "%27") + '\')"></div><div class="bx-dshade"></div><div class="bx-din"><div class="bx-dpo"><img alt="" src="' + esc(BX.seriesArt(s)) + '"><i class="bx-gloss"></i></div><div class="bx-dtx">' +
       '<div class="bx-kick">' + esc(seriesSub(s)) + '</div><h1 class="bx-ht">' + esc(s.n) + "</h1>" + (s.d ? '<p class="bx-hd">' + esc(s.d) + "</p>" : "") +
-      '<div class="bx-hb">' + (first != null ? '<button type="button" class="btn pri f" data-bx="vi:' + first + '" data-ctx="s' + s.k + '"><svg><use href="#i-play"/></svg>' + (resumeI != null ? "Resume" : "Play") + "</button>" : "") + '<button type="button" class="btn f" data-bx="shuf:' + s.k + '">Shuffle</button></div>' +
+      '<div class="bx-hb">' + (first != null ? '<button type="button" class="btn pri f" data-bx="vi:' + first + '" data-ctx="s' + s.k + '"><svg><use href="#i-play"/></svg>' + (resumeI != null ? "Resume" : "Play") + "</button>" : "") + '<button type="button" class="btn f" data-bx="shuf:' + s.k + '">Shuffle</button>' + (anyDL ? '<button type="button" class="btn f bx-dlseason" data-bx="dlseason:">&#8595; Download season</button>' : "") + "</div>" +
       (g ? '<div class="bx-chipsrow">' + g + "</div>" : "") + (s.c && s.c.length ? '<div class="bx-castl">Cast</div><div class="bx-chipsrow">' + castChips(s.c) + "</div>" : "") + "</div></div></div>" +
       (sk.length > 1 ? '<div class="bx-seasons">' + sk.map(function (n) { return chip("season:" + n, "Season " + n, n === cur); }).join("") + (other.length ? chip("season:0", "More", false) : "") + "</div>" : "") +
       '<div class="bx-grid bx-eps"></div><div class="bx-sent"></div>' +
@@ -264,6 +354,7 @@
       var lk = list.querySelector(".bx-likes"); if (lk) lk.innerHTML = row("More like " + s.n, "", likes.map(function (x) { return sCard(d().series[x]); }).join(""));
     });
     function fillSeason(list, n) {
+      pg.cur = n;
       var eps = (n ? seasons[n] : other) || other;
       eps = eps.slice().sort(function (a, b) { var x = se(a), y = se(b); return (x[1] || 999) - (y[1] || 999) || a - b; });
       pg.ctxList = eps;
@@ -271,8 +362,26 @@
       list.__ctx = eps;
       grid(list, eps.map(function (i) { return function () { var t = BX.item(i); return epTile(i, t && res[t[0]]); }; }), 40);
       $$(".bx-seasons .chip", list).forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-bx") === "season:" + n); });
+      var sb = list.querySelector(".bx-dlseason"); if (sb) sb.innerHTML = pg.dlSeasonLabel();
     }
     pg.season = fillSeason; pg.seasons = seasons; pg.other = other; pg.k = s.k;
+    pg.cur = cur;
+    function seasonEps() { return ((pg.cur ? seasons[pg.cur] : other) || other || []).filter(dlOK); }
+    pg.dlSeason = function () {
+      var eps = seasonEps(); if (!eps.length) return toast("This season can't be downloaded (it isn't hosted on the Internet Archive).");
+      var n = DL().queue(eps.slice().sort(function (a, b) { return (se(a)[1] || 999) - (se(b)[1] || 999); }));
+      if (!n) toast(eps.every(function (i) { return DL().has(dlURL(i)); }) ? "This whole season is downloaded. It plays in Offline Mode." : "Already downloading this season");
+      dlPaint();
+    };
+    pg.dlSeasonLabel = function () {
+      var eps = seasonEps(), done = 0, work = 0, x = DL();
+      eps.forEach(function (i) { var st = dlState(i); if (st === "done" || st === "arm") done++; else if (st === "busy" || st === "queued") work++; });
+      var nm = sk.length > 1 && pg.cur ? "season " + pg.cur : sk.length === 1 ? "season" : "all";
+      if (!eps.length) return "&#8595; Download " + nm;
+      if (done === eps.length) return "&#10003; " + (nm === "all" ? "All" : nm.charAt(0).toUpperCase() + nm.slice(1)) + " downloaded";
+      if (work) return "&#8595; Downloading " + done + "/" + eps.length + "\u2026";
+      return "&#8595; Download " + nm + " (" + (eps.length - done) + ")";
+    };
     return pg;
   }
   function moviePage(i) {
@@ -281,7 +390,7 @@
     var g = (m[1] || []).map(function (x) { return '<button type="button" class="chip f" data-bx="g:' + x + ':movies">' + esc(gname(x)) + "</button>"; }).join("");
     var html = '<div class="bx-det"><div class="bx-dbg" style="background-image:url(\'' + esc(BX.thumb(t[0])).replace(/'/g, "%27") + '\')"></div><div class="bx-dshade"></div><div class="bx-din"><div class="bx-dpo"><img alt="" src="' + esc(BX.thumb(t[0])) + '"><i class="bx-gloss"></i></div><div class="bx-dtx">' +
       '<div class="bx-kick">Movie' + (t[8] ? " · " + t[8] : "") + " · " + BX.dur(t[2]) + (srcName(t[3]) ? " · " + esc(srcName(t[3])) : "") + '</div><h1 class="bx-ht">' + esc(title) + "</h1>" +
-      '<div class="bx-hb"><button type="button" class="btn pri f" data-bx="vi:' + i + '"><svg><use href="#i-play"/></svg>' + (res ? "Resume" : "Play") + "</button></div>" +
+      '<div class="bx-hb"><button type="button" class="btn pri f" data-bx="vi:' + i + '"><svg><use href="#i-play"/></svg>' + (res ? "Resume" : "Play") + "</button>" + dlBtn(i) + (dlOK(i) ? '<button type="button" class="btn f bx-dlrm" data-bx="dlrm:' + i + '"' + (DL().has(dlURL(i)) ? "" : " hidden") + ">Remove download</button>" : "") + "</div>" +
       (g ? '<div class="bx-chipsrow">' + g + "</div>" : "") + (m[2] && m[2].length ? '<div class="bx-castl">Starring</div><div class="bx-chipsrow">' + castChips(m[2]) + "</div>" : "") + "</div></div></div><div class=\"bx-likes\"></div>";
     return page(title, html, function (list) {
       var sc = [], gs = {}; (m[1] || []).forEach(function (x, j) { gs[x] = 3 - Math.min(2, j); });
@@ -302,7 +411,8 @@
     var c = C(); if (!c) return;
     // (looked up after mount: grid pages add their cards after this runs)
     if (BX.isTV() || (D.activeElement && D.activeElement !== D.body)) setTimeout(function () {
-      var dflt = v.querySelector(".bx-hb .btn.pri") || v.querySelector(".bx-tabs .chip.on") || v.querySelector(".f");
+      var pg = L.__pg; if (pg && pg.__st && pg.__st.f) return;
+      var dflt = v.querySelector(".bx-hb .btn.pri") || v.querySelector(".bx-tabs .chip.on") || v.querySelector(".f:not(.bx-back)") || v.querySelector(".f");
       if (dflt && v.isConnected && !c.S.navF && !curEl()) focus(dflt);
     }, 0);
   }
@@ -330,7 +440,7 @@
   function key(k) {
     var L = list(), v = L.querySelector(".odx"); if (!v) return false;
     var cur = curEl();
-    if (k === "back") return false;
+    if (k === "back") { var pg0 = L.__pg; if (pg0 && pg0.solo) soloLeft = pg0; return false; }
     if (/^(up|down|left|right)$/.test(k)) {
       if (!cur) { focus(v.querySelector(".bx-hb .btn.pri") || v.querySelector(".f")); return true; }
       var nx = C().tvnav.find(v, cur, k);
@@ -346,6 +456,13 @@
   function push(p) { var c = C(); if (c && c.push) c.push(p); }
   function act(b, info) {
     var a = b.getAttribute("data-bx") || "", x = a.split(":"), k = x[0];
+    if (k === "back") return BX.nav ? BX.nav.back() : C().backTop();
+    if (k === "dl") return dlTap(+x[1], b);
+    if (k === "dlrm") { var u0 = dlURL(+x[1]); if (u0) DL().remove(u0); return; }
+    if (k === "dlseason") { var pgS = list().__pg; if (pgS && pgS.dlSeason) pgS.dlSeason(); return; }
+    if (k === "dls") return push(downloadsPage());
+    if (k === "dlp") { if (DL()) DL().play(a.slice(4)); return; }
+    if (k === "dlx") { if (DL()) DL().remove(a.slice(4)); return; }
     if (k === "tab") { tab = x[1]; return takeover(true); }
     if (k === "classic") { if (BX.classic) push({ title: "Classic menus", items: BX.classic.slice() }); return; }
     if (k === "search") return C().openSearch("");
@@ -362,29 +479,76 @@
     if (k === "vi") { var L2 = list(); return BX.play(+x[1], L2.__ctx && L2.__ctx.indexOf(+x[1]) >= 0 ? L2.__ctx : null); }
   }
 
+  function rootPage() {
+    var o = { title: "On Demand", items: [], kb: true, kbKey: key, root: 1, pre: rootHTML() };
+    o.after = function (Lst) { Lst.__pg = o; after(Lst); mountRoot(Lst); restore(Lst, o); };
+    return o;
+  }
+  // no connection and no On Demand index on this device yet: a plain page with the downloads (they play offline)
+  function offlineRoot() {
+    var o = { title: "On Demand", items: [], kb: true, kbKey: key, root: 1,
+      pre: '<div class="odx odx-root"><div class="bx-tabs">' + (BX.classic ? chip("classic:", "Classic menus") : "") + '</div><header class="bx-ph"><h1>You\u2019re offline</h1><p>Your downloads play with no connection. The rest of On Demand comes back when you\u2019re online.</p></header><section class="row bx-row bx-dlrowod">' + (dlRowHTML() || '<p class="bx-empty">Nothing downloaded on this device yet.</p>') + "</section></div>" };
+    o.after = function (Lst) { Lst.__pg = o; after(Lst); };
+    return o;
+  }
   function takeover(keep) {
     if (W.__bxClassic) return;
     var c = C(); if (!c) return;
+    if (navigator.onLine === false && !BX.d) { c.openOD(offlineRoot()); return; }
     BX.ready().then(function () {
-      var L = list(); var st = keep ? 0 : 0;
-      c.openOD({ title: "On Demand", items: [], kb: true, kbKey: key, pre: rootHTML(), after: function (Lst) { Lst.__pg = null; after(Lst); mountRoot(Lst); } });
-      L.scrollTop = st;
-    }).catch(function () { D.documentElement.classList.remove("odx-wait"); });
+      var L = list();
+      c.openOD(rootPage());
+      L.scrollTop = 0;
+    }).catch(function () {
+      D.documentElement.classList.remove("odx-wait");
+      if (navigator.onLine === false || dlItems().length) c.openOD(offlineRoot());
+    });
   }
+  /* ---------- coming back to a page: same scroll position, same focused card ---------- */
+  var soloLeft = null;
+  function fkey(el, v) {
+    if (!el || !v || !v.contains(el)) return null;
+    var a = el.getAttribute("data-bx"); if (!a) return null;
+    var all = $$('[data-bx="' + a.replace(/"/g, '\\"') + '"]', v);
+    return [a, Math.max(0, all.indexOf(el))];
+  }
+  function save() {
+    var c = C(), L = list(); if (!c || !c.S || c.S.mode !== "od" || !L) return;
+    var v = L.querySelector(".odx"), pg = L.__pg; if (!v || !pg) return;
+    pg.__st = { top: L.scrollTop, f: fkey(curEl(), v) || fkey(D.activeElement, v) };
+  }
+  function restore(L, o) {
+    // a page opened from Home / Search was left with Back: next time On Demand opens, start at its main page
+    if (soloLeft && soloLeft === o) { soloLeft = null; setTimeout(function () { takeover(); }, 0); return; }
+    soloLeft = null;
+    dlPaint();
+    var st = o.__st; if (!st) return;
+    var n = 0;
+    while (L.scrollHeight < st.top + L.clientHeight && L.__fill && L.__fill() && ++n < 60) {}
+    L.scrollTop = st.top;
+    if (st.f) {
+      var v = L.querySelector(".odx"), all = v ? $$('[data-bx="' + st.f[0].replace(/"/g, '\\"') + '"]', v) : [], el = all[st.f[1]] || all[0];
+      if (el && (BX.isTV() || C().tvnav.cur())) setTimeout(function () { var top = L.scrollTop; focus(el); if (Math.abs(L.scrollTop - top) > L.clientHeight) L.scrollTop = top; }, 30);
+    }
+  }
+  ["pointerdown", "keydown", "click"].forEach(function (t) { D.addEventListener(t, function () { try { save(); } catch (e) {} }, true); });
   // leave the browse look when a classic list shows
   if (W.MutationObserver) new MutationObserver(function () { var L = list(); if (L && !L.querySelector(".odx")) $("#od").classList.remove("odx-on"); }).observe(list(), { childList: true });
 
   W.CABLE_ODX = {
     takeover: function () { takeover(); },
     open: function (kind, arg) {
+      // opened from Home or Search: the page is the whole On Demand stack, so Back returns to Home / Search
+      var c0 = C();
+      if (kind === "downloads") { if (c0) { var dp = downloadsPage(); dp.solo = 1; c0.openOD(dp); } return W.Promise ? Promise.resolve() : null; }
       return BX.ready().then(function () {
         var c = C(); if (!c) return;
         var p = kind === "show" ? showPage(arg) : kind === "movie" ? moviePage(arg) : kind === "genre" ? genrePage(arg, "home") : kind === "person" ? personPage(arg) : kind === "net" ? netPage(arg) : null;
         if (!p) return;
-        c.openOD({ title: "On Demand", items: [], kb: true, kbKey: key, pre: rootHTML(), after: function (Lst) { Lst.__pg = null; after(Lst); mountRoot(Lst); } });
-        push(p);
+        p.solo = 1;
+        c.openOD(p);
       });
     },
-    pages: { show: showPage, movie: moviePage, person: personPage, genre: genrePage }
+    pages: { show: showPage, movie: moviePage, person: personPage, genre: genrePage, downloads: downloadsPage }
   };
 })(window, document);

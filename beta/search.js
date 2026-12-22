@@ -4,7 +4,10 @@
    contains > fuzzy (trigram + edit distance). Actor results open "Movies & shows with <name>".
    Works with the TV remote and the on-screen keyboard: it reuses app.js's search box, keyboard and #srres list, so
    tvsearch.js and the remote's focus rules stay the same. Per-profile recent searches. Kids: kid-safe results only.
-   Plain ES5. */
+   Plain ES5.
+   2026-12-22 (Chase: "I searched Lindsay Lohan and it was basically nothing she's in"): when the search names an
+   actor (their full name, or close to it), their page comes first and every catalog title they're in is listed right
+   under it ("Movies & shows with ..."). Back from a result returns to Search with the same words and scroll. */
 (function (W, D) {
   "use strict";
   var BX = W.CABLE_BX; if (!BX || W.CABLE_BXS) return;
@@ -90,6 +93,8 @@
       else if (e.x && qn.length >= 2 && (" " + e.x).indexOf(" " + qn) >= 0) s = 300;
     }
     if (!s) return 0;
+    // a full person name (two or more words, exact or one typo) outranks titles that merely start with it
+    if (e.k === "pp" && qw.length >= 2 && (s === 1000 || s >= 450 && Math.abs(n.length - qn.length) <= 2)) s += 400;
     return s + e.pop * 12 + (e.k === "ch" && /^\d+$/.test(qn) ? 200 : 0);
   }
 
@@ -170,6 +175,16 @@
     if (!r) { box.innerHTML = '<p class="bxs-hint">Loading the library\u2026</p>'; return; }
     var d = BX.d, h = "";
     if (r.top) h += topCard(r.top);
+    // an actor's name: everything they're in, right under their card
+    var who = r.top && r.top.k === "pp" ? r.top : null;
+    if (who) {
+      var pr = BX.personItems(who.id), shown = {};
+      var cards = pr.m.slice().sort(function (a, b) { return ((BX.item(b) || [])[8] || 0) - ((BX.item(a) || [])[8] || 0); }).map(function (i) { shown["mv" + i] = 1; return BX.movieCard(i).replace('data-bx="', 'data-bxs="'); })
+        .concat(pr.s.map(function (s) { shown["sh" + s.k] = 1; return BX.seriesCard(s).replace('data-bx="', 'data-bxs="'); }));
+      h += section("Movies & shows with " + who.name, cards.join(""), "rail bxs-grid");
+      r.mv = r.mv.filter(function (e) { return !shown["mv" + e.id]; });
+      r.sh = r.sh.filter(function (e) { return !shown["sh" + e.id]; });
+    }
     h += section("Channels", r.ch.map(chEntry).join(""));
     h += section("TV Shows", r.sh.filter(function (e) { return !r.top || r.top !== e; }).map(function (e) { return BX.seriesCard(d.series[e.id]).replace('data-bx="', 'data-bxs="'); }).join(""));
     h += section("Movies", r.mv.filter(function (e) { return r.top !== e; }).map(function (e) { return BX.movieCard(e.id).replace('data-bx="', 'data-bxs="'); }).join(""));
@@ -191,10 +206,13 @@
     BX.lastSearchMs = W.performance ? performance.now() - t0 : 0;
   }
 
+  var back = null;   // what Search showed when a result was opened: Back brings it back
   function act(b) {
     var a = b.getAttribute("data-bxs") || "", k = a.split(":")[0], v = a.slice(k.length + 1), c = C();
     if (k === "q") { var inp = $("#srq"); inp.value = v; run(true); return; }
     remember(q || "");
+    var pane = $("#search"), sc = pane ? [pane.scrollTop, ($("#srres.bxs") || {}).scrollTop || 0] : [0, 0];
+    back = { q: q, sc: sc, f: a, t: Date.now() };
     if (k === "ch") { var ch = c.CH[+v]; if (!ch) return; if (c.isLocked && c.isLocked(ch)) { c.tune(ch.idx); c.goLive(); return; } c.tune(ch.idx); c.goLive(); return; }
     if (k === "vi") return BX.play(+v);
     if (k === "sh") return BX.open("show", +v);
@@ -231,8 +249,24 @@
     }, true);
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") remember(inp.value); });
     var poll = setInterval(function () { if (!pane.contains(box)) return clearInterval(poll); if (inp.value !== lastRun) run(); }, 400);
+    // 2026-12-22: words typed before this file loaded leave app.js's own search pending; when it lands it writes the
+    // old results ("Nothing On Demand") into this box. Put the new results back whenever that happens.
+    if (W.MutationObserver) new MutationObserver(function () {
+      if (box.firstElementChild && !box.querySelector(".bxs-sec,.bxs-hint,.bxs-top")) { lastRun = null; run(true); }
+    }).observe(box, { childList: true });
+    var bk = back; back = null;
+    if (bk && Date.now() - bk.t < 3 * 36e5 && bk.q) { inp.value = bk.q; q = bk.q; }
     lastRun = null; run(true);
-    if (!IX) BX.ready().then(function () { build(); lastRun = null; run(true); }).catch(function () {});
+    function again() {
+      if (!bk) return;
+      pane.scrollTop = bk.sc[0]; box.scrollTop = bk.sc[1];
+      var el = box.querySelector('[data-bxs="' + String(bk.f).replace(/"/g, '\\"') + '"]');
+      if (el && (BX.isTV() || (c0 && c0.tvnav && c0.tvnav.cur()))) { try { c0.tvnav.focus(el, pane); } catch (e) {} }
+      else if (el && D.activeElement === inp) { try { inp.blur(); } catch (e) {} }
+    }
+    var c0 = C();
+    if (IX) setTimeout(again, 120);
+    if (!IX) BX.ready().then(function () { build(); lastRun = null; run(true); setTimeout(again, 120); }).catch(function () {});
   }
   W.CABLE_BXS = { attach: attach, search: function (s) { if (!IX && BX.d) build(); return search(s); }, norm: norm };
 })(window, document);

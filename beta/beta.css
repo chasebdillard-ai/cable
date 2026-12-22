@@ -286,3 +286,36 @@ html.cbeta:not([data-theme]) .bxs-pp.focus .bxs-ini,html.cbeta:not([data-theme])
 /* 2026-12-22: room for the focused card's lift + ring so rails don't clip it (TV / keyboard) */
 html.cbeta:not([data-theme]) #od .odx .rail { padding:.9rem 1rem!important;margin:-.9rem -1rem!important;scroll-padding:0 1rem }
 html.cbeta:not([data-theme]) #od.odx-on .od-list { box-sizing:border-box;width:calc(100% + 2.4rem);margin-left:-1.2rem;margin-right:-1.2rem;padding-left:1.2rem;padding-right:1.2rem }
+/* 2026-12-22 launch-day fixes: Back bar on every On Demand page, offline downloads (episode rows, movie and show pages, Downloads row/page) */
+.odx .bx-top { position:-webkit-sticky;position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:.8rem;margin:0 0 .6rem;padding:.45rem 0 }
+.odx .bx-back { display:inline-flex;align-items:center;gap:.35rem;flex:none;min-height:2.6rem;padding:.45em 1.05em .45em .7em;border:0;border-radius:999px;cursor:pointer;font:600 .95rem/1 inherit;color:#fff;background:rgba(20,26,52,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 4px 16px rgba(0,0,0,.35) }
+.odx .bx-back svg { width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round }
+.odx .bx-back:hover,.odx .bx-back.focus { background:#fff;color:#0b1020 }
+.odx .bx-topt { min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600;opacity:.75 }
+html.cbeta:not([data-theme]) .odx .bx-back { font-family:var(--ui);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px) }
+html.cbeta:not([data-theme]).tv .odx .bx-back,html.cbeta:not([data-theme]).lite .odx .bx-back { -webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(20,26,52,.95) }
+html.cbeta:not([data-theme]).tv .odx .bx-back.focus { background:var(--porc);color:var(--ink);transform:scale(1.06) }
+.odx .bx-epw { display:flex;align-items:stretch;gap:.5rem;min-width:0 }
+.odx .bx-epw .bx-tile { flex:1 1 auto;min-width:0 }
+.odx .bx-dle { flex:none;display:inline-flex;align-items:center;justify-content:center;width:3.4rem;min-height:3.4rem;padding:0;border:0;border-radius:1rem;cursor:pointer;color:inherit;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-weight:700 }
+.odx .bx-dle svg { width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round }
+.odx .bx-dle .bx-dlp { font-size:.72rem;line-height:1.1;text-align:center }
+.odx .bx-dle.s-done,.odx .bx-dlb.s-done { color:#3ddc84 }
+.odx .bx-dle.s-arm,.odx .bx-dlb.s-arm { color:#ff8a80 }
+.odx .bx-dle:hover,.odx .bx-dle.focus { background:#fff;color:#0b1020 }
+.odx .bx-dlrowod:empty { display:none }
+.bx-dlcard .art { position:relative;background:#141a34 }
+.bx-dlok { position:absolute;right:.45rem;bottom:.45rem;display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:rgba(10,14,30,.85);color:#3ddc84;font-weight:800;font-size:.9rem }
+.odx .bx-dllist { display:flex;flex-direction:column;gap:.6rem;max-width:60rem }
+.odx .bx-dlit { display:flex;align-items:stretch;gap:.5rem }
+.odx .bx-dlit .bx-tile { flex:1 1 auto;min-width:0 }
+.odx .bx-dlth { flex:none;width:6.4rem;height:3.6rem;border-radius:.6rem;overflow:hidden;background:#141a34 }
+.odx .bx-dlth img { width:100%;height:100%;object-fit:cover;display:block }
+.odx .bx-dlx { flex:none;align-self:center }
+.odx .bx-empty { color:var(--tx2,#aab);max-width:40rem;line-height:1.5;margin:.4rem .2rem 1rem }
+.odx .btn[hidden] { display:none!important }
+@media (max-width:760px) {
+  html.cbeta:not(.tv) .odx .bx-dle { width:3rem }
+  html.cbeta:not(.tv) .odx .bx-dlth { width:5.2rem;height:2.9rem }
+  html.cbeta:not(.tv) .odx .bx-hb .btn { padding:.65em 1.1em }
+}

@@ -7,7 +7,7 @@
    - On Demand home gets a "Downloads" entry right under My DVR: everything saved on this device, per profile, with play
      and delete. The list stays on this device; the files are too big to follow the account between devices.
    - YouTube-hosted programs can't be downloaded (YouTube doesn't allow it), so they get no button.
-   window.CABLE_DL = { list(), start(i), remove(url), has(url), usage() } */
+   window.CABLE_DL = { list(), start(i), remove(url), has(url), usage(), queue([i]), state(url), onChange(fn), play(url) } */
 (function (W, D) {
   "use strict";
   var CACHE = "offline-downloads-v1", busy = {}, prog = {};
@@ -34,19 +34,20 @@
   }
   function title(i) { var r = row(i); return r ? String(r[1] || "") : ""; }
 
-  function start(i) {
-    var r = row(i); if (!r) return;
+  function res0(v) { return W.Promise ? Promise.resolve(v) : { then: function () {} }; }
+  function start(i, quiet) {
+    var r = row(i); if (!r) return res0(false);
     var url = r[0];
-    if (!canDL(url)) return toast("This program can't be downloaded (it isn't hosted on the Internet Archive).", 4000);
-    if (busy[url]) return toast("Already downloading.");
-    if (has(url)) return toast("Already downloaded. Find it in On Demand > Downloads.");
+    if (!canDL(url)) { toast("This program can't be downloaded (it isn't hosted on the Internet Archive).", 4000); return res0(false); }
+    if (busy[url]) { if (!quiet) toast("Already downloading."); return res0(false); }
+    if (has(url)) { if (!quiet) toast("Already downloaded. Find it in On Demand > Downloads."); return res0(true); }
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
     busy[url] = 1; prog[url] = 0; refresh();
     var L = list().filter(function (x) { return x.u !== url; });
     L.unshift({ u: url, t: title(i), d: r[2] || 0, at: Date.now(), done: 0, sz: 0 });
     save(L);
-    toast("Downloading \u201c" + title(i) + "\u201d. Keep Cable open until it finishes.", 4500);
-    fetch(corsURL(url), { mode: "cors" }).then(function (res) {
+    if (!quiet) toast("Downloading \u201c" + title(i) + "\u201d. Keep Cable open until it finishes.", 4500);
+    return fetch(corsURL(url), { mode: "cors" }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       var total = +(res.headers.get("content-length") || 0), got = 0, type = res.headers.get("content-type") || "video/mp4";
       if (!/^video\//.test(type)) type = "video/mp4";
@@ -65,7 +66,8 @@
       delete busy[url]; delete prog[url];
       var L2 = list(); L2.forEach(function (x) { if (x.u === url) { x.done = 1; x.sz = size; } }); save(L2);
       tellSW(); refresh();
-      toast("Downloaded \u201c" + title(i) + "\u201d. It plays offline from On Demand > Downloads.", 5000);
+      if (!quiet) toast("Downloaded \u201c" + title(i) + "\u201d. It plays offline from On Demand > Downloads.", 5000);
+      return true;
     }).catch(function (err) {
       delete busy[url]; delete prog[url];
       save(list().filter(function (x) { return x.u !== url; }));
@@ -73,8 +75,30 @@
       refresh();
       var m = String(err && (err.name || err.message) || "");
       toast(/Quota/i.test(m) ? "Not enough space on this device for that download." : "Download didn't finish. Check your connection and try again.", 5000);
+      return false;
     });
   }
+  /* 2026-12-22: several at once (a whole season from the new On Demand), one file at a time so the connection and the
+     device's storage aren't swamped. Stops at the first failure (no space / no connection). */
+  var Q = [], qOn = false;
+  function queue(ids) {
+    var n = 0;
+    (ids || []).forEach(function (i) { var r = row(i); if (r && canDL(r[0]) && !has(r[0]) && !busy[r[0]] && Q.indexOf(i) < 0) { Q.push(i); n++; } });
+    if (n) toast("Downloading " + n + (n === 1 ? " episode" : " episodes") + ", one after another. Keep Cable open until they finish.", 5000);
+    refresh();
+    if (!qOn) next();
+    return n;
+    function next() {
+      if (!Q.length) { qOn = false; refresh(); return; }
+      qOn = true;
+      var i = Q.shift();
+      start(i, true).then(function (ok) { if (ok === false) { var r = row(i); if (r && !has(r[0])) { Q = []; qOn = false; refresh(); return; } } next(); });
+    }
+  }
+  function queued(i) { return Q.indexOf(i) >= 0; }
+  function state(url) { return { busy: !!busy[url], p: prog[url] || 0, done: has(url) }; }
+  var subs = [];
+  function onChange(f) { subs.push(f); }
   function remove(url) {
     save(list().filter(function (x) { return x.u !== url; }));
     return caches.open(CACHE).then(function (c) { return c.delete(url); }).then(function () { tellSW(); refresh(); toast("Download deleted. Space freed on this device."); });
@@ -169,6 +193,7 @@
     (D.head || D.documentElement).appendChild(st);
   })();
   function refresh() {
+    for (var si = 0; si < subs.length; si++) { try { subs[si](); } catch (e) {} }
     try { var bs = D.querySelectorAll("[data-dl]"); for (var k = 0; k < bs.length; k++) { var i = +bs[k].getAttribute("data-dl"), r = row(i); if (!r) continue; var u = r[0]; if (bs[k].className.indexOf("cx-dlrow") >= 0) { bs[k].innerHTML = rowLab(u); bs[k].className = "cx-dlrow" + (has(u) ? " on" : ""); continue; } bs[k].innerHTML = busy[u] ? "&#8595; Downloading " + Math.round((prog[u] || 0) * 100) + "%" : has(u) ? "&#10003; Downloaded" : "&#8595; Download"; } } catch (e) {}
   }
   D.addEventListener("click", function (ev) {
@@ -194,5 +219,7 @@
     var b = D.querySelector("#odlist .od-item.sel"), p = D.querySelector(".od-info [data-dl]");
     if (b && p) { ev.preventDefault(); p.click(); }
   });
-  W.CABLE_DL = { list: list, start: start, remove: remove, has: has, usage: usage, can: canDL };
+  W.CABLE_DL = { list: list, start: start, remove: remove, has: has, usage: usage, can: canDL,
+    /* 2026-12-22, for the new On Demand / Home (beta/od.js, beta/beta.js): */
+    queue: queue, queued: queued, state: state, onChange: onChange, play: play, idx: idxOf, mb: mb, screen: downloadsScreen };
 })(window, document);

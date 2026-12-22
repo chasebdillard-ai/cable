@@ -85,10 +85,13 @@
   BX.okVid = function (i) {
     var t = BX.item(i); if (!t) return false;
     var u = t[0]; if (typeof u !== "string" || !/^https?:/i.test(u) || /youtube|youtu\.be/i.test(u) || /#ad$/.test(u)) return false;
+    // 2026-12-22: titles the nightly dead-source check found taken down (dead.json via heal.js) are hidden like in the
+    // classic menus; before, the new pages offered them and Play only said "This program is unavailable"
+    try { if (W.CABLE_HEAL && W.CABLE_HEAL.isDead(u)) return false; } catch (e) {}
     if (kids()) { try { return W.CABLE_KIDS.kidVod(i); } catch (e) { return false; } }
     return true;
   };
-  BX.okSeries = function (s) { return !!(s && s.v && s.v.length && BX.okVid(s.v[0])); };
+  BX.okSeries = function (s) { if (!s || !s.v || !s.v.length) return false; if (BX.okVid(s.v[0])) return true; for (var i = 1; i < s.v.length && i < 40; i++) if (BX.okVid(s.v[i])) return true; return false; };
   BX.thumb = function (u) {
     if (!u) return "cable-logo.png";
     if (!/^https?:/.test(u)) return "https://i.ytimg.com/vi/" + u + "/mqdefault.jpg";
@@ -111,6 +114,68 @@
   BX.open = function (kind, arg) {   // kind: show | movie | genre | person | net | home
     return BX.load("od").then(function () { return W.CABLE_ODX && W.CABLE_ODX.open(kind, arg); });
   };
+
+
+  /* ---------- Back, one screen at a time (2026-12-22, Chase: "you can't just hit a back button to the previous screen") ----------
+     Every screen of the new look (On Demand pages, Search, Home, the player) goes back through app.js's own back
+     (CABLE.backTop: dialogs, overlays, the On Demand page stack, then the screen you came from).
+     Phones and computers: each screen you open adds a browser history entry, so the Android back gesture, the iPhone
+     swipe and the browser's Back button go one screen back inside Cable instead of leaving it; at Home (nothing left to
+     go back to) they leave Cable as before. Escape / Backspace (keyboard, gamepad B) go through the same history so the
+     two never drift apart. TVs and the Cable Android/Fire TV app keep their remote handling (app.js: Escape, Backspace,
+     webOS 461, Tizen 10009, Android key 4) untouched. */
+  var NAV = BX.nav = { depth: 0 };
+  function navRoot() {
+    var c = C(); if (!c || !c.S) return true;
+    var S = c.S, mini = $("#mini");
+    if (!S.started) return true;
+    return S.mode === "home" && !(S.hist && S.hist.length) && !(c.dlg && c.dlg()) && !S.navF && (!mini || mini.hidden);
+  }
+  function navSig() {
+    var c = C(); if (!c || !c.S) return "";
+    var S = c.S, cr = S.mode === "od" ? (($(".od-crumb") || {}).textContent || "") : "";
+    return S.mode + "|" + cr + "|" + (S.hist ? S.hist.length : 0) + "|" + (c.dlg && c.dlg() ? 1 : 0);
+  }
+  var HS = !!(W.history && history.pushState) && !isTV() && !/CableApp/.test(navigator.userAgent || "") && !/[?&]nohist=1/.test(location.search);
+  var navIgnore = 0, navPend = null, navBusy = 0;
+  function navPush() { try { history.pushState({ cbx: ++NAV.depth }, ""); } catch (e) { NAV.depth--; } }
+  function navDrop() { if (!NAV.depth) return; var n = NAV.depth; NAV.depth = 0; navIgnore++; try { history.go(-n); } catch (e) { navIgnore--; } }
+  function navWatch(ev) {
+    if (!HS || navBusy) return;
+    var t = ev && ev.target; if (t && t.closest && t.closest(".bx-back,[data-o=\"back\"]")) return;
+    var before = navSig(), tok = {}; navPend = tok;
+    [80, 500, 1500, 3200].forEach(function (ms) {
+      setTimeout(function () {
+        if (navPend !== tok || navBusy) return;
+        var now = navSig(); if (now === before) return;
+        navPend = null;
+        if (navRoot()) navDrop(); else navPush();
+      }, ms);
+    });
+  }
+  NAV.back = function () {
+    if (HS && NAV.depth > 0) { try { history.back(); return; } catch (e) {} }
+    var c = C(); if (c && c.backTop) c.backTop();
+  };
+  if (HS) {
+    D.addEventListener("click", navWatch, true);
+    W.addEventListener("keydown", function (e) {
+      var k = e.key, a = D.activeElement, typing = a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.isContentEditable);
+      var back = k === "Escape" || k === "Backspace" || k === "BrowserBack" || k === "GoBack";
+      if (back && !typing && NAV.depth > 0 && !e.repeat) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); NAV.back(); return; }
+      if (k === "Enter" || k === " " || /^[a-zA-Z\/]$/.test(k || "")) navWatch(e);
+    }, true);
+    W.addEventListener("popstate", function () {
+      if (navIgnore) { navIgnore--; return; }
+      if (NAV.depth > 0) NAV.depth--;
+      navPend = null;
+      var c = C(); if (!c || !c.backTop) return;
+      navBusy = 1; var r = "";
+      try { r = c.backTop(); } catch (e) {}
+      setTimeout(function () { navBusy = 0; if (navRoot()) navDrop(); }, 120);
+      if (r === "root") navDrop();
+    });
+  }
 
   /* ---------- per-profile watch history ---------- */
   function hk() { return "cable_bxh" + sfx(); }
@@ -239,9 +304,34 @@
     return out;
   }
   var homeBusy = 0;
+
+  /* ---------- Downloads row on Home (2026-12-22): what this profile saved for Offline Mode, first when offline ---------- */
+  function dlCards(max) {
+    var DL = W.CABLE_DL; if (!DL) return "";
+    var L = DL.list().filter(function (x) { return x.done || DL.state(x.u).busy; }).slice(0, max || 20);
+    return L.map(function (x) {
+      var st = DL.state(x.u), sub = st.busy ? "Downloading " + Math.round(st.p * 100) + "%" : DL.mb(x.sz || 0) + " \u00b7 plays offline";
+      return '<button type="button" class="card f bx-card bx-dlcard" data-bx="dlp:' + esc(x.u) + '"><div class="art"><img class="th" loading="lazy" decoding="async" alt="" src="' + esc(BX.thumb(x.u)) + '" onerror="this.style.visibility=\'hidden\'"><span class="bx-dlok">' + (st.busy ? "&#8595;" : "&#10003;") + '</span></div><div class="ct">' + esc(String(x.t || "Program").replace(/\s*\((19|20)\d\d\)$/, "")) + '</div><div class="cs">' + esc(sub) + "</div></button>";
+    }).join("");
+  }
+  BX.dlCards = dlCards;
+  function homeDL() {
+    var hr = $("#hrows"); if (!hr || !W.CABLE_DL) return;
+    var html = dlCards(20), old = $(".bx-dlrow", hr);
+    if (!html) { if (old) old.parentNode.removeChild(old); return; }
+    var off = navigator.onLine === false;
+    var inner = '<h2>Downloads <small>' + (off ? "You're offline \u00b7 these play without a connection" : "Saved on this device for Offline Mode") + '</small> <button type="button" class="bx-more f" data-bx="dls:">See all</button></h2><div class="rail">' + html + "</div>";
+    if (old) { if (old.getAttribute("data-h") !== inner) { old.innerHTML = inner; old.setAttribute("data-h", inner); } return; }
+    var el = D.createElement("div"); el.className = "row bx-row bx-dlrow"; el.innerHTML = inner; el.setAttribute("data-h", inner);
+    homeBusy = 1;
+    var first = hr.firstElementChild;
+    var after = !off && first && /^Continue Watching/.test((first.querySelector("h2") || {}).textContent || "") ? first.nextSibling : first;
+    hr.insertBefore(el, after || null);
+    homeBusy = 0;
+  }
   function homeRows() {
     var hr = $("#hrows"); if (!hr || homeBusy) return;
-    if ($(".bx-row", hr) || !BX.d) return;
+    if ($(".bx-row:not(.bx-dlrow)", hr) || !BX.d) return;
     var html = personalRows(); if (!html) return;
     homeBusy = 1;
     var first = hr.firstElementChild, wrap = D.createElement("div"); wrap.innerHTML = html;
@@ -251,12 +341,16 @@
   }
   function onHome() {
     hello();
+    try { homeDL(); } catch (e) {}
     if (BX.d && odLoaded()) homeRows();
     else BX.ready().then(function () { if ((C() && C().S.mode) === "home") homeRows(); }).catch(function () {});
   }
   function watchHome() {
     var hr = $("#hrows"); if (!hr || !W.MutationObserver) return;
-    new MutationObserver(function () { if (!homeBusy && !$(".bx-row", hr) && $(".hmore", hr) !== null) onHome(); }).observe(hr, { childList: true });
+    new MutationObserver(function () { if (!homeBusy && !$(".bx-row:not(.bx-dlrow)", hr) && $(".hmore", hr) !== null) onHome(); }).observe(hr, { childList: true });
+    if (W.CABLE_DL && W.CABLE_DL.onChange) { var dlT = 0; W.CABLE_DL.onChange(function () { clearTimeout(dlT); dlT = setTimeout(function () { if ((C() && C().S.mode) === "home") homeDL(); }, 300); }); }
+    W.addEventListener("online", function () { if ((C() && C().S.mode) === "home") homeDL(); });
+    W.addEventListener("offline", function () { if ((C() && C().S.mode) === "home") homeDL(); });
     var home = $("#home");
     home.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-bx]"); if (!b) return;
@@ -270,6 +364,8 @@
     if (kind === "vi") return BX.play(+id);
     if (kind === "pp") return BX.open("person", +id);
     if (kind === "g") return BX.open("genre", id);
+    if (kind === "dlp") { if (W.CABLE_DL) W.CABLE_DL.play(id); return; }
+    if (kind === "dls") return BX.open("downloads");
   };
 
   /* ---------- On Demand + Search take-over (lazy) ---------- */
@@ -298,6 +394,8 @@
     // warm the On Demand modules when the device is idle (not on start)
     var idle = W.requestIdleCallback || function (f) { return setTimeout(f, 1); };
     setTimeout(function () { idle(function () { BX.data().then(function () { if (c.S.mode === "home") onHome(); }).catch(function () {}); }); }, 3500);
+    // 2026-12-22: Search and On Demand code ready before the first tap (typing right away used to hit the old search)
+    setTimeout(function () { idle(function () { BX.load("search").catch(function () {}); BX.load("od").catch(function () {}); }); }, 5000);
     W.addEventListener("cable-profiles-synced", function () { accent(); hello(); });
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
