@@ -54,9 +54,10 @@
     var s = BX.d.series[0]; if (!s) return true;
     var g = c.G(s.v[0]); return !!(g && g.length);
   }
+  // 2026-12-22: BETA.x (index.html) carries odx.json's own hash, so new cast / genre data reaches devices
   BX.data = function () {
     if (dataP) return dataP;
-    dataP = xhr("search/odx.json?v=" + catHash()).then(function (d) {
+    dataP = xhr(BETA.x || ("search/odx.json?v=" + catHash())).then(function (d) {
       var c = C(), i, k;
       if (c && c.G && d.n && c.genres) { /* index must match this catalog build */ }
       d.vs = {};          // vid -> series index
@@ -102,7 +103,8 @@
   BX.personItems = function (p) {
     var d = BX.d;
     var ss = d.series.filter(function (s) { return (s.c || []).indexOf(p) >= 0 && BX.okSeries(s); });
-    var ms = d.movies.filter(function (m) { return (m[2] || []).indexOf(p) >= 0 && BX.okVid(m[0]); }).map(function (m) { return m[0]; });
+    var seen = {};   // the same movie from two libraries shows once
+    var ms = d.movies.filter(function (m) { if ((m[2] || []).indexOf(p) < 0 || !BX.okVid(m[0])) return false; var t = BX.item(m[0]), k = String(t[1]).toLowerCase() + "|" + (t[8] || ""); if (seen[k]) return false; seen[k] = 1; return true; }).map(function (m) { return m[0]; });
     return { s: ss, m: ms };
   };
   // network / channel a series came from; blank when the source is just the show itself ("Friends" on Friends)
