@@ -64,9 +64,30 @@ function tc(k as String) as String
     if m.pset <> invalid and m.pset.hc = 1
         if k = "txt2" or k = "mut" or k = "cs" or k = "next" or k = "nav" or k = "chip" or k = "crumb" or k = "clock" or k = "num" or k = "heroSub" or k = "nextB" then k = "txt"
     end if
+    ' 4.0 Porcelain: progress, the live line and primary buttons take the profile's own accent color (beta.js accent())
+    if m.T.id = "modern" and (k = "now" or k = "prog" or k = "numCur") then return pfAccent()
     v = m.T.c[k]
     if v = invalid or v = "" then return "0xF4F6FBFF"
     return v
+end function
+
+function isPorc() as Boolean
+    return m.T <> invalid and m.T.id = "modern" and not cbTrue(m.T.gen)
+end function
+
+' the profile's accent (Porcelain); too-dark profile colors fall back to the Porcelain blue
+function pfAccent() as String
+    if m.pf = invalid then return "0x6EA8FFFF"
+    if m.accCache <> invalid and m.accCache.id = m.pf.act then return m.accCache.c
+    c = "0x6EA8FFFF"
+    p = pfCur()
+    h = cbStr(p.col)
+    if Len(h) = 7 and Left(h, 1) = "#"
+        lum = Val(Mid(h, 2, 2), 16) * 0.3 + Val(Mid(h, 4, 2), 16) * 0.59 + Val(Mid(h, 6, 2), 16) * 0.11
+        if lum > 70 then c = cbCol(h)
+    end if
+    m.accCache = {id: m.pf.act, c: c}
+    return c
 end function
 
 ' ---------- nodes ----------
@@ -136,6 +157,17 @@ end function
 sub setSurf(p as Object, name as String, x as Double, y as Double, w as Double, h as Double)
     if cbTrue(m.T.gen)
         genSurf(p, name, x, y, w, h)
+        return
+    end if
+    if isPorc() and (name = "btnPri" or name = "btnPriF")
+        ' primary buttons in the profile accent; focused = the same pill with a light ring and glow
+        sh = "pill"
+        if h > 56 then sh = "pill32"
+        if name = "btnPriF"
+            setShape(p, sh + "f", x, y, w, h, cbMix8(pfAccent(), "0xFFFFFFFF", 0.22))
+        else
+            setShape(p, sh, x, y, w, h, pfAccent())
+        end if
         return
     end if
     mg = m.T.np[name]
@@ -428,4 +460,18 @@ end function
 function b2i(b as Dynamic) as Integer
     if cbTrue(b) then return 1
     return 0
+end function
+
+' mix two 0xRRGGBBAA colors (w = share of b), alpha from a
+function cbMix8(a as String, b as String, w as Double) as String
+    out = "0x"
+    for i = 0 to 2
+        x = Val(Mid(a, 3 + i * 2, 2), 16)
+        y = Val(Mid(b, 3 + i * 2, 2), 16)
+        v = Int(x + (y - x) * w + 0.5)
+        if v < 0 then v = 0
+        if v > 255 then v = 255
+        out = out + cbHex2(v)
+    end for
+    return out + Mid(a, 9, 2)
 end function

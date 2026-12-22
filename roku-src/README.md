@@ -1,4 +1,10 @@
-# Cable for Roku 3.0 (source)
+# Cable for Roku 4.0.1 (source)
+
+4.0 (2026-12-22) ports the web redesign: bouncing logo intro (Intro.brs), Porcelain look (theme "modern": tools/make_porcelain.py,
+Inter + Sora), per-profile accent / greeting / history rows (Home.brs, Store.brs histAdd), favorites first in the guide,
+the new On Demand (Odx.brs) and typo-tolerant search (Search.brs + SearchTask over roku/v2/odx, built by
+scripts/build_roku_v4.py from search/odx.json). The 3.0 notes below still describe everything else.
+
 
 A SceneGraph copy of the Cable web app's TV experience (Fire TV / Google TV / phone): the logo intro,
 "Who's watching?" profiles, the top bar, Home (hero + live preview + rows), the Guide (chips, half-hour grid,

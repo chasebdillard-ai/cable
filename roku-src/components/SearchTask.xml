@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Typed On Demand search over the whole catalog (od3/s/<n>.txt, archive-only network items included), off the
-     render thread. Set base once, then set query; results = {q, n (matches), items: [{ci, t, sh, s, e, ty, yr, d, art, kid}]}. -->
+     render thread. 4.0: also shows / movies / actors / genres / networks from odx/sx.txt, typo-tolerant
+     (results.ox, published first so they show instantly). Set base once, then set query; results = {q, n (matches), items: [{ci, t, sh, s, e, ty, yr, d, art, kid}]}. -->
 <component name="SearchTask" extends="Task">
   <interface>
     <field id="base" type="string" />
     <field id="query" type="string" alwaysNotify="true" />
+    <field id="kids" type="boolean" />
     <field id="results" type="assocarray" />
     <field id="status" type="string" />
   </interface>

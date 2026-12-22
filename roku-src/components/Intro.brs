@@ -7,20 +7,159 @@ sub introStart()
     m.introStep = "logo"
     m.introSel = 0
     m.introManage = false
-    lg = mkPoster(m.introG, logoUri(), 768, 477, 384, 126)
+    if liteOn()
+        m.introLogo = mkPoster(m.introG, logoUri(), 768, 218, 384, 126)
+        introTimer(0.4, "introPicker")
+        return
+    end if
+    ' 4.0 (web beta/intro.js): the logo drops in with bounce physics (stretch while falling, squash on each landing,
+    ' a floor shadow that tightens as it lands, an impact ripple), a light sweep runs across it, then it glides up
+    ' and "Who's watching?" springs in. About 3 s; any key skips.
+    st = m.introG.createChild("Group")
+    st.id = "introStage"
+    m.introStage = st
+    gl = mkPoster(st, "pkg:/images/intro/glow.png", 0, 0, 1920, 1080, "scaleToFill")
+    gl.id = "introGlow"
+    gl.opacity = 0
+    animKeys(gl, "opacity", [0.0, 1.0], [0.0, 1.0], 0.7, 0)
+    fl = mkPoster(st, "pkg:/images/intro/floor.png", 360, 606, 1200, 4, "scaleToFill")
+    fl.id = "introFloor"
+    fl.opacity = 0
+    animKeys(fl, "opacity", [0.0, 0.25, 0.8, 1.0], [0.0, 0.55, 0.55, 0.0], 2.6, 0)
+    sh = mkPoster(st, "pkg:/images/intro/shadow.png", 760, 578, 400, 60, "scaleToFill")
+    sh.id = "introShadow"
+    sh.scaleRotateCenter = [200, 30]
+    rp = mkPoster(st, "pkg:/images/intro/ripple.png", 760, 568, 400, 80, "scaleToFill")
+    rp.id = "introRipple"
+    rp.scaleRotateCenter = [200, 40]
+    rp.opacity = 0
+    ' the logo: a group that falls (translation) holding the poster that squashes (scale about its base)
+    lgG = st.createChild("Group")
+    lgG.id = "introLgG"
+    lgG.translation = [768, -180]
+    lg = mkPoster(lgG, logoUri(), 0, 0, 384, 126)
     lg.id = "introLogo"
-    lg.scaleRotateCenter = [192, 63]
-    lg.opacity = 0
+    lg.scaleRotateCenter = [192, 126]
     m.introLogo = lg
-    tween(lg, "opacity", 0.0, 0.35, 0.3, "linear")
-    tween(lg, "opacity", 0.35, 1.0, 0.5, "outCubic", 0.3)
-    tween(lg, "scale", [-1.0, 1.0], [1.0, 1.0], 0.7, "outCubic", 0.5)
-    tween(lg, "translation", [768.0, 477.0], [768.0, 218.0], 0.5, "inOutCubic", 1.3)
-    m.introT = CreateObject("roSGNode", "Timer")
-    m.introT.duration = 1.75
-    m.introT.observeField("fire", "introPicker")
+    m.introLgG = lgG
+    ' bounce: drops from -180 to the floor (477), bounces to 372 and 446, settles; keys sampled from parabolas
+    land = 477.0
+    tk = []
+    ty = []
+    sk = []
+    sv = []
+    shk = []
+    shv = []
+    segs = [[0.0, 0.34, -180.0, 0], [0.34, 0.56, land - 105.0, 1], [0.56, 0.70, land - 31.0, 1], [0.70, 0.78, land - 8.0, 1]]
+    D = 1.45
+    for each sg in segs
+        n = 8
+        for i = 0 to n
+            f = i / n
+            t = sg[0] + (sg[1] - sg[0]) * f
+            if sg[3] = 0
+                y = sg[2] + (land - sg[2]) * f * f
+            else
+                y = land - (land - sg[2]) * (1 - (2 * f - 1) * (2 * f - 1))
+            end if
+            if tk.count() = 0 or t > tk[tk.count() - 1]
+                tk.push(t)
+                ty.push([768.0, y])
+                hgt = (land - y) / (land + 180.0)
+                shk.push(t)
+                shv.push([1.0 - 0.55 * hgt, 1.0 - 0.55 * hgt])
+            end if
+        end for
+        ' squash on landing, stretch while falling
+        if sg[3] = 0
+            sk.push(0.0)
+            sv.push([0.96, 1.05])
+        else
+            sk.push(sg[0] + (sg[1] - sg[0]) * 0.4)
+            sv.push([1.0, 1.0])
+        end if
+        if sg[1] - sg[0] > 0.1
+            sk.push(sg[1] - 0.04)
+            sv.push([0.94, 1.08])
+        end if
+        sq = 0.2
+        if sg[3] = 1 then sq = 0.2 * (land - sg[2]) / 105.0
+        if sq < 0.03 then sq = 0.03
+        sk.push(sg[1])
+        sv.push([1.0 + sq, 1.0 - sq])
+    end for
+    tk.push(1.0)
+    ty.push([768.0, land])
+    shk.push(1.0)
+    shv.push([1.0, 1.0])
+    sk.push(0.86)
+    sv.push([0.98, 1.02])
+    sk.push(1.0)
+    sv.push([1.0, 1.0])
+    animKeys(lgG, "translation", tk, ty, D * 1.0, 0.15)
+    animKeys(lg, "scale", sk, sv, D * 1.0, 0.15)
+    animKeys(sh, "scale", shk, shv, D * 1.0, 0.15)
+    animKeys(sh, "opacity", [0.0, 0.3, 1.0], [0.0, 0.9, 0.9], D, 0.15)
+    animKeys(rp, "scale", [0.0, 1.0], [[0.35, 0.35], [1.7, 1.7]], 0.6, 0.15 + 0.34 * D)
+    animKeys(rp, "opacity", [0.0, 0.15, 1.0], [0.0, 0.7, 0.0], 0.6, 0.15 + 0.34 * D)
+    ' light sweep across the logo
+    cl = lgG.createChild("Group")
+    cl.clippingRect = [0, 0, 384, 126]
+    sw = mkPoster(cl, "pkg:/images/intro/sweep.png", -240, -37, 220, 200, "scaleToFill")
+    sw.id = "introSweep"
+    sw.opacity = 0.9
+    animKeys(sw, "translation", [0.0, 1.0], [[-240.0, -37.0], [420.0, -37.0]], 0.65, 1.7)
+    ' glide up to where the picker wants it
+    animKeys(lgG, "translation", [0.0, 0.25, 1.0], [[768.0, land], [768.0, land + 6], [768.0, 218.0]], 0.55, 2.35)
+    animKeys(sh, "opacity", [0.0, 1.0], [0.9, 0.0], 0.3, 2.35)
+    introTimer(2.85, "introPicker")
+end sub
+
+sub introTimer(sec as Double, cb as String)
+    if m.introT = invalid then m.introT = CreateObject("roSGNode", "Timer")
+    m.introT.control = "stop"
+    m.introT.unobserveField("fire")
+    m.introT.duration = sec
+    m.introT.observeField("fire", cb)
     m.introT.control = "start"
 end sub
+
+' any key during the drop: straight to the picker with the logo in its place
+sub introSkip()
+    if m.introT <> invalid then m.introT.control = "stop"
+    if m.introStage <> invalid then m.introG.removeChild(m.introStage)
+    m.introStage = invalid
+    m.introLgG = invalid
+    m.introLogo = mkPoster(m.introG, logoUri(), 768, 218, 384, 126)
+    introPicker()
+end sub
+
+' keyframed animation (linear between keys) on any field; keys 0..1, vals floats or [x, y]
+function animKeys(node as Object, field as String, keys as Object, vals as Object, dur as Double, delay as Double) as Object
+    par = node.getParent()
+    if par = invalid then par = m.top
+    an = par.createChild("Animation")
+    an.duration = dur
+    an.delay = delay
+    an.easeFunction = "linear"
+    an.repeat = false
+    if type(vals[0]) = "roArray"
+        ip = an.createChild("Vector2DFieldInterpolator")
+    else
+        ip = an.createChild("FloatFieldInterpolator")
+    end if
+    ip.key = keys
+    ip.keyValue = vals
+    if node.id = ""
+        if m.twn = invalid then m.twn = 0
+        m.twn = m.twn + 1
+        node.id = "tw" + m.twn.toStr()
+    end if
+    ip.fieldToInterp = node.id + "." + field
+    an.observeField("state", "onTweenState")
+    an.control = "start"
+    return an
+end function
 
 ' Settings > Profiles: the picker again over the current screen
 sub introReopen()
@@ -49,9 +188,10 @@ sub introPicker()
         i = i + 1
     end for
     introDraw()
-    if m.introPick <> invalid
+    if m.introPick <> invalid and not liteOn()
         m.introPick.opacity = 0
         tween(m.introPick, "opacity", 0.0, 1.0, 0.35, "linear")
+        animKeys(m.introPick, "translation", [0.0, 0.6, 0.8, 1.0], [[0.0, 46.0], [0.0, -8.0], [0.0, 3.0], [0.0, 0.0]], 0.5, 0)
     end if
 end sub
 
@@ -123,7 +263,7 @@ end sub
 
 sub introKey(k as String)
     if m.introStep = "logo"
-        if k = "ok" or k = "back" then introPicker()
+        introSkip()
         return
     end if
     if m.introStep = "welcome" then return
@@ -194,6 +334,7 @@ end sub
 
 ' theme/logo change while the intro is up (no screens to rebuild yet)
 sub restyleSoft()
+    m.accCache = invalid
     applyBg()
     m.fontCache = {}
     clearKids(m.scrRoot)
@@ -221,11 +362,7 @@ sub introWelcome()
     mkLbl(g, p.name, 0, 614, 1920, 109, "h", 900, 96, tc("txt"), "center")
     g.opacity = 0
     tween(g, "opacity", 0.0, 1.0, 0.3, "linear")
-    m.introT.control = "stop"
-    m.introT.duration = 1.7
-    m.introT.unobserveField("fire")
-    m.introT.observeField("fire", "introWelcomeDone")
-    m.introT.control = "start"
+    introTimer(1.7, "introWelcomeDone")
 end sub
 
 sub introWelcomeDone()

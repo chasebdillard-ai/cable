@@ -323,6 +323,7 @@ class V3:
         def chlabel(c):
             return "%s %s" % (c["n"], c.get("name", ""))
 
+        self._v4 = {"kidv": kidv, "artf": artf}  # Roku 4.0 odx data (build_roku_v4.py)
         # ---- item store (catalog rows, the web's "v")
         n_chunks = (len(g) + 999) // 1000
         for k in range(n_chunks):

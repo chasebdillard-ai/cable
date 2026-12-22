@@ -68,7 +68,7 @@ sub pdLoad()
     for each k in def
         if d.set[k] = invalid then d.set[k] = def[k]
     end for
-    for each k in ["fav", "sh", "recent", "rem", "hide", "dvrp", "order"]
+    for each k in ["fav", "sh", "recent", "rem", "hide", "dvrp", "order", "hx", "rs"]
         if type(d[k]) <> "roArray" then d[k] = []
     end for
     for each k in ["cw", "cwx", "dvr", "ser", "wr", "lastch", "cust"]
@@ -92,6 +92,8 @@ end sub
 sub pdSave()
     ' keep the registry small: trim the lists
     capList(m.pd.recent, 12)
+    capList(m.pd.hx, 24)
+    capList(m.pd.rs, 8)
     capList(m.pd.rem, 24)
     capList(m.pd.dvrp, 30)
     capAA(m.pd.cw, 12, 2)
@@ -226,4 +228,44 @@ sub capDvr(aa as Object, n as Integer)
         aa.Delete(keys[i].k)
         i = i + 1
     end while
+end sub
+
+' ---------- 4.0 watch history per profile (web beta.js cable_bxh<profile>) ----------
+' m.pd.hx: oldest first, [ci, kind "s"|"m"|"", ref (series k | movie row j | -1), sh (od3 show index)]
+sub histAdd(ci as Integer, kind as String, ref as Integer, sh = -1 as Integer)
+    if type(m.pd.hx) <> "roArray" then m.pd.hx = []
+    out = []
+    for each h in m.pd.hx
+        same = (type(h) = "roArray" and h.count() >= 3 and Int(cbNum(h[0])) = ci)
+        if not same and kind = "s" and type(h) = "roArray" and h.count() >= 3 and cbStr(h[1]) = "s" and Int(cbNum(h[2])) = ref then same = true
+        if not same then out.push(h)
+    end for
+    out.push([ci, kind, ref, sh])
+    m.pd.hx = out
+    pdSave()
+end sub
+
+' resolved history, newest first: [{ci, kind, ref}] (unknown kinds resolved through the odx index when loaded)
+function histList() as Object
+    out = []
+    if type(m.pd.hx) <> "roArray" then return out
+    for i = m.pd.hx.count() - 1 to 0 step -1
+        h = m.pd.hx[i]
+        if type(h) = "roArray" and h.count() >= 3
+            e = {ci: Int(cbNum(h[0])), kind: cbStr(h[1]), ref: Int(cbNum(h[2]))}
+            if e.kind = "" and h.count() >= 4 then oxResolve(e, Int(cbNum(h[3])))
+            if e.kind <> "" then out.push(e)
+        end if
+    end for
+    return out
+end function
+
+' per-profile recent searches (newest last)
+sub recentSearchAdd(q as String)
+    q = q.Trim()
+    if Len(q) < 2 then return
+    i = cbIdxOf(m.pd.rs, q)
+    if i >= 0 then m.pd.rs.Delete(i)
+    m.pd.rs.push(q)
+    pdSave()
 end sub

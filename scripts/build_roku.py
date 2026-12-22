@@ -304,9 +304,10 @@ class B2BChannel:
 
 
 from build_roku_v3 import V3
+from build_roku_v4 import V4
 
 
-class Gen(V3):
+class Gen(V3, V4):
     def __init__(self, now, days):
         self.now = int(now)
         self.days = days
@@ -672,6 +673,7 @@ class Gen(V3):
                       f, separators=(",", ":"), ensure_ascii=False)
         self.build_od()
         self.v3_finish(guide)
+        self.v4_odx()
         return left_out
 
     def thumb(self, vid):

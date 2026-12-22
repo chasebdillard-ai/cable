@@ -7,7 +7,9 @@ sub init()
     m.site = "https://watch.cable-tv.workers.dev/"
     m.perksUrl = info.GetValue("perks_url")
     if m.perksUrl = "" then m.perksUrl = m.site + "perks.json"
-    m.version = info.GetVersion()
+    ' "4.0.1" straight from the manifest (GetVersion() pads the build number)
+    m.version = info.GetValue("major_version") + "." + info.GetValue("minor_version") + "." + info.GetValue("build_version")
+    if m.version = ".." then m.version = info.GetVersion()
     m.top.backgroundColor = "0x050A1FFF"
     m.top.backgroundURI = ""
 
@@ -84,6 +86,7 @@ sub go(md as String, opt = invalid as Dynamic)
     leaving = m.mode
     if leaving = "tv" and md <> "tv" then liveHideOverlays()
     if leaving = "vod" and md <> "vod" then vodLeave()
+    if leaving = "od" then m.odWasClassic = cbTrue(m.odClassic)
     m.mode = md
     for each k in m.scr
         m.scr[k].visible = (k = md)
@@ -94,7 +97,17 @@ sub go(md as String, opt = invalid as Dynamic)
     else if md = "guide"
         guideShow()
     else if md = "od"
-        odShow(opt)
+        ' 4.0: the new On Demand (Odx.brs); the classic menus open for menu keys and "Classic menus"
+        if opt <> invalid and (opt.key <> invalid or cbTrue(opt.classic)) then m.odClassic = true
+        if opt = invalid or opt.ox <> invalid then m.odClassic = false
+        ' Back into On Demand (from a program, another screen) lands where it was, classic menus included
+        if opt <> invalid and cbTrue(opt.back) and m.odWasClassic <> invalid then m.odClassic = m.odWasClassic
+        if cbTrue(m.odClassic)
+            if m.scr["odx"] <> invalid then m.scr["odx"].visible = false
+            odShow(opt)
+        else
+            oxShow(opt)
+        end if
     else if md = "mine"
         mineShow(opt)
     else if md = "search"
@@ -127,7 +140,7 @@ sub goBack()
         if p <> m.mode and p <> "vod"
             m.mode = m.mode
             cur = m.mode
-            go(p)
+            go(p, {back: true})
             if m.prevModes.count() > 0 and m.prevModes[m.prevModes.count() - 1] = cur then m.prevModes.Pop()
             return
         end if
@@ -183,7 +196,9 @@ sub onTick()
     if m.mode = "guide" then guideTick(now)
     if m.mode = "home" then homeTick(now)
     if m.mode = "tv" then liveTick(now)
-    if m.mode = "od" then odTick(now)
+    if m.mode = "od"
+        if cbTrue(m.odClassic) then odTick(now) else oxTick(now)
+    end if
     if m.mode = "vod" then vodTick(now)
     featuresTick(now)
     cgSync()
@@ -302,7 +317,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     else if m.mode = "guide"
         guideKey(k)
     else if m.mode = "od"
-        odKey(k)
+        if cbTrue(m.odClassic) then odKey(k) else oxKey(k)
     else if m.mode = "mine"
         mineKey(k)
     else if m.mode = "search"
@@ -319,7 +334,14 @@ end function
 
 ' screen-local Back (e.g. leave the guide's chip row, OD sub menu); true when handled
 function screenBack() as Boolean
-    if m.mode = "od" then return odBack()
+    if m.mode = "od"
+        if not cbTrue(m.odClassic) then return oxBack()
+        if odBack() then return true
+        ' leaving the classic menus goes back to the new On Demand
+        m.odClassic = false
+        oxShow(invalid)
+        return true
+    end if
     if m.mode = "search" then return searchBack()
     if m.mode = "guide" then return guideBack()
     if m.mode = "mine" then return mineBack()

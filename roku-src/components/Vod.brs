@@ -3,8 +3,8 @@
 ' On Demand playback is free for everyone (Dec 20 2026; was Perks-only Dec 14-20). DVR playback stays a Cable Perks feature.
 
 ' ctx: optional list of catalog indexes to continue through (a season, a menu)
-sub vodPlay(ci as Integer, rpos as Double, ctx as Dynamic)
-    m.vodPend = {ci: ci, pos: rpos, ctx: ctx}
+sub vodPlay(ci as Integer, rpos as Double, ctx as Dynamic, hk = invalid as Dynamic, hr = -1 as Integer)
+    m.vodPend = {ci: ci, pos: rpos, ctx: ctx, hk: hk, hr: hr}
     o = itemObj(ci)
     if o = invalid
         toast("Loading" + Chr(8230))
@@ -39,6 +39,14 @@ sub vodStart(o as Object)
         return
     end if
     m.vodItem = {t: t, ci: o.i, src: o.id, kind: kind, so: 0, dur: o.d, sub: vodSubOf(o), art: o.art, ctx: pd.ctx}
+    ' 4.0: this profile's watch history feeds Because you watched / top-genre rows
+    hk = ""
+    hr = -1
+    if pd.hk <> invalid
+        hk = pd.hk
+        hr = pd.hr
+    end if
+    histAdd(o.i, hk, hr, o.sh)
     vodGo(pd.pos)
 end sub
 

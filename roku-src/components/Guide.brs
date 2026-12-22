@@ -34,7 +34,7 @@ sub guideShow()
     m.gT0 = m.gT0now
     m.gTime = now
     m.gZone = "rows"
-    m.gList = lineup(m.pset.guidef)
+    m.gList = guideLineup(m.pset.guidef)
     m.gRow = 0
     if m.playCh <> invalid
         for i = 0 to m.gList.count() - 1
@@ -142,6 +142,16 @@ sub guideNowDraw()
     now = cbNowSec()
     if now < m.gT0 or now >= m.gT0 + 7200 then return
     x = 432 + (now - m.gT0) / 1800 * 348
+    if isPorc()
+        ' 4.0: porcelain time pill on the time bar + a white now line (web beta.css .g-now)
+        m.gNow = mkGroup(m.gRowsG, 0, 0)
+        mkRect(m.gNow, x, 541, 2, 511, "0xFFFFFFE0")
+        t = cbC(now)
+        w = textW(t, "b", 700, 16) + 28
+        mkShape(m.gNow, "pill", x - w / 2, 498, w, 38, "0xF6F8FDFF")
+        mkLbl(m.gNow, t, x - w / 2, 498, w, 38, "b", 700, 16, tc("ink"), "center", "center")
+        return
+    end if
     m.gNow = mkRect(m.gRowsG, x, 541, 2, 511, tc("now"))
 end sub
 
@@ -157,7 +167,11 @@ sub guideRowDraw(slot as Integer)
     nc = tc("num")
     if m.playCh <> invalid and c.id = m.playCh.id then nc = tc("numCur")
     mkLbl(rg, c.n, 106, 3, 70, 65, "b", 700, 22, nc, "left", "center")
-    if isFav(c.id) then mkLbl(rg, Chr(9733), 176, 3, 30, 65, "s", 400, 18, tc("accent"), "left", "center")
+    if isFav(c.id)
+        sc0 = tc("accent")
+        if isPorc() then sc0 = tc("gold")
+        mkLbl(rg, Chr(9733), 176, 3, 30, 65, "s", 400, 18, sc0, "left", "center")
+    end if
     if m.gVwL = invalid then m.gVwL = {}
     m.gVwL[slot.toStr()] = {id: c.id, l: mkLbl(rg, vwText(c.id), 106, 47, 120, 20, "b", 600, 14, tc("txt2"), "left", "center")}
     mkChLogo(rg, c, 230, 17, 180, 37, 19)
@@ -419,7 +433,7 @@ sub guideChipKey(k as String)
             if ck = "fav" and m.pd.fav.count() = 0 then toast("No favorites yet " + Chr(183) + " showing All Channels")
             if ck = "local" then toast(localLabel())
         end if
-        m.gList = lineup(m.pset.guidef)
+        m.gList = guideLineup(m.pset.guidef)
         m.gRow = 0
         m.gTopRow = 0
         guideRender()
@@ -530,7 +544,7 @@ sub guideModalDone(action as String, choice as Integer, value as Dynamic)
         m.pd.hide.push(c.id)
         pdSave()
         toast(c.name + " hidden " + Chr(183) + " Settings > Hidden channels brings it back")
-        m.gList = lineup(m.pset.guidef)
+        m.gList = guideLineup(m.pset.guidef)
         if m.gRow >= m.gList.count() then m.gRow = m.gList.count() - 1
     end if
     if m.mode = "guide" then guideRender()
@@ -596,3 +610,32 @@ sub vwOnCounts()
         if e <> invalid and e.l <> invalid then e.l.text = vwText(e.id)
     end for
 end sub
+
+' 4.0 (web beta.js kidL hook): favorite channels pinned first in All Channels, in the order they were added
+function guideLineup(f as String) as Object
+    l = lineup(f)
+    if f <> "all" or m.pd.fav.count() = 0 then return l
+    fpos = {}
+    j = 1
+    for each id in m.pd.fav
+        fpos[id] = j
+        j = j + 1
+    end for
+    top = []
+    rest = []
+    for each c in l
+        if fpos[c.id] <> invalid
+            top.push({c: c, p: fpos[c.id]})
+        else
+            rest.push(c)
+        end if
+    end for
+    if top.count() = 0 then return l
+    top.SortBy("p")
+    out = []
+    for each x in top
+        out.push(x.c)
+    end for
+    out.Append(rest)
+    return out
+end function

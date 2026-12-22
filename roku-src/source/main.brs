@@ -1,4 +1,4 @@
-' Cable for Roku 3.0 entry point: one SceneGraph scene (MainScene) copies the Cable web app's TV experience.
+' Cable for Roku 4.0.1 entry point: one SceneGraph scene (MainScene) copies the Cable web app's TV experience.
 sub Main(args as Dynamic)
     screen = CreateObject("roSGScreen")
     port = CreateObject("roMessagePort")

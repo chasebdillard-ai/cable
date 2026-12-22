@@ -18,6 +18,8 @@ on:
       - dead.json
       - scripts/build_roku.py
       - scripts/build_roku_v3.py
+      - scripts/build_roku_v4.py
+      - scripts/build_odx.py
       - scripts/build_data.py
   workflow_dispatch:
 

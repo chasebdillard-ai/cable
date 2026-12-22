@@ -324,6 +324,7 @@ sub callSub(name as String, ci as Integer)
     if name = "mineItemReady" then mineItemReady(ci)
     if name = "liveItemReady" then liveItemReady(ci)
     if name = "cwTitleReady" then cwTitleReady(ci)
+    if name = "oxItemReady" then oxItemReady(ci)
 end sub
 
 ' A(): catalog row -> named fields

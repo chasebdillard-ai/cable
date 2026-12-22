@@ -20,6 +20,7 @@
   <script type="text/brightscript" uri="pkg:/components/Live.brs" />
   <script type="text/brightscript" uri="pkg:/components/Vod.brs" />
   <script type="text/brightscript" uri="pkg:/components/OnDemand.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Odx.brs" />
   <script type="text/brightscript" uri="pkg:/components/Search.brs" />
   <script type="text/brightscript" uri="pkg:/components/Mine.brs" />
   <script type="text/brightscript" uri="pkg:/components/Settings.brs" />

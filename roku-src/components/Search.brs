@@ -25,11 +25,13 @@ sub searchShow(opt as Dynamic)
         m.searchTask.observeField("results", "onSearchResults")
         m.searchTask.control = "run"
     end if
-    metaNeed("searchMetaReady")
+    m.searchTask.kids = pfIsKids()
+    oxNeed("searchOxReady")
     if opt <> invalid and opt.q <> invalid
         m.sQ = cbStr(opt.q)
         searchRun()
     end if
+    if m.sQ = "" then searchLocal()
     searchRender()
 end sub
 
@@ -84,13 +86,13 @@ sub searchResDraw()
     resMode = (m.sZone = "res")
     y0 = 613
     if resMode then y0 = 316
-    if m.sQ = ""
-        mkPara(g, "Try a channel number (75), a channel (TLC), a show on now (Cops) or an actor.", 96, y0, 1728, 82, "b", 400, 22, tc("mut"), 2)
+    if m.sQ = "" and m.sRes.count() = 0
+        mkPara(g, "Try a channel number (75), a channel (TLC), a show, a movie, a genre, a network or an actor. Typos are OK.", 96, y0, 1728, 82, "b", 400, 22, tc("mut"), 2)
         return
     end if
     if m.sRes.count() = 0
         t = "Searching" + Chr(8230)
-        if m.sProg <> invalid and m.sProg.q = cbNorm(m.sQ) then t = "No results for " + Chr(8220) + m.sQ + Chr(8221) + "."
+        if m.sProg <> invalid and m.sProg.q = cbNorm(m.sQ) and not cbTrue(m.sProg.pending) then t = "No results for " + Chr(8220) + m.sQ + Chr(8221) + "."
         mkLbl(g, t, 96, y0, 1728, 40, "b", 400, 22, tc("mut"))
         return
     end if
@@ -126,11 +128,23 @@ sub searchCard(g as Object, it as Object, x as Double, y as Double, foc as Boole
         sc = tc("focus")
     end if
     tx = x + 16
-    if it.kind = "ch"
+    if it.kind = "oxp" or it.kind = "oxg" or it.kind = "oxn" or it.kind = "rq"
+        lab = searchInitials(it.l)
+        if it.kind = "oxg" then lab = "#"
+        if it.kind = "oxn" then lab = Left(UCase(it.l), 3)
+        if it.kind = "rq" then lab = ""
+        mkShape(g, "pill32", x + 16, y + 22, 72, 72, pfAccent())
+        if it.kind = "rq"
+            mkIcon(g, "search", x + 36, y + 42, 32, "0xFFFFFFFF")
+        else
+            mkLbl(g, lab, x + 16, y + 22, 72, 72, "h", 700, 26, "0xFFFFFFFF", "center", "center")
+        end if
+        tx = x + 104
+    else if it.kind = "ch"
         mkChLogo(g, it.c, x + 12, y + 28, 120, 60, 20)
         tx = x + 146
     else if it.art <> invalid and it.art <> ""
-        mkPoster(g, it.art, x + 6, y + 6, 180, 104, "scaleToFill")
+        mkPoster(g, it.art, x + 6, y + 6, 180, 104, "scaleToZoom")
         tx = x + 198
     end if
     mkPara(g, it.l, tx, y + 14, x + 414 - tx, 56, "b", 600, 20, col, 2)
@@ -181,7 +195,7 @@ sub searchKey(k as String)
             searchArm()
         else if lab = "CLEAR"
             m.sQ = ""
-            m.sRes = []
+            searchLocal()
             searchRender()
         else
             searchType(LCase(lab))
@@ -252,7 +266,7 @@ function searchBack() as Boolean
     end if
     if m.sQ <> ""
         m.sQ = ""
-        m.sRes = []
+        searchLocal()
         searchRender()
         return true
     end if
@@ -260,7 +274,24 @@ function searchBack() as Boolean
 end function
 
 sub searchOpen(it as Object)
-    if it.kind = "ch"
+    if it.kind = "rq"
+        m.sQ = it.l
+        m.sZone = "kbd"
+        searchRun()
+        return
+    end if
+    recentSearchAdd(m.sQ)
+    if it.kind = "oxs"
+        oxOpen("show", Int(Val(it.ref)))
+    else if it.kind = "oxm"
+        oxOpen("movie", Int(Val(it.ref)))
+    else if it.kind = "oxp"
+        oxOpen("person", it.ref)
+    else if it.kind = "oxg"
+        oxOpen("genre", Int(Val(it.ref)))
+    else if it.kind = "oxn"
+        oxOpen("net", Int(Val(it.ref)))
+    else if it.kind = "ch"
         tune(it.c)
     else if it.kind = "show"
         go("od", {key: "sh_" + it.k.toStr()})
@@ -300,13 +331,26 @@ sub searchRun()
     if m.mode = "search" then searchRender()
 end sub
 
-' channels, shows and people match on the device straight away
+' 4.0 (web beta/search.js): channels match on the device straight away; shows, movies, actors, genres and
+' networks come typo-tolerant from SearchTask (odx/sx.txt), then episodes & programs (od3/s). Never After Dark,
+' never YouTube (neither is in odx), Kids profiles see kid-safe results only. Empty box: this profile's recent searches.
 sub searchLocal()
     q = cbNorm(m.sQ)
     rows = []
     if q = ""
-        m.sRes = []
+        it = []
+        for i = m.pd.rs.count() - 1 to 0 step -1
+            it.push({kind: "rq", l: cbStr(m.pd.rs[i]), s: "Recent search"})
+        end for
+        if it.count() > 0 then rows.push({t: "Recent searches", items: it})
+        m.sRes = rows
+        if m.sResRow >= rows.count() then m.sResRow = 0
         return
+    end if
+    ox = invalid
+    if m.sProg <> invalid and m.sProg.q = q and m.sProg.ox <> invalid then ox = m.sProg.ox
+    if ox <> invalid and ox.top <> invalid and ox.top.sc >= 60 and (ox.top.k = "p" or ox.top.k = "s" or ox.top.k = "m")
+        rows.push({t: "Top result", items: [searchOxItem(ox.top, true)]})
     end if
     chs = []
     if m.CH <> invalid
@@ -320,7 +364,7 @@ sub searchLocal()
                 if c.nn = invalid then c.nn = cbNorm(c.name + " " + c.call + " " + cbStr(c.aka))
                 hit = Instr(1, c.nn, q) > 0
             end if
-            if hit and (not pfIsKids() or c.kids)
+            if hit and (not pfIsKids() or c.kids) and not cbTrue(c.adult)
                 p = chProg(c, cbNowSec())
                 s = tagSub(c)
                 if p <> invalid then s = "On now: " + progTitle(p)
@@ -329,39 +373,16 @@ sub searchLocal()
         end for
     end if
     if chs.count() > 0 then rows.push({t: "Channels", items: chs})
-    if m.meta <> invalid and m.metaNS = invalid
-        m.metaNS = []
-        for each s0 in m.meta.shows
-            m.metaNS.push(cbNorm(cbStr(s0[0])))
-        end for
-        m.metaNP = []
-        for each p0 in m.meta.people
-            m.metaNP.push(cbNorm(cbStr(p0)))
-        end for
-    end if
-    if m.meta <> invalid and not pfIsKids()
-        sh = []
-        for k = 0 to m.meta.shows.count() - 1
-            s = m.meta.shows[k]
-            if Instr(1, m.metaNS[k], q) > 0
-                sh.push({kind: "show", k: k, l: cbStr(s[0]), s: Int(cbNum(s[7])).toStr() + " episodes & programs", art: cbStr(s[2])})
-                if sh.count() >= 20 then exit for
-            end if
-        end for
-        if sh.count() > 0 then rows.push({t: "Shows", items: sh})
-        pp = []
-        if Len(q) >= 3
-            for k = 0 to m.meta.people.count() - 1
-                if Instr(1, m.metaNP[k], q) > 0 and m.meta.people_n[k.toStr()] <> invalid
-                    cnt = m.meta.people_n[k.toStr()]
-                    pp.push({kind: "person", k: k, l: cbStr(m.meta.people[k]), s: Int(cbNum(cnt[0])).toStr() + " shows " + Chr(183) + " " + Int(cbNum(cnt[1])).toStr() + " programs"})
-                    if pp.count() >= 16 then exit for
-                end if
+    if ox <> invalid
+        for each g in [["s", "Shows"], ["m", "Movies"], ["p", "People"], ["g", "Genres"], ["n", "Networks"]]
+            it = []
+            for each e in ox[g[0]]
+                it.push(searchOxItem(e, false))
             end for
-        end if
-        if pp.count() > 0 then rows.push({t: "Actors & Actresses", items: pp})
+            if it.count() > 0 then rows.push({t: g[1], items: it})
+        end for
     end if
-    if m.sProg <> invalid and m.sProg.q = q and m.sProg.items.count() > 0
+    if m.sProg <> invalid and m.sProg.q = q and m.sProg.items <> invalid and m.sProg.items.count() > 0
         it = []
         for each o in m.sProg.items
             if not pfIsKids() or o.kid = 1
@@ -378,10 +399,51 @@ sub searchLocal()
                 it.push({kind: "prog", ci: o.ci, l: t, s: dotJoin(s), art: cbArt(o.src, o.art)})
             end if
         end for
-        if it.count() > 0 then rows.push({t: "On Demand " + Chr(183) + " " + m.sProg.n.toStr() + " programs", items: it})
+        if it.count() > 0 then rows.push({t: "Episodes & programs " + Chr(183) + " " + m.sProg.n.toStr(), items: it})
     end if
     m.sRes = rows
     if m.sResRow >= rows.count() then m.sResRow = 0
+end sub
+
+' an odx search hit -> a result card
+function searchOxItem(e as Object, top as Boolean) as Object
+    it = {kind: "ox" + e.k, ref: e.r, l: e.l, s: "", art: "", top: top}
+    n = Int(e.c)
+    if e.k = "s"
+        it.s = "TV show " + Chr(183) + " " + n.toStr() + " episode" + cbPl(n)
+        if m.ox <> invalid
+            k = Int(Val(e.r))
+            if k >= 0 and k < m.ox.sh.count() then it.art = oxArt(m.ox.sh[k][4])
+        end if
+    else if e.k = "m"
+        it.s = "Movie"
+        if n > 0 then it.s = "Movie " + Chr(183) + " " + n.toStr()
+        if m.ox <> invalid
+            j = Int(Val(e.r))
+            if j >= 0 and j < m.ox.mv.count() then it.art = oxArt(m.ox.mv[j][5])
+        end if
+    else if e.k = "p"
+        it.s = "Actor " + Chr(183) + " " + n.toStr() + " title" + cbPl(n)
+        if top then it.s = "Movies & shows with " + e.l + " " + Chr(183) + " " + n.toStr() + " title" + cbPl(n)
+    else if e.k = "g"
+        it.s = "Genre " + Chr(183) + " " + cbComma(n) + " titles"
+    else if e.k = "n"
+        it.s = "Network " + Chr(183) + " " + cbComma(n) + " titles"
+    end if
+    return it
+end function
+
+' initials for actor cards (web: "JS")
+function searchInitials(name as String) as String
+    out = ""
+    for each w in name.Split(" ")
+        if w <> "" and Len(out) < 2 then out = out + UCase(Left(w, 1))
+    end for
+    return out
+end function
+
+sub searchOxReady()
+    if m.mode = "search" then searchRender()
 end sub
 
 sub onSearchResults()

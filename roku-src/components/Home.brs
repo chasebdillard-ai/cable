@@ -18,6 +18,7 @@ sub homeShow()
     homeHeroList()
     homeRowsRefresh()
     homeSoonLoad()
+    oxNeed("homeOxReady")
     if m.hZone = "hero" then homeHeroPlay()
 end sub
 
@@ -66,6 +67,7 @@ sub homeHeroDraw()
         mkLbl(g, "Loading channels" + Chr(8230), 96, 272, 773, 60, "h", 800, 40, tc("heroTitle"))
         return
     end if
+    homeGreetDraw(g)
     c = m.hHeroL[m.hHeroI]
     now = cbNowSec()
     p = chProg(c, now)
@@ -195,6 +197,10 @@ sub homeRowsRefresh()
     end for
     it.SortBy("ts", "r")
     if it.count() > 0 then rows.push({t: "Continue Watching", s: "", items: it})
+    ' 4.0: Because you watched + this profile's top genres (web beta.js personalRows)
+    for each r in homePersonalRows()
+        rows.push(r)
+    end for
     ' My DVR
     it = []
     for each k in m.pd.dvr
@@ -346,6 +352,24 @@ sub homeCard(g as Object, it as Object, x as Double, y as Double, foc as Boolean
             sub1 = it.d
         end if
         if o <> invalid and o.sh >= 0 and showName(o.sh) <> "" then sub1 = showName(o.sh) + " " + Chr(183) + " " + sub1
+    else if it.kind = "oxs" or it.kind = "oxm"
+        if it.kind = "oxs"
+            r = m.ox.sh[it.k]
+            art = oxArt(r[4])
+            title = r[0]
+            a = []
+            if r[1] >= 0 then a.push(m.ox.net[r[1]])
+            a.push(r[5].toStr() + " episode" + cbPl(r[5]))
+            sub1 = dotJoin(a)
+        else
+            r = m.ox.mv[it.j]
+            art = oxArt(r[5])
+            title = r[1]
+            a = ["Movie"]
+            if r[2] > 0 then a.push(r[2].toStr())
+            sub1 = dotJoin(a)
+        end if
+        if art <> "" then mkPoster(g, art, x + 4, y + 4, 376, 208, "scaleToZoom")
     else if it.kind = "dvr"
         d = it.d
         art = cbArt(cbStr(d.src), "")
@@ -557,7 +581,105 @@ sub homeCardOk(it as Object)
         vodPlay(it.ci, it.pos, invalid)
     else if it.kind = "vod"
         vodPlay(it.ci, 0, invalid)
+    else if it.kind = "oxs"
+        oxOpen("show", it.k)
+    else if it.kind = "oxm"
+        oxOpen("movie", it.j)
     else if it.kind = "dvr"
         dvrPlay(it.key)
     end if
 end sub
+
+' ---------- 4.0 personal Home ----------
+sub homeOxReady()
+    if m.mode = "home" then homeRowsRefresh()
+end sub
+
+function homeGreet() as String
+    dt = CreateObject("roDateTime")
+    dt.ToLocalTime()
+    h = dt.GetHours()
+    if h < 5 then return "Up late"
+    if h < 12 then return "Good morning"
+    if h < 17 then return "Good afternoon"
+    return "Good evening"
+end function
+
+' "Good evening, <name>" with the profile's avatar (web beta.js greeting)
+sub homeGreetDraw(g as Object)
+    p = pfCur()
+    mkShape(g, "r15", 96, 124, 66, 66, cbCol(cbStr(p.col)))
+    mkEmoji(g, "av" + Int(cbNum(p.av)).toStr(), 107, 135, 44)
+    mkLbl(g, homeGreet() + ", " + cbStr(p.name), 182, 120, 1200, 44, "h", 700, 34, "0xFFFFFFFF")
+    mkLbl(g, "Here" + Chr(8217) + "s what" + Chr(8217) + "s on for you", 182, 164, 1200, 28, "b", 500, 20, tc("txt2"))
+end sub
+
+function homePersonalRows() as Object
+    out = []
+    if m.ox = invalid then return out
+    lastH = ""
+    if m.pd.hx.count() > 0 then lastH = cbStr(m.pd.hx[m.pd.hx.count() - 1][0])
+    ck = m.pf.act + "|" + m.pd.hx.count().toStr() + "|" + lastH + "|" + oxDaySeed().toStr()
+    if m.hPR <> invalid and m.hPRk = ck then return m.hPR
+    out = homePersonalBuild()
+    m.hPR = out
+    m.hPRk = ck
+    return out
+end function
+
+function homePersonalBuild() as Object
+    out = []
+    t = oxTaste()
+    sd = oxDaySeed()
+    kidsOnly = pfIsKids()
+    if t.lastS >= 0
+        it = []
+        for each k in oxSimilar(t.lastS, 18, kidsOnly)
+            if not cbTrue(t.seen["s" + k.toStr()]) then it.push({kind: "oxs", k: k})
+        end for
+        if it.count() > 0 then out.push({t: "Because you watched " + m.ox.sh[t.lastS][0], s: "", items: it})
+    end if
+    tops = []
+    for each g in t.top
+        if tops.count() < 2 then tops.push(g)
+    end for
+    if tops.count() = 0
+        dn = ["Comedy", "Drama"]
+        if kidsOnly then dn = ["Kids", "Animation"]
+        for each n in dn
+            if m.ox.gi[n] <> invalid then tops.push(Int(m.ox.gi[n]))
+        end for
+    end if
+    pn = cbStr(pfCur().name)
+    j = 0
+    for each g in tops
+        ss = []
+        ms = []
+        for k = 0 to m.ox.sh.count() - 1
+            if cbIdxOf(m.ox.sh[k][2], g) >= 0 and oxSOk(k, kidsOnly) and not cbTrue(t.seen["s" + k.toStr()]) then ss.push(k)
+        end for
+        for q = 0 to m.ox.mv.count() - 1
+            if cbIdxOf(m.ox.mv[q][3], g) >= 0 and oxMOk(q, kidsOnly) and not cbTrue(t.seen["m" + q.toStr()]) then ms.push(q)
+        end for
+        it = []
+        for each k in oxShuffle(ss, sd + j)
+            if it.count() >= 10 then exit for
+            it.push({kind: "oxs", k: k})
+        end for
+        for each q in oxShuffle(ms, sd + 7 + j)
+            if it.count() >= 18 then exit for
+            it.push({kind: "oxm", j: q})
+        end for
+        gn = m.ox.g[g]
+        if t.n > 0
+            lab = "Top picks for " + pn + ": " + gn
+            if j > 0 then lab = "More " + gn
+        else
+            lab = "Picked for " + pn + ": " + gn
+            if j > 0 then lab = gn + " to start with"
+        end if
+        if it.count() > 0 then out.push({t: lab, s: "", items: it})
+        j = j + 1
+    end for
+    return out
+end function
