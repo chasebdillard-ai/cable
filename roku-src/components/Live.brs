@@ -180,7 +180,7 @@ sub armBoundary(sec as Double)
     m.bTimer.control = "start"
 end sub
 
-sub onLiveBoundary()
+sub onLiveBoundaryRun()
     if m.vmode <> "live" or m.playCh = invalid then return
     if m.paused then return
     if m.slot = "none" then return
@@ -208,7 +208,7 @@ sub playUrl(url as String, fmt as String, off as Double, live as Boolean, title 
 end sub
 
 ' ---------- the Video node ----------
-sub onVideoState()
+sub onVideoStateRun()
     st = m.video.state
     if st = "playing"
         if m.stallT <> invalid then m.stallT.control = "stop"
@@ -236,14 +236,14 @@ sub onVideoState()
     end if
 end sub
 
-sub onVideoPos()
+sub onVideoPosRun()
     if m.vmode = "vod" then vodPos()
 end sub
 
-sub onAudioState()
+sub onAudioStateRun()
 end sub
 
-sub onLiveStall()
+sub onLiveStallRun()
     if m.video.state = "buffering" or m.video.state = "none"
         if m.vmode = "vod" then vodFailed() else if cbTrue(m.liveAd) then liveAdFailed() else liveFailed()
     end if
@@ -277,7 +277,7 @@ sub liveFailed()
     m.retryT.control = "start"
 end sub
 
-sub onLiveRetry()
+sub onLiveRetryRun()
     if m.vmode <> "live" or m.playCh = invalid or m.slot = "none" then return
     j = chGetAny(m.playCh.id)
     if j <> invalid and type(j.hls) = "roArray" and j.hls.count() > 1 then m.hlsIdx = m.hlsIdx + 1
@@ -553,7 +553,7 @@ sub liveBanner(show as Boolean)
     end if
 end sub
 
-sub liveBannerHide()
+sub liveBannerHideRun()
     if m.remoteOpen or m.miniOpen then return
     if m.paused then return
     if m.bannerG <> invalid then m.bannerG.visible = false
@@ -754,7 +754,7 @@ sub numEntry(ch as String)
     m.numT.control = "start"
 end sub
 
-sub numCommit()
+sub numCommitRun()
     if m.numT <> invalid then m.numT.control = "stop"
     if m.numG <> invalid then m.numG.visible = false
     b = m.numBuf
@@ -1117,7 +1117,7 @@ sub launchYouTube(videoId as String)
     t.control = "run"
 end sub
 
-sub onLaunchDone()
+sub onLaunchDoneRun()
     t = m.launchTask
     m.launchTask = invalid
     if t = invalid or t.status = "ok" then return

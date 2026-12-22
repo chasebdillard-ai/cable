@@ -18,11 +18,18 @@ sub oxNeed(cb as String)
     fetchJson(m.base + "odx/idx.json", "oxidx", "onOxIdx")
 end sub
 
-sub onOxIdx(ev as Object)
+sub onOxIdxRun(ev as Object)
     t = takeTask(ev)
     m.oxLoading = false
-    if t.error = "" and t.obj <> invalid and type(t.obj.sh) = "roArray"
-        d = t.obj
+    ' read the task's assocarray field once: every t.obj read copies the whole parsed index across threads
+    d = invalid
+    if t.error = "" then d = t.obj
+    if d <> invalid and type(d.sh) = "roArray" and type(d.mv) = "roArray" and type(d.g) = "roArray" and type(d.net) = "roArray"
+        if type(d.pre) <> "roArray" then d.pre = []
+        if type(d.smap) <> "roAssociativeArray" then d.smap = {}
+        if type(d.ft) <> "roArray" then d.ft = []
+        if type(d.fm) <> "roArray" then d.fm = []
+        if type(d.ra) <> "roArray" then d.ra = []
         d.mvByCi = {}
         for j = 0 to d.mv.count() - 1
             d.mvByCi[cbStr(Int(d.mv[j][0]))] = j
@@ -102,15 +109,30 @@ function oxDaySeed() as Integer
 end function
 
 ' deterministic shuffle (same order all day, like BX.shuffle(daySeed))
+' 4.0.2: the web's LCG (s * 9301 + 49297) mod 233280 overflowed BrightScript's 32-bit Integer (233279 * 9301 > 2^31),
+' went negative and produced negative indexes, so shuffled rows held invalid entries and the channel halted (Home rows
+' below Local Smart Dial, the On Demand hero). oxLcg does the same step without ever leaving 32 bits.
+function oxLcg(s as Integer) as Integer
+    if s < 0 then s = -s
+    s = s mod 233280
+    a = s \ 1000
+    b = s - a * 1000
+    r = ((a * 9301) mod 233280) * 1000 + b * 9301 + 49297
+    return r mod 233280
+end function
+
 function oxShuffle(a as Object, seed as Integer) as Object
     out = []
+    if type(a) <> "roArray" then return out
     for each x in a
-        out.push(x)
+        if x <> invalid then out.push(x)
     end for
-    s = (seed * 9301 + 49297) mod 233280
+    s = oxLcg(seed)
     for i = out.count() - 1 to 1 step -1
-        s = (s * 9301 + 49297) mod 233280
-        j = Int(s / 233280 * (i + 1))
+        s = oxLcg(s)
+        j = Int(s / 233280.0 * (i + 1))
+        if j < 0 then j = 0
+        if j > i then j = i
         t = out[i]
         out[i] = out[j]
         out[j] = t
@@ -327,7 +349,9 @@ sub oxRender()
     mkLbl(h, "Demand", 150, 129, 200, 44, "h", 800, 35, tc("accent"))
     m.oxClockL = mkLbl(h, cbC(cbNowSec()), 1524, 133, 300, 30, "b", 600, 22, tc("mut"), "right")
     if m.ox = invalid
+        ' shows at once; the index loads and parses in FeedTask, then oxReady draws the page
         mkLbl(m.oxBody, "Loading On Demand" + Chr(8230), 96, 260, 1200, 40, "b", 600, 26, tc("mut"))
+        if not cbTrue(m.oxLoading) then oxNeed("oxReady")
         return
     end if
     if p.type = "main"
@@ -363,7 +387,10 @@ sub oxCard(g as Object, it as Object, x as Double, y as Double, foc as Boolean)
     t = ""
     s = ""
     art = ""
-    if it.kind = "s"
+    if (it.kind = "s" and not oxOkS(it.k)) or (it.kind = "m" and not oxOkM(it.j))
+        ' an entry the index does not have: a plain card instead of a halt
+        t = "On Demand"
+    else if it.kind = "s"
         r = m.ox.sh[it.k]
         art = oxArt(r[4])
         t = r[0]
@@ -407,6 +434,20 @@ sub oxCard(g as Object, it as Object, x as Double, y as Double, foc as Boolean)
     mkLbl(g, s, x + 2, y + H + 42, W - 4, 24, "b", 400, 16, tc("cs"))
 end sub
 
+function oxOkS(k as Dynamic) as Boolean
+    if m.ox = invalid or k = invalid then return false
+    t = type(k)
+    if t <> "roInt" and t <> "roInteger" and t <> "Integer" and t <> "roFloat" and t <> "Float" and t <> "Double" and t <> "roDouble" then return false
+    return k >= 0 and k < m.ox.sh.count()
+end function
+
+function oxOkM(j as Dynamic) as Boolean
+    if m.ox = invalid or j = invalid then return false
+    t = type(j)
+    if t <> "roInt" and t <> "roInteger" and t <> "Integer" and t <> "roFloat" and t <> "Float" and t <> "Double" and t <> "roDouble" then return false
+    return j >= 0 and j < m.ox.mv.count()
+end function
+
 function cbPl(n as Integer) as String
     if n = 1 then return ""
     return "s"
@@ -422,7 +463,7 @@ sub oxItemReady(ci as Integer)
     m.oxDrawT.control = "start"
 end sub
 
-sub oxRenderLater()
+sub oxRenderLaterRun()
     if m.mode = "od" and not cbTrue(m.odClassic) then oxRender()
 end sub
 
@@ -928,7 +969,7 @@ sub oxMainKey(k as String)
         if k = "right" and col < items.count() - 1 then p.cols[key] = col + 1
         ' just this row
         rg = m.oxRowG[key]
-        if rg <> invalid
+        if rg <> invalid and rg.getChildCount() > 0
             y = rg.getChild(0).translation[1]
             clearKids(rg)
             oxRowDraw(rg, p.row, y)
@@ -995,7 +1036,7 @@ sub oxSeriesNeed(k as Integer, cb as String)
     end if
 end sub
 
-sub onOxSeries(ev as Object)
+sub onOxSeriesRun(ev as Object)
     t = takeTask(ev)
     key = Mid(t.tag, 5)
     w = m.oxSDWait[key]
@@ -1424,7 +1465,7 @@ function oxMovieCast(ci as Integer) as Object
     return []
 end function
 
-sub onOxMC(ev as Object)
+sub onOxMCRun(ev as Object)
     t = takeTask(ev)
     b = Mid(t.tag, 6)
     m.oxMCWait = invalid
@@ -1643,7 +1684,7 @@ function oxPerson(name as String) as Dynamic
     return v
 end function
 
-sub onOxPP(ev as Object)
+sub onOxPPRun(ev as Object)
     t = takeTask(ev)
     a = Mid(t.tag, 6)
     m.oxPPWait = invalid

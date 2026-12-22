@@ -75,7 +75,7 @@ sub cwRun(mode as String, code as String, manual as Boolean)
     m.cwT.control = "run"
 end sub
 
-sub onCwDone()
+sub onCwDoneRun()
     t = m.cwT
     m.cwT = invalid
     if t = invalid then return

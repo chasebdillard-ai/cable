@@ -221,7 +221,7 @@ sub cgFill(r as Object, c as Dynamic, t as Double)
 end sub
 
 ' every 2.6 s: the row that scrolled off the top goes to the bottom with the next channel, then slide one row up
-sub cgStep()
+sub cgStepRun()
     if m.cgOn <> true then return
     now = cbNowSec()
     r = m.cgRows.Shift()

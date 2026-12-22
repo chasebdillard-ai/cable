@@ -179,7 +179,7 @@ sub introReopen()
     introPicker()
 end sub
 
-sub introPicker()
+sub introPickerRun()
     if m.introG = invalid then return
     m.introStep = "pick"
     i = 0
@@ -365,7 +365,7 @@ sub introWelcome()
     introTimer(1.7, "introWelcomeDone")
 end sub
 
-sub introWelcomeDone()
+sub introWelcomeDoneRun()
     if m.CH = invalid
         ' still loading the lineup: wait here, introLineup() continues
         m.introWaiting = true

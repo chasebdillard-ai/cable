@@ -226,6 +226,9 @@ sub homeRowsRefresh()
         if it.count() > 0 then rows.push({t: "Live Now: " + k[1], s: "", items: it})
     end for
     m.hRowsData = rows
+    if m.hRow = invalid or m.hRow < 0 then m.hRow = 0
+    if m.hCols = invalid then m.hCols = {}
+    if m.hZone = invalid then m.hZone = "hero"
     if m.hRow >= rows.count() then m.hRow = rows.count() - 1
     if m.mode = "home"
         homeHeroDraw()
@@ -352,6 +355,8 @@ sub homeCard(g as Object, it as Object, x as Double, y as Double, foc as Boolean
             sub1 = it.d
         end if
         if o <> invalid and o.sh >= 0 and showName(o.sh) <> "" then sub1 = showName(o.sh) + " " + Chr(183) + " " + sub1
+    else if (it.kind = "oxs" or it.kind = "oxm") and not homeOxOk(it)
+        title = "On Demand"
     else if it.kind = "oxs" or it.kind = "oxm"
         if it.kind = "oxs"
             r = m.ox.sh[it.k]
@@ -404,7 +409,7 @@ sub homeItemReady(ci as Integer)
     m.hDrawT.control = "start"
 end sub
 
-sub homeRowsDrawLater()
+sub homeRowsDrawLaterRun()
     if m.mode = "home" then homeRowsDraw()
 end sub
 
@@ -436,7 +441,7 @@ sub homeSoonLoad()
     fetchJson(m.base + "od3/soon/" + Int(h).toStr() + ".json", "soon", "onSoon", true)
 end sub
 
-sub onSoon(ev as Object)
+sub onSoonRun(ev as Object)
     t = takeTask(ev)
     if t.error = "" and t.obj <> invalid and type(t.obj.c) = "roAssociativeArray"
         m.soonRaw = t.obj.c
@@ -581,9 +586,9 @@ sub homeCardOk(it as Object)
         vodPlay(it.ci, it.pos, invalid)
     else if it.kind = "vod"
         vodPlay(it.ci, 0, invalid)
-    else if it.kind = "oxs"
+    else if it.kind = "oxs" and homeOxOk(it)
         oxOpen("show", it.k)
-    else if it.kind = "oxm"
+    else if it.kind = "oxm" and homeOxOk(it)
         oxOpen("movie", it.j)
     else if it.kind = "dvr"
         dvrPlay(it.key)
@@ -591,6 +596,11 @@ sub homeCardOk(it as Object)
 end sub
 
 ' ---------- 4.0 personal Home ----------
+' a personal card only draws when its series / movie row exists in the loaded index
+function homeOxOk(it as Object) as Boolean
+    if it.kind = "oxs" then return oxOkS(it.k)
+    return oxOkM(it.j)
+end function
 sub homeOxReady()
     if m.mode = "home" then homeRowsRefresh()
 end sub
@@ -635,7 +645,7 @@ function homePersonalBuild() as Object
     if t.lastS >= 0
         it = []
         for each k in oxSimilar(t.lastS, 18, kidsOnly)
-            if not cbTrue(t.seen["s" + k.toStr()]) then it.push({kind: "oxs", k: k})
+            if k <> invalid and not cbTrue(t.seen["s" + k.toStr()]) then it.push({kind: "oxs", k: k})
         end for
         if it.count() > 0 then out.push({t: "Because you watched " + m.ox.sh[t.lastS][0], s: "", items: it})
     end if

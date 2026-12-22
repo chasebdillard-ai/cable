@@ -164,7 +164,7 @@ sub nwLoad()
     fetchJson(m.site + "news.json", "news", "nwArrived")
 end sub
 
-sub nwArrived(ev as Object)
+sub nwArrivedRun(ev as Object)
     t = takeTask(ev)
     m.nwLoading = false
     m.nwAt = cbNowSec()
@@ -285,7 +285,7 @@ sub nwSection()
 end sub
 
 ' every 3.4 s: the top row goes to the bottom with the next story, then the board slides up one row
-sub nwStep()
+sub nwStepRun()
     if m.nwOn <> true then return
     if m.nwSeq.count() = 0 then return
     now = cbNowSec()

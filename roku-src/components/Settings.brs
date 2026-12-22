@@ -27,7 +27,7 @@ function setItems() as Object
     l.push({k: "cb", l: "Caption background", v: optLabel("cb", s.cb)})
     l.push({k: "rm", l: "Reduce motion", v: optLabel("rm", s.rm)})
     l.push({k: "lite", l: "Cable Lite (faster on older Rokus)", v: optLabel("lite", liteVal())})
-    l.push({k: "ver", l: "Cable version", v: "4.0.1 " + Chr(183) + " What" + Chr(8217) + "s new"})
+    l.push({k: "ver", l: "Cable version", v: "4.0.2 " + Chr(183) + " What" + Chr(8217) + "s new"})
     l.push({k: "prof", l: "Profiles " + Chr(183) + " Who's watching", v: pfCur().name + " " + Chr(183) + " Add more"})
     l.push({k: "sync", l: "Sync profiles to another device", v: "Code or backup"})
     l.push({k: "cwlink", l: "Link Cable Sync " + Chr(183) + " Continue Watching", v: cwLabel()})
@@ -214,7 +214,7 @@ sub settingsOpen(k as String)
     else if k = "pc"
         parentalMenu()
     else if k = "ver"
-        modalInfo("Cable 4.0.1 for Roku", "New in 4.0: the new Cable from the web, Fire TV and Google TV" + Chr(8212) + "a bouncing logo intro, the Porcelain look (navy, porcelain and gold, Inter and Sora type), personal profiles with their own accent color, a " + Chr(8220) + "Good evening" + Chr(8221) + " Home with Because you watched and your top genres, favorite channels first in the guide, a new On Demand (Featured, Movies, TV Shows, Kids; show, movie, genre, network, decade and actor pages) and instant, typo-tolerant search across channels, shows, movies, episodes, networks, genres and actors. The classic On Demand menus are one button away." + Chr(10) + Chr(10) + "Version " + m.version)
+        modalInfo("Cable 4.0.2 for Roku", "New in 4.0: the new Cable from the web, Fire TV and Google TV" + Chr(8212) + "a bouncing logo intro, the Porcelain look (navy, porcelain and gold, Inter and Sora type), personal profiles with their own accent color, a " + Chr(8220) + "Good evening" + Chr(8221) + " Home with Because you watched and your top genres, favorite channels first in the guide, a new On Demand (Featured, Movies, TV Shows, Kids; show, movie, genre, network, decade and actor pages) and instant, typo-tolerant search across channels, shows, movies, episodes, networks, genres and actors. The classic On Demand menus are one button away." + Chr(10) + Chr(10) + "Version " + m.version)
     else if k = "prof"
         introReopen()
     else if k = "sync"

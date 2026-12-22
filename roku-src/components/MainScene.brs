@@ -7,7 +7,7 @@ sub init()
     m.site = "https://watch.cable-tv.workers.dev/"
     m.perksUrl = info.GetValue("perks_url")
     if m.perksUrl = "" then m.perksUrl = m.site + "perks.json"
-    ' "4.0.1" straight from the manifest (GetVersion() pads the build number)
+    ' "4.0.2" straight from the manifest (GetVersion() pads the build number)
     m.version = info.GetValue("major_version") + "." + info.GetValue("minor_version") + "." + info.GetValue("build_version")
     if m.version = ".." then m.version = info.GetVersion()
     m.top.backgroundColor = "0x050A1FFF"
@@ -190,7 +190,7 @@ sub placeVideo(slot as String)
 end sub
 
 ' ---------- clock / ticks ----------
-sub onTick()
+sub onTickRun()
     now = cbNowSec()
     navClock(now)
     if m.mode = "guide" then guideTick(now)
@@ -231,7 +231,7 @@ sub toast(msg as String, ms = 2600 as Integer)
     m.toastT.control = "start"
 end sub
 
-sub toastHide()
+sub toastHideRun()
     if m.toastG <> invalid then m.toastG.visible = false
 end sub
 
@@ -280,6 +280,16 @@ end function
 
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return true
+    ' 4.0.2: a runtime error inside any screen's key handling shows a toast and recovers instead of halting
+    try
+        return onKeyRun(key)
+    catch e
+        cbCrash(e, "key " + key)
+    end try
+    return true
+end function
+
+function onKeyRun(key as String) as Boolean
     k = mapKey(key)
     if Left(key, 4) = "Lit_"
         ch = Mid(key, 5)

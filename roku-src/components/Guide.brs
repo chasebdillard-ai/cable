@@ -561,7 +561,7 @@ sub guidePreviewArm()
     m.gPrevT.control = "start"
 end sub
 
-sub guidePreviewFire()
+sub guidePreviewFireRun()
     if m.mode <> "guide" or m.gList = invalid or m.gList.count() = 0 or m.modals.count() > 0 then return
     c = m.gList[m.gRow]
     if c.lock and not perksOn() then return
@@ -584,7 +584,7 @@ sub vwInit()
 end sub
 
 ' tell the task which channel this Roku is watching ("" when not on live TV)
-sub vwSync()
+sub vwSyncRun()
     c = ""
     if m.vmode = "live" and m.playCh <> invalid then c = m.playCh.id
     if m.vwT <> invalid and m.vwT.ch <> c then m.vwT.ch = c
@@ -600,7 +600,7 @@ function vwText(id as String) as String
     return Chr(9679) + " " + s
 end function
 
-sub vwOnCounts()
+sub vwOnCountsRun()
     m.vwOk = m.vwT.ok
     n = m.vwT.counts
     if n <> invalid then m.vwN = n

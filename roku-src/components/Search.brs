@@ -324,7 +324,7 @@ sub searchArm()
     m.sDeb.control = "start"
 end sub
 
-sub searchRun()
+sub searchRunRun()
     searchLocal()
     q = cbNorm(m.sQ)
     if q <> "" and m.searchTask <> invalid then m.searchTask.query = q
@@ -446,7 +446,7 @@ sub searchOxReady()
     if m.mode = "search" then searchRender()
 end sub
 
-sub onSearchResults()
+sub onSearchResultsRun()
     r = m.searchTask.results
     if r = invalid then return
     m.sProg = r
@@ -480,7 +480,7 @@ sub searchVoice()
     m.sDlg = d
 end sub
 
-sub onSearchVoice()
+sub onSearchVoiceRun()
     d = m.sDlg
     if d = invalid then return
     if d.buttonSelected = 0

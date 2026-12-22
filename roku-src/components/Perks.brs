@@ -20,7 +20,7 @@ sub perksInit()
     fetchJson(m.perksUrl, "perks", "onPerksCfg")
 end sub
 
-sub onPerksCfg(ev as Object)
+sub onPerksCfgRun(ev as Object)
     t = takeTask(ev)
     if t.error <> "" or t.obj = invalid
         m.adPending = ""

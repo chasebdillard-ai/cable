@@ -34,7 +34,7 @@ sub endPair()
     if m.remote <> invalid then m.remote.code = ""
 end sub
 
-sub onRemotePaired()
+sub onRemotePairedRun()
     md = modalTop()
     if md <> invalid and md.action = "pair"
         md.msg = "Paired with " + m.remote.paired + "." + Chr(10) + Chr(10) + "Your phone is now a remote for Cable on this Roku."

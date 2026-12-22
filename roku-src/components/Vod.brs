@@ -159,7 +159,7 @@ sub vodOsd(show as Boolean)
     if not m.vodPaused then m.vodT.control = "start"
 end sub
 
-sub vodOsdHide()
+sub vodOsdHideRun()
     if m.vodPaused then return
     if m.vodG <> invalid then m.vodG.visible = false
 end sub

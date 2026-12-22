@@ -479,7 +479,7 @@ sub sleepDraw()
     mkBtn(g, "Keep watching", 600, 590, 64, true, true)
 end sub
 
-sub sleepCount()
+sub sleepCountRun()
     m.sleepLeft = m.sleepLeft - 1
     if m.sleepLeft <= 0
         m.sleepT.control = "stop"
@@ -711,7 +711,7 @@ function geeksLines() as Object
     return l
 end function
 
-sub geeksDraw()
+sub geeksDrawRun()
     if m.geeksG = invalid or not m.geeksOn then return
     g = m.geeksG
     clearKids(g)
@@ -968,7 +968,7 @@ sub syncStart(code as String)
     m.syncT.control = "run"
 end sub
 
-sub onSyncDone()
+sub onSyncDoneRun()
     t = m.syncT
     if t = invalid then return
     if t.error <> ""

@@ -18,11 +18,11 @@ sub dataInit()
     fetchJson(m.base + "od3/home.json", "home3", "onHome3")
 end sub
 
-sub loadGuide()
+sub loadGuideRun()
     fetchJson(m.base + "guide.json", "guide", "onGuideLoaded")
 end sub
 
-sub onGuideLoaded(ev as Object)
+sub onGuideLoadedRun(ev as Object)
     t = takeTask(ev)
     if t.error <> "" or t.obj = invalid or type(t.obj.ch) <> "roArray"
         m.guideErr = t.error
@@ -189,7 +189,7 @@ sub chPump()
     end while
 end sub
 
-sub onChLoaded(ev as Object)
+sub onChLoadedRun(ev as Object)
     t = takeTask(ev)
     id = Mid(t.tag, 4)
     m.chInflight.Delete(id)
@@ -293,7 +293,7 @@ sub itemNeed(ci as Integer, cb as String)
     end if
 end sub
 
-sub onItemChunk(ev as Object)
+sub onItemChunkRun(ev as Object)
     t = takeTask(ev)
     key = Mid(t.tag, 4)
     if t.error = "" and t.arr <> invalid
@@ -354,7 +354,7 @@ sub metaNeed(cb as String)
     if m.metaWait.count() = 1 then fetchJson(m.base + "od3/meta.json", "meta", "onMeta")
 end sub
 
-sub onMeta(ev as Object)
+sub onMetaRun(ev as Object)
     t = takeTask(ev)
     if t.error = "" and t.obj <> invalid then m.meta = t.obj
     w = m.metaWait
@@ -420,7 +420,7 @@ sub menuNeed(key as String, cb as String)
     end if
 end sub
 
-sub onMenu(ev as Object)
+sub onMenuRun(ev as Object)
     t = takeTask(ev)
     key = Mid(t.tag, 4)
     w = m.menuWait[key]
@@ -450,7 +450,7 @@ sub menuFail(cb as String, key as String, er as String)
     if cb = "odMenuReady" then odMenuFail(key, er)
 end sub
 
-sub onHome3(ev as Object)
+sub onHome3Run(ev as Object)
     t = takeTask(ev)
     if t.error = "" and t.obj <> invalid then m.home3 = t.obj
     if m.mode = "home" then homeRowsRefresh()

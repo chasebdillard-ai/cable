@@ -1,4 +1,4 @@
-# Cable for Roku 4.0.1 (source)
+# Cable for Roku 4.0.2 (source)
 
 4.0 (2026-12-22) ports the web redesign: bouncing logo intro (Intro.brs), Porcelain look (theme "modern": tools/make_porcelain.py,
 Inter + Sora), per-profile accent / greeting / history rows (Home.brs, Store.brs histAdd), favorites first in the guide,
