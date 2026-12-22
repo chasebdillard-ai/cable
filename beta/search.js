@@ -194,7 +194,11 @@
       return '<button type="button" class="f bxs-ep" data-bxs="vi:' + x[0] + '"><b>' + esc(t[1]) + "</b><small>" + esc(sh + " \u00b7 " + BX.dur(t[2])) + "</small></button>";
     }).join(""), "bxs-list");
     h += section("Genres & networks", r.g.map(function (e) { return '<button type="button" class="chip f" data-bxs="g:' + e.id + '">' + esc(e.name) + "</button>"; }).concat(r.net.map(function (e) { return '<button type="button" class="chip f" data-bxs="net:' + e.id + '">' + esc(e.name) + "</button>"; })).join(""), "bxs-chips");
-    box.innerHTML = h || '<p class="bxs-hint">No matches for \u201c' + esc(raw) + '\u201d. Try fewer letters or a different spelling.</p>';
+    var html = h || '<p class="bxs-hint">No matches for \u201c' + esc(raw) + '\u201d. Try fewer letters or a different spelling.</p>';
+    // 2026-12-22 speed: a keystroke that leaves the results unchanged ("lindsay l" -> "lindsay lo") keeps the cards
+    // already on screen instead of rebuilding them (and their posters) from scratch
+    if (box.__h === html && box.firstChild && box.firstChild === box.__hn) return;
+    box.innerHTML = html; box.__h = html; box.__hn = box.firstChild;
   }
   function run(force) {
     var box = $("#srres.bxs"); if (!box) return;

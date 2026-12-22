@@ -102,9 +102,16 @@
   };
   BX.personItems = function (p) {
     var d = BX.d;
-    var ss = d.series.filter(function (s) { return (s.c || []).indexOf(p) >= 0 && BX.okSeries(s); });
+    // 2026-12-22 speed: person -> titles lookup built once per index (Search lists up to 18 people per keystroke)
+    if (!d.pS) {
+      var pS = {}, pM = {};
+      d.series.forEach(function (s) { var c = s.c || [], u = {}; for (var j = 0; j < c.length; j++) if (!u[c[j]]) { u[c[j]] = 1; (pS[c[j]] = pS[c[j]] || []).push(s); } });
+      d.movies.forEach(function (m) { var c = m[2] || [], u = {}; for (var j = 0; j < c.length; j++) if (!u[c[j]]) { u[c[j]] = 1; (pM[c[j]] = pM[c[j]] || []).push(m); } });
+      d.pS = pS; d.pM = pM;
+    }
+    var ss = (d.pS[p] || []).filter(function (s) { return BX.okSeries(s); });
     var seen = {};   // the same movie from two libraries shows once
-    var ms = d.movies.filter(function (m) { if ((m[2] || []).indexOf(p) < 0 || !BX.okVid(m[0])) return false; var t = BX.item(m[0]), k = String(t[1]).toLowerCase() + "|" + (t[8] || ""); if (seen[k]) return false; seen[k] = 1; return true; }).map(function (m) { return m[0]; });
+    var ms = (d.pM[p] || []).filter(function (m) { if (!BX.okVid(m[0])) return false; var t = BX.item(m[0]), k = String(t[1]).toLowerCase() + "|" + (t[8] || ""); if (seen[k]) return false; seen[k] = 1; return true; }).map(function (m) { return m[0]; });
     return { s: ss, m: ms };
   };
   // network / channel a series came from; blank when the source is just the show itself ("Friends" on Friends)

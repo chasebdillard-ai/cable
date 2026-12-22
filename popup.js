@@ -64,9 +64,15 @@
 
   var LOAD = Date.now() / 1000, cfg = null, el = null, img = null, cur = 0, closed = {}, on = false;
   function now() { return (W.__cableNow ? W.__cableNow() : Date.now()) / 1000; }
+  // 2026-12-22 speed: the page's live file is versioned (?v=<hash>) and app.js already downloaded it at start, so read it
+  // from the browser cache instead of downloading the 1 MB file a second time; the same versioned file never changes,
+  // so it is read once per page (the 30-minute re-check only matters for the unversioned live.json fallback)
+  var gotV = "";
   function load() {
     var m = D.querySelector('meta[name="cable-live"]'), u = (m && m.content) || "live.json?" + Math.floor(Date.now() / 36e5);
-    fetch(u).then(function (r) { return r.json(); }).then(function (j) { setCfg(j && j.popup); }).catch(function () {});
+    var ver = /[?&]v=[0-9a-f]{6,}$/.test(u);
+    if (ver && gotV === u) return;
+    fetch(u, ver ? { cache: "force-cache" } : undefined).then(function (r) { return r.json(); }).then(function (j) { if (ver) gotV = u; setCfg(j && j.popup); }).catch(function () {});
   }
   function setCfg(p) {
     cfg = p && p.img && p.link && !p.off ? p : null;
