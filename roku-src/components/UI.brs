@@ -75,16 +75,34 @@ function isPorc() as Boolean
     return m.T <> invalid and m.T.id = "modern" and not cbTrue(m.T.gen)
 end function
 
+' 4.0.3 Marble: text / faint fills / input boxes drawn straight on the page are white on the dark themes and
+' charcoal on the white-marble default (beta.css --tx #1b1d21, hairline fills rgba(28,30,34,a))
+function onPg() as String
+    if isPorc() then return "0x1B1D21FF"
+    return "0xFFFFFFFF"
+end function
+
+function pgFill(a as Double) as String
+    if isPorc() then return cbAlpha("0x1C1E22FF", a)
+    return cbAlpha("0xFFFFFFFF", a)
+end function
+
+function inBox() as String
+    if isPorc() then return "0xECECE8FF"
+    return "0x121C48FF"
+end function
+
 ' the profile's accent (Porcelain); too-dark profile colors fall back to the Porcelain blue
 function pfAccent() as String
-    if m.pf = invalid then return "0x6EA8FFFF"
+    if m.pf = invalid then return "0x2C56D0FF"
     if m.accCache <> invalid and m.accCache.id = m.pf.act then return m.accCache.c
-    c = "0x6EA8FFFF"
+    c = "0x2C56D0FF"
     p = pfCur()
     h = cbStr(p.col)
     if Len(h) = 7 and Left(h, 1) = "#"
         lum = Val(Mid(h, 2, 2), 16) * 0.3 + Val(Mid(h, 4, 2), 16) * 0.59 + Val(Mid(h, 6, 2), 16) * 0.11
-        if lum > 70 then c = cbCol(h)
+        ' marble page is white: keep the profile color only when it reads on white
+        if lum > 50 and lum < 185 then c = cbCol(h)
     end if
     m.accCache = {id: m.pf.act, c: c}
     return c
@@ -258,14 +276,13 @@ end sub
 
 ' the brand logo for the current theme (Settings > Logo can override it)
 function logoUri() as String
-    ' 2026-12-21: Christmas logo through Christmas night 11:59 PM ET (until 2026-12-26 00:00 ET = 1798261200 UTC seconds)
-    dt = CreateObject("roDateTime")
-    if dt.AsSeconds() < 1798261200 then return "pkg:/images/logo/cable-logo-xmas.png"
+    ' 2026-12-22 (4.0.3): Christmas logo removed, like the web; the marble default uses the marble Cable logo
     lg = "auto"
     if m.devset <> invalid and m.devset.logo <> invalid then lg = m.devset.logo
     if lg = "auto" then lg = m.T.logo
     if lg = "rust" then return "pkg:/images/logo/cable-logo-rust.png"
     if lg = "original" then return "pkg:/images/logo/cable-logo-modern.png"
+    if isPorc() then return "pkg:/images/logo/cable-logo-marble.png"
     return "pkg:/images/logo/cable-logo.png"
 end function
 
@@ -351,7 +368,7 @@ end function
 ' progress bar like the web's .hh-bar / .bn-bar (track + gradient fill drawn as the theme accent)
 function mkBar(parent as Object, x as Double, y as Double, w as Double, h as Double, pct as Double) as Object
     g = mkGroup(parent, x, y)
-    mkShape(g, "r6", 0, 0, w, h, cbAlpha("0xFFFFFFFF", 0.14))
+    mkShape(g, "r6", 0, 0, w, h, pgFill(0.14))
     f = mkShape(g, "r6", 0, 0, cbClamp(w * pct, h, w), h, tc("now"))
     f.id = "fill"
     g.addFields({bw: w, bh: h})

@@ -429,7 +429,7 @@ sub oxCard(g as Object, it as Object, x as Double, y as Double, foc as Boolean)
         mkShape(g, "r6", x + 14, y + H - 20, cbClamp((W - 28) * it.pos / cbClamp(it.dur, 1, 1e9), 6, W - 28), 6, tc("now"))
     end if
     col = tc("ct")
-    if foc then col = "0xFFFFFFFF"
+    if foc then col = onPg()
     mkLbl(g, t, x + 2, y + H + 12, W - 4, 28, "b", 600, 20, col)
     mkLbl(g, s, x + 2, y + H + 42, W - 4, 24, "b", 400, 16, tc("cs"))
 end sub
@@ -842,7 +842,7 @@ sub oxHeroDraw(g as Object)
         mkPoster(g, art, 1520, 292, 256, 380, "scaleToZoom")
     end if
     mkLbl(g, kick, 150, 330, 1300, 26, "b", 700, 18, tc("accent"))
-    mkLbl(g, t, 150, 362, 1320, 80, "h", 800, 60, "0xFFFFFFFF")
+    mkLbl(g, t, 150, 362, 1320, 80, "h", 800, 60, onPg())
     mkLbl(g, meta, 150, 446, 1300, 30, "b", 600, 21, tc("txt2"))
     if desc <> "" then mkPara(g, desc, 150, 486, 1150, 100, "b", 400, 21, tc("txt2"), 3)
     bl = oxHeroBtns()
@@ -867,10 +867,10 @@ sub oxHeroDraw(g as Object)
     dx = 1810 - p.hero.count() * 18 - 22
     for i = 0 to p.hero.count() - 1
         if i = p.hi
-            mkShape(g, "r6", dx, 664, 28, 8, "0xFFFFFFFF")
+            mkShape(g, "r6", dx, 664, 28, 8, onPg())
             dx = dx + 36
         else
-            mkShape(g, "r6", dx, 664, 8, 8, "0xFFFFFF50")
+            mkShape(g, "r6", dx, 664, 8, 8, pgFill(0.25))
             dx = dx + 16
         end if
     end for
@@ -1159,7 +1159,7 @@ sub oxShowDraw()
     if m.oxSD <> invalid then sd = m.oxSD[p.k.toStr()]
     if sd = invalid
         oxSeriesNeed(p.k, "oxShowReady")
-        mkLbl(g, r[0], 96, 200, 1600, 80, "h", 800, 60, "0xFFFFFFFF")
+        mkLbl(g, r[0], 96, 200, 1600, 80, "h", 800, 60, onPg())
         mkLbl(g, "Loading episodes" + Chr(8230), 96, 300, 1000, 36, "b", 600, 24, tc("mut"))
         return
     end if
@@ -1181,7 +1181,7 @@ sub oxShowDraw()
             bk.opacity = 0.14
             mkPoster(g, art, 130, 222, 270, 405, "scaleToZoom")
         end if
-        mkLbl(g, r[0], 440, 222, 1340, 76, "h", 800, 56, "0xFFFFFFFF")
+        mkLbl(g, r[0], 440, 222, 1340, 76, "h", 800, 56, onPg())
         mkLbl(g, dotJoin(a), 440, 302, 1340, 30, "b", 600, 21, tc("txt2"))
         if sd.d <> "" then mkPara(g, sd.d, 440, 344, 1300, 96, "b", 400, 21, tc("txt2"), 3)
         bl = oxShowBtns(sd)
@@ -1211,7 +1211,7 @@ sub oxShowDraw()
         end if
         y = 690
     else
-        mkLbl(g, r[0], 340, 129, 1100, 44, "h", 800, 35, "0xFFFFFFFF")
+        mkLbl(g, r[0], 340, 129, 1100, 44, "h", 800, 35, onPg())
         y = 196
     end if
     ' season chips
@@ -1398,7 +1398,7 @@ sub oxMovieDraw()
     if r[7] > 0 then a.push(cbD(r[7]))
     if r[4] >= 0 then a.push(m.ox.net[r[4]])
     mkLbl(g, "MOVIE", 440, 226, 400, 26, "b", 700, 18, tc("accent"))
-    mkPara(g, r[1], 440, 256, 1340, 150, "h", 800, 56, "0xFFFFFFFF", 2)
+    mkPara(g, r[1], 440, 256, 1340, 150, "h", 800, 56, onPg(), 2)
     mkLbl(g, dotJoin(a), 440, 410, 1340, 30, "b", 600, 21, tc("txt2"))
     ci = Int(r[0])
     rp = oxResumePos(ci)
@@ -1602,7 +1602,7 @@ sub oxListDraw()
     if p.kind = "dec" then kick = "DECADE"
     if p.kind = "person" then kick = "ACTOR"
     mkLbl(g, kick, 96, 196, 600, 24, "b", 700, 17, tc("accent"))
-    mkLbl(g, t, 96, 220, 1500, 70, "h", 800, 52, "0xFFFFFFFF")
+    mkLbl(g, t, 96, 220, 1500, 70, "h", 800, 52, onPg())
     if items = invalid
         mkLbl(g, "Loading" + Chr(8230), 96, 310, 800, 34, "b", 600, 22, tc("mut"))
         return

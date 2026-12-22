@@ -44,11 +44,11 @@ sub searchRender()
     clearKids(g)
     resMode = (m.sZone = "res")
     mkLbl(g, "Search", 96, 140, 1000, 54, "h", 800, 46, tc("txt"))
-    mkShape(g, "r15", 96, 216, 1256, 74, "0x121C48FF")
+    mkShape(g, "r15", 96, 216, 1256, 74, inBox())
     if m.sQ = ""
         mkLbl(g, "Channel number, channel, show, movie or actor", 124, 216, 1200, 74, "b", 600, 25, cbAlpha(tc("txt2"), 0.7), "left", "center")
     else
-        mkLbl(g, m.sQ + "_", 124, 216, 1200, 74, "b", 600, 25, "0xFFFFFFFF", "left", "center")
+        mkLbl(g, m.sQ + "_", 124, 216, 1200, 74, "b", 600, 25, onPg(), "left", "center")
     end if
     foc = (m.sZone = "mic" and not m.navF)
     if foc then mkSurf(g, "btnF", 1365, 222, 84, 62) else mkSurf(g, "btn", 1365, 222, 84, 62)
@@ -71,8 +71,8 @@ sub searchRender()
                 mkSurf(g, "focus", x - 3, y - 1, 150, 53)
                 mkLbl(g, rows[r][c], x, y, 144, 51, "b", 700, 20, tc("focus"), "center", "center")
             else
-                mkShape(g, "r12", x, y, 144, 51, cbAlpha("0xFFFFFFFF", 0.08))
-                mkLbl(g, rows[r][c], x, y, 144, 51, "b", 700, 20, "0xFFFFFFFF", "center", "center")
+                mkShape(g, "r12", x, y, 144, 51, pgFill(0.07))
+                mkLbl(g, rows[r][c], x, y, 144, 51, "b", 700, 20, onPg(), "center", "center")
             end if
         end for
     end for

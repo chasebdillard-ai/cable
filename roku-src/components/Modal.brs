@@ -260,7 +260,7 @@ sub kbdDraw(md as Object)
     f = modalFrame(md, w, h, md.title, "")
     if md.msg <> "" then mkPara(md.body, md.msg, f.x + 40, f.y + 86, w - 80, 0, "b", 400, 20, tc("txt2"), 2)
     iy = f.y + 150
-    mkShape(md.body, "r15", f.x + 40, iy, w - 80, 74, "0x121C48FF")
+    mkShape(md.body, "r15", f.x + 40, iy, w - 80, 74, inBox())
     shown = md.val
     if md.secret
         shown = ""
@@ -268,7 +268,7 @@ sub kbdDraw(md as Object)
             shown = shown + Chr(8226)
         end for
     end if
-    mkLbl(md.body, shown + "_", f.x + 64, iy, w - 128, 74, "b", 600, 25, "0xFFFFFFFF", "left", "center")
+    mkLbl(md.body, shown + "_", f.x + 64, iy, w - 128, 74, "b", 600, 25, onPg(), "left", "center")
     ky = iy + 96
     for r = 0 to rows.count() - 1
         row = rows[r]
@@ -281,9 +281,9 @@ sub kbdDraw(md as Object)
             if foc
                 mkSurf(md.body, "focus", kx, ky, kw, 51)
             else
-                mkShape(md.body, "r12", kx, ky, kw, 51, cbAlpha("0xFFFFFFFF", 0.08))
+                mkShape(md.body, "r12", kx, ky, kw, 51, pgFill(0.07))
             end if
-            col = "0xFFFFFFFF"
+            col = onPg()
             if foc then col = tc("focus")
             mkLbl(md.body, lab, kx, ky, kw, 51, "b", 700, 20, col, "center", "center")
             kx = kx + kw + 10
@@ -353,10 +353,10 @@ sub pinDraw(md as Object)
     f = modalFrame(md, w, h, md.title, md.msg)
     x0 = f.x + (w - 4 * 96 - 3 * 20) / 2
     for i = 0 to 3
-        mkShape(md.body, "r15", x0 + i * 116, f.cy + 10, 96, 96, "0x121C48FF")
+        mkShape(md.body, "r15", x0 + i * 116, f.cy + 10, 96, 96, inBox())
         t = ""
         if i < Len(md.val) then t = Chr(9679)
-        mkLbl(md.body, t, x0 + i * 116, f.cy + 10, 96, 96, "s", 700, 40, "0xFFFFFFFF", "center", "center")
+        mkLbl(md.body, t, x0 + i * 116, f.cy + 10, 96, 96, "s", 700, 40, onPg(), "center", "center")
     end for
     keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "DEL", "0", "OK"]
     kx0 = f.x + (w - 3 * 150 - 2 * 12) / 2
@@ -369,8 +369,8 @@ sub pinDraw(md as Object)
             mkSurf(md.body, "focus", x, y, 150, 52)
             mkLbl(md.body, keys[i], x, y, 150, 52, "b", 700, 22, tc("focus"), "center", "center")
         else
-            mkShape(md.body, "r12", x, y, 150, 52, cbAlpha("0xFFFFFFFF", 0.08))
-            mkLbl(md.body, keys[i], x, y, 150, 52, "b", 700, 22, "0xFFFFFFFF", "center", "center")
+            mkShape(md.body, "r12", x, y, 150, 52, pgFill(0.07))
+            mkLbl(md.body, keys[i], x, y, 150, 52, "b", 700, 22, onPg(), "center", "center")
         end if
     end for
 end sub

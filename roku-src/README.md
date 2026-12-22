@@ -1,4 +1,6 @@
-# Cable for Roku 4.0.2 (source)
+# Cable for Roku 4.0.3 (source)
+
+4.0.3 (2026-12-22): Marble default look like the web (white marble page, white cards, charcoal type, graphite focus with a cobalt ring), the marble Cable logo, new icons and splash (tools/make_marble.py); Christmas logo removed.
 
 4.0 (2026-12-22) ports the web redesign: bouncing logo intro (Intro.brs), Porcelain look (theme "modern": tools/make_porcelain.py,
 Inter + Sora), per-profile accent / greeting / history rows (Home.brs, Store.brs histAdd), favorites first in the guide,

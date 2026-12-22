@@ -127,7 +127,7 @@ sub guideHeadDraw()
     g = m.gHead
     clearKids(g)
     mkSurf(g, "head", 96, 493, 1728, 48)
-    mkLbl(g, cbDayLabel(m.gT0), 106, 493, 300, 48, "b", 600, 19, "0xFFFFFFFF", "left", "center")
+    mkLbl(g, cbDayLabel(m.gT0), 106, 493, 300, 48, "b", 600, 19, onPg(), "left", "center")
     if m.gT0 <> m.gT0now
         mkLbl(g, Chr(9664) + " Back for Now", 220, 493, 200, 48, "b", 600, 17, tc("accent"), "right", "center")
     end if
@@ -145,10 +145,10 @@ sub guideNowDraw()
     if isPorc()
         ' 4.0: porcelain time pill on the time bar + a white now line (web beta.css .g-now)
         m.gNow = mkGroup(m.gRowsG, 0, 0)
-        mkRect(m.gNow, x, 541, 2, 511, "0xFFFFFFE0")
+        mkRect(m.gNow, x, 541, 2, 511, "0x2C56D0C0")
         t = cbC(now)
         w = textW(t, "b", 700, 16) + 28
-        mkShape(m.gNow, "pill", x - w / 2, 498, w, 38, "0xF6F8FDFF")
+        mkShape(m.gNow, "pill", x - w / 2, 498, w, 38, "0x2C56D0FF")
         mkLbl(m.gNow, t, x - w / 2, 498, w, 38, "b", 700, 16, tc("ink"), "center", "center")
         return
     end if

@@ -112,10 +112,10 @@ sub homeHeroDraw()
     dx = 96
     for i = 0 to m.hHeroL.count() - 1
         if i = m.hHeroI
-            mkShape(g, "r6", dx, 627, 31, 10, "0xFFFFFFFF")
+            mkShape(g, "r6", dx, 627, 31, 10, onPg())
             dx = dx + 39
         else
-            mkShape(g, "r6", dx, 627, 10, 10, "0xFFFFFF40")
+            mkShape(g, "r6", dx, 627, 10, 10, pgFill(0.25))
             dx = dx + 18
         end if
     end for
@@ -620,7 +620,7 @@ sub homeGreetDraw(g as Object)
     p = pfCur()
     mkShape(g, "r15", 96, 124, 66, 66, cbCol(cbStr(p.col)))
     mkEmoji(g, "av" + Int(cbNum(p.av)).toStr(), 107, 135, 44)
-    mkLbl(g, homeGreet() + ", " + cbStr(p.name), 182, 120, 1200, 44, "h", 700, 34, "0xFFFFFFFF")
+    mkLbl(g, homeGreet() + ", " + cbStr(p.name), 182, 120, 1200, 44, "h", 700, 34, onPg())
     mkLbl(g, "Here" + Chr(8217) + "s what" + Chr(8217) + "s on for you", 182, 164, 1200, 28, "b", 500, 20, tc("txt2"))
 end sub
 

@@ -213,7 +213,7 @@ sub introDraw()
             p = m.pf.list[i]
             avatarTile(g, p, x, 529, foc, m.introManage)
             col = tc("txt2")
-            if foc then col = "0xFFFFFFFF"
+            if foc then col = onPg()
             mkLbl(g, p.name, x - 30, 705, 228, 31, "b", 700, 22, col, "center")
         else
             s = 150
@@ -223,7 +223,7 @@ sub introDraw()
                 o = 0
                 mkSurf(g, "focus", x, 529, 168, 168)
             end if
-            mkShape(g, "r22", x + o, 529 + o, s, s, cbAlpha("0xFFFFFFFF", 0.08))
+            mkShape(g, "r22", x + o, 529 + o, s, s, pgFill(0.08))
             mkLbl(g, "+", x, 529, 168, 168, "b", 400, 80, tc("txt2"), "center", "center")
             mkLbl(g, "Add profile", x - 30, 702, 228, 30, "b", 700, 22, tc("txt2"), "center")
         end if
