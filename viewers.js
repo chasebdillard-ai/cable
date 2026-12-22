@@ -95,6 +95,25 @@
     var c = C.CH[C.S.ch]; return c ? c.id : "";
   }
   function odTitle() { var C = W.CABLE, v = C && C.S && C.S.vod; if (!v || document.hidden) return ""; try { if (v.lr) return "Recording: " + (v.lr.name || v.lr.id || ""); if (v.i >= 0 && C.V) return String(C.V(v.i).t || "On Demand").slice(0, 80); } catch (e) {} return "On Demand"; }
+  /* 2026-12-22 (Chase): On Demand ratings. While an On Demand title plays (same rules as live: page visible, Cable started,
+     not asleep), the same 150 s heartbeat reports c:"od" with s = series (the title itself for a movie), t = episode/movie
+     title, se/ep = season/episode, y = movie|episode|dvr|other. After Dark titles (catalog links ending "#ad") are sent only
+     as "After Dark" (a:1), never by name. Going back to live TV / stopping returns to normal channel reporting. */
+  function odNow() {
+    var C = W.CABLE; if (!C || !C.S || !C.S.started || document.hidden || C.S.asleep || W.__cxTS) return null;
+    var v = C.S.vod; if (!v) return null;
+    try {
+      if (v.lr) { var lr = v.lr, lt = String(lr.t || lr.name || "Recording"); return { s: lt.slice(0, 120), t: lt.slice(0, 160), se: 0, ep: 0, y: "dvr", a: 0, k: "lr:" + (lr.id || lt) }; }
+      if (!(v.i >= 0) || !C.V) return null;
+      var r = C.V(v.i) || {}, id = String(r.id || v.id || "");
+      if (/#ad$/.test(id) || /#ad$/.test(String(v.id || ""))) return { s: "After Dark", t: "After Dark", se: 0, ep: 0, y: "other", a: 1, k: "ad:" + v.i };
+      var sh = r.sh >= 0 && C.shows ? C.shows()[r.sh] : null, sn = sh && sh.n ? String(sh.n) : "", tt = String(r.t || "");
+      var mv = r.ty === "M";
+      return { s: (mv || !sn ? tt || sn || "On Demand" : sn).slice(0, 120), t: (tt || sn || "On Demand").slice(0, 160), se: mv ? 0 : +r.s || 0, ep: mv ? 0 : +r.e || 0,
+        y: mv ? "movie" : sn ? "episode" : "other", a: 0, k: "i:" + v.i };
+    } catch (e) { return null; }
+  }
+  function odKey() { if (want()) return ""; var o = odNow(); return o ? o.k : ""; }
   function prog(cid) { try { var r = W.__cableProgAt && W.__cableProgAt(cid, (W.__cableNow ? W.__cableNow() : Date.now()) / 1e3); return r && r.t ? String(r.t).slice(0, 90) : ""; } catch (e) { return ""; } }
 
   /* ---------- telemetry state ---------- */
@@ -204,17 +223,21 @@
   function mode() { var t = document.getElementById("tv"); return t ? t.getAttribute("data-mode") || "" : ""; }
   function needFull() { var md = mode(); return md === "guide" || md === "home" || !md || Date.now() - lastFull > 120000; }
   function hb(leave) {
-    var now = Date.now(), c = leave ? "" : want(), full = leave ? false : needFull();
+    var now = Date.now(), c = leave ? "" : want(), full = leave ? false : needFull(), od = leave || c ? null : odNow();
     if (!leave && (inflight || now < cNext)) return;
     lastHb = now; if (!leave) inflight = true;
-    var body = JSON.stringify({ d: SCR, c: c, f: full, p: c ? prog(c) : "" });
-    if (leave) { prevReg = reg; reg = ""; moveSrv = 0; }
+    var bo = { d: SCR, c: c, f: full, p: c ? prog(c) : "" };
+    if (c) { try { var ch = W.CABLE.CH[W.CABLE.S.ch]; if (ch && ch.id === c) { bo.cn = String(ch.name || "").slice(0, 60); bo.cnum = String(ch.n || ""); } } catch (e) {} }
+    if (od) { bo.c = "od"; bo.s = od.s; bo.t = od.t; bo.y = od.y; if (od.se) bo.se = od.se; if (od.ep) bo.ep = od.ep; if (od.a) bo.a = 1; }
+    var body = JSON.stringify(bo), odk = od ? od.k : "";
+    if (leave) { prevReg = reg; reg = ""; moveSrv = 0; odReg = ""; }
     try { var pr = fetch(RPC, { method: "POST", keepalive: !!leave, cache: "no-store", headers: { "Content-Type": "text/plain" }, body: body }); } catch (e) { inflight = false; return; }
     if (leave) { pr.catch(function () {}); return; }
     pr.then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
       inflight = false; if (!j || typeof j.n !== "object" || !j.n) throw 0;
       var t = Date.now(); cFail = 0; cNext = 0; okAt = t; LIVE = true;
       if (c !== reg) { prevReg = t - lastOk < 320000 ? reg : ""; reg = c; moveSrv = +j.now || 0; }
+      odReg = odk;
       lastOk = t;
       if (full) { raw = j.n; lastFull = t; } else for (var k in j.n) raw[k] = j.n[k];
       AT = +j.at || 0; N = adjust();
@@ -222,7 +245,7 @@
       try { paint(); } catch (e) {}
     }).catch(function () { inflight = false; cFail++; cNext = Date.now() + Math.min(300000, 10000 * Math.pow(2, cFail - 1)); });
   }
-  var lastOk = 0, lastMode = "";
+  var lastOk = 0, lastMode = "", odReg = "";
   function count(cid) { // exact count for one channel, this screen included at once on a channel change
     var v = N[cid] || 0, w = want();
     if (w !== reg) { if (cid === w) v++; if (cid === reg && v > 0) v--; }
@@ -234,7 +257,7 @@
     if (LIVE && now - okAt > 420000) { LIVE = false; try { paint(); } catch (e) {} } // stale: hide rather than mislead
     var md = mode(), opened = md !== lastMode && (md === "guide" || md === "home"); lastMode = md;
     if (opened && now - lastFull > 10000) lastHb = 0; // guide / Home just opened: fresh numbers now (cached ones show meanwhile)
-    if (now - lastHb >= HBMS || want() !== reg && now - lastHb > 1500) hb();
+    if (now - lastHb >= HBMS || (want() !== reg || odKey() !== odReg) && now - lastHb > 1500) hb();
   }
 
   function start() {}
@@ -269,10 +292,11 @@
     if (!W.CABLE || !W.CABLE.S || !W.CABLE.S.started) return;
     start(); try { tick(); } catch (e) {} push(); }, 1000);
   document.addEventListener("visibilitychange", function () { try { tick(); } catch (e) {} push();
-    if (document.hidden) { if (reg) hb(true); } else { lastHb = 0; vtick(); } });
-  W.addEventListener("pagehide", function () { if (sent) post("bye", { sid: id }); sent = ""; if (reg) hb(true); });
+    if (document.hidden) { if (reg || odReg) hb(true); } else { lastHb = 0; vtick(); } });
+  W.addEventListener("pagehide", function () { if (sent) post("bye", { sid: id }); sent = ""; if (reg || odReg) hb(true); });
   hb(); // counts at once, before the guide first opens
   W.__cvDevice = device; // tests
+  W.__cvOd = odNow; // tests: what an On Demand heartbeat would report right now
   // Cable Geeks "Report problem": a viewer-sent error on the current channel (shows in the dashboard's error feed / Health tab)
   W.__cvReport = function (det, ty) {
     var C = W.CABLE, c = C && C.CH && C.S && C.CH[C.S.ch];
