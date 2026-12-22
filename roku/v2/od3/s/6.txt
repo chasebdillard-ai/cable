@@ -1,29 +1,3 @@
-nickelodeon guts s2 e22 nikki bianca tj	73331
-are you afraid of the dark s3 e9	73332
-the wild thornberrys s2 e15 show me the bunny	73333
-legends of the hidden temple s2 e6	73334
-spongebob squarepants	73335
-double dare the east west connection vs 2 wonders of the world	73336
-the angry beavers s2 e21 dumbwaiters	73337
-the adventures of jimmy neutron	73338
-doug s4 e14 dougs treasure hunt and dougs brainy buddy	73339
-spongebob squarepants	73340
-the fairly oddparents s5 e9 the masked magician the big bash	73341
-rugrats s3 e26 passover	73342
-spongebob squarepants	73343
-nickelodeon guts s2 e23 kristin adrienne amanda	73344
-spongebob squarepants	73345
-catscratch episode 17b magic staff	73346
-legends of the hidden temple s2 e7	73347
-my life as a teenage robot 15 victim of fashion	73348
-the amanda show s2 e3	73349
-the ren & stimpy show s3 e6 an abe divided dd2 0 reaper6038	73350
-victorious s2 e3 ice cream for ke ha	73351
-avatar the last airbender	73352
-invader zim s1 e11 bolognius maximus game slave 2	73353
-the adventures of jimmy neutron	73354
-spongebob squarepants	73355
-double dare the edge vs the hatters	73356
 the angry beavers s2 e22 sans a pelt	73357
 are you afraid of the dark s3 e10	73358
 the wild thornberrys s2 e16 reef grief	73359
@@ -2438,7 +2412,6 @@ family matters s6 e11 miracle on elm street	75767
 sister sister s2 e8 tattoo	75768
 the jeffersons s3 e4 the lie detector	75769
 106 & park nsync bet oct 2001	75770
-a different world s1 e3	75771
 living single 13	75772
 girlfriends s2 e7 trick or truth	75773
 the jeffersons s3 e5 georges diploma	75774
@@ -3998,3 +3971,30 @@ mythbusters spy car escape vector vengeance	77328
 wild discovery 1998 10 14 echo of the elephants	77329
 mythbusters spy car the revenge spinning ice bullet	77330
 wild discovery 1998 10 25 vanishing pools of the zambezi	77331
+mythbusters square wheels date night car	77332
+wild discovery 1998 10 27 on the trail of the shark	77333
+mythbusters steel cap amputation bottle rocket blast off	77334
+wild discovery 1998 11 01 americas deadliest snakes	77335
+mythbusters stinky car raccoon rocket	77336
+wild discovery 1998 11 05 ice age survivors	77337
+mythbusters straw through a palm tree primary perception	77338
+wild discovery 1998 11 08 last charge of the rhino	77339
+mythbusters tablecloth chaos brain drain	77340
+wild discovery 1998 11 09 amazing animal adapters	77341
+mythbusters teslas earthquake machine exploding lava lamp	77342
+wild discovery 1998 11 20 spirits of the forest	77343
+mythbusters titanic trombone goldfish	77344
+wild discovery 1998 12 15 the frozen kingdom broadcast	77345
+mythbusters toilet bomb flock formation	77346
+wild discovery 1998 12 15 the frozen kingdom	77347
+mythbusters tornado special	77348
+wild discovery 1999 02 06 animal weapons armed to the teeth	77349
+mythbusters torpedo tastic exploding wine	77350
+wild discovery 1999 02 13 animal weapons fatal encounters	77351
+mythbusters train suction concrete glider	77352
+wild discovery 1999 02 20 animal weapons chemical warfare	77353
+mythbusters turn turtle car gas room boom	77354
+wild discovery 1999 04 19 wild asia tropical forest	77355
+mythbusters unarmed and unharmed speed bus jump	77356
+wild discovery 1999 04 20 wild asia island magic	77357
+mythbusters vacuum toilet biscuit bazooka leaping lawyer	77358

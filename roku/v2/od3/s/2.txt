@@ -1,21 +1,3 @@
-workaholics s4 e13 friendship anniversary	57265
-workaholics s5 e1 dorm daze	57266
-workaholics s5 e2 bad business ideas	57267
-workaholics s5 e2 front yard wrestling	57268
-workaholics s5 e3 cocky boss	57269
-workaholics s5 e3 speedo racer	57270
-workaholics s5 e4 mushroom tea	57271
-workaholics s5 e4 menergy crisis	57272
-workaholics s5 e5 gayborhood	57273
-workaholics s5 e6 ditch day	57274
-workaholics s5 e7 gramps demamp is dead	57275
-workaholics s5 e8 blood drive	57276
-workaholics s5 e9 wedding thrashers	57277
-workaholics s5 e10 trivia pursuits	57278
-workaholics s5 e11 the slump	57279
-workaholics s5 e12 peyote it forward	57280
-workaholics s5 e13 tac in the day	57281
-workaholics s6 e1 wolves of rancho	57282
 workaholics s6 e2 meth head actor	57283
 workaholics s6 e3 save the cat	57284
 workaholics s6 e4 death of a salesdude	57285
@@ -397,9 +379,6 @@ beavis and butt head s3 e15 citizen butt head	57660
 beavis and butt head s3 e16 politically correct	57661
 beavis and butt head s3 e17 ball breakers	57662
 beavis and butt head s3 e18 meet god	57663
-beavis and butt head s4 e6 jump	57679
-beavis and butt head s4 e7 pumping iron	57680
-beavis and butt head s4 e8 lets clean it up	57681
 beavis and butt head s4 e9 1 900 beavis	57682
 beavis and butt head s4 e10 water safety	57683
 beavis and butt head s4 e11 blackout	57684
@@ -3536,9 +3515,6 @@ star trek voyager s2 e15 threshold	60820
 star trek voyager s2 e16 meld	60821
 star trek voyager s2 e17 dreadnought	60822
 star trek voyager s2 e18 death wish	60823
-star trek voyager s3 e4 the swarm	60835
-star trek voyager s3 e5 false profits	60836
-star trek voyager s3 e6 remember	60837
 star trek voyager s3 e7 sacred ground	60838
 star trek voyager s3 e8 futures end 1	60839
 star trek voyager s3 e9 futures end 2	60840
@@ -3998,3 +3974,27 @@ one on one s5 e21 i love la part 1 of 2	61293
 one on one s5 e22 i love la part 2 of 2	61294
 the burning zone s1 e1	61295
 the burning zone s1 e2 the silent tower	61296
+the burning zone s1 e3 night flight	61297
+the burning zone s1 e4 st michaels nightmare	61298
+the burning zone s1 e5 arms of fire	61299
+the burning zone s1 e6 lethal injection	61300
+the burning zone s1 e7 touch of the dead	61301
+the burning zone s1 e8 midnight of the carrier	61302
+the burning zone s1 e9 hall of the serpent	61303
+the burning zone s1 e10 blood covenant	61304
+the burning zone s1 e11 faces in the night	61305
+the burning zone s1 e12 critical mass	61306
+the burning zone s1 e13 death song	61307
+the burning zone s1 e14 last endless summer	61308
+the burning zone s1 e15 wild fire	61309
+the burning zone s1 e16 secret in the neighborhood	61310
+the burning zone s1 e17 elegy for a dream	61311
+the burning zone s1 e18 last five pounds	61312
+the burning zone s1 e19 on wings of angels	61313
+the twilight zone s1 e1	61314
+the twilight zone s1 e3	61315
+the twilight zone s1 e4	61316
+the twilight zone s1 e5	61317
+the twilight zone s1 e6	61318
+the twilight zone s1 e7	61319
+the twilight zone s1 e8	61320

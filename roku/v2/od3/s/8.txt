@@ -1,30 +1,3 @@
-x men the animated series ep66 beyond good and evil part 4 end and beginning	81332
-spider man 1967 3b the big brainwasher	81333
-x men the animated series ep67 the phalanx covenant part 1	81334
-spider man 1967 4a the vanishing doctor vespasian	81335
-x men the animated series ep68 the phalanx covenant part 2	81336
-spider man 1967 4b the scourge of the scarf	81337
-x men the animated series ep69 storm front part 1	81338
-spider man 1967 5a super swami	81339
-x men the animated series ep70 storm front part 2	81340
-spider man 1967 5b the birth of micro man	81341
-x men the animated series ep71 the fifth horseman	81342
-spider man 1967 6a knight must fall	81343
-x men the animated series ep72 jubilees fairytale theatre	81344
-spider man 1967 6b the devious dr dumpty	81345
-x men the animated series ep73 old soldiers	81346
-spider man 1967 7 up from nowhere	81347
-x men the animated series ep74 hidden agendas	81348
-spider man 1967 8 rollarama	81349
-x men the animated series ep75 descent	81350
-spider man 1967 9a rhino	81351
-x men the animated series ep76 graduation day	81352
-spider man 1967 9b the madness of mysterio	81353
-spider man 1967 s1 e1 a the power of dr octopus	81354
-spider man 1967 s1 e1 b sub zero for spidey	81355
-spider man 1967 s1 e2 a where crawls the lizard	81356
-spider man 1967 s1 e2 b electro the human lightning bolt	81357
-spider man 1967 s1 e3 the menace of mysterio	81358
 spider man 1967 s1 e4 a the sky is falling	81359
 spider man 1967 s1 e4 b captured by j jonah jameson	81360
 spider man 1967 s1 e5 a never step on a scorpion	81361
@@ -3998,3 +3971,30 @@ icons s2 e6 the legend of zelda	85329
 icons s2 e7 xbox	85330
 icons s2 e8 arcade	85331
 icons s2 e9 the history of e3	85332
+icons s2 e10 lucasarts	85333
+icons s2 e11 red storm	85334
+icons s2 e12 warren spector	85335
+icons s2 e13 pc gaming	85336
+icons s2 e14 the crash	85337
+icons s2 e15 games in the military	85338
+icons s2 e16 naughty dog	85339
+icons s2 e17 mario	85340
+icons s2 e18 onimusha	85341
+icons s2 e19 mega man	85342
+icons s2 e20 yuji naka	85343
+icons s2 e21 final fantasy	85344
+icons s2 e22 dungeons and dragons	85345
+icons s3 e1 music games	85346
+icons s3 e2 sega dreamcast	85347
+icons s3 e3 esrb	85348
+icons s3 e4 peter molyneux	85349
+icons s3 e5 tetris	85350
+icons s3 e6 electronic arts	85351
+icons s3 e7 game boy	85352
+icons s3 e8 donkey kong	85353
+icons s3 e9 nobuo uematsu	85354
+icons s3 e10 the doom franchise	85355
+icons s3 e11 dead or alive	85356
+icons s3 e12 snk	85357
+icons s3 e13 mortal kombat	85358
+icons s3 e14 prince of persia	85359

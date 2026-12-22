@@ -1,27 +1,3 @@
-shatners raw nerve leonard nimoy	65317
-biography steven spielberg	65318
-the bee gees a video music biography 1967 1978	65319
-biography the facts of life	65320
-the hollywood collection alan ladd the true quiet man	65321
-the hollywood collection anthony quinn an original	65322
-the hollywood collection audrey hepburn remembered	65323
-the hollywood collection barbara stanwyck straight down the line	65324
-the hollywood collection burt lancaster daring to reach	65325
-the hollywood collection cary grant the leading man	65326
-the hollywood collection charlton heston for all seasons	65327
-the hollywood collection clint eastwood the man from malpaso	65328
-the hollywood collection fred macmurray the guy next door	65329
-the hollywood collection gary cooper the face of a hero	65330
-the hollywood collection grace kelly the american princess	65331
-the hollywood collection ingrid bergman	65332
-the hollywood collection ingrid bergman remembered	65333
-the hollywood collection jack lemmon americas everyman	65334
-the hollywood collection joan crawford always the star	65335
-the hollywood collection mae west and the men who knew her	65336
-the hollywood collection michael caine breaking the mold	65337
-the hollywood collection robert mitchum the reluctant star	65338
-the hollywood collection roger moore a matter of class	65339
-the hollywood collection shirley maclaine kicking up her heels	65340
 the hollywood collection shirley temple americas little darling	65341
 the hollywood collection steve mcqueen man on the edge	65342
 the hollywood collection marilyn monroe beyond the legend	65343
@@ -575,7 +551,6 @@ cheers s1 e19 pick a con any con	65892
 cheers s1 e20 someone single someone blue	65893
 diffrent strokes s1 e1 movin in	65894
 diffrent strokes s1 e2 the social worker	65895
-diffrent strokes s1 e6 goodbye dolly	65899
 diffrent strokes s1 e7 the trial	65900
 diffrent strokes s1 e8 retrospective	65901
 diffrent strokes s1 e9 the fight	65902
@@ -3998,3 +3973,28 @@ american idol s1 e9 wildcard show	69326
 the mole s1 e8 3 questions 3 hotel rooms	69327
 nanny 911 s1 e6 the johnston family	69328
 murder in small town x e3	69329
+trading spaces home improv	69330
+the simple life s3 e3	69331
+overhaulin s1 e4	69332
+fear factor s2 e5	69333
+hells kitchen s2 e2 day two	69334
+dirty jobs discovery airing dec 25 2025 8 pm	69335
+supernanny s1 e12 family update special	69336
+the simple life s3 e4	69337
+the apprentice s1 e6 tit for tat	69338
+american idol s1 e10 top 10 finalists	69339
+fear factor s2 e6 playboy playmates edition	69340
+extreme makeover home edition s1 e6 harris sweet alice family	69341
+the mole s1 e9 finale winner declared and mole revealed	69342
+the simple life s3 e5	69343
+hells kitchen s2 e3 day three	69344
+supernanny s2 e1 the minyon family	69345
+nanny 911 s1 e7 the paul family	69346
+the simple life s3 e6	69347
+fear factor s2 e7	69348
+american idol s1 e11 top 10 results	69349
+trading spaces through the roof 2 hour special	69350
+hells kitchen s2 e4 day four	69351
+the simple life s3 e7	69352
+supernanny s2 e2 the webb family	69353
+the mole s2 e1 born leaders	69354

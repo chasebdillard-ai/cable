@@ -1,30 +1,3 @@
-mythbusters square wheels date night car	77332
-wild discovery 1998 10 27 on the trail of the shark	77333
-mythbusters steel cap amputation bottle rocket blast off	77334
-wild discovery 1998 11 01 americas deadliest snakes	77335
-mythbusters stinky car raccoon rocket	77336
-wild discovery 1998 11 05 ice age survivors	77337
-mythbusters straw through a palm tree primary perception	77338
-wild discovery 1998 11 08 last charge of the rhino	77339
-mythbusters tablecloth chaos brain drain	77340
-wild discovery 1998 11 09 amazing animal adapters	77341
-mythbusters teslas earthquake machine exploding lava lamp	77342
-wild discovery 1998 11 20 spirits of the forest	77343
-mythbusters titanic trombone goldfish	77344
-wild discovery 1998 12 15 the frozen kingdom broadcast	77345
-mythbusters toilet bomb flock formation	77346
-wild discovery 1998 12 15 the frozen kingdom	77347
-mythbusters tornado special	77348
-wild discovery 1999 02 06 animal weapons armed to the teeth	77349
-mythbusters torpedo tastic exploding wine	77350
-wild discovery 1999 02 13 animal weapons fatal encounters	77351
-mythbusters train suction concrete glider	77352
-wild discovery 1999 02 20 animal weapons chemical warfare	77353
-mythbusters turn turtle car gas room boom	77354
-wild discovery 1999 04 19 wild asia tropical forest	77355
-mythbusters unarmed and unharmed speed bus jump	77356
-wild discovery 1999 04 20 wild asia island magic	77357
-mythbusters vacuum toilet biscuit bazooka leaping lawyer	77358
 wild discovery 1999 06 05 wild and weird wild sex	77359
 mythbusters valkyrie boom slap some sense	77360
 wild discovery 1999 06 10 natural born winners	77361
@@ -3998,3 +3971,30 @@ spider man 1967 2b spiderman vs desperado	81328
 the marvel super heroes s5 e13 the invincible iron man beauty and the armor peril in space as a city watches	81329
 x men the animated series ep65 beyond good and evil part 3 the lazarus chamber	81330
 spider man 1967 3a sky harbor	81331
+x men the animated series ep66 beyond good and evil part 4 end and beginning	81332
+spider man 1967 3b the big brainwasher	81333
+x men the animated series ep67 the phalanx covenant part 1	81334
+spider man 1967 4a the vanishing doctor vespasian	81335
+x men the animated series ep68 the phalanx covenant part 2	81336
+spider man 1967 4b the scourge of the scarf	81337
+x men the animated series ep69 storm front part 1	81338
+spider man 1967 5a super swami	81339
+x men the animated series ep70 storm front part 2	81340
+spider man 1967 5b the birth of micro man	81341
+x men the animated series ep71 the fifth horseman	81342
+spider man 1967 6a knight must fall	81343
+x men the animated series ep72 jubilees fairytale theatre	81344
+spider man 1967 6b the devious dr dumpty	81345
+x men the animated series ep73 old soldiers	81346
+spider man 1967 7 up from nowhere	81347
+x men the animated series ep74 hidden agendas	81348
+spider man 1967 8 rollarama	81349
+x men the animated series ep75 descent	81350
+spider man 1967 9a rhino	81351
+x men the animated series ep76 graduation day	81352
+spider man 1967 9b the madness of mysterio	81353
+spider man 1967 s1 e1 a the power of dr octopus	81354
+spider man 1967 s1 e1 b sub zero for spidey	81355
+spider man 1967 s1 e2 a where crawls the lizard	81356
+spider man 1967 s1 e2 b electro the human lightning bolt	81357
+spider man 1967 s1 e3 the menace of mysterio	81358

@@ -3126,24 +3126,6 @@ the one with princess consuela s10 14 friends	56291
 the one where estelle dies s10 15 friends	56292
 the one with rachels going away party s10 16 friends	56293
 the last one s10 17 friends	56294
-the sisters the golden girls	56331
-the stan who came to dinner the golden girls	56332
-the actor the golden girls	56333
-before and after the golden girls	56334
-and then there was one the golden girls	56335
-bedtime story the golden girls	56336
-forgive me father the golden girls	56337
-long days journey into marinara the golden girls	56338
-whose face is this anyway the golden girls	56339
-dorothys prized pupil the golden girls	56340
-diamond in the rough the golden girls	56341
-son in law dearest the golden girls	56342
-to catch a neighbor the golden girls	56343
-a piece of cake the golden girls	56344
-empty nests the golden girls	56345
-old friends the golden girls	56346
-one for the money the golden girls	56347
-bringing up baby the golden girls	56348
 the housekeeper the golden girls	56349
 nothing to fear but fear itself the golden girls	56350
 letter to gorbachev the golden girls	56351
@@ -3998,3 +3980,21 @@ workaholics s4 e9 best buds	57261
 workaholics s4 e10 timechair	57262
 workaholics s4 e11 the one where the guys play basketball and do the friends title thing	57263
 workaholics s4 e12 deputydong	57264
+workaholics s4 e13 friendship anniversary	57265
+workaholics s5 e1 dorm daze	57266
+workaholics s5 e2 bad business ideas	57267
+workaholics s5 e2 front yard wrestling	57268
+workaholics s5 e3 cocky boss	57269
+workaholics s5 e3 speedo racer	57270
+workaholics s5 e4 mushroom tea	57271
+workaholics s5 e4 menergy crisis	57272
+workaholics s5 e5 gayborhood	57273
+workaholics s5 e6 ditch day	57274
+workaholics s5 e7 gramps demamp is dead	57275
+workaholics s5 e8 blood drive	57276
+workaholics s5 e9 wedding thrashers	57277
+workaholics s5 e10 trivia pursuits	57278
+workaholics s5 e11 the slump	57279
+workaholics s5 e12 peyote it forward	57280
+workaholics s5 e13 tac in the day	57281
+workaholics s6 e1 wolves of rancho	57282
