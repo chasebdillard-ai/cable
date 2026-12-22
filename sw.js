@@ -15,7 +15,7 @@ try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")
    - epg.json: stale-while-revalidate (instant guide + silent background refresh)
    - versioned files (?v=<hash>: app.js, app.css, live.json, catalog.json ...), logos, fonts, icons: cache first
    - everything else (YouTube, video streams, guide APIs, Supabase, relays): not touched */
-var V = "cable-plus-v59";
+var V = "cable-plus-v60";
 /* S: long-lived cache for logos, fonts, images and ?v=<hash> files. It is NOT wiped when V changes,
    so a lineup push no longer forces every TV to re-download 600+ logos and the 1.7 MB catalog.
    Old ?v= copies of the same file are pruned when a new one is stored. */
@@ -29,6 +29,11 @@ function liveOf(t) { var m = /name="cable-live" content="([^"]+)"/.exec(t || "")
 function assetsOf(t) {
   var out = [], seen = {}, re = /(?:src|href|content)="([\w.\/-]+\?v=[0-9a-f]{6,})"/g, m;
   while ((m = re.exec(t || ""))) { if (/^sw\.js/.test(m[1]) || seen[m[1]]) continue; seen[m[1]] = 1; out.push(location.origin + base() + m[1]); }
+  /* v60 (2026-12-22): also the redesign's own files, named inside index.html's window.__cbeta loader
+     (beta/intro.js, beta.css, beta.js, od.js, search.js and the On Demand / Search index search/odx.json),
+     so a returning viewer opens On Demand and Search without downloading them again after an update */
+  var rb = /"((?:beta\/[\w.-]+|search\/odx\.json)\?v=[0-9a-f]{6,})"/g;
+  while ((m = rb.exec(t || ""))) { if (seen[m[1]]) continue; seen[m[1]] = 1; out.push(location.origin + base() + m[1]); }
   return out;
 }
 /* fetch the given versioned files into the static cache (skips the ones already there), a few at a time */

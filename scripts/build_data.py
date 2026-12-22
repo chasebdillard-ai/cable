@@ -14,6 +14,11 @@ This script writes data/ (only the web app reads it):
                           the last chunk and TVs keep the rest cached.                         (startup)
   data/cat-od.json        the On Demand-only videos (index + entry). Fetched when On Demand,
                           Search, My DVR, Mine or an OD title is opened, or ~6 s after startup.  (lazy)
+  data/cat-od0.json       (2026-12-22, faster On Demand) a small part of cat-od.json: the On Demand-only
+                          videos the new On Demand main page needs before anything else (every movie in
+                          search/odx.json, and per series its first videos up to 3 playable ones + its last
+                          video). Same format as cat-od.json plus `bid`/`n`; the full cat-od.json still loads
+                          after it and is unchanged.                                       (On Demand open)
   data/live-core.json     live.json minus fields no web code reads, with only the ov specials
                           that start before `cut` (generation day + 30 days, ov is sorted by start
                           so this is a prefix). `lid` ties it to its live-later file.           (startup)
@@ -224,6 +229,48 @@ def verify(cat, live, epg, out, chunks):
     assert e2 == epg, "epg does not reassemble"
 
 
+OK_SRC = re.compile(r"^https?:", re.I)
+NOT_SRC = re.compile(r"youtube|youtu\.be", re.I)
+
+
+def od0_part(out, odx_bytes):
+    """data/cat-od0.json: the On Demand-only rows the new On Demand main page (beta/od.js) reads first.
+    beta/od.js checks at run time that every row it needs is in (else it waits for cat-od.json as before)."""
+    od = json.loads(out["data/cat-od.json"])
+    pos = {i: k for k, i in enumerate(od["i"])}
+    rows = unpack(od.get("p") or [], od["v"])
+    need = set()
+    try:
+        x = json.loads(odx_bytes) if odx_bytes else {}
+    except Exception:
+        x = {}
+
+    def playable(i):
+        if i not in pos:
+            return True     # in the startup chunks already (its row is there at startup)
+        u = rows[pos[i]][0] if rows[pos[i]] else ""
+        return isinstance(u, str) and bool(OK_SRC.search(u)) and not NOT_SRC.search(u) and not u.endswith("#ad")
+
+    for s in x.get("series") or []:
+        v = [i for i in s.get("v") or [] if isinstance(i, int)]
+        if not v:
+            continue
+        need.add(v[-1])
+        ok = 0
+        for i in v[:40]:
+            need.add(i)
+            if playable(i):
+                ok += 1
+                if ok >= 3:
+                    break
+    for m in x.get("movies") or []:
+        if m and isinstance(m[0], int):
+            need.add(m[0])
+    sel = sorted(i for i in need if i in pos)
+    P, v0 = pack([rows[pos[i]] for i in sel])
+    return dumps({"bid": od["bid"], "n": od["n"], "i": sel, "p": P, "v": v0})
+
+
 def index_block(out, chunks) -> str:
     v = lambda p: f"{p}?v={h8(out[p])}"
     m = [f'<meta name="cable-cat" content="{v("data/cat-meta.json")}">']
@@ -234,6 +281,9 @@ def index_block(out, chunks) -> str:
     # data-u, not content: the service worker precaches every content=/src=/href= ?v= file at install;
     # the On Demand file is only fetched when needed (then cached by the worker's ?v= rule)
     m.append(f'<meta name="cable-od" data-u="{v("data/cat-od.json")}">')
+    # the small first part (cat-od0.json, ~20 KB): content= so the service worker keeps it ready
+    if "data/cat-od0.json" in out:
+        m.append(f'<meta name="cable-od0" content="{v("data/cat-od0.json")}">')
     pre = [v("data/live-core.json"), v("data/cat-meta.json")] + [v(p) for p in chunks]
     m += [f'<link rel="preload" href="{u}" as="fetch" crossorigin="anonymous">' for u in pre]
     return ("<!--cable-data: written by scripts/build_data.py (sync_lineup.py runs it); edit live.json / catalog.json / epg.json, never these -->\n"
@@ -276,6 +326,16 @@ def main() -> int:
             f.parent.mkdir(parents=True, exist_ok=True)
             if not f.exists() or f.read_bytes() != b:
                 f.write_bytes(b)
+    # On Demand first part (cat-od0.json): from the odx index this run wrote (or the one on disk if build_odx failed)
+    odx_b = odx.get("search/odx.json")
+    if odx_b is None and (ROOT / "search" / "odx.json").exists():
+        odx_b = (ROOT / "search" / "odx.json").read_bytes()
+    out["data/cat-od0.json"] = od0_part(out, odx_b)
+    o0, od_full = json.loads(out["data/cat-od0.json"]), json.loads(out["data/cat-od.json"])
+    fpos = {i: k for k, i in enumerate(od_full["i"])}
+    full_rows = unpack(od_full.get("p") or [], od_full["v"])
+    assert o0["bid"] == od_full["bid"] and o0["n"] == od_full["n"], "cat-od0 build id"
+    assert all(i in fpos and full_rows[fpos[i]] == r for i, r in zip(o0["i"], unpack(o0.get("p") or [], o0["v"]))), "cat-od0 rows differ from cat-od"
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     if not BLOCK_RE.search(html):
         print("index.html has no <!--cable-data--> block", file=sys.stderr)

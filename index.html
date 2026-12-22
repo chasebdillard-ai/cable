@@ -79,6 +79,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <meta name="cable-livel" content="data/live-later.json?v=6c1df233">
 <meta name="cable-epg" content="data/epg-meta.json?v=d32be99c">
 <meta name="cable-od" data-u="data/cat-od.json?v=9c5034da">
+<meta name="cable-od0" content="data/cat-od0.json?v=7d9f06dc">
 <link rel="preload" href="data/live-core.json?v=d49e56fe" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-meta.json?v=80fdb1ef" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-0.json?v=726f6137" as="fetch" crossorigin="anonymous">
@@ -134,7 +135,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="stylesheet" href="a11y.css?v=ee947bfc">
 <link rel="stylesheet" href="clite.css?v=b51fd02d">
 <link rel="stylesheet" href="compat.css?v=712c56cf">
-<script>/* Cable beta (2026-12-21, Chase): the redesign is ON for everyone since 2026-12-22 (Chase launched it). ?beta=0 switches a device back to classic Cable (kept in localStorage cable_beta=0), ?beta=1 turns the new look back on. ES5. */(function(){try{var q=location.search,k="cable_beta",ls=localStorage;if(/[?&]beta=1(&|$)/.test(q))ls.setItem(k,"1");else if(/[?&]beta=0(&|$)/.test(q))ls.setItem(k,"0");if(ls.getItem(k)==="0")return;var B=window.__cbeta={i:"beta/intro.js?v=52a22d43",c:"beta/beta.css?v=55ec8551",j:"beta/beta.js?v=e5ebf8a2",od:"beta/od.js?v=78248983",search:"beta/search.js?v=7638f66b",x:"search/odx.json?v=3668025f"};document.documentElement.className+=" cbeta";document.write('<link rel="stylesheet" href="'+B.c+'">')}catch(e){}})();</script>
+<script>/* Cable beta (2026-12-21, Chase): the redesign is ON for everyone since 2026-12-22 (Chase launched it). ?beta=0 switches a device back to classic Cable (kept in localStorage cable_beta=0), ?beta=1 turns the new look back on. ES5. */(function(){try{var q=location.search,k="cable_beta",ls=localStorage;if(/[?&]beta=1(&|$)/.test(q))ls.setItem(k,"1");else if(/[?&]beta=0(&|$)/.test(q))ls.setItem(k,"0");if(ls.getItem(k)==="0")return;var B=window.__cbeta={i:"beta/intro.js?v=52a22d43",c:"beta/beta.css?v=55ec8551",j:"beta/beta.js?v=9bd35c91",od:"beta/od.js?v=a62cf4db",search:"beta/search.js?v=7638f66b",x:"search/odx.json?v=3668025f"};document.documentElement.className+=" cbeta";document.write('<link rel="stylesheet" href="'+B.c+'">')}catch(e){}})();</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -394,7 +395,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="cwsync.js?v=e4b5bd98"></script>
 <script src="pfsync.js?v=e1d0a512"></script>
 <!-- Dec 18 2026 faster start: only what the first picture needs loads up front (deferred, in order). -->
-<script src="app.js?v=d2b468ea" defer></script>
+<script src="app.js?v=74bbcf4f" defer></script>
 <script>window.__cbeta&&document.write('<script defer src="'+window.__cbeta.j+'"><\/script>');</script>
 <script src="tvsearch.js?v=f933ffc2" defer></script>
 <script src="gamepad.js?v=b29169bc" defer></script>
@@ -413,7 +414,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="downloads.js?v=86a08692" defer></script>
 <!-- loaded by later.js, in this order, once the first picture is up (or 3 s after Cable starts); ?later=0 loads them at once -->
 <div id="cable-later" hidden><script type="text/x-cable-later" data-src="push.js?v=9bac701d"></script><script type="text/x-cable-later" data-src="notify.js?v=db7af896"></script><script type="text/x-cable-later" data-src="donate.js?v=f14540f9"></script><script type="text/x-cable-later" data-src="cast.js?v=e5b5d66a"></script><script type="text/x-cable-later" data-src="smartdial.js?v=87f4ff24"></script><script type="text/x-cable-later" data-src="pip.js?v=e3a447dd"></script><script type="text/x-cable-later" data-src="voice.js?v=41dee78c"></script><script type="text/x-cable-later" data-src="ambilight.js?v=08823a92"></script><script type="text/x-cable-later" data-src="mixer.js?v=f99f7585"></script><script type="text/x-cable-later" data-src="plus.js?v=aa325696"></script><script type="text/x-cable-later" data-src="sync.js?v=235aaaac"></script><script type="text/x-cable-later" data-src="ticker.js?v=bbcab662"></script><script type="text/x-cable-later" data-src="rlink.js?v=dea8225e"></script><script type="text/x-cable-later" data-src="remote-tv.js?v=e884a8f2"></script><script type="text/x-cable-later" data-src="tvlogin.js?v=a71b6150"></script><script type="text/x-cable-later" data-src="timeshift.js?v=d64a2593"></script><script type="text/x-cable-later" data-src="catchup.js?v=a8c31533"></script><script type="text/x-cable-later" data-src="party.js?v=1e0e8286"></script><script type="text/x-cable-later" data-src="wrapped.js?v=c26be353"></script><script type="text/x-cable-later" data-src="badges.js?v=197d0a10"></script><script type="text/x-cable-later" data-src="lounge.js?v=e977368b"></script><script type="text/x-cable-later" data-src="geeks.js?v=34ee7682"></script><script type="text/x-cable-later" data-src="guideplus.js?v=35ed22da"></script><script type="text/x-cable-later" data-src="popup.js?v=3e9a1304"></script><script type="text/x-cable-later" data-src="flip.js?v=644789df"></script><script type="text/x-cable-later" data-src="promo-ps28.js?v=8d4c398a"></script><script type="text/x-cable-later" data-src="promo-me.js?v=870bfb53"></script><script type="text/x-cable-later" data-src="promo-ssm.js?v=b1800ca6"></script><script type="text/x-cable-later" data-src="aaa-bug.js?v=acf18883"></script><script type="text/x-cable-later" data-src="nightwatch.js?v=05ce0708"></script></div>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=a1fd377d").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=a4d497a9").catch(function () {}); });</script>
 <script>/* auto-update: Fire TV / TV apps keep the page open for days; check for a new build and reload */
 (function(){function cur(){var m=document.querySelector('meta[name="cable-live"]');return m&&m.content}
 var busy=0,pend=null;/* fast opening: fetch the new build's ?v= files into the service-worker cache first, so the reload opens instantly */

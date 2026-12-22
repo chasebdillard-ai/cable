@@ -464,9 +464,10 @@
     if (k === "dlp") { if (DL()) DL().play(a.slice(4)); return; }
     if (k === "dlx") { if (DL()) DL().remove(a.slice(4)); return; }
     if (k === "tab") { tab = x[1]; return takeover(true); }
-    if (k === "classic") { if (BX.classic) push({ title: "Classic menus", items: BX.classic.slice() }); return; }
+    if (k === "classic") return needFull(function () { if (BX.classic) push({ title: "Classic menus", items: BX.classic.slice() }); });
     if (k === "search") return C().openSearch("");
     if (k === "hero") return heroNext(b.closest(".bx-hero"));
+    if (!fullDone() && /^(sh|g|net|dec|pp|play|shuf)$/.test(k)) return needFull(function () { act(b, info); });
     if (k === "sh") return push(showPage(+x[1]));
     if (k === "mv") return info ? push(moviePage(+x[1])) : push(moviePage(+x[1]));
     if (k === "g") return push(genrePage(+x[1], x[2] || "home"));
@@ -491,10 +492,66 @@
     o.after = function (Lst) { Lst.__pg = o; after(Lst); };
     return o;
   }
+  /* ---------- 2026-12-22 faster On Demand: the main page from the index + data/cat-od0.json ----------
+     fastOK(): true only when this main page would come out exactly as with all of On Demand loaded: every series and
+     movie it can list, and this profile's resume points and watch history, resolve with the rows already in (startup
+     chunks + cat-od0). Then the main page opens right away and the rest (cat-od.json) loads in the background;
+     pages that list everything (show, genre, network, decade, person, Classic menus) wait for it (needFull). */
+  function fastOK() {
+    var c = C(); if (!c || !c.VIDX || !c.odKnown || !BX.d) return false;
+    var res = resumeMap(), h = BX.hist(), k;
+    for (k in res) if (c.VIDX[k] == null) return false;
+    for (k = 0; k < h.length; k++) if (h[k] && c.VIDX[h[k].v] == null) return false;
+    BX.part = 1; BX.miss = 0;
+    try {
+      d().series.forEach(function (s) { if (BX.okSeries(s) && !c.odKnown(s.v[s.v.length - 1])) BX.miss = 1; });
+      d().movies.forEach(function (m) { BX.okVid(m[0]); });
+    } catch (e) { BX.miss = 1; } finally { BX.part = 0; }
+    return !BX.miss;
+  }
+  function fullDone() { var c = C(); return !c || !c.odDone || c.odDone(); }
+  function openRoot(fast) {
+    var c = C(), L = list(), o = rootPage();
+    if (fast) { o.bxFast = 1; rest.o = o; }
+    c.openOD(o);
+    L.scrollTop = 0;
+    if (fast) rest();
+  }
+  // the rest of On Demand after the main page's posters had their turn; then the Classic menus button (built from it)
+  function rest() {
+    if (rest.p) return;
+    rest.p = 1;
+    setTimeout(function () {
+      BX.full().then(function () {
+        if (BX.classic) return;
+        try { var c = C(); if (c && c.odMenu) c.odMenu(); } catch (e) {}
+        if (!BX.classic) return;
+        // the open main page, and the copy app.js shows again when On Demand is reopened
+        var t = list().querySelector(".odx-root .bx-tabs"), dl = chip("dls:", "Downloads"), cl = chip("classic:", "Classic menus");
+        if (t && !t.querySelector('[data-bx="classic:"]')) t.insertAdjacentHTML("beforeend", cl);
+        if (rest.o && rest.o.pre && rest.o.pre.indexOf(cl) < 0) rest.o.pre = rest.o.pre.replace(dl, dl + cl);
+      }, function () { rest.p = 0; });
+    }, 1500);
+  }
+  function needFull(fn) {
+    if (fullDone()) return fn();
+    var tt = setTimeout(function () { toast("Loading On Demand\u2026"); }, 300);
+    BX.full().then(function () { clearTimeout(tt); fn(); }, function () { clearTimeout(tt); });
+  }
+  function fast() {
+    var c = C(); if (!c || !c.od0) return Promise.resolve(false);
+    return Promise.all([BX.data(), c.od0()]).then(function (r) {
+      if (fullDone()) return false;   // all of it arrived meanwhile: the usual way (Classic menus first, then this page)
+      if (!r[1] || !fastOK()) return false;
+      openRoot(true);
+      return true;
+    });
+  }
   function takeover(keep) {
     if (W.__bxClassic) return;
     var c = C(); if (!c) return;
     if (navigator.onLine === false && !BX.d) { c.openOD(offlineRoot()); return; }
+    if (keep && !fullDone() && BX.d && fastOK()) { openRoot(true); return; }
     BX.ready().then(function () {
       var L = list();
       c.openOD(rootPage());
@@ -537,11 +594,14 @@
 
   W.CABLE_ODX = {
     takeover: function () { takeover(); },
+    fast: fast,
     open: function (kind, arg) {
       // opened from Home or Search: the page is the whole On Demand stack, so Back returns to Home / Search
       var c0 = C();
       if (kind === "downloads") { if (c0) { var dp = downloadsPage(); dp.solo = 1; c0.openOD(dp); } return W.Promise ? Promise.resolve() : null; }
-      return BX.ready().then(function () {
+      // 2026-12-22: these pages list every episode / title, so they wait for all of On Demand (before, a page opened
+      // from Home on a TV, which doesn't preload On Demand, could list only the episodes that air on channels)
+      return BX.data().then(function () { return new Promise(function (ok) { needFull(ok); }); }).then(function () {
         var c = C(); if (!c) return;
         var p = kind === "show" ? showPage(arg) : kind === "movie" ? moviePage(arg) : kind === "genre" ? genrePage(arg, "home") : kind === "person" ? personPage(arg) : kind === "net" ? netPage(arg) : null;
         if (!p) return;

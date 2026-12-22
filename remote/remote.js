@@ -115,7 +115,7 @@
   // ---------- channel list ----------
   function loadLive() {
     if (LIVE || loadLive.busy) return; loadLive.busy = 1;
-    fetch("../data/live-core.json?h=" + Math.floor(Date.now() / 3600000)).then(function (r) { return r.json(); }).then(function (j) { LIVE = j; renderList(); kshow(); }).catch(function () { loadLive.busy = 0; });
+    fetch("../data/live-core.json?h=" + Math.floor(Date.now() / 3600000), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) { LIVE = j; renderList(); kshow(); }).catch(function () { loadLive.busy = 0; });
     setTimeout(function () { if (!lineup) loadEpg(); }, 3500);
   }
   function loadEpg() { if (EPG || loadEpg.busy) return; loadEpg.busy = 1; fetch("../epg.json?t=" + Math.floor(Date.now() / 600000)).then(function (r) { return r.json(); }).then(function (j) { EPG = j; renderList(); }).catch(function () { loadEpg.busy = 0; }); }

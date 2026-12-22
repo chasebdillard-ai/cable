@@ -73,6 +73,12 @@
     return dataP;
   };
   BX.ready = function () { return BX.data().then(function (d) { kickOD(); return waitOD().then(function () { return d; }); }); };
+  // all of On Demand (data/cat-od.json) in, for pages that list every episode / title (show, genre, network, decade,
+  // person). Same file and loader as before (app.js cbOdLoad); only the main page can open before it (od0 above).
+  BX.full = function () {
+    var c = C(); if (!c || !c.odDone || !c.odLoad) return BX.ready();
+    return BX.data().then(function (d) { return c.odDone() ? d : c.odLoad().then(function () { return d; }); });
+  };
   function kickOD() {
     // cat-od.json: app.js loads it on Search / On Demand / ~6 s idle; opening search data early is fine (same file)
     try { var c = C(); if (c && c.search && !odLoaded()) c.search("zz"); } catch (e) {}
@@ -84,6 +90,9 @@
   /* ---------- catalog helpers ---------- */
   BX.item = function (i) { var c = C(), t = c && c.G ? c.G(i) : null; return t && t.length ? t : null; };
   BX.okVid = function (i) {
+    // 2026-12-22 faster On Demand: while only data/cat-od0.json is in (BX.part, set by beta/od.js), a row that isn't
+    // loaded yet is noted (BX.miss) so the main page waits for the whole On Demand file instead of guessing
+    if (BX.part) { var c0 = C(); if (c0 && c0.odKnown && !c0.odKnown(i)) { BX.miss = 1; return false; } }
     var t = BX.item(i); if (!t) return false;
     var u = t[0]; if (typeof u !== "string" || !/^https?:/i.test(u) || /youtube|youtu\.be/i.test(u) || /#ad$/.test(u)) return false;
     // 2026-12-22: titles the nightly dead-source check found taken down (dead.json via heal.js) are hidden like in the
@@ -196,6 +205,17 @@
         var h = BX.hist().filter(function (x) { return x.v !== t[0]; });
         h.unshift({ v: t[0], t: Date.now() }); lss(hk(), h.slice(0, 80));
       } catch (x) {}
+    });
+    // 2026-12-22 faster On Demand: opening On Demand before all of it is loaded goes straight to the new main page as
+    // soon as the index (odx.json) and the small first part (data/cat-od0.json) are in; beta/od.js falls back to the
+    // old wait (app.js cbOdW) when that isn't possible (offline, older page, a needed row not in the first part ...)
+    CX.on("odFast", function () {
+      var c = C();
+      if (BX.noFast || W.__bxClassic || !c || !c.od0 || navigator.onLine === false || !D.querySelector('meta[name="cable-od0"]')) return;
+      var tt = setTimeout(function () { try { if (CX.toast) CX.toast("Loading On Demand\u2026", 4000); } catch (e) {} }, 300);
+      function slow() { clearTimeout(tt); BX.noFast = 1; try { c.openOD(); } finally { BX.noFast = 0; } }
+      BX.load("od").then(function () { return W.CABLE_ODX.fast(); }).then(function (ok) { clearTimeout(tt); if (!ok) slow(); }, slow);
+      return true;
     });
     // the classic On Demand main menu, kept for the "Classic menus" button
     CX.on("odItems", function (items) {

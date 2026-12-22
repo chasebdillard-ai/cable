@@ -1,0 +1,43 @@
+# Cable browser caching (2026-12-22). Cloudflare applies these to the static files (wrangler.jsonc, assets ".").
+# Rules match the PATH only (never the ?v= query), so only paths that index.html always names with a content
+# hash (?v=<md5>, stamped by scripts/sync_lineup.py / build_data.py) are cached for a year without re-checking:
+# a changed file gets a new ?v= and so a new URL. Everything else (index.html, sw.js, logos, posters, top-level
+# *.json, epg.json ...) keeps Cloudflare's default "public, max-age=0, must-revalidate" (always re-checked).
+# Do NOT add a path here that any page loads without ?v= (that copy would be stuck in browsers for a year).
+# Fonts never change in place (a new font gets a new file name).
+
+/:name.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/:name.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/beta/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/search/odx.json
+  Cache-Control: public, max-age=31536000, immutable
+
+# exceptions: top-level files loaded without a content hash somewhere (tv.html, remote/, link/, tvlogin.js fallback,
+# the OneSignal service worker path) - re-checked on every load as before
+/sw.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/holiday.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/qrcode.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/supabase.min.js
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate

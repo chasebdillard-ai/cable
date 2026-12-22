@@ -112,7 +112,7 @@
 /* sponsor pop-up (live.json "popup", same clock-based times as popup.js / Roku): shown while a channel plays (#bug.show) */
 (function () {
   var cfg = null, el = document.getElementById("cpop"), im = document.getElementById("cpop-img"), t0 = Date.now() / 1000;
-  fetch("../data/live-core.json?" + Math.floor(Date.now() / 36e5)).then(function (r) { return r.json(); }).then(function (j) {
+  fetch("../data/live-core.json?" + Math.floor(Date.now() / 36e5), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
     var p = j && j.popup; if (p && p.img && !p.off) { cfg = p; im.src = "../" + p.img; }
   }).catch(function () {});
   setInterval(function () {
