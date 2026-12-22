@@ -1,6 +1,6 @@
 {
   // Cloudflare hosting for Cable (2026-12-21). Static files only, served from the repo root.
-  "name": "watchcable",
+  "name": "cabletv",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": ".", "not_found_handling": "none" }
 }
