@@ -150,6 +150,8 @@
       desc: "Pick your own background, accent and text colors, plus the font. Choose it, then press OK to set it up."
     }
   ];
+  /* 2026-12-22: on the redesign (html.cbeta) the default look is white marble (beta/beta.css); classic (?beta=0) keeps navy Porcelain */
+  if (/(^|\s)cbeta(\s|$)/.test(D.documentElement.className)) { THEMES[0].label = "Cable Marble"; THEMES[0].color = "#f7f7f5"; THEMES[0].desc = "Cable's main look: white marble with light grey accents, charcoal type and the marble Cable logo."; }
 
   var ALIASES = {
     "modern": "modern", "default": "modern", "2026": "modern", "porcelain": "modern", "cableporcelain": "modern", "navy": "modern",
@@ -463,6 +465,8 @@
   function logoIdx() { var v = "auto"; try { v = localStorage.getItem(LS_LOGO) || "auto"; } catch (e) {} for (var i = 0; i < LOGOS.length; i++) if (LOGOS[i][0] === v) return i; return 0; }
   function applyLogo() {
     var L = LOGOS[logoIdx()], st = D.getElementById("cable-logo-pick");
+    /* 2026-12-22 marble default: a picked logo (made for dark screens) sits on a graphite chip there (beta.css html.lgpick) */
+    try { var hc = D.documentElement.classList; if (L[2]) hc.add("lgpick"); else hc.remove("lgpick"); } catch (e) {}
     if (!L[2]) { if (st) st.remove(); }
     else { if (!st) { st = D.createElement("style"); st.id = "cable-logo-pick"; (D.head || D.documentElement).appendChild(st); }
       st.textContent = "html img.nv-logo,html img.brand{content:url(" + L[2] + ")!important}"; }

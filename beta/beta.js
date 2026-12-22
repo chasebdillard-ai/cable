@@ -415,10 +415,58 @@
     }).observe(s, { childList: true });
   }
 
+  /* 2026-12-22 Marble look (white): channel logos. The guide/banner/search use the "-d" logo variant, which is drawn for dark
+     screens (white ION etc.); on marble they swap to the regular variant, and any logo that is still mostly white is marked
+     .cb-lw (beta.css shows it as a graphite silhouette). Only <img> inside .lg / .bxs-lg spans, never the corner bug on video. */
+  function marbleLogos() {
+    var de = D.documentElement, RX = /(logos\/[^\/?#]+?)-d\.(webp|png)/, lum = {};
+    function on() { return !de.hasAttribute("data-theme"); }
+    function isLogo(im) { var p = im.parentNode; return !!(p && p.className && /(^|\s)(lg|bxs-lg)(\s|$)/.test(p.className)); }
+    function check(im) {
+      var u = im.currentSrc || im.src;
+      if (!u || !im.naturalWidth) return;
+      if (lum[u] === undefined) {
+        lum[u] = false;
+        try {
+          var c = D.createElement("canvas"), n = 24; c.width = n; c.height = n;
+          var x = c.getContext("2d"); x.drawImage(im, 0, 0, n, n);
+          var d = x.getImageData(0, 0, n, n).data, a = 0, l = 0;
+          for (var i = 0; i < d.length; i += 4) { var w = d[i + 3] / 255; if (w < 0.25) continue; a += w; l += w * (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]); }
+          lum[u] = a > 8 && l / a > 225;
+        } catch (e) {}
+      }
+      if (lum[u]) im.classList.add("cb-lw"); else im.classList.remove("cb-lw");
+    }
+    function fix(im) {
+      if (!on() || !isLogo(im)) return;
+      var s = im.getAttribute("src") || "", m = RX.exec(s);
+      if (m && im.getAttribute("data-cbd") !== "x") { im.setAttribute("data-cbd", s); im.setAttribute("src", s.replace(RX, "$1.$2")); return; }
+      if (im.complete) check(im);
+    }
+    function scan(n) {
+      if (!n || n.nodeType !== 1) return;
+      if (n.tagName === "IMG") return fix(n);
+      if (n.getElementsByTagName) { var l = n.getElementsByTagName("img"); for (var i = 0; i < l.length; i++) fix(l[i]); }
+    }
+    D.addEventListener("error", function (e) { var t = e.target, o = t && t.getAttribute && t.getAttribute("data-cbd"); if (o && o !== "x") { t.setAttribute("data-cbd", "x"); t.setAttribute("src", o); } }, true);
+    D.addEventListener("load", function (e) { var t = e.target; if (t && t.tagName === "IMG" && on() && isLogo(t)) check(t); }, true);
+    var root = D.getElementById("tv") || D.body;
+    scan(root);
+    if (W.MutationObserver) new MutationObserver(function (recs) {
+      if (!on()) return;
+      for (var i = 0; i < recs.length; i++) {
+        var r = recs[i];
+        if (r.type === "attributes") fix(r.target);
+        else for (var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+      }
+    }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
+  }
+
   function boot() {
     var c = C();
     if (!c || !c.S) return setTimeout(boot, 200);
     watchHome(); watchOD(); watchSearch();
+    try { marbleLogos(); } catch (e) {}
     if (c.S.mode === "home") onHome();
     // warm the On Demand modules when the device is idle (not on start)
     var idle = W.requestIdleCallback || function (f) { return setTimeout(f, 1); };

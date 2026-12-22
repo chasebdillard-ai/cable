@@ -513,11 +513,13 @@
     var nm = read(LS_NAME) || "", ov = D.createElement("div"), tv = isTV();
     var sub = isLife() ? "Cable Perks Founder \u00b7 Lifetime" : "Cable Perks Member \u00b7 " + daysLeft() + " day" + (daysLeft() === 1 ? "" : "s") + " left";
     ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Welcome");
-    ov.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 40%,#1d2a55 0%,#0a0f22 55%,#03050c 100%);font-family:Lato,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;opacity:0;transition:opacity .5s ease;cursor:pointer";
-    ov.innerHTML = '<img src="cable-logo.png" alt="Cable" style="width:' + (tv ? "22vw" : "min(52vw,300px)") + ';height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));transform:scale(.92);transition:transform 1.4s ease">' +
+    /* 2026-12-22: on the marble default look (redesign, no era theme) the welcome screen is white marble with the marble logo */
+    var mb = /(^|\s)cbeta(\s|$)/.test(D.documentElement.className) && !D.documentElement.hasAttribute("data-theme");
+    ov.style.cssText = "position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;text-align:center;" + (mb ? "color:#1b1d21;background:#f7f7f5 url(beta/marble.jpg) center/cover no-repeat;" : "color:#fff;background:radial-gradient(ellipse at 50% 40%,#1d2a55 0%,#0a0f22 55%,#03050c 100%);") + "font-family:Lato,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;opacity:0;transition:opacity .5s ease;cursor:pointer";
+    ov.innerHTML = '<img src="' + (mb ? "cable-logo-marble.png" : "cable-logo.png") + '" alt="Cable" style="width:' + (tv ? "22vw" : "min(52vw,300px)") + ';height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,' + (mb ? ".18" : ".6") + '));transform:scale(.92);transition:transform 1.4s ease">' +
       '<div style="font-size:' + (tv ? "3vw" : "min(6vw,30px)") + ';font-weight:400;opacity:.85;margin-top:1vh">Welcome back,</div>' +
-      '<div style="font-size:' + (tv ? "6.5vw" : "min(12vw,64px)") + ';font-weight:800;letter-spacing:.01em;line-height:1.05;padding:0 6vw;text-shadow:0 0 28px rgba(110,170,255,.55)">' + esc(nm || "Member") + '</div>' +
-      '<div style="margin-top:1.4vh;font-size:' + (tv ? "1.6vw" : "min(3.6vw,16px)") + ';font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d4af5a">' + esc(sub) + '</div>';
+      '<div style="font-size:' + (tv ? "6.5vw" : "min(12vw,64px)") + ';font-weight:800;letter-spacing:.01em;line-height:1.05;padding:0 6vw;text-shadow:' + (mb ? "none" : "0 0 28px rgba(110,170,255,.55)") + '">' + esc(nm || "Member") + '</div>' +
+      '<div style="margin-top:1.4vh;font-size:' + (tv ? "1.6vw" : "min(3.6vw,16px)") + ';font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:' + (mb ? "#8a6414" : "#d4af5a") + '">' + esc(sub) + '</div>';
     var done = false;
     function bye() { if (done) return; done = true; D.removeEventListener("keydown", key, true); ov.style.opacity = "0"; setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 550); }
     function key(ev) { ev.preventDefault(); ev.stopImmediatePropagation(); bye(); }

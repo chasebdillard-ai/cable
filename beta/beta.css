@@ -1,23 +1,25 @@
-/* Cable BETA design ("Porcelain"), 2026-12-21. Loaded ONLY for opt-in beta devices (?beta=1). Applies to the default look
+/* Cable default design ("Marble"), 2026-12-22 (was "Porcelain" navy, 2026-12-21). Loaded for every device on the redesign (default; ?beta=0 = classic).
    (no era theme picked). Generated from /workspace/work/redesign/src/beta.css: "html.cbeta:not([data-theme])" = html.cbeta:not([data-theme]).
-   Deep navy base, pearl / porcelain-white highlights, glass surfaces with a lit top edge. Inter for UI, Sora for titles. */
+   Marble-white surfaces (soft off-white with faint grey veining), light grey hairlines, charcoal text, graphite selection and a cobalt focus ring. Inter for UI, Sora for titles. */
 html.cbeta:not([data-theme]) {
-  --bg:#050a1c;--bg2:#08102a;--s1:#0c1534;--s2:#111c42;--s3:#18275a;--s4:#22356f;
-  --ln:rgba(186,206,255,.09);--ln2:rgba(186,206,255,.2);
-  --tx:#f6f8fd;--tx2:#b8c3e0;--tx3:#8390b4;--red:#ff2d5e;--red2:#ff4470;--gold:#ffc65a;--ice:#8ec5ff;--ok:#3ddc97;
-  --pf:#6ea8ff;--pf2:#9b7bff;
+  --bg:#f7f7f5;--bg2:#f0f0ed;--s1:#ffffff;--s2:#f3f3f0;--s3:#e8e8e4;--s4:#dcdcd7;
+  --ln:rgba(28,30,34,.09);--ln2:rgba(28,30,34,.18);
+  --tx:#1b1d21;--tx2:#454950;--tx3:#5f636b;--red:#c4122f;--red2:#cf1739;--gold:#9a6200;--ice:#2563c9;--ok:#13794a;
+  --pf:#2c56d0;--pf2:#5b4fd6;
   --r:.8rem;--r2:1.2rem;--fx:cubic-bezier(.22,.8,.24,1);
-  --porc:linear-gradient(180deg,#ffffff 0%,#f1f4fb 45%,#dde4f2 100%);
-  --porc-sh:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(30,50,120,.10),0 .5rem 1.4rem rgba(0,6,30,.45);
-  --glass:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
-  --glass-sh:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(186,206,255,.07);
-  --ink:#0a1433;--ink2:#3b4767;
+  --porc:linear-gradient(180deg,#373a40 0%,#202226 100%);
+  --porc-sh:inset 0 1px 0 rgba(255,255,255,.16),0 .45rem 1.1rem rgba(20,22,28,.26);
+  --glass:linear-gradient(180deg,#ffffff,#f7f7f4);
+  --glass-sh:inset 0 0 0 1px rgba(28,30,34,.10),0 1px 2px rgba(28,30,34,.05);
+  --ink:#ffffff;--ink2:#d5d8de;
+  --ring:0 0 0 .17rem #fff,0 0 0 .42rem #2c56d0;
+  --marble:#f7f7f5 url(marble.jpg) center/cover no-repeat;
   --disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color-scheme:light;
 }
 html.cbeta:not([data-theme]).wf { --disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif }
-html.cbeta:not([data-theme]) body,html.cbeta:not([data-theme]) #tv { background:#050a1c }
-html.cbeta:not([data-theme]) #tv { background:radial-gradient(80% 55% at 12% -5%,rgba(92,80,255,.22),rgba(92,80,255,0) 65%),radial-gradient(70% 60% at 100% 105%,rgba(30,130,255,.16),rgba(30,130,255,0) 65%),linear-gradient(180deg,#081236 0%,#050a1c 42%,#040817 100%) }
+html.cbeta:not([data-theme]) body,html.cbeta:not([data-theme]) #tv { background:#f7f7f5 }
+html.cbeta:not([data-theme]) #tv { background:#f7f7f5 url(marble.jpg) center/cover no-repeat }
 
 /* ---------- type scale ---------- */
 html.cbeta:not([data-theme]) .hh-title,html.cbeta:not([data-theme]) .g-ititle,html.cbeta:not([data-theme]) .row h2,html.cbeta:not([data-theme]) .od-logo,html.cbeta:not([data-theme]) .pane h1,html.cbeta:not([data-theme]) .pane h2,html.cbeta:not([data-theme]) .dt-body h2,html.cbeta:not([data-theme]) .dlg-t { font-family:var(--disp);letter-spacing:-.015em }
@@ -319,3 +321,299 @@ html.cbeta:not([data-theme]).tv .odx .bx-back.focus { background:var(--porc);col
   html.cbeta:not(.tv) .odx .bx-dlth { width:5.2rem;height:2.9rem }
   html.cbeta:not(.tv) .odx .bx-hb .btn { padding:.65em 1.1em }
 }
+
+/* ======================= Marble (2026-12-22, Chase): white marble default look =======================
+   Everything below re-skins the navy surfaces above (and the classic app.css ones they sit on) for the marble palette.
+   Video stays dark; panels, lists, cards, bars and dialogs go white / light grey; selection = graphite, focus = cobalt ring. */
+html.cbeta:not([data-theme]):not(.cbm0) body { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) img.nv-logo,html.cbeta:not([data-theme]):not(.cbm0) img.brand { content:url(../cable-logo-marble.png) }
+html.cbeta:not([data-theme]):not(.cbm0).lgpick img.nv-logo,html.cbeta:not([data-theme]):not(.cbm0).lgpick img.brand { content:normal;background:#1e2024;border-radius:.7rem;padding:.2rem .5rem;box-sizing:content-box }
+html.cbeta:not([data-theme]):not(.cbm0) .nv-logo { filter:none }
+html.cbeta:not([data-theme]):not(.cbm0) .brand.big { filter:drop-shadow(0 .8rem 1.6rem rgba(20,22,28,.18)) }
+html.cbeta:not([data-theme]):not(.cbm0) ::selection { background:rgba(44,86,208,.22) }
+
+/* top bar / tab bar */
+html.cbeta:not([data-theme]):not(.cbm0) #nav { background:linear-gradient(180deg,rgba(247,247,245,.97) 0%,rgba(247,247,245,.93) 74%,rgba(247,247,245,0) 100%) }
+html.cbeta:not([data-theme]):not(.cbm0) .nv { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .nv:hover { color:var(--tx);background:rgba(28,30,34,.06) }
+html.cbeta:not([data-theme]):not(.cbm0) .nv.on { color:var(--tx);background:#fff;box-shadow:inset 0 0 0 1px rgba(28,30,34,.14),0 1px 3px rgba(28,30,34,.08) }
+html.cbeta:not([data-theme]):not(.cbm0) .nv.focus,html.cbeta:not([data-theme]):not(.cbm0) .nv:focus-visible { background:var(--porc)!important;color:#fff!important;box-shadow:var(--ring),var(--porc-sh)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .nv-clock { color:var(--tx2) }
+@media (max-width:760px),(orientation:portrait) and (max-width:900px) {
+  html.cbeta:not([data-theme]):not(.cbm0):not(.tv) #nav { background:rgba(250,250,248,.94);box-shadow:0 -1px 0 rgba(28,30,34,.10) }
+  html.cbeta:not([data-theme]):not(.cbm0):not(.tv) .nv.on { color:var(--pf)!important;background:none!important;box-shadow:none!important }
+  html.cbeta:not([data-theme]):not(.cbm0):not(.tv) .nv.on svg { color:var(--pf) }
+  html.cbeta:not([data-theme]):not(.cbm0):not(.tv) .nv.on::after { background:var(--pf) }
+}
+
+/* buttons, chips, pills, focus */
+html.cbeta:not([data-theme]):not(.cbm0) .btn,html.cbeta:not([data-theme]):not(.cbm0) .fbtn,html.cbeta:not([data-theme]):not(.cbm0) .bbtn { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .btn.pri,html.cbeta:not([data-theme]):not(.cbm0) .fbtn.pri { background:var(--porc);color:#fff;box-shadow:var(--porc-sh) }
+html.cbeta:not([data-theme]):not(.cbm0) .btn.pri svg { color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .focus,html.cbeta:not([data-theme]):not(.cbm0) .f:focus-visible,html.cbeta:not([data-theme]):not(.cbm0) .btn:focus-visible,html.cbeta:not([data-theme]):not(.cbm0) .fbtn:focus-visible { box-shadow:var(--ring),0 .6rem 1.5rem rgba(20,22,28,.22)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .btn.focus,html.cbeta:not([data-theme]):not(.cbm0) .fbtn.focus,html.cbeta:not([data-theme]):not(.cbm0) .bbtn.focus { background:var(--porc)!important;color:#fff!important }
+html.cbeta:not([data-theme]):not(.cbm0) .btn.focus svg,html.cbeta:not([data-theme]):not(.cbm0) .fbtn.focus svg,html.cbeta:not([data-theme]):not(.cbm0) .bbtn.focus svg { color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .chip { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .chip.on { background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1.5px #2a2d32,0 1px 3px rgba(28,30,34,.08) }
+html.cbeta:not([data-theme]):not(.cbm0) .chip.focus { background:var(--porc)!important;color:#fff!important;box-shadow:var(--ring)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .pill { background:rgba(28,30,34,.08);color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .pill.live { background:linear-gradient(180deg,#e0284f,#c4122f);color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .pill.live::before { background:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .pill.gold { background:#f3e3bf;color:#5a3a00 }
+html.cbeta:not([data-theme]):not(.cbm0) #toast,html.cbeta:not([data-theme]):not(.cbm0) #rtoast { background:var(--porc);color:#fff;box-shadow:0 1rem 2rem rgba(20,22,28,.25) }
+html.cbeta:not([data-theme]):not(.cbm0) #rtoast { border-radius:1rem }
+html.cbeta:not([data-theme]):not(.cbm0) #toast b,html.cbeta:not([data-theme]):not(.cbm0) #rtoast b { color:#fff }
+
+/* Home */
+html.cbeta:not([data-theme]):not(.cbm0) .hh-bar,html.cbeta:not([data-theme]):not(.cbm0) .bn-bar,html.cbeta:not([data-theme]):not(.cbm0) .card .prog,html.cbeta:not([data-theme]):not(.cbm0) .vb-prog,html.cbeta:not([data-theme]):not(.cbm0) .dt-bar { background:rgba(28,30,34,.11) }
+html.cbeta:not([data-theme]):not(.cbm0) .hh-bar i,html.cbeta:not([data-theme]):not(.cbm0) .card .prog i,html.cbeta:not([data-theme]):not(.cbm0) .bn-bar i { box-shadow:none;background:linear-gradient(90deg,var(--pf2),var(--pf)) }
+html.cbeta:not([data-theme]):not(.cbm0) .hh-pv { box-shadow:0 0 0 1px rgba(28,30,34,.10),0 1.6rem 3rem rgba(20,22,28,.22) }
+html.cbeta:not([data-theme]):not(.cbm0) .hh-dots i { background:rgba(28,30,34,.2) }
+html.cbeta:not([data-theme]):not(.cbm0) .hh-dots i.on { background:#2a2d32 }
+html.cbeta:not([data-theme]):not(.cbm0) .hh-sub,html.cbeta:not([data-theme]):not(.cbm0) .hh-meta { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .hh-title { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-hx b { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-av { box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 .4rem 1rem rgba(20,22,28,.2) }
+html.cbeta:not([data-theme]):not(.cbm0) .card .art { background:linear-gradient(160deg,#ecece8,#dededa);box-shadow:inset 0 0 0 1px rgba(28,30,34,.08),0 .5rem 1.2rem rgba(20,22,28,.14) }
+html.cbeta:not([data-theme]):not(.cbm0) .card .ct { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .card .cs { color:var(--tx3) }
+html.cbeta:not([data-theme]):not(.cbm0) .card.focus .art,html.cbeta:not([data-theme]):not(.cbm0) .card:focus-visible .art { box-shadow:var(--ring),0 1rem 2rem rgba(20,22,28,.28) }
+html.cbeta:not([data-theme]):not(.cbm0) .card:hover .art { box-shadow:0 0 0 2px rgba(28,30,34,.35),0 .8rem 1.6rem rgba(20,22,28,.18) }
+html.cbeta:not([data-theme]):not(.cbm0) .row h2,html.cbeta:not([data-theme]):not(.cbm0) .row h2 b { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-more { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-more.focus,html.cbeta:not([data-theme]):not(.cbm0) .bx-more:hover { background:var(--porc);color:#fff }
+
+/* Guide */
+html.cbeta:not([data-theme]):not(.cbm0) .g-date { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-times span { border-left-color:rgba(28,30,34,.12);color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-times .nowpin { background:#2c56d0;color:#fff;box-shadow:0 .2rem .6rem rgba(44,86,208,.35) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-now { background:#2c56d0;box-shadow:none;opacity:.75 }
+html.cbeta:not([data-theme]):not(.cbm0) .g-ititle { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-prev,html.cbeta:not([data-theme]):not(.cbm0) .g-poster { box-shadow:0 0 0 1px rgba(28,30,34,.10),0 1rem 2.2rem rgba(20,22,28,.2) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-ch .num { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-row.cur .g-ch { box-shadow:inset 0 0 0 1.5px #2c56d0 }
+html.cbeta:not([data-theme]):not(.cbm0) .g-row.chsel .g-ch { background:var(--porc);box-shadow:var(--porc-sh) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-row.chsel .g-ch .num { color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell { background:linear-gradient(180deg,#ffffff 0%,#f6f6f3 100%);background-clip:padding-box;box-shadow:inset 0 0 0 1px rgba(28,30,34,.09);color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell small { color:var(--tx3) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.on { background:linear-gradient(180deg,#ececea 0%,#e3e3df 100%);background-clip:padding-box;box-shadow:inset 0 0 0 1px rgba(28,30,34,.12) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.on small { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.live.ovl { background:linear-gradient(180deg,#ececea,#e3e3df);background-clip:padding-box;box-shadow:inset 3px 0 0 var(--red2),inset 0 0 0 1px rgba(28,30,34,.12) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.ovv { background:linear-gradient(180deg,#ececea,#e3e3df);background-clip:padding-box;box-shadow:inset 3px 0 0 #c08a1e,inset 0 0 0 1px rgba(28,30,34,.12) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.sel,html.cbeta:not([data-theme]):not(.cbm0) .g-cell.ovv.sel,html.cbeta:not([data-theme]):not(.cbm0) .g-cell.live.ovl.sel { background:var(--porc)!important;background-clip:padding-box!important;color:#fff;box-shadow:0 0 0 .16rem #fff,0 0 0 .36rem #2c56d0,0 .45rem 1.2rem rgba(20,22,28,.3)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.sel small { color:var(--ink2) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.sel.dim { background:linear-gradient(180deg,#d4d5d8,#c7c9cd)!important;color:var(--tx);box-shadow:0 0 0 .16rem #fff,0 0 0 .36rem #2c56d0!important }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.sel.dim small { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell .gpb { background:rgba(28,30,34,.08) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.sel .gpb { background:rgba(255,255,255,.18) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.sel .gpb i { background:linear-gradient(90deg,#8fb0ff,#c9d6ff) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell .arr { color:var(--tx3) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.sel .arr { color:var(--ink2) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-head { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0):not(.tv) .g-tj button { background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(28,30,34,.12) }
+html.cbeta:not([data-theme]):not(.cbm0):not(.tv) .g-tj button:active { background:#202226;color:#fff }
+
+/* lists, settings, keyboard, PIN pad, inputs */
+html.cbeta:not([data-theme]):not(.cbm0) .od-item { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .od-item:hover { background:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .od-item.sel { color:#fff!important }
+html.cbeta:not([data-theme]):not(.cbm0) .od-item.sel .c,html.cbeta:not([data-theme]):not(.cbm0) .od-item.sel .ic { color:var(--ink2)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .od-info h3 { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .pane input[type=search],html.cbeta:not([data-theme]):not(.cbm0) .pane input[type=text],html.cbeta:not([data-theme]):not(.cbm0) .od-search input,html.cbeta:not([data-theme]):not(.cbm0) .sr-in input,html.cbeta:not([data-theme]):not(.cbm0) .od-form input { background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(28,30,34,.16),0 1px 2px rgba(28,30,34,.05) }
+html.cbeta:not([data-theme]):not(.cbm0) .pane input::placeholder,html.cbeta:not([data-theme]):not(.cbm0) .sr-in input::placeholder { color:#7a7e86 }
+html.cbeta:not([data-theme]):not(.cbm0) .od-search input:focus,html.cbeta:not([data-theme]):not(.cbm0) .sr-in input:focus,html.cbeta:not([data-theme]):not(.cbm0) .pane input[type=search]:focus,html.cbeta:not([data-theme]):not(.cbm0) .pane input[type=text]:focus { box-shadow:inset 0 0 0 2px #2c56d0,0 0 0 .25rem rgba(44,86,208,.15) }
+html.cbeta:not([data-theme]):not(.cbm0) .li { background:var(--glass);box-shadow:var(--glass-sh);color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .li.focus { background:var(--porc)!important;color:#fff!important;box-shadow:var(--ring),0 .5rem 1.2rem rgba(20,22,28,.25)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .set-v { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .li.focus .set-v,html.cbeta:not([data-theme]):not(.cbm0) .li.focus small,html.cbeta:not([data-theme]):not(.cbm0) .li.focus .c { color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .li small { color:var(--tx3) }
+html.cbeta:not([data-theme]):not(.cbm0) #mine .li .pb { background:rgba(28,30,34,.11) }
+html.cbeta:not([data-theme]):not(.cbm0) .tg .tb { background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(28,30,34,.12) }
+html.cbeta:not([data-theme]):not(.cbm0) .tg .tb.focus { background:var(--porc)!important;color:#fff!important }
+html.cbeta:not([data-theme]):not(.cbm0) .kb button,html.cbeta:not([data-theme]):not(.cbm0) .pad button { background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(28,30,34,.12) }
+html.cbeta:not([data-theme]):not(.cbm0) .kb button.sel,html.cbeta:not([data-theme]):not(.cbm0) .pad button.focus { background:var(--porc);color:#fff;box-shadow:var(--ring) }
+
+/* now-playing banner, VOD bar, mini player, number entry (float over video: frosted white) */
+html.cbeta:not([data-theme]):not(.cbm0) .banner,html.cbeta:not([data-theme]):not(.cbm0) #vodbar { background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(246,246,243,.97));color:var(--tx);box-shadow:inset 0 0 0 1px rgba(28,30,34,.08),0 1rem 2.6rem rgba(10,12,16,.35) }
+html.cbeta:not([data-theme]):not(.cbm0).lite .banner,html.cbeta:not([data-theme]):not(.cbm0).lite #vodbar,html.cbeta:not([data-theme]):not(.cbm0).tv .banner,html.cbeta:not([data-theme]):not(.cbm0).tv #vodbar { background:#fafaf8 }
+html.cbeta:not([data-theme]):not(.cbm0) .banner .bn-title,html.cbeta:not([data-theme]):not(.cbm0) .bn-title,html.cbeta:not([data-theme]):not(.cbm0) .vb-title { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .bn-sub,html.cbeta:not([data-theme]):not(.cbm0) .bn-meta,html.cbeta:not([data-theme]):not(.cbm0) .bn-next,html.cbeta:not([data-theme]):not(.cbm0) .vb-meta { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .bbtn { background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(28,30,34,.14) }
+html.cbeta:not([data-theme]):not(.cbm0) .bbtn.focus,html.cbeta:not([data-theme]):not(.cbm0) .bbtn:focus-visible { background:var(--porc)!important;color:#fff!important;box-shadow:var(--ring)!important }
+html.cbeta:not([data-theme]):not(.cbm0) #mini { background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(246,246,243,.98));color:var(--tx);box-shadow:0 0 0 1px rgba(28,30,34,.10),0 1.2rem 2.6rem rgba(10,12,16,.3) }
+html.cbeta:not([data-theme]):not(.cbm0).lite #mini { background:#fafaf8 }
+html.cbeta:not([data-theme]):not(.cbm0) .mg-r.on { background:rgba(28,30,34,.07);box-shadow:0 0 0 .16rem #2c56d0 }
+html.cbeta:not([data-theme]):not(.cbm0) .mg-r .pb { background:rgba(28,30,34,.11) }
+
+/* dialogs, details sheet, power screen */
+html.cbeta:not([data-theme]):not(.cbm0) #dlg,html.cbeta:not([data-theme]):not(.cbm0) #details { background:rgba(26,28,32,.42) }
+html.cbeta:not([data-theme]):not(.cbm0).lite #dlg,html.cbeta:not([data-theme]):not(.cbm0).lite #details { background:rgba(26,28,32,.6) }
+html.cbeta:not([data-theme]):not(.cbm0) #dlg .dlg-box,html.cbeta:not([data-theme]):not(.cbm0) #details .dt-box { background:#fbfbf9;color:var(--tx);box-shadow:0 0 0 1px rgba(28,30,34,.10),0 2rem 4.4rem rgba(10,12,16,.35) }
+html.cbeta:not([data-theme]):not(.cbm0) .dlg-t,html.cbeta:not([data-theme]):not(.cbm0) .dt-body h2 { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .dt-body p,html.cbeta:not([data-theme]):not(.cbm0) .dlg-box p { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) #power { background:#f7f7f5 url(marble.jpg) center/cover no-repeat;color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) #power .pw-sub { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .pw-app { color:var(--tx);background:#fff;box-shadow:inset 0 0 0 1px rgba(28,30,34,.12) }
+html.cbeta:not([data-theme]):not(.cbm0) .pw-app:hover,html.cbeta:not([data-theme]):not(.cbm0) .pw-app:focus,html.cbeta:not([data-theme]):not(.cbm0) .pw-app.focus { background:var(--porc);color:#fff }
+
+/* On Demand */
+html.cbeta:not([data-theme]):not(.cbm0) .bx-hero,html.cbeta:not([data-theme]):not(.cbm0) .bx-det { background:#fbfbf9;box-shadow:inset 0 0 0 1px rgba(28,30,34,.09),0 1.6rem 3.4rem rgba(20,22,28,.16) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-hbg,html.cbeta:not([data-theme]):not(.cbm0) .bx-dbg { background-color:#efefec;filter:blur(34px) saturate(1.1) brightness(1.05);opacity:.55 }
+html.cbeta:not([data-theme]):not(.cbm0).tv .bx-hbg,html.cbeta:not([data-theme]):not(.cbm0).lite .bx-hbg,html.cbeta:not([data-theme]):not(.cbm0).tv .bx-dbg,html.cbeta:not([data-theme]):not(.cbm0).lite .bx-dbg { filter:none;opacity:.16 }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-hshade { background:linear-gradient(90deg,rgba(251,251,249,.97) 0%,rgba(251,251,249,.9) 42%,rgba(251,251,249,.55) 75%,rgba(251,251,249,.7) 100%) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-dshade { background:linear-gradient(90deg,rgba(251,251,249,.72),rgba(251,251,249,.94) 40%,rgba(251,251,249,.97)) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-ht,html.cbeta:not([data-theme]):not(.cbm0) .bx-ph h1,html.cbeta:not([data-theme]):not(.cbm0) .odx h1 { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-hm,html.cbeta:not([data-theme]):not(.cbm0) .bx-hd,html.cbeta:not([data-theme]):not(.cbm0) .bx-ph p { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-kick,html.cbeta:not([data-theme]):not(.cbm0) .bxs-tt small { color:#2c56d0 }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-hpo,html.cbeta:not([data-theme]):not(.cbm0) .bx-dpo { background:#e6e6e2;box-shadow:inset 0 0 0 1px rgba(28,30,34,.1),0 1.2rem 2.4rem rgba(20,22,28,.28) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-hdots i { background:rgba(28,30,34,.2) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-hdots i.on { background:#2a2d32 }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-net { color:var(--tx);background:linear-gradient(150deg,#ffffff,#efefeb);box-shadow:inset 0 0 0 1px rgba(28,30,34,.10),0 .5rem 1.2rem rgba(20,22,28,.10) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-net small { color:var(--tx3) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-dec { background:linear-gradient(150deg,#f2f2ef,#e2e2de) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-net.focus,html.cbeta:not([data-theme]):not(.cbm0) .bx-net:hover { background:var(--porc);color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-net.focus { box-shadow:var(--ring),0 .7rem 1.5rem rgba(20,22,28,.25)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-net.focus small,html.cbeta:not([data-theme]):not(.cbm0) .bx-net:hover small { color:var(--ink2) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-castl { color:var(--tx3) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tile { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tn { color:var(--tx);background:linear-gradient(160deg,#f1f1ee,#e2e2de);box-shadow:inset 0 0 0 1px rgba(28,30,34,.10) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tt small { color:var(--tx3) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tp { background:rgba(28,30,34,.11) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tpl { background:rgba(28,30,34,.07);color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tile.focus,html.cbeta:not([data-theme]):not(.cbm0) .bx-tile:hover { background:var(--porc);color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tile.focus { box-shadow:var(--ring),var(--porc-sh)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tile.focus .bx-tn,html.cbeta:not([data-theme]):not(.cbm0) .bx-tile:hover .bx-tn { background:rgba(255,255,255,.14);color:#fff;box-shadow:none }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tile.focus .bx-tpl,html.cbeta:not([data-theme]):not(.cbm0) .bx-tile:hover .bx-tpl { background:#fff;color:#1e2024 }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-tile.focus .bx-tp,html.cbeta:not([data-theme]):not(.cbm0) .bx-tile:hover .bx-tp { background:rgba(255,255,255,.2) }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-back { color:var(--tx);background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 1px rgba(28,30,34,.14),0 4px 14px rgba(20,22,28,.10) }
+html.cbeta:not([data-theme]):not(.cbm0).tv .odx .bx-back,html.cbeta:not([data-theme]):not(.cbm0).lite .odx .bx-back { background:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-back:hover,html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-back.focus { background:var(--porc);color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-back.focus { box-shadow:var(--ring)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-topt { color:var(--tx2);opacity:1 }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-dle { background:#fff;box-shadow:inset 0 0 0 1px rgba(28,30,34,.14);color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-dle:hover,html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-dle.focus { background:var(--porc);color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-dle.s-done,html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-dlb.s-done { color:#13794a }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-dle.s-arm,html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-dlb.s-arm { color:#c4122f }
+html.cbeta:not([data-theme]):not(.cbm0) .bx-dlcard .art,html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-dlth { background:#e6e6e2 }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-empty { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) #od.odx-on .od-prev { box-shadow:0 0 0 1px rgba(28,30,34,.12),0 1rem 2.2rem rgba(10,12,16,.3) }
+
+/* Search */
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-sec h3 { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-top { color:var(--tx);background:linear-gradient(150deg,#ffffff,#f1f1ee);box-shadow:inset 0 0 0 1px rgba(28,30,34,.10),0 .9rem 2rem rgba(20,22,28,.12) }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-top.focus,html.cbeta:not([data-theme]):not(.cbm0) .bxs-top:hover { box-shadow:var(--ring),0 1rem 2.2rem rgba(20,22,28,.2)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-ta { background:#e6e6e2;box-shadow:0 .5rem 1.2rem rgba(20,22,28,.18) }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-ta.lg { background:#f1f1ee }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-tt em { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-ini { color:#fff;background:linear-gradient(150deg,#5d626b,#2b2e34);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 .5rem 1.2rem rgba(20,22,28,.22) }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-pp.focus .bxs-ini,html.cbeta:not([data-theme]):not(.cbm0) .bxs-pp:hover .bxs-ini { box-shadow:var(--ring) }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-ch,html.cbeta:not([data-theme]):not(.cbm0) .bxs-ep,html.cbeta:not([data-theme]):not(.cbm0) .bxs-pp { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-ch.focus,html.cbeta:not([data-theme]):not(.cbm0) .bxs-ch:hover,html.cbeta:not([data-theme]):not(.cbm0) .bxs-ep.focus,html.cbeta:not([data-theme]):not(.cbm0) .bxs-ep:hover { color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-ch.focus,html.cbeta:not([data-theme]):not(.cbm0) .bxs-ep.focus { box-shadow:var(--ring),var(--porc-sh)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .bxs-hint { color:var(--tx3) }
+html.cbeta:not([data-theme]):not(.cbm0) #search h1 { color:var(--tx) }
+
+/* Marble vs. the classic default theme (themes.css "Cable Porcelain", html:not([data-theme]) ... !important) */
+html.cbeta:not([data-theme]):not(.cbm0) .btn.pri,html.cbeta:not([data-theme]):not(.cbm0) .fbtn.pri { background:var(--porc)!important;color:#fff!important;border-color:transparent!important;text-shadow:none!important }
+html.cbeta:not([data-theme]):not(.cbm0) .nv.focus,html.cbeta:not([data-theme]):not(.cbm0) .btn.focus,html.cbeta:not([data-theme]):not(.cbm0) .fbtn.focus,html.cbeta:not([data-theme]):not(.cbm0) .chip.focus,html.cbeta:not([data-theme]):not(.cbm0) .li.focus,html.cbeta:not([data-theme]):not(.cbm0) #remote button.focus { box-shadow:var(--ring),0 .5rem 1.2rem rgba(20,22,28,.22)!important;border-color:transparent!important }
+html.cbeta:not([data-theme]):not(.cbm0) .g-cell.sel { box-shadow:0 0 0 .16rem #fff,0 0 0 .36rem #2c56d0,0 .45rem 1.2rem rgba(20,22,28,.3)!important;border-color:transparent!important }
+html.cbeta:not([data-theme]):not(.cbm0) .nv.on { color:var(--tx)!important;box-shadow:inset 0 0 0 1px rgba(28,30,34,.14),0 1px 3px rgba(28,30,34,.08)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .nv.on.focus { color:#fff!important;box-shadow:var(--ring)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .card.focus .art,html.cbeta:not([data-theme]):not(.cbm0) .card:focus-visible .art { box-shadow:var(--ring),0 1rem 2rem rgba(20,22,28,.28)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .pill.live,html.cbeta:not([data-theme]):not(.cbm0) .bn-live { background:linear-gradient(180deg,#e0284f,#c4122f);color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .hh-bar i,html.cbeta:not([data-theme]):not(.cbm0) .bn-bar i,html.cbeta:not([data-theme]):not(.cbm0) .card .prog i,html.cbeta:not([data-theme]):not(.cbm0) .mg-r .pb i { background:linear-gradient(90deg,#5b4fd6,#2c56d0);box-shadow:none }
+html.cbeta:not([data-theme]):not(.cbm0) .g-now { background:#2c56d0;box-shadow:none }
+html.cbeta:not([data-theme]):not(.cbm0) .g-times .nowpin { background:#2c56d0;color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .brand.big { filter:drop-shadow(0 .8rem 1.6rem rgba(20,22,28,.18)) }
+html.cbeta:not([data-theme]):not(.cbm0) .screen { box-shadow:0 0 0 1px rgba(28,30,34,.12),0 1rem 2.6rem rgba(20,22,28,.25) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-head,html.cbeta:not([data-theme]):not(.cbm0) .g-ch,html.cbeta:not([data-theme]):not(.cbm0) .g-cell,html.cbeta:not([data-theme]):not(.cbm0) .li,html.cbeta:not([data-theme]):not(.cbm0) .btn,html.cbeta:not([data-theme]):not(.cbm0) .fbtn,html.cbeta:not([data-theme]):not(.cbm0) .chip,html.cbeta:not([data-theme]):not(.cbm0) .bbtn { border-color:rgba(28,30,34,.10) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-head { background:var(--glass) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-ch { background:var(--glass) }
+html.cbeta:not([data-theme]):not(.cbm0) .chip { background:var(--glass) }
+html.cbeta:not([data-theme]):not(.cbm0) .bbtn { background:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) #banner,html.cbeta:not([data-theme]):not(.cbm0) #vodbar { background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(246,246,243,.97));border-color:rgba(28,30,34,.10);color:var(--tx);box-shadow:0 1rem 2.6rem rgba(10,12,16,.35) }
+html.cbeta:not([data-theme]):not(.cbm0).lite #banner,html.cbeta:not([data-theme]):not(.cbm0).lite #vodbar,html.cbeta:not([data-theme]):not(.cbm0).tv #banner,html.cbeta:not([data-theme]):not(.cbm0).tv #vodbar { background:#fafaf8 }
+html.cbeta:not([data-theme]):not(.cbm0) #mini { background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(246,246,243,.98));border-color:rgba(28,30,34,.10);color:var(--tx);box-shadow:0 1.2rem 2.6rem rgba(10,12,16,.3) }
+html.cbeta:not([data-theme]):not(.cbm0) #numentry { background:rgba(250,250,248,.95);border-color:rgba(28,30,34,.12);color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) #toast { background:var(--porc);border-color:transparent;color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) #remote button { background:rgba(255,255,255,.95);border-color:rgba(28,30,34,.12);color:var(--tx);box-shadow:0 .3rem .9rem rgba(10,12,16,.25) }
+html.cbeta:not([data-theme]):not(.cbm0) #remote button.focus { background:var(--porc)!important;color:#fff!important }
+
+/* BottomLine ticker */
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker { background:rgba(250,250,248,.96);border-top:1px solid rgba(28,30,34,.14);border-left:0;border-right:0;border-bottom:0;box-shadow:0 -6px 22px rgba(10,12,16,.16);color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-brand { background:var(--porc);color:#fff;box-shadow:4px 0 12px rgba(10,12,16,.18) }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-time { background:rgba(255,255,255,.16) }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-item { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-tag { background:rgba(28,30,34,.08);color:#2a2d33 }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-tag.sc { background:#f1cf86;color:#3a2600 }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-tag.wx { background:#2563c9;color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-tag.on { background:#c4122f;color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-tag.nw { background:#e2e9fb;color:#1c3f99 }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-x { background:rgba(28,30,34,.04);color:#454950;border-left:1px solid rgba(28,30,34,.1) }
+html.cbeta:not([data-theme]):not(.cbm0) #cable-ticker .tk-x:hover { background:rgba(28,30,34,.1);color:var(--tx) }
+
+/* video-area screens stay dark: technical difficulties / locked channel text stays white */
+html.cbeta:not([data-theme]):not(.cbm0) #snow,html.cbeta:not([data-theme]):not(.cbm0) #lockv,html.cbeta:not([data-theme]):not(.cbm0) #cover,html.cbeta:not([data-theme]):not(.cbm0) #ovslate { color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) #snow .snowtxt span,html.cbeta:not([data-theme]):not(.cbm0) #lockv span,html.cbeta:not([data-theme]):not(.cbm0) #lockv p,html.cbeta:not([data-theme]):not(.cbm0) #lockv small { color:rgba(255,255,255,.75) }
+
+/* channel logos drawn for dark screens (mostly white): beta.js marks them .cb-lw; show them as a graphite silhouette */
+html.cbeta:not([data-theme]):not(.cbm0) img.cb-lw { filter:brightness(0) opacity(.82) }
+html.cbeta:not([data-theme]):not(.cbm0) .g-row.chsel .g-ch img.cb-lw,html.cbeta:not([data-theme]):not(.cbm0) .bxs-ch.focus img.cb-lw,html.cbeta:not([data-theme]):not(.cbm0) .bxs-ch:hover img.cb-lw { filter:none }
+
+/* Marble: intro + "Who's watching?" (beta/intro.js #cbi; these selectors outrank its injected #cbi rules) */
+html.cbeta:not([data-theme]):not(.cbm0) #cbi { color:#1b1d21;background:#f7f7f5 }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-bg { background:#f7f7f5 url(marble.jpg) center/cover no-repeat }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-floor { background:linear-gradient(90deg,rgba(28,30,34,0),rgba(28,30,34,.22),rgba(28,30,34,0)) }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-glow { background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.5) 55%,rgba(255,255,255,0)) }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-shadow { background:radial-gradient(closest-side,rgba(20,22,28,.38),rgba(20,22,28,.14) 55%,rgba(20,22,28,0)) }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-rip { border-color:rgba(28,30,34,.28) }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-h { color:#1b1d21 }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-av { box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 24px rgba(0,0,30,.18),0 12px 26px rgba(20,22,28,.22) }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-av i { background:#1e2024;color:#fff;box-shadow:0 3px 8px rgba(20,22,28,.25) }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-nm { color:#454950 }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-p:hover .cbi-av,html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-p.f .cbi-av,html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-p:focus-visible .cbi-av { box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 4px #fff,0 0 0 8px #2c56d0,0 20px 40px rgba(20,22,28,.28) }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-p:hover .cbi-nm,html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-p.f .cbi-nm { color:#1b1d21 }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-add .cbi-av { background:rgba(255,255,255,.7);border-color:rgba(28,30,34,.3);color:#5f636b }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-m { background:#fff;border-color:rgba(28,30,34,.18);color:#454950 }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-m.f,html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-m:hover { background:#202226;color:#fff;border-color:#202226;box-shadow:0 0 0 3px #fff,0 0 0 6px #2c56d0!important }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-w .a { box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 0 4px #fff,0 18px 50px rgba(20,22,28,.25) }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-w .l1 { color:#454950 }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-w .l2 { background:linear-gradient(180deg,#2a2d33 20%,#7d828b);-webkit-background-clip:text;background-clip:text }
+html.cbeta:not([data-theme]):not(.cbm0) #cbi .cbi-w .l3 { color:#2c56d0 }
+html.cbeta:not([data-theme]):not(.cbm0) .odx .bx-top { background:linear-gradient(180deg,rgba(247,247,245,.97) 0%,rgba(247,247,245,.94) 78%,rgba(247,247,245,0) 100%) }
+/* in-app notification banner (notify.js #cnf) */
+html.cbeta:not([data-theme]):not(.cbm0) #cnf { background:rgba(252,252,250,.97);color:var(--tx);border-color:rgba(28,30,34,.12);box-shadow:0 12px 36px rgba(10,12,16,.22) }
+
+/* cx dialogs (cx.css: profiles, Manage profiles, kids PIN pad, Catch Up, Watch Party, Perks features) */
+html.cbeta:not([data-theme]):not(.cbm0) .cx-ov { background:rgba(26,28,32,.42);color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-box { background:#fbfbf9;box-shadow:0 0 0 1px rgba(28,30,34,.10),0 1.6rem 4rem rgba(10,12,16,.35) }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-sub,html.cbeta:not([data-theme]):not(.cbm0) .pf-tog small,html.cbeta:not([data-theme]):not(.cbm0) .cu-d { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-lbl,html.cbeta:not([data-theme]):not(.cbm0) .cu-day { color:var(--tx3) }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-b,html.cbeta:not([data-theme]):not(.cbm0) .cx-x,html.cbeta:not([data-theme]):not(.cbm0) .pf-opt,html.cbeta:not([data-theme]):not(.cbm0) .pf-tog,html.cbeta:not([data-theme]):not(.cbm0) .cx-pad button,html.cbeta:not([data-theme]):not(.cbm0) .cu-it { background:#fff;color:var(--tx);box-shadow:inset 0 0 0 1px rgba(28,30,34,.14) }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-b.pri { background:var(--porc);color:#fff;box-shadow:none }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-b.warn { background:#fbe5e8;color:#9b1027;box-shadow:inset 0 0 0 1px rgba(155,16,39,.25) }
+html.cbeta:not([data-theme]):not(.cbm0) .cu-it:hover { background:#f1f1ee }
+html.cbeta:not([data-theme]):not(.cbm0) .cu-tm { color:#2c56d0 }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-in,html.cbeta:not([data-theme]):not(.cbm0) .cx-pin i,html.cbeta:not([data-theme]):not(.cbm0) .pt-share,html.cbeta:not([data-theme]):not(.cbm0) .pt-chat,html.cbeta:not([data-theme]):not(.cbm0) .pt-ppl { background:#fff;color:var(--tx);border-color:rgba(28,30,34,.18) }
+html.cbeta:not([data-theme]):not(.cbm0) .pt-link { color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .pt-share { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .pf-tog b { background:#e6e6e2;color:var(--tx) }
+html.cbeta:not([data-theme]):not(.cbm0) .pf-tog.on b { background:#13794a;color:#fff }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-on,html.cbeta:not([data-theme]):not(.cbm0) .cx-f:focus-visible { box-shadow:var(--ring)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-who { background:#f7f7f5 url(marble.jpg) center/cover no-repeat }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-who .cx-box { background:none;box-shadow:none }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-who .cx-on .pf-av { box-shadow:0 0 0 4px #fff,0 0 0 8px #2c56d0 }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-who .cx-b.cx-on { box-shadow:var(--ring)!important }
+html.cbeta:not([data-theme]):not(.cbm0) .pf-nm { color:var(--tx2) }
+html.cbeta:not([data-theme]):not(.cbm0) .pf-av { box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 .5rem 1.2rem rgba(20,22,28,.16) }
+html.cbeta:not([data-theme]):not(.cbm0) .pf-add .pf-av { background:#fff;color:var(--tx3);box-shadow:inset 0 0 0 2px rgba(28,30,34,.16) }
+html.cbeta:not([data-theme]):not(.cbm0) .pf-cur .pf-av { box-shadow:inset 0 0 0 3px #fff,0 0 0 2px rgba(28,30,34,.35) }
+html.cbeta:not([data-theme]):not(.cbm0) .pf-opt.sel { box-shadow:inset 0 0 0 3px #2c56d0 }
+html.cbeta:not([data-theme]):not(.cbm0) .pf-kid { background:#1e2024;color:#fff }
+/* ...but Pause & Rewind / Catch Up player (video) and Cable Wrapped stories keep their dark look */
+html.cbeta:not([data-theme]):not(.cbm0) .cx-ts,html.cbeta:not([data-theme]):not(.cbm0) .cx-wr { color:#f3f5fa }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-ts { background:#000 }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-ts .cx-box { background:#000;box-shadow:none }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-wr .cx-box { background:radial-gradient(ellipse at 30% 10%,#2a3a7a 0%,#0a0f22 55%,#3a0a18 100%);color:#f3f5fa }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-ts .cx-b,html.cbeta:not([data-theme]):not(.cbm0) .cx-wr .cx-b { background:#20263a;color:#fff;box-shadow:none }
+html.cbeta:not([data-theme]):not(.cbm0) .cx-ts .cx-b.pri,html.cbeta:not([data-theme]):not(.cbm0) .cx-wr .cx-b.pri { background:#e8173f }
