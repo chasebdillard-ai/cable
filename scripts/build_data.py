@@ -257,6 +257,25 @@ def main() -> int:
         out, chunks = build(now=cut - CUT_DAYS * 86400)
     else:
         out, chunks = build()
+    # Beta On Demand / search index (search/odx.json, read only by the opt-in beta): built from catalog.json + scripts/cache
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from build_odx import build_odx
+        odx = build_odx(json.loads((ROOT / "catalog.json").read_text(encoding="utf-8")))
+    except Exception as e:      # never block the lineup build on the beta index
+        print("warning: build_odx failed (search/odx.json not updated):", e, file=sys.stderr)
+        odx = {}
+    if a.check:
+        stale = [p for p, b in odx.items() if not (ROOT / p).exists() or (ROOT / p).read_bytes() != b]
+        if stale:
+            print("OUT OF SYNC: " + ", ".join(stale) + " is stale (run python3 scripts/build_data.py)", file=sys.stderr)
+            return 1
+    else:
+        for p, b in odx.items():
+            f = ROOT / p
+            f.parent.mkdir(parents=True, exist_ok=True)
+            if not f.exists() or f.read_bytes() != b:
+                f.write_bytes(b)
     html = (ROOT / "index.html").read_text(encoding="utf-8")
     if not BLOCK_RE.search(html):
         print("index.html has no <!--cable-data--> block", file=sys.stderr)

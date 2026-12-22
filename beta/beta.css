@@ -1,0 +1,124 @@
+/* Cable BETA design ("Porcelain"), 2026-12-21. Loaded ONLY for opt-in beta devices (?beta=1). Applies to the default look
+   (no era theme picked). Generated from /workspace/work/redesign/src/beta.css: "html.cbeta:not([data-theme])" = html.cbeta:not([data-theme]).
+   Deep navy base, pearl / porcelain-white highlights, glass surfaces with a lit top edge. Inter for UI, Sora for titles. */
+html.cbeta:not([data-theme]) {
+  --bg:#050a1c;--bg2:#08102a;--s1:#0c1534;--s2:#111c42;--s3:#18275a;--s4:#22356f;
+  --ln:rgba(186,206,255,.09);--ln2:rgba(186,206,255,.2);
+  --tx:#f6f8fd;--tx2:#b8c3e0;--tx3:#8390b4;--red:#ff2d5e;--red2:#ff4470;--gold:#ffc65a;--ice:#8ec5ff;--ok:#3ddc97;
+  --pf:#6ea8ff;--pf2:#9b7bff;
+  --r:.8rem;--r2:1.2rem;--fx:cubic-bezier(.22,.8,.24,1);
+  --porc:linear-gradient(180deg,#ffffff 0%,#f1f4fb 45%,#dde4f2 100%);
+  --porc-sh:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(30,50,120,.10),0 .5rem 1.4rem rgba(0,6,30,.45);
+  --glass:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03));
+  --glass-sh:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(186,206,255,.07);
+  --ink:#0a1433;--ink2:#3b4767;
+  --disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+html.cbeta:not([data-theme]).wf { --disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif }
+html.cbeta:not([data-theme]) body,html.cbeta:not([data-theme]) #tv { background:#050a1c }
+html.cbeta:not([data-theme]) #tv { background:radial-gradient(80% 55% at 12% -5%,rgba(92,80,255,.22),rgba(92,80,255,0) 65%),radial-gradient(70% 60% at 100% 105%,rgba(30,130,255,.16),rgba(30,130,255,0) 65%),linear-gradient(180deg,#081236 0%,#050a1c 42%,#040817 100%) }
+
+/* ---------- type scale ---------- */
+html.cbeta:not([data-theme]) .hh-title,html.cbeta:not([data-theme]) .g-ititle,html.cbeta:not([data-theme]) .row h2,html.cbeta:not([data-theme]) .od-logo,html.cbeta:not([data-theme]) .pane h1,html.cbeta:not([data-theme]) .pane h2,html.cbeta:not([data-theme]) .dt-body h2,html.cbeta:not([data-theme]) .dlg-t { font-family:var(--disp);letter-spacing:-.015em }
+html.cbeta:not([data-theme]) .hh-title { font-weight:700;font-size:clamp(2rem,3.4vw,3.6rem);line-height:1.04 }
+html.cbeta:not([data-theme]) .row h2 { font-weight:600;font-size:1.32rem;letter-spacing:-.01em }
+html.cbeta:not([data-theme]) .row h2 small { font:500 .82rem var(--ui);color:var(--tx3);letter-spacing:0 }
+
+/* ---------- top bar / tab bar ---------- */
+html.cbeta:not([data-theme]) #nav { background:linear-gradient(180deg,rgba(5,10,28,.94) 0%,rgba(5,10,28,.72) 70%,rgba(5,10,28,0) 100%) }
+html.cbeta:not([data-theme]) .nv { font-family:var(--ui);font-weight:600;letter-spacing:.005em;color:var(--tx2);transition:background-color .2s var(--fx),color .2s var(--fx),box-shadow .2s var(--fx) }
+html.cbeta:not([data-theme]) .nv.on { color:#fff;background:var(--glass);box-shadow:var(--glass-sh) }
+html.cbeta:not([data-theme]) .nv.focus,html.cbeta:not([data-theme]) .nv:focus-visible { background:var(--porc)!important;color:var(--ink)!important;box-shadow:var(--porc-sh)!important }
+html.cbeta:not([data-theme]) .nv-clock { font-family:var(--ui);font-weight:600;color:var(--tx2) }
+@media (max-width:760px),(orientation:portrait) and (max-width:900px) {
+  html.cbeta:not([data-theme]):not(.tv) #nav { background:rgba(6,11,30,.88);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 -1px 0 rgba(186,206,255,.1) }
+  html.cbeta:not([data-theme]):not(.tv) .nv.on { background:none;box-shadow:none }
+  html.cbeta:not([data-theme]):not(.tv) .nv.on svg { color:var(--pf) }
+  html.cbeta:not([data-theme]):not(.tv) .nv.on::after { background:var(--pf) }
+}
+
+/* ---------- buttons, chips, pills ---------- */
+html.cbeta:not([data-theme]) .btn,html.cbeta:not([data-theme]) .fbtn,html.cbeta:not([data-theme]) .bbtn { font-family:var(--ui);font-weight:600;background:var(--glass);box-shadow:var(--glass-sh);color:var(--tx);border:0;transition:transform .18s var(--fx),background .18s,box-shadow .18s }
+html.cbeta:not([data-theme]) .btn.pri { background:var(--porc);color:var(--ink);box-shadow:var(--porc-sh) }
+html.cbeta:not([data-theme]) .btn.pri svg { color:var(--ink) }
+html.cbeta:not([data-theme]) .focus,html.cbeta:not([data-theme]) .f:focus-visible,html.cbeta:not([data-theme]) .btn:focus-visible,html.cbeta:not([data-theme]) .fbtn:focus-visible { box-shadow:0 0 0 .19rem #fff,0 0 0 .42rem rgba(110,168,255,.45),0 .7rem 1.8rem rgba(0,6,30,.55)!important }
+html.cbeta:not([data-theme]) .btn.focus:not(.pri),html.cbeta:not([data-theme]) .fbtn.focus { background:var(--porc);color:var(--ink) }
+html.cbeta:not([data-theme]) .chip { font-family:var(--ui);font-weight:600;font-size:.86rem;background:var(--glass);box-shadow:var(--glass-sh);color:var(--tx2) }
+html.cbeta:not([data-theme]) .chip.on { background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.18) }
+html.cbeta:not([data-theme]) .chip.focus { background:var(--porc)!important;color:var(--ink)!important }
+html.cbeta:not([data-theme]) .chip.tj { background:none;box-shadow:inset 0 0 0 1px var(--ln2) }
+html.cbeta:not([data-theme]) .pill.live { background:linear-gradient(180deg,#ff5a80,#e8174d);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35) }
+
+/* ---------- Home ---------- */
+html.cbeta:not([data-theme]) .hh-kick .pill { letter-spacing:.08em }
+html.cbeta:not([data-theme]) .hh-sub { color:var(--tx2) }
+html.cbeta:not([data-theme]) .hh-bar { height:.32rem;background:rgba(255,255,255,.12) }
+html.cbeta:not([data-theme]) .hh-bar i,html.cbeta:not([data-theme]) .card .prog i,html.cbeta:not([data-theme]) .bn-bar i { background:linear-gradient(90deg,var(--pf2),var(--pf));box-shadow:0 0 10px rgba(110,168,255,.55) }
+html.cbeta:not([data-theme]) .hh-pv { border-radius:1.25rem;box-shadow:0 0 0 1px rgba(186,206,255,.12),0 2rem 4rem rgba(0,4,24,.6) }
+html.cbeta:not([data-theme]) .hh-dots i.on { background:var(--porc) }
+html.cbeta:not([data-theme]) .card { border-radius:1rem;transition:transform .26s var(--fx) }
+html.cbeta:not([data-theme]) .card .art { border-radius:1rem;background:linear-gradient(160deg,#1b2a60,#0d1638);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(186,206,255,.08),0 .6rem 1.4rem rgba(0,4,24,.4) }
+html.cbeta:not([data-theme]) .card .art::after { content:"";position:absolute;left:0;right:0;top:0;height:45%;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0));pointer-events:none;border-radius:1rem 1rem 0 0 }
+html.cbeta:not([data-theme]) .card .ct { font-family:var(--ui);font-weight:600;font-size:.98rem;margin-top:.65rem }
+html.cbeta:not([data-theme]) .card .cs { color:var(--tx3);font-size:.82rem }
+html.cbeta:not([data-theme]) .card.focus,html.cbeta:not([data-theme]) .card:focus-visible { transform:translateY(-.25rem) scale(1.045);box-shadow:none!important }
+html.cbeta:not([data-theme]) .card.focus .art,html.cbeta:not([data-theme]) .card:focus-visible .art { box-shadow:0 0 0 .19rem #fff,0 0 0 .45rem rgba(110,168,255,.42),0 1.2rem 2.4rem rgba(0,4,24,.65) }
+@media (hover:hover) { html.cbeta:not([data-theme]) .card:hover { transform:translateY(-.2rem) } }
+
+/* ---------- Guide ---------- */
+html.cbeta:not([data-theme]) .g-ititle { font-weight:700;font-size:clamp(1.35rem,2.1vw,2.1rem);line-height:1.1 }
+html.cbeta:not([data-theme]) .g-imeta { font-family:var(--ui);font-weight:500;color:var(--tx2) }
+html.cbeta:not([data-theme]) .g-idesc { color:var(--tx3);line-height:1.5 }
+html.cbeta:not([data-theme]) .g-prev { border-radius:1.1rem;box-shadow:0 0 0 1px rgba(186,206,255,.12),0 1.4rem 3rem rgba(0,4,24,.55) }
+html.cbeta:not([data-theme]) .g-poster { border-radius:.9rem;box-shadow:0 0 0 1px rgba(186,206,255,.12),0 .8rem 1.8rem rgba(0,4,24,.5) }
+html.cbeta:not([data-theme]) .g-head { border-bottom:0;background:var(--glass);box-shadow:var(--glass-sh);border-radius:.8rem;margin-bottom:.35rem;color:var(--tx2);font-family:var(--ui) }
+html.cbeta:not([data-theme]) .g-date { font-family:var(--ui);font-weight:700;color:#fff }
+html.cbeta:not([data-theme]) .g-times span { border-left:1px solid rgba(186,206,255,.12);font-weight:600;font-variant-numeric:tabular-nums }
+html.cbeta:not([data-theme]) .g-times .nowpin { top:50%;margin-top:-.8em;background:linear-gradient(180deg,#8bb9ff,#5a8dff);color:#061033;box-shadow:0 .25rem .7rem rgba(0,6,30,.5),inset 0 1px 0 rgba(255,255,255,.6);border-radius:99px;font:700 .7rem/1 var(--ui);padding:.4em .62em }
+html.cbeta:not([data-theme]) .g-rows { background:transparent }
+html.cbeta:not([data-theme]) .g-now { width:2px;background:rgba(120,175,255,.5);box-shadow:0 0 8px rgba(110,168,255,.45) }
+html.cbeta:not([data-theme]) .g-ch { background:var(--glass);box-shadow:var(--glass-sh);border-radius:.8rem }
+html.cbeta:not([data-theme]) .g-ch .num { font-family:var(--ui);font-weight:700;color:var(--tx2) }
+html.cbeta:not([data-theme]) .g-row.cur .g-ch { box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(110,168,255,.45) }
+html.cbeta:not([data-theme]) .g-row.cur .g-ch .num { color:var(--pf) }
+html.cbeta:not([data-theme]) .g-row.chsel .g-ch { background:var(--porc);box-shadow:var(--porc-sh) }
+html.cbeta:not([data-theme]) .g-row.chsel .g-ch .num { color:var(--ink) }
+html.cbeta:not([data-theme]) .g-ch .fav { color:var(--gold) }
+html.cbeta:not([data-theme]) .g-cell { background:linear-gradient(180deg,#152150 0%,#101a40 100%);background-clip:padding-box;border-right:.22rem solid transparent;border-radius:.75rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);font-family:var(--ui);font-weight:600;font-size:.97rem;color:#eef2fb }
+html.cbeta:not([data-theme]) .g-cell small { font-weight:500;font-size:.8em;color:var(--tx3) }
+html.cbeta:not([data-theme]) .g-cell.on { background:linear-gradient(180deg,#1d2d68 0%,#16245a 100%);background-clip:padding-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.12) }
+html.cbeta:not([data-theme]) .g-cell.on small { color:var(--tx2) }
+html.cbeta:not([data-theme]) .g-cell.mv::after { display:none }
+html.cbeta:not([data-theme]) .g-cell.live.ovl { background:linear-gradient(180deg,#1d2d68,#16245a);background-clip:padding-box;box-shadow:inset 3px 0 0 var(--red2),inset 0 1px 0 rgba(255,255,255,.12) }
+html.cbeta:not([data-theme]) .g-cell.ovv { background:linear-gradient(180deg,#1d2d68,#16245a);background-clip:padding-box;box-shadow:inset 3px 0 0 var(--gold),inset 0 1px 0 rgba(255,255,255,.12) }
+html.cbeta:not([data-theme]) .g-cell.sel,html.cbeta:not([data-theme]) .g-cell.ovv.sel,html.cbeta:not([data-theme]) .g-cell.live.ovl.sel { background:var(--porc)!important;background-clip:padding-box!important;color:var(--ink);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(30,50,120,.12),0 .45rem 1.3rem rgba(0,6,30,.55)!important;z-index:2 }
+html.cbeta:not([data-theme]) .g-cell.sel small { color:var(--ink2) }
+html.cbeta:not([data-theme]) .g-cell.sel.dim { background:linear-gradient(180deg,#24366f,#1b2a5c)!important;color:var(--tx);box-shadow:none!important }
+html.cbeta:not([data-theme]) .g-cell .gpb { height:3px;left:0;right:0;bottom:0;border-radius:0;background:rgba(255,255,255,.08) }
+html.cbeta:not([data-theme]) .g-cell .gpb i { border-radius:0 3px 3px 0 }
+html.cbeta:not([data-theme]) .g-cell .gpb i { background:linear-gradient(90deg,var(--pf2),var(--pf)) }
+html.cbeta:not([data-theme]) .g-cell.sel .gpb { background:rgba(10,20,51,.12) }
+html.cbeta:not([data-theme]) .g-cell.sel .gpb i { background:linear-gradient(90deg,#5b5bff,#2f7bff) }
+html.cbeta:not([data-theme]) .g-cell .arr { color:var(--tx3) }
+html.cbeta:not([data-theme]) #guide.g-pan .g-cell { transition:none }
+/* smoother: rows are promoted layers, cells never trigger layout of neighbours */
+html.cbeta:not([data-theme]) .g-row { will-change:transform }
+html.cbeta:not([data-theme]) .g-cell { contain:layout paint style }
+
+/* ---------- On Demand (classic lists that remain), search, panes ---------- */
+html.cbeta:not([data-theme]) .od-logo .odl1,html.cbeta:not([data-theme]) .od-logo .odl2 { font-family:var(--disp) }
+html.cbeta:not([data-theme]) .od-item { font-family:var(--ui);background:var(--glass);box-shadow:var(--glass-sh);border-radius:.8rem }
+html.cbeta:not([data-theme]) .od-item.sel { background:var(--porc)!important;color:var(--ink)!important;box-shadow:var(--porc-sh)!important }
+html.cbeta:not([data-theme]) .od-item.sel .c,html.cbeta:not([data-theme]) .od-item.sel .ic { color:var(--ink2)!important }
+html.cbeta:not([data-theme]) .od-art,html.cbeta:not([data-theme]) .od-prev { border-radius:1.1rem }
+html.cbeta:not([data-theme]) .pane input[type=search],html.cbeta:not([data-theme]) .pane input[type=text] { font-family:var(--ui);background:rgba(255,255,255,.06);border-radius:.9rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(186,206,255,.14);color:#fff }
+html.cbeta:not([data-theme]) #toast { font-family:var(--ui);background:var(--porc);color:var(--ink);box-shadow:var(--porc-sh);border-radius:99px }
+html.cbeta:not([data-theme]) .banner { background:linear-gradient(180deg,rgba(10,18,48,.86),rgba(6,11,30,.94));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1rem 3rem rgba(0,0,0,.5) }
+html.cbeta:not([data-theme]) .bn-title { font-family:var(--disp) }
+html.cbeta:not([data-theme]) #dlg .dlg-box,html.cbeta:not([data-theme]) #details .dt-box { background:linear-gradient(180deg,#121d47,#0a1232);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2rem 5rem rgba(0,0,0,.6);border-radius:1.3rem }
+
+/* TVs and lite devices: no blur (costly on Fire TV / Tizen) */
+html.cbeta:not([data-theme]).tv #nav,html.cbeta:not([data-theme]).lite #nav,html.cbeta:not([data-theme]).tv .banner,html.cbeta:not([data-theme]).lite .banner { -webkit-backdrop-filter:none!important;backdrop-filter:none!important }
+html.cbeta:not([data-theme]).lite .card .art::after { display:none }
+@media (prefers-reduced-motion:reduce) { html.cbeta:not([data-theme]) .card,html.cbeta:not([data-theme]) .nv,html.cbeta:not([data-theme]) .btn { transition:none } html.cbeta:not([data-theme]) .card.focus { transform:none } }

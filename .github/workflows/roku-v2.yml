@@ -52,7 +52,7 @@ jobs:
 
       - name: Commit roku/v2 if it changed
         run: |
-          git add -A roku/v2 data index.html cable.m3u catalog.json live.json
+          git add -A roku/v2 data search index.html cable.m3u catalog.json live.json
           if git diff --cached --quiet; then
             echo "roku/v2 and data/ unchanged"; exit 0
           fi
