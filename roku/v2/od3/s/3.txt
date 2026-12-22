@@ -2439,7 +2439,7 @@ roh on honorclub episode 58 442024	63778
 roh on honorclub episode 69 6202024	63779
 wrestling revolver vs hog house of glory wrestling 452024	63780
 maple leaf pro forged in excellence night 1 10192024	63781
-wrestling revolver once upon a time in iowa 1162022	63782
+once upon a time in iowa january 16 2022 wrestling revolver	63782
 roh on honorclub episode 108 3202025	63783
 roh 40 20260723 roh on honorclub 176 7232026	63784
 roh final battle 2024 12202024	63785
@@ -2452,28 +2452,28 @@ roh 42 20260731 roh on honorclub 177 7312026	63791
 roh 43 20260806 roh on honorclub 178 862026	63792
 mid south wrestling ep 121 12301981	63793
 roh 46 20260820 roh on honorclub 180 duel to the death before dishonor 8202026	63794
-wrestling revolver we did that 452025	63795
+we did that april 5 2025 wrestling revolver	63795
 jcw spanksgivin 2024 ppv 11302024	63796
 roh 010 2026 03 05 roh on honorclub 157 352026	63797
 jcw may flowers 5112025	63798
 roh on honorclub 169 642026	63799
 roh 49 20260827 roh on honorclub 181 8272026	63800
-wrestling revolver grit your teeth 3282024	63801
+grit your teeth march 28 2024 wrestling revolver	63801
 jcw devils night 2024 creature double feature ppv 10302024	63802
-wrestling revolver vybe check 192025	63803
-wrestling revolver mox vs gringo 1252024	63804
-wrestling revolver let us cook 5182025	63805
-wrestling revolver taste of truth 8242024	63806
+vybe check january 9 2025 wrestling revolver	63803
+mox vs gringo january 25 2024 wrestling revolver	63804
+let us cook may 18 2025 wrestling revolver	63805
+taste of truth august 24 2024 wrestling revolver	63806
 roh on honorclub 170 6112026	63807
-wrestling revolver tales from the ring 10282017	63808
-wrestling revolver valentines day massacre 2142020	63809
+tales from the ring october 28 2017 wrestling revolver	63808
+valentines day massacre february 14 2020 wrestling revolver	63809
 roh on honorclub 163 4232026	63810
-wrestling revolver no more sorrow 362025	63811
-wrestling revolver unreal 2025 5312025	63812
+no more sorrow march 6 2025 wrestling revolver	63811
+unreal 2025 may 31 2025 wrestling revolver	63812
 roh & mlp global wars canada 2026 3272026	63813
-wrestling revolver another friday 5172024	63814
+another friday may 17 2024 wrestling revolver	63814
 maple leaf pro mayhem night 1 3142025	63815
-wrestling revolver tales from the ring 7 9212024	63816
+tales from the ring 7 september 21 2024 wrestling revolver	63816
 defy all heart 2026 1012026	63817
 roh on honorclub episode 142 11202025	63818
 wrestling society x episode 9 wsxtra	63819
@@ -2487,20 +2487,20 @@ xpw the best of east coast warfare compilation	63826
 roh 37 20260709 roh on honorclub 174 792026	63827
 defy hundredth 8 year anniversary 272025	63828
 xpw baptized in blood ii my bloody valentine 2001 screener copy advance release 2242001	63829
-wrestling revolver whatashow 272024	63830
+whatashow february 17 2024 wrestling revolver	63830
 wrestling society x episode 8 wsxtra	63831
 wrestling society x episode 7 wsxtra	63832
 xpw scene of the crime vhs hq remaster 4212001	63833
 roh on honorclub episode 11 5112023	63834
 xpw cold day in hell 5242008	63835
-wrestling revolver goated 3222025	63836
+goated march 22 2025 wrestling revolver	63836
 xpw baptized in blood iii night of champions advanced vhs 7202002	63837
-wrestling revolver season finale 2024 1272024	63838
+season finale 2024 december 7 2024 wrestling revolver	63838
 roh on honorclub 166 supercard showdown 5142026	63839
-wrestling revolver holiday special 2024 12212024	63840
+holiday special 2024 december 21 2024 wrestling revolver	63840
 xpw new years revolution 3 aftermath 1182003	63841
 wwa championship wrestling 8171968	63842
-wrestling revolver ready or not 3162024	63843
+ready or not march 16 2024 wrestling revolver	63843
 roh on honorclub 160 3262026	63844
 roh on honorclub 158 3122026	63845
 roh 008 2026 02 19 roh on honorclub 155 2192026	63846
@@ -2511,7 +2511,7 @@ roh on honorclub episode 104 2202025	63850
 roh on honorclub 159 3192026	63851
 roh 001 2026 01 01 roh on honorclub 148 112026	63852
 roh 003 2026 01 15 roh on honorclub 150 1152026	63853
-wrestling revolver square game 1312025	63854
+square game january 31 2025 wrestling revolver	63854
 wrestling society x episode 6 wsxtra	63855
 roh 52 20260917 roh on honorclub 184 9172026	63856
 xpw my bloody valentine 2142003	63857
@@ -2525,7 +2525,7 @@ pwu jcw cuffed & caged last man standing 1202007	63864
 xpw redemption screener copy advance release 5262001	63865
 roh 009 2026 02 26 roh on honorclub 156 2262026	63866
 roh 006 2026 02 05 roh on honorclub 153 roh x mpx global wars 252026	63867
-wrestling revolver redacted 4ever 922023	63868
+redacted 4 ever september 2 2023 wrestling revolver	63868
 roh 38 20260716 roh on honorclub 175 7162026	63869
 defy streets of rage 2025 4142025	63870
 defy wraith 2025 11172025	63871
@@ -2563,7 +2563,7 @@ roh 50 20260903 roh on honorclub 182 932026	63902
 xpw best of the black army vhs 1 1 2006 112006	63903
 ovw television episode 1058	63904
 roh death before dishonor 2023 7212023	63905
-wrestling revolver tales from the ring 4 10302021	63906
+tales from the ring 4 october 30 2021 wrestling revolver	63906
 roh anarchy in the uk 8132006	63907
 roh sign of dishonor 782005	63908
 roh punk the final chapter 8132005	63909
@@ -2608,8 +2608,8 @@ roh war of the wire ii 7282006	63947
 roh destiny 632006	63948
 xpw retribution 11242001	63949
 roh beating the odds 962003	63950
-wrestling revolver friday the 16th naito takes dayton 2162018	63951
-wrestling revolver rockstar pro the catalina wrestling mixer 842017	63952
+friday the 16th naito takes dayton february 16 2018 wrestling revolver	63951
+the catalina wrestling mixer august 4 2017 wrestling revolver	63952
 roh buffalo stampede 10152005	63953
 xpw the revolution will be televised vhs 2 15 2001 2152001	63954
 roh death before dishonor iv 7152006	63955
@@ -3212,7 +3212,7 @@ uswa memphis wrestling 1121991	64551
 cwa memphis wrestling wmc 5111985	64552
 roh better than our best 412006	64553
 cwa memphis wrestling 9201986	64554
-wrestling revolver wrestlecircus midnight ish after mania 432017	64555
+midnight ish after mania april 3 2017 wrestling revolver	64555
 uswa memphis wrestling challenge 921989	64556
 cwa memphis wrestling 9121987	64557
 cwa memphis wrestling 3291986	64558
@@ -3516,9 +3516,9 @@ roh dissension 1282006	64855
 cwa memphis wrestling 12311988	64856
 roh ring of homicide 5132006	64857
 wwa championship wrestling 5171969	64858
-wrestling revolver mayhem for all 562023	64859
-wrestling revolver drip 342023	64860
-wrestling revolver night at the moxbury 222023	64861
+mayhem for all may 6 2023 wrestling revolver	64859
+drip march 4 2023 wrestling revolver	64860
+night at the moxbury february 2 2023 wrestling revolver	64861
 cwa memphis wrestling 12271986	64862
 xpw tv 97 682002	64863
 wwa world wrestling all stars the inception 2001	64864
