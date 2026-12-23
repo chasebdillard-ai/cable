@@ -1,19 +1,3 @@
-nathan for you s1 e1	57308
-nathan for you s1 e2	57309
-nathan for you s1 e3	57310
-nathan for you s1 e4	57311
-nathan for you s1 e5	57312
-nathan for you s1 e6	57313
-nathan for you s1 e7	57314
-nathan for you s1 e8	57315
-nathan for you s2 e1	57316
-nathan for you s2 e2	57317
-nathan for you s2 e2	57318
-nathan for you s2 e3	57319
-nathan for you s2 e4	57320
-nathan for you s2 e5	57321
-nathan for you s2 e6	57322
-nathan for you s2 e7	57323
 nathan for you s2 e8	57324
 nathan for you s3 e1	57325
 nathan for you s3 e2	57326
@@ -354,8 +338,6 @@ beavis and butt head s3 e15 citizen butt head	57660
 beavis and butt head s3 e16 politically correct	57661
 beavis and butt head s3 e17 ball breakers	57662
 beavis and butt head s3 e18 meet god	57663
-beavis and butt head s4 e13 the final judgement of beavis	57686
-beavis and butt head s4 e14 pool toys	57687
 beavis and butt head s4 e15 madame blavatsky	57688
 beavis and butt head s4 e16 s island	57689
 beavis and butt head s4 e17 figure drawing	57690
@@ -3486,7 +3468,6 @@ star trek voyager s2 e15 threshold	60820
 star trek voyager s2 e16 meld	60821
 star trek voyager s2 e17 dreadnought	60822
 star trek voyager s2 e18 death wish	60823
-star trek voyager s3 e10 warlord	60841
 star trek voyager s3 e11 the q and the grey	60842
 star trek voyager s3 e12 macrocosm	60843
 star trek voyager s3 e13 fair trade	60844
@@ -3998,3 +3979,22 @@ the twilight zone s1 e37	61349
 the twilight zone s1 e38	61350
 the twilight zone s1 e39	61351
 the twilight zone s1 e40	61352
+the twilight zone s1 e41	61353
+the twilight zone s1 e42	61354
+the twilight zone s1 e43	61355
+the twilight zone s1 e44	61356
+shasta mcnasty s1 e1	61357
+shasta mcnasty s1 e2	61358
+shasta mcnasty s1 e3	61359
+shasta mcnasty s1 e4	61360
+shasta mcnasty s1 e5	61361
+shasta mcnasty s1 e6	61362
+shasta mcnasty s1 e7	61363
+shasta mcnasty s1 e8	61364
+shasta mcnasty s1 e9	61365
+shasta mcnasty s1 e10	61366
+shasta mcnasty s1 e11	61367
+shasta mcnasty s1 e12	61368
+shasta mcnasty s1 e13	61369
+shasta mcnasty s1 e14	61370
+shasta mcnasty s1 e15	61371

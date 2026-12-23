@@ -1,22 +1,3 @@
-the twilight zone s1 e41	61353
-the twilight zone s1 e42	61354
-the twilight zone s1 e43	61355
-the twilight zone s1 e44	61356
-shasta mcnasty s1 e1	61357
-shasta mcnasty s1 e2	61358
-shasta mcnasty s1 e3	61359
-shasta mcnasty s1 e4	61360
-shasta mcnasty s1 e5	61361
-shasta mcnasty s1 e6	61362
-shasta mcnasty s1 e7	61363
-shasta mcnasty s1 e8	61364
-shasta mcnasty s1 e9	61365
-shasta mcnasty s1 e10	61366
-shasta mcnasty s1 e11	61367
-shasta mcnasty s1 e12	61368
-shasta mcnasty s1 e13	61369
-shasta mcnasty s1 e14	61370
-shasta mcnasty s1 e15	61371
 shasta mcnasty s1 e16	61372
 shasta mcnasty s1 e17	61373
 shasta mcnasty s1 e18	61374
@@ -3998,3 +3979,22 @@ e true hollywood story family feud	65370
 e true hollywood story hollywood squares	65371
 e true hollywood story home improvement	65372
 e true hollywood story jerry lewis	65373
+e true hollywood story john belushi	65374
+e true hollywood story linda lovelace	65375
+e true hollywood story nick nolte	65376
+e true hollywood story pee wee herman	65377
+e true hollywood story hr pufnstuf	65378
+e true hollywood story savannah	65379
+e true hollywood story scream queens	65380
+e true hollywood story traci lords	65381
+e true hollywood story the last days of elvis	65382
+e true hollywood story the last days of john f kennedy jr	65383
+e true hollywood story jaws	65384
+e true hollywood story elvis in hollywood	65385
+e true hollywood story ginger lynn	65386
+e true hollywood story dean martin	65387
+e true hollywood story frank sinatra	65388
+e true hollywood story sammy davis jr	65389
+e true hollywood story the rat pack	65390
+e true hollywood story full house	65391
+e true hollywood story i dream of jeannie	65392

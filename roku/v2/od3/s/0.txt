@@ -1082,8 +1082,6 @@ night court santa goes downtown	50087
 night court the former harry stone	50088
 night court welcome back momma	50089
 night court the eye of the beholder	50090
-night court death threat	50091
-night court once in love with harry	50092
 night court quadrangle of love	50093
 night court wonder drug	50094
 night court some like it hot	50095
@@ -1101,12 +1099,6 @@ night court harry and the madam	50106
 night court inside harry stone	50107
 night court the blizzard	50108
 night court take my wife please	50109
-night court the birthday visitor	50110
-night court dans parents	50111
-night court nuts about harry	50112
-night court an old flame	50113
-night court the gypsy	50114
-night court battling bailiff	50115
 night court billies valentine	50116
 night court married alive	50117
 night court mac and quon le together again	50118
@@ -3998,3 +3990,11 @@ stardom golden week fight tour day 3 05 05 21	53006
 stardom in bolfert toyama multipurpose hall 06 12 20	53007
 stardom in chiba 11 12 21	53008
 stardom in chiba 20 02 22	53009
+stardom in koriyama fukushima 28 11 21	53010
+stardom in matsuyama ehime 09 04 22	53011
+stardom in new sunpia tochigi 21 11 20	53012
+stardom in osaka 05 03 22	53013
+stardom in osaka night show 28 03 21	53014
+stardom in ueda creation center 21 05 22	53015
+stardom nagoya two days day 1 02 10 21	53016
+stardom nagoya two days day 2 28 02 21	53017

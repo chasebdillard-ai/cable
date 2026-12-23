@@ -1,22 +1,3 @@
-e true hollywood story john belushi	65374
-e true hollywood story linda lovelace	65375
-e true hollywood story nick nolte	65376
-e true hollywood story pee wee herman	65377
-e true hollywood story hr pufnstuf	65378
-e true hollywood story savannah	65379
-e true hollywood story scream queens	65380
-e true hollywood story traci lords	65381
-e true hollywood story the last days of elvis	65382
-e true hollywood story the last days of john f kennedy jr	65383
-e true hollywood story jaws	65384
-e true hollywood story elvis in hollywood	65385
-e true hollywood story ginger lynn	65386
-e true hollywood story dean martin	65387
-e true hollywood story frank sinatra	65388
-e true hollywood story sammy davis jr	65389
-e true hollywood story the rat pack	65390
-e true hollywood story full house	65391
-e true hollywood story i dream of jeannie	65392
 e true hollywood story michael hutchence	65393
 e true hollywood story jack nicholson	65394
 e true hollywood story rod serling beyond the twilight zone	65395
@@ -2064,7 +2045,6 @@ star trek the next generation s1 e6 where no one has gone before	67442
 star trek the next generation s1 e7 lonely among us	67443
 star trek the next generation s1 e8 justice	67444
 star trek the next generation s1 e9 the battle	67445
-star trek the next generation s1 e15 11001001	67451
 star trek the next generation s1 e16 too short a season	67452
 star trek the next generation s1 e17 when the bough breaks	67453
 star trek the next generation s1 e18 home soil	67454
@@ -3998,3 +3978,23 @@ overhaulin s1 e6	69384
 american idol s1 e14 top 7 finalists	69385
 the simple life s3 e13	69386
 fear factor s2 e13	69387
+hells kitchen s2 e8 day eight	69388
+trading spaces trading castles	69389
+supernanny s2 e6 the amaral family	69390
+the simple life s3 e14	69391
+the mole s2 e4 rappel lock morality game & dumb vs smart	69392
+the apprentice s1 e9 dna heads and the undead kitty	69393
+fear factor s2 e14	69394
+american idol s1 e15 top 7 results	69395
+hells kitchen s2 e9 day nine	69396
+nanny 911 s1 e10 the cubbison family	69397
+dirty jobs discovery airing dec 25 2025 11 pm	69398
+the simple life s3 e15	69399
+supernanny s2 e7 the facente family	69400
+murder in small town x e5	69401
+extreme makeover home edition s1 e9 tugwell family	69402
+fear factor s2 e15	69403
+the simple life s3 e16	69404
+hells kitchen s2 e10 day ten	69405
+american idol s1 e16 top 6 finalists	69406
+the mole s2 e5 think or sink get the key	69407

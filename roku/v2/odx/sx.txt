@@ -12823,7 +12823,7 @@ battlebots	s	72	0	BattleBots	64
 battlestar galactica	s	73	0	Battlestar Galactica	13
 baywatch	s	74	0	Baywatch	60
 beast wars	s	75	1	Beast Wars	53
-beavis and butt head	s	76	1	Beavis and Butt-Head	139
+beavis and butt head	s	76	1	Beavis and Butt-Head	137
 behind the music	s	77	0	Behind the Music	42
 being human	s	78	0	Being Human	52
 bellator 142	s	79	0	Bellator 142	2
@@ -12935,7 +12935,7 @@ dirty sanchez	s	184	0	Dirty Sanchez	29
 disorderly conduct video on patrol	s	185	0	Disorderly Conduct: Video on Patrol	27
 divided	s	186	0	Divided	99
 double dare	s	187	1	Double Dare	122
-doug	s	188	1	Doug	114
+doug	s	188	1	Doug	110
 dr katz professional therapist	s	189	0	Dr. Katz, Professional Therapist	81
 dragnet	s	190	0	Dragnet	26
 dragon ball	s	191	1	Dragon Ball	82
@@ -13193,7 +13193,7 @@ newhart	s	442	0	Newhart	14
 newsradio	s	443	0	NewsRadio	10
 nick arcade	s	444	0	Nick Arcade	83
 nickelodeon guts	s	445	1	Nickelodeon GUTS	128
-night court	s	446	0	Night Court	193
+night court	s	446	0	Night Court	185
 nightline	s	447	0	Nightline	34
 nikita	s	448	0	Nikita	6
 ninja warrior	s	449	0	Ninja Warrior	6
@@ -13218,7 +13218,7 @@ pbs newshour	s	467	0	PBS NewsHour	12
 perfect strangers	s	468	0	Perfect Strangers	14
 perversions of science	s	469	0	Perversions of Science	10
 phil of the future	s	470	1	Phil of the Future	43
-phineas and ferb	s	471	1	Phineas and Ferb	94
+phineas and ferb	s	471	1	Phineas and Ferb	93
 picket fences	s	472	0	Picket Fences	88
 pickle and peanut	s	473	1	Pickle and Peanut	58
 pimp my ride	s	474	0	Pimp My Ride	73
@@ -13316,8 +13316,8 @@ spider woman	s	565	1	Spider-Woman	16
 spongebob squarepants	s	566	1	SpongeBob SquarePants	456
 st elsewhere	s	567	0	St. Elsewhere	10
 star trek enterprise	s	568	0	Star Trek: Enterprise	97
-star trek the next generation	s	569	0	Star Trek: The Next Generation	75
-star trek voyager	s	570	0	Star Trek: Voyager	151
+star trek the next generation	s	569	0	Star Trek: The Next Generation	74
+star trek voyager	s	570	0	Star Trek: Voyager	150
 star vs the forces of evil	s	571	1	Star vs. the Forces of Evil	118
 stargate atlantis	s	572	0	Stargate Atlantis	99
 stargate universe	s	573	0	Stargate Universe	40
@@ -13386,11 +13386,11 @@ the dead zone	s	635	0	The Dead Zone	1
 the delta burke show	s	636	0	The Delta Burke Show	17
 the dukes of hazzard	s	637	0	The Dukes of Hazzard	13
 the emperor s new school	s	638	1	The Emperor's New School	52
-the fairly oddparents	s	639	1	The Fairly OddParents	160
+the fairly oddparents	s	639	1	The Fairly OddParents	154
 the famous jett jackson	s	640	1	The Famous Jett Jackson	63
 the first 48	s	641	0	The First 48	10
 the flash	s	642	1	The Flash	21
-the golden girls	s	643	0	The Golden Girls	46
+the golden girls	s	643	0	The Golden Girls	38
 the golden palace	s	644	0	The Golden Palace	23
 the grim adventures of billy and mandy	s	645	1	The Grim Adventures of Billy & Mandy	77
 the herculoids	s	646	1	The Herculoids	29
