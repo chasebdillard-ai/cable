@@ -13583,28 +13583,29 @@ wwe mae young classic	s	836	0	WWE Mae Young Classic	18
 wwe main event	s	837	0	WWE Main Event	118
 wwe mixed match challenge	s	838	0	WWE Mixed Match Challenge	26
 wwe monday night raw	s	839	0	WWE Monday Night RAW	618
-wwe pay per views	s	840	0	WWE Pay-Per-Views	97
-wwe ruthless aggression	s	841	0	WWE Ruthless Aggression	10
-wwe smackdown	s	842	0	WWE SmackDown!	236
-wwe superstars	s	843	0	WWE Superstars	84
-wwe tough enough	s	844	0	WWE Tough Enough	14
-wwf monday night raw	s	845	0	WWF Monday Night RAW	259
-wwf smackdown	s	846	0	WWF SmackDown!	254
-wwf sunday night heat	s	847	0	WWF Sunday Night Heat	50
-wwf superstars	s	848	0	WWF Superstars	7
-wwf tough enough	s	849	0	WWF Tough Enough	12
-x games	s	850	0	X Games	8
-x men	s	851	1	X-Men	125
-x play	s	852	0	X-Play	150
-xena warrior princess	s	853	0	Xena: Warrior Princess	24
-xiaolin showdown	s	854	1	Xiaolin Showdown	52
-xpw	s	855	0	XPW	25
-xpw tv	s	856	0	XPW TV	97
-xpw tv monday nightmare	s	857	0	XPW TV (Monday Nightmare)	6
-yes dear	s	858	0	Yes, Dear	14
-yin yang yo	s	859	1	Yin Yang Yo!	65
-young justice	s	860	1	Young Justice	98
-zoids	s	861	1	Zoids	67
+wwe nxt	s	840	0	WWE NXT	1
+wwe pay per views	s	841	0	WWE Pay-Per-Views	97
+wwe ruthless aggression	s	842	0	WWE Ruthless Aggression	10
+wwe smackdown	s	843	0	WWE SmackDown!	236
+wwe superstars	s	844	0	WWE Superstars	84
+wwe tough enough	s	845	0	WWE Tough Enough	14
+wwf monday night raw	s	846	0	WWF Monday Night RAW	259
+wwf smackdown	s	847	0	WWF SmackDown!	254
+wwf sunday night heat	s	848	0	WWF Sunday Night Heat	50
+wwf superstars	s	849	0	WWF Superstars	7
+wwf tough enough	s	850	0	WWF Tough Enough	12
+x games	s	851	0	X Games	8
+x men	s	852	1	X-Men	125
+x play	s	853	0	X-Play	150
+xena warrior princess	s	854	0	Xena: Warrior Princess	24
+xiaolin showdown	s	855	1	Xiaolin Showdown	52
+xpw	s	856	0	XPW	25
+xpw tv	s	857	0	XPW TV	97
+xpw tv monday nightmare	s	858	0	XPW TV (Monday Nightmare)	6
+yes dear	s	859	0	Yes, Dear	14
+yin yang yo	s	860	1	Yin Yang Yo!	65
+young justice	s	861	1	Young Justice	98
+zoids	s	862	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012
 the boxtrolls	m	2	1	The Boxtrolls	2014
@@ -15089,7 +15090,7 @@ mystery	g	11	0	Mystery	115
 reality	g	12	0	Reality	88
 romance	g	13	0	Romance	283
 sci fi	g	14	0	Sci-Fi	329
-sports	g	15	0	Sports	119
+sports	g	15	0	Sports	120
 talk and variety	g	16	0	Talk & Variety	39
 thriller	g	17	0	Thriller	328
 war	g	18	0	War	70
@@ -15098,7 +15099,7 @@ kids	g	20	1	Kids	402
 news	g	21	0	News	32
 true crime	g	22	0	True Crime	12
 game shows	g	23	0	Game Shows	15
-wrestling	g	24	0	Wrestling	69
+wrestling	g	24	0	Wrestling	70
 combat sports	g	25	0	Combat Sports	83
 nature	g	26	0	Nature	15
 travel	g	27	0	Travel	1
