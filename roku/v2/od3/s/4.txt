@@ -18,74 +18,74 @@ e true hollywood story the beverly hillbillies	65396
 e true hollywood story the brady bunch	65397
 e true hollywood story the all new mickey mouse club	65398
 e true hollywood story welcome back kotter	65399
-vh1 behind the music s01e15	65400
-vh1 behind the music s01e16	65401
-vh1 behind the music s01e33	65402
-vh1 behind the music s01e37	65403
-vh1 behind the music s02e04	65404
-vh1 behind the music s02e07	65405
-vh1 behind the music s02e18	65406
-vh1 behind the music s02e36	65407
-vh1 behind the music s03e06	65408
-vh1 behind the music s03e16	65409
-vh1 behind the music s03e26	65410
-vh1 behind the music s03e30	65411
-vh1 behind the music s03e35	65412
-vh1 behind the music s04e02	65413
-vh1 behind the music s04e08	65414
-vh1 behind the music s04e10	65415
-vh1 behind the music s04e19	65416
-vh1 behind the music s04e24	65417
-vh1 behind the music s04e28	65418
-vh1 behind the music s04e34	65419
-vh1 behind the music s05e02	65420
-vh1 behind the music s05e03	65421
-vh1 behind the music s05e17	65422
-vh1 behind the music s07e04	65423
-vh1 behind the music s09e02	65424
-behind the music goo goo dolls	65425
-behind the music pantera	65426
-behind the music thin lizzy	65427
-behind the music ac dc	65428
-behind the music the police	65429
-behind the music megadeth	65430
-bet teddy riley the man behind the music	65431
-behind the music styx	65432
-behind the music 1977	65433
-behind the music alice cooper	65434
-behind the music badfinger	65435
-behind the music bob marley	65436
-behind the music chicago	65437
-behind the music elton john	65438
-behind the music genesis	65439
-behind the music heart	65440
-behind the music marianne faithfull	65441
-behind the music milli vanilli	65442
-behind the music sheryl crow	65443
-behind the music the day the music died	65444
-behind the music twisted sister	65445
-behind the music billy joel	65446
-behind the music ozzy osbourne	65447
-behind the music blues traveler	65448
-behind the music creed	65449
-behind the music john denver	65450
-behind the music stevie nicks	65451
-behind the music bon jovi	65452
-behind the music britney spears	65453
-behind the music faith hill	65454
-behind the music jim croce	65455
-behind the music joe cocker	65456
-behind the music john mellencamp	65457
-behind the music julian lennon	65458
-behind the music metallica	65459
-behind the music miranda lambert	65460
-behind the music no doubt	65461
-behind the music rem	65462
-behind the music hair	65463
-behind the music shania twain	65464
-behind the music studio 54	65465
-behind the music carrie underwood	65466
-behind the music michael hutchence	65467
+vh1 behind the music s01e15 behind the music	65400
+vh1 behind the music s01e16 behind the music	65401
+vh1 behind the music s01e33 behind the music	65402
+vh1 behind the music s01e37 behind the music	65403
+vh1 behind the music s02e04 behind the music	65404
+vh1 behind the music s02e07 behind the music	65405
+vh1 behind the music s02e18 behind the music	65406
+vh1 behind the music s02e36 behind the music	65407
+vh1 behind the music s03e06 behind the music	65408
+vh1 behind the music s03e16 behind the music	65409
+vh1 behind the music s03e26 behind the music	65410
+vh1 behind the music s03e30 behind the music	65411
+vh1 behind the music s03e35 behind the music	65412
+vh1 behind the music s04e02 behind the music	65413
+vh1 behind the music s04e08 behind the music	65414
+vh1 behind the music s04e10 behind the music	65415
+vh1 behind the music s04e19 behind the music	65416
+vh1 behind the music s04e24 behind the music	65417
+vh1 behind the music s04e28 behind the music	65418
+vh1 behind the music s04e34 behind the music	65419
+vh1 behind the music s05e02 behind the music	65420
+vh1 behind the music s05e03 behind the music	65421
+vh1 behind the music s05e17 behind the music	65422
+vh1 behind the music s07e04 behind the music	65423
+vh1 behind the music s09e02 behind the music	65424
+behind the music goo goo dolls behind the music	65425
+behind the music pantera behind the music	65426
+behind the music thin lizzy behind the music	65427
+behind the music ac dc behind the music	65428
+behind the music the police behind the music	65429
+behind the music megadeth behind the music	65430
+bet teddy riley the man behind the music behind the music	65431
+behind the music styx behind the music	65432
+behind the music 1977 behind the music	65433
+behind the music alice cooper behind the music	65434
+behind the music badfinger behind the music	65435
+behind the music bob marley behind the music	65436
+behind the music chicago behind the music	65437
+behind the music elton john behind the music	65438
+behind the music genesis behind the music	65439
+behind the music heart behind the music	65440
+behind the music marianne faithfull behind the music	65441
+behind the music milli vanilli behind the music	65442
+behind the music sheryl crow behind the music	65443
+behind the music the day the music died behind the music	65444
+behind the music twisted sister behind the music	65445
+behind the music billy joel behind the music	65446
+behind the music ozzy osbourne behind the music	65447
+behind the music blues traveler behind the music	65448
+behind the music creed behind the music	65449
+behind the music john denver behind the music	65450
+behind the music stevie nicks behind the music	65451
+behind the music bon jovi behind the music	65452
+behind the music britney spears behind the music	65453
+behind the music faith hill behind the music	65454
+behind the music jim croce behind the music	65455
+behind the music joe cocker behind the music	65456
+behind the music john mellencamp behind the music	65457
+behind the music julian lennon behind the music	65458
+behind the music metallica behind the music	65459
+behind the music miranda lambert behind the music	65460
+behind the music no doubt behind the music	65461
+behind the music rem behind the music	65462
+behind the music hair behind the music	65463
+behind the music shania twain behind the music	65464
+behind the music studio 54 behind the music	65465
+behind the music carrie underwood behind the music	65466
+behind the music michael hutchence behind the music	65467
 intimate portrait aretha franklin	65468
 intimate portrait elizabeth taylor	65469
 intimate portrait madeline kahn	65470

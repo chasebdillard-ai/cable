@@ -3,8 +3,6 @@
 https://a-cdn.klowdtv.com/live2/reelz_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="ion" tvg-chno="7" channel-number="7" tvg-name="ION" tvg-logo="https://watch.cable-tv.workers.dev/logos/ion.png" group-title="Drama",ION
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/playlist.m3u8
-#EXTINF:-1 tvg-id="thenest" tvg-chno="10" channel-number="10" tvg-name="The Nest" tvg-logo="https://watch.cable-tv.workers.dev/logos/thenest.png" group-title="Reality",The Nest
-https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
 #EXTINF:-1 tvg-id="afv" tvg-chno="15" channel-number="15" tvg-name="America's Funniest Videos" tvg-logo="https://watch.cable-tv.workers.dev/logos/afv.png" group-title="Comedy",America's Funniest Videos
 https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="bloomorig" tvg-chno="16" channel-number="16" tvg-name="Bloomberg Originals" tvg-logo="https://watch.cable-tv.workers.dev/logos/bloomorig.png" group-title="Documentary",Bloomberg Originals
@@ -287,6 +285,8 @@ https://amg00861-amg00861c7-stirr-us-8227.playouts.now.amagi.tv/playlist.m3u8
 https://amc-absolutereality-1-us.plex.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="westernbound" tvg-chno="193" channel-number="193" tvg-name="Western Bound" tvg-logo="https://watch.cable-tv.workers.dev/logos/westernbound.png" group-title="Western",Western Bound
 https://dbrb49pjoymg4.cloudfront.net/10001/99951160/hls/master.m3u8?ads.xumo_channelId=99951160
+#EXTINF:-1 tvg-id="thenest" tvg-chno="194" channel-number="194" tvg-name="The Nest" tvg-logo="https://watch.cable-tv.workers.dev/logos/thenest.png" group-title="Reality",The Nest
+https://fast-channels.sinclairstoryline.com/THENEST/index.m3u8
 #EXTINF:-1 tvg-id="unsolvedmysteries" tvg-chno="197" channel-number="197" tvg-name="Unsolved Mysteries" tvg-logo="https://watch.cable-tv.workers.dev/logos/unsolvedmysteries.png" group-title="Mystery",Unsolved Mysteries
 https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99992257
 #EXTINF:-1 tvg-id="allblkgems" tvg-chno="199" channel-number="199" tvg-name="ALLBLK Gems" tvg-logo="https://watch.cable-tv.workers.dev/logos/allblkgems.png" group-title="Drama",ALLBLK Gems

@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>/* Cable moved to Cloudflare (2026-12-21): github.io forwards browsers to watch.cable-tv.workers.dev and carries this device's saved data (profiles, Perks/After Dark unlocks, favorites, settings) in the hop. ES5. */(function(){try{var L=location,h=L.hostname;if(h==="chasebdillard-ai.github.io"&&!/[?&]nomove=1/.test(L.search)){var d={},i,k;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);var v=localStorage.getItem(k);if(v!==null&&v.length<200000){d[k]=v}}}catch(e){}var p=L.pathname.replace(/^\/cable/,"")||"/",j=JSON.stringify(d),q="";if(j.length>2&&j.length<1500000){q="#lsmig="+encodeURIComponent(j)}else if(L.hash){q=L.hash}L.replace("https://watch.cable-tv.workers.dev"+p+L.search+q);return}if(/^#lsmig=/.test(L.hash)){var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o){if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k])}}localStorage.setItem("cable_moved","1");history.replaceState(null,"",L.pathname+L.search)}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VH1 — Ch. 10 · Launches Christmas Day 10 AM ET</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+@font-face{
+  font-family:"CableSora";
+  src:url("fonts/sora-latin.woff2") format("woff2");
+  font-weight:100 800;
+  font-display:swap;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:#07051a;
+  color:#fff;
+  font-family:"CableSora",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  user-select:none;
+}
+
+/* ====== Dynamic 80s / 90s / 00s backdrop ====== */
+.stage{
+  position:fixed;inset:0;overflow:hidden;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 44%, rgba(61,126,255,.32) 0%, rgba(168,38,255,.22) 34%, rgba(12,7,36,.92) 72%, #050312 100%),
+    linear-gradient(135deg, #0b0624 0%, #1d0936 32%, #061b3a 66%, #0b0624 100%);
+  animation:bgShift 18s ease-in-out infinite alternate;
+}
+@keyframes bgShift{
+  0%{filter:hue-rotate(0deg) saturate(1.05)}
+  50%{filter:hue-rotate(18deg) saturate(1.22)}
+  100%{filter:hue-rotate(-14deg) saturate(1.12)}
+}
+
+/* 80s Synthwave horizon grid */
+.grid-floor{
+  position:fixed;left:-25%;right:-25%;bottom:-14%;height:56%;
+  background:
+    linear-gradient(to bottom, rgba(255,46,166,.0) 0%, rgba(255,46,166,.22) 38%, rgba(0,229,255,.38) 100%),
+    repeating-linear-gradient(90deg, rgba(0,229,255,.26) 0 2px, transparent 2px 68px),
+    repeating-linear-gradient(0deg, rgba(255,46,166,.28) 0 2px, transparent 2px 46px);
+  transform:perspective(520px) rotateX(68deg);
+  transform-origin:center bottom;
+  opacity:.52;
+  mask-image:linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.45) 55%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.45) 55%, rgba(0,0,0,0) 100%);
+  animation:gridRoll 4.5s linear infinite;
+  pointer-events:none;
+}
+@keyframes gridRoll{
+  0%{background-position:0 0, 0 0, 0 0}
+  100%{background-position:0 0, 0 0, 0 92px}
+}
+
+/* 00s glossy rotating sunburst rays behind logo */
+.sunburst{
+  position:fixed;left:50%;top:43%;width:155vmax;height:155vmax;
+  transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(
+    from 0deg,
+    rgba(61,126,255,.11) 0deg 8deg,
+    rgba(255,46,166,.00) 8deg 18deg,
+    rgba(0,229,255,.09) 18deg 26deg,
+    rgba(0,0,0,0) 26deg 36deg
+  );
+  mask-image:radial-gradient(circle, rgba(0,0,0,.85) 0%, rgba(0,0,0,.35) 36%, rgba(0,0,0,0) 64%);
+  -webkit-mask-image:radial-gradient(circle, rgba(0,0,0,.85) 0%, rgba(0,0,0,.35) 36%, rgba(0,0,0,0) 64%);
+  animation:spinRays 36s linear infinite;
+  pointer-events:none;
+}
+@keyframes spinRays{
+  from{transform:translate(-50%,-50%) rotate(0deg)}
+  to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+
+/* 90s subtle halftone / Memphis dots */
+.halftone{
+  position:fixed;inset:0;pointer-events:none;opacity:.16;
+  background-image:radial-gradient(rgba(255,255,255,.7) 1.2px, transparent 1.2px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(circle at 50% 45%, transparent 24%, rgba(0,0,0,.9) 85%);
+  -webkit-mask-image:radial-gradient(circle at 50% 45%, transparent 24%, rgba(0,0,0,.9) 85%);
+}
+
+/* Scanlines for crisp retro CRT glow */
+.scanlines{
+  position:fixed;inset:0;pointer-events:none;opacity:.10;z-index:20;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.18) 0 1px, transparent 1px 4px);
+}
+
+/* Canvas for 80s neon triangles, 90s squiggles, 00s chrome orbs & sparkles */
+#fx{
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;
+}
+
+/* ====== Popping 80s / 90s / 00s brand & era sticker badges ====== */
+#stickers{
+  position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden;
+}
+.sticker{
+  position:fixed;
+  display:inline-flex;align-items:center;gap:.45em;
+  padding:.42em .9em;
+  font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap;
+  border-radius:10px;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.1) rotate(var(--rot, 0deg));
+  will-change:transform,opacity;
+  animation:popBadge var(--dur, 4.4s) cubic-bezier(.18,1.35,.32,1) forwards;
+  box-shadow:0 10px 28px rgba(0,0,0,.55), 0 0 22px var(--glow, rgba(0,229,255,.45));
+}
+.sticker .era{
+  font-size:.66em;font-weight:900;opacity:.92;
+  padding:.14em .42em;border-radius:4px;background:rgba(0,0,0,.35);
+}
+/* 80s neon synthwave style */
+.sticker.s80{
+  background:linear-gradient(135deg,#ff2ea6 0%,#7a1cff 55%,#00d4ff 100%);
+  border:2px solid #fff;
+  color:#fff;
+  text-shadow:0 2px 0 rgba(0,0,0,.45), 0 0 12px rgba(255,46,166,.9);
+  border-radius:6px;
+}
+.sticker.s80-gold{
+  background:linear-gradient(180deg,#ffe66d 0%,#ff8c2b 52%,#d62872 100%);
+  border:2px solid #fff3b0;
+  color:#190426;
+  border-radius:4px;
+}
+/* 90s Memphis / bold cable pop style */
+.sticker.s90{
+  background:linear-gradient(135deg,#00f5a0 0%,#00d9f5 100%);
+  border:3px solid #111;
+  color:#111;
+  border-radius:999px;
+  box-shadow:5px 5px 0 #ff2ea6, 0 0 22px rgba(0,245,160,.45);
+}
+.sticker.s90-pop{
+  background:#ffe600;
+  border:3px solid #111;
+  color:#111;
+  border-radius:50px 14px 50px 14px;
+  box-shadow:5px 5px 0 #2b44ff, 0 0 18px rgba(255,230,0,.5);
+}
+/* 00s Y2K glossy chrome style */
+.sticker.s00{
+  background:linear-gradient(180deg,#ffffff 0%,#bfe0ff 38%,#3d7eff 52%,#162b75 100%);
+  border:2px solid rgba(255,255,255,.92);
+  color:#fff;
+  text-shadow:0 2px 6px rgba(0,12,48,.85);
+  border-radius:999px;
+}
+.sticker.s00-pink{
+  background:linear-gradient(180deg,#ffe4f5 0%,#ff5ec4 45%,#9e00ff 100%);
+  border:2px solid #fff;
+  color:#fff;
+  text-shadow:0 2px 4px rgba(45,0,65,.75);
+  border-radius:16px;
+}
+@keyframes popBadge{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.12) rotate(calc(var(--rot) - 18deg))}
+  14%{opacity:1;transform:translate(-50%,-50%) scale(1.09) rotate(calc(var(--rot) + 3deg))}
+  24%{opacity:1;transform:translate(-50%,-50%) scale(.96) rotate(var(--rot))}
+  76%{opacity:1;transform:translate(-50%,-50%) scale(1.03) rotate(calc(var(--rot) + 1.5deg))}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(.22) rotate(calc(var(--rot) + 16deg))}
+}
+
+/* ====== Floating equalizer bars left & right ====== */
+.eq{
+  position:fixed;bottom:0;display:flex;align-items:flex-end;gap:5px;height:19vh;z-index:3;pointer-events:none;opacity:.38;
+}
+.eq.left{left:2vw}
+.eq.right{right:2vw}
+.eq span{
+  width:7px;border-radius:4px 4px 0 0;
+  background:linear-gradient(to top,#3d7eff 0%,#a826ff 45%,#ff2ea6 78%,#ffe66d 100%);
+  animation:eqBounce var(--d, .8s) ease-in-out infinite alternate;
+}
+@keyframes eqBounce{
+  0%{height:14%}
+  100%{height:100%}
+}
+
+/* ====== Center hero layout ====== */
+.hud{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:clamp(12px,2.8vh,28px) clamp(14px,3vw,40px) clamp(14px,3vh,30px);
+  pointer-events:none;
+}
+
+.top-pill{
+  display:inline-flex;align-items:center;gap:.65em;
+  padding:.42em 1.25em;
+  border-radius:999px;
+  background:linear-gradient(90deg, rgba(16,12,48,.88), rgba(45,12,72,.88), rgba(10,36,84,.88));
+  border:1.5px solid rgba(120,185,255,.55);
+  box-shadow:0 0 24px rgba(61,126,255,.35), inset 0 1px 0 rgba(255,255,255,.25);
+  font-size:clamp(10px,1.7vh,14px);
+  font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+  color:#e8f1ff;
+}
+.top-pill .dot{
+  width:.6em;height:.6em;border-radius:50%;
+  background:#ff2ea6;
+  box-shadow:0 0 10px #ff2ea6, 0 0 18px #ff2ea6;
+  animation:dotPulse 1.1s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+
+.center{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex:1;width:100%;gap:clamp(10px,2.2vh,22px);
+}
+
+/* Dancing VH1 logo stage */
+.logo-stage{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  width:min(62vw, 560px);
+  height:min(30vh, 270px);
+  perspective:900px;
+}
+.logo-halo{
+  position:absolute;inset:-14% -8%;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(61,126,255,.55) 0%, rgba(255,46,166,.32) 38%, rgba(0,229,255,.16) 58%, transparent 74%);
+  filter:blur(26px);
+  animation:haloBeat 3.2s ease-in-out infinite;
+}
+@keyframes haloBeat{
+  0%,100%{transform:scale(.82);opacity:.55}
+  25%{transform:scale(1.18);opacity:.95}
+  50%{transform:scale(.70);opacity:.38}
+  75%{transform:scale(1.24);opacity:1}
+}
+.logo-ring{
+  position:absolute;
+  width:min(44vw, 390px);height:min(44vw, 390px);
+  max-height:36vh;max-width:36vh;
+  border-radius:50%;
+  border:2px dashed rgba(0,229,255,.35);
+  box-shadow:0 0 32px rgba(61,126,255,.25), inset 0 0 32px rgba(255,46,166,.20);
+  animation:ringSpin 12s linear infinite;
+}
+@keyframes ringSpin{
+  0%{transform:rotate(0deg) scale(.92)}
+  50%{transform:rotate(180deg) scale(1.08)}
+  100%{transform:rotate(360deg) scale(.92)}
+}
+
+/* The VH1 NETWORK logo dancing in and out of the screen */
+.vh1-logo{
+  position:relative;z-index:2;
+  width:100%;height:100%;
+  object-fit:contain;
+  filter:
+    drop-shadow(0 0 14px rgba(61,126,255,.85))
+    drop-shadow(0 0 36px rgba(255,46,166,.55))
+    drop-shadow(0 18px 34px rgba(0,0,0,.65));
+  transform-style:preserve-3d;
+  animation:danceInOut 6.4s cubic-bezier(.38,.06,.24,1) infinite;
+}
+@keyframes danceInOut{
+  0%{transform:translate3d(0,4px,0) scale(.48) rotate(-8deg);opacity:.55}
+  16%{transform:translate3d(0,-5px,40px) scale(1.03) rotate(3deg);opacity:1}
+  26%{transform:translate3d(-8px,2px,0) scale(.92) rotate(-2deg);opacity:1}
+  38%{transform:translate3d(10px,-6px,55px) scale(1.05) rotate(3.5deg);opacity:1}
+  50%{transform:translate3d(0,4px,-35px) scale(.52) rotate(-6deg);opacity:.62}
+  64%{transform:translate3d(-10px,-4px,50px) scale(1.02) rotate(-2.5deg);opacity:1}
+  76%{transform:translate3d(6px,2px,15px) scale(.94) rotate(2deg);opacity:1}
+  88%{transform:translate3d(0,-4px,58px) scale(1.05) rotate(-1.5deg);opacity:1}
+  100%{transform:translate3d(0,4px,0) scale(.48) rotate(-8deg);opacity:.55}
+}
+
+/* Countdown clock block */
+.cd-wrap{
+  display:flex;flex-direction:column;align-items:center;gap:.45em;
+  padding:clamp(10px,1.8vh,16px) clamp(18px,3.2vw,38px);
+  border-radius:18px;
+  background:linear-gradient(180deg, rgba(16,18,52,.86) 0%, rgba(9,7,28,.92) 100%);
+  border:1.5px solid rgba(130,190,255,.55);
+  box-shadow:0 14px 40px rgba(0,0,0,.62), 0 0 34px rgba(61,126,255,.32), inset 0 1px 0 rgba(255,255,255,.28);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.cd-eyebrow{
+  font-size:clamp(10px,1.5vh,13px);
+  font-weight:800;letter-spacing:.26em;text-transform:uppercase;
+  background:linear-gradient(90deg,#00e5ff,#fff,#ff5ec4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cd-time{
+  display:flex;align-items:baseline;gap:clamp(6px,1vw,14px);
+  font-variant-numeric:tabular-nums;
+  font-size:clamp(28px,6.8vh,64px);
+  font-weight:800;line-height:1;letter-spacing:.04em;
+  text-shadow:0 0 18px rgba(61,126,255,.85), 0 0 36px rgba(255,46,166,.45);
+}
+.cd-unit{display:flex;flex-direction:column;align-items:center}
+.cd-unit small{
+  margin-top:.28em;
+  font-size:clamp(8px,1.2vh,11px);
+  font-weight:700;letter-spacing:.22em;color:rgba(195,220,255,.82);
+}
+.cd-sep{
+  color:#ff5ec4;opacity:.85;transform:translateY(-.08em);
+  animation:sepBlink 1s step-end infinite;
+}
+@keyframes sepBlink{0%,49%{opacity:.95}50%,100%{opacity:.28}}
+
+/* Bottom premiere lineup strip */
+.promos{
+  display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;
+  gap:clamp(10px,1.8vw,22px);
+  width:min(94vw, 980px);
+}
+.promo-card{
+  flex:1 1 280px;max-width:460px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:clamp(9px,1.5vh,14px) clamp(14px,2vw,22px);
+  border-radius:14px;
+  background:linear-gradient(135deg, rgba(16,20,56,.90) 0%, rgba(30,10,50,.88) 100%);
+  border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.20);
+}
+.promo-card.premiere{
+  border-color:rgba(0,229,255,.65);
+  box-shadow:0 10px 28px rgba(0,0,0,.55), 0 0 24px rgba(0,229,255,.26);
+}
+.promo-card.night{
+  border-color:rgba(255,46,166,.70);
+  box-shadow:0 10px 28px rgba(0,0,0,.55), 0 0 24px rgba(255,46,166,.28);
+}
+.promo-kicker{
+  font-size:clamp(9px,1.25vh,11px);
+  font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:#00e5ff;margin-bottom:3px;
+}
+.promo-card.night .promo-kicker{color:#ff6fd0}
+.promo-title{
+  font-size:clamp(14px,2.25vh,21px);
+  font-weight:800;line-height:1.12;color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.6);
+}
+.promo-sub{
+  font-size:clamp(10px,1.35vh,12px);
+  color:rgba(215,228,255,.84);margin-top:2px;font-weight:600;
+}
+.promo-time{
+  flex:0 0 auto;text-align:center;
+  padding:.42em .72em;border-radius:10px;
+  background:rgba(0,0,0,.42);
+  border:1px solid rgba(255,255,255,.2);
+  font-weight:800;font-size:clamp(11px,1.6vh,14px);
+  letter-spacing:.06em;color:#ffe66d;
+  white-space:nowrap;
+}
+.promo-card.night .promo-time{color:#ff9ce0;border-color:rgba(255,94,196,.45)}
+
+/* Sub-line */
+.decades{
+  font-size:clamp(9px,1.35vh,12px);
+  font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(210,225,255,.72);
+  text-align:center;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .vh1-logo,.sunburst,.grid-floor,.stage,.logo-halo,.logo-ring,.eq span,.sticker{animation:none !important}
+  .vh1-logo{transform:scale(1);opacity:1}
+}
+@media (max-width:640px){
+  .sticker{font-size:10px !important;padding:.34em .68em}
+  .eq{display:none}
+  .promo-card{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<div class="stage"></div>
+<div class="sunburst"></div>
+<div class="grid-floor"></div>
+<div class="halftone"></div>
+<canvas id="fx"></canvas>
+<div class="eq left" id="eqL"></div>
+<div class="eq right" id="eqR"></div>
+<div id="stickers"></div>
+
+<main class="hud">
+  <div class="top-pill">
+    <span class="dot"></span>
+    <span>VH1 · Channel 10 · Launches Christmas Day 10 AM ET</span>
+    <span class="dot"></span>
+  </div>
+
+  <section class="center">
+    <div class="logo-stage">
+      <div class="logo-halo"></div>
+      <div class="logo-ring"></div>
+      <picture>
+        <source srcset="promo/vh1_logo.webp" type="image/webp">
+        <img class="vh1-logo" src="promo/vh1_logo.png" alt="VH1 Network">
+      </picture>
+    </div>
+
+    <div class="cd-wrap" aria-live="polite">
+      <div class="cd-eyebrow" id="cdLabel">Premiere Broadcast Begins In</div>
+      <div class="cd-time" id="cdTime">
+        <span class="cd-unit"><span id="cdD">00</span><small>DAYS</small></span>
+        <span class="cd-sep">:</span>
+        <span class="cd-unit"><span id="cdH">00</span><small>HRS</small></span>
+        <span class="cd-sep">:</span>
+        <span class="cd-unit"><span id="cdM">00</span><small>MIN</small></span>
+        <span class="cd-sep">:</span>
+        <span class="cd-unit"><span id="cdS">00</span><small>SEC</small></span>
+      </div>
+    </div>
+  </section>
+
+  <div style="display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2vh,10px);width:100%">
+    <div class="promos">
+      <div class="promo-card premiere">
+        <div>
+          <div class="promo-kicker">Premiere Broadcast · Christmas Morning</div>
+          <div class="promo-title">Top 20 Countdown 2007</div>
+          <div class="promo-sub">Followed by VH1 docs all day long</div>
+        </div>
+        <div class="promo-time">10 AM ET</div>
+      </div>
+      <div class="promo-card night">
+        <div>
+          <div class="promo-kicker">Primetime Premiere · Every Friday</div>
+          <div class="promo-title">Rock of Love</div>
+          <div class="promo-sub">Episode 1 kicks off Friday nights on VH1</div>
+        </div>
+        <div class="promo-time">8 PM ET</div>
+      </div>
+    </div>
+    <div class="decades">80s · 90s · 00s &nbsp;•&nbsp; Ray J Sat 8 PM ET &nbsp;•&nbsp; Scream Queens Sun 8 PM ET &nbsp;•&nbsp; 100 Greatest &amp; Top 20 Weekends</div>
+  </div>
+</main>
+<div class="scanlines"></div>
+
+<script>
+(function(){
+  /* Target: Friday, Dec 25, 2026 at 10:00 AM ET = 2026-12-25T15:00:00Z (1798210800) */
+  var TARGET = 1798210800 * 1000;
+  var elD = document.getElementById("cdD");
+  var elH = document.getElementById("cdH");
+  var elM = document.getElementById("cdM");
+  var elS = document.getElementById("cdS");
+  var elLbl = document.getElementById("cdLabel");
+
+  function pad(n){ return n < 10 ? "0" + n : String(n); }
+  function tick(){
+    var diff = Math.max(0, TARGET - Date.now());
+    if (diff === 0){
+      elLbl.textContent = "NOW LIVE ON CHANNEL 10";
+      elD.textContent = elH.textContent = elM.textContent = elS.textContent = "00";
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    var d = Math.floor(s / 86400); s %= 86400;
+    var h = Math.floor(s / 3600); s %= 3600;
+    var m = Math.floor(s / 60); s %= 60;
+    elD.textContent = pad(d);
+    elH.textContent = pad(h);
+    elM.textContent = pad(m);
+    elS.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* Build equalizer bars on left & right edges */
+  function buildEq(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    for (var i = 0; i < 12; i++){
+      var bar = document.createElement("span");
+      bar.style.setProperty("--d", (0.42 + ((i * 19) % 10) * 0.09).toFixed(2) + "s");
+      bar.style.animationDelay = (-i * 0.13).toFixed(2) + "s";
+      el.appendChild(bar);
+    }
+  }
+  buildEq("eqL");
+  buildEq("eqR");
+
+  /* Flashy 80s, 90s & 00s era brands, icons & VH1 classics (interleaved so all 3 eras pop together!) */
+  var BADGES = [
+    {t:"SONY WALKMAN", e:"80s", c:"s80", ic:"🎧"},
+    {t:"POP-UP VIDEO", e:"VH1", c:"s90", ic:"💬"},
+    {t:"iPOD", e:"00s", c:"s00", ic:"🎵"},
+    {t:"ATARI", e:"80s", c:"s80-gold", ic:"🕹️"},
+    {t:"BLOCKBUSTER", e:"90s", c:"s90-pop", ic:"📀"},
+    {t:"NOKIA 3310", e:"00s", c:"s00-pink", ic:"📱"},
+    {t:"I LOVE THE '80s", e:"VH1", c:"s80-gold", ic:"⚡"},
+    {t:"DISCMAN", e:"90s", c:"s90", ic:"💽"},
+    {t:"MYSPACE", e:"00s", c:"s00", ic:"🌐"},
+    {t:"BOOMBOX", e:"80s", c:"s80", ic:"📻"},
+    {t:"I LOVE THE '90s", e:"VH1", c:"s90-pop", ic:"★"},
+    {t:"I LOVE THE 2000s", e:"VH1", c:"s00-pink", ic:"💎"},
+    {t:"NINTENDO", e:"80s", c:"s80", ic:"🎮"},
+    {t:"BEHIND THE MUSIC", e:"VH1", c:"s90", ic:"🎸"},
+    {t:"MOTOROLA RAZR", e:"00s", c:"s00", ic:"📲"},
+    {t:"CASSETTE", e:"80s", c:"s80-gold", ic:"📼"},
+    {t:"AOL 4.0", e:"90s", c:"s90-pop", ic:"✉️"},
+    {t:"FLAVOR OF LOVE", e:"00s", c:"s00-pink", ic:"⏰"},
+    {t:"POLAROID", e:"80s", c:"s80", ic:"📷"},
+    {t:"GAME BOY", e:"90s", c:"s90", ic:"👾"},
+    {t:"100 GREATEST", e:"VH1", c:"s00", ic:"🏆"},
+    {t:"NEW COKE", e:"80s", c:"s80-gold", ic:"🥤"},
+    {t:"TAMAGOTCHI", e:"90s", c:"s90-pop", ic:"🐣"},
+    {t:"BLACKBERRY", e:"00s", c:"s00", ic:"⌨️"},
+    {t:"RECORDS 45", e:"80s", c:"s80", ic:"💿"},
+    {t:"PEPSI", e:"90s", c:"s90", ic:"✨"},
+    {t:"CD-R MIX", e:"00s", c:"s00-pink", ic:"🔥"},
+    {t:"DIVAS LIVE", e:"90s", c:"s90-pop", ic:"🎤"},
+    {t:"NAPSTER", e:"00s", c:"s00", ic:"🎶"},
+    {t:"ROCK OF LOVE", e:"FRI 8P", c:"s00-pink", ic:"🤘"}
+  ];
+
+  /* Non-overlapping outer left/right columns clear of center logo, countdown box & bottom promos */
+  var SLOTS = [
+    [12, 16], [88, 16],
+    [11, 31], [89, 31],
+    [11, 47], [89, 47],
+    [12, 63], [88, 63],
+    [14, 74], [86, 74]
+  ];
+
+  var layer = document.getElementById("stickers");
+  var slotBusy = {};
+  var bi = 0;
+
+  function spawnSticker(){
+    var avail = [];
+    for (var s = 0; s < SLOTS.length; s++){
+      if (!slotBusy[s]) avail.push(s);
+    }
+    if (!avail.length) return;
+    var si = avail[Math.floor(Math.random() * avail.length)];
+    slotBusy[si] = 1;
+    var pos = SLOTS[si];
+    var b = BADGES[bi % BADGES.length];
+    bi++;
+
+    var el = document.createElement("div");
+    el.className = "sticker " + b.c;
+    var jx = (Math.random() - 0.5) * 3.5;
+    var jy = (Math.random() - 0.5) * 3.0;
+    var rot = (Math.random() * 24 - 12).toFixed(1);
+    var dur = (3.4 + Math.random() * 2.0).toFixed(2);
+    var fs = (11 + Math.random() * 4.5).toFixed(1);
+    el.style.left = (pos[0] + jx) + "vw";
+    el.style.top = (pos[1] + jy) + "vh";
+    el.style.fontSize = fs + "px";
+    el.style.setProperty("--rot", rot + "deg");
+    el.style.setProperty("--dur", dur + "s");
+    el.innerHTML = '<span>' + b.ic + '</span><span>' + b.t + '</span><span class="era">' + b.e + '</span>';
+    layer.appendChild(el);
+    setTimeout(function(){
+      if (el.parentNode) el.parentNode.removeChild(el);
+      delete slotBusy[si];
+    }, parseFloat(dur) * 1000 + 80);
+  }
+
+  /* Kick off an initial lively burst so the frame is immediately rich */
+  for (var k = 0; k < 8; k++){
+    setTimeout(spawnSticker, k * 160);
+  }
+  setInterval(spawnSticker, 540);
+
+  /* Canvas retro particle FX: neon triangles (80s), squiggles & confetti (90s), Y2K 4-point stars (00s) */
+  var cv = document.getElementById("fx");
+  var ctx = cv.getContext("2d");
+  var W = 0, H = 0;
+  function resize(){
+    W = cv.width = window.innerWidth;
+    H = cv.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  var COLORS = ["#ff2ea6", "#00e5ff", "#ffe600", "#3d7eff", "#a826ff", "#00f5a0", "#ffffff"];
+  var pts = [];
+  for (var p = 0; p < 52; p++){
+    pts.push({
+      x: Math.random() * 1920,
+      y: Math.random() * 1080,
+      vx: (Math.random() - 0.5) * 0.65,
+      vy: -0.25 - Math.random() * 0.65,
+      sz: 6 + Math.random() * 16,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.035,
+      kind: p % 4, /* 0=triangle, 1=squiggle, 2=star4, 3=ring */
+      col: COLORS[p % COLORS.length],
+      al: 0.25 + Math.random() * 0.55
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < pts.length; i++){
+      var o = pts[i];
+      o.x += o.vx;
+      o.y += o.vy;
+      o.rot += o.vr;
+      if (o.y < -40){ o.y = H + 30; o.x = Math.random() * W; }
+      if (o.x < -40) o.x = W + 30;
+      if (o.x > W + 40) o.x = -30;
+
+      ctx.save();
+      ctx.translate(o.x, o.y);
+      ctx.rotate(o.rot);
+      ctx.globalAlpha = o.al;
+      ctx.strokeStyle = o.col;
+      ctx.fillStyle = o.col;
+      ctx.lineWidth = 2.2;
+
+      if (o.kind === 0){ /* 80s neon triangle */
+        ctx.beginPath();
+        ctx.moveTo(0, -o.sz);
+        ctx.lineTo(o.sz * 0.9, o.sz * 0.7);
+        ctx.lineTo(-o.sz * 0.9, o.sz * 0.7);
+        ctx.closePath();
+        ctx.stroke();
+      } else if (o.kind === 1){ /* 90s Memphis zig-zag */
+        ctx.beginPath();
+        ctx.moveTo(-o.sz, 0);
+        ctx.lineTo(-o.sz * 0.35, -o.sz * 0.45);
+        ctx.lineTo(o.sz * 0.35, o.sz * 0.45);
+        ctx.lineTo(o.sz, 0);
+        ctx.stroke();
+      } else if (o.kind === 2){ /* 00s Y2K 4-point sparkle */
+        var r = o.sz, r2 = o.sz * 0.22;
+        ctx.beginPath();
+        ctx.moveTo(0, -r); ctx.lineTo(r2, -r2);
+        ctx.lineTo(r, 0);  ctx.lineTo(r2, r2);
+        ctx.lineTo(0, r);  ctx.lineTo(-r2, r2);
+        ctx.lineTo(-r, 0); ctx.lineTo(-r2, -r2);
+        ctx.closePath();
+        ctx.fill();
+      } else { /* neon vinyl / CD ring */
+        ctx.beginPath();
+        ctx.arc(0, 0, o.sz * 0.65, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
