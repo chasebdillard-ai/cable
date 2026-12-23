@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Cable Perks card subscriptions (Stripe) -> perks.json  (2026-12-23)
+"""RETIRED 2026-12-23: Stripe closed Cable's account; card subscriptions now sync from Square (scripts/perks_square.py,
+Action perks-square.yml). The perks-stripe.yml workflow was removed; this file is kept only for reference.
+
+Cable Perks card subscriptions (Stripe) -> perks.json  (2026-12-23)
 
 How it works (no server, no webhooks, no codes to send):
   1. Signed in to a Cable account (Supabase Auth, the hvplus_session in localStorage): the plan's Stripe Payment Link opens

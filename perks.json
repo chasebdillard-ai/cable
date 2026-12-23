@@ -329,7 +329,7 @@
     "label": "50% off through Christmas Eve"
   },
   "card": {
-    "note": "Card subscriptions (Stripe). scripts/perks_stripe.py (Action perks-stripe.yml) fills subs + ok; buttons show only while ok < 48 h old.",
+    "note": "Card subscriptions (Square). scripts/perks_square.py (Action perks-square.yml) fills subs + ok; buttons show only while ok < 48 h old.",
     "email": "officialcable@protonmail.com",
     "plans": [
       {
@@ -338,8 +338,9 @@
         "per": "month",
         "label": "Monthly",
         "list": "codes",
-        "link": "plink_1UpjBgRvl2wErUaOxP597s5z",
-        "url": "https://buy.stripe.com/9B614pdwYdDIa2k1Lj2wU01"
+        "link": "TW5PGOEHVV2BLJJR",
+        "url": "https://square.link/u/n5933Z7z",
+        "variation": "6S2QSSUUTC75SNYJFYSVGAJM"
       },
       {
         "id": "q",
@@ -347,8 +348,9 @@
         "per": "3 months",
         "label": "Every 3 months",
         "list": "codes90",
-        "link": "plink_1UpjBgRvl2wErUaOIx9eyv9W",
-        "url": "https://buy.stripe.com/5kQ6oJdwY1V06Q8fC92wU02"
+        "link": "N3BQTP62IMQQGPL4",
+        "url": "https://square.link/u/17eb7OWt",
+        "variation": "FRLJW7ZFXTAAIHYZJR3OCLHJ"
       },
       {
         "id": "y",
@@ -356,11 +358,15 @@
         "per": "year",
         "label": "Yearly",
         "list": "codes365",
-        "link": "plink_1UpjBgRvl2wErUaO7HWAtuMW",
-        "url": "https://buy.stripe.com/dRm3cx3WogPU0rKgGd2wU03"
+        "link": "AW36QMJRXAKWOLFO",
+        "url": "https://square.link/u/o8JxfF48",
+        "variation": "WG22CI32ZML4CJG4FA6GTPLZ"
       }
     ],
-    "ok": "2026-12-23T07:40:36Z"
+    "ok": "2026-12-23T20:58:47Z",
+    "by": "Square",
+    "location": "LS259Q4EWA3ER",
+    "plan": "AHMA5H45MNRSLRCAOHVMCDFP"
   },
   "subs": {}
 }

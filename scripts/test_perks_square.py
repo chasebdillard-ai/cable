@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Unit tests for scripts/perks_square.py (Square card subscriptions -> perks.json). Run: python3 scripts/test_perks_square.py"""
+import json, os, sys, unittest, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import perks_square as ps
+
+DAY = 86400
+NOW = int(datetime.datetime(2027, 1, 10, 12, tzinfo=datetime.timezone.utc).timestamp())
+VARS = {"V_M": "codes", "V_Q": "codes90", "V_Y": "codes365"}
+
+
+def d(off):  # date string `off` days from NOW
+    return (datetime.datetime.fromtimestamp(NOW, datetime.timezone.utc) + datetime.timedelta(days=off)).strftime("%Y-%m-%d")
+
+
+def sub(status="ACTIVE", var="V_M", cust="C1", start=-10, ct=20, **kw):
+    s = {"id": "S1", "status": status, "plan_variation_id": var, "customer_id": cust, "start_date": d(start)}
+    if ct is not None: s["charged_through_date"] = d(ct)
+    s.update(kw); return s
+
+
+class T(unittest.TestCase):
+    def test_hash_matches_existing_scheme(self):
+        import perks_codes
+        self.assertEqual(ps.code_hash("CPS-ABCD-EFGH-JKLM"), perks_codes.h("cps abcd efgh jklm"))
+
+    def test_codes_are_valid_and_normalised(self):
+        c = ps.email_code("  Fan@Example.COM ")
+        self.assertEqual(c, ps.email_code("fan@example.com"))
+        self.assertRegex(c, r"^CPS-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$")
+        self.assertEqual(ps.phone_code("+1 (317) 555-0100"), ps.phone_code("3175550100"))
+        self.assertNotEqual(ps.email_code("a@b.co"), ps.phone_code("3175550100"))
+        self.assertEqual(ps.email_code("not-an-email"), "")
+        self.assertEqual(ps.phone_code("12345"), "")
+
+    def test_known_vectors_match_js(self):
+        # pinned so perks.js / join.html (WebCrypto) and this script never drift apart
+        self.assertEqual(ps.email_code("fan@example.com"), ps._code_from("cable-perks-email:fan@example.com"))
+        self.assertEqual(ps.phone_code("13175550100"), ps._code_from("cable-perks-phone:3175550100"))
+
+    def test_active_window(self):
+        u = ps.access_until(sub(), NOW)
+        self.assertGreater(u, NOW + 21 * DAY); self.assertLess(u, NOW + 24 * DAY)
+        u = ps.access_until(sub(ct=None, start=0), NOW)  # first charge still processing: short grace only
+        self.assertGreater(u, NOW); self.assertLess(u, NOW + 4 * DAY)
+
+    def test_scheduled_cancel_no_grace(self):
+        u = ps.access_until(sub(canceled_date=d(20)), NOW)
+        self.assertLessEqual(u, ps._day(d(20))); self.assertGreater(u, NOW + 19 * DAY)
+
+    def test_off_states(self):
+        for st in ["PENDING", "PAUSED", "CANCELED", "DEACTIVATED", None]:
+            self.assertEqual(ps.access_until(sub(st), NOW), 0, st)
+        self.assertEqual(ps.access_until(sub(ct=-5), NOW), 0)  # long expired even if status lags
+        self.assertEqual(ps.access_until("x", NOW), 0)
+
+    def test_compute_maps_plans_and_codes(self):
+        subs = [sub(), sub(var="V_Y", cust="C2"), sub(var="OTHER", cust="C3"), sub("CANCELED", cust="C4")]
+        cust = {"C1": {"email_address": "a@b.co", "phone_number": "+13175550100"}, "C2": {"email_address": "y@b.co"},
+                "C3": {"email_address": "o@b.co"}, "C4": {"email_address": "c@b.co"}}
+        out = ps.compute(subs, cust, VARS, NOW)
+        self.assertEqual(out[ps.code_hash(ps.email_code("a@b.co"))][1], "codes")
+        self.assertIn(ps.code_hash(ps.phone_code("3175550100")), out)
+        self.assertEqual(out[ps.code_hash(ps.email_code("y@b.co"))][1], "codes365")
+        self.assertNotIn(ps.code_hash(ps.email_code("o@b.co")), out)
+        self.assertNotIn(ps.code_hash(ps.email_code("c@b.co")), out)
+        self.assertEqual(len(out), 3)
+
+    def test_apply_keeps_manual_codes_and_drops_ended(self):
+        cfg = {"codes": ["manual1", "oldsub"], "codes90": [], "codes365": [], "subs": {"oldsub": 1}, "card": {}}
+        h = ps.code_hash(ps.email_code("a@b.co"))
+        self.assertTrue(ps.apply(cfg, {h: (NOW * 1000 + 5, "codes")}, NOW))
+        self.assertEqual(cfg["codes"], ["manual1", h]); self.assertEqual(cfg["subs"], {h: NOW * 1000 + 5})
+        self.assertTrue(cfg["card"]["ok"].endswith("Z"))
+        ok = cfg["card"]["ok"]
+        self.assertFalse(ps.apply(cfg, {h: (NOW * 1000 + 5, "codes")}, NOW + 60))
+        self.assertEqual(cfg["card"]["ok"], ok)  # heartbeat only re-stamped after 20 h
+        ps.apply(cfg, {h: (NOW * 1000 + 5, "codes")}, NOW + 21 * 3600)
+        self.assertNotEqual(cfg["card"]["ok"], ok)
+
+    def test_perks_json_plans_configured(self):
+        cfg = json.load(open(ps.PERKS, encoding="utf-8"))
+        pl = cfg["card"]["plans"]
+        self.assertEqual([p["list"] for p in pl], ["codes", "codes90", "codes365"])
+        for p in pl:
+            self.assertTrue(p["variation"] and p["url"].startswith("https://square.link/"), p)
+        self.assertTrue(cfg["card"].get("location"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

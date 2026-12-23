@@ -41,10 +41,11 @@
   function on() { return !!(st && st.h && st.until > Date.now()); }
   function isLife() { return !!(st && st.h && (cfg.forever || []).indexOf(st.h) >= 0); }
   function daysLeft() { return on() ? Math.ceil((st.until - Date.now()) / DAY) : 0; }
-  // ---- 2026-12-23 card subscriptions (Stripe, renew until cancelled). scripts/perks_stripe.py writes perks.json
-  // "subs" {hash: until ms} (+ the hash in codes/codes90/codes365 for Roku); "card" holds the plans and the sync heartbeat
-  // "ok". Card checkout shows only while ok is < 48 h old. The device makes the member code and passes it to Stripe as
-  // client_reference_id; LS_PEND keeps it until the sync lists it, then Cable+ turns on by itself.
+  // ---- 2026-12-23 card subscriptions (Square payment links, renew until cancelled; moved from Stripe the same day).
+  // scripts/perks_square.py writes perks.json "subs" {hash: until ms} (+ the hash in codes/codes90/codes365 for Roku) for
+  // member codes derived from the email and phone the buyer gave at Square checkout (emailCode / phoneCode below);
+  // "card" holds the plans and the sync heartbeat "ok". Card checkout shows only while ok is < 48 h old. Signed in, the
+  // account email's code goes in LS_PEND until the sync lists it, then Cable+ turns on by itself.
   var LS_PEND = "cable_perks_pend", CODE_A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", JOIN = "https://watch.cable-tv.workers.dev/join", pollT = 0;
   function subsOf(h) { var s = cfg.subs; return s && typeof s === "object" && +s[h] > 0 ? +s[h] : 0; }
   function cardOn() { var c = cfg.card, t = c && c.ok ? Date.parse(c.ok) : 0; return !!(c && c.plans && c.plans.length && t > 0 && Date.now() - t < 48 * 36e5); }
@@ -58,8 +59,9 @@
     return "CPS-" + s.slice(0, 4) + "-" + s.slice(4, 8) + "-" + s.slice(8);
   }
   // Cable accounts (Supabase Auth; app.js keeps the session in localStorage "hvplus_session", TV signs in with the phone QR).
-  // A subscription bought while signed in is tied to the account (client_reference_id u_<id>); its member code is derived
-  // from the account id (scripts/perks_stripe.py acct_code), so every device signed in to the account unlocks by itself.
+  // A card subscription is found by the email used at Square checkout: the account email's member code (emailCode) is
+  // checked on every device signed in to the account, so they all unlock by themselves. The older account-id code
+  // (cable-perks-acct:<id>) is still checked too.
   var SKEY = "hvplus_session", ACC = null, accRaw = null;
   function sess() { var x = read(SKEY), id = x && x.user && x.user.id; return id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) ? x : null; }
   function jwtEmail(t) { try { var j = JSON.parse(atob(String(t).split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))); return j.email && j.email.indexOf("@") > 0 ? j.email : ""; } catch (e) { return ""; } }
@@ -70,26 +72,47 @@
       return "CPS-" + x.slice(0, 4) + "-" + x.slice(4, 8) + "-" + x.slice(8);
     }, function () { return ""; });
   }
+  function normEmail(e) { e = String(e || "").trim().toLowerCase(); return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) ? e : ""; }
+  function normPhone(p) { var d = String(p || "").replace(/\D/g, ""); if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1); return d.length >= 10 ? d.slice(-10) : ""; }
+  function emailCode(e) { e = normEmail(e); return e ? codeFrom("cable-perks-email:" + e) : Promise.resolve(""); }
+  function phoneCode(p) { p = normPhone(p); return p ? codeFrom("cable-perks-phone:" + p) : Promise.resolve(""); }
+  // "Already subscribed by card?": the email or phone typed here finds the Square subscription (scripts/perks_square.py)
+  function cardFind(v) {
+    v = String(v || "").trim();
+    var isMail = v.indexOf("@") > 0;
+    if (isMail ? !normEmail(v) : !normPhone(v)) return Promise.resolve("Type the email or phone number you used at checkout.");
+    return (isMail ? emailCode(v) : phoneCode(v)).then(function (c) {
+      if (!c) return "This device can't check that. Try another browser.";
+      var h = hashOf(c), u = subsOf(h);
+      if (!u) return "No active card subscription found for that " + (isMail ? "email" : "phone number") + " yet. It can take up to 15 minutes after you pay.";
+      st = { h: h, until: u, at: Date.now(), sub: 1, code: c }; write(LS, st); write(LS_PEND, null);
+      try { W.dispatchEvent(new CustomEvent("cable-perks", { detail: { on: true } })); } catch (e) {}
+      return "";
+    });
+  }
   function acctRefresh() {
     var x = sess(); try { accRaw = localStorage.getItem(SKEY); } catch (e) {}
     if (!x) { ACC = null; return Promise.resolve(null); }
     var id = x.user.id.toLowerCase();
     if (ACC && ACC.id === id) return Promise.resolve(ACC);
-    return codeFrom("cable-perks-acct:" + id).then(function (c) {
-      ACC = c ? { id: id, code: c, h: hashOf(c), email: x.user.email || jwtEmail(x.access_token), name: (x.user.user_metadata || {}).display_name || "" } : null;
+    var em = x.user.email || jwtEmail(x.access_token);
+    return Promise.all([codeFrom("cable-perks-acct:" + id), emailCode(em)]).then(function (r) {
+      var c = r[0], ec = r[1];
+      ACC = c ? { id: id, code: c, h: hashOf(c), ecode: ec, eh: ec ? hashOf(ec) : "", email: em, name: (x.user.user_metadata || {}).display_name || "" } : null;
       return ACC;
     });
   }
   function acctApply() {
-    var a = ACC, u = a ? subsOf(a.h) : 0, was = on();
+    var a = ACC, ue = a && a.eh ? subsOf(a.eh) : 0, ua = a ? subsOf(a.h) : 0, u = ue || ua, was = on();
+    var mh = a ? (ue ? a.eh : a.h) : "", mc = a ? (ue ? a.ecode : a.code) : "";
     if (a && u) {
-      if (!(st && st.h === a.h && st.until === u && st.acct)) {
-        st = { h: a.h, until: u, at: Date.now(), sub: 1, acct: 1, code: a.code }; write(LS, st);
+      if (!(st && st.h === mh && st.until === u && st.acct)) {
+        st = { h: mh, until: u, at: Date.now(), sub: 1, acct: 1, code: mc }; write(LS, st);
         try { W.dispatchEvent(new CustomEvent("cable-perks", { detail: { on: true } })); } catch (e) {}
         if (!was) toast("\u2714 Cable+ is on for your account. Thank you!", 4500);
       }
-      var p = pend(); if (p && p.code === a.code) write(LS_PEND, null);
-    } else if (st && st.acct && (!a || st.h !== a.h)) { st = {}; write(LS, null); } // signed out or another account: off here
+      var p = pend(); if (p && (p.code === a.code || p.code === a.ecode)) write(LS_PEND, null);
+    } else if (st && st.acct && (!a || (st.h !== a.h && st.h !== a.eh))) { st = {}; write(LS, null); } // signed out or another account: off here
     if (box) render();
   }
   function acctCheck() { return acctRefresh().then(acctApply); }
@@ -241,7 +264,7 @@
 
 
   // ---- TV on-screen keyboard + type-on-phone (2026-12-13). Fire TV's WebView won't raise its own keyboard from the remote. ----
-  var KB = null, KROWS = [["1","2","3","4","5","6","7","8","9","0"],["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L","-"],["Z","X","C","V","B","N","M",".","/",":"],["abc","Space","\u232b","Clear","\ud83d\udcf1 Phone","Done"]];
+  var KB = null, KROWS = [["1","2","3","4","5","6","7","8","9","0"],["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L","-"],["Z","X","C","V","B","N","M",".","@","/",":"],["abc","Space","\u232b","Clear","\ud83d\udcf1 Phone","Done"]];
   var TYPAL = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   function kbOpen(inp) {
     kbStopPhone(); KB = { el: inp, r: 1, c: 0, low: false, es: null };
@@ -383,37 +406,40 @@
     if (!cardOn()) return '<h2>Subscribe with card</h2><p>Card subscriptions are taking a short break. You can still join with Cash App or Venmo.</p>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="join">\ud83d\udcb5 Cash App / Venmo</button></div>' + backBtn();
     return '<h2>Subscribe with card</h2><p>Pick a plan. Your card is charged now and again each period, so you never have to donate by hand. ' +
-      (isTV() ? 'You pay on your phone; this TV turns on Cable+ by itself.' : 'Checkout is secure, by Stripe.') + '</p>' +
+      (isTV() ? 'You pay on your phone (secure card checkout by Square).' : 'Secure card checkout by Square.') + '</p>' +
       (p ? '<div class="pk-status">\u23f3 Waiting for your payment. Cable+ turns on by itself a few minutes after you pay.</div>' : '') +
-      (ACC ? '<p class="pk-note">\u2714 Signed in' + (ACC.email ? ' as <b>' + esc(ACC.email) + '</b>' : ACC.name ? ' as <b>' + esc(ACC.name) + '</b>' : '') + '. Your membership goes on your Cable account and unlocks on every device you sign in to.</p>'
-        : '<p class="pk-note">Sign in to your Cable account first and your membership unlocks on every device you sign in to (TV: sign in with your phone). Without an account it unlocks this device only.</p>' +
+      (ACC ? '<p class="pk-note">\u2714 Signed in' + (ACC.email ? ' as <b>' + esc(ACC.email) + '</b>. Use that same email at checkout and your membership unlocks on every device you sign in to.' : ACC.name ? ' as <b>' + esc(ACC.name) + '</b>. After you pay, enter the email you used at checkout under \u201cAlready subscribed\u201d.' : '.') + '</p>'
+        : '<p class="pk-note">Sign in to your Cable account first and use the same email at checkout: your membership then unlocks on every device you sign in to (TV: sign in with your phone). Not signed in? After you pay, enter the email or phone you used at checkout under \u201cAlready subscribed\u201d.</p>' +
           '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="acct">\ud83d\udc64 Sign in / Create account</button></div>') +
       '<div class="pk-row pk-plans">' + pl.map(function (x, i) {
         return '<button type="button" class="pk-b pk-f' + (i ? '' : ' pri') + '" data-pk="buy" data-plan="' + esc(x.id) + '"><b>' + esc(x.price) + '</b> / ' + esc(x.per) + '</button>';
       }).join("") + '</div>' +
       '<p class="pk-note">' + esc(renewTxt()) + '</p>' +
-      '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb5 Cash App / Venmo instead</button>' +
+      '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="cardfind">\u2714 Already subscribed</button>' +
+      '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb5 Cash App / Venmo instead</button>' +
       (p ? '<button type="button" class="pk-b pk-f" data-pk="unpend">Clear waiting payment</button>' : '') + '</div>' + backBtn();
   }
   function acctScreen() { close(); setTimeout(function () { var C = W.CABLE; if (C && C.openOD && C.screens && C.screens.accountScreen) C.openOD(C.screens.accountScreen()); else toast("Sign in from Settings \u203a Account."); }, 60); }
   function buy(id) {
     var pl = planOf(id); if (!pl || !cardOn()) return toast("Card checkout isn't available right now.");
     if (sess() && (!ACC || ACC.id !== sess().user.id.toLowerCase())) return acctRefresh().then(function () { buy(id); });
-    var a = ACC, code = a ? setPend(a.code, pl.id).code : pendCode(pl.id);
-    var crid = a ? "u_" + a.id : code;
+    var a = ACC;
+    if (a && a.ecode) setPend(a.ecode, pl.id);
     if (isTV()) {
-      var u = JOIN + "?plan=" + encodeURIComponent(pl.id) + (a ? "&u=" + a.id : "&code=" + encodeURIComponent(code));
+      var u = pl.url; // the plan's Square payment link
       checkPend();
       return qrLib(function () {
         var q = W.qrcode(0, "M"); q.addData(u); q.make();
         view = "cardqr";
         render('<h2>' + esc(pl.price) + ' / ' + esc(pl.per) + ' \u00b7 scan to subscribe</h2><div class="pk-ph"><div class="pk-qr sm">' + q.createSvgTag({ cellSize: 5, margin: 2, scalable: true }) + '</div>' +
-          '<div><p>Scan with your phone camera to pay by card.' + (a ? '' : '<br>Or go to <b class="pk-nw">watch.cable-tv.workers.dev/join</b> and enter this code:</p><div class="pk-code">' + esc(code) + '</div><p>') +
-          (a ? ' It goes on your Cable account' + (a.email ? ' (' + esc(a.email) + ')' : '') + '.</p><p>' : '') + 'This TV turns on Cable+ by itself a few minutes after you pay.</p></div></div><p class="pk-note">' + esc(renewTxt()) + '</p>' +
-          '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="card">\u25c0 Plans</button></div>');
+          '<div><p>Scan with your phone camera to pay by card (secure card checkout by Square).</p>' +
+          (a && a.email ? '<p>Use <b>' + esc(a.email) + '</b> at checkout and this TV turns on Cable+ by itself a few minutes after you pay.</p>'
+            : '<p>After you pay, choose \u201cAlready subscribed\u201d here and enter the email or phone you used at checkout, or the member code shown on your phone.</p>') +
+          '</div></div><p class="pk-note">' + esc(renewTxt()) + '</p>' +
+          '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="cardfind">\u2714 Already subscribed</button><button type="button" class="pk-b pk-f" data-pk="card">\u25c0 Plans</button></div>');
       });
     }
-    location.href = pl.url + (pl.url.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(crid) + (a && a.email ? "&prefilled_email=" + encodeURIComponent(a.email) : "");
+    location.href = pl.url;
   }
   function joinHTML() {
     return '<h2>Join Cable+</h2>' + (cardOn() ? '<div class="pk-row" style="margin:0 0 .8rem"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card (renews automatically)</button></div><p>Or donate by hand:</p>' : '') + '<ol class="pk-steps">' +
@@ -429,7 +455,7 @@
       fields.map(function (f) {
         return '<label class="pk-l">' + f[1] + (f[2] === "area"
           ? '<textarea class="pk-in pk-f" rows="3" data-fld="' + f[0] + '" placeholder="' + esc(f[3] || "") + '">' + esc(f[4] || "") + '</textarea>'
-          : '<input class="pk-in pk-f" data-fld="' + f[0] + '" placeholder="' + esc(f[3] || "") + '" value="' + esc(f[4] || "") + '" autocomplete="off" autocapitalize="' + (f[0] === "code" ? "characters" : "words") + '">') + '</label>';
+          : '<input class="pk-in pk-f" data-fld="' + f[0] + '" placeholder="' + esc(f[3] || "") + '" value="' + esc(f[4] || "") + '" autocomplete="off" autocapitalize="' + (f[0] === "code" ? "characters" : f[0] === "em" ? "none" : "words") + '"' + (f[0] === "em" ? ' inputmode="email" spellcheck="false"' : '') + '>') + '</label>';
       }).join("") + '<div class="pk-msg" aria-live="polite"></div>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="' + act + '">' + label + '</button>' +
       '<button type="button" class="pk-b pk-f" data-pk="home">\u25c0 Back</button></div>';
@@ -473,6 +499,7 @@
     switch (v) {
       case "join": return joinHTML();
       case "card": return cardHTML();
+      case "cardfind": return formHTML("Already subscribed by card?", "Enter the email or phone number you used at Square checkout. Cable+ turns on here, and you get a member code for Roku or other devices.", [["em", "Email or phone", "", "you@example.com"]], "docardfind", "Find my subscription");
       case "unlock": return formHTML("Enter your Cable+ code", "", [["code", "Code", "", "CP-XXXX-XXXX or CPS-XXXX-XXXX-XXXX"]], "dounlock", "Unlock");
       case "adunlock": return formHTML("Cable After Dark \u00b7 18+", "Channel 900 is a $3 add-on for 31 days, and anyone can get it (no Cable+ membership needed). Send $3 to Cash App " + esc(cfg.cashtag) + (cfg.venmo ? " or Venmo " + esc(cfg.venmo) : "") + " with the note \u201cAfter Dark\u201d, and you'll get an AD- code. Enter it here, then confirm you're 18 or older.", [["code", "After Dark code", "", "AD-XXXX-XXXX"]], "doadunlock", "Unlock After Dark");
       case "mych": return mychHTML();
@@ -534,6 +561,8 @@
       case "resetline": write(LS_LINE, null); toast("Back to the normal lineup."); return setTimeout(function () { location.reload(); }, 900);
       case "buy": return buy(el && el.dataset.plan);
       case "acct": return acctScreen();
+      case "cardfind": return go("cardfind");
+      case "docardfind": msg("Checking\u2026"); return cardFind(val("em")).then(function (e2) { if (e2) return msg(e2); toast("\u2714 Cable+ is on. Thank you!", 4000); go("home"); });
       case "unpend": write(LS_PEND, null); clearTimeout(pollT); toast("Cleared."); return go("card");
       case "welcome": case "lineup": case "home": case "join": case "card": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
       case "cash": if (W.HKDonate) { if (isTV()) W.HKDonate.open(); else W.HKDonate.go(); } return;
