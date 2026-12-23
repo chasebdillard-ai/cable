@@ -1,4 +1,6 @@
 #EXTM3U url-tvg="https://watch.cable-tv.workers.dev/epg.xml" x-tvg-url="https://watch.cable-tv.workers.dev/epg.xml"
+#EXTINF:-1 tvg-id="reelz" tvg-chno="5" channel-number="5" tvg-name="REELZ" tvg-logo="https://watch.cable-tv.workers.dev/logos/reelz.png" group-title="True Crime",REELZ
+https://a-cdn.klowdtv.com/live2/reelz_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="ion" tvg-chno="7" channel-number="7" tvg-name="ION" tvg-logo="https://watch.cable-tv.workers.dev/logos/ion.png" group-title="Drama",ION
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/playlist.m3u8
 #EXTINF:-1 tvg-id="thenest" tvg-chno="10" channel-number="10" tvg-name="The Nest" tvg-logo="https://watch.cable-tv.workers.dev/logos/thenest.png" group-title="Reality",The Nest
