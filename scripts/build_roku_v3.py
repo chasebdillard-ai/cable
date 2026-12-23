@@ -178,7 +178,7 @@ class V3:
         wk = "slot" in o
         vod = bool(o.get("vod"))
         if o.get("nosub"):
-            gs = ""
+            gs = (o.get("ep") or "") if o.get("epsub") else ""
         elif o.get("lnr"):
             gs = "REPLAY · " + (o.get("ep") or o.get("src") or name)
         elif wk and vod:
