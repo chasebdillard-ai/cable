@@ -13631,36 +13631,35 @@ wwa championship wrestling	s	895	0	WWA Championship Wrestling	2
 wwe 205 live	s	896	0	WWE 205 Live	270
 wwe cruiserweight classic	s	897	0	WWE Cruiserweight Classic	10
 wwe evolve	s	898	0	WWE EVOLVE	41
-wwe friday night smackdown	s	899	0	WWE Friday Night SmackDown	34
+wwe friday night smackdown	s	899	0	WWE Friday Night SmackDown	31
 wwe mae young classic	s	900	0	WWE Mae Young Classic	18
 wwe main event	s	901	0	WWE Main Event	118
 wwe mixed match challenge	s	902	0	WWE Mixed Match Challenge	26
-wwe monday night raw	s	903	0	WWE Monday Night RAW	618
+wwe monday night raw	s	903	0	WWE Monday Night RAW	1221
 wwe next gen	s	904	0	WWE Next Gen	8
 wwe nxt	s	905	0	WWE NXT	274
 wwe pay per views	s	906	0	WWE Pay-Per-Views	97
 wwe ruthless aggression	s	907	0	WWE Ruthless Aggression	10
-wwe smackdown	s	908	0	WWE SmackDown!	236
+wwe smackdown	s	908	0	WWE SmackDown	633
 wwe superstars	s	909	0	WWE Superstars	84
 wwe tough enough	s	910	0	WWE Tough Enough	14
-wwf monday night raw	s	911	0	WWF Monday Night RAW	259
-wwf smackdown	s	912	0	WWF SmackDown!	254
-wwf sunday night heat	s	913	0	WWF Sunday Night Heat	50
-wwf superstars	s	914	0	WWF Superstars	7
-wwf tough enough	s	915	0	WWF Tough Enough	12
-x games	s	916	0	X Games	8
-x men	s	917	1	X-Men	125
-x play	s	918	0	X-Play	150
-xena warrior princess	s	919	0	Xena: Warrior Princess	24
-xiaolin showdown	s	920	1	Xiaolin Showdown	52
-xpw	s	921	0	XPW	25
-xpw tv	s	922	0	XPW TV	97
-xpw tv monday nightmare	s	923	0	XPW TV (Monday Nightmare)	6
-yes dear	s	924	0	Yes, Dear	14
-yin yang yo	s	925	1	Yin Yang Yo!	65
-yo mtv raps	s	926	0	Yo! MTV Raps	14
-young justice	s	927	1	Young Justice	98
-zoids	s	928	1	Zoids	67
+wwf smackdown	s	911	0	WWF SmackDown!	150
+wwf sunday night heat	s	912	0	WWF Sunday Night Heat	50
+wwf superstars	s	913	0	WWF Superstars	7
+wwf tough enough	s	914	0	WWF Tough Enough	12
+x games	s	915	0	X Games	8
+x men	s	916	1	X-Men	125
+x play	s	917	0	X-Play	150
+xena warrior princess	s	918	0	Xena: Warrior Princess	24
+xiaolin showdown	s	919	1	Xiaolin Showdown	52
+xpw	s	920	0	XPW	25
+xpw tv	s	921	0	XPW TV	97
+xpw tv monday nightmare	s	922	0	XPW TV (Monday Nightmare)	6
+yes dear	s	923	0	Yes, Dear	14
+yin yang yo	s	924	1	Yin Yang Yo!	65
+yo mtv raps	s	925	0	Yo! MTV Raps	14
+young justice	s	926	1	Young Justice	98
+zoids	s	927	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012
 the boxtrolls	m	2	1	The Boxtrolls	2014
@@ -15144,7 +15143,7 @@ mystery	g	11	0	Mystery	116
 reality	g	12	0	Reality	101
 romance	g	13	0	Romance	282
 sci fi	g	14	0	Sci-Fi	332
-sports	g	15	0	Sports	130
+sports	g	15	0	Sports	131
 talk and variety	g	16	0	Talk & Variety	40
 thriller	g	17	0	Thriller	332
 war	g	18	0	War	70
@@ -15153,7 +15152,7 @@ kids	g	20	1	Kids	402
 news	g	21	0	News	32
 true crime	g	22	0	True Crime	12
 game shows	g	23	0	Game Shows	15
-wrestling	g	24	0	Wrestling	82
+wrestling	g	24	0	Wrestling	83
 combat sports	g	25	0	Combat Sports	83
 nature	g	26	0	Nature	15
 travel	g	27	0	Travel	1
@@ -15204,7 +15203,7 @@ usa network	n	37	0	USA Network	12
 fox kids	n	38	0	Fox Kids	19
 cable guide	n	39	0	Cable Guide	7
 free web series	n	40	0	Free Web Series	4
-upn	n	41	0	UPN	22
+upn	n	41	0	UPN	21
 blender studio	n	42	0	Blender Studio	14
 the wb	n	43	0	The WB	12
 cbs	n	44	0	CBS	2
@@ -15228,14 +15227,14 @@ nxt hub	n	63	0	NXT Hub	7
 own	n	64	0	OWN	4
 ring of honor	n	65	0	Ring of Honor	1
 sailor moon	n	66	0	Sailor Moon	1
-wwe tv	n	67	0	WWE TV	4
+wwe tv	n	67	0	WWE TV	3
 paramount	n	68	0	Paramount+	1
 boomer channel	n	69	0	Boomer Channel	1
 the banana splits	n	70	0	The Banana Splits	1
 tna wrestling	n	71	0	TNA Wrestling	1
 total divas and bellas	n	72	0	Total Divas & Bellas	2
 tough enough	n	74	0	Tough Enough	2
-wwf attitude era network	n	75	0	WWF Attitude Era Network	3
+wwf attitude era network	n	75	0	WWF Attitude Era Network	2
 laika studios	n	76	0	LAIKA Studios	5
 merry christmas network	n	77	0	Merry Christmas Network	1
 bet networks	n	78	0	BET Networks	2
