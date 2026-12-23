@@ -2076,18 +2076,18 @@ dominic armato	p	Dominic Armato	1	Dominic Armato	1
 gregory jbara	p	Gregory Jbara	1	Gregory Jbara	2
 jordan warkol	p	Jordan Warkol	1	Jordan Warkol	1
 linda wallem	p	Linda Wallem	1	Linda Wallem	1
-roseanne barr	p	Roseanne Barr	0	Roseanne Barr	2
+roseanne barr	p	Roseanne Barr	1	Roseanne Barr	2
 john goodman	p	John Goodman	1	John Goodman	12
 laurie metcalf	p	Laurie Metcalf	1	Laurie Metcalf	9
-sara gilbert	p	Sara Gilbert	0	Sara Gilbert	1
-michael fishman	p	Michael Fishman	0	Michael Fishman	1
-lecy goranson	p	Lecy Goranson	0	Lecy Goranson	1
-sarah chalke	p	Sarah Chalke	0	Sarah Chalke	2
-ames mcnamara	p	Ames McNamara	0	Ames McNamara	1
-emma kenney	p	Emma Kenney	0	Emma Kenney	1
-jayden rey	p	Jayden Rey	0	Jayden Rey	1
-natalie west	p	Natalie West	0	Natalie West	1
-johnny galecki	p	Johnny Galecki	0	Johnny Galecki	3
+sara gilbert	p	Sara Gilbert	1	Sara Gilbert	1
+michael fishman	p	Michael Fishman	1	Michael Fishman	1
+lecy goranson	p	Lecy Goranson	1	Lecy Goranson	1
+sarah chalke	p	Sarah Chalke	1	Sarah Chalke	2
+ames mcnamara	p	Ames McNamara	1	Ames McNamara	1
+emma kenney	p	Emma Kenney	1	Emma Kenney	1
+jayden rey	p	Jayden Rey	1	Jayden Rey	1
+natalie west	p	Natalie West	1	Natalie West	1
+johnny galecki	p	Johnny Galecki	1	Johnny Galecki	3
 ashley spillers	p	Ashley Spillers	1	Ashley Spillers	1
 cheryl chase	p	Cheryl Chase	1	Cheryl Chase	3
 tommy dewey	p	Tommy Dewey	1	Tommy Dewey	1
@@ -13282,7 +13282,7 @@ roh on honorclub	s	535	0	ROH on HonorClub	10
 roh supercard of honor	s	536	0	ROH Supercard Of Honor	3
 roh survival of the fittest	s	537	0	ROH Survival of the Fittest	2
 roh unified	s	538	0	ROH Unified	2
-roseanne	s	539	0	Roseanne	364
+roseanne	s	539	1	Roseanne	273
 rugrats	s	540	1	Rugrats	165
 rurouni kenshin	s	541	1	Rurouni Kenshin	47
 rushmore	s	542	0	Rushmore	30
