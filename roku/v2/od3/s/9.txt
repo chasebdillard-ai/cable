@@ -1,7 +1,3 @@
-the screen savers 2004 06 22	85486
-the screen savers 2004 06 23	85487
-the screen savers 2004 06 24	85488
-the screen savers 2004 06 25	85489
 the screen savers 2004 06 28	85490
 the screen savers 2004 06 29	85491
 the screen savers 2004 06 30	85492
@@ -3998,3 +3994,7 @@ isnt it romantic alf	89483
 hail to the chief alf	89484
 s02e13 alfs special christmas alf	89485
 the boy next door alf	89486
+can i get a witness alf	89487
+were so sorry uncle albert alf	89488
+someone to watch over me 1 alf	89489
+someone to watch over me 2 alf	89490

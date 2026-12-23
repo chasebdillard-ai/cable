@@ -1,5 +1,3 @@
-american idol s1 e18 top 5 finalists	69429
-nanny 911 s1 e12 the amico family	69430
 the simple life s4 e5	69431
 hells kitchen s3 e2 11 chefs compete	69432
 the apprentice s1 e11 a look back part 1	69433
@@ -3144,9 +3142,7 @@ as told by ginger e7 hello stranger	72591
 rugrats s2 e8 family reunion & grandpas date	72592
 double dare the big boppers vs the radical raisins	72594
 the angry beavers s1 e15 mission to the big hot thingy	72595
-avatar the last airbender	72596
 spongebob squarepants	72597
-drake & josh s3 e12	72598
 legends of the hidden temple s1 e15	72599
 nickelodeon guts s1 e23 lee melanie trynina	72600
 spongebob squarepants	72601
@@ -3998,3 +3994,7 @@ double dare the fat oxen vs the cool cobras	73446
 the angry beavers s3 e1 my bunnyguard	73447
 spongebob squarepants	73448
 victorious s2 e5 prom wrecker	73449
+are you afraid of the dark s3 e13	73450
+clarissa explains it all s3 e5 punch the clocks	73451
+hey dude s3 e2 hey cinderella	73452
+neds declassified school survival guide s1 e6	73453

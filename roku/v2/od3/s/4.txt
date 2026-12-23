@@ -1,4 +1,3 @@
-vh1 behind the music s02e36 behind the music	65407
 vh1 behind the music s03e06 behind the music	65408
 vh1 behind the music s03e16 behind the music	65409
 vh1 behind the music s03e26 behind the music	65410
@@ -2030,7 +2029,6 @@ star trek the next generation s1 e6 where no one has gone before	67442
 star trek the next generation s1 e7 lonely among us	67443
 star trek the next generation s1 e8 justice	67444
 star trek the next generation s1 e9 the battle	67445
-star trek the next generation s1 e17 when the bough breaks	67453
 star trek the next generation s1 e18 home soil	67454
 star trek the next generation s1 e19 coming of age	67455
 star trek the next generation s1 e20 heart of glory	67456
@@ -3998,3 +3996,5 @@ fear factor s2 e18 championship part 1	69425
 trading spaces maryland village green	69426
 supernanny s2 e10 the tsironis family	69427
 dirty jobs discovery airing dec 26 2025 12 am	69428
+american idol s1 e18 top 5 finalists	69429
+nanny 911 s1 e12 the amico family	69430
