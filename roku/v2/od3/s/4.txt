@@ -1,3 +1,29 @@
+e true hollywood story scream queens	65380
+e true hollywood story traci lords	65381
+e true hollywood story the last days of elvis	65382
+e true hollywood story the last days of john f kennedy jr	65383
+e true hollywood story jaws	65384
+e true hollywood story elvis in hollywood	65385
+e true hollywood story ginger lynn	65386
+e true hollywood story dean martin	65387
+e true hollywood story frank sinatra	65388
+e true hollywood story sammy davis jr	65389
+e true hollywood story the rat pack	65390
+e true hollywood story full house	65391
+e true hollywood story i dream of jeannie	65392
+e true hollywood story michael hutchence	65393
+e true hollywood story jack nicholson	65394
+e true hollywood story rod serling beyond the twilight zone	65395
+e true hollywood story the beverly hillbillies	65396
+e true hollywood story the brady bunch	65397
+e true hollywood story the all new mickey mouse club	65398
+e true hollywood story welcome back kotter	65399
+vh1 behind the music s01e15	65400
+vh1 behind the music s01e16	65401
+vh1 behind the music s01e33	65402
+vh1 behind the music s01e37	65403
+vh1 behind the music s02e04	65404
+vh1 behind the music s02e07	65405
 vh1 behind the music s02e18	65406
 vh1 behind the music s02e36	65407
 vh1 behind the music s03e06	65408
@@ -3972,29 +3998,3 @@ the simple life s3 e14	69391
 the mole s2 e4 rappel lock morality game & dumb vs smart	69392
 the apprentice s1 e9 dna heads and the undead kitty	69393
 fear factor s2 e14	69394
-american idol s1 e15 top 7 results	69395
-hells kitchen s2 e9 day nine	69396
-nanny 911 s1 e10 the cubbison family	69397
-dirty jobs discovery airing dec 25 2025 11 pm	69398
-the simple life s3 e15	69399
-supernanny s2 e7 the facente family	69400
-murder in small town x e5	69401
-extreme makeover home edition s1 e9 tugwell family	69402
-fear factor s2 e15	69403
-the simple life s3 e16	69404
-hells kitchen s2 e10 day ten	69405
-american idol s1 e16 top 6 finalists	69406
-the mole s2 e5 think or sink get the key	69407
-trading spaces unglued bloopers and unseen footage	69408
-the simple life s4 e1	69409
-overhaulin s1 e7	69410
-supernanny s2 e8 the keilen family	69411
-fear factor s2 e16	69412
-the apprentice s1 e10 wheeling & dealing	69413
-nanny 911 s1 e11 the dunleavy family	69414
-the simple life s4 e2	69415
-hells kitchen s2 e11 day ten part 2	69416
-fear factor s2 e17	69417
-american idol s1 e17 top 6 results	69418
-supernanny s2 e9 the bradbury lambert family	69419
-the simple life s4 e3	69420
