@@ -232,6 +232,7 @@
       var cnt = {};
       seriesList(function (s) { return !kidsOnly || isKidsS(s); }).forEach(function (s) { if (BX.netOf(s)) cnt[s.s] = (cnt[s.s] || 0) + s.v.length; });
       var ks = Object.keys(cnt).filter(function (k) { return srcName(+k); }).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 24);
+      Object.keys(cnt).forEach(function (k) { if (srcName(+k) === "NXT Hub" && ks.indexOf(k) < 0) ks.unshift(k); });
       return '<section class="row bx-row"><h2>Networks</h2><div class="rail bx-chips">' + ks.map(function (k) { return '<button type="button" class="f bx-net" data-bx="net:' + k + '"><b>' + esc(srcName(+k)) + "</b><small>" + cnt[k].toLocaleString() + " episodes</small></button>"; }).join("") + "</div></section>";
     }
     function decRow() {
