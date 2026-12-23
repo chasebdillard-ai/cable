@@ -153,6 +153,46 @@ canvas.smoke{
   animation:subReveal 18s ease-in-out infinite;
 }
 
+/* Small golden launch countdown clock (stays legible across the reveal loop) */
+.countdown{
+  position:fixed;left:50%;bottom:clamp(18px, 4.2vh, 38px);transform:translateX(-50%);
+  z-index:6;
+  display:flex;align-items:center;gap:clamp(8px, 1.1vw, 13px);
+  padding:clamp(7px, 1vh, 10px) clamp(14px, 1.8vw, 22px);
+  border-radius:999px;
+  background:rgba(10,8,5,.58);
+  border:1px solid rgba(242,212,112,.34);
+  box-shadow:0 10px 30px rgba(0,0,0,.62), 0 0 24px rgba(235,196,74,.12), inset 0 1px 0 rgba(255,238,176,.14);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  white-space:nowrap;
+  animation:cdGlow 18s ease-in-out infinite;
+}
+.cd-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#f5d76e;
+  box-shadow:0 0 10px rgba(245,215,110,.9);
+  animation:dotPulse 2.4s ease-in-out infinite;
+}
+.cd-lbl{
+  font-size:clamp(9px, .9vw, 11.5px);
+  font-weight:600;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:rgba(238,214,142,.78);
+}
+.cd-sep{
+  width:1px;height:12px;
+  background:linear-gradient(180deg, transparent, rgba(242,212,112,.55), transparent);
+}
+.cd-time{
+  font-size:clamp(12px, 1.25vw, 16px);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.14em;
+  color:#fae69f;
+  text-shadow:0 0 14px rgba(240,200,82,.35);
+}
+
 /* 18-second slow cinematic reveal cycle */
 @keyframes bloomCycle{
   0%   {opacity:0; transform:scale(.76);}
@@ -194,6 +234,14 @@ canvas.smoke{
   78%     {opacity:.9; transform:translateY(0);}
   90%,100%{opacity:0; transform:translateY(-5px);}
 }
+@keyframes cdGlow{
+  0%,100%{border-color:rgba(242,212,112,.26); opacity:.86;}
+  45%,75%{border-color:rgba(242,212,112,.48); opacity:1;}
+}
+@keyframes dotPulse{
+  0%,100%{opacity:.55; transform:scale(.9);}
+  50%    {opacity:1; transform:scale(1.15);}
+}
 @keyframes hazeDrift{
   0%   {transform:translate3d(-3%, 1%, 0) scale(1.02);}
   100% {transform:translate3d(4%, -2%, 0) scale(1.09);}
@@ -206,6 +254,7 @@ canvas.smoke{
 @media (max-width:600px){
   .logo-wrap{width:76vw}
   .soon{font-size:clamp(16px,5.2vw,24px);letter-spacing:.34em;padding-left:.34em}
+  .cd-lbl{letter-spacing:.16em}
   @keyframes soonReveal{
     0%, 30% {opacity:0; transform:translateY(12px); filter:blur(8px); letter-spacing:.46em; padding-left:.46em;}
     47%     {opacity:1; transform:translateY(0); filter:blur(0); letter-spacing:.32em; padding-left:.32em;}
@@ -215,7 +264,7 @@ canvas.smoke{
 }
 
 @media (prefers-reduced-motion:reduce){
-  .bloom,.logo-wrap,.logo-wrap::after,.rule,.soon,.sub,.haze{animation:none !important}
+  .bloom,.logo-wrap,.logo-wrap::after,.rule,.soon,.sub,.haze,.countdown,.cd-dot{animation:none !important}
   .bloom{opacity:.7;transform:scale(1)}
   .logo-wrap{opacity:1;transform:none;filter:none}
   .rule{opacity:1;transform:scaleX(1)}
@@ -242,6 +291,13 @@ canvas.smoke{
   <div class="soon">Coming Soon</div>
   <div class="sub">AMC Network &middot; Channel 41</div>
 </main>
+
+<div class="countdown" id="cd" aria-live="polite">
+  <span class="cd-dot"></span>
+  <span class="cd-lbl" id="cdLbl">LIVE WED 8 PM ET &middot; HELL ON WHEELS</span>
+  <span class="cd-sep"></span>
+  <span class="cd-time" id="cdTime">--:--:--</span>
+</div>
 
 <canvas id="smokeFront" class="smoke"></canvas>
 <div class="vignette"></div>
@@ -467,6 +523,30 @@ canvas.smoke{
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+})();
+
+(function () {
+  "use strict";
+  // AMC Network launch: Wednesday, December 23, 2026 at 8:00:00 PM EST (UTC-5)
+  var TARGET = 1798074000;
+  var elTime = document.getElementById("cdTime");
+  var elLbl = document.getElementById("cdLbl");
+  if (!elTime || !elLbl) return;
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function update() {
+    var left = Math.floor(TARGET - Date.now() / 1000);
+    if (left <= 0) {
+      elLbl.textContent = "HELL ON WHEELS";
+      elTime.textContent = "LIVE NOW";
+      return;
+    }
+    var h = Math.floor(left / 3600);
+    var m = Math.floor((left % 3600) / 60);
+    var s = left % 60;
+    elTime.textContent = pad(h) + ":" + pad(m) + ":" + pad(s);
+  }
+  update();
+  setInterval(update, 1000);
 })();
 </script>
 </body>
