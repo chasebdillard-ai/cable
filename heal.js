@@ -10,18 +10,52 @@
    - On Demand: dead titles are hidden from lists, search and Home rows, and won't start.
    ES5 only. Never touches HLS live channels. */
 (function () {
-  var W = window, D = document, dead = {}, nDead = 0, seeded = 0;
+  var W = window, D = document, dead = {}, nDead = 0, mirrors = {}, nMir = 0, seeded = 0;
   function C() { return W.CABLE && W.CABLE.S && W.CABLE.CH ? W.CABLE : null; }
   function now() { return (W.__cableNow ? W.__cableNow() : Date.now()) / 1e3; }
   function vidOf(i) { try { var a = W.CABLE.V(i); return a && a.id; } catch (e) { return null; } }
   function isDead(id) { return !!(id && dead[id]); }
+  function altOf(id) {
+    if (!id || !nMir) return null;
+    var list = mirrors[id];
+    if (!list || !list.length) return null;
+    for (var i = 0; i < list.length; i++) {
+      var u = list[i];
+      if (u && typeof u === "string" && u !== id && !dead[u]) return u;
+    }
+    return null;
+  }
+  function swapRow(i) {
+    try {
+      var c = C(); if (!c || !c.G) return null;
+      var row = c.G(i); if (!row || !row[0]) return null;
+      var alt = altOf(row[0]);
+      if (!alt) return null;
+      var old = row[0];
+      row[0] = alt;
+      if (c.S && c.S.bad) delete c.S.bad[alt];
+      log("mirror-swap", old + " -> " + alt);
+      return alt;
+    } catch (e) { return null; }
+  }
+  function usable(id) { return !isDead(id) || !!altOf(id); }
   function key(o) { return o.ch + ":" + o.vid + ":" + o.start; }
 
-  // ---- apply dead.json to the running app ----
+  // ---- apply dead.json + mirrors.json to the running app ----
   function apply() {
-    var c = C(); if (!c || !nDead) return;
+    var c = C(); if (!c || (!nDead && !nMir)) return;
     var S = c.S, k, ch = c.CH[S.ch], q0 = null, q1 = null, sched = !S.vod && ch && !ch.hls && !ch.web && c.Q;
     try { if (sched) q0 = c.Q(ch, now()); } catch (e) {}
+    // swap any known-dead catalog rows that have a live backup mirror before marking S.bad
+    if (nDead && nMir && c.G) {
+      try {
+        for (var i = 0; ; i++) {
+          var row = c.G(i);
+          if (!row) break;
+          if (row[0] && dead[row[0]]) swapRow(i);
+        }
+      } catch (e) {}
+    }
     // app.js skips S.bad sources: seq slots get the next good program (cbSub), and ov specials
     // whose files are all bad are passed over (cbHD) so regular programming plays
     for (k in dead) if (dead.hasOwnProperty(k)) S.bad[k] = 1;
@@ -44,17 +78,28 @@
     dead = d; nDead = n; W.CABLE_DEAD = { n: n, checked: j.checked, has: isDead };
     wait();
   }
-  function load() {
-    var u = "dead.json?t=" + Math.floor(Date.now() / 36e5);
-    if (W.fetch) { W.fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(take)["catch"](function () {}); return; }
+  function takeMirrors(j) {
+    var M = j && j.v === 1 && j.m, m = {}, n = 0;
+    if (!M || typeof M !== "object") return;
+    for (var k in M) if (M.hasOwnProperty(k) && M[k] && M[k].length) { m[k] = M[k]; n++; }
+    mirrors = m; nMir = n; W.CABLE_MIRRORS = { n: n, get: altOf, swap: swapRow };
+    wait();
+  }
+  function fetchJson(u, cb) {
+    if (W.fetch) { W.fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(cb)["catch"](function () {}); return; }
     var x;
     try { x = new XMLHttpRequest(); } catch (e) { return; }
     x.open("GET", u, true);
     x.onreadystatechange = function () {
       if (x.readyState !== 4 || x.status !== 200) return;
-      try { take(JSON.parse(x.responseText)); } catch (e) {}
+      try { cb(JSON.parse(x.responseText)); } catch (e) {}
     };
     try { x.send(); } catch (e) {}
+  }
+  function load() {
+    var q = "?t=" + Math.floor(Date.now() / 36e5);
+    fetchJson("dead.json" + q, take);
+    fetchJson("mirrors.json" + q, takeMirrors);
   }
   function wait(n) {
     n = n || 0;
@@ -91,14 +136,14 @@
     } catch (e) {}
   }, 2000);
 
-  // ---- On Demand: hide dead titles ----
+  // ---- On Demand: hide dead titles unless a live backup mirror exists ----
   function okItem(it) {
     if (!it || it.hd) return true;
-    if (it.vi != null) return !isDead(vidOf(it.vi));
+    if (it.vi != null) return usable(vidOf(it.vi));
     if (it.showN != null) {
       try {
         var sh = W.CABLE.shows && W.CABLE.shows(), vs = sh && sh[it.showN] && sh[it.showN].vids;
-        if (vs && vs.length) { for (var i = 0; i < vs.length; i++) if (!isDead(vidOf(vs[i]))) return true; return false; }
+        if (vs && vs.length) { for (var i = 0; i < vs.length; i++) if (usable(vidOf(vs[i]))) return true; return false; }
       } catch (e) {}
     }
     return true;
@@ -114,8 +159,12 @@
     if (!orig || orig.__heal) return !!orig;
     var f = function (name, a) {
       if (name === "vod" && nDead && isDead(vidOf(a))) {
-        try { W.CX && W.CX.toast ? W.CX.toast("This program is unavailable") : 0; } catch (e) {}
-        return true;
+        if (swapRow(a)) {
+          try { W.CX && W.CX.toast ? W.CX.toast("Switched to backup copy") : 0; } catch (e) {}
+        } else {
+          try { W.CX && W.CX.toast ? W.CX.toast("This program is unavailable") : 0; } catch (e) {}
+          return true;
+        }
       }
       var r = orig.apply(null, arguments);
       if (name === "odItems") { var base = r || a, o = filt(base); return o !== base ? o : r; }
@@ -125,11 +174,11 @@
   }
   if (!hookCbH()) { var hn = 0, ht = setInterval(function () { if (hookCbH() || ++hn > 60) clearInterval(ht); }, 500); }
 
-  // Home rows: drop poster buttons for dead titles as they're drawn
+  // Home rows: drop poster buttons for dead titles (unless backed up by a mirror)
   function sweep(root) {
     if (!nDead || !root || !root.querySelectorAll) return;
     var L = root.querySelectorAll('[data-a="vod"][data-i]');
-    for (var i = 0; i < L.length; i++) if (isDead(vidOf(+L[i].getAttribute("data-i")))) {
+    for (var i = 0; i < L.length; i++) if (!usable(vidOf(+L[i].getAttribute("data-i")))) {
       var el = L[i];
       if (el === D.activeElement || /\bfocus\b/.test(el.className)) continue;
       if (el.parentNode) el.parentNode.removeChild(el);
@@ -151,5 +200,5 @@
   load();
   setInterval(load, 6 * 36e5);
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", watchHome); else watchHome();
-  W.CABLE_HEAL = { load: load, apply: apply, isDead: isDead, filt: filt, count: function () { return nDead; } };
+  W.CABLE_HEAL = { load: load, apply: apply, isDead: isDead, altOf: altOf, swapRow: swapRow, filt: filt, count: function () { return nDead; }, mirrors: function () { return nMir; } };
 })();

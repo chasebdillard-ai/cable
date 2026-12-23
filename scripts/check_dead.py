@@ -171,6 +171,70 @@ def probe(key, timeout):
     return "unsure", detail
 
 
+def promote_mirrors(dead, cat, mirrors_path, timeout):
+    """For each definitely dead catalog URL with backups in mirrors.json, probe backups in order.
+    If one is alive, promote it into catalog.json, rotate remaining backups, and return promoted keys."""
+    if not dead or not mirrors_path or not os.path.exists(mirrors_path):
+        return [], 0
+    try:
+        mdata = json.load(open(mirrors_path))
+    except Exception:
+        return [], 0
+    mmap = mdata.get("m") if isinstance(mdata, dict) else None
+    if not isinstance(mmap, dict) or not mmap:
+        return [], 0
+
+    promoted = []
+    rows_changed = 0
+    mirrors_changed = False
+    for k in sorted(list(dead)):
+        alts = mmap.get(k)
+        if not alts or not isinstance(alts, list):
+            continue
+        chosen = None
+        remaining = []
+        for idx, alt in enumerate(alts):
+            if not isinstance(alt, str) or not alt or alt == k:
+                continue
+            st, _ = probe(alt, timeout)
+            if st == "ok":
+                chosen = alt
+                remaining = [u for u in alts[idx + 1:] if isinstance(u, str) and u and u != alt]
+                break
+            if st == "unsure":
+                remaining.append(alt)
+        if chosen:
+            for row in cat.get("v", []):
+                if row and row[0] == k:
+                    row[0] = chosen
+                    rows_changed += 1
+            del mmap[k]
+            if remaining:
+                mmap[chosen] = remaining
+            promoted.append((k, chosen))
+            mirrors_changed = True
+            print("  PROMOTED mirror: %s -> %s (%d remaining)" % (k, chosen, len(remaining)), flush=True)
+        elif len(remaining) != len(alts):
+            if remaining:
+                mmap[k] = remaining
+            else:
+                del mmap[k]
+            mirrors_changed = True
+
+    if promoted:
+        cat_path = os.path.join(ROOT, "catalog.json")
+        with open(cat_path, "w") as f:
+            json.dump(cat, f, separators=(",", ":"), ensure_ascii=False)
+        print("updated catalog.json: %d row(s) healed across %d promoted mirror(s)" % (rows_changed, len(promoted)), flush=True)
+    if mirrors_changed:
+        mdata["v"] = 1
+        mdata["m"] = mmap
+        with open(mirrors_path, "w") as f:
+            json.dump(mdata, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+    return [p[0] for p in promoted], rows_changed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=48)
@@ -178,6 +242,8 @@ def main():
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--timeout", type=float, default=15)
     ap.add_argument("--out", default=os.path.join(ROOT, "dead.json"))
+    ap.add_argument("--mirrors", default=os.path.join(ROOT, "mirrors.json"))
+    ap.add_argument("--no-promote", action="store_true", help="do not promote backup mirrors into catalog.json")
     ap.add_argument("--max-dead-share", type=float, default=0.25, help="abort without writing if more than this share looks dead")
     a = ap.parse_args()
 
@@ -204,6 +270,11 @@ def main():
     if res and (len(dead) > a.max_dead_share * len(res) or len(unsure) > 0.5 * len(res)):
         print("Too many failures - looks like a network/rate-limit problem, not dead videos. dead.json left unchanged.")
         return 2
+
+    if dead and not a.no_promote:
+        healed_keys, _ = promote_mirrors(dead, cat, a.mirrors, a.timeout)
+        for hk in healed_keys:
+            dead.pop(hk, None)
 
     old = {}
     try:

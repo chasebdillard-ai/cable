@@ -1,0 +1,42 @@
+{
+  "v": 1,
+  "about": "Backup mirror URLs keyed by primary catalog URL. scripts/check_dead.py promotes a live backup into catalog.json if a primary URL is confirmed dead, and heal.js fails over at runtime.",
+  "m": {
+    "https://archive.org/download/roseanne-season-10_202408/Roseanne%20S10E01%20Twenty%20Years%20to%20Life.mp4": [
+      "https://archive.org/download/roseanne-season-10_201806/Roseanne%20S10E01%20Twenty%20Years%20to%20Life.mp4",
+      "https://archive.org/download/roseanne-s10-2018-verison/Roseanne%20S10E01%20Twenty%20Years%20to%20Life.mp4"
+    ],
+    "https://archive.org/download/roseanne-season-10_202408/Roseanne%20S10E02%20Dress%20to%20Impress.mp4": [
+      "https://archive.org/download/roseanne-season-10_201806/Roseanne%20S10E02%20Dress%20to%20Impress.mp4",
+      "https://archive.org/download/roseanne-s10-2018-verison/Roseanne%20S10E02%20Dress%20to%20Impress.mp4"
+    ],
+    "https://archive.org/download/roseanne-season-10_202408/Roseanne%20S10E03%20Roseanne%20Gets%20the%20Chair.mp4": [
+      "https://archive.org/download/roseanne-season-10_201806/Roseanne%20S10E03%20Roseanne%20Gets%20the%20Chair.mp4",
+      "https://archive.org/download/roseanne-s10-2018-verison/Roseanne%20S10E03%20Roseanne%20Gets%20the%20Chair.mp4"
+    ],
+    "https://archive.org/download/roseanne-season-10_202408/Roseanne%20S10E04%20Eggs%20Over%2C%20Not%20Easy.mp4": [
+      "https://archive.org/download/roseanne-season-10_201806/Roseanne%20S10E04%20Eggs%20Over%2C%20Not%20Easy.mp4",
+      "https://archive.org/download/roseanne-s10-2018-verison/Roseanne%20S10E04%20Eggs%20Over%2C%20Not%20Easy.mp4"
+    ],
+    "https://archive.org/download/roseanne-season-10_202408/Roseanne%20S10E05%20Darlene%20v.%20David.mp4": [
+      "https://archive.org/download/roseanne-season-10_201806/Roseanne%20S10E05%20Darlene%20v.%20David.mp4",
+      "https://archive.org/download/roseanne-s10-2018-verison/Roseanne%20S10E05%20Darlene%20v.%20David.mp4"
+    ],
+    "https://archive.org/download/roseanne-season-10_202408/Roseanne%20S10E06%20No%20Country%20for%20Old%20Women.mp4": [
+      "https://archive.org/download/roseanne-season-10_201806/Roseanne%20S10E06%20No%20Country%20for%20Old%20Women.mp4",
+      "https://archive.org/download/roseanne-s10-2018-verison/Roseanne%20S10E06%20No%20Country%20for%20Old%20Women.mp4"
+    ],
+    "https://archive.org/download/roseanne-season-10_202408/Roseanne%20S10E07%20Go%20Cubs.mp4": [
+      "https://archive.org/download/roseanne-season-10_201806/Roseanne%20S10E07%20Go%20Cubs.mp4",
+      "https://archive.org/download/roseanne-s10-2018-verison/Roseanne%20S10E07%20Go%20Cubs.mp4"
+    ],
+    "https://archive.org/download/roseanne-season-10_202408/Roseanne%20S10E08%20Netflix%20%26%20Pill.mp4": [
+      "https://archive.org/download/roseanne-season-10_201806/Roseanne%20S10E08%20Netflix%20%26%20Pill.mp4",
+      "https://archive.org/download/roseanne-s10-2018-verison/Roseanne%20S10E08%20Netflix%20%26%20Pill.mp4"
+    ],
+    "https://archive.org/download/roseanne-season-10_202408/Roseanne%20S10E09%20Knee%20Deep.mp4": [
+      "https://archive.org/download/roseanne-season-10_201806/Roseanne%20S10E09%20Knee%20Deep.mp4",
+      "https://archive.org/download/roseanne-s10-2018-verison/Roseanne%20S10E09%20Knee%20Deep.mp4"
+    ]
+  }
+}
