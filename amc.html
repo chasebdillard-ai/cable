@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>/* Cable moved to Cloudflare (2026-12-21): github.io forwards browsers to watch.cable-tv.workers.dev and carries this device's saved data (profiles, Perks/After Dark unlocks, favorites, settings) in the hop. ES5. */(function(){try{var L=location,h=L.hostname;if(h==="chasebdillard-ai.github.io"&&!/[?&]nomove=1/.test(L.search)){var d={},i,k;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);var v=localStorage.getItem(k);if(v!==null&&v.length<200000){d[k]=v}}}catch(e){}var p=L.pathname.replace(/^\/cable/,"")||"/",j=JSON.stringify(d),q="";if(j.length>2&&j.length<1500000){q="#lsmig="+encodeURIComponent(j)}else if(L.hash){q=L.hash}L.replace("https://watch.cable-tv.workers.dev"+p+L.search+q);return}if(/^#lsmig=/.test(L.hash)){var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o){if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k])}}localStorage.setItem("cable_moved","1");history.replaceState(null,"",L.pathname+L.search)}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AMC Network — Ch. 41 · Coming Soon</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+@font-face{
+  font-family:"CableSora";
+  src:url("fonts/sora-latin.woff2") format("woff2");
+  font-weight:100 800;
+  font-display:swap;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:#050403;
+  color:#f6e29c;
+  font-family:"CableSora",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  user-select:none;
+}
+
+/* Deep smoky amber-black stage */
+.bg{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(214,174,64,.16) 0%, rgba(92,66,18,.12) 34%, rgba(14,11,8,.88) 72%, #050403 100%),
+    linear-gradient(180deg, #070604 0%, #0d0a06 48%, #040302 100%);
+}
+
+/* Ambient pulsing backlight that swells behind the logo */
+.bloom{
+  position:fixed;inset:-10%;
+  background:radial-gradient(circle at 50% 46%, rgba(244,210,96,.30) 0%, rgba(188,142,36,.12) 22%, rgba(0,0,0,0) 56%);
+  filter:blur(28px);
+  opacity:0;
+  transform:scale(.82);
+  pointer-events:none;
+  animation:bloomCycle 18s ease-in-out infinite;
+}
+
+/* Billowing CSS haze banks for extra soft depth */
+.haze{
+  position:fixed;inset:-25%;
+  pointer-events:none;
+  opacity:.42;
+  filter:blur(64px);
+  background:
+    radial-gradient(40% 34% at 24% 58%, rgba(128,118,98,.34), transparent 72%),
+    radial-gradient(38% 36% at 76% 42%, rgba(164,138,84,.24), transparent 70%),
+    radial-gradient(48% 30% at 52% 74%, rgba(88,82,74,.38), transparent 72%);
+  animation:hazeDrift 28s ease-in-out infinite alternate;
+}
+.haze.h2{
+  opacity:.28;
+  filter:blur(52px);
+  background:
+    radial-gradient(34% 28% at 32% 36%, rgba(212,182,102,.18), transparent 70%),
+    radial-gradient(42% 32% at 68% 62%, rgba(112,106,96,.34), transparent 72%);
+  animation:hazeDrift2 22s ease-in-out infinite alternate;
+}
+
+/* Canvas smoke layers: dense billowing plumes behind, wispy curls in front */
+canvas.smoke{
+  position:fixed;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;
+}
+#smokeBack{z-index:1;filter:contrast(1.18)}
+#smokeFront{z-index:4;opacity:.72;mix-blend-mode:screen}
+
+/* Vignette framing */
+.vignette{
+  position:fixed;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(ellipse 84% 80% at 50% 50%, transparent 38%, rgba(3,2,1,.58) 78%, rgba(0,0,0,.9) 100%);
+}
+
+/* Center reveal lockup */
+.stage{
+  position:fixed;inset:0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:5vw;text-align:center;
+}
+
+.logo-wrap{
+  position:relative;
+  width:min(44vw, 520px);
+  min-width:220px;
+  aspect-ratio:616 / 281;
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:
+    0 24px 80px rgba(0,0,0,.78),
+    0 0 60px rgba(235,198,84,.18),
+    0 0 1px 1px rgba(255,232,148,.22);
+  opacity:0;
+  transform:scale(.88);
+  filter:blur(20px) brightness(.38) contrast(1.08);
+  animation:logoReveal 18s cubic-bezier(.22,.61,.36,1) infinite;
+}
+.logo-wrap picture,.logo-wrap img{
+  display:block;width:100%;height:100%;object-fit:cover;
+}
+
+/* Single slow diagonal metallic gleam sweeping across the gold badge */
+.logo-wrap::after{
+  content:"";
+  position:absolute;inset:-20% -60%;
+  background:linear-gradient(108deg, transparent 36%, rgba(255,250,214,.06) 44%, rgba(255,252,226,.52) 50%, rgba(255,244,186,.10) 56%, transparent 64%);
+  transform:translateX(-72%);
+  pointer-events:none;
+  animation:sheenSweep 18s ease-in-out infinite;
+}
+
+.rule{
+  width:min(28vw, 240px);
+  height:1px;
+  margin-top:clamp(22px, 4vh, 42px);
+  background:linear-gradient(90deg, transparent, rgba(242,212,112,.85), transparent);
+  transform:scaleX(0);
+  opacity:0;
+  animation:ruleReveal 18s ease-in-out infinite;
+}
+
+.soon{
+  margin-top:clamp(14px, 2.4vh, 26px);
+  font-size:clamp(18px, 2.9vw, 38px);
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.52em;
+  padding-left:.52em; /* optical center for trailing letter-spacing */
+  color:#f5e19a;
+  text-shadow:0 2px 24px rgba(235,194,72,.38), 0 4px 18px rgba(0,0,0,.92);
+  opacity:0;
+  transform:translateY(14px);
+  filter:blur(8px);
+  animation:soonReveal 18s cubic-bezier(.22,.61,.36,1) infinite;
+}
+
+.sub{
+  margin-top:clamp(10px, 1.5vh, 16px);
+  font-size:clamp(10px, 1.15vw, 14px);
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:.34em;
+  padding-left:.34em;
+  color:rgba(232,206,128,.62);
+  text-shadow:0 2px 12px rgba(0,0,0,.9);
+  opacity:0;
+  transform:translateY(8px);
+  animation:subReveal 18s ease-in-out infinite;
+}
+
+/* 18-second slow cinematic reveal cycle */
+@keyframes bloomCycle{
+  0%   {opacity:0; transform:scale(.76);}
+  16%  {opacity:.45; transform:scale(.94);}
+  36%  {opacity:.95; transform:scale(1.06);}
+  66%  {opacity:.82; transform:scale(1.02);}
+  84%  {opacity:.38; transform:scale(.92);}
+  100% {opacity:0; transform:scale(.76);}
+}
+@keyframes logoReveal{
+  0%   {opacity:0; transform:scale(.86); filter:blur(22px) brightness(.32) contrast(1.08);}
+  11%  {opacity:.08; transform:scale(.88); filter:blur(18px) brightness(.44) contrast(1.08);}
+  34%  {opacity:1; transform:scale(1); filter:blur(0) brightness(1.04) contrast(1.02);}
+  78%  {opacity:1; transform:scale(1.025); filter:blur(0) brightness(1.0) contrast(1.0);}
+  92%  {opacity:.14; transform:scale(1.045); filter:blur(14px) brightness(.52) contrast(1.04);}
+  100% {opacity:0; transform:scale(.86); filter:blur(22px) brightness(.32) contrast(1.08);}
+}
+@keyframes sheenSweep{
+  0%, 28% {transform:translateX(-78%); opacity:0;}
+  33%     {opacity:1;}
+  49%     {transform:translateX(78%); opacity:.95;}
+  54%,100%{transform:translateX(78%); opacity:0;}
+}
+@keyframes ruleReveal{
+  0%, 28% {opacity:0; transform:scaleX(0);}
+  43%     {opacity:1; transform:scaleX(1);}
+  78%     {opacity:.9; transform:scaleX(1);}
+  90%,100%{opacity:0; transform:scaleX(.2);}
+}
+@keyframes soonReveal{
+  0%, 30% {opacity:0; transform:translateY(14px); filter:blur(10px); letter-spacing:.68em; padding-left:.68em;}
+  47%     {opacity:1; transform:translateY(0); filter:blur(0); letter-spacing:.46em; padding-left:.46em;}
+  78%     {opacity:1; transform:translateY(0); filter:blur(0); letter-spacing:.48em; padding-left:.48em;}
+  91%,100%{opacity:0; transform:translateY(-8px); filter:blur(9px); letter-spacing:.56em; padding-left:.56em;}
+}
+@keyframes subReveal{
+  0%, 38% {opacity:0; transform:translateY(8px);}
+  52%     {opacity:1; transform:translateY(0);}
+  78%     {opacity:.9; transform:translateY(0);}
+  90%,100%{opacity:0; transform:translateY(-5px);}
+}
+@keyframes hazeDrift{
+  0%   {transform:translate3d(-3%, 1%, 0) scale(1.02);}
+  100% {transform:translate3d(4%, -2%, 0) scale(1.09);}
+}
+@keyframes hazeDrift2{
+  0%   {transform:translate3d(3%, -2%, 0) scale(1.06);}
+  100% {transform:translate3d(-4%, 3%, 0) scale(1.0);}
+}
+
+@media (max-width:600px){
+  .logo-wrap{width:76vw}
+  .soon{font-size:clamp(16px,5.2vw,24px);letter-spacing:.34em;padding-left:.34em}
+  @keyframes soonReveal{
+    0%, 30% {opacity:0; transform:translateY(12px); filter:blur(8px); letter-spacing:.46em; padding-left:.46em;}
+    47%     {opacity:1; transform:translateY(0); filter:blur(0); letter-spacing:.32em; padding-left:.32em;}
+    78%     {opacity:1; transform:translateY(0); filter:blur(0); letter-spacing:.34em; padding-left:.34em;}
+    91%,100%{opacity:0; transform:translateY(-6px); filter:blur(7px); letter-spacing:.40em; padding-left:.40em;}
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .bloom,.logo-wrap,.logo-wrap::after,.rule,.soon,.sub,.haze{animation:none !important}
+  .bloom{opacity:.7;transform:scale(1)}
+  .logo-wrap{opacity:1;transform:none;filter:none}
+  .rule{opacity:1;transform:scaleX(1)}
+  .soon{opacity:1;transform:none;filter:none}
+  .sub{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="haze"></div>
+<div class="haze h2"></div>
+<div class="bloom"></div>
+<canvas id="smokeBack" class="smoke"></canvas>
+
+<main class="stage" aria-label="AMC Network Coming Soon">
+  <div class="logo-wrap">
+    <picture>
+      <source srcset="promo/amc_gold.webp" type="image/webp">
+      <img src="promo/amc_gold.png" alt="AMC Network">
+    </picture>
+  </div>
+  <div class="rule"></div>
+  <div class="soon">Coming Soon</div>
+  <div class="sub">AMC Network &middot; Channel 41</div>
+</main>
+
+<canvas id="smokeFront" class="smoke"></canvas>
+<div class="vignette"></div>
+
+<script>
+(function () {
+  "use strict";
+  var back = document.getElementById("smokeBack");
+  var front = document.getElementById("smokeFront");
+  var bctx = back.getContext("2d");
+  var fctx = front.getContext("2d");
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 0, dpr = 1;
+
+  // Deterministic 2D hash + smoothstep value noise -> 4-octave fBm cloud sprite.
+  // Built once at startup so every frame renders fast on smart TVs.
+  function makePuff(r0, g0, b0, strength, seedVal, sharp) {
+    var s = 192, c = document.createElement("canvas");
+    c.width = c.height = s;
+    var g = c.getContext("2d");
+    var id = g.createImageData(s, s);
+    var d = id.data;
+    var grid = new Float32Array(32 * 32);
+    var st = seedVal | 0;
+    function rnd() {
+      st = (st * 1664525 + 1013904223) >>> 0;
+      return st / 4294967296;
+    }
+    for (var gi = 0; gi < grid.length; gi++) grid[gi] = rnd();
+    function val(x, y) {
+      var xi = Math.floor(x) & 31, yi = Math.floor(y) & 31;
+      var xf = x - Math.floor(x), yf = y - Math.floor(y);
+      var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      var x1 = (xi + 1) & 31, y1 = (yi + 1) & 31;
+      var a = grid[yi * 32 + xi], b = grid[yi * 32 + x1];
+      var e = grid[y1 * 32 + xi], f = grid[y1 * 32 + x1];
+      return (a + (b - a) * u) + ((e + (f - e) * u) - (a + (b - a) * u)) * v;
+    }
+    var half = s / 2;
+    for (var y = 0; y < s; y++) {
+      for (var x = 0; x < s; x++) {
+        var nx = x / s, ny = y / s;
+        var dx = (x - half) / half, dy = (y - half) / half;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist >= 1) continue;
+        // Soft circular envelope so cloud edges never clip
+        var env = 1 - dist;
+        env = env * env * (3 - 2 * env);
+        // Domain-warped fBm for curling smoky tendrils
+        var wx = val(nx * 3.5, ny * 3.5) * 1.4;
+        var wy = val(nx * 3.5 + 7.1, ny * 3.5 + 3.4) * 1.4;
+        var n = val(nx * 4 + wx, ny * 4 + wy) * 0.52
+              + val(nx * 8 + wy * 0.7, ny * 8 + wx * 0.7) * 0.28
+              + val(nx * 16 + 2.3, ny * 16 + 5.7) * 0.14
+              + val(nx * 32 + 1.1, ny * 32 + 4.9) * 0.06;
+        // Contrast shaping for distinct dark gaps and bright billowing ridges
+        var alpha = Math.max(0, (n - sharp) / (1 - sharp));
+        alpha = Math.pow(alpha, 1.35) * env * strength;
+        var idx = (y * s + x) * 4;
+        // Brighter golden/silver highlights on dense cloud crests
+        var lit = 0.72 + 0.55 * n;
+        d[idx]     = Math.min(255, Math.round(r0 * lit));
+        d[idx + 1] = Math.min(255, Math.round(g0 * lit));
+        d[idx + 2] = Math.min(255, Math.round(b0 * lit));
+        d[idx + 3] = Math.min(255, Math.round(alpha * 255));
+      }
+    }
+    g.putImageData(id, 0, 0);
+    return c;
+  }
+
+  var puffs = [
+    makePuff(156, 148, 134, 0.56, 101, 0.36), // warm silver-charcoal smoke
+    makePuff(196, 166, 98,  0.46, 207, 0.38), // gilded amber cloud
+    makePuff(136, 132, 126, 0.52, 313, 0.34)  // cool moody slate smoke
+  ];
+  var wisp = makePuff(234, 214, 166, 0.34, 419, 0.44); // crisp foreground gold-tinted wisps
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  var backClouds = [];
+  var frontWisps = [];
+  var motes = [];
+
+  function seed() {
+    backClouds = [];
+    for (var i = 0; i < 18; i++) {
+      backClouds.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: rand(0.24, 0.46) * Math.max(W, H),
+        vx: rand(-18, 22),
+        vy: rand(-7, 7),
+        rot: Math.random() * Math.PI * 2,
+        vrot: rand(-0.045, 0.045),
+        a: rand(0.55, 0.92),
+        img: puffs[i % puffs.length],
+        side: i % 2 === 0 ? -1 : 1
+      });
+    }
+    frontWisps = [];
+    for (var j = 0; j < 8; j++) {
+      frontWisps.push({
+        x: Math.random() * W,
+        y: rand(H * 0.14, H * 0.86),
+        r: rand(0.22, 0.38) * Math.max(W, H),
+        vx: rand(14, 30) * (j % 2 ? 1 : -1),
+        vy: rand(-5, 5),
+        rot: Math.random() * Math.PI * 2,
+        vrot: rand(-0.055, 0.055),
+        a: rand(0.42, 0.72)
+      });
+    }
+    motes = [];
+    for (var k = 0; k < 42; k++) {
+      motes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        sz: rand(0.8, 2.4),
+        vy: rand(-14, -4),
+        vx: rand(-5, 5),
+        ph: Math.random() * Math.PI * 2,
+        a: rand(0.15, 0.55)
+      });
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    back.width = front.width = Math.round(W * dpr);
+    back.height = front.height = Math.round(H * dpr);
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!backClouds.length) seed();
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+
+  // Sync smoke parting gently with the 18s CSS reveal cycle
+  function draw(dt, elapsed) {
+    var cycle = (elapsed % 18) / 18;
+    // 0 = dense haze, 1 = parted around the glowing logo
+    var open = cycle < 0.34 ? cycle / 0.34 : cycle < 0.78 ? 1 : Math.max(0, 1 - (cycle - 0.78) / 0.22);
+    var part = open * open * (3 - 2 * open);
+
+    bctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < backClouds.length; i++) {
+      var p = backClouds[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vrot * dt;
+      var pad = p.r * 0.65;
+      if (p.x < -pad) p.x = W + pad;
+      if (p.x > W + pad) p.x = -pad;
+      if (p.y < -pad) p.y = H + pad;
+      if (p.y > H + pad) p.y = -pad;
+
+      // Subtle parting push outward from center during reveal
+      var dx = p.x - W * 0.5;
+      var pushX = dx * 0.08 * part + p.side * W * 0.03 * part;
+
+      bctx.save();
+      bctx.globalAlpha = p.a * (1.0 - 0.18 * part);
+      bctx.translate(p.x + pushX, p.y);
+      bctx.rotate(p.rot);
+      bctx.drawImage(p.img, -p.r, -p.r, p.r * 2, p.r * 2);
+      bctx.restore();
+    }
+
+    // Golden atmospheric dust motes drifting upward behind the foreground veil
+    for (var k = 0; k < motes.length; k++) {
+      var m = motes[k];
+      m.x += (m.vx + Math.sin(elapsed * 0.7 + m.ph) * 4) * dt;
+      m.y += m.vy * dt;
+      if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+      if (m.x < -10) m.x = W + 10;
+      if (m.x > W + 10) m.x = -10;
+      var tw = 0.5 + 0.5 * Math.sin(elapsed * 1.8 + m.ph);
+      bctx.globalAlpha = m.a * tw * (0.35 + 0.65 * part);
+      bctx.fillStyle = "#f9dfa0";
+      bctx.beginPath();
+      bctx.arc(m.x, m.y, m.sz, 0, Math.PI * 2);
+      bctx.fill();
+    }
+    bctx.globalAlpha = 1;
+
+    // Translucent wispy mist crossing in front of the logo
+    fctx.clearRect(0, 0, W, H);
+    for (var j = 0; j < frontWisps.length; j++) {
+      var w = frontWisps[j];
+      w.x += w.vx * dt;
+      w.y += w.vy * dt;
+      w.rot += w.vrot * dt;
+      var wpad = w.r * 0.75;
+      if (w.x < -wpad) w.x = W + wpad;
+      if (w.x > W + wpad) w.x = -wpad;
+      if (w.y < -wpad) w.y = H + wpad;
+      if (w.y > H + wpad) w.y = -wpad;
+
+      fctx.save();
+      fctx.globalAlpha = w.a * (1.15 - 0.55 * part);
+      fctx.translate(w.x, w.y);
+      fctx.rotate(w.rot);
+      fctx.drawImage(wisp, -w.r, -w.r, w.r * 2, w.r * 2);
+      fctx.restore();
+    }
+  }
+
+  if (reduced) {
+    draw(0, 9);
+    return;
+  }
+
+  var last = performance.now();
+  var t0 = last;
+  function tick(now) {
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    draw(dt, (now - t0) / 1000);
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
