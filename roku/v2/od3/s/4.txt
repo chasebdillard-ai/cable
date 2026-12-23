@@ -1,11 +1,3 @@
-vh1 behind the music s03e06 behind the music	65408
-vh1 behind the music s03e16 behind the music	65409
-vh1 behind the music s03e26 behind the music	65410
-vh1 behind the music s03e30 behind the music	65411
-vh1 behind the music s03e35 behind the music	65412
-vh1 behind the music s04e02 behind the music	65413
-vh1 behind the music s04e08 behind the music	65414
-vh1 behind the music s04e10 behind the music	65415
 vh1 behind the music s04e19 behind the music	65416
 vh1 behind the music s04e24 behind the music	65417
 vh1 behind the music s04e28 behind the music	65418
@@ -3998,3 +3990,11 @@ supernanny s2 e10 the tsironis family	69427
 dirty jobs discovery airing dec 26 2025 12 am	69428
 american idol s1 e18 top 5 finalists	69429
 nanny 911 s1 e12 the amico family	69430
+the simple life s4 e5	69431
+hells kitchen s3 e2 11 chefs compete	69432
+the apprentice s1 e11 a look back part 1	69433
+the mole s2 e7 gladiator battle & gnome home romancing the stone movie	69434
+fear factor s2 e19 championship part 2	69435
+overhaulin s2 e1	69436
+the simple life s4 e6	69437
+murder in small town x e6	69438

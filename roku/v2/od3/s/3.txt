@@ -783,14 +783,6 @@ the rockford files s2 e4 gearjammers part 2	62177
 the rockford files s2 e5 the deep blue sleep	62178
 the rockford files s2 e6 the great blue lake land & development	62179
 the rockford files s2 e7 the real easy red dog	62180
-the golden girls s1 e1 the engagement	62181
-the golden girls s1 e3 rose the prude	62182
-the golden girls s1 e4 transplant	62183
-the golden girls s1 e5 the triangle	62184
-the golden girls s1 e7 the competition	62185
-the golden girls s1 e8 break in	62186
-the golden girls s1 e9 blanche and the younger man	62187
-the golden girls s1 e10 the heart attack	62188
 saved by the bell s1 e1 dancing to the maxx	62189
 saved by the bell s1 e2 the lisa card	62190
 saved by the bell s1 e3 the gift	62191
@@ -3998,3 +3990,11 @@ vh1 behind the music s02e04 behind the music	65404
 vh1 behind the music s02e07 behind the music	65405
 vh1 behind the music s02e18 behind the music	65406
 vh1 behind the music s02e36 behind the music	65407
+vh1 behind the music s03e06 behind the music	65408
+vh1 behind the music s03e16 behind the music	65409
+vh1 behind the music s03e26 behind the music	65410
+vh1 behind the music s03e30 behind the music	65411
+vh1 behind the music s03e35 behind the music	65412
+vh1 behind the music s04e02 behind the music	65413
+vh1 behind the music s04e08 behind the music	65414
+vh1 behind the music s04e10 behind the music	65415
