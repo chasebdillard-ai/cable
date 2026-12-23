@@ -100,6 +100,14 @@ def main():
     P = {}
     xumo(live, now, P)
     lg(live, P)
+    # static listings in epg.json (e.g. the network feeds scripts/update_live_epg.py refreshes), where still current
+    try:
+        for cid, c in json.loads((ROOT / "epg.json").read_text(encoding="utf-8")).get("ch", {}).items():
+            cur = [tuple(x[:5]) for x in c.get("p") or [] if len(x) >= 5 and x[1] > now]
+            if cur and cid not in P:
+                P[cid] = cur
+    except Exception as e:
+        print("epg.json", e)
     chs = channels()
     fmt = lambda t: datetime.fromtimestamp(t, timezone.utc).strftime("%Y%m%d%H%M%S +0000")
     out = ['<?xml version="1.0" encoding="UTF-8"?>',

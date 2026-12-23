@@ -42,3 +42,11 @@ Every part carries an id (`lid`, `bid`, block hash) so a mismatched mix falls ba
 * Before stripping another field, grep every web consumer (app.js, *.js, remote/, cast/, ops-*/) for it.
 * app.js gates `ai` (On Demand), `ir` (My DVR), `Oo` (Search), `Co` (Mine) and `Vi` (play OD title) on the
   On Demand file (toast "Loading On Demand…", opens when loaded, 12 s fallback); `Fi` (search) kicks the load.
+
+## Live network listings (epg.json `ch`, 2026-12-23)
+
+COMET, CHARGE!, The Nest, REELZ, ION, Stadium, get. and Scripps Sports Network get real listings from
+`scripts/update_live_epg.py` (Sinclair sites, reelz.com, Samsung TV Plus / Roku guides via i.mjh.nz, Plex grid),
+run every 6 h by `.github/workflows/live-epg.yml`, which writes `epg.json ch[<id>]`, runs `build_data.py` and commits.
+Sources per channel and the verification notes are at the top of the script. A failed source keeps the old
+listings; past those the guide shows the channel's own text. `build_xmltv.py` also puts these into `epg.xml`.
