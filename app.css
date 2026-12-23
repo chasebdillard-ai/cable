@@ -1054,4 +1054,4 @@ html.lite #ovslate.sls-dallas .sl-t{background:none;-webkit-text-fill-color:#f3c
 /* Fire TV / Android WebView (2026-12-21): the hardware video layer cannot be clipped to rounded corners or shadowed; doing so shows black with sound in the Home/Guide/On Demand preview. */
 html.cx-flatvid #tv .screen,html.cx-flatvid #tv #screen{border-radius:0!important;box-shadow:none!important;-webkit-mask:none!important;mask:none!important;filter:none!important;-webkit-filter:none!important;clip-path:none!important}
 html.cx-flatvid #tv:not([data-mode="tv"]) #hls,html.cx-flatvid #tv:not([data-mode="tv"]) #ytwrap{transform:none!important;-webkit-transform:none!important}
-#bug.cb[data-id="cw"]{opacity:.95}#bug[data-id="cw"] img{object-position:left top} /* 2026-12-22 Chase: new 3D CW logo, upper-left, sized bugsc 1.89 (2.03 less 7%), darker and more solid (.95, was .72) */
+#bug.cb[data-id="cw"]{opacity:.55}#bug[data-id="cw"] img{object-position:left top} /* 2026-12-23 Chase: 25% smaller (bugsc 1.42, was 1.89) and translucent (.55, was .95) */
