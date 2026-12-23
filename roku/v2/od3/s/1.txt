@@ -3118,16 +3118,6 @@ the one with princess consuela s10 14 friends	56291
 the one where estelle dies s10 15 friends	56292
 the one with rachels going away party s10 16 friends	56293
 the last one s10 17 friends	56294
-the impotence of being ernest the golden girls	56382
-love me tender the golden girls	56383
-valentines day the golden girls	56384
-two rode together the golden girls	56385
-you gotta have hope the golden girls	56386
-fiddler on the ropes the golden girls	56387
-till death do we volley the golden girls	56388
-high anxiety the golden girls	56389
-little sister the golden girls	56390
-sophias choice the golden girls	56391
 rites of spring the golden girls	56392
 foreign exchange the golden girls	56393
 were outta here part 1 the golden girls	56394
@@ -3998,3 +3988,13 @@ nathan for you s2 e4	57320
 nathan for you s2 e5	57321
 nathan for you s2 e6	57322
 nathan for you s2 e7	57323
+nathan for you s2 e8	57324
+nathan for you s3 e1	57325
+nathan for you s3 e2	57326
+nathan for you s3 e3	57327
+nathan for you s3 e4	57328
+nathan for you s3 e5	57329
+nathan for you s3 e6	57330
+nathan for you s3 e7	57331
+nathan for you s3 e8	57332
+nathan for you s4 e1	57333

@@ -1,21 +1,3 @@
-recess miracle on third street	77422
-so weird s1 e1 family reunion	77423
-thats so raven s1 e1 smell of victory	77424
-the emperors new school s1 e1	77425
-the famous jett jackson 01 going up	77426
-the proud family s1 e1 bring it on	77427
-the suite life of zack & cody 01 hotel hangout	77428
-american dragon jake long s1 e2 dragon breath sdtv	77429
-amphibia s1 e1 b best fronds	77430
-andi mack s1 e2 outside the box	77431
-austin & ally s1 e2	77432
-boy meets world s1 e2 on the fence	77433
-brandy & mr whiskers s1 e2 cyranosaurus rex to the moon whiskers	77434
-dave the barbarian 1en dave the barbarian s01 ep02 pet threat lulas first barbarian	77435
-halloweentown high 2004	77436
-good luck charlie s1 e2	77437
-kim possible s1 e2 sink or swim	77438
-lilo & stitch the series s1 e2 spooky	77439
 lizzie mcguire s1 e2 picture day	77440
 phil of the future s1 e2 future jock	77441
 recess taking the fifth grade	77442
@@ -3678,7 +3660,6 @@ fantastic four 1967 the fantastic four episode 18	81112
 iron man episode 18 beauty knows no pain	81113
 spider man 1967 18b fiddler on the loose	81114
 spider man 1981 spider man 1981 e18 the capture of captain america	81115
-the incredible hulk 1996 episode 18 fashion warriors	81116
 the marvel super heroes s2 e5 prince namor the sub mariner the thing from space no escape for namor a prince dies fighting	81117
 the spectacular spider man s2 e5 first steps pahe in	81118
 wolverine and the x men ep 18 backlash	81119
@@ -3998,3 +3979,22 @@ the amazing spider man 1977 1x00 pilot	81433
 the amazing spider man 1977 1x01 1x02 the deadly dust	81434
 the amazing spider man 1977 2x03 the con caper	81435
 the amazing spider man 1977 2x07 2x08 the chinese web	81436
+nick fury agent of shield 1998	81437
+man thing 2005	81438
+ultimate avengers 2006	81439
+ultimate avengers 2 2006	81440
+next avengers heroes of tomorrow 2008	81441
+the incredible hulk returns 1988	81442
+the trial of the incredible hulk 1989	81443
+the death of the incredible hulk 1990	81444
+spider man into the spider verse 2018	81445
+deadpool 2016	81446
+logan 2017	81447
+the fantastic four 1994	81448
+wildboyz s1 e1	81450
+wildboyz s1 e2	81452
+wildboyz s1 e3	81454
+wildboyz s1 e4	81456
+wildboyz s1 e5	81458
+wildboyz s1 e6	81460
+jackass s1 e1 poo cocktail	81461
