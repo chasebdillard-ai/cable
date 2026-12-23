@@ -1055,3 +1055,5 @@ html.lite #ovslate.sls-dallas .sl-t{background:none;-webkit-text-fill-color:#f3c
 html.cx-flatvid #tv .screen,html.cx-flatvid #tv #screen{border-radius:0!important;box-shadow:none!important;-webkit-mask:none!important;mask:none!important;filter:none!important;-webkit-filter:none!important;clip-path:none!important}
 html.cx-flatvid #tv:not([data-mode="tv"]) #hls,html.cx-flatvid #tv:not([data-mode="tv"]) #ytwrap{transform:none!important;-webkit-transform:none!important}
 #bug.cb[data-id="cw"]{opacity:.55}#bug[data-id="cw"] img{object-position:left top} /* 2026-12-23 Chase: 25% smaller (bugsc 1.42, was 1.89) and translucent (.55, was .95) */
+
+#bug.cb[data-id="nbc"]{opacity:.95} /* 2026-12-23 Chase: new NBC peacock, thin logo, keep it nearly solid */
