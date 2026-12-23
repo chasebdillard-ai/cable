@@ -13282,7 +13282,7 @@ roh on honorclub	s	535	0	ROH on HonorClub	10
 roh supercard of honor	s	536	0	ROH Supercard Of Honor	3
 roh survival of the fittest	s	537	0	ROH Survival of the Fittest	2
 roh unified	s	538	0	ROH Unified	2
-roseanne	s	539	0	Roseanne	109
+roseanne	s	539	0	Roseanne	364
 rugrats	s	540	1	Rugrats	165
 rurouni kenshin	s	541	1	Rurouni Kenshin	47
 rushmore	s	542	0	Rushmore	30
