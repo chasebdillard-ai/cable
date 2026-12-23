@@ -343,5 +343,39 @@
     "was": "$10",
     "until": "2026-12-25T00:00:00-05:00",
     "label": "50% off through Christmas Eve"
-  }
+  },
+  "card": {
+    "note": "Card subscriptions (Stripe). scripts/perks_stripe.py (Action perks-stripe.yml) fills subs + ok; buttons show only while ok < 48 h old.",
+    "email": "officialcable@protonmail.com",
+    "plans": [
+      {
+        "id": "m",
+        "price": "$10",
+        "per": "month",
+        "label": "Monthly",
+        "list": "codes",
+        "link": "plink_1UpjBgRvl2wErUaOxP597s5z",
+        "url": "https://buy.stripe.com/9B614pdwYdDIa2k1Lj2wU01"
+      },
+      {
+        "id": "q",
+        "price": "$25",
+        "per": "3 months",
+        "label": "Every 3 months",
+        "list": "codes90",
+        "link": "plink_1UpjBgRvl2wErUaOIx9eyv9W",
+        "url": "https://buy.stripe.com/5kQ6oJdwY1V06Q8fC92wU02"
+      },
+      {
+        "id": "y",
+        "price": "$65",
+        "per": "year",
+        "label": "Yearly",
+        "list": "codes365",
+        "link": "plink_1UpjBgRvl2wErUaO7HWAtuMW",
+        "url": "https://buy.stripe.com/dRm3cx3WogPU0rKgGd2wU03"
+      }
+    ]
+  },
+  "subs": {}
 }

@@ -1,0 +1,42 @@
+name: Cable Perks card subscriptions (Stripe sync)
+
+# 2026-12-23 (Chase): card subscriptions that renew until cancelled. Every 5 minutes this lists the completed checkouts of
+# the 3 Stripe Payment Links in perks.json "card" and writes the member-code hashes of paid-up subscriptions into
+# perks.json (subs + codes/codes90/codes365), so web, the TV app and Roku unlock on their own; cancelled or unpaid ones
+# drop out. See scripts/perks_stripe.py. Needs the repo secret STRIPE_SECRET_KEY (a live restricted key with
+# Checkout Sessions: Read + Subscriptions: Read). Without it this does nothing and card checkout stays hidden.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perks-stripe
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync Stripe subscriptions -> perks.json, commit when changed
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+        run: |
+          python3 scripts/test_perks_stripe.py
+          git config user.name "cable-bot"
+          git config user.email "cable-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/perks_stripe.py
+            git add perks.json
+            git diff --cached --quiet && { echo "no change"; exit 0; }
+            git commit -q -m "Perks: card subscriptions sync"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1
