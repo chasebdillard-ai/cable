@@ -13420,7 +13420,7 @@ the mary tyler moore show	s	673	0	The Mary Tyler Moore Show	14
 the maxx	s	674	1	The Maxx	14
 the mentalist	s	675	0	The Mentalist	160
 the mole	s	676	0	The Mole	22
-the morning show	s	677	0	The Morning Show	1
+the morning show	s	677	0	The Morning Show	40
 the most extreme	s	678	0	The Most Extreme	38
 the munsters	s	679	0	The Munsters	20
 the new batman adventures	s	680	1	The New Batman Adventures	23
