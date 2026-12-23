@@ -12860,733 +12860,738 @@ charles in charge	s	113	0	Charles in Charge	14
 charmed	s	114	0	Charmed	66
 cheat	s	115	0	Cheat!	39
 cheers	s	116	0	Cheers	20
-chowder	s	117	1	Chowder	49
-chuck	s	118	0	Chuck	27
-chucky	s	119	0	Chucky	8
-cinematech	s	120	0	Cinematech	88
-cinematech nocturnal emissions	s	121	0	Cinematech: Nocturnal Emissions	37
-clarissa explains it all	s	122	1	Clarissa Explains It All	65
-clone high	s	123	1	Clone High	13
-cnn	s	124	0	CNN	6
-cnn headline news	s	125	0	CNN Headline News	16
-cnn newsnight	s	126	0	CNN NewsNight	3
-cnn sports tonight	s	127	0	CNN Sports Tonight	2
-cnn the world today	s	128	0	CNN The World Today	2
-coach	s	129	0	Coach	13
-code 3	s	130	0	Code 3	39
-code monkeys	s	131	0	Code Monkeys	26
-codename kids next door	s	132	1	Codename: Kids Next Door	79
-cold case	s	133	0	Cold Case	156
-cold war	s	134	0	Cold War	24
-comedy central presents	s	135	0	Comedy Central Presents	304
-comedy central roast	s	136	0	Comedy Central Roast	8
-constantine	s	137	0	Constantine	9
-cops	s	138	0	COPS	104
-courage the cowardly dog	s	139	1	Courage the Cowardly Dog	53
-cow and chicken	s	140	1	Cow and Chicken	104
-cowboy bebop	s	141	1	Cowboy Bebop	23
-crank yankers	s	142	0	Crank Yankers	2
-crazy ex girlfriend	s	143	0	Crazy Ex-Girlfriend	48
-crime story	s	144	0	Crime Story	22
-croc files	s	145	0	Croc Files	43
-crossfire	s	146	0	Crossfire	2
-crusty demons 6	s	147	0	Crusty Demons 6	2
-cubix	s	148	1	Cubix	26
-cult	s	149	0	Cult	13
-cwa memphis wrestling	s	150	0	CWA Memphis Wrestling	306
-cwa memphis wrestling arena	s	151	0	CWA Memphis Wrestling Arena	14
-cwa memphis wrestling arena show	s	152	0	CWA Memphis Wrestling Arena Show	15
-cwa memphis wrestling partial	s	153	0	CWA Memphis Wrestling Partial	10
-cwa memphis wrestling partial shows	s	154	0	CWA Memphis Wrestling Partial Shows	19
-cwa memphis wrestling studio	s	155	0	CWA Memphis Wrestling Studio	15
-cwa memphis wrestling wmc	s	156	0	CWA Memphis Wrestling WMC	16
-cybill	s	157	0	Cybill	2
-czw	s	158	0	CZW	66
-czw september slam	s	159	0	CZW September Slam	2
-czw winner takes all	s	160	0	CZW Winner Takes All	2
-da ali g show	s	161	0	Da Ali G Show	12
-dallas	s	162	0	Dallas	356
-dance moms	s	163	0	Dance Moms	1
-danny phantom	s	164	1	Danny Phantom	49
-daria	s	165	1	Daria	65
-dark matter	s	166	0	Dark Matter	7
-dark side of the ring	s	167	0	Dark Side Of The Ring	30
-dateline nbc	s	168	0	Dateline NBC	24
-dave the barbarian	s	169	1	Dave the Barbarian	42
-dawson s creek	s	170	0	Dawson's Creek	6
-dead at 21	s	171	0	Dead at 21	13
-deadliest catch	s	172	0	Deadliest Catch	5
-deadliest warrior	s	173	0	Deadliest Warrior	32
-deadly games	s	174	0	Deadly Games	13
-democracy now	s	175	0	Democracy Now!	20
-designing women	s	176	0	Designing Women	59
-desire	s	177	0	Desire	65
-dew tour	s	178	0	Dew Tour	2
-dexter s laboratory	s	179	1	Dexter's Laboratory	80
-dharma and greg	s	180	0	Dharma & Greg	14
-diff rent strokes	s	181	0	Diff'rent Strokes	16
-digimon digital monsters	s	182	1	Digimon: Digital Monsters	104
-dilbert	s	183	1	Dilbert	30
-dirty jobs	s	184	0	Dirty Jobs	16
-dirty sanchez	s	185	0	Dirty Sanchez	29
-disorderly conduct video on patrol	s	186	0	Disorderly Conduct: Video on Patrol	27
-divided	s	187	0	Divided	99
-double dare	s	188	1	Double Dare	122
-doug	s	189	1	Doug	110
-dr katz professional therapist	s	190	0	Dr. Katz, Professional Therapist	81
-dragnet	s	191	0	Dragnet	26
-dragon ball	s	192	1	Dragon Ball	82
-dragon ball z	s	193	1	Dragon Ball Z	150
-drake and josh	s	194	1	Drake & Josh	28
-drawn together	s	195	0	Drawn Together	38
-dream	s	196	0	DREAM	4
-dream 10	s	197	0	DREAM 10	2
-dream 11	s	198	0	DREAM 11	2
-dream 13	s	199	0	DREAM 13	2
-dream 14	s	200	0	DREAM 14	3
-dream 15	s	201	0	DREAM 15	2
-dream 17	s	202	0	DREAM 17	6
-dream 2	s	203	0	DREAM 2	2
-dream 3	s	204	0	DREAM 3	3
-dream 4	s	205	0	DREAM 4	2
-dream 6	s	206	0	DREAM 6	2
-dream 7	s	207	0	DREAM 7	4
-dream 8	s	208	0	DREAM 8	3
-dream 9	s	209	0	DREAM 9	3
-dream fight for japan	s	210	0	DREAM Fight for Japan!	2
-dream on	s	211	0	Dream On	119
-droopy	s	212	1	Droopy	2
-ducktales	s	213	1	DuckTales	68
-duel masters	s	214	1	Duel Masters	51
-e celebrity profile	s	215	0	E! Celebrity Profile	2
-e true hollywood story	s	216	0	E! True Hollywood Story	48
-ecw anarchy rulz	s	217	0	ECW Anarchy Rulz	2
-ecw cyberslam	s	218	0	ECW CyberSlam	2
-ecw guilty as charged	s	219	0	ECW Guilty As Charged	2
-ecw hardcore heaven	s	220	0	ECW Hardcore Heaven	3
-ecw hardcore tv	s	221	0	ECW Hardcore TV	207
-ecw heat wave	s	222	0	ECW Heat Wave	3
-ecw living dangerously	s	223	0	ECW Living Dangerously	3
-ecw november to remember	s	224	0	ECW November to Remember	4
-ecw on sci fi	s	225	0	ECW on Sci Fi	194
-ecw on tnn	s	226	0	ECW on TNN	61
-ed edd n eddy	s	227	1	Ed, Edd n Eddy	67
-eek the cat	s	228	1	Eek! The Cat	64
-eerie indiana	s	229	1	Eerie, Indiana	53
-emergency	s	230	0	Emergency!	26
-euphoria	s	231	0	Euphoria	24
-eureka	s	232	0	Eureka	52
-everwood	s	233	1	Everwood	89
-everybody loves raymond	s	234	0	Everybody Loves Raymond	20
-everything is a remix	s	235	0	Everything Is a Remix	4
-evil con carne	s	236	1	Evil Con Carne	13
-exit 57	s	237	0	Exit 57	19
-extended play	s	238	0	Extended Play	4
-extreme makeover home edition	s	239	0	Extreme Makeover: Home Edition	14
-eyewitness news library	s	240	0	Eyewitness News Library	6
-face the nation	s	241	0	Face the Nation	7
-family matters	s	242	0	Family Matters	211
-fantastic four	s	243	1	Fantastic Four	20
-farscape	s	244	0	Farscape	90
-fashion house	s	245	0	Fashion House	64
-father knows best	s	246	0	Father Knows Best	14
-fear factor	s	247	0	Fear Factor	47
-filter	s	248	0	Filter	27
-fired up	s	249	0	Fired Up	28
-fish hooks	s	250	1	Fish Hooks	111
-for all mankind	s	251	0	For All Mankind	10
-for your love	s	252	0	For Your Love	35
-forensic files	s	253	0	Forensic Files	112
-foster s home for imaginary friends	s	254	1	Foster's Home for Imaginary Friends	76
-foundation	s	255	0	Foundation	29
-fraggle rock	s	256	1	Fraggle Rock	96
-freakazoid	s	257	1	Freakazoid!	24
-freddy s nightmares	s	258	0	Freddy's Nightmares	44
-frequency	s	259	0	Frequency	13
-friends	s	260	0	Friends	218
-frontline	s	261	0	Frontline	45
-frozen planet	s	262	0	Frozen Planet	9
-gary the rat	s	263	1	Gary the Rat	13
-gcw	s	264	0	GCW	195
-george carlin	s	265	0	George Carlin	14
-get smart	s	266	0	Get Smart	14
-gilligan s island	s	267	0	Gilligan's Island	20
-gimme a break	s	268	0	Gimme a Break!	14
-girlfriends	s	269	0	Girlfriends	170
-gold rush	s	270	0	Gold Rush	10
-good luck charlie	s	271	1	Good Luck Charlie	34
-good morning america	s	272	0	Good Morning America	8
-good times	s	273	0	Good Times	20
-goosebumps	s	274	1	Goosebumps	68
-gravity falls	s	275	1	Gravity Falls	40
-green acres	s	276	0	Green Acres	14
-grimm	s	277	0	Grimm	22
-grounded for life	s	278	1	Grounded for Life	41
-growing pains	s	279	0	Growing Pains	164
-halloween havoc	s	280	0	Halloween Havoc	3
-hamtaro	s	281	1	Hamtaro	150
-hangin with mr cooper	s	282	0	Hangin' with Mr. Cooper	22
-happily ever after fairy tales for every child	s	283	1	Happily Ever After: Fairy Tales for Every Child	39
-hard copy	s	284	0	Hard Copy	15
-harriet the spy	s	285	1	Harriet the Spy	10
-hart to hart	s	286	0	Hart to Hart	86
-hbo boxing after dark	s	287	0	HBO Boxing After Dark	8
-hbo first look	s	288	0	HBO First Look	13
-hbo world championship boxing	s	289	0	HBO World Championship Boxing	15
-headbangers ball	s	290	0	Headbangers Ball	2
-heels	s	291	0	Heels	5
-hell on wheels	s	292	0	Hell on Wheels	55
-hell s kitchen	s	293	0	Hell's Kitchen	32
-hellcats	s	294	0	Hellcats	22
-here comes honey boo boo	s	295	0	Here Comes Honey Boo Boo	1
-hey arnold	s	296	1	Hey Arnold!	8
-hey dude	s	297	1	Hey Dude	65
-hi hi puffy amiyumi	s	298	1	Hi Hi Puffy AmiYumi	39
-high 5	s	299	0	High 5	5
-highway patrol	s	300	0	Highway Patrol	39
-highway to heaven	s	301	1	Highway to Heaven	9
-hill street blues	s	302	0	Hill Street Blues	17
-histeria	s	303	1	Histeria!	52
-history of the wwe championship	s	304	0	History of the WWE Championship	4
-home improvement	s	305	0	Home Improvement	20
-homeboys in outer space	s	306	0	Homeboys in Outer Space	11
-homewrecker	s	307	0	Homewrecker	8
-hong kong phooey	s	308	1	Hong Kong Phooey	16
-horatio hornblower	s	309	0	Horatio Hornblower	8
-house	s	310	0	House	153
-how i met your mother	s	311	0	How I Met Your Mother	33
-hulk and the agents of s m a s h	s	312	1	Hulk and the Agents of S.M.A.S.H.	52
-human giant	s	313	0	Human Giant	14
-human weapon	s	314	0	Human Weapon	16
-hung	s	315	0	Hung	30
-hunter	s	316	0	Hunter	22
-i am weasel	s	317	1	I Am Weasel	9
-icons	s	318	0	Icons	71
-igpx	s	319	1	IGPX	10
-important things with demetri martin	s	320	0	Important Things with Demetri Martin	17
-in living color	s	321	0	In Living Color	126
-in search of	s	322	0	In Search Of...	144
-indebted	s	323	0	Indebted	10
-inside edition	s	324	0	Inside Edition	16
-insomniac with dave attell	s	325	0	Insomniac with Dave Attell	44
-intimate portrait	s	326	0	Intimate Portrait	3
-into the badlands	s	327	0	Into the Badlands	32
-invader zim	s	328	1	Invader Zim	27
-invasion	s	329	0	Invasion	20
-investigative reports	s	330	0	Investigative Reports	3
-iron man	s	331	1	Iron Man	26
-iwa mid south	s	332	0	IWA Mid-South	34
-iwtv southeast first uncharted territory	s	333	0	IWTV Southeast First Uncharted Territory	13
-jabberjaw	s	334	1	Jabberjaw	16
-jack and bobby	s	335	0	Jack & Bobby	22
-jackass	s	336	0	Jackass	64
-jackie chan adventures	s	337	1	Jackie Chan Adventures	95
-jake 2 0	s	338	0	Jake 2.0	16
-jake and the fatman	s	339	0	Jake and the Fatman	22
-jcw	s	340	0	JCW	3
-jimmy two shoes	s	341	1	Jimmy Two-Shoes	103
-johnny bravo	s	342	1	Johnny Bravo	67
-johnny test	s	343	1	Johnny Test	140
-jon and kate plus 8	s	344	0	Jon & Kate Plus 8	97
-jonny quest	s	345	1	Jonny Quest	26
-judging amy	s	346	0	Judging Amy	137
-junkyard wars	s	347	0	Junkyard Wars	68
-just shoot me	s	348	0	Just Shoot Me!	14
-justice league	s	349	1	Justice League	44
-kablam	s	350	1	KaBlam!	44
-kenan and kel	s	351	1	Kenan & Kel	12
-khloe in wonder land	s	352	0	Khloé in Wonder Land	26
-kick buttowski	s	353	1	Kick Buttowski	52
-kid nation	s	354	0	Kid Nation	13
-kid vs kat	s	355	1	Kid vs. Kat	52
-kim possible	s	356	1	Kim Possible	90
-kitchen nightmares	s	357	0	Kitchen Nightmares	13
-knight rider	s	358	0	Knight Rider	57
-kojak	s	359	0	Kojak	3
-krod mandoon	s	360	0	Krod Mandoon	5
-krypto the superdog	s	361	1	Krypto the Superdog	39
-laff a lympics	s	362	1	Laff-a-Lympics	10
-larry king live	s	363	0	Larry King Live	18
-late night with conan o brien	s	364	0	Late Night with Conan O'Brien	150
-law and order	s	365	0	Law & Order	1
-law and order criminal intent	s	366	0	Law & Order: Criminal Intent	1
-law and order special victims unit	s	367	0	Law & Order: Special Victims Unit	180
-leah remini scientology and the aftermath	s	368	0	Leah Remini: Scientology and the Aftermath	35
-lee cooper bmx indoor grand prix	s	369	0	Lee Cooper BMX Indoor Grand Prix	2
-legend	s	370	0	Legend	12
-legends of the hidden temple	s	371	1	Legends of the Hidden Temple	120
-life goes on	s	372	0	Life Goes On	83
-life unexpected	s	373	0	Life Unexpected	26
-life with louie	s	374	1	Life with Louie	39
-lil bush	s	375	0	Lil Bush	4
-lilo and stitch the series	s	376	1	Lilo & Stitch: The Series	63
-lines	s	377	0	Lines	6
-live pd special	s	378	0	Live PD Special	9
-live pd wanted	s	379	0	Live PD: Wanted	9
-living single	s	380	0	Living Single	93
-lizzie mcguire	s	381	1	Lizzie McGuire	65
-local newscast	s	382	0	Local Newscast	7
-loonatics unleashed	s	383	1	Loonatics Unleashed	26
-looney tunes	s	384	1	Looney Tunes	150
-lost tapes	s	385	0	Lost Tapes	34
-love inc	s	386	0	Love, Inc.	22
-m a s h	s	387	0	M*A*S*H	20
-mad about you	s	388	0	Mad About You	20
-magilla gorilla	s	389	1	Magilla Gorilla	23
-major dad	s	390	0	Major Dad	96
-make room for daddy	s	391	0	Make Room for Daddy	4
-malcolm in the middle	s	392	0	Malcolm in the Middle	157
-man v food	s	393	0	Man v. Food	97
-man vs wild	s	394	0	Man vs. Wild	64
-manhunt	s	395	0	Manhunt	6
-married with children	s	396	0	Married... with Children	20
-masters of the air	s	397	0	Masters of the Air	1
-medabots	s	398	1	Medabots	91
-meet the press	s	399	0	Meet the Press	2
-megaman nt warrior	s	400	1	MegaMan NT Warrior	98
-megas xlr	s	401	1	Megas XLR	26
-men in black the series	s	402	1	Men in Black: The Series	50
-mercy point	s	403	0	Mercy Point	7
-mermaids	s	404	0	Mermaids	3
-miami vice	s	405	0	Miami Vice	62
-mid south wrestling	s	406	0	Mid-South Wrestling	207
-mind of mencia	s	407	0	Mind of Mencia	50
-minute to win it	s	408	0	Minute to Win It	10
-mister ed	s	409	0	Mister Ed	14
-mit 6 0001 intro to computer science and programming in python	s	410	0	MIT 6.0001: Intro to Computer Science and Programming in Python	12
-mlp northern rising	s	411	0	MLP Northern Rising	2
-moesha	s	412	1	Moesha	29
-monarch legacy of monsters	s	413	0	Monarch: Legacy of Monsters	4
-monk	s	414	0	Monk	65
-monster jam	s	415	0	Monster Jam	52
-moonlighting	s	416	0	Moonlighting	6
-most shocking	s	417	0	Most Shocking	52
-motorcity	s	418	1	Motorcity	20
-mr robot	s	419	0	Mr. Robot	3
-mr show with bob and david	s	420	0	Mr. Show with Bob and David	30
-mtv cribs	s	421	0	MTV Cribs	5
-mtv movie awards	s	422	0	MTV Movie Awards	4
-mucha lucha	s	423	1	Mucha Lucha!	52
-murder in small town x	s	424	0	Murder in Small Town X	8
-murder she wrote	s	425	0	Murder, She Wrote	218
-murderbot	s	426	0	Murderbot	1
-murphy brown	s	427	0	Murphy Brown	252
-mxc	s	428	0	MXC	67
-my 600 lb life	s	429	0	My 600-lb Life	6
-my life as a teenage robot	s	430	1	My Life as a Teenage Robot	40
-mysteries and scandals	s	431	0	Mysteries & Scandals	18
-mysteries of the bible	s	432	0	Mysteries of the Bible	40
-mystery science theater 3000	s	433	0	Mystery Science Theater 3000	94
-mythbusters	s	434	0	MythBusters	144
-naked city	s	435	0	Naked City	26
-nanny 911	s	436	0	Nanny 911	17
-naruto shippuden	s	437	1	Naruto Shippuden	150
-nascar on cbs	s	438	0	NASCAR on CBS	6
-nascar racers	s	439	1	NASCAR Racers	26
-nathan for you	s	440	0	Nathan for You	34
-nbc news special	s	441	0	NBC News Special	2
-nbc nightly news	s	442	0	NBC Nightly News	48
-ned s declassified school survival guide	s	443	1	Ned's Declassified School Survival Guide	13
-ned s newt	s	444	1	Ned's Newt	38
-newhart	s	445	0	Newhart	14
-newsradio	s	446	0	NewsRadio	10
-nick arcade	s	447	0	Nick Arcade	83
-nickelodeon guts	s	448	1	Nickelodeon GUTS	128
-night court	s	449	0	Night Court	185
-nightline	s	450	0	Nightline	34
-nikita	s	451	0	Nikita	6
-ninja warrior	s	452	0	Ninja Warrior	6
-northern exposure	s	453	0	Northern Exposure	8
-nos4a2	s	454	0	NOS4A2	20
-nowhere man	s	455	0	Nowhere Man	25
-nwa usa	s	456	0	NWA USA	25
-nwa usa surge	s	457	0	NWA USA Surge	1
-nxt premium live events	s	458	0	NXT Premium Live Events	19
-nypd blue	s	459	0	NYPD Blue	260
-one on one	s	460	1	One on One	103
-one piece	s	461	1	One Piece	14
-oprah winfrey show	s	462	0	Oprah Winfrey Show	4
-outdaughtered	s	463	0	OutDaughtered	2
-outlaw star	s	464	1	Outlaw Star	26
-over the edge	s	465	0	Over the Edge	9
-overhaulin	s	466	0	Overhaulin'	11
-ozark jubilee	s	467	0	Ozark Jubilee	1
-ozzy and drix	s	468	1	Ozzy & Drix	26
-pair of kings	s	469	1	Pair of Kings	21
-party of five	s	470	0	Party of Five	141
-pbs newshour	s	471	0	PBS NewsHour	12
-perfect strangers	s	472	0	Perfect Strangers	14
-perversions of science	s	473	0	Perversions of Science	10
-phil of the future	s	474	1	Phil of the Future	43
-phineas and ferb	s	475	1	Phineas and Ferb	93
-picket fences	s	476	0	Picket Fences	88
-pickle and peanut	s	477	1	Pickle and Peanut	58
-pimp my ride	s	478	0	Pimp My Ride	73
-planet earth	s	479	0	Planet Earth	14
-pokemon chronicles	s	480	1	Pokémon Chronicles	23
-police pov	s	481	0	Police POV	5
-police squad	s	482	0	Police Squad!	6
-political animals	s	483	0	Political Animals	6
-pompliano	s	484	0	Pompliano	22
-popeye the sailor	s	485	1	Popeye the Sailor	28
-popular	s	486	0	Popular	43
-powell peralta	s	487	0	Powell Peralta	2
-power rangers in space	s	488	1	Power Rangers in Space	41
-prehistoric planet	s	489	0	Prehistoric Planet	6
-private sessions	s	490	0	Private Sessions	14
-privileged	s	491	0	Privileged	18
-project runway	s	492	0	Project Runway	2
-punky brewster	s	493	1	Punky Brewster	10
-queen of the south	s	494	0	Queen of the South	62
-quick draw mcgraw	s	495	1	Quick Draw McGraw	45
-randy cunningham 9th grade ninja	s	496	1	Randy Cunningham: 9th Grade Ninja	38
-rave master	s	497	1	Rave Master	51
-reaper	s	498	0	Reaper	62
-reba	s	499	1	Reba	111
-reboot	s	500	1	ReBoot	53
-recess	s	501	1	Recess	127
-remember wenn	s	502	0	Remember WENN	56
-ren and stimpy adult party cartoon	s	503	1	Ren & Stimpy "Adult Party Cartoon"	6
-rescue 911	s	504	0	Rescue 911	239
-ring of honor	s	505	0	Ring of Honor	21
-ringer	s	506	0	Ringer	18
-river monsters	s	507	0	River Monsters	51
-road rovers	s	508	1	Road Rovers	13
-road rules	s	509	0	Road Rules	57
-robot wars extreme warriors	s	510	0	Robot Wars: Extreme Warriors	20
-robotboy	s	511	1	Robotboy	104
-robotech	s	512	1	Robotech	85
-rocket power	s	513	1	Rocket Power	60
-rocko s modern life	s	514	1	Rocko's Modern Life	26
-roh	s	515	0	ROH	8
-roh all star extravaganza	s	516	0	ROH All Star Extravaganza	2
-roh beating the odds	s	517	0	ROH Beating the Odds	2
-roh death before dishonor	s	518	0	ROH Death Before Dishonor	5
-roh final battle	s	519	0	ROH Final Battle	8
-roh on honorclub	s	520	0	ROH on HonorClub	10
-roh supercard of honor	s	521	0	ROH Supercard Of Honor	3
-roh survival of the fittest	s	522	0	ROH Survival of the Fittest	2
-roh unified	s	523	0	ROH Unified	2
-roseanne	s	524	0	Roseanne	109
-rugrats	s	525	1	Rugrats	165
-rurouni kenshin	s	526	1	Rurouni Kenshin	47
-rushmore	s	527	0	Rushmore	30
-russell simmons presents def poetry	s	528	0	Russell Simmons Presents Def Poetry	44
-sailor moon	s	529	1	Sailor Moon	40
-sailor moon r	s	530	1	Sailor Moon R	42
-saints and sinners	s	531	0	Saints & Sinners	53
-salute your shorts	s	532	1	Salute Your Shorts	39
-samantha who	s	533	0	Samantha Who?	35
-samurai jack	s	534	1	Samurai Jack	64
-sanford and son	s	535	0	Sanford and Son	20
-saturday night live	s	536	0	Saturday Night Live	24
-saturday night s main event	s	537	0	Saturday Night's Main Event	5
-saved by the bell	s	538	0	Saved by the Bell	20
-scare tactics	s	539	0	Scare Tactics	109
-scooby doo where are you	s	540	1	Scooby-Doo, Where Are You!	25
-scrubs	s	541	0	Scrubs	26
-seven days	s	542	0	Seven Days	66
-shaggy and scooby doo get a clue	s	543	1	Shaggy & Scooby-Doo Get a Clue!	26
-shark week	s	544	0	Shark Week	18
-shasta mcnasty	s	545	0	Shasta McNasty	22
-sheep in the big city	s	546	1	Sheep in the Big City	27
-shinzo	s	547	1	Shinzo	32
-shorties watchin shorties	s	548	0	Shorties Watchin' Shorties	13
-showtime championship boxing	s	549	0	Showtime Championship Boxing	2
-sifl and olly	s	550	0	Sifl and Olly	23
-silo	s	551	0	Silo	6
-silver surfer	s	552	1	Silver Surfer	13
-sister sister	s	553	0	Sister, Sister	139
-six feet under	s	554	0	Six Feet Under	63
-sliders	s	555	0	Sliders	87
-slow horses	s	556	0	Slow Horses	6
-smallville	s	557	0	Smallville	6
-smart guy	s	558	1	Smart Guy	51
-so weird	s	559	1	So Weird	65
-sochi 2014 snowboarding	s	560	0	Sochi 2014 Snowboarding	26
-south park	s	561	0	South Park	4
-space ghost and dino boy	s	562	1	Space Ghost and Dino Boy	28
-space ghost coast to coast	s	563	1	Space Ghost Coast to Coast	107
-space patrol	s	564	0	Space Patrol	40
-special unit 2	s	565	0	Special Unit 2	19
-speed buggy	s	566	1	Speed Buggy	16
-spicy city	s	567	1	Spicy City	6
-spider man	s	568	1	Spider-Man	150
-spider man unlimited	s	569	1	Spider-Man Unlimited	13
-spider woman	s	570	1	Spider-Woman	16
-spongebob squarepants	s	571	1	SpongeBob SquarePants	456
-st elsewhere	s	572	0	St. Elsewhere	10
-star trek enterprise	s	573	0	Star Trek: Enterprise	97
-star trek the next generation	s	574	0	Star Trek: The Next Generation	74
-star trek voyager	s	575	0	Star Trek: Voyager	149
-star vs the forces of evil	s	576	1	Star vs. the Forces of Evil	118
-stargate atlantis	s	577	0	Stargate Atlantis	99
-stargate universe	s	578	0	Stargate Universe	40
-starrcade	s	579	0	Starrcade	3
-starsky and hutch	s	580	0	Starsky & Hutch	25
-static shock	s	581	1	Static Shock	52
-step by step	s	582	0	Step by Step	10
-steve austin s broken skull challenge	s	583	0	Steve Austin's Broken Skull Challenge	20
-steven seagal lawman	s	584	0	Steven Seagal: Lawman	20
-still standing	s	585	0	Still Standing	14
-stockton street	s	586	0	Stockton Street	6
-street hawk	s	587	0	Street Hawk	13
-street outlaws	s	588	0	Street Outlaws	21
-stripperella	s	589	1	Stripperella	13
-strong medicine	s	590	0	Strong Medicine	132
-suits	s	591	0	Suits	12
-super bowl xl	s	592	0	Super Bowl XL	2
-super bowl xxii	s	593	0	Super Bowl XXII	4
-super bowl xxiv	s	594	0	Super Bowl XXIV	4
-supercross kings	s	595	0	Supercross Kings	3
-superman fleischer	s	596	1	Superman (Fleischer)	15
-superman the animated series	s	597	1	Superman: The Animated Series	13
-supernanny	s	598	0	Supernanny	133
-supernatural	s	599	0	Supernatural	325
-surfing with gerry lopez	s	600	0	Surfing with Gerry Lopez	2
-surviving disaster	s	601	0	Surviving Disaster	10
-survivorman	s	602	0	Survivorman	16
-swamp thing	s	603	1	Swamp Thing	72
-t u f f puppy	s	604	1	T.U.F.F. Puppy	60
-tales from the crypt	s	605	0	Tales from the Crypt	13
-tales from the territories	s	606	0	Tales From The Territories	3
-taxi	s	607	0	Taxi	20
-taz mania	s	608	1	Taz-Mania	65
-teen wolf	s	609	0	Teen Wolf	24
-that 70s show	s	610	0	That '70s Show	27
-that 80s show	s	611	0	That '80s Show	13
-that s my bush	s	612	0	That's My Bush!	8
-that s so raven	s	613	1	That's So Raven	20
-the a team	s	614	0	The A-Team	59
-the addams family	s	615	0	The Addams Family	20
-the adventures of ellery queen	s	616	0	The Adventures of Ellery Queen	5
-the adventures of jimmy neutron	s	617	1	The Adventures of Jimmy Neutron	135
-the adventures of ozzie and harriet	s	618	0	The Adventures of Ozzie and Harriet	100
-the adventures of pete and pete	s	619	1	The Adventures of Pete & Pete	39
-the amanda show	s	620	1	The Amanda Show	40
-the andy milonakis show	s	621	0	The Andy Milonakis Show	30
-the angry beavers	s	622	1	The Angry Beavers	122
-the apprentice	s	623	0	The Apprentice	50
-the ashlee simpson show	s	624	0	The Ashlee Simpson Show	18
-the banana splits adventure hour	s	625	1	The Banana Splits Adventure Hour	36
-the batman	s	626	1	The Batman	65
-the bernie mac show	s	627	0	The Bernie Mac Show	104
-the best of wwe smackdown 10th anniversary 19992009	s	628	0	The Best of WWE SmackDown 10th Anniversary 1999–2009	3
-the beverly hillbillies	s	629	0	The Beverly Hillbillies	20
-the big o	s	630	1	The Big O	26
-the bob newhart show	s	631	0	The Bob Newhart Show	14
-the bones brigade video show	s	632	0	The Bones Brigade Video Show	2
-the burning zone	s	633	0	The Burning Zone	19
-the carrie diaries	s	634	0	The Carrie Diaries	26
-the challenge	s	635	0	The Challenge	80
-the chris rock show	s	636	0	The Chris Rock Show	38
-the corner	s	637	0	The Corner	6
-the cosby show	s	638	0	The Cosby Show	26
-the crocodile hunter	s	639	0	The Crocodile Hunter	168
-the dead zone	s	640	0	The Dead Zone	1
-the delta burke show	s	641	0	The Delta Burke Show	17
-the dukes of hazzard	s	642	0	The Dukes of Hazzard	13
-the emperor s new school	s	643	1	The Emperor's New School	52
-the fairly oddparents	s	644	1	The Fairly OddParents	153
-the famous jett jackson	s	645	1	The Famous Jett Jackson	63
-the first 48	s	646	0	The First 48	10
-the flash	s	647	1	The Flash	21
-the golden girls	s	648	0	The Golden Girls	28
-the golden palace	s	649	0	The Golden Palace	23
-the grim adventures of billy and mandy	s	650	1	The Grim Adventures of Billy & Mandy	77
-the herculoids	s	651	1	The Herculoids	29
-the high life	s	652	1	The High Life	6
-the hitchhiker	s	653	0	The Hitchhiker	4
-the hollywood collection	s	654	0	The Hollywood Collection	28
-the hollywood palace	s	655	0	The Hollywood Palace	13
-the honeymooners	s	656	0	The Honeymooners	20
-the huntley brinkley report	s	657	0	The Huntley-Brinkley Report	12
-the incredible hulk	s	658	1	The Incredible Hulk	26
-the jeffersons	s	659	0	The Jeffersons	247
-the jetsons	s	660	1	The Jetsons	24
-the joe schmo show	s	661	0	The Joe Schmo Show	26
-the kids in the hall	s	662	0	The Kids in the Hall	41
-the king of queens	s	663	0	The King of Queens	20
-the larry sanders show	s	664	0	The Larry Sanders Show	90
-the lawrence welk show	s	665	0	The Lawrence Welk Show	3
-the life and times of juniper lee	s	666	1	The Life and Times of Juniper Lee	36
-the lone ranger	s	667	0	The Lone Ranger	17
-the lucy desi comedy hour	s	668	0	The Lucy-Desi Comedy Hour	6
-the macneil lehrer report	s	669	0	The MacNeil/Lehrer Report	14
-the magic school bus	s	670	1	The Magic School Bus	51
-the man show	s	671	0	The Man Show	9
-the many loves of dobie gillis	s	672	0	The Many Loves of Dobie Gillis	14
-the marvel super heroes	s	673	1	The Marvel Super Heroes	65
-the mary tyler moore show	s	674	0	The Mary Tyler Moore Show	14
-the maxx	s	675	1	The Maxx	14
-the mentalist	s	676	0	The Mentalist	160
-the mole	s	677	0	The Mole	22
-the morning show	s	678	0	The Morning Show	40
-the most extreme	s	679	0	The Most Extreme	38
-the munsters	s	680	0	The Munsters	20
-the new batman adventures	s	681	1	The New Batman Adventures	23
-the new tom green show	s	682	0	The New Tom Green Show	32
-the new woody woodpecker show	s	683	1	The New Woody Woodpecker Show	54
-the o c	s	684	0	The O.C.	92
-the office us	s	685	0	The Office (US)	186
-the offseason	s	686	0	The Offseason	5
-the oprah winfrey show	s	687	0	The Oprah Winfrey Show	75
-the osbournes	s	688	0	The Osbournes	53
-the pat boone chevy showroom	s	689	0	The Pat Boone Chevy Showroom	2
-the patty duke show	s	690	0	The Patty Duke Show	14
-the pink panther	s	691	1	The Pink Panther	3
-the powerpuff girls	s	692	1	The Powerpuff Girls	86
-the prisoner 2009	s	693	0	The Prisoner (2009)	6
-the proud family	s	694	1	The Proud Family	52
-the real adventures of jonny quest	s	695	1	The Real Adventures of Jonny Quest	52
-the real world	s	696	0	The Real World	181
-the ren and stimpy show	s	697	1	The Ren & Stimpy Show	89
-the ren and stimpy show s3	s	698	1	The Ren & Stimpy Show S3	16
-the ren and stimpy show s5	s	699	1	The Ren & Stimpy Show S5	21
-the rockford files	s	700	0	The Rockford Files	54
-the rookies	s	701	0	The Rookies	23
-the scooby doo show	s	702	1	The Scooby-Doo Show	31
-the screen savers	s	703	0	The Screen Savers	150
-the search for animal chin	s	704	0	The Search for Animal Chin	2
-the secret circle	s	705	0	The Secret Circle	33
-the secret diary of desmond pfeiffer	s	706	0	The Secret Diary of Desmond Pfeiffer	4
-the secret saturdays	s	707	1	The Secret Saturdays	37
-the secret squirrel show	s	708	1	The Secret Squirrel Show	26
-the secret world of alex mack	s	709	1	The Secret World of Alex Mack	78
-the seedling 1999 surf film	s	710	0	The Seedling (1999 Surf Film)	2
-the simple life	s	711	0	The Simple Life	52
-the smurfs	s	712	1	The Smurfs	150
-the snoopy show	s	713	1	The Snoopy Show	12
-the sopranos	s	714	0	The Sopranos	90
-the spectacular spider man	s	715	1	The Spectacular Spider-Man	26
-the suite life of zack and cody	s	716	1	The Suite Life of Zack & Cody	64
-the swan	s	717	0	The Swan	8
-the sylvester and tweety mysteries	s	718	1	The Sylvester & Tweety Mysteries	52
-the tick	s	719	1	The Tick	36
-the tom and jerry show	s	720	1	The Tom and Jerry Show	17
-the tom green show	s	721	0	The Tom Green Show	30
-the twilight zone	s	722	0	The Twilight Zone	43
-the wayans bros	s	723	0	The Wayans Bros.	18
-the wild thornberrys	s	724	1	The Wild Thornberrys	91
-the wonder years	s	725	0	The Wonder Years	20
-the zeta project	s	726	1	The Zeta Project	26
-this week with david brinkley	s	727	0	This Week with David Brinkley	4
-three s company	s	728	0	Three's Company	20
-thunder in paradise	s	729	0	Thunder in Paradise	16
-tiki bar tv	s	730	0	Tiki Bar TV	1
-time squad	s	731	1	Time Squad	26
-tiny toon adventures	s	732	1	Tiny Toon Adventures	46
-tna impact	s	733	0	TNA iMPACT!	157
-tna impact 2026	s	734	0	TNA iMPACT! (2026)	51
-tna pay per views	s	735	0	TNA Pay-Per-Views	10
-tna wrestling specials	s	736	0	TNA Wrestling Specials	3
-to catch a predator	s	737	0	To Catch a Predator	34
-today	s	738	0	Today	8
-todd mcfarlane s spawn	s	739	1	Todd McFarlane's Spawn	18
-tom and jerry kids	s	740	1	Tom & Jerry Kids	13
-tom and jerry tales	s	741	1	Tom and Jerry Tales	26
-tom corbett space cadet	s	742	0	Tom Corbett, Space Cadet	7
-toonsylvania	s	743	1	Toonsylvania	13
-top cat	s	744	1	Top Cat	30
-tosh 0	s	745	0	Tosh.0	17
-total bellas	s	746	0	Total Bellas	24
-total divas	s	747	0	Total Divas	121
-total request live	s	748	0	Total Request Live	36
-trading spaces	s	749	0	Trading Spaces	19
-transworld	s	750	0	Transworld	92
-transworld skateboarding	s	751	0	Transworld Skateboarding	3
-tron	s	752	1	Tron	10
-tucker carlson	s	753	0	Tucker Carlson	10
-two of a kind	s	754	0	Two of a Kind	23
-tyler perry s if loving you is wrong	s	755	0	Tyler Perry's If Loving You Is Wrong	100
-tyler perry s the haves and the have nots	s	756	0	Tyler Perry's The Haves and the Have Nots	16
-ultimate spider man	s	757	1	Ultimate Spider-Man	104
-undateable	s	758	0	Undateable	10
-undergrads	s	759	1	Undergrads	13
-undressed	s	760	0	Undressed	30
-unfabulous	s	761	1	Unfabulous	39
-unhappily ever after	s	762	1	Unhappily Ever After	100
-unlock your bmx	s	763	0	Unlock Your BMX	2
-unscrewed with martin sargent	s	764	0	Unscrewed with Martin Sargent	22
-unsolved mysteries	s	765	0	Unsolved Mysteries	14
-upright citizens brigade	s	766	0	Upright Citizens Brigade	30
-uswa memphis wrestling	s	767	0	USWA Memphis Wrestling	45
-uswa memphis wrestling challenge	s	768	0	USWA Memphis Wrestling Challenge	29
-uswa memphis wrestling championship sports	s	769	0	USWA Memphis Wrestling Championship Sports	23
-vega	s	770	0	Vega$	22
-vh1 legends	s	771	0	VH1 Legends	2
-victorious	s	772	1	Victorious	56
-viva la bam	s	773	0	Viva La Bam	40
-viva variety	s	774	0	Viva Variety	36
-voltron	s	775	1	Voltron	72
-vr 5	s	776	0	VR.5	13
-vr troopers	s	777	1	VR Troopers	88
-wacky races	s	778	1	Wacky Races	34
-warehouse 13	s	779	0	Warehouse 13	62
-warren miller	s	780	0	Warren Miller	4
-watch over me	s	781	0	Watch Over Me	63
-waynehead	s	782	1	Waynehead	13
-wcw bash at the beach	s	783	0	WCW Bash at the Beach	2
-wcw fall brawl	s	784	0	WCW Fall Brawl	3
-wcw monday nitro	s	785	0	WCW Monday Nitro	122
-wcw uncensored	s	786	0	WCW Uncensored	2
-wcw world war 3	s	787	0	WCW World War 3	2
-weakest link	s	788	0	Weakest Link	54
-web soup	s	789	0	Web Soup	39
-weeds	s	790	0	Weeds	101
-welcome back kotter	s	791	0	Welcome Back, Kotter	14
-welcome to the scene	s	792	0	Welcome to the Scene	9
-what i like about you	s	793	1	What I Like About You	86
-what s new scooby doo	s	794	1	What's New, Scooby-Doo?	42
-whatever happened to robot jones	s	795	1	Whatever Happened to... Robot Jones?	13
-whose line is it anyway	s	796	0	Whose Line Is It Anyway?	51
-wicked wicked games	s	797	0	Wicked Wicked Games	63
-wild discovery	s	798	0	Wild Discovery	167
-wildboyz	s	799	0	Wildboyz	87
-will and grace	s	800	0	Will & Grace	26
-win ben stein s money	s	801	0	Win Ben Stein's Money	2
-without a trace	s	802	0	Without a Trace	119
-wolverine and the x men	s	803	1	Wolverine and the X-Men	26
-wonder showzen	s	804	0	Wonder Showzen	16
-wonderfalls	s	805	0	Wonderfalls	13
-workaholics	s	806	0	Workaholics	94
-world mountain bike championships	s	807	0	World Mountain Bike Championships	2
-world s most amazing videos	s	808	0	World's Most Amazing Videos	54
-world s wildest police videos	s	809	0	World's Wildest Police Videos	72
-world s wildest police videos special	s	810	0	World's Wildest Police Videos Special	31
-wrestling revolver	s	811	0	Wrestling REVOLVER	43
-wrestling tv	s	812	0	Wrestling TV	39
-wwa championship wrestling	s	813	0	WWA Championship Wrestling	2
-wwe 205 live	s	814	0	WWE 205 Live	270
-wwe cruiserweight classic	s	815	0	WWE Cruiserweight Classic	10
-wwe evolve	s	816	0	WWE EVOLVE	41
-wwe friday night smackdown	s	817	0	WWE Friday Night SmackDown	34
-wwe mae young classic	s	818	0	WWE Mae Young Classic	18
-wwe main event	s	819	0	WWE Main Event	118
-wwe mixed match challenge	s	820	0	WWE Mixed Match Challenge	26
-wwe monday night raw	s	821	0	WWE Monday Night RAW	618
-wwe pay per views	s	822	0	WWE Pay-Per-Views	97
-wwe ruthless aggression	s	823	0	WWE Ruthless Aggression	10
-wwe smackdown	s	824	0	WWE SmackDown!	236
-wwe superstars	s	825	0	WWE Superstars	84
-wwe tough enough	s	826	0	WWE Tough Enough	14
-wwf monday night raw	s	827	0	WWF Monday Night RAW	259
-wwf smackdown	s	828	0	WWF SmackDown!	254
-wwf sunday night heat	s	829	0	WWF Sunday Night Heat	50
-wwf superstars	s	830	0	WWF Superstars	7
-wwf tough enough	s	831	0	WWF Tough Enough	12
-x games	s	832	0	X Games	8
-x men	s	833	1	X-Men	125
-x play	s	834	0	X-Play	150
-xena warrior princess	s	835	0	Xena: Warrior Princess	24
-xiaolin showdown	s	836	1	Xiaolin Showdown	52
-xpw	s	837	0	XPW	25
-xpw tv	s	838	0	XPW TV	97
-xpw tv monday nightmare	s	839	0	XPW TV (Monday Nightmare)	6
-yes dear	s	840	0	Yes, Dear	14
-yin yang yo	s	841	1	Yin Yang Yo!	65
-young justice	s	842	1	Young Justice	98
-zoids	s	843	1	Zoids	67
+chernobyl	s	117	0	Chernobyl	5
+chowder	s	118	1	Chowder	49
+chuck	s	119	0	Chuck	27
+chucky	s	120	0	Chucky	8
+cinematech	s	121	0	Cinematech	88
+cinematech nocturnal emissions	s	122	0	Cinematech: Nocturnal Emissions	37
+clarissa explains it all	s	123	1	Clarissa Explains It All	65
+clone high	s	124	1	Clone High	13
+cnn	s	125	0	CNN	6
+cnn headline news	s	126	0	CNN Headline News	16
+cnn newsnight	s	127	0	CNN NewsNight	3
+cnn sports tonight	s	128	0	CNN Sports Tonight	2
+cnn the world today	s	129	0	CNN The World Today	2
+coach	s	130	0	Coach	13
+code 3	s	131	0	Code 3	39
+code monkeys	s	132	0	Code Monkeys	26
+codename kids next door	s	133	1	Codename: Kids Next Door	79
+cold case	s	134	0	Cold Case	156
+cold war	s	135	0	Cold War	24
+comedy central presents	s	136	0	Comedy Central Presents	304
+comedy central roast	s	137	0	Comedy Central Roast	8
+constantine	s	138	0	Constantine	9
+cops	s	139	0	COPS	104
+courage the cowardly dog	s	140	1	Courage the Cowardly Dog	53
+cow and chicken	s	141	1	Cow and Chicken	104
+cowboy bebop	s	142	1	Cowboy Bebop	23
+crank yankers	s	143	0	Crank Yankers	2
+crazy ex girlfriend	s	144	0	Crazy Ex-Girlfriend	48
+crime story	s	145	0	Crime Story	22
+croc files	s	146	0	Croc Files	43
+crossfire	s	147	0	Crossfire	2
+crusty demons 6	s	148	0	Crusty Demons 6	2
+cubix	s	149	1	Cubix	26
+cult	s	150	0	Cult	13
+cwa memphis wrestling	s	151	0	CWA Memphis Wrestling	306
+cwa memphis wrestling arena	s	152	0	CWA Memphis Wrestling Arena	14
+cwa memphis wrestling arena show	s	153	0	CWA Memphis Wrestling Arena Show	15
+cwa memphis wrestling partial	s	154	0	CWA Memphis Wrestling Partial	10
+cwa memphis wrestling partial shows	s	155	0	CWA Memphis Wrestling Partial Shows	19
+cwa memphis wrestling studio	s	156	0	CWA Memphis Wrestling Studio	15
+cwa memphis wrestling wmc	s	157	0	CWA Memphis Wrestling WMC	16
+cybill	s	158	0	Cybill	2
+czw	s	159	0	CZW	66
+czw september slam	s	160	0	CZW September Slam	2
+czw winner takes all	s	161	0	CZW Winner Takes All	2
+da ali g show	s	162	0	Da Ali G Show	12
+dallas	s	163	0	Dallas	356
+dance moms	s	164	0	Dance Moms	1
+danny phantom	s	165	1	Danny Phantom	49
+daria	s	166	1	Daria	65
+dark matter	s	167	0	Dark Matter	7
+dark side of the ring	s	168	0	Dark Side Of The Ring	30
+dateline nbc	s	169	0	Dateline NBC	24
+dave the barbarian	s	170	1	Dave the Barbarian	42
+dawson s creek	s	171	0	Dawson's Creek	6
+dead at 21	s	172	0	Dead at 21	13
+deadliest catch	s	173	0	Deadliest Catch	5
+deadliest warrior	s	174	0	Deadliest Warrior	32
+deadly games	s	175	0	Deadly Games	13
+democracy now	s	176	0	Democracy Now!	20
+designing women	s	177	0	Designing Women	59
+desire	s	178	0	Desire	65
+dew tour	s	179	0	Dew Tour	2
+dexter s laboratory	s	180	1	Dexter's Laboratory	80
+dharma and greg	s	181	0	Dharma & Greg	14
+diff rent strokes	s	182	0	Diff'rent Strokes	16
+digimon digital monsters	s	183	1	Digimon: Digital Monsters	104
+dilbert	s	184	1	Dilbert	30
+dirty jobs	s	185	0	Dirty Jobs	16
+dirty sanchez	s	186	0	Dirty Sanchez	29
+disorderly conduct video on patrol	s	187	0	Disorderly Conduct: Video on Patrol	27
+divided	s	188	0	Divided	99
+double dare	s	189	1	Double Dare	122
+doug	s	190	1	Doug	110
+dr katz professional therapist	s	191	0	Dr. Katz, Professional Therapist	81
+dragnet	s	192	0	Dragnet	26
+dragon ball	s	193	1	Dragon Ball	82
+dragon ball z	s	194	1	Dragon Ball Z	150
+drake and josh	s	195	1	Drake & Josh	28
+drawn together	s	196	0	Drawn Together	38
+dream	s	197	0	DREAM	4
+dream 10	s	198	0	DREAM 10	2
+dream 11	s	199	0	DREAM 11	2
+dream 13	s	200	0	DREAM 13	2
+dream 14	s	201	0	DREAM 14	3
+dream 15	s	202	0	DREAM 15	2
+dream 17	s	203	0	DREAM 17	6
+dream 2	s	204	0	DREAM 2	2
+dream 3	s	205	0	DREAM 3	3
+dream 4	s	206	0	DREAM 4	2
+dream 6	s	207	0	DREAM 6	2
+dream 7	s	208	0	DREAM 7	4
+dream 8	s	209	0	DREAM 8	3
+dream 9	s	210	0	DREAM 9	3
+dream fight for japan	s	211	0	DREAM Fight for Japan!	2
+dream on	s	212	0	Dream On	119
+droopy	s	213	1	Droopy	2
+ducktales	s	214	1	DuckTales	68
+duel masters	s	215	1	Duel Masters	51
+dune prophecy	s	216	0	Dune: Prophecy	6
+e celebrity profile	s	217	0	E! Celebrity Profile	2
+e true hollywood story	s	218	0	E! True Hollywood Story	48
+ecw anarchy rulz	s	219	0	ECW Anarchy Rulz	2
+ecw cyberslam	s	220	0	ECW CyberSlam	2
+ecw guilty as charged	s	221	0	ECW Guilty As Charged	2
+ecw hardcore heaven	s	222	0	ECW Hardcore Heaven	3
+ecw hardcore tv	s	223	0	ECW Hardcore TV	207
+ecw heat wave	s	224	0	ECW Heat Wave	3
+ecw living dangerously	s	225	0	ECW Living Dangerously	3
+ecw november to remember	s	226	0	ECW November to Remember	4
+ecw on sci fi	s	227	0	ECW on Sci Fi	194
+ecw on tnn	s	228	0	ECW on TNN	61
+ed edd n eddy	s	229	1	Ed, Edd n Eddy	67
+eek the cat	s	230	1	Eek! The Cat	64
+eerie indiana	s	231	1	Eerie, Indiana	53
+emergency	s	232	0	Emergency!	26
+euphoria	s	233	0	Euphoria	24
+eureka	s	234	0	Eureka	52
+everwood	s	235	1	Everwood	89
+everybody loves raymond	s	236	0	Everybody Loves Raymond	20
+everything is a remix	s	237	0	Everything Is a Remix	4
+evil con carne	s	238	1	Evil Con Carne	13
+exit 57	s	239	0	Exit 57	19
+extended play	s	240	0	Extended Play	4
+extreme makeover home edition	s	241	0	Extreme Makeover: Home Edition	14
+eyewitness news library	s	242	0	Eyewitness News Library	6
+face the nation	s	243	0	Face the Nation	7
+family matters	s	244	0	Family Matters	211
+fantastic four	s	245	1	Fantastic Four	20
+farscape	s	246	0	Farscape	90
+fashion house	s	247	0	Fashion House	64
+father knows best	s	248	0	Father Knows Best	14
+fear factor	s	249	0	Fear Factor	47
+filter	s	250	0	Filter	27
+fired up	s	251	0	Fired Up	28
+fish hooks	s	252	1	Fish Hooks	111
+for all mankind	s	253	0	For All Mankind	10
+for your love	s	254	0	For Your Love	35
+forensic files	s	255	0	Forensic Files	112
+foster s home for imaginary friends	s	256	1	Foster's Home for Imaginary Friends	76
+foundation	s	257	0	Foundation	29
+fraggle rock	s	258	1	Fraggle Rock	96
+freakazoid	s	259	1	Freakazoid!	24
+freddy s nightmares	s	260	0	Freddy's Nightmares	44
+frequency	s	261	0	Frequency	13
+friends	s	262	0	Friends	218
+frontline	s	263	0	Frontline	45
+frozen planet	s	264	0	Frozen Planet	9
+gary the rat	s	265	1	Gary the Rat	13
+gcw	s	266	0	GCW	195
+george carlin	s	267	0	George Carlin	14
+get smart	s	268	0	Get Smart	14
+ghost adventures	s	269	0	Ghost Adventures	4
+gilligan s island	s	270	0	Gilligan's Island	20
+gimme a break	s	271	0	Gimme a Break!	14
+girlfriends	s	272	0	Girlfriends	170
+gold rush	s	273	0	Gold Rush	10
+gold rush alaska	s	274	0	Gold Rush: Alaska	10
+good eats reloaded	s	275	0	Good Eats: Reloaded	13
+good luck charlie	s	276	1	Good Luck Charlie	34
+good morning america	s	277	0	Good Morning America	8
+good times	s	278	0	Good Times	20
+goosebumps	s	279	1	Goosebumps	68
+gravity falls	s	280	1	Gravity Falls	40
+green acres	s	281	0	Green Acres	14
+grimm	s	282	0	Grimm	22
+grounded for life	s	283	1	Grounded for Life	41
+growing pains	s	284	0	Growing Pains	164
+halloween havoc	s	285	0	Halloween Havoc	3
+hamtaro	s	286	1	Hamtaro	150
+hangin with mr cooper	s	287	0	Hangin' with Mr. Cooper	22
+happily ever after fairy tales for every child	s	288	1	Happily Ever After: Fairy Tales for Every Child	39
+hard copy	s	289	0	Hard Copy	15
+harriet the spy	s	290	1	Harriet the Spy	10
+hart to hart	s	291	0	Hart to Hart	86
+hbo boxing after dark	s	292	0	HBO Boxing After Dark	8
+hbo first look	s	293	0	HBO First Look	13
+hbo world championship boxing	s	294	0	HBO World Championship Boxing	15
+headbangers ball	s	295	0	Headbangers Ball	2
+heels	s	296	0	Heels	5
+hell on wheels	s	297	0	Hell on Wheels	55
+hell s kitchen	s	298	0	Hell's Kitchen	32
+hellcats	s	299	0	Hellcats	22
+here comes honey boo boo	s	300	0	Here Comes Honey Boo Boo	1
+hey arnold	s	301	1	Hey Arnold!	8
+hey dude	s	302	1	Hey Dude	65
+hi hi puffy amiyumi	s	303	1	Hi Hi Puffy AmiYumi	39
+high 5	s	304	0	High 5	5
+highway patrol	s	305	0	Highway Patrol	39
+highway to heaven	s	306	1	Highway to Heaven	9
+hill street blues	s	307	0	Hill Street Blues	17
+histeria	s	308	1	Histeria!	52
+history of the wwe championship	s	309	0	History of the WWE Championship	4
+home improvement	s	310	0	Home Improvement	20
+homeboys in outer space	s	311	0	Homeboys in Outer Space	11
+homewrecker	s	312	0	Homewrecker	8
+hong kong phooey	s	313	1	Hong Kong Phooey	16
+horatio hornblower	s	314	0	Horatio Hornblower	8
+house	s	315	0	House	153
+how i met your mother	s	316	0	How I Met Your Mother	33
+hulk and the agents of s m a s h	s	317	1	Hulk and the Agents of S.M.A.S.H.	52
+human giant	s	318	0	Human Giant	14
+human weapon	s	319	0	Human Weapon	16
+hung	s	320	0	Hung	30
+hunter	s	321	0	Hunter	22
+i am weasel	s	322	1	I Am Weasel	9
+icons	s	323	0	Icons	71
+igpx	s	324	1	IGPX	10
+important things with demetri martin	s	325	0	Important Things with Demetri Martin	17
+in living color	s	326	0	In Living Color	126
+in search of	s	327	0	In Search Of...	144
+indebted	s	328	0	Indebted	10
+inside edition	s	329	0	Inside Edition	16
+insomniac with dave attell	s	330	0	Insomniac with Dave Attell	44
+intimate portrait	s	331	0	Intimate Portrait	3
+into the badlands	s	332	0	Into the Badlands	32
+invader zim	s	333	1	Invader Zim	27
+invasion	s	334	0	Invasion	20
+investigative reports	s	335	0	Investigative Reports	3
+iron man	s	336	1	Iron Man	26
+iwa mid south	s	337	0	IWA Mid-South	34
+iwtv southeast first uncharted territory	s	338	0	IWTV Southeast First Uncharted Territory	13
+jabberjaw	s	339	1	Jabberjaw	16
+jack and bobby	s	340	0	Jack & Bobby	22
+jackass	s	341	0	Jackass	64
+jackie chan adventures	s	342	1	Jackie Chan Adventures	95
+jake 2 0	s	343	0	Jake 2.0	16
+jake and the fatman	s	344	0	Jake and the Fatman	22
+jcw	s	345	0	JCW	3
+jimmy two shoes	s	346	1	Jimmy Two-Shoes	103
+johnny bravo	s	347	1	Johnny Bravo	67
+johnny test	s	348	1	Johnny Test	140
+jon and kate plus 8	s	349	0	Jon & Kate Plus 8	97
+jonny quest	s	350	1	Jonny Quest	26
+judging amy	s	351	0	Judging Amy	137
+junkyard wars	s	352	0	Junkyard Wars	68
+just shoot me	s	353	0	Just Shoot Me!	14
+justice league	s	354	1	Justice League	44
+kablam	s	355	1	KaBlam!	44
+kenan and kel	s	356	1	Kenan & Kel	12
+khloe in wonder land	s	357	0	Khloé in Wonder Land	26
+kick buttowski	s	358	1	Kick Buttowski	52
+kid nation	s	359	0	Kid Nation	13
+kid vs kat	s	360	1	Kid vs. Kat	52
+kim possible	s	361	1	Kim Possible	90
+kitchen nightmares	s	362	0	Kitchen Nightmares	13
+knight rider	s	363	0	Knight Rider	57
+kojak	s	364	0	Kojak	3
+krod mandoon	s	365	0	Krod Mandoon	5
+krypto the superdog	s	366	1	Krypto the Superdog	39
+laff a lympics	s	367	1	Laff-a-Lympics	10
+larry king live	s	368	0	Larry King Live	18
+late night with conan o brien	s	369	0	Late Night with Conan O'Brien	150
+law and order	s	370	0	Law & Order	1
+law and order criminal intent	s	371	0	Law & Order: Criminal Intent	1
+law and order special victims unit	s	372	0	Law & Order: Special Victims Unit	180
+leah remini scientology and the aftermath	s	373	0	Leah Remini: Scientology and the Aftermath	35
+lee cooper bmx indoor grand prix	s	374	0	Lee Cooper BMX Indoor Grand Prix	2
+legend	s	375	0	Legend	12
+legends of the hidden temple	s	376	1	Legends of the Hidden Temple	120
+life goes on	s	377	0	Life Goes On	83
+life unexpected	s	378	0	Life Unexpected	26
+life with louie	s	379	1	Life with Louie	39
+lil bush	s	380	0	Lil Bush	4
+lilo and stitch the series	s	381	1	Lilo & Stitch: The Series	63
+lines	s	382	0	Lines	6
+live pd special	s	383	0	Live PD Special	9
+live pd wanted	s	384	0	Live PD: Wanted	9
+living single	s	385	0	Living Single	93
+lizzie mcguire	s	386	1	Lizzie McGuire	65
+local newscast	s	387	0	Local Newscast	7
+loonatics unleashed	s	388	1	Loonatics Unleashed	26
+looney tunes	s	389	1	Looney Tunes	150
+lost tapes	s	390	0	Lost Tapes	34
+love inc	s	391	0	Love, Inc.	22
+m a s h	s	392	0	M*A*S*H	20
+mad about you	s	393	0	Mad About You	20
+magilla gorilla	s	394	1	Magilla Gorilla	23
+major dad	s	395	0	Major Dad	96
+make room for daddy	s	396	0	Make Room for Daddy	4
+malcolm in the middle	s	397	0	Malcolm in the Middle	157
+man v food	s	398	0	Man v. Food	97
+man vs wild	s	399	0	Man vs. Wild	64
+manhunt	s	400	0	Manhunt	6
+married with children	s	401	0	Married... with Children	20
+masters of the air	s	402	0	Masters of the Air	1
+medabots	s	403	1	Medabots	91
+meet the press	s	404	0	Meet the Press	2
+megaman nt warrior	s	405	1	MegaMan NT Warrior	98
+megas xlr	s	406	1	Megas XLR	26
+men in black the series	s	407	1	Men in Black: The Series	50
+mercy point	s	408	0	Mercy Point	7
+mermaids	s	409	0	Mermaids	3
+miami vice	s	410	0	Miami Vice	62
+mid south wrestling	s	411	0	Mid-South Wrestling	207
+mind of mencia	s	412	0	Mind of Mencia	50
+minute to win it	s	413	0	Minute to Win It	10
+mister ed	s	414	0	Mister Ed	14
+mit 6 0001 intro to computer science and programming in python	s	415	0	MIT 6.0001: Intro to Computer Science and Programming in Python	12
+mlp northern rising	s	416	0	MLP Northern Rising	2
+moesha	s	417	1	Moesha	29
+monarch legacy of monsters	s	418	0	Monarch: Legacy of Monsters	4
+monk	s	419	0	Monk	65
+monster jam	s	420	0	Monster Jam	52
+moonlighting	s	421	0	Moonlighting	6
+most shocking	s	422	0	Most Shocking	52
+motorcity	s	423	1	Motorcity	20
+mr robot	s	424	0	Mr. Robot	3
+mr show with bob and david	s	425	0	Mr. Show with Bob and David	30
+mtv cribs	s	426	0	MTV Cribs	5
+mtv movie awards	s	427	0	MTV Movie Awards	4
+mucha lucha	s	428	1	Mucha Lucha!	52
+murder in small town x	s	429	0	Murder in Small Town X	8
+murder she wrote	s	430	0	Murder, She Wrote	218
+murderbot	s	431	0	Murderbot	1
+murphy brown	s	432	0	Murphy Brown	252
+mxc	s	433	0	MXC	67
+my 600 lb life	s	434	0	My 600-lb Life	6
+my life as a teenage robot	s	435	1	My Life as a Teenage Robot	40
+mysteries and scandals	s	436	0	Mysteries & Scandals	18
+mysteries of the bible	s	437	0	Mysteries of the Bible	40
+mystery science theater 3000	s	438	0	Mystery Science Theater 3000	94
+mythbusters	s	439	0	MythBusters	144
+naked city	s	440	0	Naked City	26
+nanny 911	s	441	0	Nanny 911	17
+naruto shippuden	s	442	1	Naruto Shippuden	150
+nascar on cbs	s	443	0	NASCAR on CBS	6
+nascar racers	s	444	1	NASCAR Racers	26
+nathan for you	s	445	0	Nathan for You	34
+nbc news special	s	446	0	NBC News Special	2
+nbc nightly news	s	447	0	NBC Nightly News	48
+ned s declassified school survival guide	s	448	1	Ned's Declassified School Survival Guide	13
+ned s newt	s	449	1	Ned's Newt	38
+newhart	s	450	0	Newhart	14
+newsradio	s	451	0	NewsRadio	10
+nick arcade	s	452	0	Nick Arcade	83
+nickelodeon guts	s	453	1	Nickelodeon GUTS	128
+night court	s	454	0	Night Court	185
+nightline	s	455	0	Nightline	34
+nikita	s	456	0	Nikita	6
+ninja warrior	s	457	0	Ninja Warrior	6
+northern exposure	s	458	0	Northern Exposure	8
+nos4a2	s	459	0	NOS4A2	20
+nowhere man	s	460	0	Nowhere Man	25
+nwa usa	s	461	0	NWA USA	25
+nwa usa surge	s	462	0	NWA USA Surge	1
+nxt premium live events	s	463	0	NXT Premium Live Events	19
+nypd blue	s	464	0	NYPD Blue	260
+one on one	s	465	1	One on One	103
+one piece	s	466	1	One Piece	14
+oprah winfrey show	s	467	0	Oprah Winfrey Show	4
+outdaughtered	s	468	0	OutDaughtered	2
+outlaw star	s	469	1	Outlaw Star	26
+over the edge	s	470	0	Over the Edge	9
+overhaulin	s	471	0	Overhaulin'	11
+ozark jubilee	s	472	0	Ozark Jubilee	1
+ozzy and drix	s	473	1	Ozzy & Drix	26
+pair of kings	s	474	1	Pair of Kings	21
+party of five	s	475	0	Party of Five	141
+pbs newshour	s	476	0	PBS NewsHour	12
+perfect strangers	s	477	0	Perfect Strangers	14
+perversions of science	s	478	0	Perversions of Science	10
+phil of the future	s	479	1	Phil of the Future	43
+phineas and ferb	s	480	1	Phineas and Ferb	93
+picket fences	s	481	0	Picket Fences	88
+pickle and peanut	s	482	1	Pickle and Peanut	58
+pimp my ride	s	483	0	Pimp My Ride	73
+planet earth	s	484	0	Planet Earth	14
+pokemon chronicles	s	485	1	Pokémon Chronicles	23
+police pov	s	486	0	Police POV	5
+police squad	s	487	0	Police Squad!	6
+political animals	s	488	0	Political Animals	6
+pompliano	s	489	0	Pompliano	22
+popeye the sailor	s	490	1	Popeye the Sailor	28
+popular	s	491	0	Popular	43
+powell peralta	s	492	0	Powell Peralta	2
+power rangers in space	s	493	1	Power Rangers in Space	41
+prehistoric planet	s	494	0	Prehistoric Planet	6
+private sessions	s	495	0	Private Sessions	14
+privileged	s	496	0	Privileged	18
+project runway	s	497	0	Project Runway	2
+punky brewster	s	498	1	Punky Brewster	10
+queen of the south	s	499	0	Queen of the South	62
+quick draw mcgraw	s	500	1	Quick Draw McGraw	45
+randy cunningham 9th grade ninja	s	501	1	Randy Cunningham: 9th Grade Ninja	38
+rave master	s	502	1	Rave Master	51
+reaper	s	503	0	Reaper	62
+reba	s	504	1	Reba	111
+reboot	s	505	1	ReBoot	53
+recess	s	506	1	Recess	127
+remember wenn	s	507	0	Remember WENN	56
+ren and stimpy adult party cartoon	s	508	1	Ren & Stimpy "Adult Party Cartoon"	6
+rescue 911	s	509	0	Rescue 911	239
+ring of honor	s	510	0	Ring of Honor	21
+ringer	s	511	0	Ringer	18
+river monsters	s	512	0	River Monsters	51
+road rovers	s	513	1	Road Rovers	13
+road rules	s	514	0	Road Rules	57
+robot wars extreme warriors	s	515	0	Robot Wars: Extreme Warriors	20
+robotboy	s	516	1	Robotboy	104
+robotech	s	517	1	Robotech	85
+rocket power	s	518	1	Rocket Power	60
+rocko s modern life	s	519	1	Rocko's Modern Life	26
+roh	s	520	0	ROH	8
+roh all star extravaganza	s	521	0	ROH All Star Extravaganza	2
+roh beating the odds	s	522	0	ROH Beating the Odds	2
+roh death before dishonor	s	523	0	ROH Death Before Dishonor	5
+roh final battle	s	524	0	ROH Final Battle	8
+roh on honorclub	s	525	0	ROH on HonorClub	10
+roh supercard of honor	s	526	0	ROH Supercard Of Honor	3
+roh survival of the fittest	s	527	0	ROH Survival of the Fittest	2
+roh unified	s	528	0	ROH Unified	2
+roseanne	s	529	0	Roseanne	109
+rugrats	s	530	1	Rugrats	165
+rurouni kenshin	s	531	1	Rurouni Kenshin	47
+rushmore	s	532	0	Rushmore	30
+russell simmons presents def poetry	s	533	0	Russell Simmons Presents Def Poetry	44
+sailor moon	s	534	1	Sailor Moon	40
+sailor moon r	s	535	1	Sailor Moon R	42
+saints and sinners	s	536	0	Saints & Sinners	53
+salute your shorts	s	537	1	Salute Your Shorts	39
+samantha who	s	538	0	Samantha Who?	35
+samurai jack	s	539	1	Samurai Jack	64
+sanford and son	s	540	0	Sanford and Son	20
+saturday night live	s	541	0	Saturday Night Live	24
+saturday night s main event	s	542	0	Saturday Night's Main Event	5
+saved by the bell	s	543	0	Saved by the Bell	20
+scare tactics	s	544	0	Scare Tactics	109
+scooby doo where are you	s	545	1	Scooby-Doo, Where Are You!	25
+scrubs	s	546	0	Scrubs	26
+seven days	s	547	0	Seven Days	66
+shaggy and scooby doo get a clue	s	548	1	Shaggy & Scooby-Doo Get a Clue!	26
+shark week	s	549	0	Shark Week	18
+shasta mcnasty	s	550	0	Shasta McNasty	22
+sheep in the big city	s	551	1	Sheep in the Big City	27
+shinzo	s	552	1	Shinzo	32
+shorties watchin shorties	s	553	0	Shorties Watchin' Shorties	13
+showtime championship boxing	s	554	0	Showtime Championship Boxing	2
+sifl and olly	s	555	0	Sifl and Olly	23
+silo	s	556	0	Silo	6
+silver surfer	s	557	1	Silver Surfer	13
+sister sister	s	558	0	Sister, Sister	139
+six feet under	s	559	0	Six Feet Under	63
+sliders	s	560	0	Sliders	87
+slow horses	s	561	0	Slow Horses	6
+smallville	s	562	0	Smallville	6
+smart guy	s	563	1	Smart Guy	51
+so weird	s	564	1	So Weird	65
+sochi 2014 snowboarding	s	565	0	Sochi 2014 Snowboarding	26
+south park	s	566	0	South Park	4
+space ghost and dino boy	s	567	1	Space Ghost and Dino Boy	28
+space ghost coast to coast	s	568	1	Space Ghost Coast to Coast	107
+space patrol	s	569	0	Space Patrol	40
+special unit 2	s	570	0	Special Unit 2	19
+speed buggy	s	571	1	Speed Buggy	16
+spicy city	s	572	1	Spicy City	6
+spider man	s	573	1	Spider-Man	150
+spider man unlimited	s	574	1	Spider-Man Unlimited	13
+spider woman	s	575	1	Spider-Woman	16
+spongebob squarepants	s	576	1	SpongeBob SquarePants	456
+st elsewhere	s	577	0	St. Elsewhere	10
+star trek enterprise	s	578	0	Star Trek: Enterprise	97
+star trek the next generation	s	579	0	Star Trek: The Next Generation	74
+star trek voyager	s	580	0	Star Trek: Voyager	149
+star vs the forces of evil	s	581	1	Star vs. the Forces of Evil	118
+stargate atlantis	s	582	0	Stargate Atlantis	99
+stargate universe	s	583	0	Stargate Universe	40
+starrcade	s	584	0	Starrcade	3
+starsky and hutch	s	585	0	Starsky & Hutch	25
+static shock	s	586	1	Static Shock	52
+step by step	s	587	0	Step by Step	10
+steve austin s broken skull challenge	s	588	0	Steve Austin's Broken Skull Challenge	20
+steven seagal lawman	s	589	0	Steven Seagal: Lawman	20
+still standing	s	590	0	Still Standing	14
+stockton street	s	591	0	Stockton Street	6
+street hawk	s	592	0	Street Hawk	13
+street outlaws	s	593	0	Street Outlaws	21
+stripperella	s	594	1	Stripperella	13
+strong medicine	s	595	0	Strong Medicine	132
+suits	s	596	0	Suits	12
+super bowl xl	s	597	0	Super Bowl XL	2
+super bowl xxii	s	598	0	Super Bowl XXII	4
+super bowl xxiv	s	599	0	Super Bowl XXIV	4
+supercross kings	s	600	0	Supercross Kings	3
+superman fleischer	s	601	1	Superman (Fleischer)	15
+superman the animated series	s	602	1	Superman: The Animated Series	13
+supernanny	s	603	0	Supernanny	133
+supernatural	s	604	0	Supernatural	325
+surfing with gerry lopez	s	605	0	Surfing with Gerry Lopez	2
+surviving disaster	s	606	0	Surviving Disaster	10
+survivorman	s	607	0	Survivorman	16
+swamp thing	s	608	1	Swamp Thing	72
+t u f f puppy	s	609	1	T.U.F.F. Puppy	60
+tales from the crypt	s	610	0	Tales from the Crypt	13
+tales from the territories	s	611	0	Tales From The Territories	3
+taxi	s	612	0	Taxi	20
+taz mania	s	613	1	Taz-Mania	65
+teen wolf	s	614	0	Teen Wolf	24
+that 70s show	s	615	0	That '70s Show	27
+that 80s show	s	616	0	That '80s Show	13
+that s my bush	s	617	0	That's My Bush!	8
+that s so raven	s	618	1	That's So Raven	20
+the a team	s	619	0	The A-Team	59
+the addams family	s	620	0	The Addams Family	20
+the adventures of ellery queen	s	621	0	The Adventures of Ellery Queen	5
+the adventures of jimmy neutron	s	622	1	The Adventures of Jimmy Neutron	135
+the adventures of ozzie and harriet	s	623	0	The Adventures of Ozzie and Harriet	100
+the adventures of pete and pete	s	624	1	The Adventures of Pete & Pete	39
+the amanda show	s	625	1	The Amanda Show	40
+the andy milonakis show	s	626	0	The Andy Milonakis Show	30
+the angry beavers	s	627	1	The Angry Beavers	122
+the apprentice	s	628	0	The Apprentice	50
+the ashlee simpson show	s	629	0	The Ashlee Simpson Show	18
+the banana splits adventure hour	s	630	1	The Banana Splits Adventure Hour	36
+the batman	s	631	1	The Batman	65
+the bernie mac show	s	632	0	The Bernie Mac Show	104
+the best of wwe smackdown 10th anniversary 19992009	s	633	0	The Best of WWE SmackDown 10th Anniversary 1999–2009	3
+the beverly hillbillies	s	634	0	The Beverly Hillbillies	20
+the big o	s	635	1	The Big O	26
+the bob newhart show	s	636	0	The Bob Newhart Show	14
+the bones brigade video show	s	637	0	The Bones Brigade Video Show	2
+the burning zone	s	638	0	The Burning Zone	19
+the carrie diaries	s	639	0	The Carrie Diaries	26
+the challenge	s	640	0	The Challenge	80
+the chris rock show	s	641	0	The Chris Rock Show	38
+the corner	s	642	0	The Corner	6
+the cosby show	s	643	0	The Cosby Show	26
+the crocodile hunter	s	644	0	The Crocodile Hunter	168
+the dead zone	s	645	0	The Dead Zone	1
+the delta burke show	s	646	0	The Delta Burke Show	17
+the dukes of hazzard	s	647	0	The Dukes of Hazzard	13
+the emperor s new school	s	648	1	The Emperor's New School	52
+the fairly oddparents	s	649	1	The Fairly OddParents	153
+the famous jett jackson	s	650	1	The Famous Jett Jackson	63
+the first 48	s	651	0	The First 48	10
+the flash	s	652	1	The Flash	21
+the golden girls	s	653	0	The Golden Girls	28
+the golden palace	s	654	0	The Golden Palace	23
+the grim adventures of billy and mandy	s	655	1	The Grim Adventures of Billy & Mandy	77
+the herculoids	s	656	1	The Herculoids	29
+the high life	s	657	1	The High Life	6
+the hitchhiker	s	658	0	The Hitchhiker	4
+the hollywood collection	s	659	0	The Hollywood Collection	28
+the hollywood palace	s	660	0	The Hollywood Palace	13
+the honeymooners	s	661	0	The Honeymooners	20
+the huntley brinkley report	s	662	0	The Huntley-Brinkley Report	12
+the incredible hulk	s	663	1	The Incredible Hulk	26
+the jeffersons	s	664	0	The Jeffersons	247
+the jetsons	s	665	1	The Jetsons	24
+the joe schmo show	s	666	0	The Joe Schmo Show	26
+the kids in the hall	s	667	0	The Kids in the Hall	41
+the king of queens	s	668	0	The King of Queens	20
+the larry sanders show	s	669	0	The Larry Sanders Show	90
+the lawrence welk show	s	670	0	The Lawrence Welk Show	3
+the life and times of juniper lee	s	671	1	The Life and Times of Juniper Lee	36
+the lone ranger	s	672	0	The Lone Ranger	17
+the lucy desi comedy hour	s	673	0	The Lucy-Desi Comedy Hour	6
+the macneil lehrer report	s	674	0	The MacNeil/Lehrer Report	14
+the magic school bus	s	675	1	The Magic School Bus	51
+the man show	s	676	0	The Man Show	9
+the many loves of dobie gillis	s	677	0	The Many Loves of Dobie Gillis	14
+the marvel super heroes	s	678	1	The Marvel Super Heroes	65
+the mary tyler moore show	s	679	0	The Mary Tyler Moore Show	14
+the maxx	s	680	1	The Maxx	14
+the mentalist	s	681	0	The Mentalist	160
+the mole	s	682	0	The Mole	22
+the morning show	s	683	0	The Morning Show	40
+the most extreme	s	684	0	The Most Extreme	38
+the munsters	s	685	0	The Munsters	20
+the new batman adventures	s	686	1	The New Batman Adventures	23
+the new tom green show	s	687	0	The New Tom Green Show	32
+the new woody woodpecker show	s	688	1	The New Woody Woodpecker Show	54
+the o c	s	689	0	The O.C.	92
+the office us	s	690	0	The Office (US)	186
+the offseason	s	691	0	The Offseason	5
+the oprah winfrey show	s	692	0	The Oprah Winfrey Show	75
+the osbournes	s	693	0	The Osbournes	53
+the pat boone chevy showroom	s	694	0	The Pat Boone Chevy Showroom	2
+the patty duke show	s	695	0	The Patty Duke Show	14
+the pink panther	s	696	1	The Pink Panther	3
+the powerpuff girls	s	697	1	The Powerpuff Girls	86
+the prisoner 2009	s	698	0	The Prisoner (2009)	6
+the proud family	s	699	1	The Proud Family	52
+the real adventures of jonny quest	s	700	1	The Real Adventures of Jonny Quest	52
+the real world	s	701	0	The Real World	181
+the ren and stimpy show	s	702	1	The Ren & Stimpy Show	89
+the ren and stimpy show s3	s	703	1	The Ren & Stimpy Show S3	16
+the ren and stimpy show s5	s	704	1	The Ren & Stimpy Show S5	21
+the rockford files	s	705	0	The Rockford Files	54
+the rookies	s	706	0	The Rookies	23
+the scooby doo show	s	707	1	The Scooby-Doo Show	31
+the screen savers	s	708	0	The Screen Savers	150
+the search for animal chin	s	709	0	The Search for Animal Chin	2
+the secret circle	s	710	0	The Secret Circle	33
+the secret diary of desmond pfeiffer	s	711	0	The Secret Diary of Desmond Pfeiffer	4
+the secret saturdays	s	712	1	The Secret Saturdays	37
+the secret squirrel show	s	713	1	The Secret Squirrel Show	26
+the secret world of alex mack	s	714	1	The Secret World of Alex Mack	78
+the seedling 1999 surf film	s	715	0	The Seedling (1999 Surf Film)	2
+the simple life	s	716	0	The Simple Life	52
+the smurfs	s	717	1	The Smurfs	150
+the snoopy show	s	718	1	The Snoopy Show	12
+the sopranos	s	719	0	The Sopranos	90
+the spectacular spider man	s	720	1	The Spectacular Spider-Man	26
+the suite life of zack and cody	s	721	1	The Suite Life of Zack & Cody	64
+the swan	s	722	0	The Swan	8
+the sylvester and tweety mysteries	s	723	1	The Sylvester & Tweety Mysteries	52
+the tick	s	724	1	The Tick	36
+the tom and jerry show	s	725	1	The Tom and Jerry Show	17
+the tom green show	s	726	0	The Tom Green Show	30
+the twilight zone	s	727	0	The Twilight Zone	43
+the wayans bros	s	728	0	The Wayans Bros.	18
+the wild thornberrys	s	729	1	The Wild Thornberrys	91
+the wonder years	s	730	0	The Wonder Years	20
+the zeta project	s	731	1	The Zeta Project	26
+this week with david brinkley	s	732	0	This Week with David Brinkley	4
+three s company	s	733	0	Three's Company	20
+thunder in paradise	s	734	0	Thunder in Paradise	16
+tiki bar tv	s	735	0	Tiki Bar TV	1
+time squad	s	736	1	Time Squad	26
+tiny toon adventures	s	737	1	Tiny Toon Adventures	46
+tna impact	s	738	0	TNA iMPACT!	157
+tna impact 2026	s	739	0	TNA iMPACT! (2026)	51
+tna pay per views	s	740	0	TNA Pay-Per-Views	10
+tna wrestling specials	s	741	0	TNA Wrestling Specials	3
+to catch a predator	s	742	0	To Catch a Predator	34
+today	s	743	0	Today	8
+todd mcfarlane s spawn	s	744	1	Todd McFarlane's Spawn	18
+tom and jerry kids	s	745	1	Tom & Jerry Kids	13
+tom and jerry tales	s	746	1	Tom and Jerry Tales	26
+tom corbett space cadet	s	747	0	Tom Corbett, Space Cadet	7
+toonsylvania	s	748	1	Toonsylvania	13
+top cat	s	749	1	Top Cat	30
+tosh 0	s	750	0	Tosh.0	17
+total bellas	s	751	0	Total Bellas	24
+total divas	s	752	0	Total Divas	121
+total request live	s	753	0	Total Request Live	36
+trading spaces	s	754	0	Trading Spaces	19
+transworld	s	755	0	Transworld	92
+transworld skateboarding	s	756	0	Transworld Skateboarding	3
+tron	s	757	1	Tron	10
+tucker carlson	s	758	0	Tucker Carlson	10
+two of a kind	s	759	0	Two of a Kind	23
+tyler perry s if loving you is wrong	s	760	0	Tyler Perry's If Loving You Is Wrong	100
+tyler perry s the haves and the have nots	s	761	0	Tyler Perry's The Haves and the Have Nots	16
+ultimate spider man	s	762	1	Ultimate Spider-Man	104
+undateable	s	763	0	Undateable	10
+undergrads	s	764	1	Undergrads	13
+undressed	s	765	0	Undressed	30
+unfabulous	s	766	1	Unfabulous	39
+unhappily ever after	s	767	1	Unhappily Ever After	100
+unlock your bmx	s	768	0	Unlock Your BMX	2
+unscrewed with martin sargent	s	769	0	Unscrewed with Martin Sargent	22
+unsolved mysteries	s	770	0	Unsolved Mysteries	14
+upright citizens brigade	s	771	0	Upright Citizens Brigade	30
+uswa memphis wrestling	s	772	0	USWA Memphis Wrestling	45
+uswa memphis wrestling challenge	s	773	0	USWA Memphis Wrestling Challenge	29
+uswa memphis wrestling championship sports	s	774	0	USWA Memphis Wrestling Championship Sports	23
+vega	s	775	0	Vega$	22
+vh1 legends	s	776	0	VH1 Legends	2
+victorious	s	777	1	Victorious	56
+viva la bam	s	778	0	Viva La Bam	40
+viva variety	s	779	0	Viva Variety	36
+voltron	s	780	1	Voltron	72
+vr 5	s	781	0	VR.5	13
+vr troopers	s	782	1	VR Troopers	88
+wacky races	s	783	1	Wacky Races	34
+warehouse 13	s	784	0	Warehouse 13	62
+warren miller	s	785	0	Warren Miller	4
+watch over me	s	786	0	Watch Over Me	63
+waynehead	s	787	1	Waynehead	13
+wcw bash at the beach	s	788	0	WCW Bash at the Beach	2
+wcw fall brawl	s	789	0	WCW Fall Brawl	3
+wcw monday nitro	s	790	0	WCW Monday Nitro	122
+wcw uncensored	s	791	0	WCW Uncensored	2
+wcw world war 3	s	792	0	WCW World War 3	2
+weakest link	s	793	0	Weakest Link	54
+web soup	s	794	0	Web Soup	39
+weeds	s	795	0	Weeds	101
+welcome back kotter	s	796	0	Welcome Back, Kotter	14
+welcome to the scene	s	797	0	Welcome to the Scene	9
+what i like about you	s	798	1	What I Like About You	86
+what s new scooby doo	s	799	1	What's New, Scooby-Doo?	42
+whatever happened to robot jones	s	800	1	Whatever Happened to... Robot Jones?	13
+whose line is it anyway	s	801	0	Whose Line Is It Anyway?	51
+wicked wicked games	s	802	0	Wicked Wicked Games	63
+wild discovery	s	803	0	Wild Discovery	167
+wildboyz	s	804	0	Wildboyz	87
+will and grace	s	805	0	Will & Grace	26
+win ben stein s money	s	806	0	Win Ben Stein's Money	2
+without a trace	s	807	0	Without a Trace	119
+wolverine and the x men	s	808	1	Wolverine and the X-Men	26
+wonder showzen	s	809	0	Wonder Showzen	16
+wonderfalls	s	810	0	Wonderfalls	13
+workaholics	s	811	0	Workaholics	94
+world mountain bike championships	s	812	0	World Mountain Bike Championships	2
+world s most amazing videos	s	813	0	World's Most Amazing Videos	54
+world s wildest police videos	s	814	0	World's Wildest Police Videos	72
+world s wildest police videos special	s	815	0	World's Wildest Police Videos Special	31
+wrestling revolver	s	816	0	Wrestling REVOLVER	43
+wrestling tv	s	817	0	Wrestling TV	39
+wwa championship wrestling	s	818	0	WWA Championship Wrestling	2
+wwe 205 live	s	819	0	WWE 205 Live	270
+wwe cruiserweight classic	s	820	0	WWE Cruiserweight Classic	10
+wwe evolve	s	821	0	WWE EVOLVE	41
+wwe friday night smackdown	s	822	0	WWE Friday Night SmackDown	34
+wwe mae young classic	s	823	0	WWE Mae Young Classic	18
+wwe main event	s	824	0	WWE Main Event	118
+wwe mixed match challenge	s	825	0	WWE Mixed Match Challenge	26
+wwe monday night raw	s	826	0	WWE Monday Night RAW	618
+wwe pay per views	s	827	0	WWE Pay-Per-Views	97
+wwe ruthless aggression	s	828	0	WWE Ruthless Aggression	10
+wwe smackdown	s	829	0	WWE SmackDown!	236
+wwe superstars	s	830	0	WWE Superstars	84
+wwe tough enough	s	831	0	WWE Tough Enough	14
+wwf monday night raw	s	832	0	WWF Monday Night RAW	259
+wwf smackdown	s	833	0	WWF SmackDown!	254
+wwf sunday night heat	s	834	0	WWF Sunday Night Heat	50
+wwf superstars	s	835	0	WWF Superstars	7
+wwf tough enough	s	836	0	WWF Tough Enough	12
+x games	s	837	0	X Games	8
+x men	s	838	1	X-Men	125
+x play	s	839	0	X-Play	150
+xena warrior princess	s	840	0	Xena: Warrior Princess	24
+xiaolin showdown	s	841	1	Xiaolin Showdown	52
+xpw	s	842	0	XPW	25
+xpw tv	s	843	0	XPW TV	97
+xpw tv monday nightmare	s	844	0	XPW TV (Monday Nightmare)	6
+yes dear	s	845	0	Yes, Dear	14
+yin yang yo	s	846	1	Yin Yang Yo!	65
+young justice	s	847	1	Young Justice	98
+zoids	s	848	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012
 the boxtrolls	m	2	1	The Boxtrolls	2014
@@ -15054,21 +15059,22 @@ wrestlemania xix	m	1463	0	WrestleMania XIX	2003
 the rise and fall of ecw	m	1464	0	The Rise & Fall of ECW	2004
 forever hardcore the documentary	m	1465	0	Forever Hardcore: The Documentary	2005
 the authentic untold story of ecw	m	1466	0	The Authentic Untold Story of ECW	0
-action	g	0	0	Action	639
+superman	m	1467	0	Superman	2025
+action	g	0	0	Action	640
 adventure	g	1	0	Adventure	360
 animation	g	2	1	Animation	290
 comedy	g	3	0	Comedy	1011
 crime	g	4	0	Crime	281
 documentary	g	5	0	Documentary	82
-drama	g	6	0	Drama	707
+drama	g	6	0	Drama	709
 family	g	7	1	Family	287
 fantasy	g	8	0	Fantasy	294
 horror	g	9	0	Horror	224
 music	g	10	0	Music	124
-mystery	g	11	0	Mystery	112
-reality	g	12	0	Reality	85
+mystery	g	11	0	Mystery	113
+reality	g	12	0	Reality	88
 romance	g	13	0	Romance	283
-sci fi	g	14	0	Sci-Fi	323
+sci fi	g	14	0	Sci-Fi	325
 sports	g	15	0	Sports	119
 talk and variety	g	16	0	Talk & Variety	39
 thriller	g	17	0	Thriller	326
@@ -15082,8 +15088,8 @@ wrestling	g	24	0	Wrestling	69
 combat sports	g	25	0	Combat Sports	83
 nature	g	26	0	Nature	15
 travel	g	27	0	Travel	1
-lifestyle	g	28	0	Lifestyle	6
-history	g	29	0	History	42
+lifestyle	g	28	0	Lifestyle	7
+history	g	29	0	History	43
 science	g	30	0	Science	2
 holiday	g	31	0	Holiday	36
 anime	g	32	0	Anime	24
