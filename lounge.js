@@ -1,6 +1,6 @@
 /* Cable+: Cable+ Lounge (2026-12-19, Chase). A live chat + emoji reactions bar for what's on, one room per Cable channel.
-   Specials are highlighted: while one airs (Euphoria on HBO Sundays 9 PM ET, SmackDown on MyNetworkTV / UPN, Members-Only Movie
-   Night ch 398, Chase's Channel specials, countdown events, premieres...) a "Cable+ Lounge · LIVE SPECIAL" chip shows on the
+   Specials are highlighted: while one airs (Euphoria on HBO Sundays 9 PM ET, SmackDown on MyNetworkTV / UPN,
+   Chase's Channel specials, countdown events, premieres...) a "Cable+ Lounge · LIVE SPECIAL" chip shows on the
    player for a few seconds after tuning in. The Lounge opens on ANY channel from the remote menu (Lounge) or the Cable+
    screen, and it follows you when you change channels.
    Only Cable+ members can post (chat, quick phrases, reactions). Everyone else can read along, with a join prompt that goes
@@ -22,7 +22,7 @@
   var QUICK = ["\ud83d\ude02 LOL", "\ud83d\udd25 Let's go!", "\ud83d\ude2e No way", "\ud83d\udc4f Nice", "\ud83d\ude31 OMG", "\ud83c\udf7f Good one"];
   var RX = /\b(premiere|special|euphoria|smackdown|finale|members-first|live event|movie night)\b/i;
   var sid = "l" + Math.random().toString(36).slice(2, 10), L = null, cli = null, libP = null, panel = null, ov = null, chip = null;
-  var sendLog = [], reactLog = [], rxLog = {}, muted = {}, MN = [], hiddenAt = 0;
+  var sendLog = [], reactLog = [], rxLog = {}, muted = {}, hiddenAt = 0;
 
   function C() { return W.CABLE; }
   function lib() {
@@ -41,15 +41,10 @@
   function badgeIc(id) { var B = W.CABLE_BADGES; return B && B.BY && B.BY[id] ? B.BY[id][1] + " " : ""; }
 
   /* ---------- what counts as a special ---------- */
-  function loadMN() {
-    fetch("perks.json?" + Math.floor(Date.now() / 6e4), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
-      MN = ((j && j.movienight) || []).map(function (e) { var s = typeof e.start === "number" ? e.start : Date.parse(e.start) / 1e3; return { s: s, d: +e.dur || 7200, t: String(e.title || "Movie Night") }; });
-    }).catch(function () {});
-  }
+
   // {key, title} when a special is airing on channel ch at unix time T, else null
   function special(ch, T) {
     if (!ch) return null; var c = C(), i;
-    if (ch.id === "movienight") { for (i = 0; i < MN.length; i++) if (T >= MN[i].s - 3600 && T < MN[i].s + MN[i].d) return { key: "movienight:" + MN[i].s, title: MN[i].t }; return null; }
     var o = null; try { o = c && c.Q ? c.Q(ch, T) : null; } catch (e) {}
     if (o && !o.slate && (o.countdown_from || o.cd_label || o.spbug || o.early || o.mfp || o.mf || RX.test(String(o.title || "") + " " + String(o.ep || ""))))
       return { key: ch.id + ":" + o.start, title: String(o.title || "").split(" | ")[0] };
@@ -262,7 +257,6 @@
   (D.head || D.documentElement).appendChild(css);
 
   CX.remote("lounge", "Lounge", "\ud83d\udcac", open);
-  loadMN(); setInterval(loadMN, 15 * 6e4);
 
   W.CABLE_LOUNGE = { open: open, leave: leave, special: special, state: function () { return L; }, say: say, react: react, _sid: function () { return sid; } };
 })(window, document);
