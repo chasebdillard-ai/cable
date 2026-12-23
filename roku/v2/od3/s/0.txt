@@ -1099,9 +1099,6 @@ night court harry and the madam	50106
 night court inside harry stone	50107
 night court the blizzard	50108
 night court take my wife please	50109
-night court billies valentine	50116
-night court married alive	50117
-night court mac and quon le together again	50118
 night court world war iii	50119
 night court walk dont wheel	50120
 night court hello goodbye	50121
@@ -3998,3 +3995,6 @@ stardom in osaka night show 28 03 21	53014
 stardom in ueda creation center 21 05 22	53015
 stardom nagoya two days day 1 02 10 21	53016
 stardom nagoya two days day 2 28 02 21	53017
+stardom new century 2021 in sendai 21 03 21	53018
+stardom new century 2021 in yamagata 20 03 21	53019
+stardom new summer day 2 12 07 20	53020

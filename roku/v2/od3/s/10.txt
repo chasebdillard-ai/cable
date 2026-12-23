@@ -1,46 +1,3 @@
-the rocketeer 1991	89444
-short circuit 1986	89445
-short circuit 2 1988	89446
-tron 1982	89447
-unaired pilot alf	89448
-a l f alf	89449
-strangers in the night alf	89450
-looking for lucky alf	89451
-pennsylvania 6 5000 alf	89452
-keepin the faith alf	89453
-for your eyes only alf	89454
-help me rhonda alf	89455
-dont it make my brown eyes blue alf	89456
-jump alf	89457
-baby you can drive my car alf	89458
-on the road again alf	89459
-oh tannerbaum alf	89460
-mother and child reunion alf	89461
-a little bit of soap alf	89462
-ive got a new attitude alf	89463
-s01e17 try to remember alf	89464
-border song alf	89465
-wild thing alf	89466
-going out of my head over you alf	89467
-lookin through the windows alf	89468
-it isnt easy bein green alf	89469
-the gambler alf	89470
-weird science alf	89471
-la cucaracha alf	89472
-come fly with me alf	89473
-working my way back to you alf	89474
-somewhere over the rerun alf	89475
-take a look me now alf	89476
-somethings wrong with me alf	89477
-prime time alf	89478
-some enchanted evening alf	89479
-oh pretty woman alf	89480
-wedding bell blues alf	89481
-night train alf	89482
-isnt it romantic alf	89483
-hail to the chief alf	89484
-s02e13 alfs special christmas alf	89485
-the boy next door alf	89486
 can i get a witness alf	89487
 were so sorry uncle albert alf	89488
 someone to watch over me 1 alf	89489
@@ -3998,3 +3955,46 @@ aew dynamite october 2 2019 aew dynamite	93625
 aew dynamite october 9 2019 aew dynamite	93626
 aew dynamite october 16 2019 aew dynamite	93627
 aew dynamite october 23 2019 aew dynamite	93628
+aew dynamite october 30 2019 aew dynamite	93629
+aew dynamite february 26 2020 aew dynamite	93630
+aew dynamite may 6 2020 aew dynamite	93631
+aew dynamite january 12 2021 aew dynamite	93632
+aew dynamite march 10 2021 aew dynamite	93633
+aew dynamite march 17 2021 aew dynamite	93634
+aew dynamite march 24 2021 aew dynamite	93635
+aew dynamite march 31 2021 aew dynamite	93636
+aew dynamite april 7 2021 aew dynamite	93637
+aew dynamite april 14 2021 aew dynamite	93638
+aew dynamite april 21 2021 aew dynamite	93639
+aew dynamite april 28 2021 aew dynamite	93640
+aew dynamite may 12 2021 aew dynamite	93641
+aew dynamite may 19 2021 aew dynamite	93642
+aew dynamite june 18 2021 aew dynamite	93643
+aew dynamite june 30 2021 aew dynamite	93644
+aew dynamite august 11 2021 aew dynamite	93645
+aew dynamite august 18 2021 aew dynamite	93646
+aew dynamite august 25 2021 aew dynamite	93647
+aew dynamite september 1 2021 aew dynamite	93648
+aew dynamite september 8 2021 aew dynamite	93649
+aew dynamite september 15 2021 aew dynamite	93650
+aew dynamite september 22 2021 aew dynamite	93651
+aew dynamite september 29 2021 aew dynamite	93652
+aew dynamite october 6 2021 aew dynamite	93653
+aew dynamite october 16 2021 aew dynamite	93654
+aew dynamite october 23 2021 aew dynamite	93655
+aew dynamite october 27 2021 aew dynamite	93656
+aew dynamite november 3 2021 aew dynamite	93657
+aew dynamite november 10 2021 aew dynamite	93658
+aew dynamite november 17 2021 aew dynamite	93659
+aew dynamite november 24 2021 aew dynamite	93660
+aew dynamite december 1 2021 aew dynamite	93661
+aew dynamite december 8 2021 aew dynamite	93662
+aew dynamite december 15 2021 aew dynamite	93663
+aew dynamite december 22 2021 aew dynamite	93664
+aew dynamite december 29 2021 aew dynamite	93665
+aew dynamite january 5 2022 aew dynamite	93666
+aew dynamite january 19 2022 aew dynamite	93667
+aew dynamite january 26 2022 aew dynamite	93668
+aew dynamite february 2 2022 aew dynamite	93669
+aew dynamite february 9 2022 aew dynamite	93670
+aew dynamite february 16 2022 aew dynamite	93671

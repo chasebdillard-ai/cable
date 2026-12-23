@@ -1,6 +1,3 @@
-stardom new century 2021 in sendai 21 03 21	53018
-stardom new century 2021 in yamagata 20 03 21	53019
-stardom new summer day 2 12 07 20	53020
 stardom new year stars 2021 day 11 23 02 21	53021
 stardom new year stars 2021 day 6 evening show 24 01 21	53022
 stardom new year stars 2022 day 2 in tajimi gifu 15 01 22	53023
@@ -3118,26 +3115,6 @@ the one with princess consuela s10 14 friends	56291
 the one where estelle dies s10 15 friends	56292
 the one with rachels going away party s10 16 friends	56293
 the last one s10 17 friends	56294
-rites of spring the golden girls	56392
-foreign exchange the golden girls	56393
-were outta here part 1 the golden girls	56394
-were outta here part 2 the golden girls	56395
-sick and tired part 1 the golden girls	56396
-sick and tired part 2 the golden girls	56397
-the accurate conception the golden girls	56398
-rose fights back the golden girls	56399
-love under the big top the golden girls	56400
-dancing in the dark the golden girls	56401
-not another monday the golden girls	56402
-that old feeling the golden girls	56403
-comedy of errors the golden girls	56404
-all that jazz the golden girls	56405
-ebb tide the golden girls	56406
-have yourself a very little christmas the golden girls	56407
-mary has a little lamb the golden girls	56408
-great expectations the golden girls	56409
-triple play the golden girls	56410
-clinton avenue memoirs the golden girls	56411
 phils hell day aka bams skate park viva la bam	56474
 dont feed phil viva la bam	56475
 the family reunion s1 3 viva la bam	56476
@@ -3998,3 +3975,26 @@ nathan for you s3 e6	57330
 nathan for you s3 e7	57331
 nathan for you s3 e8	57332
 nathan for you s4 e1	57333
+nathan for you s4 e1	57334
+nathan for you s4 e2	57335
+nathan for you s4 e3	57336
+nathan for you s4 e4	57337
+nathan for you s4 e5	57338
+nathan for you s4 e6	57339
+nathan for you s4 e7	57340
+nathan for you s4 e8	57341
+important things with demetri martin s1 e1 timing	57342
+important things with demetri martin s1 e2 power	57343
+important things with demetri martin s1 e3 brains	57344
+important things with demetri martin s1 e4 chairs	57345
+important things with demetri martin s1 e5 safety	57346
+important things with demetri martin s1 e6 coolness	57347
+important things with demetri martin s1 e7 games	57348
+important things with demetri martin s2 e1 atention	57349
+important things with demetri martin s2 e2 ability	57350
+important things with demetri martin s2 e3 strategy	57351
+important things with demetri martin s2 e4 money	57352
+important things with demetri martin s2 e5 two 2	57353
+important things with demetri martin s2 e6 two pt 2	57354
+important things with demetri martin s2 e7 lines	57355
+important things with demetri martin s2 e8 nature	57356
