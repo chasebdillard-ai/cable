@@ -1,0 +1,50 @@
+name: AMC TNA iMPACT! weekly scheduler
+
+# Pulls the previous week's TNA iMPACT! episode from Internet Archive into
+# On Demand (catalog.json) and schedules it on AMC Network (ch. 41) for the
+# upcoming Thursday at 8:00 PM ET (live.json), then rebuilds data/.
+on:
+  schedule:
+    - cron: "0 10 * * 0,3" # Sundays & Wednesdays 10:00 UTC (5/6 AM ET)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tna-amc
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull latest TNA iMPACT! episode and schedule Thursday 8 PM ET on AMC
+        run: |
+          python3 scripts/update_tna_amc.py
+          python3 scripts/sync_lineup.py
+
+      - name: Commit and push if updated
+        run: |
+          git add catalog.json live.json data search index.html cable.m3u
+          if git diff --cached --quiet; then
+            echo "No new TNA iMPACT! episode to add"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "AMC Network: add latest TNA iMPACT! episode and schedule Thursday 8 PM ET"
+          git checkout -- .
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
