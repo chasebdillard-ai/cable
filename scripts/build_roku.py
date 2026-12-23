@@ -573,7 +573,7 @@ class Gen(V3, V4):
                 left_out.append((c["n"], cid, "radio")); continue
             lock = 1 if (c.get("perks") or c.get("adult")) else 0  # adult: old Roku builds (no 18+ gate) see it as members-only
             hls = [u for u in (c.get("hls") or [])]
-            ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": "tl" if c.get("bugpos") == "tl" else "br", "bs": c.get("bugsz") or 0}
+            ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": c.get("bugpos") if c.get("bugpos") in ("tl", "bl", "tr", "br") else "br", "bs": c.get("bugsz") or 0}
             if c.get("adult"):
                 ent["adult"] = 1  # 18+ birth-year gate on Roku (Features.brs parentalOk)
             ent.update(self.v3_guide(c))

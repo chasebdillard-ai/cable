@@ -390,7 +390,7 @@ sub slateDraw()
     pl.horizAlign = "center"
 end sub
 
-' corner bug (web #bug): white logo, 42% opacity, top-left or bottom-right
+' corner bug (web #bug): white logo, 42% opacity, top-left, bottom-left, top-right, or bottom-right
 sub bugDraw()
     if m.cgOn = true then return
     if m.nwOn = true then return
@@ -402,14 +402,20 @@ sub bugDraw()
     if c.bp = "tl"
         x = 77
         y = 54
+    else if c.bp = "bl"
+        x = 77
+    else if c.bp = "tr"
+        y = 54
     end if
     w = 157
     h = 81
     if c.bs <> invalid and c.bs > 0
         w = Int(157 * c.bs)
         h = Int(81 * c.bs)
-        if c.bp <> "tl"
+        if c.bp <> "tl" and c.bp <> "bl"
             x = 1686 + 157 - w
+        end if
+        if c.bp <> "tl" and c.bp <> "tr"
             y = y + 81 - h
         end if
     end if

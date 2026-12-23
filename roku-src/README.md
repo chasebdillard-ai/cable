@@ -1,4 +1,6 @@
-# Cable for Roku 4.0.3 (source)
+# Cable for Roku 4.0.4 (source)
+
+4.0.4 (2026-12-23): Fixed bottom-left (`bl`) and top-right (`tr`) corner bug placement in `Live.brs` (`bugDraw`) and `scripts/build_roku.py`, so WBtv (ch. 50), WWE TV (ch. 63), and Cable Perks Movie Night (ch. 398) render in the bottom-left corner matching the web app.
 
 4.0.3 (2026-12-22): Marble default look like the web (white marble page, white cards, charcoal type, graphite focus with a cobalt ring), the marble Cable logo, new icons and splash (tools/make_marble.py); Christmas logo removed.
 
