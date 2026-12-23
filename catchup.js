@@ -1,4 +1,4 @@
-/* Cable Perks: Catch Up TV (2026-12-14). Replay anything that aired on a Cable-programmed (seq) channel in the last 24 hours.
+/* Cable+: Catch Up TV (2026-12-14). Replay anything that aired on a Cable-programmed (seq) channel in the last 24 hours.
    Open it from the remote menu ("Catch Up"), from a program's Details sheet ("Catch Up · last 24 hours"), or from the
    Pause & Rewind player. Picking a program plays it in the Pause & Rewind player from its start; it keeps rolling into
    what aired after it until you're back at live. Members only. Uses timeshift.js (CABLE_TS). */

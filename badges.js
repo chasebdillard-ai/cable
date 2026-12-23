@@ -1,13 +1,13 @@
-/* Cable Perks: Badges & Streaks (2026-12-19, Chase). Members earn badges for how they watch: days in a row (watch streaks),
+/* Cable+: Badges & Streaks (2026-12-19, Chase). Members earn badges for how they watch: days in a row (watch streaks),
    finishing a series in On Demand, catching a premiere / special live, hosting a Watch Party, Night Owl, Early Bird,
    Channel Surfer, Lounge regular and more.
    Progress is logged for everyone every 15 s of real watching (like Cable Wrapped), so a new member already has a streak;
-   badges are only AWARDED (and toasted) while Cable Perks is on.
-   Storage: localStorage "cable_badges" (one per device, like Cable Perks membership itself, not per profile). It rides the
+   badges are only AWARDED (and toasted) while Cable+ is on.
+   Storage: localStorage "cable_badges" (one per device, like Cable+ membership itself, not per profile). It rides the
    existing sync.js payload (6-character code / Backup JSON) and is MERGED on import (union of badges, earliest date wins,
    longest streak wins) instead of overwritten. Nothing leaves the device otherwise.
-   Shows: a Badges panel (Cable Perks screen > Badges, the remote menu, or CABLE_BADGES.open()), the member's top badges next to
-   their name on the Donors tab (perks.js calls CABLE_BADGES.top()), their top badge beside their name in the Members Lounge,
+   Shows: a Badges panel (Cable+ screen > Badges, the remote menu, or CABLE_BADGES.open()), the member's top badges next to
+   their name on the Donors tab (perks.js calls CABLE_BADGES.top()), their top badge beside their name in the Cable+ Lounge,
    and a toast when one is earned.
    The core (day keys, streaks, merge, award rules) is pure and unit tested in node: node scripts/test_badges.js. ES5. */
 (function (root) {
@@ -16,21 +16,21 @@
 
   // id, icon, name, how to earn, rarity rank (higher shows first)
   var DEFS = [
-    ["founder", "\ud83d\udc51", "Founder", "Lifetime Cable Perks member", 100],
+    ["founder", "\ud83d\udc51", "Founder", "Lifetime Cable+ member", 100],
     ["streak30", "\ud83c\udfc6", "Cable Lifer", "Watch 30 days in a row", 90],
     ["finisher", "\ud83c\udfc1", "Series Finisher", "Watch the last episode of a series in On Demand", 80],
     ["eventjunkie", "\ud83c\udf9f", "Event Junkie", "Catch 5 different specials or premieres live", 75],
     ["streak7", "\ud83d\udd25", "Week Warrior", "Watch 7 days in a row", 70],
     ["host", "\ud83c\udf89", "Party Host", "Host a Watch Party", 60],
-    ["regular", "\ud83d\udcac", "Lounge Regular", "Post in the Members Lounge on 3 different days", 55],
+    ["regular", "\ud83d\udcac", "Lounge Regular", "Post in the Cable+ Lounge on 3 different days", 55],
     ["frontrow", "\ud83d\udce3", "Front Row", "Catch a special or premiere live (5 minutes or more)", 50],
     ["binge", "\ud83c\udf7f", "Binge Mode", "Watch 4 On Demand episodes of one show in a day", 45],
     ["nightowl", "\ud83e\udd89", "Night Owl", "Watch 30 minutes between 1 and 5 AM", 40],
     ["earlybird", "\ud83c\udf05", "Early Bird", "Watch 30 minutes between 5 and 8 AM", 38],
     ["surfer", "\ud83c\udfc4", "Channel Surfer", "Visit 25 different channels in one day", 35],
     ["streak3", "\u26a1", "On a Roll", "Watch 3 days in a row", 30],
-    ["firstword", "\ud83d\udde8", "First Word", "Post your first message in the Members Lounge", 20],
-    ["member", "\u2b50", "Supporter", "Join Cable Perks", 10]
+    ["firstword", "\ud83d\udde8", "First Word", "Post your first message in the Cable+ Lounge", 20],
+    ["member", "\u2b50", "Supporter", "Join Cable+", 10]
   ];
   var BY = {}; DEFS.forEach(function (d) { BY[d[0]] = d; });
 
@@ -158,7 +158,7 @@
     var got = award(b, { today: dk, member: member(), life: life(), hosting: hosting() }, t);
     save(b); got.forEach(function (id) { pop(id); });
   }
-  // called by other features: note("lounge") when the member posts in the Members Lounge
+  // called by other features: note("lounge") when the member posts in the Cable+ Lounge
   function note(what) {
     var b = load(), t = Date.now();
     if (what === "lounge") b.lg[dkey(t)] = 1;
@@ -205,12 +205,12 @@
     panel = CX.modal({ cls: "cx-wide bd-panel", label: "Badges", onClose: function () { panel = null; } });
     var h = '<button type="button" class="cx-x cx-f" data-b="x" aria-label="Close">\u2715</button><div class="cx-h">\ud83c\udfc5 Badges &amp; Streaks</div>' +
       '<div class="bd-streak"><b>' + s + '</b><span>day' + (s === 1 ? "" : "s") + ' in a row<small>Best: ' + Math.max(b.best || 0, s) + ' \u00b7 ' + earned.length + ' of ' + DEFS.length + ' badges</small></span></div>' +
-      (mem ? "" : '<div class="cx-sub">\ud83d\udd12 Badges are a Cable Perks feature. Your streak is already counting: join and the badges you\u2019ve qualified for unlock right away.</div>') +
+      (mem ? "" : '<div class="cx-sub">\ud83d\udd12 Badges are a Cable+ feature. Your streak is already counting: join and the badges you\u2019ve qualified for unlock right away.</div>') +
       '<div class="bd-grid">' + DEFS.map(function (d) {
         var on = !!b.e[d[0]] && mem, pg = on ? "Earned " + new Date(b.e[d[0]]).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : progress(d[0], b, s);
         return '<div class="bd-card cx-f' + (on ? " on" : "") + '" tabindex="0"><i>' + d[1] + '</i><b>' + CX.esc(d[2]) + '</b><small>' + CX.esc(d[3]) + '</small>' + (pg ? '<em>' + CX.esc(pg) + '</em>' : "") + "</div>";
       }).join("") + "</div>" +
-      '<div class="cx-row">' + (mem ? "" : '<button type="button" class="cx-f cx-b pri" data-b="join">\ud83d\udd11 Join Cable Perks</button>') + '<button type="button" class="cx-f cx-b" data-b="x">Done</button></div>';
+      '<div class="cx-row">' + (mem ? "" : '<button type="button" class="cx-f cx-b pri" data-b="join">\ud83d\udd11 Join Cable+</button>') + '<button type="button" class="cx-f cx-b" data-b="x">Done</button></div>';
     panel.render(h, mem ? ".bd-card.on" : '[data-b="join"]');
     panel.box.addEventListener("click", function (ev) {
       var t = ev.target.closest("[data-b]"); if (!t) return;

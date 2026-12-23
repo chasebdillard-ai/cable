@@ -65,3 +65,6 @@
 #cable-perks .pk-nw{white-space:nowrap}
 #cable-perks .pk-box.v-cardqr{max-width:940px}
 #cable-perks .v-cardqr .pk-ph>div:last-child{min-width:0}
+/* 2026-12-23 Cable+ rebrand: the Cable+ logo heads the membership column */
+#cable-perks h3.pk-brand{margin:0 0 .8rem;line-height:0}
+#cable-perks .pk-brand img{display:block;width:min(15rem,78%);height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}

@@ -5,7 +5,7 @@
    CABLE_PROFILES.sfx(): "" for the first profile (so all existing data simply IS the first profile, nothing moves) and
    "~p2", "~p3"... for the others. Device-level settings that should follow the profile (theme, cable_set, captions, last
    channel...) are swapped in and out of localStorage on a switch, then the page reloads so every module re-reads them.
-   Cable Perks membership stays per device. Loaded BEFORE app.js, after ext.js. */
+   Cable+ membership stays per device. Loaded BEFORE app.js, after ext.js. */
 (function (W, D) {
   "use strict";
   if (W.CABLE_PROFILES || !W.CX) return;

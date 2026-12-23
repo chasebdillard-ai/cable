@@ -1,15 +1,15 @@
-/* Cable Perks: Members Lounge (2026-12-19, Chase). A live chat + emoji reactions bar for what's on, one room per Cable channel.
+/* Cable+: Cable+ Lounge (2026-12-19, Chase). A live chat + emoji reactions bar for what's on, one room per Cable channel.
    Specials are highlighted: while one airs (Euphoria on HBO Sundays 9 PM ET, SmackDown on MyNetworkTV / UPN, Members-Only Movie
-   Night ch 398, Chase's Channel specials, countdown events, premieres...) a "Members Lounge · LIVE SPECIAL" chip shows on the
-   player for a few seconds after tuning in. The Lounge opens on ANY channel from the remote menu (Lounge) or the Cable Perks
+   Night ch 398, Chase's Channel specials, countdown events, premieres...) a "Cable+ Lounge · LIVE SPECIAL" chip shows on the
+   player for a few seconds after tuning in. The Lounge opens on ANY channel from the remote menu (Lounge) or the Cable+
    screen, and it follows you when you change channels.
-   Only Cable Perks members can post (chat, quick phrases, reactions). Everyone else can read along, with a join prompt that goes
-   to the Cable Perks join screen. Kids profiles don't see the Lounge.
+   Only Cable+ members can post (chat, quick phrases, reactions). Everyone else can read along, with a join prompt that goes
+   to the Cable+ join screen. Kids profiles don't see the Lounge.
    The number of people in the room shows big in the Lounge and on the on-video pill.
    Moderation is the same as Watch Party (party.js): a name is required (1-20 chars), messages max 200 chars, plain text, no
    links; senders are rate-limited (1 message / 1.5 s, 8 per 20 s; 5 reactions / 3 s) and every receiver drops anyone above
    that (10 messages / 20 s, 6 reactions / 3 s). There is no host, so anyone can Mute a person for themselves.
-   Members' posts carry pm:1 and receivers drop posts without it (honor system, like every Cable Perks lock on a static site).
+   Members' posts carry pm:1 and receivers drop posts without it (honor system, like every Cable+ lock on a static site).
    Transport: Supabase Realtime broadcast + presence on the shared project with the publishable key (same as party.js),
    channel "cable-lounge-<channel id>". A screen only connects after the viewer opens the Lounge (never automatically), and it
    disconnects when they leave, go to On Demand, or the page is hidden for 2 minutes. Nothing is stored server-side.
@@ -79,7 +79,7 @@
         if (!L || L.chan !== chan) return;
         if (s === "SUBSCRIBED") { L.ready = true; track(); sys("You're in the " + ch.name + " Lounge."); }
       });
-    }).catch(function () { CX.toast("Couldn't open the Members Lounge. Check your connection.", 3500); leave(true); });
+    }).catch(function () { CX.toast("Couldn't open the Cable+ Lounge. Check your connection.", 3500); leave(true); });
   }
   function track() { if (L && L.chan && L.ready) try { L.chan.track({ nm: L.nm, pm: CX.perk() ? 1 : 0, b: myBadge() }); } catch (e) {} }
   function send(m) { if (!L || !L.chan || !L.ready) return false; m.s = sid; m.nm = L.nm; m.t = Date.now(); m.pm = 1; m.b = myBadge(); try { L.chan.send({ type: "broadcast", event: "m", payload: m }); } catch (e) { return false; } return true; }
@@ -108,14 +108,14 @@
     sendLog.push(now); return "";
   }
   function say(tx) {
-    if (!L) return; if (!CX.perk()) return CX.nag("Posting in the Members Lounge");
+    if (!L) return; if (!CX.perk()) return CX.nag("Posting in the Cable+ Lounge");
     tx = clean(tx, 200); if (!tx) return;
     if (hasLink(tx)) return CX.toast("Links can't be shared in the Lounge.");
     var r = rateOK(); if (r) return CX.toast(r);
     if (send({ k: "c", tx: tx })) { msg(L.nm + " (you)", tx, myBadge(), sid); try { W.CABLE_BADGES && W.CABLE_BADGES.note("lounge"); } catch (e) {} }
   }
   function react(e) {
-    if (!L) return; if (!CX.perk()) return CX.nag("Reacting in the Members Lounge");
+    if (!L) return; if (!CX.perk()) return CX.nag("Reacting in the Cable+ Lounge");
     var now = Date.now(); reactLog = reactLog.filter(function (t) { return now - t < 3000; });
     if (reactLog.length >= 5) return; reactLog.push(now);
     send({ k: "r", e: e }); float(e);
@@ -161,7 +161,7 @@
     if (k === chipKey) return; chipKey = k; hideChip();
     if (!sp) return;
     chip = D.createElement("button"); chip.type = "button"; chip.id = "cx-lgchip";
-    chip.innerHTML = '<span class="lg-live">LIVE SPECIAL</span> \ud83d\udcac Members Lounge' + (CX.isTV() ? '<small>Menu \u203a Lounge</small>' : '<small>' + CX.esc(sp.title).slice(0, 48) + '</small>');
+    chip.innerHTML = '<span class="lg-live">LIVE SPECIAL</span> \ud83d\udcac Cable+ Lounge' + (CX.isTV() ? '<small>Menu \u203a Lounge</small>' : '<small>' + CX.esc(sp.title).slice(0, 48) + '</small>');
     chip.addEventListener("click", function () { hideChip(); open(); });
     D.body.appendChild(chip); clearTimeout(chipT); chipT = setTimeout(hideChip, 9000);
   }
@@ -169,11 +169,11 @@
 
   /* ---------- Lounge panel (works with the D-pad) ---------- */
   function open() {
-    if (kids()) return CX.toast("The Members Lounge isn't available on Kids profiles.");
-    var ch = chNow(); if (!ch && !L) return CX.toast("Tune to a channel to open its Members Lounge.");
+    if (kids()) return CX.toast("The Cable+ Lounge isn't available on Kids profiles.");
+    var ch = chNow(); if (!ch && !L) return CX.toast("Tune to a channel to open its Cable+ Lounge.");
     if (ch && (!L || L.ch !== ch.id)) connect(ch);
     if (panel && panel.m.open) return paintPanel();
-    var m = CX.modal({ cls: "cx-wide lg-panel", label: "Members Lounge", onClose: function () { panel = null; } });
+    var m = CX.modal({ cls: "cx-wide lg-panel", label: "Cable+ Lounge", onClose: function () { panel = null; } });
     panel = { m: m }; paintPanel();
     m.box.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-l]"); if (!b) return; var a = b.dataset.l;
@@ -183,7 +183,7 @@
       if (a === "r") return react(b.dataset.v);
       if (a === "nm") { var n = clean((m.box.querySelector("#lg-nm") || {}).value, 20); if (!n) return CX.toast("Add your name first."); CX.write("cable_party_name", n); if (L) { L.nm = n; track(); } return paintPanel(); }
       if (a === "mute") { muted[b.dataset.v] = 1; if (L) delete L.people[b.dataset.v]; sys("Muted. You won't see their messages."); return paintPanel(true); }
-      if (a === "join") { m.close(); var P = W.CABLE_PERKS; if (P) P.open("join"); else CX.nag("The Members Lounge"); return; }
+      if (a === "join") { m.close(); var P = W.CABLE_PERKS; if (P) P.open("join"); else CX.nag("The Cable+ Lounge"); return; }
       if (a === "code") { m.close(); var P2 = W.CABLE_PERKS; if (P2) P2.open("unlock"); return; }
       if (a === "leave") { leave(false); m.close(); CX.toast("You left the Lounge"); }
     });
@@ -203,7 +203,7 @@
     }
     var hd = headTxt();
     var h = '<button type="button" class="cx-x cx-f" data-l="x" aria-label="Close">\u2715</button>' +
-      '<div class="lg-hd"><div><div class="cx-h">\ud83d\udcac Members Lounge</div><div class="cx-sub">' + (hd.sp ? '<span class="lg-live">LIVE SPECIAL</span> ' + CX.esc(hd.sp.title) + " \u00b7 " : "") + CX.esc(hd.ch) + '</div></div>' +
+      '<div class="lg-hd"><div><div class="cx-h">\ud83d\udcac Cable+ Lounge</div><div class="cx-sub">' + (hd.sp ? '<span class="lg-live">LIVE SPECIAL</span> ' + CX.esc(hd.sp.title) + " \u00b7 " : "") + CX.esc(hd.ch) + '</div></div>' +
       '<div class="lg-count"><b>' + count() + '</b><span>in the lounge</span></div></div>' +
       '<div class="lg-fx"></div>' +
       '<div class="pt-cols"><div class="pt-chat lg-chat">' + chatHTML() + '</div><div class="pt-ppl lg-ppl">' + pplHTML() + "</div></div>";
@@ -213,8 +213,8 @@
       if (!CX.isTV()) h += '<div class="cx-row" style="flex-wrap:nowrap"><input class="cx-in cx-f" id="lg-in" maxlength="200" placeholder="Say something\u2026" autocomplete="off"><button type="button" class="cx-f cx-b pri" data-l="send">Send</button></div>';
       h += '<div class="cx-row">' + QUICK.map(function (q) { return '<button type="button" class="cx-f cx-b" data-l="q" data-v="' + CX.esc(q) + '">' + CX.esc(q) + "</button>"; }).join("") + "</div>";
     } else {
-      h += '<div class="lg-join"><b>\ud83d\udd12 Read-only</b> Only Cable Perks members can chat and react in the Lounge.' +
-        '<div class="cx-row"><button type="button" class="cx-f cx-b pri cx-auto" data-l="join">\ud83d\udcb5 Join Cable Perks</button><button type="button" class="cx-f cx-b" data-l="code">\ud83d\udd11 I have a code</button></div></div>';
+      h += '<div class="lg-join"><b>\ud83d\udd12 Read-only</b> Only Cable+ members can chat and react in the Lounge.' +
+        '<div class="cx-row"><button type="button" class="cx-f cx-b pri cx-auto" data-l="join">\ud83d\udcb5 Join Cable+</button><button type="button" class="cx-f cx-b" data-l="code">\ud83d\udd11 I have a code</button></div></div>';
     }
     h += '<div class="cx-row"><button type="button" class="cx-f cx-b warn" data-l="leave">Leave the Lounge</button></div>';
     m.render(h, mem ? (CX.isTV() ? '[data-l="r"]' : "#lg-in") : '[data-l="join"]');

@@ -163,7 +163,7 @@
   function welcome(p) {
     mode = "wel";
     var sub = "";
-    try { var K = W.CABLE_PERKS; if (K && K.on && K.on()) { var d = K.daysLeft ? K.daysLeft() : 0; sub = d > 3650 ? "Cable Perks Founder \u00b7 Lifetime" : "Cable Perks Member"; } } catch (e) {}
+    try { var K = W.CABLE_PERKS; if (K && K.on && K.on()) { var d = K.daysLeft ? K.daysLeft() : 0; sub = d > 3650 ? "Cable+ Founder \u00b7 Lifetime" : "Cable+ Member"; } } catch (e) {}
     if (p && p.kids) sub = "Kids profile";
     ov.querySelector(".cbi-w").innerHTML = '<div class="a" style="position:relative;background:' + esc(p.col || "#6b4dff") + '">' + (W.CABLE_PFFACE ? W.CABLE_PFFACE(p) : esc(p.av || "\ud83d\ude00")) + '</div><div class="l1">Welcome back,</div><div class="l2">' + esc(p.name || "Viewer") + "</div>" + (sub ? '<div class="l3">' + esc(sub) + "</div>" : "");
     ov.classList.add("s4");

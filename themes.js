@@ -211,7 +211,7 @@
     return t;
   }
 
-  // ---- Make Your Own theme (Cable Perks) ----
+  // ---- Make Your Own theme (Cable+) ----
   var LS_CUST = "cable_theme_custom";
   var C_BG = [["Midnight", "#07090f"], ["Navy", "#0b1a3a"], ["Forest", "#0c2a1c"], ["Plum", "#24102e"], ["Wine", "#2e0c14"], ["Charcoal", "#1c1c1e"], ["Espresso", "#2a1a10"], ["Teal", "#08282c"], ["Slate", "#2a3140"], ["Snow", "#f2f3f7"]];
   var C_AC = [["Red", "#e8173f"], ["Orange", "#ff7a1a"], ["Gold", "#f5b841"], ["Lime", "#7ddc3d"], ["Green", "#1fbf6a"], ["Aqua", "#1fc8d8"], ["Blue", "#2f7bff"], ["Purple", "#9b5cff"], ["Pink", "#ff4fa3"], ["White", "#ffffff"]];
@@ -331,7 +331,7 @@
       var cur = t.id === savedBeforeOpen ? " cur" : "";
       return '<button type="button" class="tp-card' + cur + '" data-tp="' + idx + '">' +
         buildPreviewHTML(t) +
-        '<div class="tp-meta"><span class="tp-name">' + t.label + (t.member ? ' <em class="tp-perk">\ud83d\udd12 Perks</em>' : '') + '</span><span class="tp-era">' + t.era + '</span></div>' +
+        '<div class="tp-meta"><span class="tp-name">' + t.label + (t.member ? ' <em class="tp-perk">\ud83d\udd12 Cable+</em>' : '') + '</span><span class="tp-era">' + t.era + '</span></div>' +
         '<div class="tp-desc">' + t.desc + '</div>' +
       '</button>';
     }).join("");
@@ -339,7 +339,7 @@
     modal.innerHTML =
       '<div class="tp-box">' +
         '<div class="tp-hd">' +
-          '<div><h2>Cable Era Themes</h2><p>' + THEMES.length + ' styles. Themes marked Perks unlock with Cable Perks.</p></div>' +
+          '<div><h2>Cable Era Themes</h2><p>' + THEMES.length + ' styles. Themes marked Cable+ unlock with a Cable+ membership.</p></div>' +
           '<button type="button" class="tp-close" data-tp-close="1">Done</button>' +
         '</div>' +
         '<div class="tp-grid">' + cardsHtml + '</div>' +

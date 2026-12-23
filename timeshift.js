@@ -1,4 +1,4 @@
-/* Cable Perks: Pause & Rewind Live (2026-12-14). Members only (CABLE_PERKS.on()).
+/* Cable+: Pause & Rewind Live (2026-12-14). Members only (CABLE_PERKS.on()).
    Works on Cable-programmed channels (the scheduled "seq" lineup: YouTube and archive.org MP4 programs, plus scheduled
    on-demand specials). Cable knows exactly what aired at every second, so "rewinding" means playing the same program at an
    earlier point in our own player: Pause, back 30 s, forward 30 s (never past live), Back to Live. When a program ends the

@@ -1,4 +1,4 @@
-/* Cable Perks: "Cable Geeks" (stats for nerds, 2026-12-14). A see-through overlay with what the player is doing right now:
+/* Cable+: "Cable Geeks" (stats for nerds, 2026-12-14). A see-through overlay with what the player is doing right now:
    source type (YouTube / HLS / MP4 / web embed / radio), resolution, bitrate (HLS), buffer health, dropped frames, the
    stream's host, device platform, app + service-worker version. Read-only: it never touches playback.
    "Report problem" sends a "user-report" event (with these stats) on the Viewership telemetry channel (viewers.js
@@ -95,7 +95,7 @@
   }
 
   CX.remote("geeks", "Geeks", "\ud83e\udd13", function () { toggle(); });
-  CX.row(function () { return [["geeks", "Cable Geeks (stats for nerds)", CX.perk() ? (on ? "On" : "Off") : "\ud83d\udd12 Perks"], ["geeksrep", "Report a playback problem", CX.perk() ? "" : "\ud83d\udd12 Perks"]]; });
+  CX.row(function () { return [["geeks", "Cable Geeks (stats for nerds)", CX.perk() ? (on ? "On" : "Off") : "\ud83d\udd12 Cable+"], ["geeksrep", "Report a playback problem", CX.perk() ? "" : "\ud83d\udd12 Cable+"]]; });
   CX.act("geeks", function () { toggle(); });
   CX.act("geeksrep", report);
   W.CABLE_GEEKS = { toggle: toggle, stats: stats, report: report, on: function () { return on; } };

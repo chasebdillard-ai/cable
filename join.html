@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cable Perks · Subscribe</title>
+<title>Cable+ · Subscribe</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f7f7f5">
 <link rel="icon" href="favicon-32.png">
-<!-- 2026-12-23 Cable Perks card subscriptions (Stripe). Self-contained on purpose (no ?v= assets, see _headers).
+<!-- 2026-12-23 Cable+ card subscriptions (Stripe). Self-contained on purpose (no ?v= assets, see _headers).
      /join                      plan picker (+ "paying for a TV?" code box)
      /join?plan=m&u=<account id> from a signed-in TV's QR code: checkout goes on that Cable account (client_reference_id u_<id>)
      /join?plan=m&code=CPS-..   from a signed-out TV's QR code: remembers the TV's code, opens Stripe checkout with it
      Signed in here (hvplus_session): checkout goes on this account, prefilled with its email.
-     /join?done=1&session_id=.. Stripe's success redirect: "you're in", shows the member code, turns Perks on when the
+     /join?done=1&session_id=.. Stripe's success redirect: "you're in", shows the member code, turns Cable+ on when the
                                 sync (scripts/perks_stripe.py) lists it in perks.json "subs". -->
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#f7f7f5 url(beta/marble.jpg) center/cover fixed;color:#1b1d21;font:16px/1.45 Lato,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 main{max-width:560px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 20px 40px}
-.logo{display:block;width:150px;height:auto;margin:6px auto 18px}
+.logo{display:block;width:190px;height:auto;margin:6px auto 18px}
 .card{background:rgba(255,255,255,.92);border:1px solid #e3e3df;border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 h1{font-size:1.55rem;line-height:1.15;margin:0 0 8px}
 p{margin:0 0 12px;color:#3c3f45}
@@ -44,7 +44,7 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
 </head>
 <body>
 <main>
-<img class="logo" src="cable-logo-marble.png" alt="Cable">
+<img class="logo" src="cableplus-logo.png" alt="Cable+">
 <div class="card" id="app"><p><span class="spin"></span>Loading…</p></div>
 </main>
 <script>
@@ -112,12 +112,12 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     location.href = u;
   }
   function off() {
-    app.innerHTML = '<h1>Card subscriptions are taking a short break</h1><p>You can still join Cable Perks with Cash App <b>$cableOfficial</b> or Venmo <b>@OfficialCable</b>, then enter the code you get back in Cable.</p>' +
-      '<div class="row"><a class="btn" href="./?perks=join">Open Cable Perks</a></div>';
+    app.innerHTML = '<h1>Card subscriptions are taking a short break</h1><p>You can still join Cable+ with Cash App <b>$cableOfficial</b> or Venmo <b>@OfficialCable</b>, then enter the code you get back in Cable.</p>' +
+      '<div class="row"><a class="btn" href="./?perks=join">Open Cable+</a></div>';
   }
   function pick(err) {
     if (!cardOn()) return off();
-    app.innerHTML = '<h1>Subscribe to Cable Perks</h1><p>Unlock every member perk on Cable. Your card is charged now and again each period, so you never have to donate by hand.</p>' +
+    app.innerHTML = '<h1>Subscribe to Cable+</h1><p>Unlock every member perk on Cable. Your card is charged now and again each period, so you never have to donate by hand.</p>' +
       '<div class="plans">' + plans().map(function (p) {
         return '<button class="plan" data-plan="' + esc(p.id) + '"><span>' + esc(p.label) + '<small>Renews every ' + esc(p.per) + '</small></span><b>' + esc(p.price) + '</b></button>';
       }).join("") + '</div>' + renew() + (acct() ? '<p class="note">✔ Signed in to Cable' + (acct().email ? ' as <b>' + esc(acct().email) + '</b>' : '') + '. Your membership goes on your account and unlocks on every device you sign in to.</p>' : '<p class="note">Signed in to Cable in this browser? Your membership goes on your account. Not signed in: it unlocks this browser, and you get a member code for other devices.</p>') +
@@ -143,8 +143,8 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
       var sc = r[0], ac = r[1], isAcct = !!ac;
       var codes = isAcct ? [ac] : [mine, sc].filter(Boolean), shown = isAcct ? "" : codes[0] || "";
       function paint(active, until) {
-        app.innerHTML = (active ? '<div class="st on">✔ Cable Perks is on</div><h1>You’re in. Thank you!</h1>' : '<div class="st"><span class="spin"></span>Activating your membership</div><h1>Payment received. You’re in!</h1>') +
-          (isAcct ? '<p>' + (active ? 'Cable Perks is on your Cable account. ' : 'It goes on your Cable account and turns on by itself in a few minutes (usually under 15). ') + 'Every device you sign in to unlocks on its own, TV included.</p>'
+        app.innerHTML = (active ? '<div class="st on">✔ Cable+ is on</div><h1>You’re in. Thank you!</h1>' : '<div class="st"><span class="spin"></span>Activating your membership</div><h1>Payment received. You’re in!</h1>') +
+          (isAcct ? '<p>' + (active ? 'Cable+ is on your Cable account. ' : 'It goes on your Cable account and turns on by itself in a few minutes (usually under 15). ') + 'Every device you sign in to unlocks on its own, TV included.</p>'
             : active ? '<p>Every perk is unlocked on this device. Open Cable to start.</p>' : '<p>Your membership turns on by itself in a few minutes (usually under 15). You can keep this page open or go back to Cable; it switches on there too.</p>') +
           (shown ? '<p>Your member code (use it on Roku or any other device):</p><div class="code">' + esc(shown) + '</div>' : '') +
           (pd && pd.code && q.get("plan") && !active ? '<p class="note">Paid on your phone for a TV? The TV turns on by itself too.</p>' : '') +

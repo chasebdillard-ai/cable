@@ -1,4 +1,4 @@
-/* Cable Perks: custom bugs for your own 24/7 channels (2026-12-19, Chase).
+/* Cable+: custom bugs for your own 24/7 channels (2026-12-19, Chase).
    A member uploads a logo (any image from the device) for each of My Channels 9999, 9998 and 9997 (ids mychannel,
    mychannel2, mychannel3). It is trimmed of empty transparent edges and shrunk in the browser (canvas, 256 px on the
    long side, WebP or PNG data URL, normally 5 to 40 KB) and kept in localStorage "cable_mybug":
@@ -40,7 +40,7 @@
       else if (live.logos[id] && live.logos[id]._mb) delete live.logos[id];
     });
   }
-  // wrap the Perks hook app.js calls with the lineup (it adds the member's channels to it)
+  // wrap the Cable+ hook app.js calls with the lineup (it adds the member's channels to it)
   function hook() {
     var P = W.CABLE_PERKS;
     if (!P || !P.addOwn || P.addOwn._mb) return;
@@ -134,7 +134,7 @@
   var box = null;
   function close() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
   function open(slot) {
-    if (!perksOn()) { try { W.CABLE_PERKS.nag("Custom channel bugs"); } catch (e) { toast("Custom channel bugs are part of Cable Perks"); } return; }
+    if (!perksOn()) { try { W.CABLE_PERKS.nag("Custom channel bugs"); } catch (e) { toast("Custom channel bugs are part of Cable+"); } return; }
     close();
     var k = Math.max(0, Math.min(2, +slot || 0)), id = slotId(k), num = 9999 - k, own = null;
     try { own = W.CABLE_PERKS.owns()[k]; } catch (e) {}

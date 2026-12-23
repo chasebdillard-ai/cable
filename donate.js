@@ -58,7 +58,7 @@
     M.innerHTML = '<div class="hkd-box"><h2>DONATE</h2><p>Scan with your phone camera, or tap to open</p><div class="hkd-two">' +
       '<div class="hkd-c"><div class="hkd-n" style="color:#00a637">Cash App</div><div class="hkd-qr" role="img" aria-label="QR code for ' + URL + '">' + QR + '</div><div class="hkd-tag">' + TAG + '</div></div>' +
       '<div class="hkd-c"><div class="hkd-n" style="color:#008cff">Venmo</div><div class="hkd-qr" role="img" aria-label="QR code for ' + VURL + '">' + VQR + '</div><div class="hkd-tag" style="color:#008cff">' + VTAG + '</div></div>' +
-      '<div class="hkd-c"><div class="hkd-n" style="color:#0070e0">PayPal</div><div class="hkd-qr" role="img" aria-label="QR code for ' + PURL + '">' + PQR + '</div><div class="hkd-tag" style="color:#0070e0">Cable Perks</div></div></div>' +
+      '<div class="hkd-c"><div class="hkd-n" style="color:#0070e0">PayPal</div><div class="hkd-qr" role="img" aria-label="QR code for ' + PURL + '">' + PQR + '</div><div class="hkd-tag" style="color:#0070e0">Cable+</div></div></div>' +
       '<div class="hkd-acts"><a class="hkd-open" href="' + URL + '" target="_blank" rel="noopener">Open Cash App</a><a class="hkd-open hkd-v" href="' + VURL + '" target="_blank" rel="noopener">Open Venmo</a><a class="hkd-open hkd-p" href="' + PURL + '" target="_blank" rel="noopener">Open PayPal</a><button type="button" class="hkd-x">Close</button></div></div>';
     M.addEventListener("click", function (e) { if (e.target === M || (e.target.closest && e.target.closest(".hkd-x"))) { e.preventDefault(); e.stopPropagation(); close(); } });
     (D.body || D.documentElement).appendChild(M);

@@ -1,9 +1,9 @@
-/* Cable Perks: Cable Wrapped (2026-12-14). A recap of what each profile watches, kept only on this device.
+/* Cable+: Cable Wrapped (2026-12-14). A recap of what each profile watches, kept only on this device.
    Logging starts now for every profile (free and members alike, so a new member already has history): every 15 s of
    real watching (live, Pause/Catch Up, or On Demand, page visible) adds to that profile's totals in localStorage
    "cable_wr_<profile id>": channels, shows, hours by hour of day / weekday, days watched, and the longest binge
    (continuous watching with gaps under 3 minutes). Nothing leaves the device.
-   Viewing it is a Cable Perks feature: "Wrapped so far" in Settings or the Cable Perks screen opens a swipeable story
+   Viewing it is a Cable+ feature: "Wrapped so far" in Settings or the Cable+ screen opens a swipeable story
    (swipe / tap the sides / arrow keys / D-pad) ending in a shareable image. It fills in as people watch. */
 (function (W, D) {
   "use strict";
@@ -127,7 +127,7 @@
     m.box.addEventListener("touchend", function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1); }, { passive: true });
   }
 
-  CX.row(function () { return ["wrapped", "Cable Wrapped \u00b7 so far", CX.perk() ? hrs(load().tot) + " logged" : "\ud83d\udd12 Perks"]; });
+  CX.row(function () { return ["wrapped", "Cable Wrapped \u00b7 so far", CX.perk() ? hrs(load().tot) + " logged" : "\ud83d\udd12 Cable+"]; });
   CX.act("wrapped", open);
   W.CABLE_WRAPPED = { open: open, tick: tick, recap: recap, data: load };
 })(window, document);

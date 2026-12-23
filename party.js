@@ -1,6 +1,6 @@
-/* Cable Perks: Watch Party (2026-12-14).
-   A Cable Perks member starts a party on what they're watching and gets a 6-letter code + link (and a QR on TV).
-   Anyone can JOIN for free (that's how members bring friends in; only the host needs Perks).
+/* Cable+: Watch Party (2026-12-14).
+   A Cable+ member starts a party on what they're watching and gets a 6-letter code + link (and a QR on TV).
+   Anyone can JOIN for free (that's how members bring friends in; only the host needs Cable+).
    Sync: the host's channel is broadcast every few seconds and on every change; guests are tuned to it. Cable-programmed
    channels are already on one wall-clock schedule, so everyone sees the same moment; live feeds are as close as each
    device's stream delay allows. Live chat and emoji reactions float over the video.
@@ -182,7 +182,7 @@
   function startView(m, codeIn) {
     var tv = CX.isTV(), nm = defName();
     m.render('<button type="button" class="cx-x cx-f" data-p="x" aria-label="Close">\u2715</button><div class="cx-h">\ud83c\udf89 Watch Party</div>' +
-      '<div class="cx-sub">Watch together from different places, with live chat and reactions. Starting one is a Cable Perks feature; joining is free.</div>' +
+      '<div class="cx-sub">Watch together from different places, with live chat and reactions. Starting one is a Cable+ feature; joining is free.</div>' +
       '<span class="cx-lbl">Your name</span><input class="cx-in cx-f" id="pt-nm" maxlength="20" placeholder="Name shown in chat" value="' + CX.esc(nm) + '">' +
       '<div class="cx-row"><button type="button" class="cx-f cx-b pri' + (codeIn ? "" : " cx-auto") + '" data-p="start">' + (CX.perk() ? "" : "\ud83d\udd12 ") + "Start a party on " + CX.esc((chNow() || {}).name || "this channel") + "</button></div>" +
       '<span class="cx-lbl">Join a friend\u2019s party</span><div class="cx-row" style="flex-wrap:nowrap"><input class="cx-in cx-f" id="pt-code" maxlength="6" placeholder="6-letter code" autocapitalize="characters" value="' + CX.esc(codeIn || "") + '" style="text-transform:uppercase;letter-spacing:.2em">' +
@@ -232,8 +232,8 @@
     if (!P || !P.host || !P.ready) return; var c = chNow();
     if (!c) return; if (c.id !== P.sentCh || Date.now() - P.lastSt > 5000) { P.sentCh = c.id; sendState(); if (panel) paintPanel(true); }
   }, 1000);
-  // host lost Perks: end the party
-  setInterval(function () { if (P && P.host && !CX.perk()) { sys("Cable Perks ended, so the party ended."); leave(false); } }, 15000);
+  // host lost Cable+: end the party
+  setInterval(function () { if (P && P.host && !CX.perk()) { sys("Your Cable+ membership ended, so the party ended."); leave(false); } }, 15000);
 
   CX.remote("party", "Watch Party", "\ud83c\udf89", open);
   // link: ?party=CODE (or a party in this tab before a reload)

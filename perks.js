@@ -1,7 +1,7 @@
-/* Cable Perks Program (2026-12-12, Chase). $10 donation tier, unlocked with a code Chase hands out after proof of donation.
-   2026-12-19: NEW Members Lounge (lounge.js) and Badges & Streaks (badges.js); the member's top badges show beside their name on the Donors tab.
-   Perks: member themes, On Demand playback was members-only Dec 14-20 2026 and is FREE for everyone again since Dec 20 2026; channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, Members-Only Movie Night (ch 398), Cable Geeks stats overlay, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
-   priority support, a free Cable Perks Exclusive T-Shirt, and the viewer's name / X username on the Donors tab.
+/* Cable+ (2026-12-12, Chase). $10 donation tier, unlocked with a code Chase hands out after proof of donation.
+   2026-12-19: NEW Cable+ Lounge (lounge.js) and Badges & Streaks (badges.js); the member's top badges show beside their name on the Donors tab.
+   Cable+: member themes, On Demand playback was members-only Dec 14-20 2026 and is FREE for everyone again since Dec 20 2026; channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, Members-Only Movie Night (ch 398), Cable Geeks stats overlay, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
+   priority support, a free Cable+ Exclusive T-Shirt, and the viewer's name / X username on the Donors tab.
    Codes: only cyrb53 hashes live in perks.json (public repo). scripts/perks_codes.py makes new codes. A code unlocks one device
    for 31 days from when it's entered. Static site = honor-system locking (a determined user could bypass it).
    Exposes window.CABLE_PERKS { on, nag, open, close, isOpen, addOwn, own }. Loaded BEFORE app.js (addOwn hooks the lineup). */
@@ -11,7 +11,7 @@
   var LS = "cable_perks", LS_OWN = "cable_perks_own", LS_LINE = "cable_perks_lineup", LIST = null, SLOT = 0, LS_VOTE = "cable_perks_votes", LS_NAME = "cable_perks_name", DAY = 864e5, TERM = 31 * DAY;
   var cfg = { codes: [], revoked: [], donors: [], polls: [], contact: {}, price: "$10", cashtag: "$cableOfficial", venmo: "@OfficialCable" };
   var st = read(LS) || {}, box = null, fi = 0, view = "home";
-  // Cable After Dark (ch 900): a separate $3 / 31-day add-on anyone can buy (no Perks needed). AD- codes, hashes in perks.json codes_ad.
+  // Cable After Dark (ch 900): a separate $3 / 31-day add-on anyone can buy (no Cable+ needed). AD- codes, hashes in perks.json codes_ad.
   var LS_AD = "cable_ad", ad = read(LS_AD) || {};
   function adOn() { return !!(ad && ad.h && ad.until > Date.now()); }
   function adUnlock(code) {
@@ -44,7 +44,7 @@
   // ---- 2026-12-23 card subscriptions (Stripe, renew until cancelled). scripts/perks_stripe.py writes perks.json
   // "subs" {hash: until ms} (+ the hash in codes/codes90/codes365 for Roku); "card" holds the plans and the sync heartbeat
   // "ok". Card checkout shows only while ok is < 48 h old. The device makes the member code and passes it to Stripe as
-  // client_reference_id; LS_PEND keeps it until the sync lists it, then Perks turns on by itself.
+  // client_reference_id; LS_PEND keeps it until the sync lists it, then Cable+ turns on by itself.
   var LS_PEND = "cable_perks_pend", CODE_A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", JOIN = "https://watch.cable-tv.workers.dev/join", pollT = 0;
   function subsOf(h) { var s = cfg.subs; return s && typeof s === "object" && +s[h] > 0 ? +s[h] : 0; }
   function cardOn() { var c = cfg.card, t = c && c.ok ? Date.parse(c.ok) : 0; return !!(c && c.plans && c.plans.length && t > 0 && Date.now() - t < 48 * 36e5); }
@@ -86,7 +86,7 @@
       if (!(st && st.h === a.h && st.until === u && st.acct)) {
         st = { h: a.h, until: u, at: Date.now(), sub: 1, acct: 1, code: a.code }; write(LS, st);
         try { W.dispatchEvent(new CustomEvent("cable-perks", { detail: { on: true } })); } catch (e) {}
-        if (!was) toast("\u2714 Cable Perks is on for your account. Thank you!", 4500);
+        if (!was) toast("\u2714 Cable+ is on for your account. Thank you!", 4500);
       }
       var p = pend(); if (p && p.code === a.code) write(LS_PEND, null);
     } else if (st && st.acct && (!a || st.h !== a.h)) { st = {}; write(LS, null); } // signed out or another account: off here
@@ -102,7 +102,7 @@
     if (!p) return;
     if (subsOf(hashOf(p.code))) {
       write(LS_PEND, null);
-      if (!unlock(p.code)) { toast("\u2714 Cable Perks is on. Thank you!", 4500); if (box) render(); }
+      if (!unlock(p.code)) { toast("\u2714 Cable+ is on. Thank you!", 4500); if (box) render(); }
       return;
     }
     pollT = setTimeout(loadCfg, Date.now() - (+p.at || 0) < DAY ? 3e4 : 6e5); // keep checking while a payment may be on its way
@@ -182,7 +182,7 @@
         if (!o || k > 2) return; var p = parseSrc(o.src); if (!p) return;
         var id = k ? "mychannel" + (k + 1) : "mychannel";
         for (var i = 0; i < list.length; i++) if (list[i].id === id) return;
-        list.push({ n: 9999 - k, _n0: 9999 - k, id: id, name: String(o.name || "My Channel").slice(0, 28), call: "MINE", tag: "Your own 24/7 channel (Cable Perks)",
+        list.push({ n: 9999 - k, _n0: 9999 - k, id: id, name: String(o.name || "My Channel").slice(0, 28), call: "MINE", tag: "Your own 24/7 channel (Cable+)",
           g: ["My Channel"], sty: ["#fff", "#c8102e", "sans"], hls: p.hls || [], web: p.web || undefined, sched: "" });
       });
       // Pick Your Lineup: member's own channel numbers, guide sorted by them
@@ -221,7 +221,7 @@
   function memberTag() { return on() ? "Member code #" + st.h.slice(-6) : "Not a member yet"; }
   function send(subject, body, done) {
     var full = body + "\n\n(" + memberTag() + ")";
-    var u = contactUrl("[Cable Perks] " + subject, full);
+    var u = contactUrl("[Cable+] " + subject, full);
     if (!u) { toast("Messages to Cable open soon."); return; }
     if (isTV()) return showQR(u, subject);
     if (/^mailto:/.test(u)) location.href = u; else { try { W.open(u, "_blank"); } catch (e) { location.href = u; } }
@@ -299,13 +299,13 @@
   // ---- UI ----
   function backBtn() { return '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="home">\u25c0 Back</button></div>'; }
   var PERKS = [
-    ["\ud83d\udcac", "Members Lounge", "Live chat and reactions on every channel, with specials highlighted: Euphoria Sundays, SmackDown, Movie Night and more. Members post; everyone can read", 1],
+    ["\ud83d\udcac", "Cable+ Lounge", "Live chat and reactions on every channel, with specials highlighted: Euphoria Sundays, SmackDown, Movie Night and more. Cable+ members post; everyone can read", 1],
     ["\ud83c\udfc5", "Badges & Streaks", "Earn badges for watch streaks, finishing a series, catching specials live, hosting a party, Night Owl and more. Your top badges show on the Donors tab", 1],
     ["\ud83c\udfa8", "Member themes", "Liquid Glass, iRed XR, Cableflix, Cable-ubi, Home for the Holidays, Cable City VI, CableStation 2, Cable Boy COLOR and Cable and the Sorcerer's Theme"],
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],
     ["\u23ee", "Start Over", "Restart a show that's already on"],
     ["\ud83e\udd13", "Cable Geeks", "Stats for nerds: source, resolution, bitrate, buffer, dropped frames, plus Report problem"],
-    ["\ud83c\udf7f", "Cable Perks Movie Night", "Channel 398: movie premieres just for members, with a countdown before each one"],
+    ["\ud83c\udf7f", "Cable+ Movie Night", "Channel 398: movie premieres just for members, with a countdown before each one"],
     ["\ud83c\udf81", "Cable Wrapped", "Your own recap: top channels, shows, hours watched, longest binge (fills in as you watch)"],
     ["\ud83c\udf89", "Watch Party", "Start a party with a share code: synced channel, live chat and reactions (friends join free)"],
     ["\u23ea", "Catch Up TV", "Replay anything from the last 24 hours on Cable-programmed channels"],
@@ -318,7 +318,7 @@
     ["\ud83d\uddf3", "Vote", "Pick the next ideas and channels"],
     ["\ud83c\udfac", "Request a program", "Ask for something to air this month"],
     ["\ud83d\ude80", "Front-of-the-line support", ""],
-    ["\ud83d\udc55", "Free Cable Perks Exclusive T-Shirt", ""],
+    ["\ud83d\udc55", "Free Cable+ Exclusive T-Shirt", ""],
     ["\ud83d\udc4b", "Welcome screen", "Cable greets you by name every time it opens"],
     ["\ud83d\ude4c", "Your name on the Donors tab", "Name and/or X username"]
   ];
@@ -341,10 +341,10 @@
       var ids = isMe ? mine : (typeof x === "object" && x.badges) || [];
       return '<div class="pk-donor' + (isMe ? ' me' : '') + '"><b>' + esc(nm || xu) + bdg(ids) + '</b>' + (nm && xu ? '<span>' + esc(xu) + '</span>' : '') + '</div>';
     }).join("") : '<div class="pk-empty">Be the first name on the wall.</div>';
-    if (mine.length && !hit) wall = '<div class="pk-donor me"><b>' + esc(read(LS_NAME) || "You") + bdg(mine) + '</b><span>You \u00b7 Cable Perks member</span></div>' + (d.length ? wall : "");
+    if (mine.length && !hit) wall = '<div class="pk-donor me"><b>' + esc(read(LS_NAME) || "You") + bdg(mine) + '</b><span>You \u00b7 Cable+ member</span></div>' + (d.length ? wall : "");
     var pd = !on() && pend();
-    var status = pd ? '<div class="pk-status">\u23f3 Waiting for your card payment \u00b7 turns on by itself</div>' : on() && st.sub ? '<div class="pk-status on">\u2714 Cable Perks member \u00b7 ' + (st.acct ? 'on your account' : 'card subscription') + '</div>' : on()
-      ? (isLife() ? '<div class="pk-status on">\u2714 Cable Perks Founder \u00b7 Lifetime access</div>' : '<div class="pk-status on">\u2714 Cable Perks member \u00b7 ' + daysLeft() + ' day' + (daysLeft() === 1 ? "" : "s") + ' left</div>')
+    var status = pd ? '<div class="pk-status">\u23f3 Waiting for your card payment \u00b7 turns on by itself</div>' : on() && st.sub ? '<div class="pk-status on">\u2714 Cable+ member \u00b7 ' + (st.acct ? 'on your account' : 'card subscription') + '</div>' : on()
+      ? (isLife() ? '<div class="pk-status on">\u2714 Cable+ Founder \u00b7 Lifetime access</div>' : '<div class="pk-status on">\u2714 Cable+ member \u00b7 ' + daysLeft() + ' day' + (daysLeft() === 1 ? "" : "s") + ' left</div>')
       : '<div class="pk-status">' + esc(plansTxt()) + ' unlocks everything below</div>';
     var acts = on()
       ? '<div class="pk-row">' +
@@ -375,7 +375,7 @@
     return '<div class="pk-hd"><div><h2>Donors</h2><p>Thank you to everyone keeping Cable on the air.</p></div>' +
       '<button type="button" class="pk-b pk-f" data-pk="close">Done</button></div>' +
       '<div class="pk-cols"><div class="pk-wall">' + wall + '</div>' +
-      '<div class="pk-side"><h3>Cable Perks Program</h3>' + status +
+      '<div class="pk-side"><h3 class="pk-brand"><img src="cableplus-logo.png" alt="Cable+" width="960" height="257"></h3>' + status +
       '<ul class="pk-list">' + perkList().map(function (p) { return '<li' + (p[3] ? ' class="new"' : '') + '><i>' + p[0] + '</i><span><b>' + p[1] + (p[3] ? ' <em class="pk-new">NEW</em>' : '') + '</b>' + (p[2] ? '<small>' + p[2] + '</small>' : '') + '</span></li>'; }).join("") + '</ul>' +
       acts + '</div></div>';
   }
@@ -384,8 +384,8 @@
     if (!cardOn()) return '<h2>Subscribe with card</h2><p>Card subscriptions are taking a short break. You can still join with Cash App or Venmo.</p>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="join">\ud83d\udcb5 Cash App / Venmo</button></div>' + backBtn();
     return '<h2>Subscribe with card</h2><p>Pick a plan. Your card is charged now and again each period, so you never have to donate by hand. ' +
-      (isTV() ? 'You pay on your phone; this TV turns on Perks by itself.' : 'Checkout is secure, by Stripe.') + '</p>' +
-      (p ? '<div class="pk-status">\u23f3 Waiting for your payment. Perks turns on by itself a few minutes after you pay.</div>' : '') +
+      (isTV() ? 'You pay on your phone; this TV turns on Cable+ by itself.' : 'Checkout is secure, by Stripe.') + '</p>' +
+      (p ? '<div class="pk-status">\u23f3 Waiting for your payment. Cable+ turns on by itself a few minutes after you pay.</div>' : '') +
       (ACC ? '<p class="pk-note">\u2714 Signed in' + (ACC.email ? ' as <b>' + esc(ACC.email) + '</b>' : ACC.name ? ' as <b>' + esc(ACC.name) + '</b>' : '') + '. Your membership goes on your Cable account and unlocks on every device you sign in to.</p>'
         : '<p class="pk-note">Sign in to your Cable account first and your membership unlocks on every device you sign in to (TV: sign in with your phone). Without an account it unlocks this device only.</p>' +
           '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="acct">\ud83d\udc64 Sign in / Create account</button></div>') +
@@ -410,14 +410,14 @@
         view = "cardqr";
         render('<h2>' + esc(pl.price) + ' / ' + esc(pl.per) + ' \u00b7 scan to subscribe</h2><div class="pk-ph"><div class="pk-qr sm">' + q.createSvgTag({ cellSize: 5, margin: 2, scalable: true }) + '</div>' +
           '<div><p>Scan with your phone camera to pay by card.' + (a ? '' : '<br>Or go to <b class="pk-nw">watch.cable-tv.workers.dev/join</b> and enter this code:</p><div class="pk-code">' + esc(code) + '</div><p>') +
-          (a ? ' It goes on your Cable account' + (a.email ? ' (' + esc(a.email) + ')' : '') + '.</p><p>' : '') + 'This TV turns on Perks by itself a few minutes after you pay.</p></div></div><p class="pk-note">' + esc(renewTxt()) + '</p>' +
+          (a ? ' It goes on your Cable account' + (a.email ? ' (' + esc(a.email) + ')' : '') + '.</p><p>' : '') + 'This TV turns on Cable+ by itself a few minutes after you pay.</p></div></div><p class="pk-note">' + esc(renewTxt()) + '</p>' +
           '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="card">\u25c0 Plans</button></div>');
       });
     }
     location.href = pl.url + (pl.url.indexOf("?") < 0 ? "?" : "&") + "client_reference_id=" + encodeURIComponent(crid) + (a && a.email ? "&prefilled_email=" + encodeURIComponent(a.email) : "");
   }
   function joinHTML() {
-    return '<h2>Join Cable Perks</h2>' + (cardOn() ? '<div class="pk-row" style="margin:0 0 .8rem"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card (renews automatically)</button></div><p>Or donate by hand:</p>' : '') + '<ol class="pk-steps">' +
+    return '<h2>Join Cable+</h2>' + (cardOn() ? '<div class="pk-row" style="margin:0 0 .8rem"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card (renews automatically)</button></div><p>Or donate by hand:</p>' : '') + '<ol class="pk-steps">' +
       '<li>Donate <b>' + esc(plansTxt()) + '</b> on Cash App to <b>' + esc(cfg.cashtag) + '</b>' + (cfg.venmo ? ' or Venmo to <b>' + esc(cfg.venmo) + '</b>' : '') + '.</li>' +
       '<li>Send a screenshot of the payment with the button below.</li>' +
       '<li>You get a code back. Enter it here to unlock everything for your plan (31 days, 3 months or a year).</li></ol>' +
@@ -463,19 +463,19 @@
       (rows ? '<div class="pk-row" style="flex-direction:column">' + rows + '<button type="button" class="pk-b pk-f" data-pk="resetline">Reset to the normal lineup</button></div>' : "");
   }
   function lockedHTML(what) {
-    return '<h2>' + esc(what) + '</h2><p>This is part of Cable Perks.</p>' +
+    return '<h2>' + esc(what) + '</h2><p>This is part of Cable+.</p>' +
       '<div class="pk-row">' + (cardOn() ? '<button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card</button>' : '') + '<button type="button" class="pk-b pk-f' + (cardOn() ? '' : ' pri') + '" data-pk="unlock">\ud83d\udd11 Enter code</button>' +
       '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb5 How to join</button></div>' + backBtn();
   }
   function viewHTML(v) {
     var o = owns()[SLOT] || {};
     var memberOnly = { welcome: 1, lineup: 1, slot: 1, mych: 1, vote: 1, req: 1, sup: 1, shirt: 1, wall: 1 };
-    if (memberOnly[v] && !on()) return lockedHTML("Cable Perks");
+    if (memberOnly[v] && !on()) return lockedHTML("Cable+");
     switch (v) {
       case "join": return joinHTML();
       case "card": return cardHTML();
-      case "unlock": return formHTML("Enter your Cable Perks code", "", [["code", "Code", "", "CP-XXXX-XXXX or CPS-XXXX-XXXX-XXXX"]], "dounlock", "Unlock");
-      case "adunlock": return formHTML("Cable After Dark \u00b7 18+", "Channel 900 is a $3 add-on for 31 days, and anyone can get it (no Perks needed). Send $3 to Cash App " + esc(cfg.cashtag) + (cfg.venmo ? " or Venmo " + esc(cfg.venmo) : "") + " with the note \u201cAfter Dark\u201d, and you'll get an AD- code. Enter it here, then confirm you're 18 or older.", [["code", "After Dark code", "", "AD-XXXX-XXXX"]], "doadunlock", "Unlock After Dark");
+      case "unlock": return formHTML("Enter your Cable+ code", "", [["code", "Code", "", "CP-XXXX-XXXX or CPS-XXXX-XXXX-XXXX"]], "dounlock", "Unlock");
+      case "adunlock": return formHTML("Cable After Dark \u00b7 18+", "Channel 900 is a $3 add-on for 31 days, and anyone can get it (no Cable+ membership needed). Send $3 to Cash App " + esc(cfg.cashtag) + (cfg.venmo ? " or Venmo " + esc(cfg.venmo) : "") + " with the note \u201cAfter Dark\u201d, and you'll get an AD- code. Enter it here, then confirm you're 18 or older.", [["code", "After Dark code", "", "AD-XXXX-XXXX"]], "doadunlock", "Unlock After Dark");
       case "mych": return mychHTML();
       case "lineup": return lineupHTML();
       case "slot": return formHTML("My Channel " + (SLOT + 1), "Paste a YouTube playlist link, a YouTube channel link (youtube.com/channel/UC\u2026), or an .m3u8 stream. It plays 24/7 on channel " + (9999 - SLOT) + ".",
@@ -485,7 +485,7 @@
       case "vote": return voteHTML();
       case "req": return formHTML("Request a program", "Tell us what you want to see on Cable this month.", [["show", "Program", "", "Show, movie, event or match"], ["when", "When you'd like it (optional)", "", "Any night this month"]], "sendreq", "Send request");
       case "sup": return formHTML("Front-of-the-line support", "Members go to the top of the list.", [["issue", "What's going on?", "area", "Channel number, device, and what you see"]], "sendsup", "Send");
-      case "shirt": return formHTML("Your free T-Shirt", "Your Cable Perks Exclusive T-Shirt ships free.", [["nm", "Name", "", "Full name"], ["size", "Size", "", "S, M, L, XL, 2XL, 3XL"], ["addr", "Shipping address", "area", "Street, city, state, ZIP"]], "sendshirt", "Claim shirt");
+      case "shirt": return formHTML("Your free T-Shirt", "Your Cable+ Exclusive T-Shirt ships free.", [["nm", "Name", "", "Full name"], ["size", "Size", "", "S, M, L, XL, 2XL, 3XL"], ["addr", "Shipping address", "area", "Street, city, state, ZIP"]], "sendshirt", "Claim shirt");
       case "wall": return formHTML("Add your name to the Donors tab", "Use your name, your X username, or both.", [["nm", "Name", "", "Your name"], ["xu", "X username", "", "@username"]], "sendwall", "Send");
     }
     return homeHTML();
@@ -515,7 +515,7 @@
     switch (a) {
       case "close": return close();
       case "wrapped": close(); if (W.CABLE_WRAPPED) setTimeout(W.CABLE_WRAPPED.open, 50); return;
-      case "lounge": close(); if (W.CABLE_LOUNGE) setTimeout(W.CABLE_LOUNGE.open, 50); else toast("The Members Lounge is still loading. Try again in a moment."); return;
+      case "lounge": close(); if (W.CABLE_LOUNGE) setTimeout(W.CABLE_LOUNGE.open, 50); else toast("The Cable+ Lounge is still loading. Try again in a moment."); return;
       case "badges": close(); if (W.CABLE_BADGES) setTimeout(W.CABLE_BADGES.open, 50); else toast("Badges are still loading. Try again in a moment."); return;
       case "mytheme": close(); if (W.CABLE_THEME && W.CABLE_THEME.customize) setTimeout(W.CABLE_THEME.customize, 50); return;
       case "slot": SLOT = Math.max(0, Math.min(2, +(el && el.dataset.s) || 0)); return go("slot");
@@ -538,9 +538,9 @@
       case "unpend": write(LS_PEND, null); clearTimeout(pollT); toast("Cleared."); return go("card");
       case "welcome": case "lineup": case "home": case "join": case "card": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
       case "cash": if (W.HKDonate) { if (isTV()) W.HKDonate.open(); else W.HKDonate.go(); } return;
-      case "proof": return send("Proof of donation", "Hi! I donated (" + plansTxt() + ") to " + cfg.cashtag + (cfg.venmo ? " / " + cfg.venmo : "") + " for Cable Perks. My payment screenshot is attached.\n\nCash App or Venmo name on the payment: ", "Attach your screenshot and send.");
+      case "proof": return send("Proof of donation", "Hi! I donated (" + plansTxt() + ") to " + cfg.cashtag + (cfg.venmo ? " / " + cfg.venmo : "") + " for Cable+. My payment screenshot is attached.\n\nCash App or Venmo name on the payment: ", "Attach your screenshot and send.");
       case "doadunlock": var ea = adUnlock(val("code")); if (ea) return msg(ea); toast("\u2714 Cable After Dark unlocked for 31 days. Tune to 900.", 4000); close(); return;
-      case "dounlock": var e = unlock(val("code")); if (e) return msg(e); if (pend() && hashOf(pend().code) === st.h) write(LS_PEND, null); toast("\u2714 Cable Perks unlocked. Thank you!", 3500); return go(read(LS_NAME) ? "home" : "welcome");
+      case "dounlock": var e = unlock(val("code")); if (e) return msg(e); if (pend() && hashOf(pend().code) === st.h) write(LS_PEND, null); toast("\u2714 Cable+ unlocked. Thank you!", 3500); return go(read(LS_NAME) ? "home" : "welcome");
       case "savename":
         var wn = val("nm").replace(/\s+/g, " ").slice(0, 24); write(LS_NAME, wn || null);
         toast(wn ? "\ud83d\udc4b Saved. See you next time, " + wn + "!" : "Name cleared.", 3000); close(); if (wn) setTimeout(function () { welcome(true); }, 300); return;
@@ -584,7 +584,7 @@
   }
   function close() { if (KB) { kbStopPhone(); KB = null; } if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
   function nag(what) {
-    toast((what || "That") + " is a Cable Perks feature.", 3000);
+    toast((what || "That") + " is a Cable+ feature.", 3000);
     open(on() ? "home" : cardOn() ? "card" : "join");
     return false;
   }
@@ -630,7 +630,7 @@
     if (!on()) return;
     try { if (!force && sessionStorage.getItem("cable_welcomed")) return; sessionStorage.setItem("cable_welcomed", "1"); } catch (e) {}
     var nm = read(LS_NAME) || "", ov = D.createElement("div"), tv = isTV();
-    var sub = isLife() ? "Cable Perks Founder \u00b7 Lifetime" : st.sub ? "Cable Perks Member" : "Cable Perks Member \u00b7 " + daysLeft() + " day" + (daysLeft() === 1 ? "" : "s") + " left";
+    var sub = isLife() ? "Cable+ Founder \u00b7 Lifetime" : st.sub ? "Cable+ Member" : "Cable+ Member \u00b7 " + daysLeft() + " day" + (daysLeft() === 1 ? "" : "s") + " left";
     ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Welcome");
     /* 2026-12-22: on the marble default look (redesign, no era theme) the welcome screen is white marble with the marble logo */
     var mb = /(^|\s)cbeta(\s|$)/.test(D.documentElement.className) && !D.documentElement.hasAttribute("data-theme");
@@ -652,7 +652,7 @@
 
   setInterval(hookBack, 700);
   loadCfg();
-  // ?perks=home|card|join|unlock opens Perks on that screen (join.html's "Open Cable" after a card checkout)
+  // ?perks=home|card|join|unlock opens Cable+ on that screen (join.html's "Open Cable" after a card checkout)
   try { var qv = /[?&]perks=(home|card|join|unlock)(&|$)/.exec(location.search); if (qv) { var qo = function () { setTimeout(function () { if (!box) open(qv[1]); }, 1500); }; if (D.readyState === "complete") qo(); else W.addEventListener("load", qo); } } catch (e) {}
 
   W.CABLE_PERKS = { welcome: welcome, adOn: adOn, adDaysLeft: function () { return adOn() ? Math.ceil((ad.until - Date.now()) / DAY) : 0; }, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf, cardOn: cardOn, _subsOf: subsOf, _reload: loadCfg, _acct: function () { return ACC; } };

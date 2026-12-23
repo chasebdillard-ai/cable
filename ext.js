@@ -20,7 +20,7 @@
     toast._t = setTimeout(function () { t.hidden = true; }, ms || 2800);
   }
   function perk() { var p = W.CABLE_PERKS; return !!(p && p.on()); }
-  function nag(what) { var p = W.CABLE_PERKS; if (p) p.nag(what); else toast(what + " is a Cable Perks feature."); return false; }
+  function nag(what) { var p = W.CABLE_PERKS; if (p) p.nag(what); else toast(what + " is a Cable+ feature."); return false; }
   function hpin(p) { var h = 2166136261, s = "cable-kpin:" + p; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul ? Math.imul(h, 16777619) : (h * 16777619) | 0; } return (h >>> 0).toString(36); }
 
   /* ---------- hooks ---------- */
