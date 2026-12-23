@@ -3,8 +3,6 @@
 https://a-cdn.klowdtv.com/live2/reelz_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="ion" tvg-chno="7" channel-number="7" tvg-name="ION" tvg-logo="https://watch.cable-tv.workers.dev/logos/ion.png" group-title="Drama",ION
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/playlist.m3u8
-#EXTINF:-1 tvg-id="afv" tvg-chno="15" channel-number="15" tvg-name="America's Funniest Videos" tvg-logo="https://watch.cable-tv.workers.dev/logos/afv.png" group-title="Comedy",America's Funniest Videos
-https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="bloomorig" tvg-chno="16" channel-number="16" tvg-name="Bloomberg Originals" tvg-logo="https://watch.cable-tv.workers.dev/logos/bloomorig.png" group-title="Documentary",Bloomberg Originals
 https://2fa38f3b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQmxvb21iZXJnT3JpZ2luYWxzLTFfSExT/playlist.m3u8
 #EXTINF:-1 tvg-id="stadium" tvg-chno="18" channel-number="18" tvg-name="Stadium" tvg-logo="https://watch.cable-tv.workers.dev/logos/stadium.png" group-title="Sports",Stadium
@@ -251,6 +249,8 @@ https://linear-43.frequency.stream/dist/24i/43/hls/master/playlist.m3u8
 https://vsin-sgrewind.streamguys1.com/scte/live-2k/playlist.m3u8
 #EXTINF:-1 tvg-id="historian" tvg-chno="171" channel-number="171" tvg-name="Historian" tvg-logo="https://watch.cable-tv.workers.dev/logos/historian.png" group-title="Documentary",Historian
 https://3a542e42.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEdfSGlzdG9yaWFuX0hMUw/playlist.m3u8
+#EXTINF:-1 tvg-id="afv" tvg-chno="172" channel-number="172" tvg-name="America's Funniest Videos" tvg-logo="https://watch.cable-tv.workers.dev/logos/afv.png" group-title="Comedy",America's Funniest Videos
+https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="fightnetwork" tvg-chno="176" channel-number="176" tvg-name="Fight Network" tvg-logo="https://watch.cable-tv.workers.dev/logos/fightnetwork.png" group-title="Combat",Fight Network
 https://a-cdn.klowdtv.com/live2/fight_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="fueltv" tvg-chno="178" channel-number="178" tvg-name="FUEL TV" tvg-logo="https://watch.cable-tv.workers.dev/logos/fueltv.png" group-title="Sports",FUEL TV

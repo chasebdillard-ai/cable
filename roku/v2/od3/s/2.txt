@@ -1573,52 +1573,52 @@ mtv cribs downtown julie brown michael rosenbaum chad reed	58905
 mtv cribs gorillaz	58906
 mtv cribs linkin park 2001	58907
 mtv cribs twiggy ramirez	58908
-bates motel s1 e1 first you dream then you die	58909
-bates motel s1 e2 nice town you picked norma	58910
-bates motel s1 e3 whats wrong with norman	58911
-bates motel s1 e4 trust me	58912
-bates motel s1 e5 ocean view	58913
-bates motel s1 e6 the truth	58914
-bates motel s1 e7 the man in number 9	58915
-bates motel s1 e8 a boy & his dog	58916
-bates motel s1 e9 underwater	58917
-bates motel s1 e10 midnight	58918
-bates motel s2 e1 gone but not forgotten	58919
-bates motel s2 e2 shadow of a doubt	58920
-bates motel s2 e3 caleb	58921
-bates motel s2 e4 check out	58922
-bates motel s2 e6 plunge	58923
-bates motel s2 e7 presumed innocent	58924
-bates motel s2 e8 meltdown	58925
-bates motel s2 e9 the box	58926
-bates motel s2 e10 the immutable truth	58927
-bates motel s3 e1 a death in the family	58928
-bates motel s3 e2 the arcanum club	58929
-bates motel s3 e4 unbreak able	58930
-bates motel s3 e5 the deal	58931
-bates motel s3 e6 norma louise	58932
-bates motel s3 e7 the last supper	58933
-bates motel s3 e9 crazy	58934
-bates motel s3 e10 unconscious	58935
-bates motel s4 e1 a danger to himself & others	58936
-bates motel s4 e2 goodnight mother	58937
-bates motel s4 e3 til death do you part	58938
-bates motel s4 e4 lights of winter	58939
-bates motel s4 e5 refraction	58940
-bates motel s4 e7 theres no place like home	58941
-bates motel s4 e8 unfaithful	58942
-bates motel s4 e9 forever	58943
-bates motel s4 e10 norman	58944
-bates motel s5 e1 dark paradise	58945
-bates motel s5 e2 the convergence of the twain	58946
-bates motel s5 e3 bad blood	58947
-bates motel s5 e4 hidden	58948
-bates motel s5 e5 dreams die first	58949
-bates motel s5 e6 marion	58950
-bates motel s5 e7 inseparable	58951
-bates motel s5 e8 the body	58952
-bates motel s5 e9 visiting hours	58953
-bates motel s5 e10 the cord	58954
+bates motel s1 e1 first you dream then you die bates motel	58909
+bates motel s1 e2 nice town you picked norma bates motel	58910
+bates motel s1 e3 whats wrong with norman bates motel	58911
+bates motel s1 e4 trust me bates motel	58912
+bates motel s1 e5 ocean view bates motel	58913
+bates motel s1 e6 the truth bates motel	58914
+bates motel s1 e7 the man in number 9 bates motel	58915
+bates motel s1 e8 a boy & his dog bates motel	58916
+bates motel s1 e9 underwater bates motel	58917
+bates motel s1 e10 midnight bates motel	58918
+bates motel s2 e1 gone but not forgotten bates motel	58919
+bates motel s2 e2 shadow of a doubt bates motel	58920
+bates motel s2 e3 caleb bates motel	58921
+bates motel s2 e4 check out bates motel	58922
+bates motel s2 e6 plunge bates motel	58923
+bates motel s2 e7 presumed innocent bates motel	58924
+bates motel s2 e8 meltdown bates motel	58925
+bates motel s2 e9 the box bates motel	58926
+bates motel s2 e10 the immutable truth bates motel	58927
+bates motel s3 e1 a death in the family bates motel	58928
+bates motel s3 e2 the arcanum club bates motel	58929
+bates motel s3 e4 unbreak able bates motel	58930
+bates motel s3 e5 the deal bates motel	58931
+bates motel s3 e6 norma louise bates motel	58932
+bates motel s3 e7 the last supper bates motel	58933
+bates motel s3 e9 crazy bates motel	58934
+bates motel s3 e10 unconscious bates motel	58935
+bates motel s4 e1 a danger to himself & others bates motel	58936
+bates motel s4 e2 goodnight mother bates motel	58937
+bates motel s4 e3 til death do you part bates motel	58938
+bates motel s4 e4 lights of winter bates motel	58939
+bates motel s4 e5 refraction bates motel	58940
+bates motel s4 e7 theres no place like home bates motel	58941
+bates motel s4 e8 unfaithful bates motel	58942
+bates motel s4 e9 forever bates motel	58943
+bates motel s4 e10 norman bates motel	58944
+bates motel s5 e1 dark paradise bates motel	58945
+bates motel s5 e2 the convergence of the twain bates motel	58946
+bates motel s5 e3 bad blood bates motel	58947
+bates motel s5 e4 hidden bates motel	58948
+bates motel s5 e5 dreams die first bates motel	58949
+bates motel s5 e6 marion bates motel	58950
+bates motel s5 e7 inseparable bates motel	58951
+bates motel s5 e8 the body bates motel	58952
+bates motel s5 e9 visiting hours bates motel	58953
+bates motel s5 e10 the cord bates motel	58954
 a nero wolfe mystery death of a doxy	58955
 a nero wolfe mystery the golden spiders pilot	58956
 a nero wolfe mystery s1 e1	58957
@@ -1652,85 +1652,85 @@ live pd wanted s1 e7	58984
 live pd wanted s1 e8	58985
 live pd wanted s1 e9	58986
 live pd wanted s1 e10	58987
-beyond scared straight s1 e1 chowchilla	58988
-beyond scared straight s1 e2 jessup	58989
-beyond scared straight s1 e3 corcoran	58990
-beyond scared straight s1 e4 lieber	58991
-beyond scared straight s1 e5 san quentin	58992
-beyond scared straight s1 e6 hagerstown	58993
-beyond scared straight s1 e7 jessup womens prison	58994
-beyond scared straight s2 e1 mecklenburg county nc	58995
-beyond scared straight s2 e2 oakland county mi	58996
-beyond scared straight s2 e3 portsmouth county va	58997
-beyond scared straight s2 e4 oklahoma county ok	58998
-beyond scared straight s2 e5 san bernardino county ca boys	58999
-beyond scared straight s2 e6 richland county sc	59000
-beyond scared straight s2 e7 st clair county il	59001
-beyond scared straight s2 e8 san bernardino county ca girls	59002
-beyond scared straight s2 e9 western tidewater regional jail va	59003
-beyond scared straight s2 e10 queen annes county md	59004
-beyond scared straight s2 e11 oakland county mi girls	59005
-beyond scared straight s2 e12 hampton roads regional jail va	59006
-beyond scared straight s3 e1 boston ma girls	59007
-beyond scared straight s3 e2 jacksonville fl boys	59008
-beyond scared straight s3 e3 st clair county jail il the return of ice mike	59009
-beyond scared straight s3 e4 hudson county nj	59010
-beyond scared straight s3 e5 oklahoma county ok the return of tiny	59011
-beyond scared straight s3 e6 san bernardino ca parents & sons	59012
-beyond scared straight s3 e7 lake county fl	59013
-beyond scared straight s3 e8 fulton county ga	59014
-beyond scared straight s3 e9 hampton roads va teen takedown	59015
-beyond scared straight s3 e10 richland county sc girls	59016
-beyond scared straight s3 e11 oneida county ny boys	59017
-beyond scared straight s3 e12 oklahoma county ok drama queen	59018
-beyond scared straight s3 e13 floyd county ga	59019
-beyond scared straight s3 e14 portsmouth county va taking the rap	59020
-beyond scared straight s3 e15 western tidewater va	59021
-beyond scared straight s3 e16 suffolk county ma boys	59022
-beyond scared straight s3 e17 follow up special	59023
-beyond scared straight s4 e1 oneida county ny girls	59024
-beyond scared straight s4 e2 floyd county jail ga deputy kyle returns	59025
-beyond scared straight s4 e3 western tidewater regional jail va big & bad	59026
-beyond scared straight s4 e4 lake county fl	59027
-beyond scared straight s4 e5 oakland county mi family matters	59028
-beyond scared straight s4 e6 st clair county il the return of hustle man	59029
-beyond scared straight s4 e7 douglas county ga	59030
-beyond scared straight s4 e8 hampton roads va girls fight back	59031
-beyond scared straight s4 e9 richland county sc truth or consequences	59032
-beyond scared straight s5 e1 albuquerque nm dance bieber dance	59033
-beyond scared straight s5 e2 floyd county ga snitches get stitches	59034
-beyond scared straight s5 e3 oklahoma county ok insane and chaos	59035
-beyond scared straight s5 e4 queen annes county md outside and inside	59036
-beyond scared straight s5 e5 fulton county ga	59037
-beyond scared straight s5 e6 charlotte county fl	59038
-beyond scared straight s5 e7 st clair il	59039
-beyond scared straight s5 e8 dougherty county ga	59040
-beyond scared straight s6 e2 douglas county ga a familys loss	59041
-beyond scared straight s6 e4 st clair county il precious time	59042
-beyond scared straight s6 e5 portsmouth county va without my daddy	59043
-beyond scared straight s6 e6 oklahoma county ok teen father	59044
-beyond scared straight s6 e7 dougherty county ga song for sandals	59045
-beyond scared straight s6 e8 fulton county ga my father the inmate	59046
-beyond scared straight s7 e2 chester county sc girls	59047
-beyond scared straight s7 e3 san bernadino ca hold on turbo	59048
-beyond scared straight s7 e4 hampton roads va jailhouse rap	59049
-beyond scared straight s7 e5 douglas county ga judgement day	59050
-beyond scared straight s7 e6 fulton county ga blood orange	59051
-beyond scared straight s8 e1 oklahoma county ok tears of a clown	59052
-beyond scared straight s8 e2 western tidewater regional jail va mother and child reunion	59053
-beyond scared straight s8 e3 st clair county il history of violence	59054
-beyond scared straight s8 e4 fulton county ga facing foxxxxy	59055
-beyond scared straight s8 e5 chester county sc the harder they fall	59056
-beyond scared straight s9 e1 fulton county ga wasted time	59057
-beyond scared straight s9 e2 floyd county ga dep lyle lays down the law	59058
-beyond scared straight s9 e3 portsmouth county va jail house cookies	59059
-beyond scared straight s9 e5 dougherty county ga weekend worriers	59060
-beyond scared straight s9 e6 douglas county ga concrete & steel	59061
-beyond scared straight s9 e7 richland county sc final jeopardy	59062
-beyond scared straight s9 e8 oklahoma city ok uncle inmate	59063
-beyond scared straight s9 e9 st clair county il lexis lockup lash out	59064
-beyond scared straight s9 e10 douglas county ga buttoning buttons	59065
-beyond scared straight s9 e11 lights out	59066
+beyond scared straight s1 e1 chowchilla beyond scared straight	58988
+beyond scared straight s1 e2 jessup beyond scared straight	58989
+beyond scared straight s1 e3 corcoran beyond scared straight	58990
+beyond scared straight s1 e4 lieber beyond scared straight	58991
+beyond scared straight s1 e5 san quentin beyond scared straight	58992
+beyond scared straight s1 e6 hagerstown beyond scared straight	58993
+beyond scared straight s1 e7 jessup womens prison beyond scared straight	58994
+beyond scared straight s2 e1 mecklenburg county nc beyond scared straight	58995
+beyond scared straight s2 e2 oakland county mi beyond scared straight	58996
+beyond scared straight s2 e3 portsmouth county va beyond scared straight	58997
+beyond scared straight s2 e4 oklahoma county ok beyond scared straight	58998
+beyond scared straight s2 e5 san bernardino county ca boys beyond scared straight	58999
+beyond scared straight s2 e6 richland county sc beyond scared straight	59000
+beyond scared straight s2 e7 st clair county il beyond scared straight	59001
+beyond scared straight s2 e8 san bernardino county ca girls beyond scared straight	59002
+beyond scared straight s2 e9 western tidewater regional jail va beyond scared straight	59003
+beyond scared straight s2 e10 queen annes county md beyond scared straight	59004
+beyond scared straight s2 e11 oakland county mi girls beyond scared straight	59005
+beyond scared straight s2 e12 hampton roads regional jail va beyond scared straight	59006
+beyond scared straight s3 e1 boston ma girls beyond scared straight	59007
+beyond scared straight s3 e2 jacksonville fl boys beyond scared straight	59008
+beyond scared straight s3 e3 st clair county jail il the return of ice mike beyond scared straight	59009
+beyond scared straight s3 e4 hudson county nj beyond scared straight	59010
+beyond scared straight s3 e5 oklahoma county ok the return of tiny beyond scared straight	59011
+beyond scared straight s3 e6 san bernardino ca parents & sons beyond scared straight	59012
+beyond scared straight s3 e7 lake county fl beyond scared straight	59013
+beyond scared straight s3 e8 fulton county ga beyond scared straight	59014
+beyond scared straight s3 e9 hampton roads va teen takedown beyond scared straight	59015
+beyond scared straight s3 e10 richland county sc girls beyond scared straight	59016
+beyond scared straight s3 e11 oneida county ny boys beyond scared straight	59017
+beyond scared straight s3 e12 oklahoma county ok drama queen beyond scared straight	59018
+beyond scared straight s3 e13 floyd county ga beyond scared straight	59019
+beyond scared straight s3 e14 portsmouth county va taking the rap beyond scared straight	59020
+beyond scared straight s3 e15 western tidewater va beyond scared straight	59021
+beyond scared straight s3 e16 suffolk county ma boys beyond scared straight	59022
+beyond scared straight s3 e17 follow up special beyond scared straight	59023
+beyond scared straight s4 e1 oneida county ny girls beyond scared straight	59024
+beyond scared straight s4 e2 floyd county jail ga deputy kyle returns beyond scared straight	59025
+beyond scared straight s4 e3 western tidewater regional jail va big & bad beyond scared straight	59026
+beyond scared straight s4 e4 lake county fl beyond scared straight	59027
+beyond scared straight s4 e5 oakland county mi family matters beyond scared straight	59028
+beyond scared straight s4 e6 st clair county il the return of hustle man beyond scared straight	59029
+beyond scared straight s4 e7 douglas county ga beyond scared straight	59030
+beyond scared straight s4 e8 hampton roads va girls fight back beyond scared straight	59031
+beyond scared straight s4 e9 richland county sc truth or consequences beyond scared straight	59032
+beyond scared straight s5 e1 albuquerque nm dance bieber dance beyond scared straight	59033
+beyond scared straight s5 e2 floyd county ga snitches get stitches beyond scared straight	59034
+beyond scared straight s5 e3 oklahoma county ok insane and chaos beyond scared straight	59035
+beyond scared straight s5 e4 queen annes county md outside and inside beyond scared straight	59036
+beyond scared straight s5 e5 fulton county ga beyond scared straight	59037
+beyond scared straight s5 e6 charlotte county fl beyond scared straight	59038
+beyond scared straight s5 e7 st clair il beyond scared straight	59039
+beyond scared straight s5 e8 dougherty county ga beyond scared straight	59040
+beyond scared straight s6 e2 douglas county ga a familys loss beyond scared straight	59041
+beyond scared straight s6 e4 st clair county il precious time beyond scared straight	59042
+beyond scared straight s6 e5 portsmouth county va without my daddy beyond scared straight	59043
+beyond scared straight s6 e6 oklahoma county ok teen father beyond scared straight	59044
+beyond scared straight s6 e7 dougherty county ga song for sandals beyond scared straight	59045
+beyond scared straight s6 e8 fulton county ga my father the inmate beyond scared straight	59046
+beyond scared straight s7 e2 chester county sc girls beyond scared straight	59047
+beyond scared straight s7 e3 san bernadino ca hold on turbo beyond scared straight	59048
+beyond scared straight s7 e4 hampton roads va jailhouse rap beyond scared straight	59049
+beyond scared straight s7 e5 douglas county ga judgement day beyond scared straight	59050
+beyond scared straight s7 e6 fulton county ga blood orange beyond scared straight	59051
+beyond scared straight s8 e1 oklahoma county ok tears of a clown beyond scared straight	59052
+beyond scared straight s8 e2 western tidewater regional jail va mother and child reunion beyond scared straight	59053
+beyond scared straight s8 e3 st clair county il history of violence beyond scared straight	59054
+beyond scared straight s8 e4 fulton county ga facing foxxxxy beyond scared straight	59055
+beyond scared straight s8 e5 chester county sc the harder they fall beyond scared straight	59056
+beyond scared straight s9 e1 fulton county ga wasted time beyond scared straight	59057
+beyond scared straight s9 e2 floyd county ga dep lyle lays down the law beyond scared straight	59058
+beyond scared straight s9 e3 portsmouth county va jail house cookies beyond scared straight	59059
+beyond scared straight s9 e5 dougherty county ga weekend worriers beyond scared straight	59060
+beyond scared straight s9 e6 douglas county ga concrete & steel beyond scared straight	59061
+beyond scared straight s9 e7 richland county sc final jeopardy beyond scared straight	59062
+beyond scared straight s9 e8 oklahoma city ok uncle inmate beyond scared straight	59063
+beyond scared straight s9 e9 st clair county il lexis lockup lash out beyond scared straight	59064
+beyond scared straight s9 e10 douglas county ga buttoning buttons beyond scared straight	59065
+beyond scared straight s9 e11 lights out beyond scared straight	59066
 mysteries of the bible s1 e1 moses at mt sinai	59067
 mysteries of the bible s1 e2 jesus in the galilee	59068
 mysteries of the bible s1 e3 joshua at the wall of jericho	59069
@@ -1849,16 +1849,16 @@ private sessions s3 e2 annie lennox	59185
 private sessions s3 e14 daughtry	59186
 private sessions s3 e15 third eye blind	59187
 private sessions blondie	59188
-the first 48 s7 e12 late night car crash escalates to a shooting	59189
-the first 48 s7 e6 local media complicates a mass murder investigation	59190
-the first 48 s9 e4 man murdered over 10 pounds of weed	59191
-the first 48 s8 e11 man murdered in clothing store	59192
-the first 48 s8 e14 man murdered on his 46th birthday	59193
-the first 48 s7 e8 man tied up and murdered during a robbery	59194
-the first 48 s9 e1 married couple murdered in front of their two young kids	59195
-the first 48 s6 e6 mechanic shot to death in his shop	59196
-the first 48 s8 e17 murdered mother forces detective to race against the clock	59197
-the first 48 s8 e5 murdered womans hostile friends delay investigation	59198
+the first 48 s7 e12 late night car crash escalates to a shooting the first 48	59189
+the first 48 s7 e6 local media complicates a mass murder investigation the first 48	59190
+the first 48 s9 e4 man murdered over 10 pounds of weed the first 48	59191
+the first 48 s8 e11 man murdered in clothing store the first 48	59192
+the first 48 s8 e14 man murdered on his 46th birthday the first 48	59193
+the first 48 s7 e8 man tied up and murdered during a robbery the first 48	59194
+the first 48 s9 e1 married couple murdered in front of their two young kids the first 48	59195
+the first 48 s6 e6 mechanic shot to death in his shop the first 48	59196
+the first 48 s8 e17 murdered mother forces detective to race against the clock the first 48	59197
+the first 48 s8 e5 murdered womans hostile friends delay investigation the first 48	59198
 biography al capone scarface	59199
 biography bill gates sultan of software	59200
 biography charles and anne lindbergh alone together	59201
