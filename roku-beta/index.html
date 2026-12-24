@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cable · Roku Beta Testing</title>
-<meta name="description" content="Help test Cable on Roku before everyone else. 20 spots, first come, first served.">
+<title>Cable · Roku Beta Project</title>
+<meta name="description" content="Join the Cable Roku Beta Project: test Cable on Roku before everyone else. $10 one-time, 20 spots, first come, first served.">
 <meta name="theme-color" content="#f7f7f5">
-<meta property="og:title" content="Cable Roku Beta Testing">
-<meta property="og:description" content="Help test Cable on Roku before everyone else. 20 spots, first come, first served.">
+<meta property="og:title" content="Cable Roku Beta Project">
+<meta property="og:description" content="Join the Cable Roku Beta Project: test Cable on Roku before everyone else. $10 one-time, 20 spots, first come, first served.">
 <meta property="og:image" content="https://watch.cable-tv.workers.dev/og.png?v=m1">
 <meta property="og:url" content="https://watch.cable-tv.workers.dev/roku-beta/">
 <link rel="icon" type="image/png" href="/favicon-32.png?v=m1" sizes="32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=m1">
-<!-- 2026-12-24 Roku Beta sign-up (Chase): standalone, self-contained page (no app.js, no shared CSS). First come, first served;
-     spots are handed out by the Cloudflare Worker cable-beta (repo workers/cable-beta). The spot count is fetched live on every
-     load (cache: no-store), so a cached copy of this page never shows stale numbers. Owner list: /roku-beta/list/ -->
+<!-- 2026-12-24 Roku Beta Project sign-up (Chase): standalone, self-contained page (no app.js, no shared CSS).
+     PAID: $10 one-time per spot, card only at Square checkout, 20 spots, first come first served. The form makes a 30-minute
+     hold at the Cloudflare Worker cable-beta (repo workers/cable-beta), then sends the viewer to that hold's own Square payment
+     link. Payments are matched within ~5 min by the GitHub Action perks-square.yml (POST /square-sync). The hold's token is kept
+     in localStorage ("cable_rokubeta") so returning (or Square's redirect to ?paid=1&r=REF) shows the result; viewers on another
+     device can look up their spot by Roku email. Counts are fetched live (no-store). Owner list: /roku-beta/list/ -->
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Sora;src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -70,6 +73,22 @@ input:focus,select:focus,textarea:focus{border-color:#2557d6;outline:none;box-sh
 .spin{display:inline-block;width:14px;height:14px;border:2px solid #999;border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
 .btn .spin{border-color:#fff;border-top-color:transparent}
 @keyframes s{to{transform:rotate(360deg)}}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin:14px 0 4px}
+.price b{font:800 2.3rem/1 Sora,Inter,sans-serif;letter-spacing:-.02em}
+.price span{font-weight:700;color:#3c3f45}
+.cardonly{display:flex;gap:10px;align-items:flex-start;background:#eef3ff;border:1px solid #d5e0fb;color:#1f3d8a;border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.4;margin:8px 0 6px}
+.cardonly svg{width:20px;height:20px;flex:none;margin-top:1px}
+.cardonly b{color:#16307a}
+.fine{font-size:.82rem;color:#5d6168;margin:10px 0 0}
+.wait{text-align:center}
+.wait .big{font:800 2.6rem/1 Sora,Inter,sans-serif;color:#2557d6;margin:6px 0}
+.btn.alt{background:#ecece8;color:#1b1d21}
+a.btn{text-decoration:none;text-align:center;line-height:1}
+.lk{margin-top:18px;border-top:1px solid #ecece8;padding-top:14px}
+.lk summary{cursor:pointer;font-weight:700;color:#2557d6;font-size:.92rem}
+.lk form{display:flex;gap:8px;margin-top:10px}.lk input{flex:1}.lk .btn{width:auto;margin:0;padding:12px 18px}
+.lkr{font-size:.92rem;margin-top:8px;font-weight:600}
+.warn{background:#fff6e0;border:1px solid #f1dca4;color:#6b4a00;border-radius:12px;padding:10px 12px;font-size:.9rem;margin:10px 0}
 @media (min-width:720px){main{padding-top:48px}.card{padding:32px 34px}h1{font-size:2.05rem}.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}.spin{animation:none}}
 </style>
@@ -83,43 +102,83 @@ input:focus,select:focus,textarea:focus{border-color:#2557d6;outline:none;box-sh
 <script>
 (function () {
   "use strict";
-  var API = "https://cable-beta.cable-tv.workers.dev";
+  var API = "https://cable-beta.cable-tv.workers.dev", LS = "cable_rokubeta";
   var DEVICES = ["Roku Express", "Roku Express 4K+", "Roku Streaming Stick", "Roku Streaming Stick 4K", "Roku Ultra", "Roku TV (built-in)", "Other"];
   var FREQS = ["Every day", "A few times a week", "About once a week", "Now and then", "I'm new to Cable"];
-  var D = document, app = D.getElementById("app"), last = null;
+  var CARD_ONLY = "Card only. Spots are confirmed automatically by matching your card payment at Square checkout, so we can\u2019t accept Cash App, Venmo or PayPal for the Roku Beta.";
+  var D = document, app = D.getElementById("app"), last = null, poll = null, Q = new URLSearchParams(location.search);
   function $(s) { return D.querySelector(s); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function opts(list, ph) { return '<option value="">' + esc(ph) + "</option>" + list.map(function (x) { return '<option>' + esc(x) + "</option>"; }).join(""); }
   var TV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg>';
-
-  function status() {
-    return fetch(API + "/status", { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); });
+  var CARD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>';
+  function cardOnly() { return '<div class="cardonly">' + CARD + '<span>' + esc(CARD_ONLY) + '</span></div>'; }
+  function saved() { try { return JSON.parse(localStorage.getItem(LS) || "null") || null; } catch (e) { return null; } }
+  function save(o) { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
+  function stop() { if (poll) { clearInterval(poll); poll = null; } }
+  function get(path) { return fetch(API + path, { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
+  function post(path, body) {
+    return fetch(API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store" })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { st: r.status, j: j }; }); });
   }
+  function status() { return get("/status"); }
+  function minsLeft(t) { return Math.max(0, Math.min(30, Math.ceil((t - Date.now()) / 60000))); }
+  function top() { try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); } }
   function spotsHtml(s) {
     var left = Math.max(0, s.cap - s.taken), pct = Math.min(100, Math.round(100 * s.taken / Math.max(1, s.cap)));
     return '<div class="spots"><b id="left">' + left + '</b><span>of ' + s.cap + ' spots left<small>First come, first served</small></span></div>'
       + '<div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>';
   }
+  function lookupHtml() {
+    return '<details class="lk"><summary>Already paid? Check your spot</summary><form id="lkf" novalidate><input type="email" id="lke" inputmode="email" autocomplete="email" placeholder="Your Roku email" aria-label="Your Roku email">'
+      + '<button class="btn alt" type="submit">Check</button></form><div class="lkr" id="lkr" role="status"></div></details>';
+  }
+  function wireLookup() {
+    var f = $("#lkf"); if (!f) return;
+    f.onsubmit = function (e) {
+      e.preventDefault(); var em = ($("#lke").value || "").trim(), out = $("#lkr");
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) { out.textContent = "Enter the Roku email you signed up with."; return; }
+      out.textContent = "Checking\u2026";
+      post("/lookup", { email: em }).then(function (x) {
+        var j = x.j || {};
+        if (x.st !== 200) { out.textContent = j.msg || "Couldn\u2019t check right now."; return; }
+        if (j.status === "paid") return showPaid({ spot: j.spot, cap: j.cap, email: em });
+        out.textContent = j.status === "pending" ? "Your spot is on hold. If you\u2019ve paid, it\u2019s confirmed within about 5 minutes."
+          : j.status === "needs_refund" ? "We got your payment after all spots filled. Chase will refund you in full."
+          : j.status === "expired" ? "That hold expired before a payment came through. You can sign up again if spots are left."
+          : "No sign-up found for that email.";
+      }).catch(function () { out.textContent = "Couldn\u2019t reach Cable. Check your connection."; });
+    };
+  }
   function showFull(s) {
-    app.innerHTML = '<div class="full"><div class="ic" aria-hidden="true">' + TV + '</div><h1>All ' + esc(s.cap) + ' Roku Beta spots are taken.</h1>'
-      + '<p>Thanks for the interest — watch for the next round.</p></div>';
-    D.title = "Cable · Roku Beta (full)";
+    stop();
+    app.innerHTML = '<div class="full"><div class="ic" aria-hidden="true">' + TV + '</div><h1>All ' + esc(s.cap) + ' spots are taken.</h1>'
+      + '<p>The Cable Roku Beta Project is full. Thanks for the interest — watch for the next round.</p>'
+      + (s.holds > 0 ? '<p class="fine">A few spots are on hold while people finish paying. If a payment doesn\u2019t come through within 30 minutes, that spot opens up again.</p>' : "")
+      + '</div>' + lookupHtml();
+    D.title = "Cable · Roku Beta Project (full)"; wireLookup();
   }
   function showError() {
-    app.innerHTML = '<h1>Roku Beta Testing</h1><p>We couldn\u2019t load the sign-up right now. Check your connection.</p><button class="btn" id="rt">Try again</button>';
+    stop();
+    app.innerHTML = '<h1>Cable Roku Beta Project</h1><p>We couldn\u2019t load the sign-up right now. Check your connection.</p><button class="btn" id="rt">Try again</button>';
     $("#rt").onclick = boot;
   }
-  function showForm(s) {
-    last = s;
-    app.innerHTML = '<div class="tag">' + TV + ' Roku Beta</div>'
+  function showForm(s, note) {
+    stop(); last = s;
+    app.innerHTML = '<div class="tag">' + TV + ' Roku Beta Project</div>'
       + '<h1>Test Cable on Roku before everyone else</h1>'
-      + '<p>We\u2019re building a brand-new Cable app for Roku and need ' + esc(s.cap) + ' testers to try early builds, find bugs and tell us what to fix.</p>'
+      + (note ? '<div class="warn">' + esc(note) + '</div>' : "")
+      + '<p>We\u2019re building a brand-new Cable app for Roku and taking ' + esc(s.cap) + ' testers to try early builds, find bugs and tell us what to fix.</p>'
+      + '<div class="price"><b>$10</b><span>to join \u00b7 one-time</span></div>'
+      + cardOnly()
       + spotsHtml(s)
-      + '<ul class="perks"><li>Get new Roku builds of Cable first</li><li>Tell us what works and what doesn\u2019t</li><li>Open to everyone — no Cable+ needed</li></ul>'
+      + '<ul class="perks"><li>Your own spot in the Cable Roku beta channel, with new Roku builds before anyone else</li>'
+      + '<li>A direct line to tell us what works and what doesn\u2019t</li><li>Open to everyone — no Cable+ needed</li>'
+      + '<li>The beta runs for up to 120 days, per Roku\u2019s rules for beta channels</li></ul>'
       + '<form id="f" novalidate autocomplete="on">'
       + '<div class="f"><label class="l" for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="80" required></div>'
       + '<div class="f"><label class="l" for="roku_email">Email for your Roku account</label><input type="email" id="roku_email" name="roku_email" autocomplete="email" inputmode="email" maxlength="254" required>'
-      + '<div class="hint">Use the email you sign in to Roku with — the beta invite is sent to your Roku account.</div></div>'
+      + '<div class="hint">Use the email you sign in to Roku with — the beta invite is sent to your Roku account. Use this same email at checkout.</div></div>'
       + '<div class="row2"><div class="f"><label class="l" for="device">Roku device</label><select id="device" name="device" required>' + opts(DEVICES, "Choose your Roku") + '</select></div>'
       + '<div class="f"><label class="l" for="freq">How often do you watch Cable?</label><select id="freq" name="freq" required>' + opts(FREQS, "Choose one") + '</select></div></div>'
       + '<div class="f"><label class="l" for="device_other">Device details <em>(optional)</em></label><input type="text" id="device_other" name="device_other" maxlength="60" placeholder="e.g. TCL Roku TV 55&quot;, model 3820"></div>'
@@ -127,12 +186,16 @@ input:focus,select:focus,textarea:focus{border-color:#2557d6;outline:none;box-sh
       + '<div class="f"><label class="l" for="notes">Anything you want us to know? <em>(optional)</em> <span class="cnt" id="cnt">0/500</span></label><textarea id="notes" name="notes" maxlength="500"></textarea></div>'
       + '<div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>'
       + '<div class="f"><label class="chk" for="agree"><input type="checkbox" id="agree" name="agree"><span>I\u2019ll report bugs I find and keep beta builds private (no sharing, screenshots or posts).</span></label></div>'
-      + '<button class="btn" id="go" type="submit">Claim my spot</button><div class="err" id="er" role="alert"></div>'
-      + '</form>';
+      + '<button class="btn" id="go" type="submit">Hold my spot &amp; pay $10</button>'
+      + cardOnly()
+      + '<p class="fine">Your spot is held for 30 minutes while you pay at Square\u2019s secure checkout. $10, one-time, no subscription. If all spots fill before your payment completes, Chase refunds you in full.</p>'
+      + '<div class="err" id="er" role="alert"></div>'
+      + '</form>' + lookupHtml();
     var notes = $("#notes"), cnt = $("#cnt");
     notes.oninput = function () { cnt.textContent = notes.value.length + "/500"; };
-    $("#f").onsubmit = submit;
+    $("#f").onsubmit = submit; wireLookup();
     Array.prototype.forEach.call(D.querySelectorAll("#f input,#f select,#f textarea"), function (el) { el.addEventListener("input", function () { el.classList.remove("bad"); }); });
+    D.title = "Cable · Roku Beta Project";
   }
   function fail(msg, field) {
     $("#er").textContent = msg;
@@ -149,33 +212,94 @@ input:focus,select:focus,textarea:focus{border-color:#2557d6;outline:none;box-sh
     if (!v("freq")) return fail("Pick how often you watch Cable.", "freq");
     if (v("cable_email") && !re.test(v("cable_email"))) return fail("That Cable account email doesn\u2019t look right (or leave it blank).", "cable_email");
     if (!$("#agree").checked) return fail("Please agree to report bugs and keep beta builds private.", "agree");
+    var sv = saved();
     var body = { name: v("name"), roku_email: v("roku_email"), device: v("device"), device_other: v("device_other"), freq: v("freq"),
-      cable_email: v("cable_email"), notes: $("#notes").value.trim(), agree: true, website: $("#website").value };
-    var b = $("#go"); b.disabled = true; b.innerHTML = '<span class="spin"></span>Claiming your spot…';
-    fetch(API + "/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store" })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { st: r.status, j: j }; }); })
-      .then(function (x) {
-        if (x.st === 200 && x.j.ok) return success(x.j);
-        b.disabled = false; b.textContent = "Claim my spot";
-        if (x.j.error === "full") return showFull(x.j);
-        fail(x.j.msg || "Something went wrong. Try again.", x.j.field);
-      })
-      .catch(function () { b.disabled = false; b.textContent = "Claim my spot"; fail("Couldn\u2019t reach Cable. Check your connection and try again."); });
+      cable_email: v("cable_email"), notes: $("#notes").value.trim(), agree: true, website: $("#website").value, token: sv && sv.token || "" };
+    var b = $("#go"); b.disabled = true; b.innerHTML = '<span class="spin"></span>Holding your spot\u2026';
+    post("/signup", body).then(function (x) {
+      if (x.st === 200 && x.j.ok) { save({ token: x.j.token, ref: x.j.ref, email: x.j.email }); return showHold(x.j, true); }
+      b.disabled = false; b.innerHTML = "Hold my spot &amp; pay $10";
+      if (x.j.error === "full") return showFull(x.j);
+      fail(x.j.msg || "Something went wrong. Try again.", x.j.field);
+    }).catch(function () { b.disabled = false; b.innerHTML = "Hold my spot &amp; pay $10"; fail("Couldn\u2019t reach Cable. Check your connection and try again."); });
   }
-  function success(j) {
-    app.innerHTML = '<div class="ok"><div class="tag">' + TV + ' Roku Beta</div><h1>You\u2019re in!</h1>'
-      + '<div class="big">#' + esc(j.spot) + '</div><p>Spot #' + esc(j.spot) + ' of ' + esc(j.cap) + ' is yours.</p>'
-      + '<p>Chase will send your Roku beta invite to<br><span class="em">' + esc(j.email) + '</span></p>'
+  function showHold(j, go) {
+    stop();
+    app.innerHTML = '<div class="wait"><div class="tag">' + TV + ' Roku Beta Project</div><h1>Your spot is held</h1>'
+      + '<div class="big" id="ml">' + minsLeft(j.hold_until) + ' min</div><p>left to pay. Finish at Square\u2019s secure checkout and your spot is confirmed automatically.</p>'
+      + '<a class="btn" id="pay" href="' + esc(j.checkout_url) + '" rel="noopener">Continue to checkout \u00b7 $10</a>'
+      + cardOnly()
+      + '<p class="fine">At checkout, use <b>' + esc(j.email) + '</b> as your email. $10, one-time. After paying you\u2019ll come back here; it usually takes up to 5 minutes for the payment to show.</p>'
+      + (go ? '<p class="fine" id="rd"><span class="spin"></span>Taking you to checkout\u2026</p>' : '')
+      + '<button class="btn alt" id="ck" type="button" style="margin-top:14px">I\u2019ve paid \u2014 check now</button></div>';
+    D.title = "Cable · Roku Beta Project · spot held";
+    $("#ck").onclick = function () { showChecking(); };
+    top();
+    if (go) setTimeout(function () { if ($("#pay")) location.href = j.checkout_url; }, 1600);
+    poll = setInterval(function () { var m = $("#ml"); if (m) m.textContent = minsLeft(j.hold_until) + " min"; checkMine(true); }, 20000);
+  }
+  function showPaid(j) {
+    stop();
+    app.innerHTML = '<div class="ok"><div class="tag">' + TV + ' Roku Beta Project</div><h1>Payment received \u2014 you\u2019re spot #' + esc(j.spot) + '</h1>'
+      + '<div class="big">#' + esc(j.spot) + '</div><p>Spot #' + esc(j.spot) + ' of ' + esc(j.cap || 20) + ' is yours. Thanks for backing Cable on Roku.</p>'
+      + (j.email ? '<p>Chase will send your Roku beta invite to<br><span class="em">' + esc(j.email) + '</span></p>' : '<p>Chase will send your Roku beta invite to the Roku email you signed up with.</p>')
       + '<div class="steps"><h2>What happens next</h2><ol>'
       + '<li>Watch that inbox for your Cable Roku beta invite link.</li>'
       + '<li>Open the link signed in to that Roku account and add the Cable beta channel. It shows up on your Roku home screen.</li>'
       + '<li>Use it, and report any bugs you find. Please keep beta builds private.</li>'
+      + '<li>The beta runs for up to 120 days, per Roku\u2019s rules for beta channels.</li>'
       + '</ol></div></div>';
-    D.title = "Cable · You\u2019re in the Roku Beta";
-    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+    D.title = "Cable · You\u2019re in the Roku Beta Project"; top();
+  }
+  function showRefund() {
+    stop();
+    app.innerHTML = '<div class="full"><div class="ic" aria-hidden="true">' + TV + '</div><h1>All spots filled before your payment came through</h1>'
+      + '<p>We received your $10, but every spot was taken by the time it arrived. Chase will refund you in full \u2014 you don\u2019t need to do anything.</p></div>';
+  }
+  function showChecking(j) {
+    stop(); var t0 = Date.now();
+    app.innerHTML = '<div class="wait"><div class="tag">' + TV + ' Roku Beta Project</div><h1>Checking your payment\u2026</h1>'
+      + '<p><span class="spin"></span>Payments usually show up within 5 minutes. Keep this page open, or come back later \u2014 it remembers you on this device.</p>'
+      + (j && j.checkout_url ? '<p class="fine">Haven\u2019t paid yet? <a href="' + esc(j.checkout_url) + '">Back to checkout</a> (' + minsLeft(j.hold_until) + ' min left on your hold).</p>' : '')
+      + cardOnly() + '</div>' + lookupHtml();
+    D.title = "Cable · Roku Beta Project · checking payment"; wireLookup();
+    checkMine(true);
+    poll = setInterval(function () { if (Date.now() - t0 > 25 * 60000) { stop(); var h = D.querySelector(".wait h1"); if (h) h.textContent = "Still waiting on your payment"; return; } checkMine(true); }, 15000);
+  }
+  function route(j, s, fromPoll) {
+    if (j.status === "paid") return showPaid(j);
+    if (j.status === "needs_refund") return showRefund();
+    if (j.status === "pending") {
+      if (fromPoll) return; // stay on the current screen
+      if (Q.get("paid") === "1" || !j.checkout_url) return showChecking(j);
+      return showHold(j, false);
+    }
+    if (fromPoll && j.status !== "expired") return;
+    var go = function (st) { if (!st.open) return showFull(st); showForm(st, j.status === "expired" ? "Your last hold expired before a payment came through, so that spot was released. You can try again below." : ""); };
+    s ? go(s) : status().then(go).catch(showError);
+  }
+  function checkMine(fromPoll) {
+    var sv = saved(), r = Q.get("r") || "";
+    var q = sv && sv.token ? "?t=" + encodeURIComponent(sv.token) : (/^RB-[A-Z2-9]{8}$/.test(r) ? "?r=" + encodeURIComponent(r) : "");
+    if (!q) return Promise.resolve(null);
+    return get("/me" + q).then(function (j) {
+      if (sv && sv.email && !j.email) j.email = sv.email;
+      if (j.status === "none" && !fromPoll) return null;
+      route(j, null, fromPoll); return j;
+    }).catch(function () { return null; });
   }
   function boot() {
-    app.innerHTML = '<p><span class="spin"></span>Loading…</p>';
+    app.innerHTML = '<p><span class="spin"></span>Loading\u2026</p>';
+    var sv = saved(), r = Q.get("r") || "";
+    if ((sv && sv.token) || /^RB-/.test(r)) {
+      checkMine(false).then(function (j) {
+        if (j) return;
+        if (Q.get("paid") === "1") return showChecking();
+        status().then(function (s) { s.open ? showForm(s) : showFull(s); }).catch(showError);
+      });
+      return;
+    }
+    if (Q.get("paid") === "1") return showChecking();
     status().then(function (s) { s.open ? showForm(s) : showFull(s); }).catch(showError);
   }
   // keep the spot count live while the form is open (no re-render, so nothing typed is lost)
@@ -191,5 +315,6 @@ input:focus,select:focus,textarea:focus{border-color:#2557d6;outline:none;box-sh
   boot();
 })();
 </script>
+
 </body>
 </html>

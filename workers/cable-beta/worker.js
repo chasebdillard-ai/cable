@@ -1,31 +1,59 @@
 // Cloudflare Worker "cable-beta" (account 6b4b77a1384887b1f8d9639169296604, https://cable-beta.cable-tv.workers.dev/).
-// Cable Roku Beta sign-ups (2026-12-24, Chase): first come, first served, 20 spots (cap is changeable by the owner).
-// The public page is https://watch.cable-tv.workers.dev/roku-beta/ (repo roku-beta/index.html); the owner's list is
-// /roku-beta/list/ (repo roku-beta/list/index.html).
+// Cable Roku Beta Project sign-ups. 2026-12-24 (Chase): PAID, $10 one-time per spot, 20 spots, first come first served,
+// open to everyone. Card only (Square checkout; Cash App Pay / Afterpay turned off on every link).
+// Public page https://watch.cable-tv.workers.dev/roku-beta/ (repo roku-beta/index.html); owner list /roku-beta/list/.
 //
-// One SQLite-backed Durable Object (class Beta, one instance "main") holds every sign-up, so spots are handed out
-// atomically: a Durable Object runs one request at a time, so two people can never get the same spot or go past the cap.
+// How a spot is bought (no webhooks, and this Worker never stores the Square token):
+//   1. POST /signup -> a PENDING hold. The hold counts toward the cap for HOLD_MS (30 min to pay, as the page says) plus
+//      GRACE_MS (so a payment made in the last minute is still matched by the next sync before the spot is given away).
+//      The hold gets its own Square payment link from a pool of pre-made links. Each pool link is an order-based Square
+//      payment link whose order reference_id, payment note and redirect URL carry the hold's ref ("RB-xxxxxxxx"), so the
+//      payment is matched to the hold exactly. If the pool is empty the hold gets the one general link
+//      (square/links.json "roku_beta") and is matched by the email typed at Square checkout (case-insensitive).
+//   2. Every 5 min the GitHub Action perks-square.yml POSTs /square-sync with its repo secret SQUARE_ACCESS_TOKEN in
+//      the X-Square-Token header. The Worker uses that token only for the length of the request: checks it opens the
+//      Cable Square location, lists the location's recent payments, keeps the Roku Beta ones, matches them, tops the
+//      pool back up and deletes payment links that must no longer take money (paid or expired holds). Nothing it
+//      receives is written to storage or logs except the payment facts (id, amount, email, status). A forged sync is
+//      impossible: payments are read from Square by the Worker itself.
+//   3. Matched + paid -> PAID with the lowest free spot number. A payment for a hold that expired is still confirmed when
+//      a spot is free; when all spots are taken it is flagged "needs_refund" for Chase (never auto-refunded). Paying twice,
+//      or a Roku Beta payment that matches nothing, is also flagged for Chase. More than `cap` spots are never confirmed.
 //
 // Public:
-//   GET  /status                -> {taken, cap, open, left}
-//   POST /signup  JSON body     -> 200 {ok, spot, cap, email} | 409 {error:"duplicate"|"full"} | 400 {error, msg} | 429
-//        {name, roku_email, device, device_other?, freq, cable_email?, notes?, agree:true, website:""}  (website = honeypot)
-// Owner only (a Cable session of an OWNERS account, checked by cable-accounts /owner/me through the ACCOUNTS service
-// binding, sent as "Authorization: Bearer cas_..."; or the admin key as "X-Admin-Key: <key>" or ?k=<key>):
-//   GET  /list                  -> {taken, cap, open, entries:[...]}      ?format=csv -> CSV download
-//   POST /owner/remove {email}  -> removes one sign-up by its Roku email (frees that spot)
-//   POST /owner/cap    {cap}    -> sets the number of spots (1-1000)
-//   POST /owner/reset  {confirm:"RESET"} -> removes every sign-up
-//   POST /owner/clear-limits    -> clears the per-IP sign-up rate limit (6 tries per IP per 10 min)
-// The admin key is the Worker secret ADMIN_KEY (never committed): `wrangler secret put ADMIN_KEY`.
-// CORS: only https://watch.cable-tv.workers.dev.
+//   GET  /status                 -> {taken, paid, holds, cap, open, left, price_cents, hold_minutes}
+//   POST /signup  JSON           -> 200 {ok, ref, token, checkout_url, hold_until, email} | 409 {error:"duplicate"|"pending"|"full"} | 400 | 429
+//        {name, roku_email, device, device_other?, freq, cable_email?, notes?, agree:true, website:"", token?}
+//   GET  /me?t=<token> | ?r=<ref> -> {status, spot?, hold_until?, checkout_url? (token only), email (token only)}
+//   POST /lookup {email}         -> {status, spot?}  (latest sign-up for that Roku email; no personal details)
+//   POST /square-sync            -> X-Square-Token: <Square production token>   (the GitHub Action)
+// Owner (Cable owner session "Authorization: Bearer cas_..." via cable-accounts /owner/me, or "X-Admin-Key"/?k= admin key):
+//   GET  /list [?format=csv]     -> {..status, entries:[...], payments:[...], pool}
+//   POST /owner/confirm {ref|email, payment_id?, amount_cents?, note?}  -> marks a hold paid by hand (cash-free, e.g. Chase
+//        checked Square himself); same cap rules as a real payment
+//   POST /owner/test-payment {payment:{id, amount_cents, note?, reference_id?, order_id?, email?, created_at?}}
+//        -> runs the matching on a fake payment record (QA; recorded with test:1)
+//   POST /owner/refunded {payment_id} -> marks a flagged payment as refunded (Chase refunded it in Square)
+//   POST /owner/remove {ref|email} -> removes a sign-up (frees its spot; the row is kept as "removed")
+//   POST /owner/pool-add {links:[{link_id,url,order_id,ref}]}  -> adds pre-made payment links to the pool
+//   POST /owner/cap {cap} | /owner/reset {confirm:"RESET"} | /owner/clear-limits | /owner/purge-test | /owner/test-age {ref, minutes} (QA, @example.com only)
+// CORS: only https://watch.cable-tv.workers.dev. Admin key = Worker secret ADMIN_KEY (never committed).
 
 const ORIGINS = new Set(["https://watch.cable-tv.workers.dev"]);
 const DEFAULT_CAP = 20;
+const PRICE = 1000, CUR = "USD";
+const ITEM = "Cable Roku Beta Project \u2014 1 spot";
+const HOLD_MS = 30 * 60000, GRACE_MS = 12 * 60000;
+const POOL_TARGET = 8, POOL_MAX_CREATE = 6;
+const LOCATION = "LS259Q4EWA3ER";
+const SQ = "https://connect.squareup.com/v2/", SQV = "2025-10-16";
+const PAGE = "https://watch.cable-tv.workers.dev/roku-beta/";
+// The general link (fallback when the pool is empty; matched by checkout email). square/links.json "roku_beta".
+const GENERAL_LINK = "https://square.link/u/yNqKBTlc";
 const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/;
 const DEVICES = ["Roku Express", "Roku Express 4K+", "Roku Streaming Stick", "Roku Streaming Stick 4K", "Roku Ultra", "Roku TV (built-in)", "Other"];
 const FREQS = ["Every day", "A few times a week", "About once a week", "Now and then", "I'm new to Cable"];
-const LIMITS = { signupIp: [6, 10 * 60000], ownerIp: [120, 10 * 60000] }; // [max, window ms]
+const LIMITS = { signupIp: [6, 10 * 60000], lookupIp: [40, 10 * 60000] };
 
 function cors(origin) {
   const h = { "Vary": "Origin" };
@@ -38,8 +66,12 @@ const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f
 const cleanML = (v, n) => String(v == null ? "" : v).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ").trim().slice(0, n);
 const normEmail = (v) => String(v == null ? "" : v).trim().toLowerCase();
 function eqConst(a, b) { a = String(a || ""); b = String(b || ""); if (!a || !b || a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0; }
+function rnd(n, abc) { abc = abc || "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; const b = crypto.getRandomValues(new Uint8Array(n)); let s = ""; for (const x of b) s += abc[x % abc.length]; return s; }
+const newRef = () => "RB-" + rnd(8);
+const newToken = () => "rbt_" + rnd(32, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789");
+const REF_RE = /RB-[A-Z2-9]{8}/;
 
-const OWN = new Map(); // token hash -> {ok, exp}: owner checks cached briefly per isolate
+const OWN = new Map();
 async function sha(s) { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
 async function isOwner(req, env, u) {
   const key = req.headers.get("X-Admin-Key") || u.searchParams.get("k") || "";
@@ -56,20 +88,89 @@ async function isOwner(req, env, u) {
   if (OWN.size > 200) OWN.clear(); OWN.set(h, { st, exp: now + (st === 200 ? 300000 : 60000) }); return st;
 }
 
+// ---- Square (token only lives in this request) ----
+async function sq(tok, method, path, body) {
+  const r = await fetch(SQ + path, { method, headers: { "Authorization": "Bearer " + tok, "Square-Version": SQV, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  return { status: r.status, ok: r.ok, j };
+}
+function linkBody(ref) {
+  return {
+    idempotency_key: "cable-roku-beta-" + ref,
+    description: "Cable Roku Beta Project: one tester spot (" + ref + "). One-time $10. Card only.",
+    order: { location_id: LOCATION, reference_id: ref,
+      line_items: [{ name: ITEM, quantity: "1", base_price_money: { amount: PRICE, currency: CUR }, note: ref }] },
+    payment_note: "Cable Roku Beta " + ref,
+    checkout_options: { redirect_url: PAGE + "?paid=1&r=" + ref, ask_for_shipping_address: false, allow_tipping: false, enable_coupon: false,
+      enable_loyalty: false, accepted_payment_methods: { apple_pay: true, google_pay: true, cash_app_pay: false, afterpay_clearpay: false, bank_account: false } }
+  };
+}
+async function squareSync(tok, stub) {
+  const loc = await sq(tok, "GET", "locations/" + LOCATION);
+  if (!loc.ok || !loc.j.location || loc.j.location.id !== LOCATION) return { st: 401, out: { error: "bad_token" } };
+  const planR = await stub.fetch("https://beta/sync-plan", { method: "POST", body: "{}" }); const plan = await planR.json();
+  // payments in the last 8 days (holds live 42 min; 8 days covers a slow refund review and Action outages)
+  const begin = new Date(Date.now() - 8 * 86400000).toISOString(), pays = [];
+  let cursor = "", pages = 0;
+  do {
+    const r = await sq(tok, "GET", "payments?location_id=" + LOCATION + "&begin_time=" + encodeURIComponent(begin) + "&sort_order=DESC&limit=100" + (cursor ? "&cursor=" + encodeURIComponent(cursor) : ""));
+    if (!r.ok) return { st: 502, out: { error: "square_payments", status: r.status } };
+    for (const p of r.j.payments || []) if (p.amount_money && p.amount_money.amount === PRICE && p.amount_money.currency === CUR) pays.push(p);
+    cursor = r.j.cursor || ""; pages++;
+  } while (cursor && pages < 6);
+  // read the orders of the $10 payments to tell Roku Beta from Cable+ Monthly ($10 too)
+  const orders = {}; const oids = [...new Set(pays.map((p) => p.order_id).filter(Boolean))];
+  for (let i = 0; i < oids.length; i += 100) {
+    const r = await sq(tok, "POST", "orders/batch-retrieve", { location_id: LOCATION, order_ids: oids.slice(i, i + 100) });
+    if (r.ok) for (const o of r.j.orders || []) orders[o.id] = o;
+  }
+  const beta = [];
+  for (const p of pays) {
+    const o = orders[p.order_id] || {}, names = (o.line_items || []).map((li) => (li.name || "") + " " + (li.note || "")).join(" ");
+    const isBeta = /Cable Roku Beta/i.test(p.note || "") || REF_RE.test(o.reference_id || "") || /Roku Beta/i.test(names) || (plan.order_ids || []).includes(p.order_id);
+    if (!isBeta) continue;
+    const ref = (String(o.reference_id || "").match(REF_RE) || String(p.note || "").match(REF_RE) || names.match(REF_RE) || [""])[0];
+    beta.push({ id: p.id, status: p.status, amount_cents: p.amount_money.amount, refunded_cents: (p.refunded_money || {}).amount || 0,
+      note: clean(p.note, 120), ref, order_id: p.order_id || "", email: normEmail(p.buyer_email_address), created_at: p.created_at || "" });
+  }
+  // top the pool up, delete links that must not take money any more
+  const made = [], deleted = [], errs = [];
+  const need = Math.min(POOL_MAX_CREATE, Math.max(0, POOL_TARGET - (plan.pool || 0)));
+  for (let i = 0; i < need; i++) {
+    const ref = newRef(), r = await sq(tok, "POST", "online-checkout/payment-links", linkBody(ref));
+    if (r.ok && r.j.payment_link) made.push({ link_id: r.j.payment_link.id, url: r.j.payment_link.url, order_id: r.j.payment_link.order_id || "", ref });
+    else { errs.push("create " + r.status); break; }
+  }
+  for (const id of (plan.delete || []).slice(0, 20)) {
+    const r = await sq(tok, "DELETE", "online-checkout/payment-links/" + encodeURIComponent(id));
+    if (r.ok || r.status === 404) deleted.push(id); else errs.push("delete " + r.status);
+  }
+  const ar = await stub.fetch("https://beta/sync-apply", { method: "POST", body: JSON.stringify({ payments: beta, made, deleted }) });
+  const out = await ar.json(); out.square_payments_10 = pays.length; out.beta_payments = beta.length; out.made = made.length; out.deleted = deleted.length; if (errs.length) out.errors = errs;
+  return { st: 200, out };
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "", u = new URL(req.url), p = u.pathname.replace(/\/+$/, "") || "/";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
-    if (origin && !ORIGINS.has(origin) && req.method === "POST" && p === "/signup") return J({ error: "forbidden", msg: "Sign up at watch.cable-tv.workers.dev/roku-beta/." }, 403, origin);
+    if (origin && !ORIGINS.has(origin) && req.method === "POST" && (p === "/signup" || p === "/lookup")) return J({ error: "forbidden", msg: "Sign up at watch.cable-tv.workers.dev/roku-beta/." }, 403, origin);
     const stub = () => env.BETA.get(env.BETA.idFromName("main"));
     const ip = req.headers.get("CF-Connecting-IP") || "0.0.0.0";
     const fwd = (path, body, extra) => stub().fetch("https://beta" + path, { method: "POST", headers: { "Content-Type": "application/json", "X-IP": ip, "X-Origin": origin, ...(extra || {}) }, body: JSON.stringify(body || {}) });
     try {
-      if (p === "/" ) return J({ service: "cable-beta", page: "https://watch.cable-tv.workers.dev/roku-beta/" }, 200, origin);
+      if (p === "/") return J({ service: "cable-beta", page: PAGE }, 200, origin);
       if (req.method === "GET" && p === "/status") return await fwd("/status");
-      if (req.method === "POST" && p === "/signup") {
+      if (req.method === "GET" && p === "/me") return await fwd("/me", { t: clean(u.searchParams.get("t"), 80), r: clean(u.searchParams.get("r"), 20) });
+      if (req.method === "POST" && (p === "/signup" || p === "/lookup")) {
         let b; try { b = await req.json(); } catch (e) { return J({ error: "bad_request", msg: "Something went wrong. Try again." }, 400, origin); }
-        return await fwd("/signup", b, { "X-UA": clean(req.headers.get("User-Agent"), 200) });
+        return await fwd(p, b, { "X-UA": clean(req.headers.get("User-Agent"), 200) });
+      }
+      if (req.method === "POST" && p === "/square-sync") {
+        const tok = req.headers.get("X-Square-Token") || "";
+        if (!/^[A-Za-z0-9_\-]{20,200}$/.test(tok)) return J({ error: "unauthorized" }, 401, origin);
+        const r = await squareSync(tok, stub());
+        return J(r.out, r.st, origin);
       }
       if (p === "/list" || p.startsWith("/owner/")) {
         const st = await isOwner(req, env, u);
@@ -77,20 +178,19 @@ export default {
         if (req.method === "GET" && p === "/list") {
           const r = await fwd("/list"); const j = await r.json();
           if (u.searchParams.get("format") === "csv") {
-            const cols = ["spot", "name", "roku_email", "device", "device_other", "freq", "cable_email", "notes", "created_at"];
+            const cols = ["spot", "status", "name", "roku_email", "device", "device_other", "freq", "cable_email", "notes", "amount", "payment_id", "checkout_email", "paid_at", "created_at", "ref", "flag"];
             const q = (v) => { let s = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-            const csv = [cols.join(",")].concat(j.entries.map((e) => cols.map((c) => q(e[c])).join(","))).join("\r\n") + "\r\n";
+            const rows = j.entries.map((e) => ({ ...e, amount: e.amount_cents ? (e.amount_cents / 100).toFixed(2) : "" }));
+            const csv = [cols.join(",")].concat(rows.map((e) => cols.map((c) => q(e[c])).join(","))).join("\r\n") + "\r\n";
             return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="cable-roku-beta.csv"', "Cache-Control": "no-store", ...cors(origin) } });
           }
           return J(j, 200, origin);
         }
-        if (req.method === "POST" && (p === "/owner/remove" || p === "/owner/cap" || p === "/owner/reset" || p === "/owner/clear-limits")) {
-          let b = {}; try { b = await req.json(); } catch (e) {}
-          return await fwd(p, b);
-        }
+        if (req.method === "POST") { let b = {}; try { b = await req.json(); } catch (e) {} return await fwd(p, b); }
       }
       return J({ error: "not_found" }, 404, origin);
     } catch (e) {
+      console.error("worker", e && e.message);
       return J({ error: "server_error", msg: "Something went wrong. Try again." }, 500, origin);
     }
   }
@@ -99,60 +199,201 @@ export default {
 export class Beta {
   constructor(state, env) {
     this.state = state; this.sql = state.storage.sql;
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS entries (spot INTEGER NOT NULL, roku_email TEXT PRIMARY KEY, name TEXT, device TEXT, device_other TEXT,
-      freq TEXT, cable_email TEXT, notes TEXT, ip TEXT, ua TEXT, created_at TEXT)`);
+    // v1 table "entries" (free sign-ups) is left in place, unused (it was empty when payments started).
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS signups (ref TEXT PRIMARY KEY, token TEXT UNIQUE, status TEXT NOT NULL, spot INTEGER,
+      roku_email TEXT NOT NULL, name TEXT, device TEXT, device_other TEXT, freq TEXT, cable_email TEXT, notes TEXT,
+      link_id TEXT, link_url TEXT, order_id TEXT, pooled INTEGER DEFAULT 0, hold_until INTEGER, created_at TEXT,
+      payment_id TEXT, amount_cents INTEGER, checkout_email TEXT, paid_at TEXT, flag TEXT, link_dead INTEGER DEFAULT 0,
+      test INTEGER DEFAULT 0, ip TEXT, ua TEXT)`);
+    this.sql.exec("CREATE INDEX IF NOT EXISTS signups_email ON signups (roku_email)");
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS payments (id TEXT PRIMARY KEY, ref TEXT, status TEXT, amount_cents INTEGER, refunded_cents INTEGER,
+      email TEXT, order_id TEXT, note TEXT, created_at TEXT, seen_at TEXT, outcome TEXT, test INTEGER DEFAULT 0)`);
+    this.sql.exec("CREATE TABLE IF NOT EXISTS pool (link_id TEXT PRIMARY KEY, url TEXT, order_id TEXT, ref TEXT UNIQUE, created_at TEXT)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS hits (k TEXT, t INTEGER)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS hits_k ON hits (k, t)");
   }
-  cap() { const r = this.sql.exec("SELECT v FROM kv WHERE k='cap'").toArray()[0]; const n = r ? parseInt(r.v, 10) : DEFAULT_CAP; return n > 0 ? n : DEFAULT_CAP; }
-  taken() { return this.sql.exec("SELECT COUNT(*) AS n FROM entries").one().n; }
-  status() { const cap = this.cap(), taken = this.taken(); return { taken, cap, open: taken < cap, left: Math.max(0, cap - taken) }; }
-  hit(kind, key) { // true when over the limit; records the attempt
+  kv(k, v) { if (v === undefined) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0]; return r ? r.v : null; } this.sql.exec("INSERT INTO kv (k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", k, String(v)); }
+  cap() { const n = parseInt(this.kv("cap") || "", 10); return n > 0 ? n : DEFAULT_CAP; }
+  sweep() { this.sql.exec("UPDATE signups SET status='expired' WHERE status='pending' AND hold_until < ?", Date.now() - GRACE_MS); }
+  status() {
+    this.sweep();
+    const cap = this.cap(), paid = this.sql.exec("SELECT COUNT(*) AS n FROM signups WHERE status='paid'").one().n;
+    const holds = this.sql.exec("SELECT COUNT(*) AS n FROM signups WHERE status='pending'").one().n, taken = paid + holds;
+    return { taken, paid, holds, cap, open: taken < cap, left: Math.max(0, cap - taken), price_cents: PRICE, hold_minutes: HOLD_MS / 60000, last_sync: this.kv("last_sync") };
+  }
+  hit(kind, key) {
     const [max, win] = LIMITS[kind], now = Date.now(), k = kind + ":" + key;
     this.sql.exec("DELETE FROM hits WHERE t < ?", now - 3600000);
     const n = this.sql.exec("SELECT COUNT(*) AS n FROM hits WHERE k=? AND t>?", k, now - win).one().n;
     if (n >= max) return true;
     this.sql.exec("INSERT INTO hits (k,t) VALUES (?,?)", k, now); return false;
   }
-  async fetch(req) { try { return await this.fetch2(req); } catch (e) { console.error("beta", e && e.stack || e); return J({ error: "server_error", msg: "Something went wrong. Try again." }, 500, req.headers.get("X-Origin") || ""); } }
+  freeSpot() { const used = new Set(this.sql.exec("SELECT spot FROM signups WHERE status='paid'").toArray().map((r) => r.spot)); let s = 1; while (used.has(s)) s++; return s; }
+  pub(s, full) {
+    if (!s) return { status: "none" };
+    const o = { status: s.status === "removed" ? "none" : s.status, ref: s.ref };
+    if (s.status === "paid") o.spot = s.spot;
+    if (s.status === "pending") o.hold_until = s.hold_until;
+    if (full) { o.email = s.roku_email; if (s.status === "pending" && s.hold_until > Date.now()) o.checkout_url = s.link_url; }
+    o.cap = this.cap(); return o;
+  }
+  async fetch(req) { try { return await this.fetch2(req); } catch (e) { console.error("beta", e && e.message); return J({ error: "server_error", msg: "Something went wrong. Try again." }, 500, req.headers.get("X-Origin") || ""); } }
   async fetch2(req) {
     const u = new URL(req.url), p = u.pathname, origin = req.headers.get("X-Origin") || "", ip = req.headers.get("X-IP") || "";
     const b = await req.json().catch(() => ({}));
     if (p === "/status") return J(this.status(), 200, origin);
     if (p === "/signup") return this.signup(b, ip, clean(req.headers.get("X-UA"), 200), origin);
+    if (p === "/me") {
+      this.sweep();
+      if (b.t) { const s = this.sql.exec("SELECT * FROM signups WHERE token=?", b.t).toArray()[0]; return J(this.pub(s, true), 200, origin); }
+      if (REF_RE.test(b.r || "")) { const s = this.sql.exec("SELECT * FROM signups WHERE ref=?", b.r).toArray()[0]; return J(this.pub(s, false), 200, origin); }
+      return J({ status: "none" }, 200, origin);
+    }
+    if (p === "/lookup") {
+      if (this.hit("lookupIp", ip)) return J({ error: "rate_limited", msg: "Too many lookups. Wait a few minutes." }, 429, origin);
+      this.sweep(); const em = normEmail(b.email);
+      if (!EMAIL_RE.test(em)) return J({ error: "invalid", msg: "Enter the Roku email you signed up with." }, 400, origin);
+      const rows = this.sql.exec("SELECT * FROM signups WHERE (roku_email=? OR checkout_email=?) AND status!='removed' ORDER BY (status='paid') DESC, created_at DESC", em, em).toArray();
+      return J(this.pub(rows[0], false), 200, origin);
+    }
+    if (p === "/sync-plan") {
+      this.sweep();
+      const pool = this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n;
+      // links to delete: holds that are paid, expired, flagged or removed and whose link still exists (pool links only)
+      const del = this.sql.exec("SELECT link_id FROM signups WHERE pooled=1 AND link_dead=0 AND link_id!='' AND status IN ('paid','expired','needs_refund','removed') LIMIT 20").toArray().map((r) => r.link_id);
+      const oids = this.sql.exec("SELECT order_id FROM signups WHERE order_id!='' UNION SELECT order_id FROM pool WHERE order_id!=''").toArray().map((r) => r.order_id);
+      return J({ pool, delete: del, order_ids: oids });
+    }
+    if (p === "/sync-apply") {
+      const res = { matched: 0, new: 0, outcomes: [] };
+      for (const pay of b.payments || []) { const o = this.applyPayment(pay, false); if (o) { res.new++; res.outcomes.push(o); } }
+      for (const l of b.made || []) this.poolAdd(l);
+      for (const id of b.deleted || []) this.sql.exec("UPDATE signups SET link_dead=1 WHERE link_id=?", id);
+      this.kv("last_sync", new Date().toISOString());
+      return J({ ...res, ...this.status(), pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n });
+    }
     if (p === "/list") {
-      const entries = this.sql.exec("SELECT spot, name, roku_email, device, device_other, freq, cable_email, notes, created_at FROM entries ORDER BY spot").toArray();
-      return J({ ...this.status(), entries }, 200, origin);
+      this.sweep();
+      const entries = this.sql.exec(`SELECT ref, status, spot, name, roku_email, device, device_other, freq, cable_email, notes, created_at, hold_until,
+        payment_id, amount_cents, checkout_email, paid_at, flag, pooled, test FROM signups WHERE status!='removed'
+        ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'needs_refund' THEN 1 WHEN 'pending' THEN 2 ELSE 3 END, spot, created_at DESC`).toArray();
+      const payments = this.sql.exec("SELECT * FROM payments ORDER BY created_at DESC LIMIT 200").toArray();
+      return J({ ...this.status(), entries, payments, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, general_link: GENERAL_LINK }, 200, origin);
+    }
+    if (p === "/owner/pool-add") { let n = 0; for (const l of b.links || []) if (this.poolAdd(l)) n++; return J({ ok: true, added: n, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n }, 200, origin); }
+    if (p === "/owner/confirm") {
+      const s = this.find(b); if (!s) return J({ error: "not_found", msg: "No sign-up with that ref or email." }, 404, origin);
+      const pay = { id: clean(b.payment_id, 80) || ("manual-" + s.ref), status: "COMPLETED", amount_cents: parseInt(b.amount_cents, 10) || PRICE, ref: s.ref, email: s.roku_email, note: clean(b.note || "Confirmed by owner", 120), created_at: new Date().toISOString() };
+      const o = this.applyPayment(pay, !!b.test); return J({ ok: true, outcome: o, signup: this.pub(this.sql.exec("SELECT * FROM signups WHERE ref=?", s.ref).toArray()[0]) }, 200, origin);
+    }
+    if (p === "/owner/test-payment") {
+      const x = b.payment || {}; if (!x.id) return J({ error: "id" }, 400, origin);
+      const o = this.applyPayment({ id: "test-" + clean(x.id, 60), status: x.status || "COMPLETED", amount_cents: parseInt(x.amount_cents, 10) || PRICE, ref: (String(x.reference_id || x.note || "").match(REF_RE) || [""])[0],
+        order_id: clean(x.order_id, 80), email: normEmail(x.email), note: clean(x.note, 120), created_at: x.created_at || new Date().toISOString() }, true);
+      return J({ ok: true, outcome: o, ...this.status() }, 200, origin);
+    }
+    if (p === "/owner/refunded") {
+      const id = clean(b.payment_id, 80); const pr = this.sql.exec("SELECT * FROM payments WHERE id=?", id).toArray()[0];
+      if (!pr) return J({ error: "not_found" }, 404, origin);
+      this.sql.exec("UPDATE payments SET outcome='refunded' WHERE id=?", id);
+      this.sql.exec("UPDATE signups SET status='expired', flag='refunded' WHERE payment_id=? AND status='needs_refund'", id);
+      return J({ ok: true }, 200, origin);
     }
     if (p === "/owner/remove") {
-      const email = normEmail(b.email);
-      const had = this.sql.exec("SELECT spot FROM entries WHERE roku_email=?", email).toArray()[0];
-      if (!had) return J({ error: "not_found", msg: "No sign-up with that Roku email." }, 404, origin);
-      this.sql.exec("DELETE FROM entries WHERE roku_email=?", email);
-      return J({ ok: true, removed: email, spot: had.spot, ...this.status() }, 200, origin);
+      const s = this.find(b); if (!s) return J({ error: "not_found", msg: "No sign-up with that ref or email." }, 404, origin);
+      this.sql.exec("UPDATE signups SET status='removed', spot=NULL WHERE ref=?", s.ref);
+      return J({ ok: true, removed: s.roku_email, ...this.status() }, 200, origin);
     }
     if (p === "/owner/cap") {
       const n = parseInt(b.cap, 10);
       if (!(n >= 1 && n <= 1000)) return J({ error: "bad_cap", msg: "Cap must be 1-1000." }, 400, origin);
-      this.sql.exec("INSERT INTO kv (k,v) VALUES ('cap',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", String(n));
-      return J({ ok: true, ...this.status() }, 200, origin);
+      this.kv("cap", n); return J({ ok: true, ...this.status() }, 200, origin);
     }
     if (p === "/owner/clear-limits") { this.sql.exec("DELETE FROM hits"); return J({ ok: true }, 200, origin); }
+    if (p === "/owner/purge-test") {
+      // QA clean-up: deletes rows whose Roku email ends in @example.com or that were made with test payments.
+      // Returns the pool links those rows used, so the caller can delete them at Square.
+      const links = this.sql.exec("SELECT link_id FROM signups WHERE (roku_email LIKE '%@example.com' OR test=1) AND pooled=1 AND link_dead=0").toArray().map((r) => r.link_id);
+      const a = this.sql.exec("DELETE FROM signups WHERE roku_email LIKE '%@example.com' OR test=1").rowsWritten;
+      const c = this.sql.exec("DELETE FROM payments WHERE test=1 OR email LIKE '%@example.com'").rowsWritten;
+      this.sql.exec("DELETE FROM hits");
+      return J({ ok: true, signups: a, payments: c, links_to_delete: links, ...this.status() }, 200, origin);
+    }
+    if (p === "/owner/test-age") { // QA only: moves a test hold (@example.com) back in time so expiry can be tested
+      const s = this.sql.exec("SELECT * FROM signups WHERE ref=? AND roku_email LIKE '%@example.com'", b.ref || "").toArray()[0];
+      if (!s) return J({ error: "not_found" }, 404, origin);
+      this.sql.exec("UPDATE signups SET hold_until=hold_until-? WHERE ref=?", (parseInt(b.minutes, 10) || 0) * 60000, s.ref);
+      return J({ ok: true, ...this.status() }, 200, origin);
+    }
+    if (p === "/owner/pool-take") { // QA clean-up: empties the pool, returning its links for deletion at Square
+      const links = this.sql.exec("SELECT link_id FROM pool").toArray().map((r) => r.link_id); this.sql.exec("DELETE FROM pool"); return J({ ok: true, links }, 200, origin);
+    }
     if (p === "/owner/reset") {
       if (b.confirm !== "RESET") return J({ error: "confirm", msg: 'Send {"confirm":"RESET"}.' }, 400, origin);
-      this.sql.exec("DELETE FROM entries"); this.sql.exec("DELETE FROM hits");
+      this.sql.exec("DELETE FROM signups"); this.sql.exec("DELETE FROM payments"); this.sql.exec("DELETE FROM hits");
       return J({ ok: true, ...this.status() }, 200, origin);
     }
     return J({ error: "not_found" }, 404, origin);
   }
+  find(b) {
+    if (REF_RE.test(b.ref || "")) return this.sql.exec("SELECT * FROM signups WHERE ref=?", b.ref).toArray()[0];
+    const em = normEmail(b.email); if (!em) return null;
+    return this.sql.exec("SELECT * FROM signups WHERE roku_email=? AND status!='removed' ORDER BY (status='paid') DESC, created_at DESC", em).toArray()[0];
+  }
+  poolAdd(l) {
+    if (!l || !/^[A-Z0-9]{6,40}$/.test(l.link_id || "") || !/^https:\/\/(square\.link|checkout\.square\.site)\//.test(l.url || "") || !REF_RE.test(l.ref || "")) return false;
+    this.sql.exec("INSERT OR IGNORE INTO pool (link_id,url,order_id,ref,created_at) VALUES (?,?,?,?,?)", l.link_id, l.url, clean(l.order_id, 80), l.ref, new Date().toISOString());
+    return true;
+  }
+  // Match one Square payment (or a test/manual record) to a sign-up. Returns the outcome for new payments, null if seen.
+  applyPayment(pay, test) {
+    if (!pay || !pay.id) return null;
+    const seen = this.sql.exec("SELECT outcome FROM payments WHERE id=?", pay.id).toArray()[0];
+    if (seen) { // keep refund info fresh
+      if (pay.refunded_cents) this.sql.exec("UPDATE payments SET refunded_cents=? WHERE id=?", pay.refunded_cents, pay.id);
+      return null;
+    }
+    const st = String(pay.status || "").toUpperCase();
+    if (st !== "COMPLETED") return null; // APPROVED/PENDING: wait for the next sync; FAILED/CANCELED: ignore
+    this.sweep();
+    const now = new Date().toISOString(), email = normEmail(pay.email);
+    let s = null, how = "";
+    if (pay.ref) { s = this.sql.exec("SELECT * FROM signups WHERE ref=?", pay.ref).toArray()[0]; how = "ref"; }
+    if (!s && pay.order_id) { s = this.sql.exec("SELECT * FROM signups WHERE order_id=?", pay.order_id).toArray()[0]; how = "order"; }
+    if (!s && email) { // general link: the email typed at Square checkout = the Roku email given on the form
+      s = this.sql.exec("SELECT * FROM signups WHERE roku_email=? AND status IN ('pending','expired') ORDER BY (status='pending') DESC, created_at DESC", email).toArray()[0]; how = "email";
+      if (!s) { s = this.sql.exec("SELECT * FROM signups WHERE roku_email=? AND status='paid'", email).toArray()[0]; how = "email"; }
+    }
+    let outcome;
+    if (!s) outcome = "needs_refund:unmatched";
+    else if (s.status === "paid" || s.status === "needs_refund") outcome = "needs_refund:paid_twice";
+    else if (s.status === "removed") outcome = "needs_refund:removed";
+    else {
+      const paidN = this.sql.exec("SELECT COUNT(*) AS n FROM signups WHERE status='paid'").one().n;
+      const otherHolds = this.sql.exec("SELECT COUNT(*) AS n FROM signups WHERE status='pending' AND ref!=?", s.ref).one().n;
+      const ownHold = s.status === "pending"; // still reserved (within 30 min + grace)
+      const fits = ownHold ? paidN < this.cap() : paidN + otherHolds < this.cap();
+      if (fits) {
+        const spot = this.freeSpot();
+        this.sql.exec("UPDATE signups SET status='paid', spot=?, payment_id=?, amount_cents=?, checkout_email=?, paid_at=?, flag=?, test=CASE WHEN ? THEN 1 ELSE test END WHERE ref=?",
+          spot, pay.id, pay.amount_cents || PRICE, email, now, ownHold ? "" : "paid after hold expired (spot was free)", test ? 1 : 0, s.ref);
+        outcome = "paid:spot" + spot;
+      } else {
+        this.sql.exec("UPDATE signups SET status='needs_refund', payment_id=?, amount_cents=?, checkout_email=?, paid_at=?, flag='paid after hold expired; all spots taken', test=CASE WHEN ? THEN 1 ELSE test END WHERE ref=?",
+          pay.id, pay.amount_cents || PRICE, email, now, test ? 1 : 0, s.ref);
+        outcome = "needs_refund:full";
+      }
+    }
+    this.sql.exec("INSERT INTO payments (id,ref,status,amount_cents,refunded_cents,email,order_id,note,created_at,seen_at,outcome,test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+      pay.id, s ? s.ref : (pay.ref || ""), st, pay.amount_cents || 0, pay.refunded_cents || 0, email, pay.order_id || "", pay.note || "", pay.created_at || now, now, outcome + (s ? " (" + how + ")" : ""), test ? 1 : 0);
+    return { payment_id: pay.id, ref: s ? s.ref : "", outcome, matched_by: s ? how : "" };
+  }
   signup(b, ip, ua, origin) {
     const bad = (msg, field) => J({ error: "invalid", msg, field }, 400, origin);
     if (!b || typeof b !== "object") return bad("Something went wrong. Try again.");
-    if (clean(b.website, 200)) return J({ error: "rejected", msg: "We couldn't take that sign-up." }, 400, origin); // honeypot filled = bot
+    if (clean(b.website, 200)) return J({ error: "rejected", msg: "We couldn't take that sign-up." }, 400, origin);
     if (this.hit("signupIp", ip)) return J({ error: "rate_limited", msg: "Too many tries from here. Wait a few minutes and try again." }, 429, origin);
-    const st = this.status();
-    if (!st.open) return J({ error: "full", msg: `All ${st.cap} Roku Beta spots are taken.`, ...st }, 409, origin);
     const name = clean(b.name, 80), email = normEmail(b.roku_email), device = clean(b.device, 40), other = clean(b.device_other, 60);
     const freq = clean(b.freq, 40), cable = normEmail(b.cable_email), notes = cleanML(b.notes, 500);
     if (name.length < 2) return bad("Enter your full name.", "name");
@@ -162,12 +403,24 @@ export class Beta {
     if (cable && (!EMAIL_RE.test(cable) || cable.length > 254)) return bad("That Cable account email doesn't look right (or leave it blank).", "cable_email");
     if (String(b.notes || "").length > 600) return bad("Keep the note to 500 characters.", "notes");
     if (b.agree !== true) return bad("Please agree to report bugs and keep beta builds private.", "agree");
-    if (this.sql.exec("SELECT 1 FROM entries WHERE roku_email=?", email).toArray().length)
-      return J({ error: "duplicate", msg: "That Roku email is already signed up. You're on the list — no need to sign up again." }, 409, origin);
-    const used = new Set(this.sql.exec("SELECT spot FROM entries").toArray().map((r) => r.spot));
-    let spot = 1; while (used.has(spot)) spot++; // lowest free spot number (a removed sign-up frees its number)
-    this.sql.exec("INSERT INTO entries (spot, roku_email, name, device, device_other, freq, cable_email, notes, ip, ua, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-      spot, email, name, device, other, freq, cable, notes, ip, ua, new Date().toISOString());
-    return J({ ok: true, spot, email, ...this.status() }, 200, origin);
+    const st = this.status(); // sweeps expired holds
+    const prev = this.sql.exec("SELECT * FROM signups WHERE roku_email=? AND status IN ('paid','pending','needs_refund') ORDER BY created_at DESC", email).toArray()[0];
+    if (prev && prev.status === "paid") return J({ error: "duplicate", msg: "That Roku email already has a paid spot (#" + prev.spot + "). No need to sign up again." }, 409, origin);
+    if (prev && prev.status === "needs_refund") return J({ error: "duplicate", msg: "We already have a payment for that Roku email. Chase will be in touch." }, 409, origin);
+    if (prev && prev.status === "pending") {
+      if (b.token && eqConst(b.token, prev.token) && prev.hold_until > Date.now())
+        return J({ ok: true, resumed: true, ref: prev.ref, token: prev.token, checkout_url: prev.link_url, hold_until: prev.hold_until, email, ...this.status() }, 200, origin);
+      const mins = Math.max(1, Math.ceil((prev.hold_until + GRACE_MS - Date.now()) / 60000));
+      return J({ error: "pending", msg: "A spot is already on hold for that Roku email. Finish checkout on the device you started on, or try again in about " + mins + " minutes." }, 409, origin);
+    }
+    if (!st.open) return J({ error: "full", msg: `All ${st.cap} spots are taken.`, ...st }, 409, origin);
+    const pl = this.sql.exec("SELECT * FROM pool ORDER BY created_at LIMIT 1").toArray()[0];
+    let ref, link_id = "", link_url = GENERAL_LINK, order_id = "", pooled = 0;
+    if (pl) { this.sql.exec("DELETE FROM pool WHERE link_id=?", pl.link_id); ref = pl.ref; link_id = pl.link_id; link_url = pl.url; order_id = pl.order_id || ""; pooled = 1; }
+    else ref = newRef();
+    const token = newToken(), hold = Date.now() + HOLD_MS;
+    this.sql.exec(`INSERT INTO signups (ref, token, status, roku_email, name, device, device_other, freq, cable_email, notes, link_id, link_url, order_id, pooled, hold_until, created_at, ip, ua)
+      VALUES (?,?,'pending',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, ref, token, email, name, device, other, freq, cable, notes, link_id, link_url, order_id, pooled, hold, new Date().toISOString(), ip, ua);
+    return J({ ok: true, ref, token, checkout_url: link_url, matched_by: pooled ? "ref" : "email", hold_until: hold, email, ...this.status() }, 200, origin);
   }
 }

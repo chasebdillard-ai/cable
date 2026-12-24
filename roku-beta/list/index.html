@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Roku Beta · Sign-ups</title>
+<title>Roku Beta Project · Sign-ups</title>
 <meta name="theme-color" content="#f7f7f5">
 <link rel="icon" type="image/png" href="/favicon-32.png?v=m1" sizes="32x32">
-<!-- 2026-12-24 Owner-only list of Roku Beta sign-ups (cable-beta worker). Sign in with a Cable owner account
+<!-- 2026-12-24 Owner-only list of Roku Beta Project sign-ups (cable-beta worker; paid $10 spots: status, amount, Square payment id). Sign in with a Cable owner account
      (OWNERS in workers/cable-accounts); everyone else sees "Private". Not linked anywhere. -->
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
@@ -43,6 +43,10 @@ td .nt{white-space:pre-wrap;color:#3c3f45;max-width:280px}
 .err{color:#c4142b;font-weight:700;min-height:1.2em;font-size:.9rem}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid #999;border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px}
 @keyframes s{to{transform:rotate(360deg)}}
+.st{display:inline-block;font-weight:800;font-size:.75rem;padding:4px 8px;border-radius:999px;background:#ecece8;color:#3c3f45;white-space:nowrap}
+.st-paid{background:#dff5e5;color:#11652d}.st-pending{background:#fff3d6;color:#7a5200}.st-needs_refund{background:#fbe5e8;color:#a0102a}.st-expired{background:#ecece8;color:#6a6e76}
+tr.r-expired td{opacity:.7}.pid{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;word-break:break-all}.flag{color:#a0102a;font-size:.8rem;font-weight:600}
+td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin:2px 0}.kp div.hot{background:#a0102a}
 @media (max-width:720px){thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid #e3e3df;padding:10px 0}td{border:0;padding:3px 0}td[data-k]:before{content:attr(data-k) ": ";color:#6a6e76;font-size:.8rem}}
 </style>
 </head>
@@ -80,7 +84,7 @@ td .nt{white-space:pre-wrap;color:#3c3f45;max-width:280px}
       m.innerHTML = '<div class="card gate"><h1>Private</h1><p>Only Cable\u2019s owner can see this.' + (S.me ? "<br>Signed in as " + esc(S.me.email) : "") + '</p><button class="btn alt" id="so">Sign out</button></div>';
       $("#so").onclick = function () { signOut(); }; return;
     }
-    m.innerHTML = '<div class="card gate"><h1>Roku Beta sign-ups</h1><p>Sign in with your Cable account.</p><form id="f">'
+    m.innerHTML = '<div class="card gate"><h1>Roku Beta Project</h1><p>Sign in with your Cable account.</p><form id="f">'
       + '<input type="email" id="em" autocomplete="username" placeholder="Email" required><input type="password" id="pw" autocomplete="current-password" placeholder="Password" required>'
       + '<div class="err" id="er">' + esc(msg || "") + '</div><button class="btn" id="go">Sign in</button></form></div>';
     $("#f").onsubmit = function (e) {
@@ -104,23 +108,45 @@ td .nt{white-space:pre-wrap;color:#3c3f45;max-width:280px}
   function load() {
     call("/list").then(function (r) { return r.json(); }).then(render).catch(function (e) { if (e !== "signin" && e !== "private") m.innerHTML = '<div class="card">Couldn\u2019t load the list. <button class="btn alt" id="rt">Retry</button></div>', $("#rt").onclick = load; });
   }
+  function money(c) { return c ? "$" + (c / 100).toFixed(2) : "—"; }
+  var LBL = { paid: "Paid", pending: "Pending", expired: "Expired", needs_refund: "Needs refund" };
+  function badge(st) { return '<span class="st st-' + esc(st) + '">' + esc(LBL[st] || st) + '</span>'; }
   function render(j) {
+    var paid = j.entries.filter(function (e) { return e.status === "paid"; });
+    var refunds = j.entries.filter(function (e) { return e.status === "needs_refund"; }).length
+      + j.payments.filter(function (p) { return /^needs_refund:(unmatched|paid_twice|removed)/.test(p.outcome); }).length;
     var rows = j.entries.map(function (e) {
-      return '<tr><td class="n" data-k="Spot">#' + e.spot + '</td><td data-k="Name">' + esc(e.name) + '</td><td data-k="Roku email"><span class="em">' + esc(e.roku_email) + '</span></td>'
-        + '<td data-k="Device">' + esc(e.device) + (e.device_other ? "<br><span class=muted>" + esc(e.device_other) + "</span>" : "") + '</td>'
-        + '<td data-k="Watches">' + esc(e.freq) + '</td><td data-k="Cable account">' + (esc(e.cable_email) || "<span class=muted>—</span>") + '</td>'
-        + '<td data-k="Note"><div class="nt">' + (esc(e.notes) || "<span class=muted>—</span>") + '</div></td><td data-k="Signed up">' + esc(when(e.created_at)) + '</td>'
-        + '<td><button class="btn red rm" data-e="' + esc(e.roku_email) + '">Remove</button></td></tr>';
+      var acts = '<button class="btn red rm" data-r="' + esc(e.ref) + '" data-e="' + esc(e.roku_email) + '">Remove</button>';
+      if (e.status === "pending" || e.status === "expired") acts = '<button class="btn alt mp" data-r="' + esc(e.ref) + '" data-e="' + esc(e.roku_email) + '">Mark paid</button> ' + acts;
+      if (e.status === "needs_refund") acts = '<button class="btn alt rf" data-p="' + esc(e.payment_id) + '">Refunded</button> ' + acts;
+      var when2 = e.status === "pending" ? "hold until " + when(new Date(e.hold_until).toISOString()) : e.paid_at ? "paid " + when(e.paid_at) : "";
+      return '<tr class="r-' + esc(e.status) + '"><td class="n" data-k="Spot">' + (e.spot ? "#" + e.spot : "—") + '</td><td data-k="Status">' + badge(e.status) + (e.test ? ' <span class="muted">test</span>' : '') + '</td>'
+        + '<td data-k="Name">' + esc(e.name) + '</td><td data-k="Roku email"><span class="em">' + esc(e.roku_email) + '</span>' + (e.checkout_email && e.checkout_email !== e.roku_email ? '<br><span class="muted">checkout: ' + esc(e.checkout_email) + '</span>' : '') + '</td>'
+        + '<td data-k="Device">' + esc(e.device) + (e.device_other ? "<br><span class=muted>" + esc(e.device_other) + "</span>" : "") + '<br><span class="muted">' + esc(e.freq) + '</span></td>'
+        + '<td data-k="Cable account">' + (esc(e.cable_email) || "<span class=muted>—</span>") + '</td>'
+        + '<td data-k="Note"><div class="nt">' + (esc(e.notes) || "<span class=muted>—</span>") + '</div></td>'
+        + '<td data-k="Amount">' + money(e.amount_cents) + '</td><td data-k="Square payment"><span class="pid">' + (esc(e.payment_id) || "<span class=muted>—</span>") + '</span>' + (e.flag ? '<br><span class="flag">' + esc(e.flag) + '</span>' : '') + '</td>'
+        + '<td data-k="Signed up">' + esc(when(e.created_at)) + (when2 ? '<br><span class="muted">' + esc(when2) + '</span>' : '') + '<br><span class="muted">' + esc(e.ref) + '</span></td>'
+        + '<td class="acts">' + acts + '</td></tr>';
     }).join("");
-    m.innerHTML = '<div class="card"><div class="top"><div><h1>Roku Beta sign-ups</h1><div class="muted">Public page: <a href="/roku-beta/">watch.cable-tv.workers.dev/roku-beta/</a></div></div>'
+    var odd = j.payments.filter(function (p) { return !/^paid:/.test(p.outcome); });
+    var prow = odd.map(function (p) {
+      return '<tr><td data-k="Payment"><span class="pid">' + esc(p.id) + '</span>' + (p.test ? ' <span class="muted">test</span>' : '') + '</td><td data-k="Amount">' + money(p.amount_cents) + (p.refunded_cents ? '<br><span class="muted">refunded ' + money(p.refunded_cents) + '</span>' : '') + '</td>'
+        + '<td data-k="Email">' + (esc(p.email) || "—") + '</td><td data-k="What happened"><span class="flag">' + esc(p.outcome) + '</span></td><td data-k="When">' + esc(when(p.created_at)) + '</td>'
+        + '<td>' + (/^needs_refund/.test(p.outcome) ? '<button class="btn alt rf" data-p="' + esc(p.id) + '">Refunded</button>' : '') + '</td></tr>';
+    }).join("");
+    m.innerHTML = '<div class="card"><div class="top"><div><h1>Roku Beta Project</h1><div class="muted">$10 one-time · card only (Square) · public page: <a href="/roku-beta/">watch.cable-tv.workers.dev/roku-beta/</a></div></div>'
       + '<div class="muted" style="text-align:right">' + esc(S.me.email) + '<br><a href="#" id="so">Sign out</a></div></div>'
-      + '<div class="kp"><div><b>' + j.taken + '</b><span>taken</span></div><div><b>' + Math.max(0, j.cap - j.taken) + '</b><span>left</span></div><div><b>' + j.cap + '</b><span>spots</span></div><div><b>' + (j.open ? "Open" : "Full") + '</b><span>status</span></div></div>'
-      + '<div class="row"><button class="btn" id="csv">Download CSV</button><button class="btn alt" id="cp">Copy Roku emails</button><button class="btn alt" id="rf">Refresh</button>'
+      + '<div class="kp"><div><b>' + j.paid + '</b><span>paid</span></div><div><b>' + j.holds + '</b><span>on hold (30 min)</span></div><div><b>' + j.left + '</b><span>left of ' + j.cap + '</span></div>'
+      + '<div><b>' + (j.open ? "Open" : "Full") + '</b><span>status</span></div><div' + (refunds ? ' class="hot"' : '') + '><b>' + refunds + '</b><span>needs refund</span></div><div><b>' + money(paid.reduce(function (a, e) { return a + (e.amount_cents || 0); }, 0)) + '</b><span>collected</span></div></div>'
+      + '<div class="muted" style="margin-bottom:10px">Payments are matched every ~5 min' + (j.last_sync ? ' · last Square check ' + esc(when(j.last_sync)) : ' · no Square check yet') + ' · ' + j.pool + ' checkout links ready</div>'
+      + '<div class="row"><button class="btn" id="csv">Download CSV</button><button class="btn alt" id="cp">Copy Roku emails (paid)</button><button class="btn alt" id="rf">Refresh</button>'
       + '<span class="muted" style="margin-left:auto">Spots:</span><input type="number" id="cap" min="1" max="1000" value="' + j.cap + '"><button class="btn alt" id="sc">Set</button></div><div class="err" id="er"></div></div>'
-      + '<div class="card">' + (rows ? '<table><thead><tr><th>#</th><th>Name</th><th>Roku email</th><th>Device</th><th>Watches</th><th>Cable account</th><th>Note</th><th>Signed up</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' : '<div class="empty">No sign-ups yet.</div>') + '</div>';
+      + '<div class="card">' + (rows ? '<table><thead><tr><th>#</th><th>Status</th><th>Name</th><th>Roku email</th><th>Device</th><th>Cable account</th><th>Note</th><th>Amount</th><th>Square payment</th><th>Signed up</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' : '<div class="empty">No sign-ups yet.</div>') + '</div>'
+      + (prow ? '<div class="card"><h1 style="font-size:1.05rem">Payments to review</h1><p class="muted">Roku Beta payments that didn\u2019t become a spot. Refund them in the Square dashboard, then press Refunded.</p><table><thead><tr><th>Square payment</th><th>Amount</th><th>Checkout email</th><th>What happened</th><th>When</th><th></th></tr></thead><tbody>' + prow + '</tbody></table></div>' : '');
     $("#so").onclick = function (e) { e.preventDefault(); signOut(); };
     $("#rf").onclick = load;
-    $("#cp").onclick = function () { var t = j.entries.map(function (e) { return e.roku_email; }).join("\n"); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $("#cp").textContent = "Copied"; }).catch(function () { prompt("Roku emails", t); }); };
+    $("#cp").onclick = function () { var t = paid.map(function (e) { return e.roku_email; }).join("\n"); if (!t) { $("#er").textContent = "No paid spots yet."; return; } (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $("#cp").textContent = "Copied " + paid.length; }).catch(function () { prompt("Roku emails (paid)", t); }); };
     $("#csv").onclick = function () {
       call("/list?format=csv").then(function (r) { return r.blob(); }).then(function (b) { var a = D.createElement("a"); a.href = URL.createObjectURL(b); a.download = "cable-roku-beta.csv"; D.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); });
     };
@@ -128,12 +154,11 @@ td .nt{white-space:pre-wrap;color:#3c3f45;max-width:280px}
       var n = parseInt($("#cap").value, 10); if (!(n >= 1)) return;
       call("/owner/cap", { cap: n }).then(function (r) { return r.json(); }).then(function (x) { if (x.error) $("#er").textContent = x.msg || x.error; else load(); });
     };
-    Array.prototype.forEach.call(D.querySelectorAll(".rm"), function (b) {
-      b.onclick = function () {
-        var em = b.getAttribute("data-e"); if (!confirm("Remove " + em + " from the Roku Beta? Their spot opens up again.")) return;
-        call("/owner/remove", { email: em }).then(function (r) { return r.json(); }).then(function (x) { if (x.error) $("#er").textContent = x.msg || x.error; else load(); });
-      };
-    });
+    function act(sel, fn) { Array.prototype.forEach.call(D.querySelectorAll(sel), function (b) { b.onclick = function () { fn(b); }; }); }
+    var done = function (x) { if (x.error) $("#er").textContent = x.msg || x.error; else load(); };
+    act(".rm", function (b) { if (!confirm("Remove " + b.getAttribute("data-e") + " from the Roku Beta? Their spot opens up again (no refund is made).")) return; call("/owner/remove", { ref: b.getAttribute("data-r") }).then(function (r) { return r.json(); }).then(done); });
+    act(".mp", function (b) { var pid = prompt("Mark " + b.getAttribute("data-e") + " as paid. Square payment ID (optional):", ""); if (pid === null) return; call("/owner/confirm", { ref: b.getAttribute("data-r"), payment_id: pid.trim() }).then(function (r) { return r.json(); }).then(function (x) { if (x.outcome && /^needs_refund/.test(x.outcome.outcome)) alert("All spots are taken, so this was flagged as needs refund."); done(x); }); });
+    act(".rf", function (b) { if (!confirm("Mark payment " + b.getAttribute("data-p") + " as refunded? (Refund it in the Square dashboard first.)")) return; call("/owner/refunded", { payment_id: b.getAttribute("data-p") }).then(function (r) { return r.json(); }).then(done); });
   }
   S.tok = tokLoad(); check();
 })();

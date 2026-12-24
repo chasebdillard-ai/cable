@@ -6,6 +6,7 @@ name: Cable+ card subscriptions (Square sync)
 # reads each subscriber's email and phone, and writes the member-code hashes of paid-up subscriptions into perks.json
 # (subs + codes/codes90/codes365), so web, the TV app and Roku unlock on their own; cancelled ones drop out.
 # card.ok is stamped only after Square answered. See scripts/perks_square.py.
+# The first step also syncs Roku Beta Project payments to the cable-beta Worker (POST /square-sync).
 # Needs the repo secret SQUARE_ACCESS_TOKEN (Square production access token, app "Cable+"). Without it this does nothing
 # and card checkout hides itself 48 h after the last good sync.
 on:
@@ -28,6 +29,20 @@ jobs:
       SQUARE_LOCATION_ID: LS259Q4EWA3ER
     steps:
       - uses: actions/checkout@v4
+      # 2026-12-24 (Chase): Roku Beta Project ($10 one-time spots). The cable-beta Worker reads the Roku Beta payments from
+      # Square with this token for the length of the request (never stored), matches them to spot holds, tops up the pool of
+      # per-hold checkout links and deletes links of paid/expired holds. See workers/cable-beta/worker.js.
+      - name: Roku Beta payments -> cable-beta
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$SQUARE_ACCESS_TOKEN" ]; then echo "::warning::SQUARE_ACCESS_TOKEN not set; Roku Beta payments are not syncing."; exit 0; fi
+          code=$(curl -s -o /tmp/beta.json -w '%{http_code}' --max-time 90 -X POST https://cable-beta.cable-tv.workers.dev/square-sync \
+            -H "X-Square-Token: $SQUARE_ACCESS_TOKEN" -H 'User-Agent: cable-perks-square-action')
+          python3 -c "import json;j=json.load(open('/tmp/beta.json'));print({k:j.get(k) for k in ('new','paid','holds','left','pool','made','deleted','beta_payments','errors','error','outcomes')})" || cat /tmp/beta.json
+          [ "$code" = "200" ] || { echo "::warning::cable-beta /square-sync returned $code"; exit 1; }
       - name: Sync Square subscriptions -> perks.json, commit when changed
         env:
           SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
