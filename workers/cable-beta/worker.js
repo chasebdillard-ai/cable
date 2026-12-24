@@ -37,7 +37,16 @@
 //   POST /owner/remove {ref|email} -> removes a sign-up (frees its spot; the row is kept as "removed")
 //   POST /owner/pool-add {links:[{link_id,url,order_id,ref}]}  -> adds pre-made payment links to the pool
 //   POST /owner/cap {cap} | /owner/reset {confirm:"RESET"} | /owner/clear-limits | /owner/purge-test | /owner/test-age {ref, minutes} (QA, @example.com only)
+//   POST /owner/grant-run         -> pushes Cable+ gifts now (normally runs after every sync / confirm)
 // CORS: only https://watch.cable-tv.workers.dev. Admin key = Worker secret ADMIN_KEY (never committed).
+//
+// Cable+ gift (2026-12-24, Chase): every PAID spot gets 2 months (60 days) of Cable+ free, the $10 price unchanged.
+// After each sync / owner confirm, paid spots whose gift isn't on an account yet are pushed to cable-play POST /svc/grant
+// (service binding PLAY, header X-Grant-Key = secret GRANT_KEY shared with cable-play) as grant "rokubeta:<ref>" with
+// the sign-up's Cable email, Roku email and Square checkout email. cable-play puts it on the Cable account with one of
+// those emails (extending any Cable+ it already has) or keeps it until that email signs in to Cable. The 60 days run
+// from payment confirmation (grant_start; spots already paid before the gift existed: from when this version first ran).
+// needs_refund / pending / expired / removed spots never get it. Each grant applies once, however often it is pushed.
 
 const ORIGINS = new Set(["https://watch.cable-tv.workers.dev"]);
 const DEFAULT_CAP = 20;
@@ -53,6 +62,7 @@ const GENERAL_LINK = "https://square.link/u/yNqKBTlc";
 const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/;
 const DEVICES = ["Roku Express", "Roku Express 4K+", "Roku Streaming Stick", "Roku Streaming Stick 4K", "Roku Ultra", "Roku TV (built-in)", "Other"];
 const FREQS = ["Every day", "A few times a week", "About once a week", "Now and then", "I'm new to Cable"];
+const GIFT_DAYS = 60, GIFT_LABEL = "Roku Beta Project: 2 months of Cable+";
 const LIMITS = { signupIp: [6, 10 * 60000], lookupIp: [40, 10 * 60000] };
 
 function cors(origin) {
@@ -150,6 +160,20 @@ async function squareSync(tok, stub) {
   return { st: 200, out };
 }
 
+// Cable+ gifts: push paid spots without a gift on an account to cable-play; record what it says.
+async function grantRun(env, stub) {
+  if (!env.PLAY || !env.GRANT_KEY) return { skipped: "no PLAY binding / GRANT_KEY" };
+  const plan = await (await stub.fetch("https://beta/grant-plan", { method: "POST", body: "{}" })).json();
+  if (!plan.grants || !plan.grants.length) return { pushed: 0 };
+  const r = await env.PLAY.fetch("https://cable-play/svc/grant", { method: "POST", headers: { "Content-Type": "application/json", "X-Grant-Key": env.GRANT_KEY },
+    body: JSON.stringify({ grants: plan.grants.map((g) => ({ id: "rokubeta:" + g.ref, src: "rokubeta", label: GIFT_LABEL, days: GIFT_DAYS, start: g.start, emails: g.emails, test: g.test })) }) });
+  if (!r.ok) return { error: "play " + r.status };
+  const j = await r.json();
+  const results = (j.grants || []).map((g) => ({ ref: String(g.id || "").replace(/^rokubeta:/, ""), state: g.state, until: g.until || 0, ends: g.ends_if_pending || 0, extended: !!g.extended }));
+  await stub.fetch("https://beta/grant-result", { method: "POST", body: JSON.stringify({ results }) });
+  return { pushed: results.length, granted: results.filter((x) => x.state === "granted").length, pending: results.filter((x) => x.state === "pending").length };
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "", u = new URL(req.url), p = u.pathname.replace(/\/+$/, "") || "/";
@@ -170,6 +194,7 @@ export default {
         const tok = req.headers.get("X-Square-Token") || "";
         if (!/^[A-Za-z0-9_\-]{20,200}$/.test(tok)) return J({ error: "unauthorized" }, 401, origin);
         const r = await squareSync(tok, stub());
+        if (r.st === 200) { try { r.out.cable_plus = await grantRun(env, stub()); } catch (e) { r.out.cable_plus = { error: String(e && e.message || e).slice(0, 80) }; } }
         return J(r.out, r.st, origin);
       }
       if (p === "/list" || p.startsWith("/owner/")) {
@@ -178,15 +203,29 @@ export default {
         if (req.method === "GET" && p === "/list") {
           const r = await fwd("/list"); const j = await r.json();
           if (u.searchParams.get("format") === "csv") {
-            const cols = ["spot", "status", "name", "roku_email", "device", "device_other", "freq", "cable_email", "notes", "amount", "payment_id", "checkout_email", "paid_at", "created_at", "ref", "flag"];
+            const cols = ["spot", "status", "name", "roku_email", "device", "device_other", "freq", "cable_email", "notes", "amount", "payment_id", "checkout_email", "paid_at", "created_at", "ref", "flag", "cable_plus"];
             const q = (v) => { let s = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-            const rows = j.entries.map((e) => ({ ...e, amount: e.amount_cents ? (e.amount_cents / 100).toFixed(2) : "" }));
+            const day = (t) => t ? new Date(t).toISOString().slice(0, 10) : "";
+            const rows = j.entries.map((e) => ({ ...e, amount: e.amount_cents ? (e.amount_cents / 100).toFixed(2) : "",
+              cable_plus: e.status !== "paid" ? "" : e.grant_state === "granted" ? "2 months granted until " + day(e.grant_until) + (e.grant_ext ? " (extended)" : "")
+                : e.grant_state === "expired" ? "expired before claimed" : "pending account (until " + day(e.grant_ends || (e.grant_start + GIFT_DAYS * 86400000)) + " once claimed)" }));
             const csv = [cols.join(",")].concat(rows.map((e) => cols.map((c) => q(e[c])).join(","))).join("\r\n") + "\r\n";
             return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="cable-roku-beta.csv"', "Cache-Control": "no-store", ...cors(origin) } });
           }
           return J(j, 200, origin);
         }
-        if (req.method === "POST") { let b = {}; try { b = await req.json(); } catch (e) {} return await fwd(p, b); }
+        if (req.method === "POST" && p === "/owner/grant-run") return J(await grantRun(env, stub()), 200, origin);
+        if (req.method === "POST") {
+          let b = {}; try { b = await req.json(); } catch (e) {}
+          const r = await fwd(p, b);
+          if (r.ok && (p === "/owner/confirm" || p === "/owner/test-payment")) { const j = await r.json(); try { j.cable_plus = await grantRun(env, stub()); } catch (e) {} return J(j, 200, origin); }
+          if (r.ok && p === "/owner/purge-test" && env.PLAY && env.GRANT_KEY) {
+            const j = await r.json();
+            try { const q = await env.PLAY.fetch("https://cable-play/svc/purge-test", { method: "POST", headers: { "Content-Type": "application/json", "X-Grant-Key": env.GRANT_KEY }, body: "{}" }); j.cable_plus = await q.json(); } catch (e) { j.cable_plus = { error: "play" }; }
+            return J(j, 200, origin);
+          }
+          return r;
+        }
       }
       return J({ error: "not_found" }, 404, origin);
     } catch (e) {
@@ -212,6 +251,15 @@ export class Beta {
     this.sql.exec("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS hits (k TEXT, t INTEGER)");
     this.sql.exec("CREATE INDEX IF NOT EXISTS hits_k ON hits (k, t)");
+    // Cable+ gift columns (2026-12-24). grant_start = when the 60 days start (payment confirmation). Spots already paid when
+    // these columns were added start now.
+    const cols = new Set(this.sql.exec("PRAGMA table_info(signups)").toArray().map((r) => r.name));
+    if (!cols.has("grant_start")) {
+      this.sql.exec("ALTER TABLE signups ADD COLUMN grant_start INTEGER DEFAULT 0");
+      this.sql.exec("UPDATE signups SET grant_start=? WHERE status='paid'", Date.now());
+    }
+    for (const [c, t] of [["grant_state", "TEXT DEFAULT ''"], ["grant_until", "INTEGER DEFAULT 0"], ["grant_ends", "INTEGER DEFAULT 0"], ["grant_ext", "INTEGER DEFAULT 0"], ["grant_at", "INTEGER DEFAULT 0"]])
+      if (!cols.has(c)) this.sql.exec("ALTER TABLE signups ADD COLUMN " + c + " " + t);
   }
   kv(k, v) { if (v === undefined) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0]; return r ? r.v : null; } this.sql.exec("INSERT INTO kv (k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", k, String(v)); }
   cap() { const n = parseInt(this.kv("cap") || "", 10); return n > 0 ? n : DEFAULT_CAP; }
@@ -273,10 +321,21 @@ export class Beta {
       this.kv("last_sync", new Date().toISOString());
       return J({ ...res, ...this.status(), pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n });
     }
+    if (p === "/grant-plan") { // paid spots whose Cable+ gift isn't on an account yet
+      const rows = this.sql.exec("SELECT ref, roku_email, cable_email, checkout_email, grant_start, paid_at, test FROM signups WHERE status='paid' AND grant_state NOT IN ('granted','expired') ORDER BY spot LIMIT 100").toArray();
+      return J({ grants: rows.map((r) => ({ ref: r.ref, start: r.grant_start || Date.parse(r.paid_at || "") || Date.now(), test: r.test ? 1 : 0,
+        emails: [r.cable_email, r.roku_email, r.checkout_email].map(normEmail).filter((e) => EMAIL_RE.test(e)) })) });
+    }
+    if (p === "/grant-result") {
+      for (const x of b.results || []) if (REF_RE.test(x.ref || "") && ["granted", "pending", "expired"].includes(x.state))
+        this.sql.exec("UPDATE signups SET grant_state=?, grant_until=?, grant_ends=?, grant_ext=?, grant_at=CASE WHEN grant_state=? THEN grant_at ELSE ? END WHERE ref=? AND status='paid'",
+          x.state, +x.until || 0, +x.ends || 0, x.extended ? 1 : 0, x.state, Date.now(), x.ref);
+      return J({ ok: true });
+    }
     if (p === "/list") {
       this.sweep();
       const entries = this.sql.exec(`SELECT ref, status, spot, name, roku_email, device, device_other, freq, cable_email, notes, created_at, hold_until,
-        payment_id, amount_cents, checkout_email, paid_at, flag, pooled, test FROM signups WHERE status!='removed'
+        payment_id, amount_cents, checkout_email, paid_at, flag, pooled, test, grant_start, grant_state, grant_until, grant_ends, grant_ext FROM signups WHERE status!='removed'
         ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'needs_refund' THEN 1 WHEN 'pending' THEN 2 ELSE 3 END, spot, created_at DESC`).toArray();
       const payments = this.sql.exec("SELECT * FROM payments ORDER BY created_at DESC LIMIT 200").toArray();
       return J({ ...this.status(), entries, payments, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, general_link: GENERAL_LINK }, 200, origin);
@@ -376,8 +435,8 @@ export class Beta {
       const fits = ownHold ? paidN < this.cap() : paidN + otherHolds < this.cap();
       if (fits) {
         const spot = this.freeSpot();
-        this.sql.exec("UPDATE signups SET status='paid', spot=?, payment_id=?, amount_cents=?, checkout_email=?, paid_at=?, flag=?, test=CASE WHEN ? THEN 1 ELSE test END WHERE ref=?",
-          spot, pay.id, pay.amount_cents || PRICE, email, now, ownHold ? "" : "paid after hold expired (spot was free)", test ? 1 : 0, s.ref);
+        this.sql.exec("UPDATE signups SET status='paid', spot=?, payment_id=?, amount_cents=?, checkout_email=?, paid_at=?, flag=?, grant_start=?, grant_state='', test=CASE WHEN ? THEN 1 ELSE test END WHERE ref=?",
+          spot, pay.id, pay.amount_cents || PRICE, email, now, ownHold ? "" : "paid after hold expired (spot was free)", Date.parse(now), test ? 1 : 0, s.ref);
         outcome = "paid:spot" + spot;
       } else {
         this.sql.exec("UPDATE signups SET status='needs_refund', payment_id=?, amount_cents=?, checkout_email=?, paid_at=?, flag='paid after hold expired; all spots taken', test=CASE WHEN ? THEN 1 ELSE test END WHERE ref=?",

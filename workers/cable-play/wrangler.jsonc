@@ -1,6 +1,6 @@
 {
   // Cable Play (Points, Pick 'Em, Bingo, Trivia, Request Line, First Look, Premiere Night). Deployed by deploy.sh
-  // (Cloudflare API script upload) or `npx wrangler deploy`. No secrets. Sessions are checked with cable-accounts over the
+  // (Cloudflare API script upload) or `npx wrangler deploy`. Secret GRANT_KEY (Cable+ gifts from cable-beta; never committed). Sessions are checked with cable-accounts over the
   // ACCOUNTS service binding.
   "name": "cable-play",
   "main": "worker.js",

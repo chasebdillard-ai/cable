@@ -107,7 +107,8 @@
     var a = ACC, ue = a && a.eh ? subsOf(a.eh) : 0, ua = a ? subsOf(a.h) : 0, u = ue || ua, was = on();
     var mh = a ? (ue ? a.eh : a.h) : "", mc = a ? (ue ? a.ecode : a.code) : "";
     if (a && u) {
-      if (!(st && st.h === mh && st.until === u && st.acct)) {
+      if (st && st.pts && st.until > u && sx && st.uid === sx.user.id.toLowerCase()) { /* a longer Points / gift Cable+ runs on this account: keep it */ }
+      else if (!(st && st.h === mh && st.until === u && st.acct)) {
         st = { h: mh, until: u, at: Date.now(), sub: 1, acct: 1, code: mc }; write(LS, st);
         try { W.dispatchEvent(new CustomEvent("cable-perks", { detail: { on: true } })); } catch (e) {}
         if (!was) toast("\u2714 Cable+ is on for your account. Thank you!", 4500);
@@ -119,14 +120,15 @@
   function acctCheck() { return acctRefresh().then(acctApply); }
   // 2026-12-24 Cable Points (play.js): redeeming points turns Cable+ on for the signed-in account until "until"; the worker
   // cable-play keeps the real ledger and play.js re-reads it on every start, so this follows the account to each device.
-  function ptsSet(until, uid) {
+  // why = "rokubeta": the Roku Beta Project's 2 months of Cable+ (cable-play grant, 2026-12-24), same mechanism.
+  function ptsSet(until, uid, why) {
     uid = String(uid || "").toLowerCase(); var was = on(), x = sess();
     if (until > Date.now() && uid && x && x.user.id.toLowerCase() === uid) {
       if (was && !st.pts && st.until >= until) return; // a longer membership already runs here
       if (st && st.pts && st.until === until && st.uid === uid) return;
       st = { h: "pts:" + uid.slice(0, 8), until: until, at: Date.now(), pts: 1, uid: uid }; write(LS, st);
       try { W.dispatchEvent(new CustomEvent("cable-perks", { detail: { on: true } })); } catch (e) {}
-      if (!was) toast("\u2726 Cable+ is on from your Cable Points.", 4500);
+      if (!was) toast(why === "rokubeta" ? "\u2726 Cable+ is on: 2 months free with the Roku Beta Project. Thank you!" : "\u2726 Cable+ is on from your Cable Points.", 5000);
     } else if (st && st.pts && (!(until > Date.now()) || !x || x.user.id.toLowerCase() !== st.uid)) { st = {}; write(LS, null); }
     if (box) render();
   }

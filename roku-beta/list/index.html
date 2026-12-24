@@ -48,6 +48,7 @@ td .nt{white-space:pre-wrap;color:#3c3f45;max-width:280px}
 tr.r-expired td{opacity:.7}.pid{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;word-break:break-all}.flag{color:#a0102a;font-size:.8rem;font-weight:600}
 td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin:2px 0}.kp div.hot{background:#a0102a}
 @media (max-width:720px){thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid #e3e3df;padding:10px 0}td{border:0;padding:3px 0}td[data-k]:before{content:attr(data-k) ": ";color:#6a6e76;font-size:.8rem}}
+.cpok{color:#7ee2a8;font-size:.85em}
 </style>
 </head>
 <body>
@@ -111,6 +112,15 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
   function money(c) { return c ? "$" + (c / 100).toFixed(2) : "—"; }
   var LBL = { paid: "Paid", pending: "Pending", expired: "Expired", needs_refund: "Needs refund" };
   function badge(st) { return '<span class="st st-' + esc(st) + '">' + esc(LBL[st] || st) + '</span>'; }
+  // Cable+ gift (2026-12-24, Chase): every paid spot gets 2 months of Cable+ on the Cable account with its Cable, Roku or checkout email
+  function day(t) { try { return new Date(t).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric" }); } catch (e) { return ""; } }
+  function cplus(e) {
+    if (e.status !== "paid") return "";
+    var t = e.grant_state === "granted" ? "Cable+ 2 months: granted until " + day(e.grant_until) + (e.grant_ext ? " (added on top of Cable+ they had)" : "")
+      : e.grant_state === "expired" ? "Cable+ 2 months: ran out before they signed in"
+      : "Cable+ 2 months: pending account \u00b7 goes on when they sign in to Cable with their Cable, Roku or checkout email \u00b7 runs until " + day(e.grant_ends || (e.grant_start ? e.grant_start + 60 * 864e5 : Date.now() + 60 * 864e5));
+    return '<br><span class="' + (e.grant_state === "granted" ? "cpok" : "muted") + '">' + esc(t) + '</span>';
+  }
   function render(j) {
     var paid = j.entries.filter(function (e) { return e.status === "paid"; });
     var refunds = j.entries.filter(function (e) { return e.status === "needs_refund"; }).length
@@ -123,7 +133,7 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
       return '<tr class="r-' + esc(e.status) + '"><td class="n" data-k="Spot">' + (e.spot ? "#" + e.spot : "—") + '</td><td data-k="Status">' + badge(e.status) + (e.test ? ' <span class="muted">test</span>' : '') + '</td>'
         + '<td data-k="Name">' + esc(e.name) + '</td><td data-k="Roku email"><span class="em">' + esc(e.roku_email) + '</span>' + (e.checkout_email && e.checkout_email !== e.roku_email ? '<br><span class="muted">checkout: ' + esc(e.checkout_email) + '</span>' : '') + '</td>'
         + '<td data-k="Device">' + esc(e.device) + (e.device_other ? "<br><span class=muted>" + esc(e.device_other) + "</span>" : "") + '<br><span class="muted">' + esc(e.freq) + '</span></td>'
-        + '<td data-k="Cable account">' + (esc(e.cable_email) || "<span class=muted>—</span>") + '</td>'
+        + '<td data-k="Cable account">' + (esc(e.cable_email) || "<span class=muted>—</span>") + cplus(e) + '</td>'
         + '<td data-k="Note"><div class="nt">' + (esc(e.notes) || "<span class=muted>—</span>") + '</div></td>'
         + '<td data-k="Amount">' + money(e.amount_cents) + '</td><td data-k="Square payment"><span class="pid">' + (esc(e.payment_id) || "<span class=muted>—</span>") + '</span>' + (e.flag ? '<br><span class="flag">' + esc(e.flag) + '</span>' : '') + '</td>'
         + '<td data-k="Signed up">' + esc(when(e.created_at)) + (when2 ? '<br><span class="muted">' + esc(when2) + '</span>' : '') + '<br><span class="muted">' + esc(e.ref) + '</span></td>'

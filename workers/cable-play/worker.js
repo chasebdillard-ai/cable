@@ -9,6 +9,14 @@
 // Cable+ check (members-only actions): a Points redemption still running here, OR the account's card subscription
 // (perks.json subs, by the account email's member code, same derivation as perks.js emailCode), OR the device's Cable+ code
 // hash sent as "ph" that perks.json lists (each hash binds to the first account that uses it).
+// Cable+ gifts (2026-12-24, Chase: Roku Beta Project members get 2 months of Cable+ free): cable-beta pushes one grant per
+// paid spot to POST /svc/grant (header X-Grant-Key = Worker secret GRANT_KEY, shared with cable-beta). A grant is
+// {id, src, emails[], days, start}: it runs `days` from `start` (payment confirmation) and is put on the Cable account whose
+// email is one of `emails` (the Cable email, Roku email and Square checkout email from the sign-up). Applied = the account's
+// plus_until (the same field a Points redemption sets) goes to max(now, plus_until, card subscription end) + the days still
+// left, so an active Cable+ is extended, never overlapped. An account Cable Play hasn't seen yet gets it the first time it
+// signs in to Cable (any device running the web app). Cable's owner emails are dropped (a member who typed Cable's own
+// address gets it on their Roku/checkout email instead). Each grant applies once (grants.applied + ledger ref "grant:<id>").
 // Tunables: play.json on the Cable site (points, redeem options, bingo channels...), re-read every 5 minutes.
 // Endpoints: see README.md. Source of truth: workers/cable-play/ in the Cable repo. ES2020 (Workers runtime).
 import TRIVIA from "./trivia.js";
@@ -41,6 +49,7 @@ const etDay = (ms) => etDayF.format(new Date(ms == null ? Date.now() : ms));
 const prevDay = (d) => { const p = d.split("-"); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2] - 1, 12)).toISOString().slice(0, 10); };
 const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const CODE_A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function keq(a, b) { a = String(a || ""); b = String(b || ""); if (!a || a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0; }
 function rid(n, alpha) { const a = alpha || "abcdefghijkmnpqrstuvwxyz23456789", b = crypto.getRandomValues(new Uint8Array(n)); let s = ""; for (let i = 0; i < n; i++) s += a[b[i] % a.length]; return s; }
 async function sha256hex(s) { const b = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))); return [...b].map((x) => x.toString(16).padStart(2, "0")).join(""); }
 // perks.js: cyrb53("cableperks:" + normalized code), member codes "CPS-XXXX-XXXX-XXXX" from SHA-256 of a seed
@@ -90,6 +99,9 @@ export class Play {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS plusbind (h TEXT PRIMARY KEY, uid TEXT, t INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER, reset INTEGER)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS grants (id TEXT PRIMARY KEY, src TEXT, label TEXT, days INTEGER, start INTEGER, uid TEXT DEFAULT '',
+      base INTEGER DEFAULT 0, until INTEGER DEFAULT 0, applied INTEGER DEFAULT 0, state TEXT DEFAULT 'pending', test INTEGER DEFAULT 0, created INTEGER)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS gemails (email TEXT, gid TEXT, pos INTEGER, PRIMARY KEY (email, gid))`);
   }
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r.length ? r[0] : null; }
   all(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
@@ -142,8 +154,75 @@ export class Play {
     if (u) {
       u.owner = OWNERS.has(u.email);
       this.sql.exec("INSERT INTO users (uid,name,email,created) VALUES (?,?,?,?) ON CONFLICT(uid) DO UPDATE SET name=excluded.name, email=excluded.email", u.id, u.name, u.email, now);
+      try { await this.claim(u); } catch (e) {} // Cable+ gifts waiting for this email (Roku Beta)
     }
     return u;
+  }
+  // ---- Cable+ gifts (Roku Beta) ----
+  async cardUntil(u) { // the account's card subscription end (perks.json subs), 0 if none
+    const now = Date.now(), P = await this.perks(), subs = P.subs && typeof P.subs === "object" ? P.subs : {}, rev = new Set(P.revoked || []);
+    let best = 0;
+    for (const seed of [u.email ? "cable-perks-email:" + u.email : "", "cable-perks-acct:" + u.id]) {
+      if (!seed) continue; const h = perksHash(await memberCode(seed));
+      if (+subs[h] > now && !rev.has(h) && +subs[h] > best) best = +subs[h];
+    }
+    return best;
+  }
+  async claim(u) { // apply every pending grant listed under this account's email
+    if (!u || !u.email) return [];
+    const gs = this.all("SELECT g.* FROM grants g JOIN gemails e ON e.gid=g.id WHERE e.email=? AND g.applied=0", u.email);
+    const out = []; for (const g of gs) out.push(await this.applyGrant(g, u));
+    return out;
+  }
+  async applyGrant(g, u) {
+    const card = await this.cardUntil(u); // async first; the writes below run without awaiting (one DO turn, atomic)
+    const cur = this.one("SELECT * FROM grants WHERE id=?", g.id);
+    if (!cur || cur.applied) return this.grantOut(cur);
+    const now = Date.now(), left = cur.start + cur.days * DAY - now;
+    if (left <= 0) { this.sql.exec("UPDATE grants SET state='expired', applied=?, uid=? WHERE id=?", now, u.id, cur.id); return this.grantOut(this.one("SELECT * FROM grants WHERE id=?", cur.id)); }
+    try { this.sql.exec("INSERT INTO ledger (uid,t,d,k,ref,note) VALUES (?,?,?,?,?,?)", u.id, now, 0, "gift", "grant:" + cur.id, clean(cur.label || "Cable+ gift", 120)); }
+    catch (e) { this.sql.exec("UPDATE grants SET applied=?, uid=?, state='granted' WHERE id=?", now, u.id, cur.id); return this.grantOut(this.one("SELECT * FROM grants WHERE id=?", cur.id)); } // already given
+    const r = this.row(u.id) || { plus_until: 0 }, base = Math.max(now, +r.plus_until || 0, card), until = base + left;
+    this.sql.exec("UPDATE users SET plus_until=? WHERE uid=?", until, u.id);
+    this.sql.exec("UPDATE grants SET applied=?, uid=?, base=?, until=?, state='granted' WHERE id=?", now, u.id, base, until, cur.id);
+    return this.grantOut(this.one("SELECT * FROM grants WHERE id=?", cur.id));
+  }
+  grantOut(g) {
+    if (!g) return { state: "none" };
+    return { id: g.id, state: g.state, start: g.start, days: g.days, until: g.until || 0, base: g.base || 0, applied: g.applied || 0, ends_if_pending: g.start + g.days * DAY,
+      extended: !!(g.base && g.applied && g.base > g.applied + 60000) };
+  }
+  async svc(req, p, b, origin) { // cable-beta only (secret GRANT_KEY)
+    const k = req.headers.get("X-Grant-Key") || "";
+    if (!this.env.GRANT_KEY || !keq(k, this.env.GRANT_KEY)) return E(401, "unauthorized", "Unauthorized.", origin);
+    if (p === "/svc/grant") {
+      const out = [], now = Date.now();
+      for (const x of (Array.isArray(b.grants) ? b.grants : []).slice(0, 100)) {
+        const id = clean(x.id, 60), days = Math.round(+x.days), start = Math.round(+x.start);
+        const emails = [...new Set((Array.isArray(x.emails) ? x.emails : []).map((e) => String(e || "").trim().toLowerCase()).filter((e) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && e.length <= 254 && !OWNERS.has(e)))].slice(0, 4); // never Cable's own accounts (always Cable+)
+        if (!/^[a-z]+:[A-Za-z0-9-]{4,40}$/.test(id) || !(days >= 1 && days <= 120) || !(start > 1.7e12 && start <= now + 60000) || !emails.length) { out.push({ id, state: "invalid" }); continue; }
+        this.sql.exec("INSERT OR IGNORE INTO grants (id,src,label,days,start,test,created) VALUES (?,?,?,?,?,?,?)", id, clean(x.src || id.split(":")[0], 20), clean(x.label, 120), days, start, x.test ? 1 : 0, now);
+        emails.forEach((e, i) => this.sql.exec("INSERT OR IGNORE INTO gemails (email,gid,pos) VALUES (?,?,?)", e, id, i));
+        let g = this.one("SELECT * FROM grants WHERE id=?", id);
+        if (!g.applied) { // an account Cable Play already knows under one of the emails (first email wins)
+          for (const e of emails) { const r = this.one("SELECT uid, name, email FROM users WHERE email=?", e); if (r) { g = null; out.push(await this.applyGrant({ id }, { id: r.uid, email: r.email, name: r.name })); break; } }
+          if (g) out.push(this.grantOut(g));
+        } else out.push(this.grantOut(g));
+      }
+      return J({ ok: true, grants: out }, 200, origin);
+    }
+    if (p === "/svc/purge-test") { // QA: test grants and whatever they gave
+      const gs = this.all("SELECT * FROM grants WHERE test=1"); let n = 0;
+      for (const g of gs) {
+        if (g.uid && g.state === "granted") { this.sql.exec("UPDATE users SET plus_until=MAX(0, plus_until-(?)) WHERE uid=?", Math.max(0, g.until - Math.max(g.base, Date.now())), g.uid); this.sql.exec("DELETE FROM ledger WHERE uid=? AND ref=?", g.uid, "grant:" + g.id); }
+        this.sql.exec("DELETE FROM gemails WHERE gid=?", g.id); this.sql.exec("DELETE FROM grants WHERE id=?", g.id); n++;
+      }
+      const tu = this.all("SELECT uid FROM users WHERE email LIKE 'test-%'").map((r) => r.uid);
+      for (const id of tu) { this.sql.exec("DELETE FROM ledger WHERE uid=?", id); this.sql.exec("DELETE FROM users WHERE uid=?", id); }
+      return J({ ok: true, grants: n, test_users: tu.length, left: this.one("SELECT COUNT(*) n FROM grants").n }, 200, origin);
+    }
+    if (p === "/svc/grants") return J({ grants: this.all("SELECT * FROM grants ORDER BY created").map((g) => this.grantOut(g)) }, 200, origin);
+    return E(404, "not_found", "Not found.", origin);
   }
   row(uid) { return this.one("SELECT * FROM users WHERE uid=?", uid); }
   // Cable+ for this account right now? -> {on, src, until}
@@ -187,7 +266,11 @@ export class Play {
     const tro = this.all("SELECT t.eid, e.title, t.t FROM trophies t LEFT JOIN events e ON e.id=t.eid WHERE t.uid=? ORDER BY t.t DESC", u.id);
     return { u: { id: u.id, name: u.name, owner: !!u.owner }, pts: r.pts, earned: r.earned, streak: r.sday === etDay() || r.sday === prevDay(etDay()) ? r.streak : 0, checked: r.sday === etDay(),
       today: { watch_pts: r.dwpts, watch_cap: c.points.watch_daily_cap, trivia: r.dtriv, trivia_cap: c.points.trivia_daily_cap },
-      plus: p, plus_until: r.plus_until, trophies: tro, recent, redeem: c.redeem, rates: c.points };
+      plus: p, plus_until: r.plus_until, gift: this.giftOf(u.id), trophies: tro, recent, redeem: c.redeem, rates: c.points };
+  }
+  giftOf(uid) { // the latest Cable+ gift still running on this account (the app names it), or null
+    const g = this.one("SELECT src, until FROM grants WHERE uid=? AND state='granted' AND until>? ORDER BY until DESC LIMIT 1", uid, Date.now());
+    return g ? { src: g.src, until: g.until } : null;
   }
 
   async fetch(req) {
@@ -210,6 +293,7 @@ export class Play {
       if (p === "/pickem" && req.method === "GET") return await this.pickem(req, url, origin);
       if (p === "/pickem/board" && req.method === "GET") return await this.board(req, url, origin);
 
+      if (req.method === "POST" && p.startsWith("/svc/")) return await this.svc(req, p, b, origin);
       // ---------- signed in ----------
       const u = await this.user(req);
       if (!u) return E(401, "signin", "Sign in to your Cable account first.", origin);

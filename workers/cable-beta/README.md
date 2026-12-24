@@ -26,11 +26,24 @@ Cloudflare Worker + SQLite Durable Object behind the Cable Roku Beta Project (20
    the Square dashboard and presses Refunded. More than `cap` spots are never confirmed.
 Typical confirmation delay: up to ~5 min (one Action cycle; longer only if GitHub Actions is delayed).
 
+## Cable+ gift (2026-12-24, Chase)
+Every **paid** spot gets **2 months (60 days) of Cable+ free** on the member's Cable account; the $10 price is unchanged.
+- After every sync, owner confirm and test payment, paid spots whose gift isn't on an account yet are pushed to cable-play
+  `POST /svc/grant` (service binding `PLAY`, header `X-Grant-Key` = secret `GRANT_KEY`, shared with cable-play) as grant
+  `rokubeta:<ref>` with the sign-up's Cable email, Roku email and Square checkout email (Cable's owner emails are ignored).
+- cable-play puts it on the Cable account with one of those emails: `plus_until = max(now, plus_until, card subscription end)
+  + days left`, so Cable+ the member already has is extended, not overlapped. No account seen yet = **pending**; it goes on
+  the first time an account with one of those emails is signed in to Cable (web app / Fire TV / Android TV).
+- The 60 days run from payment confirmation (`grant_start`); spots paid before the gift existed start 2026-12-24 ~1:43 PM ET.
+- `needs_refund`, pending, expired and removed spots never get it. Each grant applies once (idempotent on every sync).
+- Owner list shows "Cable+ 2 months: granted until <date>" or "pending account"; CSV column `cable_plus`.
+- Not on Roku: the Roku channel has no Cable accounts (Cable+ there is code-only).
+
 ## Endpoints
 See the header of `worker.js`. Public: `/status`, `/signup`, `/me?t=|?r=`, `/lookup`, `/square-sync`.
 Owner (Cable owner session or `X-Admin-Key`): `/list[?format=csv]`, `/owner/confirm`, `/owner/test-payment` (QA),
 `/owner/refunded`, `/owner/remove`, `/owner/pool-add`, `/owner/cap`, `/owner/reset`, `/owner/clear-limits`,
-`/owner/purge-test` (QA, @example.com), `/owner/test-age` (QA), `/owner/pool-take`.
+`/owner/purge-test` (QA, @example.com; also purges cable-play test grants), `/owner/grant-run`, `/owner/test-age` (QA), `/owner/pool-take`.
 
 Rules kept from v1: CORS only https://watch.cable-tv.workers.dev; honeypot `website`; 6 sign-ups per IP per 10 min;
 one live sign-up per Roku email (retry allowed once a hold expired unpaid).

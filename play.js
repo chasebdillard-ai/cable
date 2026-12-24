@@ -75,7 +75,7 @@
   // a Points redemption turns Cable+ on for this account on every device it signs in to (perks.js keeps it like any membership)
   function applyPlus() {
     var P = W.CABLE_PERKS; if (!P || !P._ptsSet || !ME) return;
-    try { P._ptsSet(+ME.plus_until || 0, ME.u && ME.u.id); } catch (e) {}
+    try { P._ptsSet(+ME.plus_until || 0, ME.u && ME.u.id, ME.gift && ME.gift.until > Date.now() ? ME.gift.src : ""); } catch (e) {}
   }
   function trophies() {
     if (!ME || !ME.trophies || !ME.trophies.length) return;
@@ -192,7 +192,7 @@
     h += '<div class="cp-body"><h3>Redeem</h3><div class="cx-row">' + (ME.redeem || []).map(function (r, i) {
       return '<button type="button" class="cx-f cx-b' + (ME.pts >= r.cost ? " pri" : "") + (i === 0 ? " cx-auto" : "") + '" data-cp="redeem:' + esc(r.id) + '">' + esc(r.label) + " \u00b7 " + fmtN(r.cost) + " pts</button>";
     }).join("") + "</div>";
-    if (ME.plus_until > Date.now()) h += '<div class="cx-sub">\u2726 Cable+ from points is on until ' + esc(fdate(ME.plus_until, true)) + ".</div>";
+    if (ME.plus_until > Date.now()) h += '<div class="cx-sub">\u2726 Cable+ ' + (ME.gift && ME.gift.src === "rokubeta" ? "(includes your Roku Beta Project gift: 2 months free)" : "from points") + " is on until " + esc(fdate(ME.plus_until, true)) + ".</div>";
     h += "<h3>Ways to earn</h3><ul class=\"cp-ways\">" +
       "<li><b>+" + (R.watch_per_10min || 5) + "</b> every 10 minutes you watch (up to " + (R.watch_daily_cap || 60) + " a day) \u00b7 today " + fmtN(ME.today ? ME.today.watch_pts : 0) + "</li>" +
       "<li><b>+" + (R.streak_daily || 10) + "</b> every day you open Cable, <b>+" + (R.streak_week_bonus || 50) + "</b> every 7 days in a row</li>" +

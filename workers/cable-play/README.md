@@ -25,6 +25,13 @@ Owner: `GET /owner/overview` · `POST /owner/event {id?,title,sub,starts,status,
 `POST /owner/event/final {e}` · `POST /owner/event/delete {e,force}` · `POST /owner/req {id,status,note}` ·
 `POST /owner/firstlook {items}`
 
+## Cable+ gifts (2026-12-24)
+`POST /svc/grant {grants:[{id, src, label, days, start, emails[], test}]}` and `/svc/grants`, `/svc/purge-test` — header
+`X-Grant-Key` = Worker secret `GRANT_KEY` (shared with cable-beta; copy at /workspace/work/cfbeta/.grant_key, never committed).
+Used by cable-beta for the Roku Beta Project's 2 months of Cable+. A grant goes on the account with one of its emails
+(extends `plus_until` past any running Points/card Cable+), or waits until that email signs in (claimed in `user()`).
+`/me` returns `gift {src, until}`; play.js passes it to `CABLE_PERKS._ptsSet(until, uid, src)`.
+
 ## Rules
 - Points need a signed-in account. Watch credit = minutes since the last ping (max 5), daily cap; trivia once per
   question per ET day, daily cap; Bingo once per account and per device per airing, 12 wins/hour per IP.
