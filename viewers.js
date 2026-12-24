@@ -228,7 +228,14 @@
     lastHb = now; if (!leave) inflight = true;
     var bo = { d: SCR, c: c, f: full, p: c ? prog(c) : "" };
     if (c) { try { var ch = W.CABLE.CH[W.CABLE.S.ch]; if (ch && ch.id === c) { bo.cn = String(ch.name || "").slice(0, 60); bo.cnum = String(ch.n || ""); } } catch (e) {} }
-    if (od) { bo.c = "od"; bo.s = od.s; bo.t = od.t; bo.y = od.y; if (od.se) bo.se = od.se; if (od.ep) bo.ep = od.ep; if (od.a) bo.a = 1; }
+    if (od) { bo.c = "od"; bo.s = od.s; bo.t = od.t; bo.y = od.y; if (od.se) bo.se = od.se; if (od.ep) bo.ep = od.ep; if (od.a) bo.a = 1;
+      /* 2026-12-23 (Chase, On Demand Studio): signed-in viewers also send their Cable account id (u; never for After Dark), and every On Demand
+         heartbeat sends how far into the title it is (ps) and its length (du), in whole seconds. Nothing else. */
+      if (!od.a) try { var ss = JSON.parse(localStorage.getItem("hvplus_session") || "null"), uid = ss && ss.user && ss.user.id;
+        if (uid && /^cas_/.test(String(ss.access_token || "")) && /^[0-9a-f-]{36}$/i.test(uid)) bo.u = String(uid).toLowerCase(); } catch (e) {}
+      try { var vs = document.getElementsByTagName("video"), bv = null;
+        for (var vi = 0; vi < vs.length; vi++) { var vv = vs[vi]; if (isFinite(vv.duration) && vv.duration > 0 && vv.currentTime > 0 && (!bv || !vv.paused)) bv = vv; }
+        if (bv) { bo.ps = Math.floor(bv.currentTime); bo.du = Math.floor(bv.duration); } } catch (e) {} }
     var body = JSON.stringify(bo), odk = od ? od.k : "";
     if (leave) { prevReg = reg; reg = ""; moveSrv = 0; odReg = ""; }
     try { var pr = fetch(RPC, { method: "POST", keepalive: !!leave, cache: "no-store", headers: { "Content-Type": "text/plain" }, body: body }); } catch (e) { inflight = false; return; }

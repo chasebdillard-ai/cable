@@ -15,7 +15,7 @@ try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")
    - epg.json: stale-while-revalidate (instant guide + silent background refresh)
    - versioned files (?v=<hash>: app.js, app.css, live.json, catalog.json ...), logos, fonts, icons: cache first
    - everything else (YouTube, video streams, guide APIs, Supabase, relays): not touched */
-var V = "cable-plus-v66";
+var V = "cable-plus-v67"; /* v67 (2026-12-23): never touches /studio/ (owner-only apps with their own workers) */
 /* S: long-lived cache for logos, fonts, images and ?v=<hash> files. It is NOT wiped when V changes,
    so a lineup push no longer forces every TV to re-download 600+ logos and the 1.7 MB catalog.
    Old ?v= copies of the same file are pruned when a new one is stored. */
@@ -189,7 +189,7 @@ self.addEventListener("fetch", function (e) {
   var u = new URL(r.url); if (u.origin !== location.origin) return;
   var p = u.pathname, base = location.pathname.replace(/sw\.js$/, "");
   if (p.indexOf(base) !== 0) return; var rel = p.slice(base.length);
-  if (/^(remote|link|roku|roku-app|webos|tizen|pi|cast|appletv)\//.test(rel) || /\.(apk|zip|ipk|wgt|sh)$/.test(rel)) return;
+  if (/^(remote|link|roku|roku-app|webos|tizen|pi|cast|appletv|studio)\//.test(rel) || /\.(apk|zip|ipk|wgt|sh)$/.test(rel)) return;
   if (rel === "" || rel === "index.html") return e.respondWith(page(r, e));
   if (r.mode === "navigate") return e.respondWith(netFirst(r, 8000));
   if (/^(perks|notify)\.json$/.test(rel)) return e.respondWith(cfg(r, e));

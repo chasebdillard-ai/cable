@@ -41,3 +41,10 @@
 /supabase.min.js
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
+
+# Cable Studio (2026-12-23): Chase's private owner-only ratings apps. Never indexed, never cached by browsers or CDNs.
+/studio/*
+  ! Cache-Control
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer

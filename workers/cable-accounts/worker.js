@@ -19,6 +19,12 @@
 //   POST   /admin/import {users:[auth.users rows], profiles:[public.profiles rows]}  upsert by id, keeps Supabase UUIDs + bcrypt
 //   GET    /admin/count                                                           users / sources / sessions
 //   DELETE /admin/test                                                            removes accounts whose email starts "test-"
+//   POST   /admin/qa-session {email}  a 1-hour session for that account, for end-to-end checks of owner-only tools (2026-12-23);
+//                                      sign it out with /logout afterwards
+//
+// Owner tools (2026-12-23, Chase's private ratings apps at /studio/live/ and /studio/od/): only the accounts in OWNERS.
+//   GET  /owner/me      Authorization: Bearer  -> {owner:true|false, email, name}   (cable-counts asks this to guard its ratings)
+//   POST /owner/users   Authorization: Bearer (owner) {ids:[account ids]} -> {users:{id:{email, name}}}   401/403 otherwise
 //
 // Passwords: imported Supabase users keep their bcrypt hash ($2a$10$...) and sign in with their old password; on the first
 // successful sign-in the hash is upgraded to PBKDF2-SHA256 (100k iterations, 16-byte salt, Web Crypto). New users get PBKDF2.
@@ -30,6 +36,7 @@ const SESSION_MS = 400 * 86400000, PBKDF2_ITER = 100000;
 const LIMITS = { // [max attempts, window ms]
   loginIp: [60, 10 * 60000], loginEmail: [8, 15 * 60000], signupIp: [20, 60 * 60000], pwUser: [8, 15 * 60000], recoverIp: [5, 60 * 60000] };
 const DUMMY_HASH = "$2a$10$XQq0VtQFvQHRnt/g2rPKg.kLg49.lf8M7or6417WZzaAqAZcvumYe"; // bcrypt of a random string: unknown emails cost the same as wrong passwords
+const OWNERS = new Set(["chasebdillard@icloud.com", "officialcable@protonmail.com"]);
 const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/, UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 function cors(origin) {
@@ -138,6 +145,7 @@ export class Accounts {
       if ((req.method === "GET" || req.method === "POST") && (p === "/session" || p === "/user")) return await this.session(req, origin);
       if (req.method === "POST" && p === "/password") return await this.password(req, body, ip, origin);
       if (req.method === "POST" && p === "/recover") return await this.recover(body, ip, origin);
+      if (p === "/owner/me" || p === "/owner/users") return await this.owner(req, p, body, origin);
       return E(404, "not_found", "Not found.", origin);
     } catch (e) {
       return E(500, "server_error", "Something went wrong. Try again.", origin);
@@ -205,6 +213,21 @@ export class Accounts {
     return J({ ok: true }, 200, origin);
   }
 
+  async owner(req, p, b, origin) {
+    const { s } = await this.sessionOf(req); if (!s) return E(401, "session_not_found", "Please sign in again.", origin);
+    const u = this.one("SELECT id, email, meta FROM users WHERE id=?", s.uid); if (!u) return E(401, "session_not_found", "Please sign in again.", origin);
+    const isOwner = OWNERS.has(String(u.email).toLowerCase());
+    if (p === "/owner/me") return J({ owner: isOwner, email: u.email, name: this.userOut(u).user_metadata.display_name }, 200, origin);
+    if (!isOwner) return E(403, "private", "Private.", origin);
+    const ids = (Array.isArray(b.ids) ? b.ids : []).map((x) => String(x).toLowerCase()).filter((x) => UUID_RE.test(x)).slice(0, 2000), users = {};
+    for (let i = 0; i < ids.length; i += 90) {
+      const part = ids.slice(i, i + 90);
+      for (const r of this.sql.exec(`SELECT id, email, meta FROM users WHERE id IN (${part.map(() => "?").join(",")})`, ...part).toArray())
+        users[r.id] = { email: r.email, name: this.userOut(r).user_metadata.display_name };
+    }
+    return J({ users }, 200, origin);
+  }
+
   async recover(b, ip, origin) {
     const email = String(b.email || "").trim().toLowerCase();
     if (this.hit("recoverIp", ip)) return E(429, "over_request_rate_limit", "Too many requests. Try again later.", origin);
@@ -231,6 +254,12 @@ export class Accounts {
       const ids = this.sql.exec("SELECT id FROM users WHERE test=1 OR email LIKE 'test-%'").toArray().map((r) => r.id);
       for (const id of ids) { this.sql.exec("DELETE FROM sessions WHERE uid=?", id); this.sql.exec("DELETE FROM users WHERE id=?", id); }
       return J({ removed: ids.length });
+    }
+    if (p === "/admin/qa-session" && req.method === "POST") {
+      const u = this.one("SELECT * FROM users WHERE email=?", String(b.email || "").trim().toLowerCase()); if (!u) return E(404, "not_found", "No such account.", "");
+      const t = newToken(), now = Date.now();
+      this.sql.exec("INSERT INTO sessions (h,uid,created,expires,seen) VALUES (?,?,?,?,?)", await sha256(t), u.id, now, now + 3600000, now);
+      return J({ access_token: t, expires_in: 3600, user: this.userOut(u) });
     }
     if (p === "/admin/import" && req.method === "POST") {
       const users = Array.isArray(b.users) ? b.users : [], prof = {}; for (const r of (Array.isArray(b.profiles) ? b.profiles : [])) if (r && r.id) prof[String(r.id).toLowerCase()] = r;

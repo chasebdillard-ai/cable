@@ -5,3 +5,4 @@ wrangler.jsonc
 .assetsignore
 scripts/__pycache__
 workers
+studio/_src

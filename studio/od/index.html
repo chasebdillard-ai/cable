@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Cable On Demand Ratings: private owner-only app (2026-12-23). Not linked anywhere viewers can see; sources in studio/_src (not served). -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Cable On Demand Ratings</title>
+<meta name="theme-color" content="#08706c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cable OD">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/studio/od/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/studio/od/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/studio/od/icon-180.png">
+<style>@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Sora;src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--bg:#f7f7f5;--s1:#fff;--s2:#f3f3f0;--s3:#e8e8e4;--ln:rgba(28,30,34,.09);--ln2:rgba(28,30,34,.18);--tx:#1b1d21;--tx2:#454950;--tx3:#6a6e76;
+--ok:#13794a;--warn:#9a6200;--r:.8rem;--r2:1.2rem;--disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--glass-sh:inset 0 0 0 1px rgba(28,30,34,.10),0 1px 2px rgba(28,30,34,.05);--porc:linear-gradient(180deg,#373a40 0%,#202226 100%)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) url(/beta/marble.jpg) center/cover fixed;color:var(--tx);font:15px/1.4 var(--ui);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--ac)}
+.top{position:sticky;top:0;z-index:5;background:rgba(247,247,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding:calc(env(safe-area-inset-top) + .55rem) 1rem .55rem}
+.bar{display:flex;align-items:center;gap:.7rem;max-width:1200px;margin:0 auto}
+.bar img.ic{width:2.1rem;height:2.1rem;border-radius:.55rem;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.bar h1{font:700 1.08rem/1.1 var(--disp);margin:0;letter-spacing:-.01em}
+.bar h1 small{display:block;font:500 .72rem var(--ui);color:var(--tx3);letter-spacing:0}
+.bar .sp{flex:1}
+.who{font-size:.78rem;color:var(--tx3);text-align:right;line-height:1.2}
+.who button{border:0;background:none;color:var(--ac);font-weight:600;padding:0;cursor:pointer;font-size:.78rem}
+.tabs{display:flex;gap:.35rem;max-width:1200px;margin:.55rem auto 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;border-radius:999px;padding:.42rem .9rem;background:var(--s1);box-shadow:var(--glass-sh);font-weight:600;font-size:.86rem;cursor:pointer;color:var(--tx2)}
+.tabs button.on{background:var(--porc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 .3rem .8rem rgba(20,22,28,.22)}
+main{max-width:1200px;margin:0 auto;padding:1rem}
+.card{background:var(--s1);border-radius:var(--r2);box-shadow:var(--glass-sh);padding:1rem;margin-bottom:1rem}
+.card h2{font:700 1rem var(--disp);margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.card h2 .sub{font:500 .78rem var(--ui);color:var(--tx3)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.7rem;margin-bottom:1rem}
+.kpi{background:var(--s1);border-radius:var(--r);box-shadow:var(--glass-sh);padding:.75rem .85rem}
+.kpi b{display:block;font:700 1.55rem/1.1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.75rem;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi i{display:block;font-style:normal;font-size:.75rem;color:var(--tx3);margin-top:.15rem}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}
+.btn{border:0;border-radius:.65rem;padding:.5rem .85rem;background:var(--s1);box-shadow:var(--glass-sh);font-weight:600;cursor:pointer;font-size:.88rem}
+.btn.pri{background:var(--ac);color:#fff;box-shadow:0 .3rem .8rem rgba(0,0,0,.18)}
+.btn.sm{padding:.3rem .6rem;font-size:.8rem}
+input[type=date],input[type=search],input[type=email],input[type=password],select{border:1px solid var(--ln2);border-radius:.65rem;padding:.45rem .6rem;background:#fff;min-height:2.3rem}
+input[type=search]{min-width:12rem;flex:1}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--tx3);text-align:right;padding:.4rem .45rem;border-bottom:1px solid var(--ln2);white-space:nowrap;cursor:default}
+th.l,td.l{text-align:left}
+td{padding:.5rem .45rem;border-bottom:1px solid var(--ln);text-align:right;vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--s2)}
+td .t{font-weight:600;color:var(--tx)}td .m{font-size:.76rem;color:var(--tx3)}
+.rk{color:var(--tx3);font-weight:700;width:2rem}
+.net{display:inline-block;font-size:.72rem;font-weight:700;color:var(--tx2);background:var(--s2);border-radius:.4rem;padding:.08rem .38rem;margin-right:.3rem;white-space:nowrap}
+.live{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#e0183c;margin-right:.35rem;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.note{font-size:.8rem;color:var(--tx2);background:#fff8e6;border:1px solid #f0dcaa;border-radius:.7rem;padding:.55rem .75rem;margin-bottom:1rem}
+.muted{color:var(--tx3);font-size:.85rem}
+.empty{padding:1.5rem;text-align:center;color:var(--tx3)}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;border-radius:.4rem;padding:.05rem .35rem;background:var(--s2);color:var(--tx2);vertical-align:.1em}
+.badge.ac{background:var(--ac);color:#fff}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gate{max-width:24rem;margin:12vh auto;padding:1.5rem;text-align:center}
+.gate img{width:5.5rem;height:5.5rem;border-radius:1.3rem;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.22)}
+.gate h1{font:800 1.5rem var(--disp);margin:1rem 0 .3rem}
+.gate p{color:var(--tx3);margin:.2rem 0 1rem}
+.gate form{display:grid;gap:.6rem;text-align:left}
+.gate .err{color:#b3142f;font-size:.85rem;min-height:1.2em}
+.spin{display:inline-block;width:1rem;height:1rem;border:2px solid var(--ln2);border-top-color:var(--ac);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-.2em}
+@keyframes sp{to{transform:rotate(1turn)}}
+.hide-sm{}
+@media (max-width:640px){
+table.rt thead{display:none}
+table.rt tr{display:grid;grid-template-columns:1.7rem repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ln);padding:.55rem 0;column-gap:.2rem}
+table.rt.nr tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+table.rt td{border:0;padding:.08rem .15rem;text-align:left}
+table.rt td.rk{grid-row:span 2;padding-top:.1rem}
+table.rt td.l:not(.rk){grid-column:2/-1;padding-bottom:.35rem}
+table.rt.nr td.l{grid-column:1/-1}
+table.rt td[data-l]:before{content:attr(data-l);display:block;font-size:.6rem;text-transform:uppercase;color:var(--tx3);font-weight:700;letter-spacing:.04em;margin-bottom:.05rem}
+table.rt td .m{font-size:.7rem}
+.hide-sm{display:none}main{padding:.7rem}.card{padding:.8rem;border-radius:1rem}td,th{padding:.45rem .3rem}.kpi b{font-size:1.3rem}body{font-size:14px}}
+:root{--ac:#0b8f8a}
+details.vw{border-bottom:1px solid var(--ln);padding:.15rem 0}
+details.vw summary{display:flex;gap:.7rem;align-items:center;padding:.55rem .2rem;cursor:pointer;list-style:none}
+details.vw summary::-webkit-details-marker{display:none}
+details.vw summary:before{content:"\203a";color:var(--tx3);font-weight:700;transition:transform .15s;width:.6rem}
+details.vw[open] summary:before{transform:rotate(90deg)}
+.vl{flex:1;min-width:0}.vl .t{font-weight:600}.vl .m,.vs .m{font-size:.76rem;color:var(--tx3)}
+.vn{text-align:right;font-variant-numeric:tabular-nums}.vn b{display:block}.vn span{font-size:.74rem;color:var(--tx3)}
+.vd{padding:.1rem .2rem .7rem 1.4rem}
+.vs{margin:.35rem 0}.vs a{font-weight:600;text-decoration:none}
+.vs ul{margin:.2rem 0 0;padding-left:1.1rem;font-size:.86rem}.vs li{margin:.12rem 0}
+</style>
+</head><body><noscript>This app needs JavaScript.</noscript>
+<script>/* Cable Studio core (2026-12-23): owner sign-in through cable-accounts, API calls to cable-counts with the session. */
+var ACC = "https://cable-accounts.cable-tv.workers.dev", API = "https://cable-counts.cable-tv.workers.dev", TK = "cable_studio";
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function fmt(n, d) { if (n == null || n === "") return "–"; n = +n; return n.toLocaleString("en-US", { maximumFractionDigits: d == null ? (Math.abs(n) < 10 && n % 1 ? 1 : 0) : d, minimumFractionDigits: 0 }); }
+function hm(min) { min = Math.round(+min || 0); if (min < 60) return min + " min"; var h = Math.floor(min / 60), m = min % 60; return fmt(h) + " h" + (m ? " " + m + " m" : ""); }
+var ETF = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+function etDay(ms) { return ETF.format(new Date(ms == null ? Date.now() : ms)); }
+function dayAdd(d, n) { var p = d.split("-"); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2] + n, 12)).toISOString().slice(0, 10); }
+function dayLabel(d) { var p = d.split("-"); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }); }
+function tET(ms) { return ms ? new Date(ms).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }) : ""; }
+var S = { tok: "", me: null };
+function tokLoad() {
+  try { var t = localStorage.getItem(TK); if (t) return t; } catch (e) {}
+  try { if (localStorage.getItem(TK + "_out")) return ""; var s = JSON.parse(localStorage.getItem("hvplus_session") || "null"); if (s && /^cas_/.test(s.access_token || "")) return s.access_token; } catch (e) {} // already signed in to Cable here
+  return "";
+}
+function api(path) {
+  return fetch(API + path, { headers: { Authorization: "Bearer " + S.tok }, cache: "no-store" }).then(function (r) {
+    if (r.status === 403) { gate("private"); throw "private"; }
+    if (r.status === 401) { signOut(true); throw "signin"; }
+    if (!r.ok) throw "HTTP " + r.status;
+    return r.json();
+  });
+}
+function signOut(soft) {
+  var t = S.tok; S.tok = ""; S.me = null; try { localStorage.removeItem(TK); } catch (e) {}
+  if (!soft) { try { localStorage.setItem(TK + "_out", "1"); } catch (e) {} }
+  if (!soft && t) { var main = ""; try { main = (JSON.parse(localStorage.getItem("hvplus_session") || "{}") || {}).access_token || ""; } catch (e) {}
+    if (t !== main) fetch(ACC + "/logout", { method: "POST", headers: { Authorization: "Bearer " + t } }).catch(function () {}); } // never signs this device out of Cable itself
+  gate("signin");
+}
+function gate(kind, msg) {
+  document.body.className = "gated";
+  var ic = APP.icon, h = APP.title;
+  if (kind === "private") {
+    document.body.innerHTML = '<div class="gate"><img src="' + ic + '" alt=""><h1>Private</h1><p>This app is only for Cable\u2019s owner.' + (S.me ? "<br>Signed in as " + esc(S.me.email) : "") + '</p><button class="btn" id="so">Sign out</button></div>';
+    $("#so").onclick = function () { signOut(); };
+    return;
+  }
+  document.body.innerHTML = '<div class="gate"><img src="' + ic + '" alt=""><h1>' + esc(h) + '</h1><p>Sign in with your Cable account.</p>'
+    + '<form id="f"><input type="email" id="em" autocomplete="username" placeholder="Email" required><input type="password" id="pw" autocomplete="current-password" placeholder="Password" required>'
+    + '<div class="err" id="er">' + esc(msg || "") + '</div><button class="btn pri" id="go">Sign in</button></form></div>';
+  $("#f").onsubmit = function (e) {
+    e.preventDefault(); var b = $("#go"); b.disabled = true; b.innerHTML = '<span class="spin"></span>'; $("#er").textContent = "";
+    fetch(ACC + "/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: $("#em").value.trim(), password: $("#pw").value }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.j.access_token) throw (x.j && x.j.msg) || "Sign-in failed.";
+        S.tok = x.j.access_token; try { localStorage.setItem(TK, S.tok); localStorage.removeItem(TK + "_out"); } catch (e) {} check();
+      }).catch(function (m) { b.disabled = false; b.textContent = "Sign in"; $("#er").textContent = typeof m === "string" ? m : "Couldn\u2019t reach Cable. Try again."; });
+  };
+}
+function check() {
+  if (!S.tok) return gate("signin");
+  fetch(ACC + "/owner/me", { headers: { Authorization: "Bearer " + S.tok }, cache: "no-store" }).then(function (r) {
+    if (r.status === 401) { S.tok = ""; try { localStorage.removeItem(TK); } catch (e) {} return gate("signin"); }
+    return r.json().then(function (j) {
+      S.me = j; if (!j.owner) return gate("private");
+      try { localStorage.setItem(TK, S.tok); } catch (e) {}
+      shell();
+    });
+  }).catch(function () { gate("signin", "Couldn\u2019t reach Cable. Check your connection."); });
+}
+var CUR = "", TIMER = 0;
+function shell() {
+  document.body.className = "";
+  var tabs = APP.tabs.map(function (t) { return '<button data-t="' + t[0] + '">' + esc(t[1]) + "</button>"; }).join("");
+  document.body.innerHTML = '<header class="top"><div class="bar"><img class="ic" src="' + APP.icon + '" alt=""><h1>' + esc(APP.title) + '<small id="sub">' + esc(APP.sub) + '</small></h1><span class="sp"></span>'
+    + '<div class="who hide-sm">' + esc(S.me.email) + '<br><button id="so">Sign out</button></div><div class="who" style="display:none" id="who2"><button id="so2">Sign out</button></div></div><div class="tabs">' + tabs + '</div></header><main id="main"></main>';
+  $("#so").onclick = $("#so2").onclick = function () { signOut(); };
+  if (matchMedia("(max-width:640px)").matches) $("#who2").style.display = "";
+  document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { go(b.getAttribute("data-t")); }; });
+  var h = (location.hash || "").replace("#", "").split("/")[0];
+  go(APP.tabs.some(function (t) { return t[0] === h; }) ? h : APP.tabs[0][0], true);
+}
+function go(t, keepHash, arg) {
+  CUR = t; clearInterval(TIMER); TIMER = 0;
+  document.querySelectorAll(".tabs button").forEach(function (b) { b.className = b.getAttribute("data-t") === t ? "on" : ""; });
+  if (!keepHash) try { history.replaceState(null, "", "#" + t); } catch (e) {}
+  var m = $("#main"); m.innerHTML = '<div class="empty"><span class="spin"></span></div>';
+  APP.views[t](m, arg);
+}
+function labelTables(root) { // phones: each stat cell carries its column name, tables become stacked rows (core.css .rt)
+  root.querySelectorAll("table").forEach(function (t) {
+    var hs = Array.prototype.map.call(t.querySelectorAll("thead th"), function (th) { return th.textContent; }); if (!hs.length || t.__lab === t.tBodies[0]) return;
+    t.__lab = t.tBodies[0]; t.className = "rt" + (t.querySelector("td.rk") ? "" : " nr");
+    Array.prototype.forEach.call(t.querySelectorAll("tbody tr"), function (tr) { Array.prototype.forEach.call(tr.children, function (td, i) { if (hs[i] && !td.classList.contains("l")) td.setAttribute("data-l", hs[i]); }); });
+  });
+}
+new MutationObserver(function () { var m = document.getElementById("main"); if (m) labelTables(m); }).observe(document.documentElement, { childList: true, subtree: true });
+function every(ms, fn) { clearInterval(TIMER); TIMER = setInterval(function () { if (!document.hidden) fn(); }, ms); }
+document.addEventListener("visibilitychange", function () { if (!document.hidden && APP.onShow && S.me && S.me.owner) APP.onShow(CUR); });
+function fail(m, e) { if (e === "private" || e === "signin") return; m.innerHTML = '<div class="card empty">Couldn\u2019t load this (' + esc(e) + '). <button class="btn sm" id="rt">Retry</button></div>'; $("#rt").onclick = function () { go(CUR, true); }; }
+function spark(vals, w, h, col) {
+  w = w || 120; h = h || 28; var mx = Math.max.apply(null, vals.concat([1])), n = vals.length, bw = w / Math.max(n, 1);
+  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' + vals.map(function (v, i) {
+    var bh = v ? Math.max(1.5, v / mx * (h - 2)) : 0; return '<rect x="' + (i * bw + .5).toFixed(1) + '" y="' + (h - bh).toFixed(1) + '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="1" fill="' + (col || "var(--ac)") + '"/>';
+  }).join("") + "</svg>";
+}
+
+/* Cable On Demand Ratings (owner only). Views: Now, Titles (+ title detail), Viewers. */
+var O = { days: 7, q: "", show: null, vq: "" };
+function rng() { var to = etDay(); return { from: dayAdd(to, -(O.days - 1)), to: to }; }
+function who(v) {
+  if (v.signed_in) return '<div class="t">' + esc(v.name || v.email || "Cable account") + ' <span class="badge ac">Signed in</span></div><div class="m">' + esc(v.email || v.account_id) + "</div>";
+  return '<div class="t">' + esc(v.label || "Device") + ' <span class="badge">Anonymous</span></div><div class="m">Not signed in</div>';
+}
+function comp(c) { return c == null ? "–" : Math.round(c * 100) + "%"; }
+function epName(e) { return (e.season || e.episode ? "S" + e.season + " E" + e.episode + " \u00b7 " : "") + e.title; }
+function rangeSel(id) { return '<select id="' + id + '"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>'; }
+var NOTE = '<div class="note">Title totals start Dec 22, 2026; who-watched lists start Dec 23, 2026 (evening). Viewers are named only when signed in to Cable; everyone else is an anonymous device. Completion shows once the player reports how far a viewer got.</div>';
+var APP = {
+  title: "Cable On Demand Ratings", sub: "Owner only \u00b7 every title, every viewer", icon: "icon-192.png",
+  tabs: [["now", "Watching now"], ["titles", "Titles"], ["viewers", "Viewers"]],
+  onShow: function (t) { if (t === "now") go("now", true); },
+  views: {
+    now: function (m) {
+      function load() {
+        api("/od/now").then(function (j) {
+          if (CUR !== "now") return;
+          var h = '<div class="kpis"><div class="kpi"><span><i class="live" style="display:inline-block"></i>Watching On Demand</span><b>' + fmt(j.total) + '</b><i>screens right now</i></div><div class="kpi"><span>Titles playing</span><b>' + fmt(j.shows.length) + '</b><i>refreshes every minute</i></div></div>';
+          h += '<div class="card"><h2>Watching now</h2>' + (j.shows.length ? '<div class="scroll"><table><thead><tr><th class="l">Title</th><th>Screens</th></tr></thead><tbody>' + j.shows.map(function (s) {
+            return '<tr class="click" data-s="' + esc(s.show) + '"><td class="l"><div class="t">' + esc(s.show) + (s.adult ? ' <span class="badge">18+</span>' : "") + '</div><div class="m">' + s.episodes.slice(0, 4).map(function (e) { return esc(epName(e)) + (e.screens > 1 ? " (" + e.screens + ")" : ""); }).join(" \u00b7 ") + '</div></td><td><b>' + fmt(s.screens) + "</b></td></tr>";
+          }).join("") + "</tbody></table></div>" : '<div class="empty">Nobody is watching On Demand right now.</div>') + "</div>";
+          m.innerHTML = h; bindShows(m);
+        }).catch(function (e) { fail(m, e); });
+      }
+      load(); every(60000, load);
+    },
+    titles: function (m, arg) {
+      if (arg) return detail(m, arg);
+      var r = rng();
+      api("/od/range?from=" + r.from + "&to=" + r.to).then(function (j) {
+        if (CUR !== "titles") return;
+        function draw() {
+          var rows = j.shows; if (O.q) { var q = O.q.toLowerCase(); rows = rows.filter(function (s) { return s.show.toLowerCase().indexOf(q) >= 0; }); }
+          var t = j.daily_totals.reduce(function (a, d) { a.min += d.minutes; a.plays += d.plays; a.peak = Math.max(a.peak, d.peak); return a; }, { min: 0, plays: 0, peak: 0 });
+          var h = '<div class="row">' + rangeSel("rg") + '<input type="search" id="q" placeholder="Search titles" value="' + esc(O.q) + '"></div>' + NOTE;
+          h += '<div class="kpis"><div class="kpi"><span>Minutes watched</span><b>' + fmt(t.min) + '</b><i>' + hm(t.min) + '</i></div><div class="kpi"><span>Plays</span><b>' + fmt(t.plays) + '</b><i>title starts</i></div><div class="kpi"><span>Titles watched</span><b>' + fmt(j.shows.length) + '</b><i>' + esc(dayLabel(j.from)) + (j.from !== j.to ? " \u2013 " + esc(dayLabel(j.to)) : "") + '</i></div><div class="kpi"><span>Peak at once</span><b>' + fmt(t.peak) + '</b><i>On Demand screens</i></div></div>';
+          h += '<div class="card"><h2>Daily minutes</h2>' + spark(j.daily_totals.map(function (d) { return d.minutes; }), Math.min(1100, 34 * j.daily_totals.length + 40), 70) + '<div class="m muted">' + j.daily_totals.map(function (d) { return dayLabel(d.day).replace(/^\w+, /, "") + ": " + fmt(d.minutes) + " min, " + fmt(d.reach) + " viewers"; }).slice(-7).join(" \u00b7 ") + "</div></div>";
+          h += '<div class="card"><h2>All titles <span class="sub">' + fmt(rows.length) + ' \u00b7 ranked by minutes watched \u00b7 tap one for episodes and viewers</span></h2>' + (rows.length ? '<div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Title</th><th>Minutes</th><th>Plays</th><th>Viewer-days</th><th>Peak</th><th class="hide-sm">Trend</th></tr></thead><tbody>'
+            + rows.slice(0, 400).map(function (s) {
+              return '<tr class="click" data-s="' + esc(s.show) + '"><td class="l rk">' + s.rank + '</td><td class="l"><div class="t">' + esc(s.show) + (s.adult ? ' <span class="badge">18+</span>' : "") + '</div><div class="m">' + esc(s.type) + " \u00b7 " + fmt(s.avg_min_per_viewer_day, 1) + ' min per viewer-day</div></td><td><b>' + fmt(s.min) + '</b></td><td>' + fmt(s.plays) + '</td><td>' + fmt(s.viewer_days) + '</td><td>' + fmt(s.peak) + '</td><td class="hide-sm">' + spark(s.series.map(function (x) { return x.min; }), 90, 22) + "</td></tr>";
+            }).join("") + "</tbody></table></div>" : '<div class="empty">No titles watched in this range.</div>') + "</div>";
+          m.innerHTML = h; $("#rg").value = String(O.days);
+          $("#rg").onchange = function () { O.days = +this.value; go("titles", true); };
+          $("#q").oninput = function () { O.q = this.value; var p = this.selectionStart; draw(); var qi = $("#q"); qi.focus(); qi.setSelectionRange(p, p); };
+          bindShows(m);
+        }
+        draw();
+      }).catch(function (e) { fail(m, e); });
+    },
+    viewers: function (m) {
+      var r = rng();
+      api("/od/viewers?from=" + r.from + "&to=" + r.to + "&limit=1000").then(function (j) {
+        if (CUR !== "viewers") return;
+        function draw() {
+          var rows = j.viewers; if (O.vq) { var q = O.vq.toLowerCase(); rows = rows.filter(function (v) { return ((v.name || "") + " " + (v.email || "") + " " + v.label + " " + v.shows.map(function (s) { return s.show; }).join(" ")).toLowerCase().indexOf(q) >= 0; }); }
+          var h = '<div class="row">' + rangeSel("rg") + '<input type="search" id="q" placeholder="Search viewer or title" value="' + esc(O.vq) + '"></div>' + NOTE;
+          h += '<div class="kpis"><div class="kpi"><span>Viewers tracked</span><b>' + fmt(j.viewers_total) + '</b><i>in this range</i></div><div class="kpi"><span>Signed in</span><b>' + fmt(j.signed_in) + '</b><i>named Cable accounts</i></div><div class="kpi"><span>Anonymous</span><b>' + fmt(j.viewers_total - j.signed_in) + '</b><i>devices</i></div></div>';
+          h += '<div class="card"><h2>Viewers <span class="sub">most minutes first \u00b7 tap to see what they watched</span></h2>' + (rows.length ? rows.slice(0, 500).map(viewerBlock).join("") : '<div class="empty">No viewer history in this range yet.</div>') + "</div>";
+          m.innerHTML = h; $("#rg").value = String(O.days);
+          $("#rg").onchange = function () { O.days = +this.value; go("viewers", true); };
+          $("#q").oninput = function () { O.vq = this.value; var p = this.selectionStart; draw(); var qi = $("#q"); qi.focus(); qi.setSelectionRange(p, p); };
+          bindShows(m);
+        }
+        draw();
+      }).catch(function (e) { fail(m, e); });
+    }
+  }
+};
+function viewerBlock(v) {
+  return '<details class="vw"><summary><div class="vl">' + who(v) + '</div><div class="vn"><b>' + fmt(v.min) + ' min</b><span>' + fmt(v.titles) + " title" + (v.titles === 1 ? "" : "s") + " \u00b7 last " + esc(v.last_et) + "</span></div></summary><div class=\"vd\">"
+    + v.shows.map(function (s) {
+      return '<div class="vs"><a href="#" class="sl" data-s="' + esc(s.show) + '">' + esc(s.show) + '</a> <span class="m">' + fmt(s.min) + " min \u00b7 " + esc(s.first_et) + '</span><ul>' + s.episodes.map(function (e) {
+        return "<li>" + esc(epName(e)) + ' <span class="m">' + fmt(e.min) + " min" + (e.completion != null ? " \u00b7 " + comp(e.completion) + " done" : "") + " \u00b7 " + esc(e.first_et) + "</span></li>";
+      }).join("") + "</ul></div>";
+    }).join("") + "</div></details>";
+}
+function bindShows(m) {
+  m.querySelectorAll("[data-s]").forEach(function (el) { el.onclick = function (e) { e.preventDefault(); O.show = el.getAttribute("data-s"); go("titles", false, O.show); }; });
+}
+function detail(m, show) {
+  var r = rng();
+  api("/od/show?show=" + encodeURIComponent(show) + "&from=" + r.from + "&to=" + r.to).then(function (j) {
+    if (CUR !== "titles") return; var T = j.total;
+    var h = '<div class="row"><button class="btn sm" id="bk">\u2039 All titles</button>' + rangeSel("rg") + "</div>";
+    h += '<div class="card"><h2 style="font-size:1.25rem">' + esc(show) + (T.adult ? ' <span class="badge">18+</span>' : "") + ' <span class="sub">' + esc(dayLabel(j.from)) + (j.from !== j.to ? " \u2013 " + esc(dayLabel(j.to)) : "") + "</span></h2>"
+      + '<div class="kpis" style="margin:0"><div class="kpi"><span>Minutes</span><b>' + fmt(T.min) + '</b><i>' + hm(T.min) + '</i></div><div class="kpi"><span>Plays</span><b>' + fmt(T.plays) + '</b><i>starts</i></div><div class="kpi"><span>Unique viewers</span><b>' + fmt(T.unique_viewers_tracked) + '</b><i>' + fmt(T.signed_in_viewers) + ' signed in (since Dec 23)</i></div><div class="kpi"><span>Viewer-days</span><b>' + fmt(T.viewer_days) + '</b><i>peak ' + fmt(T.peak) + ' at once</i></div></div></div>';
+    h += '<div class="card"><h2>Trend <span class="sub">minutes per day</span></h2>' + spark(j.trend.map(function (d) { return d.min; }), Math.min(1100, 34 * j.trend.length + 40), 70) + '<div class="m muted">' + j.trend.slice(-7).map(function (d) { return dayLabel(d.day).replace(/^\w+, /, "") + ": " + fmt(d.min) + " min"; }).join(" \u00b7 ") + "</div></div>";
+    h += '<div class="card"><h2>Episodes <span class="sub">' + fmt(j.episodes.length) + "</span></h2>" + (j.episodes.length ? '<div class="scroll"><table><thead><tr><th class="l">Episode</th><th>Minutes</th><th>Plays</th><th>Viewer-days</th><th>Completion</th><th class="hide-sm">Finished</th></tr></thead><tbody>' + j.episodes.map(function (e) {
+      return '<tr><td class="l"><div class="t">' + esc(epName(e)) + '</div></td><td><b>' + fmt(e.min) + '</b></td><td>' + fmt(e.plays) + '</td><td>' + fmt(e.viewer_days) + '</td><td>' + comp(e.avg_completion) + (e.completion_samples ? '<div class="m">' + e.completion_samples + " viewer" + (e.completion_samples > 1 ? "s" : "") + "</div>" : "") + '</td><td class="hide-sm">' + fmt(e.completed) + "</td></tr>";
+    }).join("") + "</tbody></table></div>" : '<div class="empty">Not watched in this range.</div>') + "</div>";
+    h += '<div class="card"><h2>Who watched <span class="sub">' + fmt(j.viewers.length) + " \u00b7 since Dec 23</span></h2>" + (j.viewers.length ? j.viewers.map(viewerBlock).join("") : '<div class="empty">No per-viewer history for this title yet (it starts Dec 23, 2026).</div>') + "</div>";
+    m.innerHTML = h; $("#rg").value = String(O.days);
+    $("#bk").onclick = function () { O.show = null; go("titles"); };
+    $("#rg").onchange = function () { O.days = +this.value; detail(m, show); };
+    m.querySelectorAll("details.vw .sl").forEach(function (a) { a.onclick = function (e) { e.preventDefault(); }; });
+  }).catch(function (e) { fail(m, e); });
+}
+
+/* start (after the app's APP definition) */
+window.addEventListener("hashchange", function () { var h = (location.hash || "").replace("#", ""); if (S.me && S.me.owner && h !== CUR && APP.tabs.some(function (t) { return t[0] === h; })) go(h, true); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+S.tok = tokLoad(); check();
+</script>
+</body></html>

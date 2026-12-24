@@ -1,0 +1,11 @@
+:root{--ac:#0b8f8a}
+details.vw{border-bottom:1px solid var(--ln);padding:.15rem 0}
+details.vw summary{display:flex;gap:.7rem;align-items:center;padding:.55rem .2rem;cursor:pointer;list-style:none}
+details.vw summary::-webkit-details-marker{display:none}
+details.vw summary:before{content:"\203a";color:var(--tx3);font-weight:700;transition:transform .15s;width:.6rem}
+details.vw[open] summary:before{transform:rotate(90deg)}
+.vl{flex:1;min-width:0}.vl .t{font-weight:600}.vl .m,.vs .m{font-size:.76rem;color:var(--tx3)}
+.vn{text-align:right;font-variant-numeric:tabular-nums}.vn b{display:block}.vn span{font-size:.74rem;color:var(--tx3)}
+.vd{padding:.1rem .2rem .7rem 1.4rem}
+.vs{margin:.35rem 0}.vs a{font-weight:600;text-decoration:none}
+.vs ul{margin:.2rem 0 0;padding-left:1.1rem;font-size:.86rem}.vs li{margin:.12rem 0}

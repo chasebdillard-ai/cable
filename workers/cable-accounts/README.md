@@ -19,3 +19,8 @@ Not part of the static site (`workers` is in .assetsignore). Endpoints and stora
 - Import from Supabase: `python3 import.py users.json --profiles profiles.json --key-file <0600 file with ADMIN_KEY>`; the export
   SQL is in import.py's docstring. Re-running is safe.
 - Budget: on Workers Free the 100k requests/day limit is per account, so sign-in calls share it with cable-counts.
+
+## Owner tools (2026-12-23)
+`GET /owner/me` and `POST /owner/users` (owner sessions only; OWNERS in worker.js = chasebdillard@icloud.com, officialcable@protonmail.com)
+back Chase's private Studio apps (/studio/live/, /studio/od/) and cable-counts' owner check (service binding from cable-counts).
+`POST /admin/qa-session {email}` (admin key) mints a 1-hour session for end-to-end checks; sign it out with /logout afterwards.
