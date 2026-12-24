@@ -384,6 +384,9 @@
       list.__ctx = eps;
       grid(list, eps.map(function (i) { return function () { var t = BX.item(i); return epTile(i, t && res[t[0]]); }; }), 40);
       $$(".bx-seasons .chip", list).forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-bx") === "season:" + n); });
+      // 2026-12-24: keep the picked season in view in the (sideways-scrolling) chip row, without moving the page
+      var sr = list.querySelector(".bx-seasons"), so = sr && sr.querySelector(".chip.on");
+      if (so && sr.scrollWidth > sr.clientWidth) { var sl = so.getBoundingClientRect().left - sr.getBoundingClientRect().left + sr.scrollLeft; if (sl < sr.scrollLeft || sl + so.offsetWidth > sr.scrollLeft + sr.clientWidth) sr.scrollLeft = Math.max(0, sl - (sr.clientWidth - so.offsetWidth) / 2); }
       var sb = list.querySelector(".bx-dlseason"); if (sb) sb.innerHTML = pg.dlSeasonLabel();
     }
     pg.season = fillSeason; pg.seasons = seasons; pg.other = other; pg.k = s.k;
