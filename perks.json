@@ -376,14 +376,14 @@
         "variation": "WG22CI32ZML4CJG4FA6GTPLZ"
       }
     ],
-    "ok": "2026-12-24T19:36:15Z",
+    "ok": "2026-12-24T19:51:13Z",
     "by": "Square",
     "location": "LS259Q4EWA3ER",
     "plan": "AHMA5H45MNRSLRCAOHVMCDFP"
   },
   "subs": {
-    "16d7dbd030310": 1801051200000,
-    "1fcee7a2b0b33e": 1801051200000
+    "16d7dbd030310": 1800878400000,
+    "1fcee7a2b0b33e": 1800878400000
   },
   "rokubeta": {
     "16782b13236542": 1803321827304,
