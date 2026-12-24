@@ -802,7 +802,7 @@ bob buchholz	p	Bob Buchholz	1	Bob Buchholz	1
 brad macdonald	p	Brad MacDonald	1	Brad MacDonald	1
 brian beacock	p	Brian Beacock	1	Brian Beacock	1
 chris elliott	p	Chris Elliott	1	Chris Elliott	4
-daniel stern	p	Daniel Stern	1	Daniel Stern	4
+daniel stern	p	Daniel Stern	1	Daniel Stern	5
 gordon hunt	p	Gordon Hunt	1	Gordon Hunt	1
 larry miller	p	Larry Miller	1	Larry Miller	5
 gary kroeger	p	Gary Kroeger	1	Gary Kroeger	1
@@ -3247,7 +3247,7 @@ meredith scott lynn	p	Meredith Scott Lynn	1	Meredith Scott Lynn	1
 michael b silver	p	Michael B. Silver	1	Michael B. Silver	2
 kimberly mccullough	p	Kimberly McCullough	1	Kimberly McCullough	1
 chevy chase	p	Chevy Chase	1	Chevy Chase	12
-john candy	p	John Candy	1	John Candy	10
+john candy	p	John Candy	1	John Candy	11
 demi moore	p	Demi Moore	1	Demi Moore	6
 dan aykroyd	p	Dan Aykroyd	1	Dan Aykroyd	15
 taylor negron	p	Taylor Negron	1	Taylor Negron	5
@@ -3605,7 +3605,7 @@ nicholas guest	p	Nicholas Guest	1	Nicholas Guest	1
 bradley whitford	p	Bradley Whitford	0	Bradley Whitford	4
 bridgette wilson	p	Bridgette Wilson	0	Bridgette Wilson	3
 norm macdonald	p	Norm Macdonald	0	Norm Macdonald	3
-larry hankin	p	Larry Hankin	0	Larry Hankin	6
+larry hankin	p	Larry Hankin	1	Larry Hankin	7
 chris farley	p	Chris Farley	0	Chris Farley	4
 hrant alianak	p	Hrant Alianak	0	Hrant Alianak	1
 jack mather	p	Jack Mather	0	Jack Mather	1
@@ -3898,14 +3898,14 @@ lee trevino	p	Lee Trevino	0	Lee Trevino	1
 will sasso	p	Will Sasso	0	Will Sasso	1
 david kaye	p	David Kaye	1	David Kaye	3
 elliott smith	p	Elliott Smith	0	Elliott Smith	1
-catherine o hara	p	Catherine O'Hara	1	Catherine O'Hara	5
-devin ratray	p	Devin Ratray	1	Devin Ratray	1
+catherine o hara	p	Catherine O'Hara	1	Catherine O'Hara	6
+devin ratray	p	Devin Ratray	1	Devin Ratray	2
 eddie bracken	p	Eddie Bracken	1	Eddie Bracken	3
-gerry bamman	p	Gerry Bamman	1	Gerry Bamman	1
-terrie snell	p	Terrie Snell	1	Terrie Snell	1
-kieran culkin	p	Kieran Culkin	1	Kieran Culkin	2
-mike maronna	p	Mike Maronna	1	Mike Maronna	1
-hillary wolf	p	Hillary Wolf	1	Hillary Wolf	1
+gerry bamman	p	Gerry Bamman	1	Gerry Bamman	2
+terrie snell	p	Terrie Snell	1	Terrie Snell	2
+kieran culkin	p	Kieran Culkin	1	Kieran Culkin	3
+mike maronna	p	Mike Maronna	1	Mike Maronna	2
+hillary wolf	p	Hillary Wolf	1	Hillary Wolf	2
 senta moses	p	Senta Moses	1	Senta Moses	1
 ally sheedy	p	Ally Sheedy	1	Ally Sheedy	5
 chris columbus	p	Chris Columbus	1	Chris Columbus	1
@@ -3915,7 +3915,7 @@ ron canada	p	Ron Canada	1	Ron Canada	4
 eden riegel	p	Eden Riegel	1	Eden Riegel	1
 abdoulaye n gom	p	Abdoulaye N'Gom	1	Abdoulaye N'Gom	4
 eleanor columbus	p	Eleanor Columbus	1	Eleanor Columbus	1
-macaulay culkin	p	Macaulay Culkin	1	Macaulay Culkin	5
+macaulay culkin	p	Macaulay Culkin	1	Macaulay Culkin	6
 sid haig	p	Sid Haig	0	Sid Haig	1
 bill moseley	p	Bill Moseley	0	Bill Moseley	3
 sheri moon zombie	p	Sheri Moon Zombie	0	Sheri Moon Zombie	3
@@ -5025,7 +5025,7 @@ alison moir	p	Alison Moir	0	Alison Moir	1
 taylor fry	p	Taylor Fry	0	Taylor Fry	3
 vincent schiavelli	p	Vincent Schiavelli	0	Vincent Schiavelli	5
 robert de niro	p	Robert De Niro	1	Robert De Niro	14
-john heard	p	John Heard	0	John Heard	4
+john heard	p	John Heard	1	John Heard	5
 penelope ann miller	p	Penelope Ann Miller	0	Penelope Ann Miller	2
 max von sydow	p	Max von Sydow	0	Max von Sydow	8
 judith malina	p	Judith Malina	0	Judith Malina	2
@@ -5099,7 +5099,7 @@ cristi conaway	p	Cristi Conaway	0	Cristi Conaway	1
 frances sternhagen	p	Frances Sternhagen	0	Frances Sternhagen	2
 kelly jo minter	p	Kelly Jo Minter	0	Kelly Jo Minter	2
 michael caton jones	p	Michael Caton-Jones	0	Michael Caton-Jones	1
-roberts blossom	p	Roberts Blossom	0	Roberts Blossom	4
+roberts blossom	p	Roberts Blossom	1	Roberts Blossom	5
 michael chapman	p	Michael Chapman	0	Michael Chapman	1
 time winters	p	Time Winters	0	Time Winters	1
 helen martin	p	Helen Martin	0	Helen Martin	4
@@ -5478,6 +5478,13 @@ craig robinson	p	Craig Robinson	1	Craig Robinson	6
 dax shepard	p	Dax Shepard	1	Dax Shepard	3
 eva mendes	p	Eva Mendes	0	Eva Mendes	7
 iris apatow	p	Iris Apatow	0	Iris Apatow	1
+joe pesci	p	Joe Pesci	1	Joe Pesci	7
+angela goethals	p	Angela Goethals	1	Angela Goethals	2
+kristin minter	p	Kristin Minter	1	Kristin Minter	1
+bill erwin	p	Bill Erwin	1	Bill Erwin	2
+alan wilder	p	Alan Wilder	1	Alan Wilder	1
+hope davis	p	Hope Davis	1	Hope Davis	1
+jim ortlieb	p	Jim Ortlieb	1	Jim Ortlieb	1
 frances fisher	p	Frances Fisher	0	Frances Fisher	3
 david warner	p	David Warner	1	David Warner	7
 gloria stuart	p	Gloria Stuart	0	Gloria Stuart	2
@@ -7944,7 +7951,6 @@ garrett m brown	p	Garrett M. Brown	0	Garrett M. Brown	1
 elaine bromka	p	Elaine Bromka	0	Elaine Bromka	1
 laila robins	p	Laila Robins	0	Laila Robins	1
 richard herd	p	Richard Herd	0	Richard Herd	1
-bill erwin	p	Bill Erwin	0	Bill Erwin	1
 nick wyman	p	Nick Wyman	0	Nick Wyman	2
 susan kellerman	p	Susan Kellerman	0	Susan Kellerman	1
 william windom	p	William Windom	0	William Windom	2
@@ -8043,7 +8049,6 @@ anthony edwards	p	Anthony Edwards	0	Anthony Edwards	3
 larry b scott	p	Larry B. Scott	0	Larry B. Scott	3
 sean kanan	p	Sean Kanan	0	Sean Kanan	2
 lisa welch	p	Lisa Welch	0	Lisa Welch	1
-joe pesci	p	Joe Pesci	0	Joe Pesci	6
 geraldine fitzgerald	p	Geraldine Fitzgerald	0	Geraldine Fitzgerald	2
 candice azzara	p	Candice Azzara	0	Candice Azzara	2
 val avery	p	Val Avery	0	Val Avery	2
@@ -9787,7 +9792,6 @@ kadee strickland	p	KaDee Strickland	0	KaDee Strickland	2
 samia shoaib	p	Samia Shoaib	0	Samia Shoaib	1
 angelica page	p	Angelica Page	0	Angelica Page	1
 jeffrey zubernis	p	Jeffrey Zubernis	0	Jeffrey Zubernis	1
-angela goethals	p	Angela Goethals	0	Angela Goethals	1
 brent barry	p	Brent Barry	0	Brent Barry	1
 mark pellington	p	Mark Pellington	0	Mark Pellington	1
 glenn frey	p	Glenn Frey	0	Glenn Frey	1
@@ -13888,1263 +13892,1264 @@ erin brockovich	m	228	0	Erin Brockovich	2000
 harry potter and the sorcerer s stone	m	229	1	Harry Potter and the Sorcerer's Stone	2001
 jackass the movie	m	230	0	Jackass: The Movie	2002
 knocked up	m	231	0	Knocked Up	2007
-titanic	m	232	0	Titanic	1997
-o brother where art thou	m	233	0	O Brother, Where Art Thou?	2000
-sharknado 3 oh hell no	m	234	0	Sharknado 3: Oh Hell No!	2015
-sharknado 4 the fourth awakens	m	235	0	Sharknado 4: The Fourth Awakens	2016
-sharknado 5 global swarming	m	236	0	Sharknado 5: Global Swarming	2017
-the last sharknado it s about time	m	237	0	The Last Sharknado: It's About Time	2018
-super size me	m	238	0	Super Size Me	2004
-the mean one	m	239	0	The Mean One	2022
-halloween	m	240	0	Halloween	1978
-halloween ii	m	241	0	Halloween II	1981
-halloween 4 the return of michael myers	m	242	0	Halloween 4: The Return of Michael Myers	1988
-halloween 5 the revenge of michael myers	m	243	0	Halloween 5: The Revenge of Michael Myers	1989
-halloween the curse of michael myers	m	244	0	Halloween: The Curse of Michael Myers	1995
-halloween h20 20 years later	m	245	0	Halloween H20: 20 Years Later	1998
-halloween resurrection	m	246	0	Halloween: Resurrection	2002
-halloween	m	247	0	Halloween	2007
-halloween ii	m	248	0	Halloween II	2009
-halloween	m	249	0	Halloween	2018
-halloween kills	m	250	0	Halloween Kills	2021
-halloween ends	m	251	0	Halloween Ends	2022
-scream 2	m	252	0	Scream 2	1997
-scream 3	m	253	0	Scream 3	2000
-scream 4	m	254	0	Scream 4	2011
-scream	m	255	0	Scream	2022
-child s play	m	256	0	Child's Play	1988
-child s play 2	m	257	0	Child's Play 2	1990
-child s play 3	m	258	0	Child's Play 3	1991
-curse of chucky	m	259	0	Curse of Chucky	2013
-cult of chucky	m	260	0	Cult of Chucky	2017
-the texas chain saw massacre	m	261	0	The Texas Chain Saw Massacre	1974
-the texas chainsaw massacre 2	m	262	0	The Texas Chainsaw Massacre 2	1986
-leatherface the texas chainsaw massacre iii	m	263	0	Leatherface: The Texas Chainsaw Massacre III	1990
-texas chainsaw massacre the next generation	m	264	0	Texas Chainsaw Massacre: The Next Generation	1994
-the texas chainsaw massacre	m	265	0	The Texas Chainsaw Massacre	2003
-the texas chainsaw massacre the beginning	m	266	0	The Texas Chainsaw Massacre: The Beginning	2006
-leatherface	m	267	0	Leatherface	2017
-texas chainsaw massacre	m	268	0	Texas Chainsaw Massacre	2022
-friday the 13th	m	269	0	Friday the 13th	1980
-friday the 13th part 2	m	270	0	Friday the 13th Part 2	1981
-friday the 13th part iii	m	271	0	Friday the 13th Part III	1982
-friday the 13th the final chapter	m	272	0	Friday the 13th: The Final Chapter	1984
-friday the 13th a new beginning	m	273	0	Friday the 13th: A New Beginning	1985
-friday the 13th part vi jason lives	m	274	0	Friday the 13th Part VI: Jason Lives	1986
-friday the 13th part vii the new blood	m	275	0	Friday the 13th Part VII: The New Blood	1988
-friday the 13th part viii jason takes manhattan	m	276	0	Friday the 13th Part VIII: Jason Takes Manhattan	1989
-jason goes to hell the final friday	m	277	0	Jason Goes to Hell: The Final Friday	1993
-jason x	m	278	0	Jason X	2001
-freddy vs jason	m	279	0	Freddy vs. Jason	2003
-a nightmare on elm street	m	280	0	A Nightmare on Elm Street	1984
-a nightmare on elm street 2 freddy s revenge	m	281	0	A Nightmare on Elm Street 2: Freddy's Revenge	1985
-a nightmare on elm street 3 dream warriors	m	282	0	A Nightmare on Elm Street 3: Dream Warriors	1987
-a nightmare on elm street 4 the dream master	m	283	0	A Nightmare on Elm Street 4: The Dream Master	1988
-a nightmare on elm street 5 the dream child	m	284	0	A Nightmare on Elm Street 5: The Dream Child	1989
-freddy s dead the final nightmare	m	285	0	Freddy's Dead: The Final Nightmare	1991
-wes craven s new nightmare	m	286	0	Wes Craven's New Nightmare	1994
-a nightmare on elm street	m	287	0	A Nightmare on Elm Street	2010
-black christmas	m	288	0	Black Christmas	1974
-sleepaway camp	m	289	0	Sleepaway Camp	1983
-sleepaway camp ii unhappy campers	m	290	0	Sleepaway Camp II: Unhappy Campers	1988
-sleepaway camp iii teenage wasteland	m	291	0	Sleepaway Camp III: Teenage Wasteland	1989
-my bloody valentine	m	292	0	My Bloody Valentine	1981
-prom night	m	293	0	Prom Night	1980
-terror train	m	294	0	Terror Train	1980
-the burning	m	295	0	The Burning	1981
-silent night deadly night	m	296	0	Silent Night, Deadly Night	1984
-silent night deadly night part 2	m	297	0	Silent Night, Deadly Night Part 2	1987
-i know what you did last summer	m	298	0	I Know What You Did Last Summer	1997
-i still know what you did last summer	m	299	0	I Still Know What You Did Last Summer	1998
-i ll always know what you did last summer	m	300	0	I'll Always Know What You Did Last Summer	2006
-urban legend	m	301	0	Urban Legend	1998
-candyman	m	302	0	Candyman	1992
-candyman farewell to the flesh	m	303	0	Candyman: Farewell to the Flesh	1995
-maniac	m	304	0	Maniac	1980
-the prowler	m	305	0	The Prowler	1981
-april fool s day	m	306	0	April Fool's Day	1986
-happy birthday to me	m	307	0	Happy Birthday to Me	1981
-madman	m	308	0	Madman	1981
-the slumber party massacre	m	309	0	The Slumber Party Massacre	1982
-intruder	m	310	0	Intruder	1989
-psycho	m	311	0	Psycho	1960
-hell night	m	312	0	Hell Night	1981
-the funhouse	m	313	0	The Funhouse	1981
-just before dawn	m	314	0	Just Before Dawn	1981
-eyes of a stranger	m	315	0	Eyes of a Stranger	1981
-graduation day	m	316	0	Graduation Day	1981
-night school	m	317	0	Night School	1981
-pieces	m	318	0	Pieces	1982
-the house on sorority row	m	319	0	The House on Sorority Row	1983
-the mutilator	m	320	0	The Mutilator	1984
-curtains	m	321	0	Curtains	1983
-tourist trap	m	322	0	Tourist Trap	1979
-christmas evil	m	323	0	Christmas Evil	1980
-the dorm that dripped blood	m	324	0	The Dorm That Dripped Blood	1982
-final exam	m	325	0	Final Exam	1981
-alice sweet alice	m	326	0	Alice, Sweet Alice	1976
-the town that dreaded sundown	m	327	0	The Town That Dreaded Sundown	1976
-jeepers creepers	m	328	0	Jeepers Creepers	2001
-hatchet	m	329	0	Hatchet	2006
-wrong turn	m	330	0	Wrong Turn	2003
-the hills have eyes	m	331	0	The Hills Have Eyes	1977
-cherry falls	m	332	0	Cherry Falls	2000
-he knows you re alone	m	333	0	He Knows You're Alone	1980
-the toolbox murders	m	334	0	The Toolbox Murders	1978
-maniac cop	m	335	0	Maniac Cop	1988
-dr giggles	m	336	0	Dr. Giggles	1992
-shocker	m	337	0	Shocker	1989
-the silent scream	m	338	0	The Silent Scream	1979
-when a stranger calls	m	339	0	When a Stranger Calls	1979
-slaughter high	m	340	0	Slaughter High	1986
-the slayer	m	341	0	The Slayer	1982
-terrifier	m	342	0	Terrifier	2016
-the boogeyman	m	343	0	The Boogeyman	1980
-child s play	m	344	0	Child's Play	2019
-seed of chucky	m	345	0	Seed of Chucky	2004
-blood rage	m	346	0	Blood Rage	1987
-the return of jafar	m	347	1	The Return of Jafar	1994
-pocahontas	m	348	1	Pocahontas	1995
-the hunchback of notre dame	m	349	1	The Hunchback of Notre Dame	1996
-hercules	m	350	1	Hercules	1997
-mulan	m	351	1	Mulan	1998
-tarzan	m	352	1	Tarzan	1999
-atlantis the lost empire	m	353	1	Atlantis: The Lost Empire	2001
-treasure planet	m	354	1	Treasure Planet	2002
-brother bear	m	355	1	Brother Bear	2003
-meet the robinsons	m	356	1	Meet the Robinsons	2007
-tangled	m	357	1	Tangled	2010
-an extremely goofy movie	m	358	1	An Extremely Goofy Movie	2000
-shrek forever after	m	359	1	Shrek Forever After	2010
-shark tale	m	360	1	Shark Tale	2004
-monsters vs aliens	m	361	1	Monsters vs. Aliens	2009
-antz	m	362	1	Antz	1998
-the prince of egypt	m	363	1	The Prince of Egypt	1998
-spirit stallion of the cimarron	m	364	1	Spirit: Stallion of the Cimarron	2002
-sinbad legend of the seven seas	m	365	1	Sinbad: Legend of the Seven Seas	2003
-ice age the meltdown	m	366	1	Ice Age: The Meltdown	2006
-ice age dawn of the dinosaurs	m	367	1	Ice Age: Dawn of the Dinosaurs	2009
-the rugrats movie	m	368	1	The Rugrats Movie	1998
-rugrats in paris the movie	m	369	1	Rugrats in Paris: The Movie	2000
-the wild thornberrys movie	m	370	1	The Wild Thornberrys Movie	2002
-jimmy neutron boy genius	m	371	1	Jimmy Neutron: Boy Genius	2001
-anastasia	m	372	1	Anastasia	1997
-quest for camelot	m	373	1	Quest for Camelot	1998
-the swan princess	m	374	1	The Swan Princess	1994
-thumbelina	m	375	1	Thumbelina	1994
-cats don t dance	m	376	1	Cats Don't Dance	1997
-ferngully the last rainforest	m	377	1	FernGully: The Last Rainforest	1992
-the pagemaster	m	378	1	The Pagemaster	1994
-balto	m	379	1	Balto	1995
-all dogs go to heaven 2	m	380	1	All Dogs Go to Heaven 2	1996
-cloudy with a chance of meatballs	m	381	1	Cloudy with a Chance of Meatballs	2009
-despicable me	m	382	1	Despicable Me	2010
-open season	m	383	1	Open Season	2006
-surf s up	m	384	1	Surf's Up	2007
-the ant bully	m	385	1	The Ant Bully	2006
-flushed away	m	386	1	Flushed Away	2006
-hoodwinked	m	387	1	Hoodwinked!	2005
-corpse bride	m	388	1	Corpse Bride	2005
-the tigger movie	m	389	1	The Tigger Movie	2000
-scooby doo on zombie island	m	390	1	Scooby-Doo on Zombie Island	1998
-barbie as rapunzel	m	391	1	Barbie as Rapunzel	2002
-barbie in the nutcracker	m	392	1	Barbie in the Nutcracker	2001
-barbie of swan lake	m	393	1	Barbie of Swan Lake	2003
-barbie as the princess and the pauper	m	394	1	Barbie as the Princess and the Pauper	2004
-the land before time ii the great valley adventure	m	395	1	The Land Before Time II: The Great Valley Adventure	1994
-stuart little	m	396	1	Stuart Little	1999
-cinderella ii dreams come true	m	397	1	Cinderella II: Dreams Come True	2002
-the fox and the hound 2	m	398	1	The Fox and the Hound 2	2006
-hocus pocus	m	399	1	Hocus Pocus	1993
-little giants	m	400	1	Little Giants	1994
-rookie of the year	m	401	1	Rookie of the Year	1993
-angels in the outfield	m	402	1	Angels in the Outfield	1994
-air bud	m	403	1	Air Bud	1997
-homeward bound the incredible journey	m	404	1	Homeward Bound: The Incredible Journey	1993
-casper	m	405	1	Casper	1995
-richie rich	m	406	1	Richie Rich	1994
-baby s day out	m	407	1	Baby's Day Out	1994
-beethoven	m	408	1	Beethoven	1992
-flubber	m	409	1	Flubber	1997
-george of the jungle	m	410	1	George of the Jungle	1997
-inspector gadget	m	411	1	Inspector Gadget	1999
-the parent trap	m	412	1	The Parent Trap	1998
-honey i blew up the kid	m	413	1	Honey, I Blew Up the Kid	1992
-blank check	m	414	1	Blank Check	1994
-heavyweights	m	415	1	Heavyweights	1995
-first kid	m	416	1	First Kid	1996
-jingle all the way	m	417	1	Jingle All the Way	1996
-the santa clause	m	418	1	The Santa Clause	1994
-the santa clause 2	m	419	1	The Santa Clause 2	2002
-babe	m	420	1	Babe	1995
-the cat in the hat	m	421	1	The Cat in the Hat	2003
-harriet the spy	m	422	1	Harriet the Spy	1996
-super mario bros	m	423	1	Super Mario Bros.	1993
-mighty morphin power rangers the movie	m	424	1	Mighty Morphin Power Rangers: The Movie	1995
-teenage mutant ninja turtles	m	425	1	Teenage Mutant Ninja Turtles	1990
-teenage mutant ninja turtles ii the secret of the ooze	m	426	1	Teenage Mutant Ninja Turtles II: The Secret of the Ooze	1991
-holes	m	427	1	Holes	2003
-freaky friday	m	428	1	Freaky Friday	2003
-like mike	m	429	1	Like Mike	2002
-cheaper by the dozen	m	430	1	Cheaper by the Dozen	2003
-daddy day care	m	431	1	Daddy Day Care	2003
-the pacifier	m	432	1	The Pacifier	2005
-zathura a space adventure	m	433	1	Zathura: A Space Adventure	2005
-night at the museum	m	434	1	Night at the Museum	2006
-bridge to terabithia	m	435	1	Bridge to Terabithia	2007
-hannah montana the movie	m	436	1	Hannah Montana: The Movie	2009
-herbie fully loaded	m	437	1	Herbie: Fully Loaded	2005
-kazaam	m	438	1	Kazaam	1996
-my girl	m	439	1	My Girl	1991
-small soldiers	m	440	1	Small Soldiers	1998
-clockstoppers	m	441	1	Clockstoppers	2002
-aliens in the attic	m	442	1	Aliens in the Attic	2009
-man of the house	m	443	1	Man of the House	1995
-the indian in the cupboard	m	444	1	The Indian in the Cupboard	1995
-the borrowers	m	445	1	The Borrowers	1997
-paulie	m	446	1	Paulie	1998
-stuart little 2	m	447	1	Stuart Little 2	2002
-alvin and the chipmunks	m	448	1	Alvin and the Chipmunks	2007
-fly away home	m	449	1	Fly Away Home	1996
-high school musical 2	m	450	1	High School Musical 2	2007
-high school musical 3 senior year	m	451	1	High School Musical 3: Senior Year	2008
-twitches	m	452	1	Twitches	2005
-the cheetah girls	m	453	1	The Cheetah Girls	2003
-read it and weep	m	454	1	Read It and Weep	2006
-wizards of waverly place the movie	m	455	1	Wizards of Waverly Place: The Movie	2009
-princess protection program	m	456	1	Princess Protection Program	2009
-minutemen	m	457	1	Minutemen	2008
-pixel perfect	m	458	1	Pixel Perfect	2004
-hatching pete	m	459	1	Hatching Pete	2009
-lemonade mouth	m	460	1	Lemonade Mouth	2011
-16 wishes	m	461	1	16 Wishes	2010
-kenan and kel two heads are better than none	m	462	1	Kenan & Kel: Two Heads Are Better Than None	2000
-cow belles	m	463	1	Cow Belles	2006
-stuck in the suburbs	m	464	1	Stuck in the Suburbs	2004
-let it shine	m	465	1	Let It Shine	2012
-radio rebel	m	466	1	Radio Rebel	2012
-geek charming	m	467	1	Geek Charming	2011
-spectacular	m	468	1	Spectacular!	2009
-rags	m	469	1	Rags	2012
-full court miracle	m	470	1	Full-Court Miracle	2003
-ace ventura when nature calls	m	471	0	Ace Ventura: When Nature Calls	1995
-liar liar	m	472	0	Liar Liar	1997
-the cable guy	m	473	0	The Cable Guy	1996
-bruce almighty	m	474	0	Bruce Almighty	2003
-the waterboy	m	475	0	The Waterboy	1998
-anger management	m	476	0	Anger Management	2003
-the longest yard	m	477	0	The Longest Yard	2005
-talladega nights the ballad of ricky bobby	m	478	0	Talladega Nights: The Ballad of Ricky Bobby	2006
-napoleon dynamite	m	479	0	Napoleon Dynamite	2004
-nacho libre	m	480	0	Nacho Libre	2006
-pineapple express	m	481	0	Pineapple Express	2008
-the 40 year old virgin	m	482	0	The 40-Year-Old Virgin	2005
-wedding crashers	m	483	0	Wedding Crashers	2005
-meet the parents	m	484	0	Meet the Parents	2000
-austin powers international man of mystery	m	485	0	Austin Powers: International Man of Mystery	1997
-austin powers the spy who shagged me	m	486	0	Austin Powers: The Spy Who Shagged Me	1999
-austin powers in goldmember	m	487	0	Austin Powers in Goldmember	2002
-friday after next	m	488	0	Friday After Next	2002
-rush hour	m	489	0	Rush Hour	1998
-rush hour 2	m	490	0	Rush Hour 2	2001
-black sheep	m	491	0	Black Sheep	1996
-dude where s my car	m	492	0	Dude, Where's My Car?	2000
-white chicks	m	493	0	White Chicks	2004
-scary movie 2	m	494	0	Scary Movie 2	2001
-joe dirt	m	495	0	Joe Dirt	2001
-grandma s boy	m	496	0	Grandma's Boy	2006
-school of rock	m	497	0	School of Rock	2003
-encino man	m	498	0	Encino Man	1992
-kicking and screaming	m	499	0	Kicking & Screaming	2005
-shallow hal	m	500	0	Shallow Hal	2001
-eurotrip	m	501	0	Eurotrip	2004
-van wilder	m	502	0	Van Wilder	2002
-daddy day camp	m	503	0	Daddy Day Camp	2007
-the princess bride	m	504	0	The Princess Bride	1987
-mean girls	m	505	0	Mean Girls	2004
-legally blonde 2 red white and blonde	m	506	0	Legally Blonde 2: Red, White & Blonde	2003
-bring it on	m	507	0	Bring It On	2000
-10 things i hate about you	m	508	0	10 Things I Hate About You	1999
-never been kissed	m	509	0	Never Been Kissed	1999
-american pie	m	510	0	American Pie	1999
-american pie 2	m	511	0	American Pie 2	2001
-john tucker must die	m	512	0	John Tucker Must Die	2006
-easy a	m	513	0	Easy A	2010
-sydney white	m	514	0	Sydney White	2007
-a cinderella story	m	515	0	A Cinderella Story	2004
-not another teen movie	m	516	0	Not Another Teen Movie	2001
-remember the titans	m	517	0	Remember the Titans	2000
-step up 2 the streets	m	518	0	Step Up 2: The Streets	2008
-stick it	m	519	0	Stick It	2006
-hairspray	m	520	0	Hairspray	2007
-drumline	m	521	0	Drumline	2002
-wild child	m	522	0	Wild Child	2008
-twilight	m	523	0	Twilight	2008
-the twilight saga eclipse	m	524	0	The Twilight Saga: Eclipse	2010
-josie and the pussycats	m	525	0	Josie and the Pussycats	2001
-ella enchanted	m	526	0	Ella Enchanted	2004
-fired up	m	527	0	Fired Up!	2009
-you got served	m	528	0	You Got Served	2004
-stomp the yard	m	529	0	Stomp the Yard	2007
-prom	m	530	0	Prom	2011
-material girls	m	531	0	Material Girls	2006
-cruel intentions	m	532	0	Cruel Intentions	1999
-the notebook	m	533	0	The Notebook	2004
-13 going on 30	m	534	0	13 Going on 30	2004
-letters to juliet	m	535	0	Letters to Juliet	2010
-maid in manhattan	m	536	0	Maid in Manhattan	2002
-sleepless in seattle	m	537	0	Sleepless in Seattle	1993
-the lake house	m	538	0	The Lake House	2006
-p s i love you	m	539	0	P.S. I Love You	2007
-romeo juliet	m	540	0	Romeo + Juliet	1996
-50 first dates	m	541	0	50 First Dates	2004
-nights in rodanthe	m	542	0	Nights in Rodanthe	2008
-moulin rouge	m	543	0	Moulin Rouge!	2001
-pride and prejudice	m	544	0	Pride & Prejudice	2005
-raising helen	m	545	0	Raising Helen	2004
-along came polly	m	546	0	Along Came Polly	2004
-chasing liberty	m	547	0	Chasing Liberty	2004
-friends with benefits	m	548	0	Friends with Benefits	2011
-jurassic park iii	m	549	0	Jurassic Park III	2001
-spider man 2	m	550	0	Spider-Man 2	2004
-spider man 3	m	551	0	Spider-Man 3	2007
-harry potter and the chamber of secrets	m	552	0	Harry Potter and the Chamber of Secrets	2002
-harry potter and the prisoner of azkaban	m	553	0	Harry Potter and the Prisoner of Azkaban	2004
-harry potter and the goblet of fire	m	554	0	Harry Potter and the Goblet of Fire	2005
-men in black	m	555	0	Men in Black	1997
-men in black ii	m	556	0	Men in Black II	2002
-armageddon	m	557	0	Armageddon	1998
-the matrix	m	558	0	The Matrix	1999
-the fast and the furious	m	559	0	The Fast and the Furious	2001
-2 fast 2 furious	m	560	0	2 Fast 2 Furious	2003
-iron man	m	561	0	Iron Man	2008
-the dark knight	m	562	0	The Dark Knight	2008
-batman begins	m	563	0	Batman Begins	2005
-national treasure	m	564	0	National Treasure	2004
-men in black 3	m	565	0	Men in Black 3	2012
-bad boys	m	566	0	Bad Boys	1995
-bad boys ii	m	567	0	Bad Boys II	2003
-fantastic four	m	568	0	Fantastic Four	2005
-mission impossible	m	569	0	Mission: Impossible	1996
-hulk	m	570	0	Hulk	2003
-i robot	m	571	0	I, Robot	2004
-eragon	m	572	0	Eragon	2006
-the golden compass	m	573	0	The Golden Compass	2007
-hancock	m	574	0	Hancock	2008
-avatar	m	575	0	Avatar	2009
-inception	m	576	0	Inception	2010
-daredevil	m	577	0	Daredevil	2003
-ghost rider	m	578	0	Ghost Rider	2007
-galaxy quest	m	579	0	Galaxy Quest	1999
-blazing saddles	m	580	0	Blazing Saddles	1974
-young frankenstein	m	581	0	Young Frankenstein	1974
-silent movie	m	582	0	Silent Movie	1976
-spaceballs	m	583	0	Spaceballs	1987
-dracula dead and loving it	m	584	0	Dracula: Dead and Loving It	1995
-monty python and the holy grail	m	585	0	Monty Python and the Holy Grail	1975
-airplane	m	586	0	Airplane!	1980
-top secret	m	587	0	Top Secret!	1984
-the naked gun from the files of police squad	m	588	0	The Naked Gun: From the Files of Police Squad!	1988
-hot shots part deux	m	589	0	Hot Shots! Part Deux	1993
-caddyshack ii	m	590	0	Caddyshack II	1988
-the blues brothers	m	591	0	The Blues Brothers	1980
-meatballs	m	592	0	Meatballs	1979
-scrooged	m	593	0	Scrooged	1988
-what about bob	m	594	0	What About Bob?	1991
-sixteen candles	m	595	0	Sixteen Candles	1984
-weird science	m	596	0	Weird Science	1985
-uncle buck	m	597	0	Uncle Buck	1989
-planes trains and automobiles	m	598	0	Planes, Trains and Automobiles	1987
-the great outdoors	m	599	0	The Great Outdoors	1988
-48 hrs	m	600	0	48 Hrs.	1982
-dr dolittle	m	601	0	Dr. Dolittle	1998
-bowfinger	m	602	0	Bowfinger	1999
-vegas vacation	m	603	0	Vegas Vacation	1997
-fletch lives	m	604	0	Fletch Lives	1989
-spies like us	m	605	0	Spies Like Us	1985
-three amigos	m	606	0	Three Amigos	1986
-the jerk	m	607	0	The Jerk	1979
-dirty rotten scoundrels	m	608	0	Dirty Rotten Scoundrels	1988
-roxanne	m	609	0	Roxanne	1987
-the man with two brains	m	610	0	The Man with Two Brains	1983
-police academy	m	611	0	Police Academy	1984
-police academy 2 their first assignment	m	612	0	Police Academy 2: Their First Assignment	1985
-revenge of the nerds	m	613	0	Revenge of the Nerds	1984
-easy money	m	614	0	Easy Money	1983
-the money pit	m	615	0	The Money Pit	1986
-the burbs	m	616	0	The 'Burbs	1989
-tootsie	m	617	0	Tootsie	1982
-see no evil hear no evil	m	618	0	See No Evil, Hear No Evil	1989
-bill and ted s bogus journey	m	619	0	Bill & Ted's Bogus Journey	1991
-better off dead	m	620	0	Better Off Dead	1985
-real genius	m	621	0	Real Genius	1985
-ruthless people	m	622	0	Ruthless People	1986
-who framed roger rabbit	m	623	0	Who Framed Roger Rabbit	1988
-a fish called wanda	m	624	0	A Fish Called Wanda	1988
-throw momma from the train	m	625	0	Throw Momma from the Train	1987
-down and out in beverly hills	m	626	0	Down and Out in Beverly Hills	1986
-johnny dangerously	m	627	0	Johnny Dangerously	1984
-clue	m	628	0	Clue	1985
-weekend at bernie s	m	629	0	Weekend at Bernie's	1989
-big trouble in little china	m	630	0	Big Trouble in Little China	1986
-uhf	m	631	0	UHF	1989
-so i married an axe murderer	m	632	0	So I Married an Axe Murderer	1993
-beverly hills ninja	m	633	0	Beverly Hills Ninja	1997
-office space	m	634	0	Office Space	1999
-idiocracy	m	635	0	Idiocracy	2006
-the other guys	m	636	0	The Other Guys	2010
-forgetting sarah marshall	m	637	0	Forgetting Sarah Marshall	2008
-meet the fockers	m	638	0	Meet the Fockers	2004
-shaun of the dead	m	639	0	Shaun of the Dead	2004
-kingpin	m	640	0	Kingpin	1996
-borat	m	641	0	Borat	2006
-the big lebowski	m	642	0	The Big Lebowski	1998
-mallrats	m	643	0	Mallrats	1995
-pcu	m	644	0	PCU	1994
-son in law	m	645	0	Son in Law	1993
-bio dome	m	646	0	Bio-Dome	1996
-airheads	m	647	0	Airheads	1994
-the birdcage	m	648	0	The Birdcage	1996
-sister act	m	649	0	Sister Act	1992
-money talks	m	650	0	Money Talks	1997
-my cousin vinny	m	651	0	My Cousin Vinny	1992
-city slickers	m	652	0	City Slickers	1991
-spy hard	m	653	0	Spy Hard	1996
-bulworth	m	654	0	Bulworth	1998
-the distinguished gentleman	m	655	0	The Distinguished Gentleman	1992
-the pest	m	656	0	The Pest	1997
-ernest goes to camp	m	657	0	Ernest Goes to Camp	1987
-hot dog the movie	m	658	0	Hot Dog... The Movie	1984
-beerfest	m	659	0	Beerfest	2006
-walk hard the dewey cox story	m	660	0	Walk Hard: The Dewey Cox Story	2007
-hot tub time machine	m	661	0	Hot Tub Time Machine	2010
-21 jump street	m	662	0	21 Jump Street	2012
-ted	m	663	0	Ted	2012
-this is the end	m	664	0	This Is the End	2013
-zombieland	m	665	0	Zombieland	2009
-balls of fury	m	666	0	Balls of Fury	2007
-get smart	m	667	0	Get Smart	2008
-undercover brother	m	668	0	Undercover Brother	2002
-saving silverman	m	669	0	Saving Silverman	2001
-american wedding	m	670	0	American Wedding	2003
-smokey and the bandit	m	671	0	Smokey and the Bandit	1977
-a shot in the dark	m	672	0	A Shot in the Dark	1964
-the return of the pink panther	m	673	0	The Return of the Pink Panther	1975
-dr strangelove	m	674	0	Dr. Strangelove	1964
-some like it hot	m	675	0	Some Like It Hot	1959
-the party	m	676	0	The Party	1968
-the odd couple	m	677	0	The Odd Couple	1968
-annie hall	m	678	0	Annie Hall	1977
-sleeper	m	679	0	Sleeper	1973
-take the money and run	m	680	0	Take the Money and Run	1969
-kentucky fried movie	m	681	0	Kentucky Fried Movie	1977
-the groove tube	m	682	0	The Groove Tube	1974
-the bad news bears	m	683	0	The Bad News Bears	1976
-car wash	m	684	0	Car Wash	1976
-every which way but loose	m	685	0	Every Which Way but Loose	1978
-porky s	m	686	0	Porky's	1981
-romancing the stone	m	687	0	Romancing the Stone	1984
-the toy	m	688	0	The Toy	1982
-overboard	m	689	0	Overboard	1987
-raising arizona	m	690	0	Raising Arizona	1987
-hollywood shuffle	m	691	0	Hollywood Shuffle	1987
-armed and dangerous	m	692	0	Armed and Dangerous	1986
-dragnet	m	693	0	Dragnet	1987
-ernest saves christmas	m	694	0	Ernest Saves Christmas	1988
-mannequin	m	695	0	Mannequin	1987
-can t buy me love	m	696	0	Can't Buy Me Love	1987
-ghost dad	m	697	0	Ghost Dad	1990
-crocodile dundee	m	698	0	Crocodile Dundee	1986
-bull durham	m	699	0	Bull Durham	1988
-honey i shrunk the kids	m	700	0	Honey, I Shrunk the Kids	1989
-problem child	m	701	0	Problem Child	1990
-hudson hawk	m	702	0	Hudson Hawk	1991
-cool runnings	m	703	0	Cool Runnings	1993
-in the army now	m	704	0	In the Army Now	1994
-grosse pointe blank	m	705	0	Grosse Pointe Blank	1997
-baseketball	m	706	0	BASEketball	1998
-rushmore	m	707	0	Rushmore	1998
-blue streak	m	708	0	Blue Streak	1999
-shanghai noon	m	709	0	Shanghai Noon	2000
-the royal tenenbaums	m	710	0	The Royal Tenenbaums	2001
-ali g indahouse	m	711	0	Ali G Indahouse	2002
-little miss sunshine	m	712	0	Little Miss Sunshine	2006
-couples retreat	m	713	0	Couples Retreat	2009
-date night	m	714	0	Date Night	2010
-22 jump street	m	715	0	22 Jump Street	2014
-grown ups 2	m	716	0	Grown Ups 2	2013
-tammy	m	717	0	Tammy	2014
-ride along	m	718	0	Ride Along	2014
-wanderlust	m	719	0	Wanderlust	2012
-hall pass	m	720	0	Hall Pass	2011
-zoolander 2	m	721	0	Zoolander 2	2016
-sausage party	m	722	0	Sausage Party	2016
-bad moms	m	723	0	Bad Moms	2016
-eddie murphy delirious	m	724	0	Eddie Murphy: Delirious	1983
-richard pryor live in concert	m	725	0	Richard Pryor: Live in Concert	1979
-richard pryor live on the sunset strip	m	726	0	Richard Pryor: Live on the Sunset Strip	1982
-george carlin jammin in new york	m	727	0	George Carlin: Jammin' in New York	1992
-george carlin you are all diseased	m	728	0	George Carlin: You Are All Diseased	1999
-bill hicks relentless	m	729	0	Bill Hicks: Relentless	1992
-the original kings of comedy	m	730	0	The Original Kings of Comedy	2000
-big momma s house	m	731	0	Big Momma's House	2000
-hot fuzz	m	732	0	Hot Fuzz	2007
-ghostbusters ii	m	733	0	Ghostbusters II	1989
-national lampoon s european vacation	m	734	0	National Lampoon's European Vacation	1985
-don t be a menace to south central while drinking your juice in the hood	m	735	0	Don't Be a Menace to South Central While Drinking Your Juice in the Hood	1996
-the naked gun 212 the smell of fear	m	736	0	The Naked Gun 2½: The Smell of Fear	1991
-big	m	737	0	Big	1988
-monty python s life of brian	m	738	0	Monty Python's Life of Brian	1979
-twins	m	739	0	Twins	1988
-anchorman the legend of ron burgundy	m	740	0	Anchorman: The Legend of Ron Burgundy	2004
-casablanca	m	741	0	Casablanca	1942
-citizen kane	m	742	0	Citizen Kane	1941
-it s a wonderful life	m	743	0	It's a Wonderful Life	1946
-vertigo	m	744	0	Vertigo	1958
-north by northwest	m	745	0	North by Northwest	1959
-the birds	m	746	0	The Birds	1963
-dial m for murder	m	747	0	Dial M for Murder	1954
-rebecca	m	748	0	Rebecca	1940
-notorious	m	749	0	Notorious	1946
-strangers on a train	m	750	0	Strangers on a Train	1951
-shadow of a doubt	m	751	0	Shadow of a Doubt	1943
-the 39 steps	m	752	0	The 39 Steps	1935
-the sound of music	m	753	0	The Sound of Music	1965
-mary poppins	m	754	0	Mary Poppins	1964
-west side story	m	755	0	West Side Story	1961
-my fair lady	m	756	0	My Fair Lady	1964
-top hat	m	757	0	Top Hat	1935
-meet me in st louis	m	758	0	Meet Me in St. Louis	1944
-fiddler on the roof	m	759	0	Fiddler on the Roof	1971
-cabaret	m	760	0	Cabaret	1972
-the king and i	m	761	0	The King and I	1956
-dirty dancing	m	762	0	Dirty Dancing	1987
-funny girl	m	763	0	Funny Girl	1968
-gigi	m	764	0	Gigi	1958
-roman holiday	m	765	0	Roman Holiday	1953
-sabrina	m	766	0	Sabrina	1954
-the philadelphia story	m	767	0	The Philadelphia Story	1940
-when harry met sally	m	768	0	When Harry Met Sally...	1989
-the apartment	m	769	0	The Apartment	1960
-the graduate	m	770	0	The Graduate	1967
-duck soup	m	771	0	Duck Soup	1933
-it happened one night	m	772	0	It Happened One Night	1934
-bringing up baby	m	773	0	Bringing Up Baby	1938
-his girl friday	m	774	0	His Girl Friday	1940
-the general	m	775	0	The General	1926
-city lights	m	776	0	City Lights	1931
-modern times	m	777	0	Modern Times	1936
-the gold rush	m	778	0	The Gold Rush	1925
-the great dictator	m	779	0	The Great Dictator	1940
-the breakfast club	m	780	0	The Breakfast Club	1985
-this is spinal tap	m	781	0	This Is Spinal Tap	1984
-arsenic and old lace	m	782	0	Arsenic and Old Lace	1944
-harvey	m	783	0	Harvey	1950
-mr smith goes to washington	m	784	0	Mr. Smith Goes to Washington	1939
-snow white and the seven dwarfs	m	785	1	Snow White and the Seven Dwarfs	1937
-pinocchio	m	786	1	Pinocchio	1940
-fantasia	m	787	1	Fantasia	1940
-bambi	m	788	1	Bambi	1942
-dumbo	m	789	1	Dumbo	1941
-peter pan	m	790	1	Peter Pan	1953
-lady and the tramp	m	791	1	Lady and the Tramp	1955
-sleeping beauty	m	792	1	Sleeping Beauty	1959
-the jungle book	m	793	1	The Jungle Book	1967
-the little mermaid	m	794	1	The Little Mermaid	1989
-rain man	m	795	0	Rain Man	1988
-on the waterfront	m	796	0	On the Waterfront	1954
-sunset boulevard	m	797	0	Sunset Boulevard	1950
-all about eve	m	798	0	All About Eve	1950
-12 angry men	m	799	0	12 Angry Men	1957
-to kill a mockingbird	m	800	0	To Kill a Mockingbird	1962
-the grapes of wrath	m	801	0	The Grapes of Wrath	1940
-the best years of our lives	m	802	0	The Best Years of Our Lives	1946
-a streetcar named desire	m	803	0	A Streetcar Named Desire	1951
-rebel without a cause	m	804	0	Rebel Without a Cause	1955
-east of eden	m	805	0	East of Eden	1955
-from here to eternity	m	806	0	From Here to Eternity	1953
-shane	m	807	0	Shane	1953
-stagecoach	m	808	0	Stagecoach	1939
-the treasure of the sierra madre	m	809	0	The Treasure of the Sierra Madre	1948
-the african queen	m	810	0	The African Queen	1951
-the good the bad and the ugly	m	811	0	The Good, the Bad and the Ugly	1966
-a fistful of dollars	m	812	0	A Fistful of Dollars	1964
-once upon a time in the west	m	813	0	Once Upon a Time in the West	1968
-butch cassidy and the sundance kid	m	814	0	Butch Cassidy and the Sundance Kid	1969
-the wild bunch	m	815	0	The Wild Bunch	1969
-midnight cowboy	m	816	0	Midnight Cowboy	1969
-easy rider	m	817	0	Easy Rider	1969
-cool hand luke	m	818	0	Cool Hand Luke	1967
-rocky	m	819	0	Rocky	1976
-rocky ii	m	820	0	Rocky II	1979
-rocky iii	m	821	0	Rocky III	1982
-rocky iv	m	822	0	Rocky IV	1985
-network	m	823	0	Network	1976
-ordinary people	m	824	0	Ordinary People	1980
-raging bull	m	825	0	Raging Bull	1980
-amadeus	m	826	0	Amadeus	1984
-platoon	m	827	0	Platoon	1986
-stand by me	m	828	0	Stand by Me	1986
-driving miss daisy	m	829	0	Driving Miss Daisy	1989
-field of dreams	m	830	0	Field of Dreams	1989
-the shawshank redemption	m	831	0	The Shawshank Redemption	1994
-american beauty	m	832	0	American Beauty	1999
-a beautiful mind	m	833	0	A Beautiful Mind	2001
-the sixth sense	m	834	0	The Sixth Sense	1999
-jerry maguire	m	835	0	Jerry Maguire	1996
-a few good men	m	836	0	A Few Good Men	1992
-hoosiers	m	837	0	Hoosiers	1986
-the natural	m	838	0	The Natural	1984
-chariots of fire	m	839	0	Chariots of Fire	1981
-the color purple	m	840	0	The Color Purple	1985
-taxi driver	m	841	0	Taxi Driver	1976
-unforgiven	m	842	0	Unforgiven	1992
-dances with wolves	m	843	0	Dances with Wolves	1990
-cast away	m	844	0	Cast Away	2000
-slumdog millionaire	m	845	0	Slumdog Millionaire	2008
-mr deeds goes to town	m	846	0	Mr. Deeds Goes to Town	1936
-wuthering heights	m	847	0	Wuthering Heights	1939
-mutiny on the bounty	m	848	0	Mutiny on the Bounty	1935
-the godfather	m	849	0	The Godfather	1972
-the godfather part ii	m	850	0	The Godfather Part II	1974
-the godfather part iii	m	851	0	The Godfather Part III	1990
-goodfellas	m	852	0	GoodFellas	1990
-scarface	m	853	0	Scarface	1983
-chinatown	m	854	0	Chinatown	1974
-dog day afternoon	m	855	0	Dog Day Afternoon	1975
-the sting	m	856	0	The Sting	1973
-the maltese falcon	m	857	0	The Maltese Falcon	1941
-double indemnity	m	858	0	Double Indemnity	1944
-the big sleep	m	859	0	The Big Sleep	1946
-the third man	m	860	0	The Third Man	1949
-the public enemy	m	861	0	The Public Enemy	1931
-touch of evil	m	862	0	Touch of Evil	1958
-serpico	m	863	0	Serpico	1973
-heat	m	864	0	Heat	1995
-casino	m	865	0	Casino	1995
-the usual suspects	m	866	0	The Usual Suspects	1995
-reservoir dogs	m	867	0	Reservoir Dogs	1992
-l a confidential	m	868	0	L.A. Confidential	1997
-fargo	m	869	0	Fargo	1996
-the departed	m	870	0	The Departed	2006
-no country for old men	m	871	0	No Country for Old Men	2007
-se7en	m	872	0	Se7en	1995
-the silence of the lambs	m	873	0	The Silence of the Lambs	1991
-once upon a time in america	m	874	0	Once Upon a Time in America	1984
-bullitt	m	875	0	Bullitt	1968
-in the heat of the night	m	876	0	In the Heat of the Night	1967
-catch me if you can	m	877	0	Catch Me If You Can	2002
-jaws	m	878	0	Jaws	1975
-the exorcist	m	879	0	The Exorcist	1973
-night of the living dead	m	880	0	Night of the Living Dead	1968
-frankenstein	m	881	0	Frankenstein	1931
-dracula	m	882	0	Dracula	1931
-king kong	m	883	0	King Kong	1933
-the bride of frankenstein	m	884	0	The Bride of Frankenstein	1935
-the invisible man	m	885	0	The Invisible Man	1933
-the wolf man	m	886	0	The Wolf Man	1941
-nosferatu	m	887	0	Nosferatu	1922
-carrie	m	888	0	Carrie	1976
-poltergeist	m	889	0	Poltergeist	1982
-the omen	m	890	0	The Omen	1976
-the manchurian candidate	m	891	0	The Manchurian Candidate	1962
-three days of the condor	m	892	0	Three Days of the Condor	1975
-gremlins	m	893	0	Gremlins	1984
-star wars	m	894	0	Star Wars	1977
-the empire strikes back	m	895	0	The Empire Strikes Back	1980
-return of the jedi	m	896	0	Return of the Jedi	1983
-raiders of the lost ark	m	897	0	Raiders of the Lost Ark	1981
-indiana jones and the last crusade	m	898	0	Indiana Jones and the Last Crusade	1989
-die hard	m	899	0	Die Hard	1988
-top gun	m	900	0	Top Gun	1986
-the terminator	m	901	0	The Terminator	1984
-terminator 2 judgment day	m	902	0	Terminator 2: Judgment Day	1991
-predator	m	903	0	Predator	1987
-robocop	m	904	0	RoboCop	1987
-first blood	m	905	0	First Blood	1982
-gladiator	m	906	0	Gladiator	2000
-superman	m	907	0	Superman	1978
-superman ii	m	908	0	Superman II	1980
-goldfinger	m	909	0	Goldfinger	1964
-dr no	m	910	0	Dr. No	1962
-from russia with love	m	911	0	From Russia with Love	1963
-thunderball	m	912	0	Thunderball	1965
-the spy who loved me	m	913	0	The Spy Who Loved Me	1977
-the magnificent seven	m	914	0	The Magnificent Seven	1960
-the great escape	m	915	0	The Great Escape	1963
-the dirty dozen	m	916	0	The Dirty Dozen	1967
-the guns of navarone	m	917	0	The Guns of Navarone	1961
-mad max	m	918	0	Mad Max	1979
-enter the dragon	m	919	0	Enter the Dragon	1973
-point break	m	920	0	Point Break	1991
-the bourne identity	m	921	0	The Bourne Identity	2002
-back to the future	m	922	0	Back to the Future	1985
-back to the future part ii	m	923	0	Back to the Future Part II	1989
-back to the future part iii	m	924	0	Back to the Future Part III	1990
-2001 a space odyssey	m	925	0	2001: A Space Odyssey	1968
-close encounters of the third kind	m	926	0	Close Encounters of the Third Kind	1977
-alien	m	927	0	Alien	1979
-aliens	m	928	0	Aliens	1986
-blade runner	m	929	0	Blade Runner	1982
-a clockwork orange	m	930	0	A Clockwork Orange	1971
-planet of the apes	m	931	0	Planet of the Apes	1968
-the day the earth stood still	m	932	0	The Day the Earth Stood Still	1951
-forbidden planet	m	933	0	Forbidden Planet	1956
-invasion of the body snatchers	m	934	0	Invasion of the Body Snatchers	1956
-the war of the worlds	m	935	0	The War of the Worlds	1953
-the thing	m	936	0	The Thing	1982
-the fly	m	937	0	The Fly	1986
-edward scissorhands	m	938	0	Edward Scissorhands	1990
-willow	m	939	0	Willow	1988
-the neverending story	m	940	0	The NeverEnding Story	1984
-labyrinth	m	941	0	Labyrinth	1986
-the dark crystal	m	942	0	The Dark Crystal	1982
-total recall	m	943	0	Total Recall	1990
-jason and the argonauts	m	944	0	Jason and the Argonauts	1963
-the 7th voyage of sinbad	m	945	0	The 7th Voyage of Sinbad	1958
-lawrence of arabia	m	946	0	Lawrence of Arabia	1962
-the ten commandments	m	947	0	The Ten Commandments	1956
-the bridge on the river kwai	m	948	0	The Bridge on the River Kwai	1957
-doctor zhivago	m	949	0	Doctor Zhivago	1965
-patton	m	950	0	Patton	1970
-apocalypse now	m	951	0	Apocalypse Now	1979
-the deer hunter	m	952	0	The Deer Hunter	1978
-full metal jacket	m	953	0	Full Metal Jacket	1987
-cleopatra	m	954	0	Cleopatra	1963
-el cid	m	955	0	El Cid	1961
-the longest day	m	956	0	The Longest Day	1962
-mutiny on the bounty	m	957	0	Mutiny on the Bounty	1962
-the alamo	m	958	0	The Alamo	1960
-paths of glory	m	959	0	Paths of Glory	1957
-all quiet on the western front	m	960	0	All Quiet on the Western Front	1930
-sergeant york	m	961	0	Sergeant York	1941
-die hard	m	962	0	Die Hard	1988
-die hard with a vengeance	m	963	0	Die Hard with a Vengeance	1995
-the terminator	m	964	0	The Terminator	1984
-terminator 2 judgment day	m	965	0	Terminator 2: Judgment Day	1991
-terminator 3 rise of the machines	m	966	0	Terminator 3: Rise of the Machines	2003
-first blood	m	967	0	First Blood	1982
-rambo first blood part ii	m	968	0	Rambo: First Blood Part II	1985
-rambo iii	m	969	0	Rambo III	1988
-rocky	m	970	0	Rocky	1976
-rocky iv	m	971	0	Rocky IV	1985
-rocky v	m	972	0	Rocky V	1990
-rocky balboa	m	973	0	Rocky Balboa	2006
-predator	m	974	0	Predator	1987
-predator 2	m	975	0	Predator 2	1990
-commando	m	976	0	Commando	1985
-total recall	m	977	0	Total Recall	1990
-speed 2 cruise control	m	978	0	Speed 2: Cruise Control	1997
-the rock	m	979	0	The Rock	1996
-con air	m	980	0	Con Air	1997
-bad boys for life	m	981	0	Bad Boys for Life	2020
-rush hour 3	m	982	0	Rush Hour 3	2007
-the matrix reloaded	m	983	0	The Matrix Reloaded	2003
-the matrix revolutions	m	984	0	The Matrix Revolutions	2003
-the bourne supremacy	m	985	0	The Bourne Supremacy	2004
-the bourne ultimatum	m	986	0	The Bourne Ultimatum	2007
-the bourne legacy	m	987	0	The Bourne Legacy	2012
-jason bourne	m	988	0	Jason Bourne	2016
-the fast and the furious tokyo drift	m	989	0	The Fast and the Furious: Tokyo Drift	2006
-fast and furious	m	990	0	Fast & Furious	2009
-fast five	m	991	0	Fast Five	2011
-fast and furious 6	m	992	0	Fast & Furious 6	2013
-furious 7	m	993	0	Furious 7	2015
-the fate of the furious	m	994	0	The Fate of the Furious	2017
-hobbs and shaw	m	995	0	Hobbs & Shaw	2019
-john wick	m	996	0	John Wick	2014
-john wick chapter 2	m	997	0	John Wick: Chapter 2	2017
-taken	m	998	0	Taken	2008
-iron man 2	m	999	0	Iron Man 2	2010
-iron man 3	m	1000	0	Iron Man 3	2013
-the incredible hulk	m	1001	0	The Incredible Hulk	2008
-thor	m	1002	0	Thor	2011
-thor the dark world	m	1003	0	Thor: The Dark World	2013
-captain america the first avenger	m	1004	0	Captain America: The First Avenger	2011
-captain america civil war	m	1005	0	Captain America: Civil War	2016
-avengers age of ultron	m	1006	0	Avengers: Age of Ultron	2015
-avengers infinity war	m	1007	0	Avengers: Infinity War	2018
-avengers endgame	m	1008	0	Avengers: Endgame	2019
-ant man	m	1009	0	Ant-Man	2015
-doctor strange	m	1010	0	Doctor Strange	2016
-black panther	m	1011	0	Black Panther	2018
-the amazing spider man	m	1012	0	The Amazing Spider-Man	2012
-the amazing spider man 2	m	1013	0	The Amazing Spider-Man 2	2014
-spider man homecoming	m	1014	0	Spider-Man: Homecoming	2017
-x men	m	1015	0	X-Men	2000
-x2	m	1016	0	X2	2003
-x men the last stand	m	1017	0	X-Men: The Last Stand	2006
-x men origins wolverine	m	1018	0	X-Men Origins: Wolverine	2009
-x men first class	m	1019	0	X-Men: First Class	2011
-the wolverine	m	1020	0	The Wolverine	2013
-x men days of future past	m	1021	0	X-Men: Days of Future Past	2014
-deadpool	m	1022	0	Deadpool	2016
-deadpool 2	m	1023	0	Deadpool 2	2018
-logan	m	1024	0	Logan	2017
-x men apocalypse	m	1025	0	X-Men: Apocalypse	2016
-blade	m	1026	0	Blade	1998
-the punisher	m	1027	0	The Punisher	2004
-superman	m	1028	0	Superman	1978
-superman iii	m	1029	0	Superman III	1983
-superman iv the quest for peace	m	1030	0	Superman IV: The Quest for Peace	1987
-superman returns	m	1031	0	Superman Returns	2006
-batman	m	1032	0	Batman	1989
-batman forever	m	1033	0	Batman Forever	1995
-the dark knight rises	m	1034	0	The Dark Knight Rises	2012
-man of steel	m	1035	0	Man of Steel	2013
-aquaman	m	1036	0	Aquaman	2018
-suicide squad	m	1037	0	Suicide Squad	2016
-the crow	m	1038	0	The Crow	1994
-hellboy ii the golden army	m	1039	0	Hellboy II: The Golden Army	2008
-dr no	m	1040	0	Dr. No	1962
-from russia with love	m	1041	0	From Russia with Love	1963
-goldfinger	m	1042	0	Goldfinger	1964
-you only live twice	m	1043	0	You Only Live Twice	1967
-on her majesty s secret service	m	1044	0	On Her Majesty's Secret Service	1969
-diamonds are forever	m	1045	0	Diamonds Are Forever	1971
-live and let die	m	1046	0	Live and Let Die	1973
-the man with the golden gun	m	1047	0	The Man with the Golden Gun	1974
-moonraker	m	1048	0	Moonraker	1979
-for your eyes only	m	1049	0	For Your Eyes Only	1981
-octopussy	m	1050	0	Octopussy	1983
-a view to a kill	m	1051	0	A View to a Kill	1985
-the living daylights	m	1052	0	The Living Daylights	1987
-licence to kill	m	1053	0	Licence to Kill	1989
-goldeneye	m	1054	0	GoldenEye	1995
-tomorrow never dies	m	1055	0	Tomorrow Never Dies	1997
-the world is not enough	m	1056	0	The World Is Not Enough	1999
-die another day	m	1057	0	Die Another Day	2002
-casino royale	m	1058	0	Casino Royale	2006
-skyfall	m	1059	0	Skyfall	2012
-spectre	m	1060	0	Spectre	2015
-fist of fury	m	1061	0	Fist of Fury	1972
-way of the dragon	m	1062	0	Way of the Dragon	1972
-police story 2	m	1063	0	Police Story 2	1988
-drunken master	m	1064	0	Drunken Master	1978
-rumble in the bronx	m	1065	0	Rumble in the Bronx	1995
-armour of god	m	1066	0	Armour of God	1986
-wheels on meals	m	1067	0	Wheels on Meals	1984
-first strike	m	1068	0	First Strike	1996
-mr nice guy	m	1069	0	Mr. Nice Guy	1997
-who am i	m	1070	0	Who Am I?	1998
-shanghai knights	m	1071	0	Shanghai Knights	2003
-the medallion	m	1072	0	The Medallion	2003
-bloodsport	m	1073	0	Bloodsport	1988
-kickboxer	m	1074	0	Kickboxer	1989
-lionheart	m	1075	0	Lionheart	1990
-double impact	m	1076	0	Double Impact	1991
-universal soldier	m	1077	0	Universal Soldier	1992
-timecop	m	1078	0	Timecop	1994
-street fighter	m	1079	0	Street Fighter	1994
-knock off	m	1080	0	Knock Off	1998
-cyborg	m	1081	0	Cyborg	1989
-death warrant	m	1082	0	Death Warrant	1990
-above the law	m	1083	0	Above the Law	1988
-marked for death	m	1084	0	Marked for Death	1990
-out for justice	m	1085	0	Out for Justice	1991
-under siege	m	1086	0	Under Siege	1992
-on deadly ground	m	1087	0	On Deadly Ground	1994
-fire down below	m	1088	0	Fire Down Below	1997
-the glimmer man	m	1089	0	The Glimmer Man	1996
-the patriot	m	1090	0	The Patriot	1998
-best of the best	m	1091	0	Best of the Best	1989
-mortal kombat	m	1092	0	Mortal Kombat	1995
-the karate kid	m	1093	0	The Karate Kid	1984
-the karate kid part ii	m	1094	0	The Karate Kid Part II	1986
-the karate kid part iii	m	1095	0	The Karate Kid Part III	1989
-ip man	m	1096	0	Ip Man	2008
-ip man 2	m	1097	0	Ip Man 2	2010
-ong bak	m	1098	0	Ong-Bak	2003
-the raid	m	1099	0	The Raid	2011
-kill bill vol 1	m	1100	0	Kill Bill: Vol. 1	2003
-kill bill vol 2	m	1101	0	Kill Bill: Vol. 2	2004
-kiss of the dragon	m	1102	0	Kiss of the Dragon	2001
-the last dragon	m	1103	0	The Last Dragon	1985
-missing in action	m	1104	0	Missing in Action	1984
-missing in action 2 the beginning	m	1105	0	Missing in Action 2: The Beginning	1985
-code of silence	m	1106	0	Code of Silence	1985
-delta force	m	1107	0	Delta Force	1986
-transporter 3	m	1108	0	Transporter 3	2008
-crank	m	1109	0	Crank	2006
-crank high voltage	m	1110	0	Crank: High Voltage	2009
-the mechanic	m	1111	0	The Mechanic	2011
-safe	m	1112	0	Safe	2012
-the italian job	m	1113	0	The Italian Job	2003
-snatch	m	1114	0	Snatch	2000
-war	m	1115	0	War	2007
-death race	m	1116	0	Death Race	2008
-cliffhanger	m	1117	0	Cliffhanger	1993
-demolition man	m	1118	0	Demolition Man	1993
-judge dredd	m	1119	0	Judge Dredd	1995
-the specialist	m	1120	0	The Specialist	1994
-assassins	m	1121	0	Assassins	1995
-lock up	m	1122	0	Lock Up	1989
-over the top	m	1123	0	Over the Top	1987
-nighthawks	m	1124	0	Nighthawks	1981
-escape plan	m	1125	0	Escape Plan	2013
-raw deal	m	1126	0	Raw Deal	1986
-red heat	m	1127	0	Red Heat	1988
-the running man	m	1128	0	The Running Man	1987
-true lies	m	1129	0	True Lies	1994
-collateral damage	m	1130	0	Collateral Damage	2002
-red sonja	m	1131	0	Red Sonja	1985
-magnum force	m	1132	0	Magnum Force	1973
-the enforcer	m	1133	0	The Enforcer	1976
-sudden impact	m	1134	0	Sudden Impact	1983
-bullitt	m	1135	0	Bullitt	1968
-death wish	m	1136	0	Death Wish	1974
-death wish 3	m	1137	0	Death Wish 3	1985
-heat	m	1138	0	Heat	1995
-the long kiss goodnight	m	1139	0	The Long Kiss Goodnight	1996
-broken arrow	m	1140	0	Broken Arrow	1996
-desperado	m	1141	0	Desperado	1995
-once upon a time in mexico	m	1142	0	Once Upon a Time in Mexico	2003
-man on fire	m	1143	0	Man on Fire	2004
-gone in 60 seconds	m	1144	0	Gone in 60 Seconds	2000
-training day	m	1145	0	Training Day	2001
-the equalizer	m	1146	0	The Equalizer	2014
-wanted	m	1147	0	Wanted	2008
-shoot em up	m	1148	0	Shoot 'Em Up	2007
-passenger 57	m	1149	0	Passenger 57	1992
-showdown in little tokyo	m	1150	0	Showdown in Little Tokyo	1991
-running scared	m	1151	0	Running Scared	1986
-walking tall	m	1152	0	Walking Tall	2004
-faster	m	1153	0	Faster	2010
-drive	m	1154	0	Drive	2011
-olympus has fallen	m	1155	0	Olympus Has Fallen	2013
-white house down	m	1156	0	White House Down	2013
-escape from new york	m	1157	0	Escape from New York	1981
-they live	m	1158	0	They Live	1988
-air force one	m	1159	0	Air Force One	1997
-xxx	m	1160	0	xXx	2002
-xxx state of the union	m	1161	0	xXx: State of the Union	2005
-salt	m	1162	0	Salt	2010
-kingsman the secret service	m	1163	0	Kingsman: The Secret Service	2014
-mr and mrs smith	m	1164	0	Mr. & Mrs. Smith	2005
-knight and day	m	1165	0	Knight and Day	2010
-red 2	m	1166	0	RED 2	2013
-charlie s angels full throttle	m	1167	0	Charlie's Angels: Full Throttle	2003
-the a team	m	1168	0	The A-Team	2010
-top gun	m	1169	0	Top Gun	1986
-navy seals	m	1170	0	Navy Seals	1990
-black hawk down	m	1171	0	Black Hawk Down	2001
-behind enemy lines	m	1172	0	Behind Enemy Lines	2001
-tears of the sun	m	1173	0	Tears of the Sun	2003
-lone survivor	m	1174	0	Lone Survivor	2013
-where eagles dare	m	1175	0	Where Eagles Dare	1968
-the great escape	m	1176	0	The Great Escape	1963
-the wild geese	m	1177	0	The Wild Geese	1978
-heartbreak ridge	m	1178	0	Heartbreak Ridge	1986
-iron eagle	m	1179	0	Iron Eagle	1986
-firefox	m	1180	0	Firefox	1982
-inglourious basterds	m	1181	0	Inglourious Basterds	2009
-pearl harbor	m	1182	0	Pearl Harbor	2001
-troy	m	1183	0	Troy	2004
-kingdom of heaven	m	1184	0	Kingdom of Heaven	2005
-the mask of zorro	m	1185	0	The Mask of Zorro	1998
-the legend of zorro	m	1186	0	The Legend of Zorro	2005
-the mummy	m	1187	0	The Mummy	1999
-the mummy tomb of the dragon emperor	m	1188	0	The Mummy: Tomb of the Dragon Emperor	2008
-jurassic world	m	1189	0	Jurassic World	2015
-deep impact	m	1190	0	Deep Impact	1998
-the day after tomorrow	m	1191	0	The Day After Tomorrow	2004
-anaconda	m	1192	0	Anaconda	1997
-highlander	m	1193	0	Highlander	1986
-masters of the universe	m	1194	0	Masters of the Universe	1987
-hudson hawk	m	1195	0	Hudson Hawk	1991
-the three musketeers	m	1196	0	The Three Musketeers	1993
-cutthroat island	m	1197	0	Cutthroat Island	1995
-waterworld	m	1198	0	Waterworld	1995
-mad max	m	1199	0	Mad Max	1979
-mad max 2 the road warrior	m	1200	0	Mad Max 2: The Road Warrior	1981
-mad max fury road	m	1201	0	Mad Max: Fury Road	2015
-robocop 2	m	1202	0	RoboCop 2	1990
-robocop 3	m	1203	0	RoboCop 3	1993
-starship troopers	m	1204	0	Starship Troopers	1997
-stargate	m	1205	0	Stargate	1994
-universal soldier the return	m	1206	0	Universal Soldier: The Return	1999
-equilibrium	m	1207	0	Equilibrium	2002
-minority report	m	1208	0	Minority Report	2002
-district 9	m	1209	0	District 9	2009
-looper	m	1210	0	Looper	2012
-pacific rim	m	1211	0	Pacific Rim	2013
-dredd	m	1212	0	Dredd	2012
-elysium	m	1213	0	Elysium	2013
-oblivion	m	1214	0	Oblivion	2013
-underworld	m	1215	0	Underworld	2003
-underworld evolution	m	1216	0	Underworld: Evolution	2006
-aeon flux	m	1217	0	Aeon Flux	2005
-need for speed	m	1218	0	Need for Speed	2014
-citizen x	m	1219	0	Citizen X	1995
-murrow	m	1220	0	Murrow	1986
-always outnumbered	m	1221	0	Always Outnumbered	1998
-and the band played on	m	1222	0	And the Band Played On	1993
-elephant	m	1223	0	Elephant	2003
-flashpoint	m	1224	0	Flashpoint	1984
-gia	m	1225	0	Gia	1998
-if these walls could talk 2	m	1226	0	If These Walls Could Talk 2	2000
-long gone	m	1227	0	Long Gone	1987
-miss evers boys	m	1228	0	Miss Evers' Boys	1997
-the rat pack	m	1229	0	The Rat Pack	1998
-temple grandin	m	1230	0	Temple Grandin	2010
-the josephine baker story	m	1231	0	The Josephine Baker Story	1991
-the life and death of peter sellers	m	1232	0	The Life and Death of Peter Sellers	2004
-wedlock	m	1233	0	Wedlock	1991
-wit	m	1234	0	Wit	2001
-the great american cowboy 1973 part 1	m	1235	0	The Great American Cowboy (1973) - Part 1	1973
-the great american cowboy 1973 part 2	m	1236	0	The Great American Cowboy (1973) - Part 2	1973
-the great american cowboy 1973 part 3	m	1237	0	The Great American Cowboy (1973) - Part 3	1973
-the great american cowboy 1973 part 4	m	1238	0	The Great American Cowboy (1973) - Part 4	1973
-grand prix	m	1239	0	Grand Prix	1966
-knute rockne all american	m	1240	0	Knute Rockne, All American	1940
-the endless summer ii	m	1241	0	The Endless Summer II	1994
-the pride of the yankees	m	1242	0	The Pride of the Yankees	1942
-hoop dreams	m	1243	0	Hoop Dreams	1994
-the set up	m	1244	0	The Set-Up	1949
-hard times	m	1245	0	Hard Times	1975
-a daughter s vengeance	m	1246	0	A Daughter's Vengeance	1969
-body and soul	m	1247	0	Body and Soul	1947
-the prize fighter	m	1248	0	The Prize Fighter	1979
-blood of a hero	m	1249	0	Blood Of A Hero	1969
-fat city	m	1250	0	Fat City	1972
-requiem for a heavyweight	m	1251	0	Requiem for a Heavyweight	1956
-the big brawl	m	1252	0	The Big Brawl	1980
-sword of the master	m	1253	0	Sword Of The Master	1969
-champion	m	1254	0	Champion	1949
-muhammad ali the greatest	m	1255	0	Muhammad Ali, The Greatest	1974
-the lady musketeer	m	1256	0	The Lady Musketeer	1969
-billy and mandy s wrath of the spider queen	m	1257	1	Billy & Mandy's Wrath of the Spider Queen	2007
-dexter s laboratory ego trip	m	1258	1	Dexter's Laboratory: Ego Trip	1999
-demons from her past	m	1259	0	Demons From Her Past	2007
-buried secrets	m	1260	0	Buried Secrets	0
-cries unheard	m	1261	0	Cries Unheard	1994
-i married a monster	m	1262	0	I Married a Monster	1998
-abandoned and deceived	m	1263	0	Abandoned And Deceived	1995
-drew peterson untouchable	m	1264	0	Drew Peterson: Untouchable	2012
-family of strangers	m	1265	0	Family of Strangers	0
-video voyeur	m	1266	0	Video Voyeur	2002
-i think i do	m	1267	0	I Think I Do	2013
-left to die	m	1268	0	Left To Die	2013
-northern lights	m	1269	0	Northern Lights	2009
-journey of the heart	m	1270	0	Journey Of The Heart	1997
-women who kill	m	1271	0	Women Who Kill	2016
-the client list	m	1272	0	The Client List	2010
-murder live	m	1273	0	Murder Live	1997
-premonition	m	1274	0	Premonition	1999
-my name is sarah	m	1275	0	My Name is Sarah	2007
-she s too young	m	1276	0	She's Too Young	2004
-lavyrle spencer s home song	m	1277	0	LaVyrle Spencer's Home Song	1996
-a thousand heroes	m	1278	0	A Thousand Heroes	0
-vanished without a trace	m	1279	0	Vanished Without A Trace	1999
-missing at 17	m	1280	0	Missing at 17	2013
-girl in the bunker	m	1281	0	Girl in the Bunker	2018
-a case for murder	m	1282	0	A Case for Murder	1993
-amanda knox murder on trial	m	1283	0	Amanda Knox Murder on Trial	2011
-twist of faith	m	1284	0	Twist of Faith	2013
-convicted a mother s story	m	1285	0	Convicted: A Mother's Story	0
-the girl in the box	m	1286	0	The Girl in the Box	2016
-the stepford husbands	m	1287	0	The Stepford Husbands	1996
-bad tutor	m	1288	0	Bad Tutor	2018
-fugitive at 17	m	1289	0	Fugitive at 17	2012
-who is clark rockefeller	m	1290	0	Who Is Clark Rockefeller?	2010
-prosecuting casey anthony	m	1291	0	Prosecuting Casey Anthony	2013
-two mothers for zachary	m	1292	0	Two Mothers for Zachary	1996
-seeds of deception	m	1293	0	Seeds Of Deception	1994
-double wedding	m	1294	0	Double Wedding	2010
-survive the night	m	1295	0	Survive the Night	1993
-fab five the texas cheerleader scandal	m	1296	0	Fab Five: The Texas Cheerleader Scandal	0
-all about christmas eve	m	1297	0	All About Christmas Eve	2012
-fatal honeymoon	m	1298	0	Fatal Honeymoon	2012
-my husband s deadly past	m	1299	0	My Husband's Deadly Past	2020
-willed to kill	m	1300	0	Willed To Kill	2012
-the other mother	m	1301	0	The Other Mother	1995
-honor thy father and mother the menendez murders	m	1302	0	Honor Thy Father and Mother: The Menendez Murders	1994
-liz and dick	m	1303	0	Liz & Dick	2012
-abducted the carlina white story	m	1304	0	Abducted: The Carlina White Story	2012
-homeless to harvard	m	1305	0	Homeless to Harvard	0
-murder most likely	m	1306	0	Murder Most Likely	1991
-they shoot divas don t they	m	1307	0	They Shoot Divas, Don't They?	2002
-a nanny s revenge	m	1308	0	A Nanny's Revenge	2012
-restless virgins	m	1309	0	Restless Virgins	2013
-twice upon a time	m	1310	0	Twice Upon a Time	1998
-betty and coretta	m	1311	0	Betty and Coretta	2013
-jodi arias dirty little secret	m	1312	0	Jodi Arias: Dirty Little Secret	0
-taken in broad daylight	m	1313	0	Taken in Broad Daylight	2009
-when he didn t come home	m	1314	0	When He Didn't Come Home	1998
-lying to be perfect	m	1315	0	Lying to Be Perfect	2010
-stranded	m	1316	0	Stranded	2006
-trail of tears	m	1317	0	Trail of Tears	1995
-a moment of truth the accident	m	1318	0	A Moment of Truth (The Accident)	1997
-all she ever wanted	m	1319	0	All She Ever Wanted	1996
-last call	m	1320	0	Last Call	2002
-home for the holidays	m	1321	0	Home For The Holidays	2005
-sorority wars	m	1322	0	Sorority Wars	2009
-sweet dreams	m	1323	0	Sweet Dreams	1996
-i posed for playboy	m	1324	0	I Posed for Playboy	0
-lavyrle spencer s family blessings	m	1325	0	LaVyrle Spencer's Family Blessings	0
-someone to love me	m	1326	0	Someone to Love Me	0
-the lottery	m	1327	0	The Lottery	0
-stalked by my neighbor	m	1328	0	Stalked by My Neighbor	0
-twisted desire	m	1329	0	Twisted Desire	1996
-tyler perry s meet the browns	m	1330	0	Tyler Perry's Meet the Browns	2008
-tyler perry s the family that preys	m	1331	0	Tyler Perry's The Family That Preys	2008
-tyler perry s madea goes to jail	m	1332	0	Tyler Perry's Madea Goes to Jail	2009
-tyler perry s madea s big happy family	m	1333	0	Tyler Perry's Madea's Big Happy Family	2011
-tyler perry s madea s witness protection	m	1334	0	Tyler Perry's Madea's Witness Protection	2012
-tyler perry s a madea family funeral	m	1335	0	Tyler Perry's A Madea Family Funeral	2019
-tyler perry s a madea homecoming	m	1336	0	Tyler Perry's A Madea Homecoming	2022
-tyler perry s boo a madea halloween	m	1337	0	Tyler Perry's Boo! A Madea Halloween	2016
-tyler perry s boo 2 a madea halloween	m	1338	0	Tyler Perry's Boo 2! A Madea Halloween	2017
-tyler perry s joe s college road trip	m	1339	0	Tyler Perry's Joe's College Road Trip	2026
-halloweentown	m	1340	1	Halloweentown	1998
-halloweentown high	m	1341	1	Halloweentown High	2004
-halloweentown ii kalabar s revenge	m	1342	1	Halloweentown II: Kalabar's Revenge	0
-high school musical	m	1343	1	High School Musical	0
-high school musical 2	m	1344	1	High School Musical 2	0
-high school musical 3 senior year	m	1345	1	High School Musical 3: Senior Year	0
-return to halloweentown	m	1346	1	Return to Halloweentown	2006
-zenon girl of the 21st century	m	1347	1	Zenon: Girl of the 21st Century	1999
-zenon the zequel	m	1348	1	Zenon: The Zequel	2001
-zenon z3	m	1349	1	Zenon: Z3	2004
-superman	m	1350	0	Superman	1978
-superman ii the richard donner cut	m	1351	0	Superman II: The Richard Donner Cut	1980
-superman ii	m	1352	0	Superman II	1980
-superman iii	m	1353	0	Superman III	1983
-superman iv the quest for peace	m	1354	0	Superman IV: The Quest for Peace	1987
-supergirl	m	1355	0	Supergirl	1984
-batman the movie	m	1356	0	Batman: The Movie	1966
-the return of swamp thing	m	1357	0	The Return of Swamp Thing	1989
-v for vendetta	m	1358	0	V for Vendetta	2005
-batman begins	m	1359	0	Batman Begins	2005
-the dark knight rises	m	1360	0	The Dark Knight Rises	2012
-superman returns	m	1361	0	Superman Returns	2006
-batman mask of the phantasm	m	1362	0	Batman: Mask of the Phantasm	1993
-batman and mr freeze subzero	m	1363	0	Batman & Mr. Freeze: SubZero	1998
-batman under the red hood	m	1364	0	Batman: Under the Red Hood	2010
-superman doomsday	m	1365	0	Superman: Doomsday	2007
-wonder woman	m	1366	0	Wonder Woman	2017
-wonder woman 1984	m	1367	0	Wonder Woman 1984	2020
-batman mystery of the batwoman	m	1368	0	Batman: Mystery of the Batwoman	2003
-superman batman public enemies	m	1369	0	Superman/Batman: Public Enemies	2009
-howard the duck	m	1370	0	Howard the Duck	1986
-the punisher	m	1371	0	The Punisher	1989
-the punisher	m	1372	0	The Punisher	2004
-blade	m	1373	0	Blade	1998
-blade ii	m	1374	0	Blade II	2002
-blade trinity	m	1375	0	Blade: Trinity	2004
-spider man	m	1376	0	Spider-Man	2002
-spider man 2	m	1377	0	Spider-Man 2	2004
-x men the last stand	m	1378	0	X-Men: The Last Stand	2006
-daredevil	m	1379	0	Daredevil	2003
-iron man 2	m	1380	0	Iron Man 2	2010
-thor	m	1381	0	Thor	2011
-captain america the first avenger	m	1382	0	Captain America: The First Avenger	2011
-dr strange	m	1383	0	Dr. Strange	1978
-captain america	m	1384	0	Captain America	1979
-captain america ii death too soon	m	1385	0	Captain America II: Death Too Soon	1979
-the amazing spider man 1977 1x00 pilot	m	1386	0	The Amazing Spider-Man (1977): 1x00 Pilot	1977
-the amazing spider man 1977 1x01 1x02 the deadly dust	m	1387	0	The Amazing Spider-Man (1977): 1x01 - 1x02 The Deadly Dust	1977
-the amazing spider man 1977 2x03 the con caper	m	1388	0	The Amazing Spider-Man (1977): 2x03 The Con Caper	1977
-the amazing spider man 1977 2x07 2x08 the chinese web	m	1389	0	The Amazing Spider-Man (1977): 2x07 - 2x08 The Chinese Web	1977
-nick fury agent of s h i e l d	m	1390	0	Nick Fury: Agent of S.H.I.E.L.D.	1998
-man thing	m	1391	0	Man-Thing	2005
-ultimate avengers	m	1392	0	Ultimate Avengers	2006
-ultimate avengers 2	m	1393	0	Ultimate Avengers 2	2006
-next avengers heroes of tomorrow	m	1394	0	Next Avengers: Heroes of Tomorrow	2008
-the incredible hulk returns	m	1395	0	The Incredible Hulk Returns	1988
-the trial of the incredible hulk	m	1396	0	The Trial of the Incredible Hulk	1989
-the death of the incredible hulk	m	1397	0	The Death of the Incredible Hulk	1990
-spider man into the spider verse	m	1398	0	Spider-Man: Into the Spider-Verse	2018
-deadpool	m	1399	0	Deadpool	2016
-logan	m	1400	0	Logan	2017
-the fantastic four	m	1401	0	The Fantastic Four	1994
-dallas the early years	m	1402	0	Dallas: The Early Years	1986
-dallas j r returns	m	1403	0	Dallas: J.R. Returns	1996
-dallas war of the ewings	m	1404	0	Dallas: War of the Ewings	1998
-dallas reunion the return to southfork	m	1405	0	Dallas Reunion: The Return to Southfork	2004
-singularity	m	1406	1	Singularity	2026
-wing it	m	1407	1	Wing It!	2023
-charge	m	1408	1	Charge	2022
-sprite fright	m	1409	0	Sprite Fright	2021
-coffee run	m	1410	1	Coffee Run	2020
-hero	m	1411	1	Hero	2018
-agent 327 operation barbershop	m	1412	1	Agent 327: Operation Barbershop	2017
-cosmos laundromat	m	1413	1	Cosmos Laundromat	2015
-glass half	m	1414	1	Glass Half	2015
-tears of steel	m	1415	0	Tears of Steel	2012
-sintel	m	1416	1	Sintel	2010
-big buck bunny	m	1417	1	Big Buck Bunny	2008
-elephants dream	m	1418	1	Elephants Dream	2006
-the internet s own boy the story of aaron swartz	m	1419	0	The Internet's Own Boy: The Story of Aaron Swartz	2014
-the cosmonaut	m	1420	0	The Cosmonaut	2013
-decay	m	1421	0	Decay	2012
-the tunnel	m	1422	0	The Tunnel	2011
-valkaama	m	1423	0	Valkaama	2010
-nasty old people	m	1424	0	Nasty Old People	2009
-sita sings the blues	m	1425	1	Sita Sings the Blues	2008
-rip a remix manifesto	m	1426	0	RiP!: A Remix Manifesto	2008
-good copy bad copy	m	1427	0	Good Copy Bad Copy	2007
-steal this film	m	1428	0	Steal This Film	2006
-star wreck in the pirkining	m	1429	0	Star Wreck: In the Pirkining	2005
-panorama ephemera	m	1430	0	Panorama Ephemera	2004
-american ninja	m	1431	0	American Ninja	1985
-back to school	m	1432	0	Back to School	1986
-basket case	m	1433	0	Basket Case	1982
-beverly hills cop	m	1434	0	Beverly Hills Cop	1984
-christine	m	1435	0	Christine	1983
-cocoon	m	1436	0	Cocoon	1985
-heathers	m	1437	0	Heathers	1988
-the hitcher	m	1438	0	The Hitcher	1986
-juice	m	1439	0	Juice	1992
-killer klowns from outer space	m	1440	0	Killer Klowns from Outer Space	1988
-kung pow enter the fist	m	1441	0	Kung Pow! Enter the Fist	2002
-the last starfighter	m	1442	0	The Last Starfighter	1984
-the monster squad	m	1443	0	The Monster Squad	1987
-near dark	m	1444	0	Near Dark	1987
-night of the creeps	m	1445	0	Night of the Creeps	1986
-pumpkinhead	m	1446	0	Pumpkinhead	1988
-the return of the living dead	m	1447	0	The Return of the Living Dead	1985
-the rocketeer	m	1448	0	The Rocketeer	1991
-short circuit	m	1449	0	Short Circuit	1986
-short circuit 2	m	1450	0	Short Circuit 2	1988
-tron	m	1451	0	Tron	1982
-saltburn	m	1452	0	Saltburn	2023
-spirited	m	1453	0	Spirited	2022
-luck	m	1454	1	Luck	2022
-the gorge	m	1455	0	The Gorge	2025
-the family plan	m	1456	0	The Family Plan	2023
-home alone the anime	m	1457	1	Home Alone: The Anime	2026
-american nightmare becoming cody rhodes	m	1458	0	American Nightmare: Becoming Cody Rhodes	2023
-woooooo becoming ric flair	m	1459	0	Woooooo! Becoming Ric Flair	2022
-bray wyatt becoming immortal	m	1460	0	Bray Wyatt: Becoming Immortal	2024
-wrestlemania xix	m	1461	0	WrestleMania XIX	2003
-the rise and fall of ecw	m	1462	0	The Rise & Fall of ECW	2004
-forever hardcore the documentary	m	1463	0	Forever Hardcore: The Documentary	2005
-the authentic untold story of ecw	m	1464	0	The Authentic Untold Story of ECW	0
-superman	m	1465	0	Superman	2025
-prey	m	1466	0	Prey	2022
-corey feldman vs the world	m	1467	0	Corey Feldman vs. The World	2025
-norbit	m	1468	0	Norbit	2007
-the stand	m	1469	0	The Stand	1994
-the highwaymen	m	1470	0	The Highwaymen	2019
-stephen king s it	m	1471	0	Stephen King's IT	1990
-hurricane bianca	m	1472	0	Hurricane Bianca	2016
-77 minutes	m	1473	0	77 Minutes	2016
-eight crazy nights	m	1474	1	Eight Crazy Nights	2002
-the wedding singer	m	1475	0	The Wedding Singer	1998
-bride of chucky	m	1476	0	Bride of Chucky	1998
-den of thieves	m	1477	0	Den of Thieves	2018
-den of thieves 2 pantera	m	1478	0	Den of Thieves 2: Pantera	2025
-batteries not included	m	1479	1	*batteries not included	1987
-adventures in babysitting	m	1480	0	Adventures in Babysitting	1987
+home alone	m	232	1	Home Alone	1990
+titanic	m	233	0	Titanic	1997
+o brother where art thou	m	234	0	O Brother, Where Art Thou?	2000
+sharknado 3 oh hell no	m	235	0	Sharknado 3: Oh Hell No!	2015
+sharknado 4 the fourth awakens	m	236	0	Sharknado 4: The Fourth Awakens	2016
+sharknado 5 global swarming	m	237	0	Sharknado 5: Global Swarming	2017
+the last sharknado it s about time	m	238	0	The Last Sharknado: It's About Time	2018
+super size me	m	239	0	Super Size Me	2004
+the mean one	m	240	0	The Mean One	2022
+halloween	m	241	0	Halloween	1978
+halloween ii	m	242	0	Halloween II	1981
+halloween 4 the return of michael myers	m	243	0	Halloween 4: The Return of Michael Myers	1988
+halloween 5 the revenge of michael myers	m	244	0	Halloween 5: The Revenge of Michael Myers	1989
+halloween the curse of michael myers	m	245	0	Halloween: The Curse of Michael Myers	1995
+halloween h20 20 years later	m	246	0	Halloween H20: 20 Years Later	1998
+halloween resurrection	m	247	0	Halloween: Resurrection	2002
+halloween	m	248	0	Halloween	2007
+halloween ii	m	249	0	Halloween II	2009
+halloween	m	250	0	Halloween	2018
+halloween kills	m	251	0	Halloween Kills	2021
+halloween ends	m	252	0	Halloween Ends	2022
+scream 2	m	253	0	Scream 2	1997
+scream 3	m	254	0	Scream 3	2000
+scream 4	m	255	0	Scream 4	2011
+scream	m	256	0	Scream	2022
+child s play	m	257	0	Child's Play	1988
+child s play 2	m	258	0	Child's Play 2	1990
+child s play 3	m	259	0	Child's Play 3	1991
+curse of chucky	m	260	0	Curse of Chucky	2013
+cult of chucky	m	261	0	Cult of Chucky	2017
+the texas chain saw massacre	m	262	0	The Texas Chain Saw Massacre	1974
+the texas chainsaw massacre 2	m	263	0	The Texas Chainsaw Massacre 2	1986
+leatherface the texas chainsaw massacre iii	m	264	0	Leatherface: The Texas Chainsaw Massacre III	1990
+texas chainsaw massacre the next generation	m	265	0	Texas Chainsaw Massacre: The Next Generation	1994
+the texas chainsaw massacre	m	266	0	The Texas Chainsaw Massacre	2003
+the texas chainsaw massacre the beginning	m	267	0	The Texas Chainsaw Massacre: The Beginning	2006
+leatherface	m	268	0	Leatherface	2017
+texas chainsaw massacre	m	269	0	Texas Chainsaw Massacre	2022
+friday the 13th	m	270	0	Friday the 13th	1980
+friday the 13th part 2	m	271	0	Friday the 13th Part 2	1981
+friday the 13th part iii	m	272	0	Friday the 13th Part III	1982
+friday the 13th the final chapter	m	273	0	Friday the 13th: The Final Chapter	1984
+friday the 13th a new beginning	m	274	0	Friday the 13th: A New Beginning	1985
+friday the 13th part vi jason lives	m	275	0	Friday the 13th Part VI: Jason Lives	1986
+friday the 13th part vii the new blood	m	276	0	Friday the 13th Part VII: The New Blood	1988
+friday the 13th part viii jason takes manhattan	m	277	0	Friday the 13th Part VIII: Jason Takes Manhattan	1989
+jason goes to hell the final friday	m	278	0	Jason Goes to Hell: The Final Friday	1993
+jason x	m	279	0	Jason X	2001
+freddy vs jason	m	280	0	Freddy vs. Jason	2003
+a nightmare on elm street	m	281	0	A Nightmare on Elm Street	1984
+a nightmare on elm street 2 freddy s revenge	m	282	0	A Nightmare on Elm Street 2: Freddy's Revenge	1985
+a nightmare on elm street 3 dream warriors	m	283	0	A Nightmare on Elm Street 3: Dream Warriors	1987
+a nightmare on elm street 4 the dream master	m	284	0	A Nightmare on Elm Street 4: The Dream Master	1988
+a nightmare on elm street 5 the dream child	m	285	0	A Nightmare on Elm Street 5: The Dream Child	1989
+freddy s dead the final nightmare	m	286	0	Freddy's Dead: The Final Nightmare	1991
+wes craven s new nightmare	m	287	0	Wes Craven's New Nightmare	1994
+a nightmare on elm street	m	288	0	A Nightmare on Elm Street	2010
+black christmas	m	289	0	Black Christmas	1974
+sleepaway camp	m	290	0	Sleepaway Camp	1983
+sleepaway camp ii unhappy campers	m	291	0	Sleepaway Camp II: Unhappy Campers	1988
+sleepaway camp iii teenage wasteland	m	292	0	Sleepaway Camp III: Teenage Wasteland	1989
+my bloody valentine	m	293	0	My Bloody Valentine	1981
+prom night	m	294	0	Prom Night	1980
+terror train	m	295	0	Terror Train	1980
+the burning	m	296	0	The Burning	1981
+silent night deadly night	m	297	0	Silent Night, Deadly Night	1984
+silent night deadly night part 2	m	298	0	Silent Night, Deadly Night Part 2	1987
+i know what you did last summer	m	299	0	I Know What You Did Last Summer	1997
+i still know what you did last summer	m	300	0	I Still Know What You Did Last Summer	1998
+i ll always know what you did last summer	m	301	0	I'll Always Know What You Did Last Summer	2006
+urban legend	m	302	0	Urban Legend	1998
+candyman	m	303	0	Candyman	1992
+candyman farewell to the flesh	m	304	0	Candyman: Farewell to the Flesh	1995
+maniac	m	305	0	Maniac	1980
+the prowler	m	306	0	The Prowler	1981
+april fool s day	m	307	0	April Fool's Day	1986
+happy birthday to me	m	308	0	Happy Birthday to Me	1981
+madman	m	309	0	Madman	1981
+the slumber party massacre	m	310	0	The Slumber Party Massacre	1982
+intruder	m	311	0	Intruder	1989
+psycho	m	312	0	Psycho	1960
+hell night	m	313	0	Hell Night	1981
+the funhouse	m	314	0	The Funhouse	1981
+just before dawn	m	315	0	Just Before Dawn	1981
+eyes of a stranger	m	316	0	Eyes of a Stranger	1981
+graduation day	m	317	0	Graduation Day	1981
+night school	m	318	0	Night School	1981
+pieces	m	319	0	Pieces	1982
+the house on sorority row	m	320	0	The House on Sorority Row	1983
+the mutilator	m	321	0	The Mutilator	1984
+curtains	m	322	0	Curtains	1983
+tourist trap	m	323	0	Tourist Trap	1979
+christmas evil	m	324	0	Christmas Evil	1980
+the dorm that dripped blood	m	325	0	The Dorm That Dripped Blood	1982
+final exam	m	326	0	Final Exam	1981
+alice sweet alice	m	327	0	Alice, Sweet Alice	1976
+the town that dreaded sundown	m	328	0	The Town That Dreaded Sundown	1976
+jeepers creepers	m	329	0	Jeepers Creepers	2001
+hatchet	m	330	0	Hatchet	2006
+wrong turn	m	331	0	Wrong Turn	2003
+the hills have eyes	m	332	0	The Hills Have Eyes	1977
+cherry falls	m	333	0	Cherry Falls	2000
+he knows you re alone	m	334	0	He Knows You're Alone	1980
+the toolbox murders	m	335	0	The Toolbox Murders	1978
+maniac cop	m	336	0	Maniac Cop	1988
+dr giggles	m	337	0	Dr. Giggles	1992
+shocker	m	338	0	Shocker	1989
+the silent scream	m	339	0	The Silent Scream	1979
+when a stranger calls	m	340	0	When a Stranger Calls	1979
+slaughter high	m	341	0	Slaughter High	1986
+the slayer	m	342	0	The Slayer	1982
+terrifier	m	343	0	Terrifier	2016
+the boogeyman	m	344	0	The Boogeyman	1980
+child s play	m	345	0	Child's Play	2019
+seed of chucky	m	346	0	Seed of Chucky	2004
+blood rage	m	347	0	Blood Rage	1987
+the return of jafar	m	348	1	The Return of Jafar	1994
+pocahontas	m	349	1	Pocahontas	1995
+the hunchback of notre dame	m	350	1	The Hunchback of Notre Dame	1996
+hercules	m	351	1	Hercules	1997
+mulan	m	352	1	Mulan	1998
+tarzan	m	353	1	Tarzan	1999
+atlantis the lost empire	m	354	1	Atlantis: The Lost Empire	2001
+treasure planet	m	355	1	Treasure Planet	2002
+brother bear	m	356	1	Brother Bear	2003
+meet the robinsons	m	357	1	Meet the Robinsons	2007
+tangled	m	358	1	Tangled	2010
+an extremely goofy movie	m	359	1	An Extremely Goofy Movie	2000
+shrek forever after	m	360	1	Shrek Forever After	2010
+shark tale	m	361	1	Shark Tale	2004
+monsters vs aliens	m	362	1	Monsters vs. Aliens	2009
+antz	m	363	1	Antz	1998
+the prince of egypt	m	364	1	The Prince of Egypt	1998
+spirit stallion of the cimarron	m	365	1	Spirit: Stallion of the Cimarron	2002
+sinbad legend of the seven seas	m	366	1	Sinbad: Legend of the Seven Seas	2003
+ice age the meltdown	m	367	1	Ice Age: The Meltdown	2006
+ice age dawn of the dinosaurs	m	368	1	Ice Age: Dawn of the Dinosaurs	2009
+the rugrats movie	m	369	1	The Rugrats Movie	1998
+rugrats in paris the movie	m	370	1	Rugrats in Paris: The Movie	2000
+the wild thornberrys movie	m	371	1	The Wild Thornberrys Movie	2002
+jimmy neutron boy genius	m	372	1	Jimmy Neutron: Boy Genius	2001
+anastasia	m	373	1	Anastasia	1997
+quest for camelot	m	374	1	Quest for Camelot	1998
+the swan princess	m	375	1	The Swan Princess	1994
+thumbelina	m	376	1	Thumbelina	1994
+cats don t dance	m	377	1	Cats Don't Dance	1997
+ferngully the last rainforest	m	378	1	FernGully: The Last Rainforest	1992
+the pagemaster	m	379	1	The Pagemaster	1994
+balto	m	380	1	Balto	1995
+all dogs go to heaven 2	m	381	1	All Dogs Go to Heaven 2	1996
+cloudy with a chance of meatballs	m	382	1	Cloudy with a Chance of Meatballs	2009
+despicable me	m	383	1	Despicable Me	2010
+open season	m	384	1	Open Season	2006
+surf s up	m	385	1	Surf's Up	2007
+the ant bully	m	386	1	The Ant Bully	2006
+flushed away	m	387	1	Flushed Away	2006
+hoodwinked	m	388	1	Hoodwinked!	2005
+corpse bride	m	389	1	Corpse Bride	2005
+the tigger movie	m	390	1	The Tigger Movie	2000
+scooby doo on zombie island	m	391	1	Scooby-Doo on Zombie Island	1998
+barbie as rapunzel	m	392	1	Barbie as Rapunzel	2002
+barbie in the nutcracker	m	393	1	Barbie in the Nutcracker	2001
+barbie of swan lake	m	394	1	Barbie of Swan Lake	2003
+barbie as the princess and the pauper	m	395	1	Barbie as the Princess and the Pauper	2004
+the land before time ii the great valley adventure	m	396	1	The Land Before Time II: The Great Valley Adventure	1994
+stuart little	m	397	1	Stuart Little	1999
+cinderella ii dreams come true	m	398	1	Cinderella II: Dreams Come True	2002
+the fox and the hound 2	m	399	1	The Fox and the Hound 2	2006
+hocus pocus	m	400	1	Hocus Pocus	1993
+little giants	m	401	1	Little Giants	1994
+rookie of the year	m	402	1	Rookie of the Year	1993
+angels in the outfield	m	403	1	Angels in the Outfield	1994
+air bud	m	404	1	Air Bud	1997
+homeward bound the incredible journey	m	405	1	Homeward Bound: The Incredible Journey	1993
+casper	m	406	1	Casper	1995
+richie rich	m	407	1	Richie Rich	1994
+baby s day out	m	408	1	Baby's Day Out	1994
+beethoven	m	409	1	Beethoven	1992
+flubber	m	410	1	Flubber	1997
+george of the jungle	m	411	1	George of the Jungle	1997
+inspector gadget	m	412	1	Inspector Gadget	1999
+the parent trap	m	413	1	The Parent Trap	1998
+honey i blew up the kid	m	414	1	Honey, I Blew Up the Kid	1992
+blank check	m	415	1	Blank Check	1994
+heavyweights	m	416	1	Heavyweights	1995
+first kid	m	417	1	First Kid	1996
+jingle all the way	m	418	1	Jingle All the Way	1996
+the santa clause	m	419	1	The Santa Clause	1994
+the santa clause 2	m	420	1	The Santa Clause 2	2002
+babe	m	421	1	Babe	1995
+the cat in the hat	m	422	1	The Cat in the Hat	2003
+harriet the spy	m	423	1	Harriet the Spy	1996
+super mario bros	m	424	1	Super Mario Bros.	1993
+mighty morphin power rangers the movie	m	425	1	Mighty Morphin Power Rangers: The Movie	1995
+teenage mutant ninja turtles	m	426	1	Teenage Mutant Ninja Turtles	1990
+teenage mutant ninja turtles ii the secret of the ooze	m	427	1	Teenage Mutant Ninja Turtles II: The Secret of the Ooze	1991
+holes	m	428	1	Holes	2003
+freaky friday	m	429	1	Freaky Friday	2003
+like mike	m	430	1	Like Mike	2002
+cheaper by the dozen	m	431	1	Cheaper by the Dozen	2003
+daddy day care	m	432	1	Daddy Day Care	2003
+the pacifier	m	433	1	The Pacifier	2005
+zathura a space adventure	m	434	1	Zathura: A Space Adventure	2005
+night at the museum	m	435	1	Night at the Museum	2006
+bridge to terabithia	m	436	1	Bridge to Terabithia	2007
+hannah montana the movie	m	437	1	Hannah Montana: The Movie	2009
+herbie fully loaded	m	438	1	Herbie: Fully Loaded	2005
+kazaam	m	439	1	Kazaam	1996
+my girl	m	440	1	My Girl	1991
+small soldiers	m	441	1	Small Soldiers	1998
+clockstoppers	m	442	1	Clockstoppers	2002
+aliens in the attic	m	443	1	Aliens in the Attic	2009
+man of the house	m	444	1	Man of the House	1995
+the indian in the cupboard	m	445	1	The Indian in the Cupboard	1995
+the borrowers	m	446	1	The Borrowers	1997
+paulie	m	447	1	Paulie	1998
+stuart little 2	m	448	1	Stuart Little 2	2002
+alvin and the chipmunks	m	449	1	Alvin and the Chipmunks	2007
+fly away home	m	450	1	Fly Away Home	1996
+high school musical 2	m	451	1	High School Musical 2	2007
+high school musical 3 senior year	m	452	1	High School Musical 3: Senior Year	2008
+twitches	m	453	1	Twitches	2005
+the cheetah girls	m	454	1	The Cheetah Girls	2003
+read it and weep	m	455	1	Read It and Weep	2006
+wizards of waverly place the movie	m	456	1	Wizards of Waverly Place: The Movie	2009
+princess protection program	m	457	1	Princess Protection Program	2009
+minutemen	m	458	1	Minutemen	2008
+pixel perfect	m	459	1	Pixel Perfect	2004
+hatching pete	m	460	1	Hatching Pete	2009
+lemonade mouth	m	461	1	Lemonade Mouth	2011
+16 wishes	m	462	1	16 Wishes	2010
+kenan and kel two heads are better than none	m	463	1	Kenan & Kel: Two Heads Are Better Than None	2000
+cow belles	m	464	1	Cow Belles	2006
+stuck in the suburbs	m	465	1	Stuck in the Suburbs	2004
+let it shine	m	466	1	Let It Shine	2012
+radio rebel	m	467	1	Radio Rebel	2012
+geek charming	m	468	1	Geek Charming	2011
+spectacular	m	469	1	Spectacular!	2009
+rags	m	470	1	Rags	2012
+full court miracle	m	471	1	Full-Court Miracle	2003
+ace ventura when nature calls	m	472	0	Ace Ventura: When Nature Calls	1995
+liar liar	m	473	0	Liar Liar	1997
+the cable guy	m	474	0	The Cable Guy	1996
+bruce almighty	m	475	0	Bruce Almighty	2003
+the waterboy	m	476	0	The Waterboy	1998
+anger management	m	477	0	Anger Management	2003
+the longest yard	m	478	0	The Longest Yard	2005
+talladega nights the ballad of ricky bobby	m	479	0	Talladega Nights: The Ballad of Ricky Bobby	2006
+napoleon dynamite	m	480	0	Napoleon Dynamite	2004
+nacho libre	m	481	0	Nacho Libre	2006
+pineapple express	m	482	0	Pineapple Express	2008
+the 40 year old virgin	m	483	0	The 40-Year-Old Virgin	2005
+wedding crashers	m	484	0	Wedding Crashers	2005
+meet the parents	m	485	0	Meet the Parents	2000
+austin powers international man of mystery	m	486	0	Austin Powers: International Man of Mystery	1997
+austin powers the spy who shagged me	m	487	0	Austin Powers: The Spy Who Shagged Me	1999
+austin powers in goldmember	m	488	0	Austin Powers in Goldmember	2002
+friday after next	m	489	0	Friday After Next	2002
+rush hour	m	490	0	Rush Hour	1998
+rush hour 2	m	491	0	Rush Hour 2	2001
+black sheep	m	492	0	Black Sheep	1996
+dude where s my car	m	493	0	Dude, Where's My Car?	2000
+white chicks	m	494	0	White Chicks	2004
+scary movie 2	m	495	0	Scary Movie 2	2001
+joe dirt	m	496	0	Joe Dirt	2001
+grandma s boy	m	497	0	Grandma's Boy	2006
+school of rock	m	498	0	School of Rock	2003
+encino man	m	499	0	Encino Man	1992
+kicking and screaming	m	500	0	Kicking & Screaming	2005
+shallow hal	m	501	0	Shallow Hal	2001
+eurotrip	m	502	0	Eurotrip	2004
+van wilder	m	503	0	Van Wilder	2002
+daddy day camp	m	504	0	Daddy Day Camp	2007
+the princess bride	m	505	0	The Princess Bride	1987
+mean girls	m	506	0	Mean Girls	2004
+legally blonde 2 red white and blonde	m	507	0	Legally Blonde 2: Red, White & Blonde	2003
+bring it on	m	508	0	Bring It On	2000
+10 things i hate about you	m	509	0	10 Things I Hate About You	1999
+never been kissed	m	510	0	Never Been Kissed	1999
+american pie	m	511	0	American Pie	1999
+american pie 2	m	512	0	American Pie 2	2001
+john tucker must die	m	513	0	John Tucker Must Die	2006
+easy a	m	514	0	Easy A	2010
+sydney white	m	515	0	Sydney White	2007
+a cinderella story	m	516	0	A Cinderella Story	2004
+not another teen movie	m	517	0	Not Another Teen Movie	2001
+remember the titans	m	518	0	Remember the Titans	2000
+step up 2 the streets	m	519	0	Step Up 2: The Streets	2008
+stick it	m	520	0	Stick It	2006
+hairspray	m	521	0	Hairspray	2007
+drumline	m	522	0	Drumline	2002
+wild child	m	523	0	Wild Child	2008
+twilight	m	524	0	Twilight	2008
+the twilight saga eclipse	m	525	0	The Twilight Saga: Eclipse	2010
+josie and the pussycats	m	526	0	Josie and the Pussycats	2001
+ella enchanted	m	527	0	Ella Enchanted	2004
+fired up	m	528	0	Fired Up!	2009
+you got served	m	529	0	You Got Served	2004
+stomp the yard	m	530	0	Stomp the Yard	2007
+prom	m	531	0	Prom	2011
+material girls	m	532	0	Material Girls	2006
+cruel intentions	m	533	0	Cruel Intentions	1999
+the notebook	m	534	0	The Notebook	2004
+13 going on 30	m	535	0	13 Going on 30	2004
+letters to juliet	m	536	0	Letters to Juliet	2010
+maid in manhattan	m	537	0	Maid in Manhattan	2002
+sleepless in seattle	m	538	0	Sleepless in Seattle	1993
+the lake house	m	539	0	The Lake House	2006
+p s i love you	m	540	0	P.S. I Love You	2007
+romeo juliet	m	541	0	Romeo + Juliet	1996
+50 first dates	m	542	0	50 First Dates	2004
+nights in rodanthe	m	543	0	Nights in Rodanthe	2008
+moulin rouge	m	544	0	Moulin Rouge!	2001
+pride and prejudice	m	545	0	Pride & Prejudice	2005
+raising helen	m	546	0	Raising Helen	2004
+along came polly	m	547	0	Along Came Polly	2004
+chasing liberty	m	548	0	Chasing Liberty	2004
+friends with benefits	m	549	0	Friends with Benefits	2011
+jurassic park iii	m	550	0	Jurassic Park III	2001
+spider man 2	m	551	0	Spider-Man 2	2004
+spider man 3	m	552	0	Spider-Man 3	2007
+harry potter and the chamber of secrets	m	553	0	Harry Potter and the Chamber of Secrets	2002
+harry potter and the prisoner of azkaban	m	554	0	Harry Potter and the Prisoner of Azkaban	2004
+harry potter and the goblet of fire	m	555	0	Harry Potter and the Goblet of Fire	2005
+men in black	m	556	0	Men in Black	1997
+men in black ii	m	557	0	Men in Black II	2002
+armageddon	m	558	0	Armageddon	1998
+the matrix	m	559	0	The Matrix	1999
+the fast and the furious	m	560	0	The Fast and the Furious	2001
+2 fast 2 furious	m	561	0	2 Fast 2 Furious	2003
+iron man	m	562	0	Iron Man	2008
+the dark knight	m	563	0	The Dark Knight	2008
+batman begins	m	564	0	Batman Begins	2005
+national treasure	m	565	0	National Treasure	2004
+men in black 3	m	566	0	Men in Black 3	2012
+bad boys	m	567	0	Bad Boys	1995
+bad boys ii	m	568	0	Bad Boys II	2003
+fantastic four	m	569	0	Fantastic Four	2005
+mission impossible	m	570	0	Mission: Impossible	1996
+hulk	m	571	0	Hulk	2003
+i robot	m	572	0	I, Robot	2004
+eragon	m	573	0	Eragon	2006
+the golden compass	m	574	0	The Golden Compass	2007
+hancock	m	575	0	Hancock	2008
+avatar	m	576	0	Avatar	2009
+inception	m	577	0	Inception	2010
+daredevil	m	578	0	Daredevil	2003
+ghost rider	m	579	0	Ghost Rider	2007
+galaxy quest	m	580	0	Galaxy Quest	1999
+blazing saddles	m	581	0	Blazing Saddles	1974
+young frankenstein	m	582	0	Young Frankenstein	1974
+silent movie	m	583	0	Silent Movie	1976
+spaceballs	m	584	0	Spaceballs	1987
+dracula dead and loving it	m	585	0	Dracula: Dead and Loving It	1995
+monty python and the holy grail	m	586	0	Monty Python and the Holy Grail	1975
+airplane	m	587	0	Airplane!	1980
+top secret	m	588	0	Top Secret!	1984
+the naked gun from the files of police squad	m	589	0	The Naked Gun: From the Files of Police Squad!	1988
+hot shots part deux	m	590	0	Hot Shots! Part Deux	1993
+caddyshack ii	m	591	0	Caddyshack II	1988
+the blues brothers	m	592	0	The Blues Brothers	1980
+meatballs	m	593	0	Meatballs	1979
+scrooged	m	594	0	Scrooged	1988
+what about bob	m	595	0	What About Bob?	1991
+sixteen candles	m	596	0	Sixteen Candles	1984
+weird science	m	597	0	Weird Science	1985
+uncle buck	m	598	0	Uncle Buck	1989
+planes trains and automobiles	m	599	0	Planes, Trains and Automobiles	1987
+the great outdoors	m	600	0	The Great Outdoors	1988
+48 hrs	m	601	0	48 Hrs.	1982
+dr dolittle	m	602	0	Dr. Dolittle	1998
+bowfinger	m	603	0	Bowfinger	1999
+vegas vacation	m	604	0	Vegas Vacation	1997
+fletch lives	m	605	0	Fletch Lives	1989
+spies like us	m	606	0	Spies Like Us	1985
+three amigos	m	607	0	Three Amigos	1986
+the jerk	m	608	0	The Jerk	1979
+dirty rotten scoundrels	m	609	0	Dirty Rotten Scoundrels	1988
+roxanne	m	610	0	Roxanne	1987
+the man with two brains	m	611	0	The Man with Two Brains	1983
+police academy	m	612	0	Police Academy	1984
+police academy 2 their first assignment	m	613	0	Police Academy 2: Their First Assignment	1985
+revenge of the nerds	m	614	0	Revenge of the Nerds	1984
+easy money	m	615	0	Easy Money	1983
+the money pit	m	616	0	The Money Pit	1986
+the burbs	m	617	0	The 'Burbs	1989
+tootsie	m	618	0	Tootsie	1982
+see no evil hear no evil	m	619	0	See No Evil, Hear No Evil	1989
+bill and ted s bogus journey	m	620	0	Bill & Ted's Bogus Journey	1991
+better off dead	m	621	0	Better Off Dead	1985
+real genius	m	622	0	Real Genius	1985
+ruthless people	m	623	0	Ruthless People	1986
+who framed roger rabbit	m	624	0	Who Framed Roger Rabbit	1988
+a fish called wanda	m	625	0	A Fish Called Wanda	1988
+throw momma from the train	m	626	0	Throw Momma from the Train	1987
+down and out in beverly hills	m	627	0	Down and Out in Beverly Hills	1986
+johnny dangerously	m	628	0	Johnny Dangerously	1984
+clue	m	629	0	Clue	1985
+weekend at bernie s	m	630	0	Weekend at Bernie's	1989
+big trouble in little china	m	631	0	Big Trouble in Little China	1986
+uhf	m	632	0	UHF	1989
+so i married an axe murderer	m	633	0	So I Married an Axe Murderer	1993
+beverly hills ninja	m	634	0	Beverly Hills Ninja	1997
+office space	m	635	0	Office Space	1999
+idiocracy	m	636	0	Idiocracy	2006
+the other guys	m	637	0	The Other Guys	2010
+forgetting sarah marshall	m	638	0	Forgetting Sarah Marshall	2008
+meet the fockers	m	639	0	Meet the Fockers	2004
+shaun of the dead	m	640	0	Shaun of the Dead	2004
+kingpin	m	641	0	Kingpin	1996
+borat	m	642	0	Borat	2006
+the big lebowski	m	643	0	The Big Lebowski	1998
+mallrats	m	644	0	Mallrats	1995
+pcu	m	645	0	PCU	1994
+son in law	m	646	0	Son in Law	1993
+bio dome	m	647	0	Bio-Dome	1996
+airheads	m	648	0	Airheads	1994
+the birdcage	m	649	0	The Birdcage	1996
+sister act	m	650	0	Sister Act	1992
+money talks	m	651	0	Money Talks	1997
+my cousin vinny	m	652	0	My Cousin Vinny	1992
+city slickers	m	653	0	City Slickers	1991
+spy hard	m	654	0	Spy Hard	1996
+bulworth	m	655	0	Bulworth	1998
+the distinguished gentleman	m	656	0	The Distinguished Gentleman	1992
+the pest	m	657	0	The Pest	1997
+ernest goes to camp	m	658	0	Ernest Goes to Camp	1987
+hot dog the movie	m	659	0	Hot Dog... The Movie	1984
+beerfest	m	660	0	Beerfest	2006
+walk hard the dewey cox story	m	661	0	Walk Hard: The Dewey Cox Story	2007
+hot tub time machine	m	662	0	Hot Tub Time Machine	2010
+21 jump street	m	663	0	21 Jump Street	2012
+ted	m	664	0	Ted	2012
+this is the end	m	665	0	This Is the End	2013
+zombieland	m	666	0	Zombieland	2009
+balls of fury	m	667	0	Balls of Fury	2007
+get smart	m	668	0	Get Smart	2008
+undercover brother	m	669	0	Undercover Brother	2002
+saving silverman	m	670	0	Saving Silverman	2001
+american wedding	m	671	0	American Wedding	2003
+smokey and the bandit	m	672	0	Smokey and the Bandit	1977
+a shot in the dark	m	673	0	A Shot in the Dark	1964
+the return of the pink panther	m	674	0	The Return of the Pink Panther	1975
+dr strangelove	m	675	0	Dr. Strangelove	1964
+some like it hot	m	676	0	Some Like It Hot	1959
+the party	m	677	0	The Party	1968
+the odd couple	m	678	0	The Odd Couple	1968
+annie hall	m	679	0	Annie Hall	1977
+sleeper	m	680	0	Sleeper	1973
+take the money and run	m	681	0	Take the Money and Run	1969
+kentucky fried movie	m	682	0	Kentucky Fried Movie	1977
+the groove tube	m	683	0	The Groove Tube	1974
+the bad news bears	m	684	0	The Bad News Bears	1976
+car wash	m	685	0	Car Wash	1976
+every which way but loose	m	686	0	Every Which Way but Loose	1978
+porky s	m	687	0	Porky's	1981
+romancing the stone	m	688	0	Romancing the Stone	1984
+the toy	m	689	0	The Toy	1982
+overboard	m	690	0	Overboard	1987
+raising arizona	m	691	0	Raising Arizona	1987
+hollywood shuffle	m	692	0	Hollywood Shuffle	1987
+armed and dangerous	m	693	0	Armed and Dangerous	1986
+dragnet	m	694	0	Dragnet	1987
+ernest saves christmas	m	695	0	Ernest Saves Christmas	1988
+mannequin	m	696	0	Mannequin	1987
+can t buy me love	m	697	0	Can't Buy Me Love	1987
+ghost dad	m	698	0	Ghost Dad	1990
+crocodile dundee	m	699	0	Crocodile Dundee	1986
+bull durham	m	700	0	Bull Durham	1988
+honey i shrunk the kids	m	701	0	Honey, I Shrunk the Kids	1989
+problem child	m	702	0	Problem Child	1990
+hudson hawk	m	703	0	Hudson Hawk	1991
+cool runnings	m	704	0	Cool Runnings	1993
+in the army now	m	705	0	In the Army Now	1994
+grosse pointe blank	m	706	0	Grosse Pointe Blank	1997
+baseketball	m	707	0	BASEketball	1998
+rushmore	m	708	0	Rushmore	1998
+blue streak	m	709	0	Blue Streak	1999
+shanghai noon	m	710	0	Shanghai Noon	2000
+the royal tenenbaums	m	711	0	The Royal Tenenbaums	2001
+ali g indahouse	m	712	0	Ali G Indahouse	2002
+little miss sunshine	m	713	0	Little Miss Sunshine	2006
+couples retreat	m	714	0	Couples Retreat	2009
+date night	m	715	0	Date Night	2010
+22 jump street	m	716	0	22 Jump Street	2014
+grown ups 2	m	717	0	Grown Ups 2	2013
+tammy	m	718	0	Tammy	2014
+ride along	m	719	0	Ride Along	2014
+wanderlust	m	720	0	Wanderlust	2012
+hall pass	m	721	0	Hall Pass	2011
+zoolander 2	m	722	0	Zoolander 2	2016
+sausage party	m	723	0	Sausage Party	2016
+bad moms	m	724	0	Bad Moms	2016
+eddie murphy delirious	m	725	0	Eddie Murphy: Delirious	1983
+richard pryor live in concert	m	726	0	Richard Pryor: Live in Concert	1979
+richard pryor live on the sunset strip	m	727	0	Richard Pryor: Live on the Sunset Strip	1982
+george carlin jammin in new york	m	728	0	George Carlin: Jammin' in New York	1992
+george carlin you are all diseased	m	729	0	George Carlin: You Are All Diseased	1999
+bill hicks relentless	m	730	0	Bill Hicks: Relentless	1992
+the original kings of comedy	m	731	0	The Original Kings of Comedy	2000
+big momma s house	m	732	0	Big Momma's House	2000
+hot fuzz	m	733	0	Hot Fuzz	2007
+ghostbusters ii	m	734	0	Ghostbusters II	1989
+national lampoon s european vacation	m	735	0	National Lampoon's European Vacation	1985
+don t be a menace to south central while drinking your juice in the hood	m	736	0	Don't Be a Menace to South Central While Drinking Your Juice in the Hood	1996
+the naked gun 212 the smell of fear	m	737	0	The Naked Gun 2½: The Smell of Fear	1991
+big	m	738	0	Big	1988
+monty python s life of brian	m	739	0	Monty Python's Life of Brian	1979
+twins	m	740	0	Twins	1988
+anchorman the legend of ron burgundy	m	741	0	Anchorman: The Legend of Ron Burgundy	2004
+casablanca	m	742	0	Casablanca	1942
+citizen kane	m	743	0	Citizen Kane	1941
+it s a wonderful life	m	744	0	It's a Wonderful Life	1946
+vertigo	m	745	0	Vertigo	1958
+north by northwest	m	746	0	North by Northwest	1959
+the birds	m	747	0	The Birds	1963
+dial m for murder	m	748	0	Dial M for Murder	1954
+rebecca	m	749	0	Rebecca	1940
+notorious	m	750	0	Notorious	1946
+strangers on a train	m	751	0	Strangers on a Train	1951
+shadow of a doubt	m	752	0	Shadow of a Doubt	1943
+the 39 steps	m	753	0	The 39 Steps	1935
+the sound of music	m	754	0	The Sound of Music	1965
+mary poppins	m	755	0	Mary Poppins	1964
+west side story	m	756	0	West Side Story	1961
+my fair lady	m	757	0	My Fair Lady	1964
+top hat	m	758	0	Top Hat	1935
+meet me in st louis	m	759	0	Meet Me in St. Louis	1944
+fiddler on the roof	m	760	0	Fiddler on the Roof	1971
+cabaret	m	761	0	Cabaret	1972
+the king and i	m	762	0	The King and I	1956
+dirty dancing	m	763	0	Dirty Dancing	1987
+funny girl	m	764	0	Funny Girl	1968
+gigi	m	765	0	Gigi	1958
+roman holiday	m	766	0	Roman Holiday	1953
+sabrina	m	767	0	Sabrina	1954
+the philadelphia story	m	768	0	The Philadelphia Story	1940
+when harry met sally	m	769	0	When Harry Met Sally...	1989
+the apartment	m	770	0	The Apartment	1960
+the graduate	m	771	0	The Graduate	1967
+duck soup	m	772	0	Duck Soup	1933
+it happened one night	m	773	0	It Happened One Night	1934
+bringing up baby	m	774	0	Bringing Up Baby	1938
+his girl friday	m	775	0	His Girl Friday	1940
+the general	m	776	0	The General	1926
+city lights	m	777	0	City Lights	1931
+modern times	m	778	0	Modern Times	1936
+the gold rush	m	779	0	The Gold Rush	1925
+the great dictator	m	780	0	The Great Dictator	1940
+the breakfast club	m	781	0	The Breakfast Club	1985
+this is spinal tap	m	782	0	This Is Spinal Tap	1984
+arsenic and old lace	m	783	0	Arsenic and Old Lace	1944
+harvey	m	784	0	Harvey	1950
+mr smith goes to washington	m	785	0	Mr. Smith Goes to Washington	1939
+snow white and the seven dwarfs	m	786	1	Snow White and the Seven Dwarfs	1937
+pinocchio	m	787	1	Pinocchio	1940
+fantasia	m	788	1	Fantasia	1940
+bambi	m	789	1	Bambi	1942
+dumbo	m	790	1	Dumbo	1941
+peter pan	m	791	1	Peter Pan	1953
+lady and the tramp	m	792	1	Lady and the Tramp	1955
+sleeping beauty	m	793	1	Sleeping Beauty	1959
+the jungle book	m	794	1	The Jungle Book	1967
+the little mermaid	m	795	1	The Little Mermaid	1989
+rain man	m	796	0	Rain Man	1988
+on the waterfront	m	797	0	On the Waterfront	1954
+sunset boulevard	m	798	0	Sunset Boulevard	1950
+all about eve	m	799	0	All About Eve	1950
+12 angry men	m	800	0	12 Angry Men	1957
+to kill a mockingbird	m	801	0	To Kill a Mockingbird	1962
+the grapes of wrath	m	802	0	The Grapes of Wrath	1940
+the best years of our lives	m	803	0	The Best Years of Our Lives	1946
+a streetcar named desire	m	804	0	A Streetcar Named Desire	1951
+rebel without a cause	m	805	0	Rebel Without a Cause	1955
+east of eden	m	806	0	East of Eden	1955
+from here to eternity	m	807	0	From Here to Eternity	1953
+shane	m	808	0	Shane	1953
+stagecoach	m	809	0	Stagecoach	1939
+the treasure of the sierra madre	m	810	0	The Treasure of the Sierra Madre	1948
+the african queen	m	811	0	The African Queen	1951
+the good the bad and the ugly	m	812	0	The Good, the Bad and the Ugly	1966
+a fistful of dollars	m	813	0	A Fistful of Dollars	1964
+once upon a time in the west	m	814	0	Once Upon a Time in the West	1968
+butch cassidy and the sundance kid	m	815	0	Butch Cassidy and the Sundance Kid	1969
+the wild bunch	m	816	0	The Wild Bunch	1969
+midnight cowboy	m	817	0	Midnight Cowboy	1969
+easy rider	m	818	0	Easy Rider	1969
+cool hand luke	m	819	0	Cool Hand Luke	1967
+rocky	m	820	0	Rocky	1976
+rocky ii	m	821	0	Rocky II	1979
+rocky iii	m	822	0	Rocky III	1982
+rocky iv	m	823	0	Rocky IV	1985
+network	m	824	0	Network	1976
+ordinary people	m	825	0	Ordinary People	1980
+raging bull	m	826	0	Raging Bull	1980
+amadeus	m	827	0	Amadeus	1984
+platoon	m	828	0	Platoon	1986
+stand by me	m	829	0	Stand by Me	1986
+driving miss daisy	m	830	0	Driving Miss Daisy	1989
+field of dreams	m	831	0	Field of Dreams	1989
+the shawshank redemption	m	832	0	The Shawshank Redemption	1994
+american beauty	m	833	0	American Beauty	1999
+a beautiful mind	m	834	0	A Beautiful Mind	2001
+the sixth sense	m	835	0	The Sixth Sense	1999
+jerry maguire	m	836	0	Jerry Maguire	1996
+a few good men	m	837	0	A Few Good Men	1992
+hoosiers	m	838	0	Hoosiers	1986
+the natural	m	839	0	The Natural	1984
+chariots of fire	m	840	0	Chariots of Fire	1981
+the color purple	m	841	0	The Color Purple	1985
+taxi driver	m	842	0	Taxi Driver	1976
+unforgiven	m	843	0	Unforgiven	1992
+dances with wolves	m	844	0	Dances with Wolves	1990
+cast away	m	845	0	Cast Away	2000
+slumdog millionaire	m	846	0	Slumdog Millionaire	2008
+mr deeds goes to town	m	847	0	Mr. Deeds Goes to Town	1936
+wuthering heights	m	848	0	Wuthering Heights	1939
+mutiny on the bounty	m	849	0	Mutiny on the Bounty	1935
+the godfather	m	850	0	The Godfather	1972
+the godfather part ii	m	851	0	The Godfather Part II	1974
+the godfather part iii	m	852	0	The Godfather Part III	1990
+goodfellas	m	853	0	GoodFellas	1990
+scarface	m	854	0	Scarface	1983
+chinatown	m	855	0	Chinatown	1974
+dog day afternoon	m	856	0	Dog Day Afternoon	1975
+the sting	m	857	0	The Sting	1973
+the maltese falcon	m	858	0	The Maltese Falcon	1941
+double indemnity	m	859	0	Double Indemnity	1944
+the big sleep	m	860	0	The Big Sleep	1946
+the third man	m	861	0	The Third Man	1949
+the public enemy	m	862	0	The Public Enemy	1931
+touch of evil	m	863	0	Touch of Evil	1958
+serpico	m	864	0	Serpico	1973
+heat	m	865	0	Heat	1995
+casino	m	866	0	Casino	1995
+the usual suspects	m	867	0	The Usual Suspects	1995
+reservoir dogs	m	868	0	Reservoir Dogs	1992
+l a confidential	m	869	0	L.A. Confidential	1997
+fargo	m	870	0	Fargo	1996
+the departed	m	871	0	The Departed	2006
+no country for old men	m	872	0	No Country for Old Men	2007
+se7en	m	873	0	Se7en	1995
+the silence of the lambs	m	874	0	The Silence of the Lambs	1991
+once upon a time in america	m	875	0	Once Upon a Time in America	1984
+bullitt	m	876	0	Bullitt	1968
+in the heat of the night	m	877	0	In the Heat of the Night	1967
+catch me if you can	m	878	0	Catch Me If You Can	2002
+jaws	m	879	0	Jaws	1975
+the exorcist	m	880	0	The Exorcist	1973
+night of the living dead	m	881	0	Night of the Living Dead	1968
+frankenstein	m	882	0	Frankenstein	1931
+dracula	m	883	0	Dracula	1931
+king kong	m	884	0	King Kong	1933
+the bride of frankenstein	m	885	0	The Bride of Frankenstein	1935
+the invisible man	m	886	0	The Invisible Man	1933
+the wolf man	m	887	0	The Wolf Man	1941
+nosferatu	m	888	0	Nosferatu	1922
+carrie	m	889	0	Carrie	1976
+poltergeist	m	890	0	Poltergeist	1982
+the omen	m	891	0	The Omen	1976
+the manchurian candidate	m	892	0	The Manchurian Candidate	1962
+three days of the condor	m	893	0	Three Days of the Condor	1975
+gremlins	m	894	0	Gremlins	1984
+star wars	m	895	0	Star Wars	1977
+the empire strikes back	m	896	0	The Empire Strikes Back	1980
+return of the jedi	m	897	0	Return of the Jedi	1983
+raiders of the lost ark	m	898	0	Raiders of the Lost Ark	1981
+indiana jones and the last crusade	m	899	0	Indiana Jones and the Last Crusade	1989
+die hard	m	900	0	Die Hard	1988
+top gun	m	901	0	Top Gun	1986
+the terminator	m	902	0	The Terminator	1984
+terminator 2 judgment day	m	903	0	Terminator 2: Judgment Day	1991
+predator	m	904	0	Predator	1987
+robocop	m	905	0	RoboCop	1987
+first blood	m	906	0	First Blood	1982
+gladiator	m	907	0	Gladiator	2000
+superman	m	908	0	Superman	1978
+superman ii	m	909	0	Superman II	1980
+goldfinger	m	910	0	Goldfinger	1964
+dr no	m	911	0	Dr. No	1962
+from russia with love	m	912	0	From Russia with Love	1963
+thunderball	m	913	0	Thunderball	1965
+the spy who loved me	m	914	0	The Spy Who Loved Me	1977
+the magnificent seven	m	915	0	The Magnificent Seven	1960
+the great escape	m	916	0	The Great Escape	1963
+the dirty dozen	m	917	0	The Dirty Dozen	1967
+the guns of navarone	m	918	0	The Guns of Navarone	1961
+mad max	m	919	0	Mad Max	1979
+enter the dragon	m	920	0	Enter the Dragon	1973
+point break	m	921	0	Point Break	1991
+the bourne identity	m	922	0	The Bourne Identity	2002
+back to the future	m	923	0	Back to the Future	1985
+back to the future part ii	m	924	0	Back to the Future Part II	1989
+back to the future part iii	m	925	0	Back to the Future Part III	1990
+2001 a space odyssey	m	926	0	2001: A Space Odyssey	1968
+close encounters of the third kind	m	927	0	Close Encounters of the Third Kind	1977
+alien	m	928	0	Alien	1979
+aliens	m	929	0	Aliens	1986
+blade runner	m	930	0	Blade Runner	1982
+a clockwork orange	m	931	0	A Clockwork Orange	1971
+planet of the apes	m	932	0	Planet of the Apes	1968
+the day the earth stood still	m	933	0	The Day the Earth Stood Still	1951
+forbidden planet	m	934	0	Forbidden Planet	1956
+invasion of the body snatchers	m	935	0	Invasion of the Body Snatchers	1956
+the war of the worlds	m	936	0	The War of the Worlds	1953
+the thing	m	937	0	The Thing	1982
+the fly	m	938	0	The Fly	1986
+edward scissorhands	m	939	0	Edward Scissorhands	1990
+willow	m	940	0	Willow	1988
+the neverending story	m	941	0	The NeverEnding Story	1984
+labyrinth	m	942	0	Labyrinth	1986
+the dark crystal	m	943	0	The Dark Crystal	1982
+total recall	m	944	0	Total Recall	1990
+jason and the argonauts	m	945	0	Jason and the Argonauts	1963
+the 7th voyage of sinbad	m	946	0	The 7th Voyage of Sinbad	1958
+lawrence of arabia	m	947	0	Lawrence of Arabia	1962
+the ten commandments	m	948	0	The Ten Commandments	1956
+the bridge on the river kwai	m	949	0	The Bridge on the River Kwai	1957
+doctor zhivago	m	950	0	Doctor Zhivago	1965
+patton	m	951	0	Patton	1970
+apocalypse now	m	952	0	Apocalypse Now	1979
+the deer hunter	m	953	0	The Deer Hunter	1978
+full metal jacket	m	954	0	Full Metal Jacket	1987
+cleopatra	m	955	0	Cleopatra	1963
+el cid	m	956	0	El Cid	1961
+the longest day	m	957	0	The Longest Day	1962
+mutiny on the bounty	m	958	0	Mutiny on the Bounty	1962
+the alamo	m	959	0	The Alamo	1960
+paths of glory	m	960	0	Paths of Glory	1957
+all quiet on the western front	m	961	0	All Quiet on the Western Front	1930
+sergeant york	m	962	0	Sergeant York	1941
+die hard	m	963	0	Die Hard	1988
+die hard with a vengeance	m	964	0	Die Hard with a Vengeance	1995
+the terminator	m	965	0	The Terminator	1984
+terminator 2 judgment day	m	966	0	Terminator 2: Judgment Day	1991
+terminator 3 rise of the machines	m	967	0	Terminator 3: Rise of the Machines	2003
+first blood	m	968	0	First Blood	1982
+rambo first blood part ii	m	969	0	Rambo: First Blood Part II	1985
+rambo iii	m	970	0	Rambo III	1988
+rocky	m	971	0	Rocky	1976
+rocky iv	m	972	0	Rocky IV	1985
+rocky v	m	973	0	Rocky V	1990
+rocky balboa	m	974	0	Rocky Balboa	2006
+predator	m	975	0	Predator	1987
+predator 2	m	976	0	Predator 2	1990
+commando	m	977	0	Commando	1985
+total recall	m	978	0	Total Recall	1990
+speed 2 cruise control	m	979	0	Speed 2: Cruise Control	1997
+the rock	m	980	0	The Rock	1996
+con air	m	981	0	Con Air	1997
+bad boys for life	m	982	0	Bad Boys for Life	2020
+rush hour 3	m	983	0	Rush Hour 3	2007
+the matrix reloaded	m	984	0	The Matrix Reloaded	2003
+the matrix revolutions	m	985	0	The Matrix Revolutions	2003
+the bourne supremacy	m	986	0	The Bourne Supremacy	2004
+the bourne ultimatum	m	987	0	The Bourne Ultimatum	2007
+the bourne legacy	m	988	0	The Bourne Legacy	2012
+jason bourne	m	989	0	Jason Bourne	2016
+the fast and the furious tokyo drift	m	990	0	The Fast and the Furious: Tokyo Drift	2006
+fast and furious	m	991	0	Fast & Furious	2009
+fast five	m	992	0	Fast Five	2011
+fast and furious 6	m	993	0	Fast & Furious 6	2013
+furious 7	m	994	0	Furious 7	2015
+the fate of the furious	m	995	0	The Fate of the Furious	2017
+hobbs and shaw	m	996	0	Hobbs & Shaw	2019
+john wick	m	997	0	John Wick	2014
+john wick chapter 2	m	998	0	John Wick: Chapter 2	2017
+taken	m	999	0	Taken	2008
+iron man 2	m	1000	0	Iron Man 2	2010
+iron man 3	m	1001	0	Iron Man 3	2013
+the incredible hulk	m	1002	0	The Incredible Hulk	2008
+thor	m	1003	0	Thor	2011
+thor the dark world	m	1004	0	Thor: The Dark World	2013
+captain america the first avenger	m	1005	0	Captain America: The First Avenger	2011
+captain america civil war	m	1006	0	Captain America: Civil War	2016
+avengers age of ultron	m	1007	0	Avengers: Age of Ultron	2015
+avengers infinity war	m	1008	0	Avengers: Infinity War	2018
+avengers endgame	m	1009	0	Avengers: Endgame	2019
+ant man	m	1010	0	Ant-Man	2015
+doctor strange	m	1011	0	Doctor Strange	2016
+black panther	m	1012	0	Black Panther	2018
+the amazing spider man	m	1013	0	The Amazing Spider-Man	2012
+the amazing spider man 2	m	1014	0	The Amazing Spider-Man 2	2014
+spider man homecoming	m	1015	0	Spider-Man: Homecoming	2017
+x men	m	1016	0	X-Men	2000
+x2	m	1017	0	X2	2003
+x men the last stand	m	1018	0	X-Men: The Last Stand	2006
+x men origins wolverine	m	1019	0	X-Men Origins: Wolverine	2009
+x men first class	m	1020	0	X-Men: First Class	2011
+the wolverine	m	1021	0	The Wolverine	2013
+x men days of future past	m	1022	0	X-Men: Days of Future Past	2014
+deadpool	m	1023	0	Deadpool	2016
+deadpool 2	m	1024	0	Deadpool 2	2018
+logan	m	1025	0	Logan	2017
+x men apocalypse	m	1026	0	X-Men: Apocalypse	2016
+blade	m	1027	0	Blade	1998
+the punisher	m	1028	0	The Punisher	2004
+superman	m	1029	0	Superman	1978
+superman iii	m	1030	0	Superman III	1983
+superman iv the quest for peace	m	1031	0	Superman IV: The Quest for Peace	1987
+superman returns	m	1032	0	Superman Returns	2006
+batman	m	1033	0	Batman	1989
+batman forever	m	1034	0	Batman Forever	1995
+the dark knight rises	m	1035	0	The Dark Knight Rises	2012
+man of steel	m	1036	0	Man of Steel	2013
+aquaman	m	1037	0	Aquaman	2018
+suicide squad	m	1038	0	Suicide Squad	2016
+the crow	m	1039	0	The Crow	1994
+hellboy ii the golden army	m	1040	0	Hellboy II: The Golden Army	2008
+dr no	m	1041	0	Dr. No	1962
+from russia with love	m	1042	0	From Russia with Love	1963
+goldfinger	m	1043	0	Goldfinger	1964
+you only live twice	m	1044	0	You Only Live Twice	1967
+on her majesty s secret service	m	1045	0	On Her Majesty's Secret Service	1969
+diamonds are forever	m	1046	0	Diamonds Are Forever	1971
+live and let die	m	1047	0	Live and Let Die	1973
+the man with the golden gun	m	1048	0	The Man with the Golden Gun	1974
+moonraker	m	1049	0	Moonraker	1979
+for your eyes only	m	1050	0	For Your Eyes Only	1981
+octopussy	m	1051	0	Octopussy	1983
+a view to a kill	m	1052	0	A View to a Kill	1985
+the living daylights	m	1053	0	The Living Daylights	1987
+licence to kill	m	1054	0	Licence to Kill	1989
+goldeneye	m	1055	0	GoldenEye	1995
+tomorrow never dies	m	1056	0	Tomorrow Never Dies	1997
+the world is not enough	m	1057	0	The World Is Not Enough	1999
+die another day	m	1058	0	Die Another Day	2002
+casino royale	m	1059	0	Casino Royale	2006
+skyfall	m	1060	0	Skyfall	2012
+spectre	m	1061	0	Spectre	2015
+fist of fury	m	1062	0	Fist of Fury	1972
+way of the dragon	m	1063	0	Way of the Dragon	1972
+police story 2	m	1064	0	Police Story 2	1988
+drunken master	m	1065	0	Drunken Master	1978
+rumble in the bronx	m	1066	0	Rumble in the Bronx	1995
+armour of god	m	1067	0	Armour of God	1986
+wheels on meals	m	1068	0	Wheels on Meals	1984
+first strike	m	1069	0	First Strike	1996
+mr nice guy	m	1070	0	Mr. Nice Guy	1997
+who am i	m	1071	0	Who Am I?	1998
+shanghai knights	m	1072	0	Shanghai Knights	2003
+the medallion	m	1073	0	The Medallion	2003
+bloodsport	m	1074	0	Bloodsport	1988
+kickboxer	m	1075	0	Kickboxer	1989
+lionheart	m	1076	0	Lionheart	1990
+double impact	m	1077	0	Double Impact	1991
+universal soldier	m	1078	0	Universal Soldier	1992
+timecop	m	1079	0	Timecop	1994
+street fighter	m	1080	0	Street Fighter	1994
+knock off	m	1081	0	Knock Off	1998
+cyborg	m	1082	0	Cyborg	1989
+death warrant	m	1083	0	Death Warrant	1990
+above the law	m	1084	0	Above the Law	1988
+marked for death	m	1085	0	Marked for Death	1990
+out for justice	m	1086	0	Out for Justice	1991
+under siege	m	1087	0	Under Siege	1992
+on deadly ground	m	1088	0	On Deadly Ground	1994
+fire down below	m	1089	0	Fire Down Below	1997
+the glimmer man	m	1090	0	The Glimmer Man	1996
+the patriot	m	1091	0	The Patriot	1998
+best of the best	m	1092	0	Best of the Best	1989
+mortal kombat	m	1093	0	Mortal Kombat	1995
+the karate kid	m	1094	0	The Karate Kid	1984
+the karate kid part ii	m	1095	0	The Karate Kid Part II	1986
+the karate kid part iii	m	1096	0	The Karate Kid Part III	1989
+ip man	m	1097	0	Ip Man	2008
+ip man 2	m	1098	0	Ip Man 2	2010
+ong bak	m	1099	0	Ong-Bak	2003
+the raid	m	1100	0	The Raid	2011
+kill bill vol 1	m	1101	0	Kill Bill: Vol. 1	2003
+kill bill vol 2	m	1102	0	Kill Bill: Vol. 2	2004
+kiss of the dragon	m	1103	0	Kiss of the Dragon	2001
+the last dragon	m	1104	0	The Last Dragon	1985
+missing in action	m	1105	0	Missing in Action	1984
+missing in action 2 the beginning	m	1106	0	Missing in Action 2: The Beginning	1985
+code of silence	m	1107	0	Code of Silence	1985
+delta force	m	1108	0	Delta Force	1986
+transporter 3	m	1109	0	Transporter 3	2008
+crank	m	1110	0	Crank	2006
+crank high voltage	m	1111	0	Crank: High Voltage	2009
+the mechanic	m	1112	0	The Mechanic	2011
+safe	m	1113	0	Safe	2012
+the italian job	m	1114	0	The Italian Job	2003
+snatch	m	1115	0	Snatch	2000
+war	m	1116	0	War	2007
+death race	m	1117	0	Death Race	2008
+cliffhanger	m	1118	0	Cliffhanger	1993
+demolition man	m	1119	0	Demolition Man	1993
+judge dredd	m	1120	0	Judge Dredd	1995
+the specialist	m	1121	0	The Specialist	1994
+assassins	m	1122	0	Assassins	1995
+lock up	m	1123	0	Lock Up	1989
+over the top	m	1124	0	Over the Top	1987
+nighthawks	m	1125	0	Nighthawks	1981
+escape plan	m	1126	0	Escape Plan	2013
+raw deal	m	1127	0	Raw Deal	1986
+red heat	m	1128	0	Red Heat	1988
+the running man	m	1129	0	The Running Man	1987
+true lies	m	1130	0	True Lies	1994
+collateral damage	m	1131	0	Collateral Damage	2002
+red sonja	m	1132	0	Red Sonja	1985
+magnum force	m	1133	0	Magnum Force	1973
+the enforcer	m	1134	0	The Enforcer	1976
+sudden impact	m	1135	0	Sudden Impact	1983
+bullitt	m	1136	0	Bullitt	1968
+death wish	m	1137	0	Death Wish	1974
+death wish 3	m	1138	0	Death Wish 3	1985
+heat	m	1139	0	Heat	1995
+the long kiss goodnight	m	1140	0	The Long Kiss Goodnight	1996
+broken arrow	m	1141	0	Broken Arrow	1996
+desperado	m	1142	0	Desperado	1995
+once upon a time in mexico	m	1143	0	Once Upon a Time in Mexico	2003
+man on fire	m	1144	0	Man on Fire	2004
+gone in 60 seconds	m	1145	0	Gone in 60 Seconds	2000
+training day	m	1146	0	Training Day	2001
+the equalizer	m	1147	0	The Equalizer	2014
+wanted	m	1148	0	Wanted	2008
+shoot em up	m	1149	0	Shoot 'Em Up	2007
+passenger 57	m	1150	0	Passenger 57	1992
+showdown in little tokyo	m	1151	0	Showdown in Little Tokyo	1991
+running scared	m	1152	0	Running Scared	1986
+walking tall	m	1153	0	Walking Tall	2004
+faster	m	1154	0	Faster	2010
+drive	m	1155	0	Drive	2011
+olympus has fallen	m	1156	0	Olympus Has Fallen	2013
+white house down	m	1157	0	White House Down	2013
+escape from new york	m	1158	0	Escape from New York	1981
+they live	m	1159	0	They Live	1988
+air force one	m	1160	0	Air Force One	1997
+xxx	m	1161	0	xXx	2002
+xxx state of the union	m	1162	0	xXx: State of the Union	2005
+salt	m	1163	0	Salt	2010
+kingsman the secret service	m	1164	0	Kingsman: The Secret Service	2014
+mr and mrs smith	m	1165	0	Mr. & Mrs. Smith	2005
+knight and day	m	1166	0	Knight and Day	2010
+red 2	m	1167	0	RED 2	2013
+charlie s angels full throttle	m	1168	0	Charlie's Angels: Full Throttle	2003
+the a team	m	1169	0	The A-Team	2010
+top gun	m	1170	0	Top Gun	1986
+navy seals	m	1171	0	Navy Seals	1990
+black hawk down	m	1172	0	Black Hawk Down	2001
+behind enemy lines	m	1173	0	Behind Enemy Lines	2001
+tears of the sun	m	1174	0	Tears of the Sun	2003
+lone survivor	m	1175	0	Lone Survivor	2013
+where eagles dare	m	1176	0	Where Eagles Dare	1968
+the great escape	m	1177	0	The Great Escape	1963
+the wild geese	m	1178	0	The Wild Geese	1978
+heartbreak ridge	m	1179	0	Heartbreak Ridge	1986
+iron eagle	m	1180	0	Iron Eagle	1986
+firefox	m	1181	0	Firefox	1982
+inglourious basterds	m	1182	0	Inglourious Basterds	2009
+pearl harbor	m	1183	0	Pearl Harbor	2001
+troy	m	1184	0	Troy	2004
+kingdom of heaven	m	1185	0	Kingdom of Heaven	2005
+the mask of zorro	m	1186	0	The Mask of Zorro	1998
+the legend of zorro	m	1187	0	The Legend of Zorro	2005
+the mummy	m	1188	0	The Mummy	1999
+the mummy tomb of the dragon emperor	m	1189	0	The Mummy: Tomb of the Dragon Emperor	2008
+jurassic world	m	1190	0	Jurassic World	2015
+deep impact	m	1191	0	Deep Impact	1998
+the day after tomorrow	m	1192	0	The Day After Tomorrow	2004
+anaconda	m	1193	0	Anaconda	1997
+highlander	m	1194	0	Highlander	1986
+masters of the universe	m	1195	0	Masters of the Universe	1987
+hudson hawk	m	1196	0	Hudson Hawk	1991
+the three musketeers	m	1197	0	The Three Musketeers	1993
+cutthroat island	m	1198	0	Cutthroat Island	1995
+waterworld	m	1199	0	Waterworld	1995
+mad max	m	1200	0	Mad Max	1979
+mad max 2 the road warrior	m	1201	0	Mad Max 2: The Road Warrior	1981
+mad max fury road	m	1202	0	Mad Max: Fury Road	2015
+robocop 2	m	1203	0	RoboCop 2	1990
+robocop 3	m	1204	0	RoboCop 3	1993
+starship troopers	m	1205	0	Starship Troopers	1997
+stargate	m	1206	0	Stargate	1994
+universal soldier the return	m	1207	0	Universal Soldier: The Return	1999
+equilibrium	m	1208	0	Equilibrium	2002
+minority report	m	1209	0	Minority Report	2002
+district 9	m	1210	0	District 9	2009
+looper	m	1211	0	Looper	2012
+pacific rim	m	1212	0	Pacific Rim	2013
+dredd	m	1213	0	Dredd	2012
+elysium	m	1214	0	Elysium	2013
+oblivion	m	1215	0	Oblivion	2013
+underworld	m	1216	0	Underworld	2003
+underworld evolution	m	1217	0	Underworld: Evolution	2006
+aeon flux	m	1218	0	Aeon Flux	2005
+need for speed	m	1219	0	Need for Speed	2014
+citizen x	m	1220	0	Citizen X	1995
+murrow	m	1221	0	Murrow	1986
+always outnumbered	m	1222	0	Always Outnumbered	1998
+and the band played on	m	1223	0	And the Band Played On	1993
+elephant	m	1224	0	Elephant	2003
+flashpoint	m	1225	0	Flashpoint	1984
+gia	m	1226	0	Gia	1998
+if these walls could talk 2	m	1227	0	If These Walls Could Talk 2	2000
+long gone	m	1228	0	Long Gone	1987
+miss evers boys	m	1229	0	Miss Evers' Boys	1997
+the rat pack	m	1230	0	The Rat Pack	1998
+temple grandin	m	1231	0	Temple Grandin	2010
+the josephine baker story	m	1232	0	The Josephine Baker Story	1991
+the life and death of peter sellers	m	1233	0	The Life and Death of Peter Sellers	2004
+wedlock	m	1234	0	Wedlock	1991
+wit	m	1235	0	Wit	2001
+the great american cowboy 1973 part 1	m	1236	0	The Great American Cowboy (1973) - Part 1	1973
+the great american cowboy 1973 part 2	m	1237	0	The Great American Cowboy (1973) - Part 2	1973
+the great american cowboy 1973 part 3	m	1238	0	The Great American Cowboy (1973) - Part 3	1973
+the great american cowboy 1973 part 4	m	1239	0	The Great American Cowboy (1973) - Part 4	1973
+grand prix	m	1240	0	Grand Prix	1966
+knute rockne all american	m	1241	0	Knute Rockne, All American	1940
+the endless summer ii	m	1242	0	The Endless Summer II	1994
+the pride of the yankees	m	1243	0	The Pride of the Yankees	1942
+hoop dreams	m	1244	0	Hoop Dreams	1994
+the set up	m	1245	0	The Set-Up	1949
+hard times	m	1246	0	Hard Times	1975
+a daughter s vengeance	m	1247	0	A Daughter's Vengeance	1969
+body and soul	m	1248	0	Body and Soul	1947
+the prize fighter	m	1249	0	The Prize Fighter	1979
+blood of a hero	m	1250	0	Blood Of A Hero	1969
+fat city	m	1251	0	Fat City	1972
+requiem for a heavyweight	m	1252	0	Requiem for a Heavyweight	1956
+the big brawl	m	1253	0	The Big Brawl	1980
+sword of the master	m	1254	0	Sword Of The Master	1969
+champion	m	1255	0	Champion	1949
+muhammad ali the greatest	m	1256	0	Muhammad Ali, The Greatest	1974
+the lady musketeer	m	1257	0	The Lady Musketeer	1969
+billy and mandy s wrath of the spider queen	m	1258	1	Billy & Mandy's Wrath of the Spider Queen	2007
+dexter s laboratory ego trip	m	1259	1	Dexter's Laboratory: Ego Trip	1999
+demons from her past	m	1260	0	Demons From Her Past	2007
+buried secrets	m	1261	0	Buried Secrets	0
+cries unheard	m	1262	0	Cries Unheard	1994
+i married a monster	m	1263	0	I Married a Monster	1998
+abandoned and deceived	m	1264	0	Abandoned And Deceived	1995
+drew peterson untouchable	m	1265	0	Drew Peterson: Untouchable	2012
+family of strangers	m	1266	0	Family of Strangers	0
+video voyeur	m	1267	0	Video Voyeur	2002
+i think i do	m	1268	0	I Think I Do	2013
+left to die	m	1269	0	Left To Die	2013
+northern lights	m	1270	0	Northern Lights	2009
+journey of the heart	m	1271	0	Journey Of The Heart	1997
+women who kill	m	1272	0	Women Who Kill	2016
+the client list	m	1273	0	The Client List	2010
+murder live	m	1274	0	Murder Live	1997
+premonition	m	1275	0	Premonition	1999
+my name is sarah	m	1276	0	My Name is Sarah	2007
+she s too young	m	1277	0	She's Too Young	2004
+lavyrle spencer s home song	m	1278	0	LaVyrle Spencer's Home Song	1996
+a thousand heroes	m	1279	0	A Thousand Heroes	0
+vanished without a trace	m	1280	0	Vanished Without A Trace	1999
+missing at 17	m	1281	0	Missing at 17	2013
+girl in the bunker	m	1282	0	Girl in the Bunker	2018
+a case for murder	m	1283	0	A Case for Murder	1993
+amanda knox murder on trial	m	1284	0	Amanda Knox Murder on Trial	2011
+twist of faith	m	1285	0	Twist of Faith	2013
+convicted a mother s story	m	1286	0	Convicted: A Mother's Story	0
+the girl in the box	m	1287	0	The Girl in the Box	2016
+the stepford husbands	m	1288	0	The Stepford Husbands	1996
+bad tutor	m	1289	0	Bad Tutor	2018
+fugitive at 17	m	1290	0	Fugitive at 17	2012
+who is clark rockefeller	m	1291	0	Who Is Clark Rockefeller?	2010
+prosecuting casey anthony	m	1292	0	Prosecuting Casey Anthony	2013
+two mothers for zachary	m	1293	0	Two Mothers for Zachary	1996
+seeds of deception	m	1294	0	Seeds Of Deception	1994
+double wedding	m	1295	0	Double Wedding	2010
+survive the night	m	1296	0	Survive the Night	1993
+fab five the texas cheerleader scandal	m	1297	0	Fab Five: The Texas Cheerleader Scandal	0
+all about christmas eve	m	1298	0	All About Christmas Eve	2012
+fatal honeymoon	m	1299	0	Fatal Honeymoon	2012
+my husband s deadly past	m	1300	0	My Husband's Deadly Past	2020
+willed to kill	m	1301	0	Willed To Kill	2012
+the other mother	m	1302	0	The Other Mother	1995
+honor thy father and mother the menendez murders	m	1303	0	Honor Thy Father and Mother: The Menendez Murders	1994
+liz and dick	m	1304	0	Liz & Dick	2012
+abducted the carlina white story	m	1305	0	Abducted: The Carlina White Story	2012
+homeless to harvard	m	1306	0	Homeless to Harvard	0
+murder most likely	m	1307	0	Murder Most Likely	1991
+they shoot divas don t they	m	1308	0	They Shoot Divas, Don't They?	2002
+a nanny s revenge	m	1309	0	A Nanny's Revenge	2012
+restless virgins	m	1310	0	Restless Virgins	2013
+twice upon a time	m	1311	0	Twice Upon a Time	1998
+betty and coretta	m	1312	0	Betty and Coretta	2013
+jodi arias dirty little secret	m	1313	0	Jodi Arias: Dirty Little Secret	0
+taken in broad daylight	m	1314	0	Taken in Broad Daylight	2009
+when he didn t come home	m	1315	0	When He Didn't Come Home	1998
+lying to be perfect	m	1316	0	Lying to Be Perfect	2010
+stranded	m	1317	0	Stranded	2006
+trail of tears	m	1318	0	Trail of Tears	1995
+a moment of truth the accident	m	1319	0	A Moment of Truth (The Accident)	1997
+all she ever wanted	m	1320	0	All She Ever Wanted	1996
+last call	m	1321	0	Last Call	2002
+home for the holidays	m	1322	0	Home For The Holidays	2005
+sorority wars	m	1323	0	Sorority Wars	2009
+sweet dreams	m	1324	0	Sweet Dreams	1996
+i posed for playboy	m	1325	0	I Posed for Playboy	0
+lavyrle spencer s family blessings	m	1326	0	LaVyrle Spencer's Family Blessings	0
+someone to love me	m	1327	0	Someone to Love Me	0
+the lottery	m	1328	0	The Lottery	0
+stalked by my neighbor	m	1329	0	Stalked by My Neighbor	0
+twisted desire	m	1330	0	Twisted Desire	1996
+tyler perry s meet the browns	m	1331	0	Tyler Perry's Meet the Browns	2008
+tyler perry s the family that preys	m	1332	0	Tyler Perry's The Family That Preys	2008
+tyler perry s madea goes to jail	m	1333	0	Tyler Perry's Madea Goes to Jail	2009
+tyler perry s madea s big happy family	m	1334	0	Tyler Perry's Madea's Big Happy Family	2011
+tyler perry s madea s witness protection	m	1335	0	Tyler Perry's Madea's Witness Protection	2012
+tyler perry s a madea family funeral	m	1336	0	Tyler Perry's A Madea Family Funeral	2019
+tyler perry s a madea homecoming	m	1337	0	Tyler Perry's A Madea Homecoming	2022
+tyler perry s boo a madea halloween	m	1338	0	Tyler Perry's Boo! A Madea Halloween	2016
+tyler perry s boo 2 a madea halloween	m	1339	0	Tyler Perry's Boo 2! A Madea Halloween	2017
+tyler perry s joe s college road trip	m	1340	0	Tyler Perry's Joe's College Road Trip	2026
+halloweentown	m	1341	1	Halloweentown	1998
+halloweentown high	m	1342	1	Halloweentown High	2004
+halloweentown ii kalabar s revenge	m	1343	1	Halloweentown II: Kalabar's Revenge	0
+high school musical	m	1344	1	High School Musical	0
+high school musical 2	m	1345	1	High School Musical 2	0
+high school musical 3 senior year	m	1346	1	High School Musical 3: Senior Year	0
+return to halloweentown	m	1347	1	Return to Halloweentown	2006
+zenon girl of the 21st century	m	1348	1	Zenon: Girl of the 21st Century	1999
+zenon the zequel	m	1349	1	Zenon: The Zequel	2001
+zenon z3	m	1350	1	Zenon: Z3	2004
+superman	m	1351	0	Superman	1978
+superman ii the richard donner cut	m	1352	0	Superman II: The Richard Donner Cut	1980
+superman ii	m	1353	0	Superman II	1980
+superman iii	m	1354	0	Superman III	1983
+superman iv the quest for peace	m	1355	0	Superman IV: The Quest for Peace	1987
+supergirl	m	1356	0	Supergirl	1984
+batman the movie	m	1357	0	Batman: The Movie	1966
+the return of swamp thing	m	1358	0	The Return of Swamp Thing	1989
+v for vendetta	m	1359	0	V for Vendetta	2005
+batman begins	m	1360	0	Batman Begins	2005
+the dark knight rises	m	1361	0	The Dark Knight Rises	2012
+superman returns	m	1362	0	Superman Returns	2006
+batman mask of the phantasm	m	1363	0	Batman: Mask of the Phantasm	1993
+batman and mr freeze subzero	m	1364	0	Batman & Mr. Freeze: SubZero	1998
+batman under the red hood	m	1365	0	Batman: Under the Red Hood	2010
+superman doomsday	m	1366	0	Superman: Doomsday	2007
+wonder woman	m	1367	0	Wonder Woman	2017
+wonder woman 1984	m	1368	0	Wonder Woman 1984	2020
+batman mystery of the batwoman	m	1369	0	Batman: Mystery of the Batwoman	2003
+superman batman public enemies	m	1370	0	Superman/Batman: Public Enemies	2009
+howard the duck	m	1371	0	Howard the Duck	1986
+the punisher	m	1372	0	The Punisher	1989
+the punisher	m	1373	0	The Punisher	2004
+blade	m	1374	0	Blade	1998
+blade ii	m	1375	0	Blade II	2002
+blade trinity	m	1376	0	Blade: Trinity	2004
+spider man	m	1377	0	Spider-Man	2002
+spider man 2	m	1378	0	Spider-Man 2	2004
+x men the last stand	m	1379	0	X-Men: The Last Stand	2006
+daredevil	m	1380	0	Daredevil	2003
+iron man 2	m	1381	0	Iron Man 2	2010
+thor	m	1382	0	Thor	2011
+captain america the first avenger	m	1383	0	Captain America: The First Avenger	2011
+dr strange	m	1384	0	Dr. Strange	1978
+captain america	m	1385	0	Captain America	1979
+captain america ii death too soon	m	1386	0	Captain America II: Death Too Soon	1979
+the amazing spider man 1977 1x00 pilot	m	1387	0	The Amazing Spider-Man (1977): 1x00 Pilot	1977
+the amazing spider man 1977 1x01 1x02 the deadly dust	m	1388	0	The Amazing Spider-Man (1977): 1x01 - 1x02 The Deadly Dust	1977
+the amazing spider man 1977 2x03 the con caper	m	1389	0	The Amazing Spider-Man (1977): 2x03 The Con Caper	1977
+the amazing spider man 1977 2x07 2x08 the chinese web	m	1390	0	The Amazing Spider-Man (1977): 2x07 - 2x08 The Chinese Web	1977
+nick fury agent of s h i e l d	m	1391	0	Nick Fury: Agent of S.H.I.E.L.D.	1998
+man thing	m	1392	0	Man-Thing	2005
+ultimate avengers	m	1393	0	Ultimate Avengers	2006
+ultimate avengers 2	m	1394	0	Ultimate Avengers 2	2006
+next avengers heroes of tomorrow	m	1395	0	Next Avengers: Heroes of Tomorrow	2008
+the incredible hulk returns	m	1396	0	The Incredible Hulk Returns	1988
+the trial of the incredible hulk	m	1397	0	The Trial of the Incredible Hulk	1989
+the death of the incredible hulk	m	1398	0	The Death of the Incredible Hulk	1990
+spider man into the spider verse	m	1399	0	Spider-Man: Into the Spider-Verse	2018
+deadpool	m	1400	0	Deadpool	2016
+logan	m	1401	0	Logan	2017
+the fantastic four	m	1402	0	The Fantastic Four	1994
+dallas the early years	m	1403	0	Dallas: The Early Years	1986
+dallas j r returns	m	1404	0	Dallas: J.R. Returns	1996
+dallas war of the ewings	m	1405	0	Dallas: War of the Ewings	1998
+dallas reunion the return to southfork	m	1406	0	Dallas Reunion: The Return to Southfork	2004
+singularity	m	1407	1	Singularity	2026
+wing it	m	1408	1	Wing It!	2023
+charge	m	1409	1	Charge	2022
+sprite fright	m	1410	0	Sprite Fright	2021
+coffee run	m	1411	1	Coffee Run	2020
+hero	m	1412	1	Hero	2018
+agent 327 operation barbershop	m	1413	1	Agent 327: Operation Barbershop	2017
+cosmos laundromat	m	1414	1	Cosmos Laundromat	2015
+glass half	m	1415	1	Glass Half	2015
+tears of steel	m	1416	0	Tears of Steel	2012
+sintel	m	1417	1	Sintel	2010
+big buck bunny	m	1418	1	Big Buck Bunny	2008
+elephants dream	m	1419	1	Elephants Dream	2006
+the internet s own boy the story of aaron swartz	m	1420	0	The Internet's Own Boy: The Story of Aaron Swartz	2014
+the cosmonaut	m	1421	0	The Cosmonaut	2013
+decay	m	1422	0	Decay	2012
+the tunnel	m	1423	0	The Tunnel	2011
+valkaama	m	1424	0	Valkaama	2010
+nasty old people	m	1425	0	Nasty Old People	2009
+sita sings the blues	m	1426	1	Sita Sings the Blues	2008
+rip a remix manifesto	m	1427	0	RiP!: A Remix Manifesto	2008
+good copy bad copy	m	1428	0	Good Copy Bad Copy	2007
+steal this film	m	1429	0	Steal This Film	2006
+star wreck in the pirkining	m	1430	0	Star Wreck: In the Pirkining	2005
+panorama ephemera	m	1431	0	Panorama Ephemera	2004
+american ninja	m	1432	0	American Ninja	1985
+back to school	m	1433	0	Back to School	1986
+basket case	m	1434	0	Basket Case	1982
+beverly hills cop	m	1435	0	Beverly Hills Cop	1984
+christine	m	1436	0	Christine	1983
+cocoon	m	1437	0	Cocoon	1985
+heathers	m	1438	0	Heathers	1988
+the hitcher	m	1439	0	The Hitcher	1986
+juice	m	1440	0	Juice	1992
+killer klowns from outer space	m	1441	0	Killer Klowns from Outer Space	1988
+kung pow enter the fist	m	1442	0	Kung Pow! Enter the Fist	2002
+the last starfighter	m	1443	0	The Last Starfighter	1984
+the monster squad	m	1444	0	The Monster Squad	1987
+near dark	m	1445	0	Near Dark	1987
+night of the creeps	m	1446	0	Night of the Creeps	1986
+pumpkinhead	m	1447	0	Pumpkinhead	1988
+the return of the living dead	m	1448	0	The Return of the Living Dead	1985
+the rocketeer	m	1449	0	The Rocketeer	1991
+short circuit	m	1450	0	Short Circuit	1986
+short circuit 2	m	1451	0	Short Circuit 2	1988
+tron	m	1452	0	Tron	1982
+saltburn	m	1453	0	Saltburn	2023
+spirited	m	1454	0	Spirited	2022
+luck	m	1455	1	Luck	2022
+the gorge	m	1456	0	The Gorge	2025
+the family plan	m	1457	0	The Family Plan	2023
+home alone the anime	m	1458	1	Home Alone: The Anime	2026
+american nightmare becoming cody rhodes	m	1459	0	American Nightmare: Becoming Cody Rhodes	2023
+woooooo becoming ric flair	m	1460	0	Woooooo! Becoming Ric Flair	2022
+bray wyatt becoming immortal	m	1461	0	Bray Wyatt: Becoming Immortal	2024
+wrestlemania xix	m	1462	0	WrestleMania XIX	2003
+the rise and fall of ecw	m	1463	0	The Rise & Fall of ECW	2004
+forever hardcore the documentary	m	1464	0	Forever Hardcore: The Documentary	2005
+the authentic untold story of ecw	m	1465	0	The Authentic Untold Story of ECW	0
+superman	m	1466	0	Superman	2025
+prey	m	1467	0	Prey	2022
+corey feldman vs the world	m	1468	0	Corey Feldman vs. The World	2025
+norbit	m	1469	0	Norbit	2007
+the stand	m	1470	0	The Stand	1994
+the highwaymen	m	1471	0	The Highwaymen	2019
+stephen king s it	m	1472	0	Stephen King's IT	1990
+hurricane bianca	m	1473	0	Hurricane Bianca	2016
+77 minutes	m	1474	0	77 Minutes	2016
+eight crazy nights	m	1475	1	Eight Crazy Nights	2002
+the wedding singer	m	1476	0	The Wedding Singer	1998
+bride of chucky	m	1477	0	Bride of Chucky	1998
+den of thieves	m	1478	0	Den of Thieves	2018
+den of thieves 2 pantera	m	1479	0	Den of Thieves 2: Pantera	2025
+batteries not included	m	1480	1	*batteries not included	1987
+adventures in babysitting	m	1481	0	Adventures in Babysitting	1987
 action	g	0	0	Action	644
-adventure	g	1	0	Adventure	360
+adventure	g	1	0	Adventure	361
 animation	g	2	1	Animation	301
-comedy	g	3	0	Comedy	1036
+comedy	g	3	0	Comedy	1037
 crime	g	4	0	Crime	288
 documentary	g	5	0	Documentary	98
 drama	g	6	0	Drama	726
-family	g	7	1	Family	288
+family	g	7	1	Family	289
 fantasy	g	8	0	Fantasy	294
 horror	g	9	0	Horror	228
 music	g	10	0	Music	144
@@ -15168,7 +15173,7 @@ travel	g	27	0	Travel	1
 lifestyle	g	28	0	Lifestyle	7
 history	g	29	0	History	45
 science	g	30	0	Science	2
-holiday	g	31	0	Holiday	36
+holiday	g	31	0	Holiday	37
 anime	g	32	0	Anime	24
 tech and gaming	g	33	0	Tech & Gaming	3
 tlc	n	0	0	TLC	6
@@ -15208,7 +15213,7 @@ dc	n	33	0	DC	34
 comedy central	n	34	0	Comedy Central	27
 spike	n	35	0	Spike	20
 vh1	n	36	0	VH1	35
-usa network	n	37	0	USA Network	12
+usa network	n	37	0	USA Network	13
 fox kids	n	38	0	Fox Kids	19
 cable guide	n	39	0	Cable Guide	7
 free web series	n	40	0	Free Web Series	4
