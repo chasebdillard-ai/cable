@@ -12749,7 +12749,7 @@ jonny coyne	p	Jonny Coyne	0	Jonny Coyne	1
 60 minutes	s	22	0	60 Minutes	17
 a cbs news inquiry	s	23	0	A CBS News Inquiry	2
 a current affair	s	24	0	A Current Affair	7
-a different world	s	25	0	A Different World	8
+a different world	s	25	0	A Different World	7
 a nero wolfe mystery	s	26	0	A Nero Wolfe Mystery	24
 a pup named scooby doo	s	27	1	A Pup Named Scooby-Doo	27
 aaahh real monsters	s	28	1	Aaahh!!! Real Monsters	52
@@ -12795,7 +12795,7 @@ astro boy	s	67	1	Astro Boy	50
 attack of the show	s	68	0	Attack of the Show	150
 austin and ally	s	69	1	Austin & Ally	44
 austin stories	s	70	0	Austin Stories	12
-avatar	s	71	1	Avatar	60
+avatar	s	71	1	Avatar	59
 avengers assemble	s	72	1	Avengers Assemble	101
 baby looney tunes	s	73	1	Baby Looney Tunes	51
 babylon 5	s	74	0	Babylon 5	135
@@ -12926,7 +12926,7 @@ devs	s	198	0	Devs	8
 dew tour	s	199	0	Dew Tour	2
 dexter s laboratory	s	200	1	Dexter's Laboratory	80
 dharma and greg	s	201	0	Dharma & Greg	14
-diff rent strokes	s	202	0	Diff'rent Strokes	15
+diff rent strokes	s	202	0	Diff'rent Strokes	14
 digimon digital monsters	s	203	1	Digimon: Digital Monsters	104
 dilbert	s	204	1	Dilbert	30
 dirty jobs	s	205	0	Dirty Jobs	16
@@ -12935,7 +12935,7 @@ disorderly conduct video on patrol	s	207	0	Disorderly Conduct: Video on Patrol	2
 divided	s	208	0	Divided	99
 dopesick	s	209	0	Dopesick	8
 double dare	s	210	1	Double Dare	122
-doug	s	211	1	Doug	108
+doug	s	211	1	Doug	106
 downtown	s	212	1	Downtown	13
 dr katz professional therapist	s	213	0	Dr. Katz, Professional Therapist	81
 dragnet	s	214	0	Dragnet	26
@@ -13224,7 +13224,7 @@ newhart	s	496	0	Newhart	14
 newsradio	s	497	0	NewsRadio	10
 nick arcade	s	498	0	Nick Arcade	83
 nickelodeon guts	s	499	1	Nickelodeon GUTS	128
-night court	s	500	0	Night Court	179
+night court	s	500	0	Night Court	178
 nightline	s	501	0	Nightline	34
 nikita	s	502	0	Nikita	6
 ninja warrior	s	503	0	Ninja Warrior	6
@@ -13251,7 +13251,7 @@ orange is the new black	s	523	0	Orange Is the New Black	91
 outdaughtered	s	524	0	OutDaughtered	2
 outlaw star	s	525	1	Outlaw Star	26
 over the edge	s	526	0	Over the Edge	9
-overhaulin	s	527	0	Overhaulin'	7
+overhaulin	s	527	0	Overhaulin'	6
 ozark	s	528	0	Ozark	44
 ozark jubilee	s	529	0	Ozark Jubilee	1
 ozzy and drix	s	530	1	Ozzy & Drix	26
@@ -13261,7 +13261,7 @@ pbs newshour	s	533	0	PBS NewsHour	12
 perfect strangers	s	534	0	Perfect Strangers	14
 perversions of science	s	535	0	Perversions of Science	10
 phil of the future	s	536	1	Phil of the Future	43
-phineas and ferb	s	537	1	Phineas and Ferb	90
+phineas and ferb	s	537	1	Phineas and Ferb	88
 picket fences	s	538	0	Picket Fences	88
 pickle and peanut	s	539	1	Pickle and Peanut	58
 pimp my ride	s	540	0	Pimp My Ride	73
@@ -13370,8 +13370,8 @@ spongebob squarepants	s	642	1	SpongeBob SquarePants	456
 st elsewhere	s	643	0	St. Elsewhere	10
 star trek enterprise	s	644	0	Star Trek: Enterprise	97
 star trek lower decks	s	645	1	Star Trek: Lower Decks	50
-star trek the next generation	s	646	0	Star Trek: The Next Generation	72
-star trek voyager	s	647	0	Star Trek: Voyager	143
+star trek the next generation	s	646	0	Star Trek: The Next Generation	71
+star trek voyager	s	647	0	Star Trek: Voyager	140
 star vs the forces of evil	s	648	1	Star vs. the Forces of Evil	118
 stargate atlantis	s	649	0	Stargate Atlantis	99
 stargate universe	s	650	0	Stargate Universe	40
@@ -13445,7 +13445,7 @@ the dead zone	s	717	0	The Dead Zone	1
 the delta burke show	s	718	0	The Delta Burke Show	17
 the dukes of hazzard	s	719	0	The Dukes of Hazzard	13
 the emperor s new school	s	720	1	The Emperor's New School	52
-the fairly oddparents	s	721	1	The Fairly OddParents	151
+the fairly oddparents	s	721	1	The Fairly OddParents	149
 the famous jett jackson	s	722	1	The Famous Jett Jackson	63
 the first 48	s	723	0	The First 48	10
 the flash	s	724	1	The Flash	21
@@ -13581,7 +13581,7 @@ vh1 divas live	s	853	0	VH1 Divas Live	1
 vh1 legends	s	854	0	VH1 Legends	2
 vh1 storytellers	s	855	0	VH1 Storytellers	3
 vh1 top 20 video countdown	s	856	0	VH1 Top 20 Video Countdown	295
-victorious	s	857	1	Victorious	55
+victorious	s	857	1	Victorious	54
 viva la bam	s	858	0	Viva La Bam	40
 viva variety	s	859	0	Viva Variety	36
 voltron	s	860	1	Voltron	72

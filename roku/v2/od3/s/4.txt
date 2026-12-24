@@ -1,7 +1,3 @@
-vh1 behind the music s05e17 behind the music	65422
-vh1 behind the music s07e04 behind the music	65423
-vh1 behind the music s09e02 behind the music	65424
-behind the music goo goo dolls behind the music	65425
 behind the music pantera behind the music	65426
 behind the music thin lizzy behind the music	65427
 behind the music ac dc behind the music	65428
@@ -471,7 +467,6 @@ cheers s1 e19 pick a con any con	65892
 cheers s1 e20 someone single someone blue	65893
 diffrent strokes s1 e1 movin in	65894
 diffrent strokes s1 e2 the social worker	65895
-diffrent strokes s1 e8 retrospective	65901
 diffrent strokes s1 e9 the fight	65902
 diffrent strokes s1 e10 the club meeting	65903
 diffrent strokes s1 e11 the woman	65904
@@ -2015,7 +2010,6 @@ star trek the next generation s1 e6 where no one has gone before	67442
 star trek the next generation s1 e7 lonely among us	67443
 star trek the next generation s1 e8 justice	67444
 star trek the next generation s1 e9 the battle	67445
-star trek the next generation s1 e18 home soil	67454
 star trek the next generation s1 e19 coming of age	67455
 star trek the next generation s1 e20 heart of glory	67456
 star trek the next generation s1 e21 the arsenal of freedom	67457
@@ -3864,7 +3858,6 @@ fear factor s2 e1	69304
 the mole s1 e6 penalty fortress test & horse drawn carriage ride	69305
 the simple life s2 e7 proper	69306
 american idol s1 e7 group 3	69307
-overhaulin s1 e3	69308
 supernanny s1 e9 the collins family	69309
 the simple life s2 e8 proper	69310
 fear factor s2 e2	69311
@@ -3998,3 +3991,10 @@ fear factor s4 e2 return to las vegas part 1	69441
 the simple life s4 e7	69442
 american idol s1 e19 top 5 results	69443
 extreme makeover home edition s1 e11 friends helping friends	69444
+trading spaces seattle dakota street	69445
+the mole s2 e8 relative disguise relative bungee	69446
+the simple life s4 e8	69447
+supernanny s2 e12 the schwartz family	69448
+nanny 911 s1 e13 the mckelvain family	69449
+fear factor s4 e3 return to las vegas part 2	69450
+hells kitchen s3 e4 8 chefs compete	69451

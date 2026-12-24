@@ -1098,7 +1098,6 @@ night court harry and the madam	50106
 night court inside harry stone	50107
 night court the blizzard	50108
 night court take my wife please	50109
-night court hello goodbye	50121
 night court the hostage	50122
 night court dads first date	50123
 night court mac and quon le no reservations	50124
@@ -3998,3 +3997,4 @@ stardom new summer day 2 12 07 20	53020
 stardom new year stars 2021 day 11 23 02 21	53021
 stardom new year stars 2021 day 6 evening show 24 01 21	53022
 stardom new year stars 2022 day 2 in tajimi gifu 15 01 22	53023
+stardom new year stars 2022 day 3 in toyohashi 16 01 22	53024

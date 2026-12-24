@@ -1,4 +1,3 @@
-battlebots s2 e5	57360
 battlebots s2 e7	57361
 battlebots s2 e8	57362
 battlebots s2 e10 part 1	57363
@@ -3455,9 +3454,6 @@ star trek voyager s2 e15 threshold	60820
 star trek voyager s2 e16 meld	60821
 star trek voyager s2 e17 dreadnought	60822
 star trek voyager s2 e18 death wish	60823
-star trek voyager s3 e18 darkling	60849
-star trek voyager s3 e19 rise	60850
-star trek voyager s3 e20 favorite son	60851
 star trek voyager s3 e21 before and after	60852
 star trek voyager s3 e22 real life	60853
 star trek voyager s3 e23 distant origin	60854
@@ -3998,3 +3994,7 @@ special unit 2 s2 e4 the invisible	61388
 special unit 2 s2 e5 the eve	61389
 special unit 2 s2 e6 the rocks	61390
 special unit 2 s2 e7 the drag	61391
+special unit 2 s2 e8 the beast	61392
+special unit 2 s2 e9 the wall	61393
+special unit 2 s2 e10 the straw	61394
+special unit 2 s2 e11 the love	61395
