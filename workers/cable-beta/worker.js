@@ -393,6 +393,8 @@ export class Beta {
     const bad = (msg, field) => J({ error: "invalid", msg, field }, 400, origin);
     if (!b || typeof b !== "object") return bad("Something went wrong. Try again.");
     if (clean(b.website, 200)) return J({ error: "rejected", msg: "We couldn't take that sign-up." }, 400, origin);
+    // the paid page always sends "token" (maybe ""); an old cached copy of the free page does not
+    if (!("token" in b)) return J({ error: "reload", msg: "The Roku Beta page has been updated. Please reload this page to continue." }, 400, origin);
     if (this.hit("signupIp", ip)) return J({ error: "rate_limited", msg: "Too many tries from here. Wait a few minutes and try again." }, 429, origin);
     const name = clean(b.name, 80), email = normEmail(b.roku_email), device = clean(b.device, 40), other = clean(b.device_other, 60);
     const freq = clean(b.freq, 40), cable = normEmail(b.cable_email), notes = cleanML(b.notes, 500);
