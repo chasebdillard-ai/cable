@@ -15124,24 +15124,28 @@ superman	m	1465	0	Superman	2025
 prey	m	1466	0	Prey	2022
 corey feldman vs the world	m	1467	0	Corey Feldman vs. The World	2025
 norbit	m	1468	0	Norbit	2007
+the stand	m	1469	0	The Stand	1994
+the highwaymen	m	1470	0	The Highwaymen	2019
+stephen king s it	m	1471	0	Stephen King's IT	1990
+hurricane bianca	m	1472	0	Hurricane Bianca	2016
 action	g	0	0	Action	642
 adventure	g	1	0	Adventure	359
 animation	g	2	1	Animation	300
-comedy	g	3	0	Comedy	1029
-crime	g	4	0	Crime	283
+comedy	g	3	0	Comedy	1030
+crime	g	4	0	Crime	284
 documentary	g	5	0	Documentary	97
-drama	g	6	0	Drama	724
+drama	g	6	0	Drama	726
 family	g	7	1	Family	287
 fantasy	g	8	0	Fantasy	293
-horror	g	9	0	Horror	225
+horror	g	9	0	Horror	227
 music	g	10	0	Music	144
-mystery	g	11	0	Mystery	116
+mystery	g	11	0	Mystery	117
 reality	g	12	0	Reality	101
 romance	g	13	0	Romance	282
-sci fi	g	14	0	Sci-Fi	331
+sci fi	g	14	0	Sci-Fi	332
 sports	g	15	0	Sports	137
 talk and variety	g	16	0	Talk & Variety	40
-thriller	g	17	0	Thriller	332
+thriller	g	17	0	Thriller	334
 war	g	18	0	War	70
 western	g	19	0	Western	28
 kids	g	20	1	Kids	402
