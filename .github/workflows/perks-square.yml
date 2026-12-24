@@ -43,7 +43,7 @@ jobs:
           if [ -z "$SQUARE_ACCESS_TOKEN" ]; then echo "::warning::SQUARE_ACCESS_TOKEN not set; Roku Beta payments are not syncing."; exit 0; fi
           code=$(curl -s -o /tmp/beta.json -w '%{http_code}' --max-time 90 -X POST https://cable-beta.cable-tv.workers.dev/square-sync \
             -H "X-Square-Token: $SQUARE_ACCESS_TOKEN" -H 'User-Agent: cable-perks-square-action')
-          python3 -c "import json;j=json.load(open('/tmp/beta.json'));print({k:j.get(k) for k in ('new','paid','holds','left','pool','made','deleted','beta_payments','errors','error','outcomes')})" || cat /tmp/beta.json
+          python3 -c "import json;j=json.load(open('/tmp/beta.json'));print({k:j.get(k) for k in ('new','paid','holds','left','pool','made','deleted','beta_payments','full','general','auto_refund','errors','error','outcomes')})" || cat /tmp/beta.json
           [ "$code" = "200" ] || { echo "::warning::cable-beta /square-sync returned $code"; exit 1; }
       - name: Sync Square subscriptions -> perks.json, commit when changed
         env:

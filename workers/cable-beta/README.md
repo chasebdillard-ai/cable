@@ -54,6 +54,20 @@ Every **paid** spot gets **2 months (60 days) of Cable+ free** on the member's C
 - Roku beta install code (KN6LMT5, https://my.roku.com/account/add/KN6LMT5): on the paid page only while the owner switch is
   on (`POST /owner/install {on}`, owner list "Show it / Hide it"); off by default.
 
+## No paying once the spots are gone (2026-12-24, Chase)
+- Full (paid + live holds >= cap): `/signup` answers 409 full; the page shows only "All N spots are taken" with no pay link.
+- Every sync while full: unused pool links are taken out of the pool (at plan time) and deleted at Square, and the general
+  fallback link (kv `general_link`, first one square.link/u/yNqKBTlc id GRBZW2FEKMF3COY7) is deleted. Once a spot is free
+  again, the next sync makes a new general link (new URL in kv; the owner list shows "general checkout link on/off") and
+  refills the pool. With no pool link and no live general link, `/signup` answers 503 "try again in a few minutes".
+- A live hold keeps its spot and its own link until `hold_until`; the first sync after that deletes the link (payments made
+  before the end are still matched during GRACE_MS).
+- `needs_refund:full` payments (paid when every spot was taken) are refunded by `/square-sync` via Square `POST /v2/refunds`
+  (idempotency key `rbr-<payment id>`, up to 3 tries) when the sync token has PAYMENTS_WRITE (checked every run with
+  `/oauth2/token/status`, reported as `auto_refund.payments_write`); the spot row becomes expired "auto-refunded" and the page
+  tells the buyer it was refunded. Without the scope the owner flag stays. Paid-twice / unmatched / removed-spot payments stay
+  owner-flagged. QA: `/owner/refund-test` runs the bookkeeping on test payments without Square.
+
 ## Endpoints
 See the header of `worker.js`. Public: `/status`, `/signup`, `/me?t=|?r=`, `/lookup`, `/retrieve`, `/square-sync`.
 Owner (Cable owner session or `X-Admin-Key`): `/list[?format=csv]`, `/owner/confirm`, `/owner/test-payment` (QA),

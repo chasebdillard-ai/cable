@@ -61,6 +61,18 @@
 // signed up, and in the private link /roku-beta/?k=<token> shown on the page and on the owner list), or POST /retrieve
 // {email, ref} (the sign-up's Roku/checkout/Cable email + its RB- reference; returns the token). /me?r= and /lookup never show it.
 // Roku beta install code: shown on the paid page only while the owner setting install_on is on (POST /owner/install {on}).
+//
+// No paying once the spots are gone (2026-12-24, Chase):
+//   * full (paid + live holds >= cap): /signup refuses (409 full) and the page shows only "All N spots are taken" (no pay link).
+//     Each sync while full deletes the unused pool links (taken out of the pool at plan time so no sign-up can get one) and the
+//     general fallback link (kv general_link; first one square.link/u/yNqKBTlc). When a spot frees up, the next sync makes a
+//     new general link (new URL, stored in kv) and refills the pool. While the general link is being deleted / not yet
+//     re-made and the pool is empty, /signup answers 503 "try again in a few minutes" instead of handing out a dead link.
+//   * a live hold keeps its spot and its own link until hold_until; the first sync after hold_until deletes that link (the
+//     payment-matching grace of GRACE_MS still applies to payments made before the end).
+//   * a payment that still lands when all spots are taken (needs_refund:full) is refunded automatically by /square-sync with
+//     Square's Refunds API when the sync token has PAYMENTS_WRITE (checked each run with /oauth2/token/status); without it
+//     the owner flag stays. Paid-twice / unmatched / removed-spot payments stay owner-flagged (never auto-refunded).
 
 const ORIGINS = new Set(["https://watch.cable-tv.workers.dev"]);
 const DEFAULT_CAP = 20;
@@ -72,7 +84,7 @@ const LOCATION = "LS259Q4EWA3ER";
 const SQ = "https://connect.squareup.com/v2/", SQV = "2025-10-16";
 const PAGE = "https://watch.cable-tv.workers.dev/roku-beta/";
 // The general link (fallback when the pool is empty; matched by checkout email). square/links.json "roku_beta".
-const GENERAL_LINK = "https://square.link/u/yNqKBTlc";
+const GENERAL_LINK = "https://square.link/u/yNqKBTlc", GENERAL_ID = "GRBZW2FEKMF3COY7"; // the first general link; later ones live in kv general_link
 const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/;
 const DEVICES = ["Roku Express", "Roku Express 4K+", "Roku Streaming Stick", "Roku Streaming Stick 4K", "Roku Ultra", "Roku TV (built-in)", "Other"];
 const FREQS = ["Every day", "A few times a week", "About once a week", "Now and then", "I'm new to Cable"];
@@ -150,6 +162,39 @@ function linkBody(ref) {
       enable_loyalty: false, accepted_payment_methods: { apple_pay: true, google_pay: true, cash_app_pay: false, afterpay_clearpay: false, bank_account: false } }
   };
 }
+function generalBody() {
+  return {
+    idempotency_key: "cable-roku-beta-general-" + rnd(12),
+    description: "Cable Roku Beta Project: one tester spot. One-time $10. Card only.",
+    order: { location_id: LOCATION, line_items: [{ name: ITEM, quantity: "1", base_price_money: { amount: PRICE, currency: CUR } }] },
+    payment_note: "Cable Roku Beta (general link)",
+    checkout_options: { redirect_url: PAGE + "?paid=1", ask_for_shipping_address: false, allow_tipping: false, enable_coupon: false,
+      enable_loyalty: false, accepted_payment_methods: { apple_pay: true, google_pay: true, cash_app_pay: false, afterpay_clearpay: false, bank_account: false } }
+  };
+}
+async function hasScope(tok, scope) { // the token's own scopes (never logged)
+  try {
+    const r = await fetch("https://connect.squareup.com/oauth2/token/status", { method: "POST", headers: { "Authorization": "Bearer " + tok, "Square-Version": SQV, "Content-Type": "application/json" }, body: "{}" });
+    if (!r.ok) return null; const j = await r.json(); return Array.isArray(j.scopes) ? j.scopes.includes(scope) : null;
+  } catch (e) { return null; }
+}
+// needs_refund:full payments -> Square Refunds API (idempotent per payment); returns a summary for the sync answer
+async function autoRefund(tok, stub) {
+  const plan = await (await stub.fetch("https://beta/refund-plan", { method: "POST", body: "{}" })).json();
+  const scope = await hasScope(tok, "PAYMENTS_WRITE"); // reported every run so a missing scope shows up before it matters
+  if (!plan.refunds || !plan.refunds.length) return { pending: 0, payments_write: scope };
+  if (scope !== true) return { pending: plan.refunds.length, scope: scope === false ? "missing PAYMENTS_WRITE" : "unknown", refunded: 0 };
+  const results = [];
+  for (const x of plan.refunds.slice(0, 10)) {
+    const r = await sq(tok, "POST", "refunds", { idempotency_key: ("rbr-" + x.id).slice(0, 45), payment_id: x.id,
+      amount_money: { amount: x.amount_cents, currency: CUR }, reason: "Cable Roku Beta: all spots were taken" });
+    const rf = r.j.refund || {};
+    results.push(r.ok && rf.id ? { id: x.id, state: String(rf.status || "PENDING").toLowerCase(), refund_id: rf.id }
+      : { id: x.id, state: "failed", err: String(r.status) + " " + clean(((r.j.errors || [])[0] || {}).code, 40) });
+  }
+  await stub.fetch("https://beta/refund-result", { method: "POST", body: JSON.stringify({ results }) });
+  return { pending: plan.refunds.length, payments_write: true, refunded: results.filter((x) => x.state !== "failed").length, failed: results.filter((x) => x.state === "failed").map((x) => x.err) };
+}
 async function squareSync(tok, stub) {
   const loc = await sq(tok, "GET", "locations/" + LOCATION);
   if (!loc.ok || !loc.j.location || loc.j.location.id !== LOCATION) return { st: 401, out: { error: "bad_token" } };
@@ -179,19 +224,27 @@ async function squareSync(tok, stub) {
       note: clean(p.note, 120), ref, order_id: p.order_id || "", email: normEmail(p.buyer_email_address), created_at: p.created_at || "" });
   }
   // top the pool up, delete links that must not take money any more
-  const made = [], deleted = [], errs = [];
-  const need = Math.min(POOL_MAX_CREATE, Math.max(0, POOL_TARGET - (plan.pool || 0)));
+  const made = [], deleted = [], errs = []; let general = null;
+  const need = plan.full ? 0 : Math.min(POOL_MAX_CREATE, Math.max(0, POOL_TARGET - (plan.pool || 0)));
   for (let i = 0; i < need; i++) {
     const ref = newRef(), r = await sq(tok, "POST", "online-checkout/payment-links", linkBody(ref));
     if (r.ok && r.j.payment_link) made.push({ link_id: r.j.payment_link.id, url: r.j.payment_link.url, order_id: r.j.payment_link.order_id || "", ref });
     else { errs.push("create " + r.status); break; }
   }
-  for (const id of (plan.delete || []).slice(0, 20)) {
+  for (const id of (plan.delete || []).slice(0, 40)) {
     const r = await sq(tok, "DELETE", "online-checkout/payment-links/" + encodeURIComponent(id));
     if (r.ok || r.status === 404) deleted.push(id); else errs.push("delete " + r.status);
   }
-  const ar = await stub.fetch("https://beta/sync-apply", { method: "POST", body: JSON.stringify({ payments: beta, made, deleted }) });
-  const out = await ar.json(); out.square_payments_10 = pays.length; out.beta_payments = beta.length; out.made = made.length; out.deleted = deleted.length; if (errs.length) out.errors = errs;
+  if (plan.general_create) { // a spot is open again and the general fallback link was deleted: make a new one
+    const r = await sq(tok, "POST", "online-checkout/payment-links", generalBody());
+    if (r.ok && r.j.payment_link) general = { id: r.j.payment_link.id, url: r.j.payment_link.url, order_id: r.j.payment_link.order_id || "" };
+    else errs.push("general " + r.status);
+  }
+  const ar = await stub.fetch("https://beta/sync-apply", { method: "POST", body: JSON.stringify({ payments: beta, made, deleted, general }) });
+  const out = await ar.json(); out.square_payments_10 = pays.length; out.beta_payments = beta.length; out.made = made.length; out.deleted = deleted.length;
+  out.full = !!plan.full; out.general = general ? "re-made" : plan.general_delete ? (deleted.includes(plan.general_delete) ? "deleted" : "delete failed") : out.general_state;
+  try { out.auto_refund = await autoRefund(tok, stub); } catch (e) { out.auto_refund = { error: String(e && e.message || e).slice(0, 80) }; }
+  if (errs.length) out.errors = errs;
   return { st: 200, out };
 }
 
@@ -316,6 +369,9 @@ export class Beta {
     // Roku Cable+ code columns (2026-12-24)
     for (const [c, t] of [["roku_code", "TEXT DEFAULT ''"], ["roku_hash", "TEXT DEFAULT ''"], ["roku_until", "INTEGER DEFAULT 0"], ["roku_live", "INTEGER DEFAULT 0"]])
       if (!cols.has(c)) this.sql.exec("ALTER TABLE signups ADD COLUMN " + c + " " + t);
+    const pcols = new Set(this.sql.exec("PRAGMA table_info(payments)").toArray().map((r) => r.name));
+    for (const [c, t] of [["refund_state", "TEXT DEFAULT ''"], ["refund_id", "TEXT DEFAULT ''"], ["refund_tries", "INTEGER DEFAULT 0"], ["refund_err", "TEXT DEFAULT ''"]])
+      if (!pcols.has(c)) this.sql.exec("ALTER TABLE payments ADD COLUMN " + c + " " + t);
     this.ensureCodes(); // backfill spots paid before codes existed
   }
   // One Roku Cable+ code per paid spot, made once (idempotent): valid until grant_start + 60 days.
@@ -349,6 +405,9 @@ export class Beta {
   }
   kv(k, v) { if (v === undefined) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0]; return r ? r.v : null; } this.sql.exec("INSERT INTO kv (k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", k, String(v)); }
   cap() { const n = parseInt(this.kv("cap") || "", 10); return n > 0 ? n : DEFAULT_CAP; }
+  // general fallback link: {id, url, state: live|deleting|dead}
+  general() { try { const g = JSON.parse(this.kv("general_link") || "null"); if (g && g.id) return g; } catch (e) {} return { id: GENERAL_ID, url: GENERAL_LINK, state: "live" }; }
+  setGeneral(g) { this.kv("general_link", JSON.stringify(g)); }
   sweep() { this.sql.exec("UPDATE signups SET status='expired' WHERE status='pending' AND hold_until < ?", Date.now() - GRACE_MS); }
   status() {
     this.sweep();
@@ -366,7 +425,7 @@ export class Beta {
   freeSpot() { const used = new Set(this.sql.exec("SELECT spot FROM signups WHERE status='paid'").toArray().map((r) => r.spot)); let s = 1; while (used.has(s)) s++; return s; }
   pub(s, full) {
     if (!s) return { status: "none" };
-    const o = { status: s.status === "removed" ? "none" : s.status, ref: s.ref };
+    const o = { status: s.status === "removed" ? "none" : s.status === "expired" && /refunded/.test(s.flag || "") ? "refunded" : s.status, ref: s.ref };
     if (s.status === "paid") o.spot = s.spot;
     if (s.status === "pending") o.hold_until = s.hold_until;
     if (full) { o.email = s.roku_email; if (s.status === "pending" && s.hold_until > Date.now()) o.checkout_url = s.link_url; }
@@ -401,6 +460,19 @@ export class Beta {
       if (!s) return no;
       return J(this.member(s), 200, origin);
     }
+    if (p === "/refund-plan") { // payments for a spot past the cap, not yet refunded (live and test; the worker skips Square for test ones)
+      const rows = this.sql.exec("SELECT id, amount_cents, refunded_cents, test FROM payments WHERE outcome LIKE 'needs_refund:full%' AND refund_state IN ('','failed') AND refund_tries<3 ORDER BY created_at LIMIT 20").toArray();
+      return J({ refunds: rows.filter((r) => !r.test && !(r.refunded_cents >= r.amount_cents)).map((r) => ({ id: r.id, amount_cents: r.amount_cents })), test: rows.filter((r) => r.test).map((r) => r.id) });
+    }
+    if (p === "/refund-result") {
+      for (const x of b.results || []) this.refundMark(x);
+      return J({ ok: true });
+    }
+    if (p === "/owner/refund-test") { // QA: runs the auto-refund bookkeeping on TEST needs_refund:full payments (no Square call)
+      const ids = this.sql.exec("SELECT id FROM payments WHERE test=1 AND outcome LIKE 'needs_refund:full%' AND refund_state IN ('','failed')").toArray().map((r) => r.id);
+      for (const id of ids) this.refundMark({ id, state: "completed", refund_id: "test-refund-" + id });
+      return J({ ok: true, refunded: ids.length }, 200, origin);
+    }
     if (p === "/code-live") { if (/^[0-9a-f]{6,16}$/.test(b.h || "")) this.sql.exec("UPDATE signups SET roku_live=1 WHERE roku_hash=?", b.h); return J({ ok: true }); }
     if (p === "/owner/install") {
       if (typeof b.on === "boolean") this.kv("install_on", b.on ? "1" : "0");
@@ -411,18 +483,30 @@ export class Beta {
       this.sweep();
       const pool = this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n;
       // links to delete: holds that are paid, expired, flagged or removed and whose link still exists (pool links only)
-      const del = this.sql.exec("SELECT link_id FROM signups WHERE pooled=1 AND link_dead=0 AND link_id!='' AND status IN ('paid','expired','needs_refund','removed') LIMIT 20").toArray().map((r) => r.link_id);
+      // ... and holds whose 30 minutes are over (still 'pending' during the matching grace): no late payment on that link
+      const del = this.sql.exec("SELECT link_id FROM signups WHERE pooled=1 AND link_dead=0 AND link_id!='' AND (status IN ('paid','expired','needs_refund','removed') OR (status='pending' AND hold_until<?)) LIMIT 20", Date.now()).toArray().map((r) => r.link_id);
       const oids = this.sql.exec("SELECT order_id FROM signups WHERE order_id!='' UNION SELECT order_id FROM pool WHERE order_id!=''").toArray().map((r) => r.order_id);
-      return J({ pool, delete: del, order_ids: oids });
+      const st = this.status(), full = !st.open, g = this.general(), out = { pool, delete: del, order_ids: oids, full };
+      if (full) {
+        // no spot left: take every unused pool link out (so no sign-up can get one) and delete it; delete the general link
+        const pl = this.sql.exec("SELECT link_id FROM pool").toArray().map((r) => r.link_id);
+        this.sql.exec("DELETE FROM pool"); out.pool = 0; out.delete = del.concat(pl);
+        if (g.state !== "dead") { g.state = "deleting"; this.setGeneral(g); out.general_delete = g.id; out.delete.push(g.id); }
+      } else if (g.state === "deleting") { out.general_delete = g.id; out.delete.push(g.id); } // finish deleting it; a new one next sync
+      else if (g.state === "dead") out.general_create = true;
+      return J(out);
     }
     if (p === "/sync-apply") {
       const res = { matched: 0, new: 0, outcomes: [] };
       for (const pay of b.payments || []) { const o = this.applyPayment(pay, false); if (o) { res.new++; res.outcomes.push(o); } }
       for (const l of b.made || []) this.poolAdd(l);
-      for (const id of b.deleted || []) this.sql.exec("UPDATE signups SET link_dead=1 WHERE link_id=?", id);
+      for (const id of b.deleted || []) { this.sql.exec("UPDATE signups SET link_dead=1 WHERE link_id=?", id); this.sql.exec("DELETE FROM pool WHERE link_id=?", id); }
+      const g = this.general();
+      if (g.state === "deleting" && (b.deleted || []).includes(g.id)) { g.state = "dead"; this.setGeneral(g); }
+      if (b.general && b.general.id && /^https:\/\/(square\.link|checkout\.square\.site)\//.test(b.general.url || "")) this.setGeneral({ id: clean(b.general.id, 40), url: b.general.url, order_id: clean(b.general.order_id, 80), state: "live", made_at: new Date().toISOString() });
       this.kv("last_sync", new Date().toISOString());
       this.ensureCodes();
-      return J({ ...res, ...this.status(), pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, roku_codes_ok: true, roku_codes: this.rokuCodes(false) });
+      return J({ ...res, ...this.status(), pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, roku_codes_ok: true, roku_codes: this.rokuCodes(false), general_state: this.general().state });
     }
     if (p === "/grant-plan") { // paid spots whose Cable+ gift isn't on an account yet
       const rows = this.sql.exec("SELECT ref, roku_email, cable_email, checkout_email, grant_start, paid_at, test FROM signups WHERE status='paid' AND grant_state NOT IN ('granted','expired') ORDER BY spot LIMIT 100").toArray();
@@ -442,7 +526,7 @@ export class Beta {
         roku_code, roku_hash, roku_until, roku_live, CASE WHEN status='paid' THEN token ELSE '' END AS token FROM signups WHERE status!='removed'
         ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'needs_refund' THEN 1 WHEN 'pending' THEN 2 ELSE 3 END, spot, created_at DESC`).toArray();
       const payments = this.sql.exec("SELECT * FROM payments ORDER BY created_at DESC LIMIT 200").toArray();
-      return J({ ...this.status(), entries, payments, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, general_link: GENERAL_LINK,
+      return J({ ...this.status(), entries, payments, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, general_link: this.general().url, general_state: this.general().state,
         install_on: this.kv("install_on") === "1", install: INSTALL, page: PAGE }, 200, origin);
     }
     if (p === "/owner/pool-add") { let n = 0; for (const l of b.links || []) if (this.poolAdd(l)) n++; return J({ ok: true, added: n, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n }, 200, origin); }
@@ -499,6 +583,12 @@ export class Beta {
       return J({ ok: true, ...this.status() }, 200, origin);
     }
     return J({ error: "not_found" }, 404, origin);
+  }
+  refundMark(x) {
+    const pr = this.sql.exec("SELECT * FROM payments WHERE id=?", x.id || "").toArray()[0]; if (!pr) return;
+    if (x.state === "failed") { this.sql.exec("UPDATE payments SET refund_state='failed', refund_tries=refund_tries+1, refund_err=? WHERE id=?", clean(x.err, 80), pr.id); return; }
+    this.sql.exec("UPDATE payments SET refund_state=?, refund_id=?, outcome='refunded (auto, all spots taken)' WHERE id=?", clean(x.state, 20), clean(x.refund_id, 80), pr.id);
+    this.sql.exec("UPDATE signups SET status='expired', flag='auto-refunded: paid after all spots were taken' WHERE payment_id=? AND status='needs_refund'", pr.id);
   }
   find(b) {
     if (REF_RE.test(b.ref || "")) return this.sql.exec("SELECT * FROM signups WHERE ref=?", b.ref).toArray()[0];
@@ -581,7 +671,9 @@ export class Beta {
     }
     if (!st.open) return J({ error: "full", msg: `All ${st.cap} spots are taken.`, ...st }, 409, origin);
     const pl = this.sql.exec("SELECT * FROM pool ORDER BY created_at LIMIT 1").toArray()[0];
-    let ref, link_id = "", link_url = GENERAL_LINK, order_id = "", pooled = 0;
+    const g = this.general();
+    if (!pl && g.state !== "live") return J({ error: "busy", msg: "Checkout is being set up again. Please try again in a few minutes." }, 503, origin);
+    let ref, link_id = "", link_url = g.url, order_id = "", pooled = 0;
     if (pl) { this.sql.exec("DELETE FROM pool WHERE link_id=?", pl.link_id); ref = pl.ref; link_id = pl.link_id; link_url = pl.url; order_id = pl.order_id || ""; pooled = 1; }
     else ref = newRef();
     const token = newToken(), hold = Date.now() + HOLD_MS;

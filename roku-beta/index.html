@@ -157,6 +157,7 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
         if (x.st !== 200) { out.textContent = j.msg || "Couldn\u2019t check right now."; return; }
         if (j.status === "paid") return showPaid({ spot: j.spot, cap: j.cap, email: em });
         out.textContent = j.status === "pending" ? "Your spot is on hold. If you\u2019ve paid, it\u2019s confirmed within about 5 minutes."
+          : j.status === "refunded" ? "We got your payment after all spots filled, so it was refunded in full to your card."
           : j.status === "needs_refund" ? "We got your payment after all spots filled. Chase will refund you in full."
           : j.status === "expired" ? "That hold expired before a payment came through. You can sign up again if spots are left."
           : "No sign-up found for that email.";
@@ -306,10 +307,11 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
       + '</ol></div>' + memberHtml(j) + '</div>';
     D.title = "Cable · You\u2019re in the Roku Beta Project"; top(); wireMember(j);
   }
-  function showRefund() {
+  function showRefund(done) {
     stop();
     app.innerHTML = '<div class="full"><div class="ic" aria-hidden="true">' + TV + '</div><h1>All spots filled before your payment came through</h1>'
-      + '<p>We received your $10, but every spot was taken by the time it arrived. Chase will refund you in full \u2014 you don\u2019t need to do anything.</p></div>';
+      + (done ? '<p>We received your $10, but every spot was taken by the time it arrived, so it has been refunded in full to your card. Refunds can take 5\u201310 business days to show on your statement.</p></div>'
+        : '<p>We received your $10, but every spot was taken by the time it arrived. Chase will refund you in full \u2014 you don\u2019t need to do anything.</p></div>');
   }
   function showChecking(j) {
     stop(); var t0 = Date.now();
@@ -324,6 +326,7 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
   function route(j, s, fromPoll) {
     if (j.status === "paid") return showPaid(j);
     if (j.status === "needs_refund") return showRefund();
+    if (j.status === "refunded") return showRefund(true);
     if (j.status === "pending") {
       if (fromPoll) return; // stay on the current screen
       if (Q.get("paid") === "1" || !j.checkout_url) return showChecking(j);
