@@ -1,5 +1,5 @@
 /* Cable Era Themes Controller (2026-12-08).
-   Supports: modern, retro80s, retro90s, retro2000s.
+   Supports: modern, retro80s, retro90s, retro2000s (+ more below, e.g. western 2026-12-24).
    - Instant persistence in localStorage ("cable_theme") + URL param (?theme=80s|90s|2000s|modern)
    - Live visual 4-card Theme Picker modal with D-pad, keyboard, gamepad, and touch navigation
    - Hovering/focusing cards previews the theme live; Back/Cancel restores previous theme
@@ -143,6 +143,13 @@
       desc: "Misty midnight castle sky full of floating, flickering candles and drifting magic sparkles, with gold-foil lettering and glowing gold selections."
     },
     {
+      id: "western",
+      label: "Classic Western",
+      era: "1880 \u00b7 Old West",
+      color: "#2b1a10",
+      desc: "Saddle leather and dark wood planks, parchment wanted-poster cards, rope trim, brass and rust, Old West lettering and a cowboy-hat Cable logo."
+    },
+    {
       id: "custom", member: 1,
       label: "Make Your Own",
       era: "You \u00b7 Custom",
@@ -173,6 +180,7 @@
     "gbc": "gbc", "cableboycolor": "gbc", "cableboy": "gbc", "gameboycolor": "gbc",
     "hogwarts": "hogwarts", "cableandthesorcererstheme": "hogwarts", "sorcerer": "hogwarts", "harrypotter": "hogwarts", "wizard": "hogwarts",
     "dplus": "dplus", "thisisntlikedisneyplusatall": "dplus", "thisisntlikedisneyatall": "dplus", "disneyplus": "dplus", "disney": "dplus",
+    "western": "western", "classicwestern": "western", "wildwest": "western", "oldwest": "western", "cowboy": "western", "rodeo": "western",
     "custom": "custom", "makeyourown": "custom", "mine": "custom"
   };
 

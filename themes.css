@@ -1635,3 +1635,85 @@ html[data-theme="classic"].wf{--disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;
 html[data-theme="classic"] img.nv-logo,html[data-theme="classic"] img.brand{content:url(cable-logo-modern.png)}
 html[data-theme="classic"] .nv-logo{height:2.7rem!important;margin:0}
 @media (max-width:700px){html[data-theme="classic"] .nv-logo{height:1.8rem!important}}
+
+/* ==========================================================================
+   ERA 20: CLASSIC WESTERN (2026-12-24, Chase) - free, opt-in (Settings > Theme or ?theme=western)
+   Weathered saddle leather, dark wood grain, parchment "wanted poster" cards, rope trim, brass + rust.
+   Rye (OFL, fonts/OFL-Rye.txt) for headings only; body text stays Inter for TV legibility.
+   Every Cable logo swaps to cable-logo-western.png (hat on the C, lariat over the word); wins over the logo
+   picker and the seasonal logo (holiday.js) while this theme is on.
+   ========================================================================== */
+@font-face{font-family:CableRye;src:url(fonts/rye-400.woff2) format("woff2");font-weight:400;font-display:swap}
+html[data-theme="western"]{
+  --bg:#1e120a;--bg2:#2b1a10;--s1:#3a2414;--s2:#4a2e19;--s3:#5a3920;--s4:#6b4527;
+  --ln:rgba(216,185,138,.22);--ln2:rgba(216,185,138,.5);
+  --tx:#f6e9cc;--tx2:#e0c79c;--tx3:#b39468;
+  --red:#a33b20;--red2:#c24a2a;--gold:#c9a24a;--ice:#f0dcae;--ok:#6f8f3a;
+  --r:5px;--r2:9px;
+  --disp:CableRye,"Rockwell","Georgia",serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --wrope:repeating-linear-gradient(-55deg,#d9b57a 0 3px,#a87a42 3px 6px,#6e4a24 6px 7px);
+  --wposter:linear-gradient(180deg,#f1deb4 0%,#e6cd98 55%,#d6b67c 100%);
+}
+html[data-theme="western"].wf{--disp:CableRye,"Rockwell","Georgia",serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+html[data-theme="western"] body{background:#1e120a}
+/* dark wood planks: soft grain lines + plank seams + warm lamp light, CSS only */
+html[data-theme="western"] #tv{background:
+  radial-gradient(80% 60% at 50% 0%,rgba(255,190,110,.13),transparent 70%),
+  radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%),
+  repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 9.6vh,rgba(10,5,2,.55) 9.6vh 10vh),
+  repeating-linear-gradient(178deg,rgba(255,220,170,.035) 0 2px,rgba(0,0,0,0) 2px 7px,rgba(0,0,0,.06) 7px 9px,rgba(0,0,0,0) 9px 15px),
+  linear-gradient(180deg,#3a2414 0%,#2b1a10 45%,#1e120a 100%)}
+html[data-theme="western"] #nav{background:linear-gradient(180deg,rgba(43,26,16,.97),rgba(30,18,10,.88));border:0;border-bottom:4px solid transparent;border-image:var(--wrope) 4;border-radius:0;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+html[data-theme="western"] .banner,html[data-theme="western"] #banner,html[data-theme="western"] #vodbar,html[data-theme="western"] #mini,html[data-theme="western"] #numentry,html[data-theme="western"] #toast,html[data-theme="western"] #remote button,html[data-theme="western"] .g-ch,html[data-theme="western"] .g-cell,html[data-theme="western"] .li,html[data-theme="western"] .btn,html[data-theme="western"] .fbtn,html[data-theme="western"] .chip,html[data-theme="western"] .bbtn,html[data-theme="western"] .g-tj button,html[data-theme="western"] #cable-ticker{background:linear-gradient(180deg,rgba(90,57,32,.9),rgba(52,32,18,.92));border:1px solid rgba(216,185,138,.4);box-shadow:inset 0 1px 0 rgba(255,226,180,.12),inset 0 0 0 1px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.45);color:#f6e9cc;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+html[data-theme="western"] .g-cell,html[data-theme="western"] .g-ch,html[data-theme="western"] .li,html[data-theme="western"] .banner,html[data-theme="western"] #vodbar,html[data-theme="western"] #mini,html[data-theme="western"] #remote button,html[data-theme="western"] .btn,html[data-theme="western"] .fbtn,html[data-theme="western"] .chip,html[data-theme="western"] .bbtn,html[data-theme="western"] .g-tj button,html[data-theme="western"] #toast{border-radius:5px}
+/* saddle stitching on the big leather panels */
+html[data-theme="western"] .banner,html[data-theme="western"] #vodbar,html[data-theme="western"] #toast{outline:1px dashed rgba(240,220,174,.38);outline-offset:-5px}
+html[data-theme="western"] .nv{background:transparent;border:0;color:#e0c79c;font-family:var(--ui);font-weight:700;letter-spacing:.04em}
+html[data-theme="western"] .nv.on{background:transparent!important;border:0!important;box-shadow:inset 0 -3px 0 #c9a24a!important;color:#f3d98e!important}
+html[data-theme="western"] .nv-clock{color:#e0c79c}
+html[data-theme="western"] .g-head{background:linear-gradient(180deg,#4a2e19,#2b1a10);border:0;border-bottom:3px solid transparent;border-image:var(--wrope) 3;color:#f3d98e;font-family:var(--ui)}
+html[data-theme="western"] .g-cell.mv{background:linear-gradient(180deg,rgba(163,59,32,.62),rgba(100,34,16,.7))}
+html[data-theme="western"] .chip.on,html[data-theme="western"] .btn.pri,html[data-theme="western"] .fbtn.pri{background:linear-gradient(180deg,#c24a2a,#7e2a14)!important;color:#fff3d6!important;border:1px solid #e0b866!important}
+/* focus: parchment fill, dark ink, brass + rust double ring (high contrast for D-pad at 10 ft) */
+html[data-theme="western"] .nv.focus,html[data-theme="western"] .btn.focus,html[data-theme="western"] .fbtn.focus,html[data-theme="western"] .chip.focus,html[data-theme="western"] .li.focus,html[data-theme="western"] .g-cell.sel,html[data-theme="western"] .g-ch.focus,html[data-theme="western"] #remote button.focus,html[data-theme="western"] .nv:focus-visible,html[data-theme="western"] .btn:focus-visible,html[data-theme="western"] .fbtn:focus-visible,html[data-theme="western"] .chip:focus-visible{background:var(--wposter)!important;color:#2b1a10!important;border:1px solid #fff3d6!important;text-shadow:none!important;box-shadow:0 0 0 3px #c9a24a,0 0 0 6px #a33b20,0 6px 18px rgba(0,0,0,.6)!important}
+html[data-theme="western"] .nv.focus svg,html[data-theme="western"] .btn.focus svg,html[data-theme="western"] .chip.focus svg{color:#2b1a10!important}
+html[data-theme="western"] .g-cell.sel small,html[data-theme="western"] .li.focus .v,html[data-theme="western"] .li.focus .t,html[data-theme="western"] .g-cell.sel *{color:#3a2414!important}
+html[data-theme="western"] .pill.live,html[data-theme="western"] .bn-live{background:linear-gradient(180deg,#c24a2a,#7e2a14);color:#fff3d6;border:1px solid #e0b866;border-radius:3px;letter-spacing:.08em}
+html[data-theme="western"] .hh-bar i,html[data-theme="western"] .bn-bar i,html[data-theme="western"] .card .prog i,html[data-theme="western"] .mg-r .pb i{background:linear-gradient(180deg,#f3d98e,#c9a24a 50%,#8a6a22);box-shadow:0 0 5px rgba(201,162,74,.6)}
+html[data-theme="western"] .g-now{background:#c24a2a;box-shadow:0 0 8px #c24a2a}
+html[data-theme="western"] .g-times .nowpin{background:#c24a2a;color:#fff3d6;border-radius:3px}
+html[data-theme="western"] .bn-num,html[data-theme="western"] .g-ch .num{color:#f3d98e}
+html[data-theme="western"] .od-item{color:#f6e9cc}
+html[data-theme="western"] .od-item.sel{background:var(--wposter)!important;color:#2b1a10!important;box-shadow:0 0 0 3px #c9a24a,0 0 0 6px #a33b20,0 6px 18px rgba(0,0,0,.6)!important}
+html[data-theme="western"] .od-item.sel .c,html[data-theme="western"] .od-item.sel .ic{color:#5a3920!important}
+/* wanted-poster cards: parchment mat + dark wood frame */
+html[data-theme="western"] .card .art{border-radius:3px;box-shadow:0 0 0 3px #e6cd98,0 0 0 5px #4a2e19,0 8px 18px rgba(0,0,0,.6)}
+html[data-theme="western"] .card.focus .art,html[data-theme="western"] .card:focus-visible .art{box-shadow:0 0 0 3px #f1deb4,0 0 0 6px #c9a24a,0 0 0 9px #a33b20,0 10px 26px rgba(0,0,0,.7)!important}
+html[data-theme="western"] #tv[data-mode="home"] .screen,html[data-theme="western"] #tv[data-mode="guide"] .screen,html[data-theme="western"] #tv[data-mode="od"] .screen{border-radius:6px;border:4px solid transparent;background:linear-gradient(#000,#000) padding-box,var(--wrope) border-box;box-shadow:0 12px 34px rgba(0,0,0,.65)}
+html[data-theme="western"] #cable-ticker{background:linear-gradient(180deg,#3a2414,#1e120a);border-top:3px solid transparent;border-image:var(--wrope) 3}
+html[data-theme="western"] #cable-ticker .tk-brand{background:var(--wposter);color:#2b1a10;border-radius:3px;font-family:var(--disp);font-weight:400}
+/* Rye on headings (display sizes only), Inter everywhere else */
+html[data-theme="western"] .hh-title,html[data-theme="western"] .row h2,html[data-theme="western"] .od-logo,html[data-theme="western"] .pane h1,html[data-theme="western"] .pane h2,html[data-theme="western"] .dt-body h2,html[data-theme="western"] .dlg-t,html[data-theme="western"] .odx h1,html[data-theme="western"] .odx-page h1,html[data-theme="western"] .g-ititle,html[data-theme="western"] .bn-title{font-family:var(--disp)!important;font-weight:400!important;letter-spacing:.01em;color:#f3d98e;text-shadow:0 2px 0 #1e120a,0 3px 8px rgba(0,0,0,.55)}
+html[data-theme="western"] .row h2 small{font-family:var(--ui);color:var(--tx3);text-shadow:none}
+/* every Cable logo becomes the Western logo; selector specificity beats the logo picker and holiday.js */
+html[data-theme="western"] body img.nv-logo,html[data-theme="western"] body img.brand,html[data-theme="western"] body img.cbi-logo,html[data-theme="western"] body img[src$="cable-logo.png"],html[data-theme="western"] body img[src$="cable-logo-marble.png"],html[data-theme="western"] body img[src$="cable-logo-modern.png"],html[data-theme="western"] body img[src$="cable-logo-rust.png"],html[data-theme="western"] body img[src$="cable-logo-xmas.png"]{content:url(cable-logo-western.png)!important;object-fit:contain!important;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))!important;background:none!important;padding:0!important}
+html[data-theme="western"] .nv-logo{height:4rem!important;width:auto!important;margin:-.45rem 0 -.3rem!important}
+@media (max-width:700px){html[data-theme="western"] .nv-logo{height:2.8rem!important}}
+/* redesign On Demand pages (beta.css paints them navy "Porcelain" under every theme): re-skin in leather + parchment */
+html.cbeta[data-theme="western"] body #od.odx-on,html.cbeta[data-theme="western"] body .odx{
+  --tx:#f6e9cc;--tx2:#e0c79c;--tx3:#b39468;--pf:#e0b866;--pf2:#c24a2a;
+  --porc:linear-gradient(180deg,#f1deb4 0%,#e6cd98 55%,#d6b67c 100%);
+  --porc-sh:inset 0 1px 0 #fff3d6,0 0 0 3px #c9a24a,0 0 0 6px #a33b20,0 .5rem 1.4rem rgba(0,0,0,.55);
+  --glass:linear-gradient(180deg,rgba(90,57,32,.92),rgba(52,32,18,.94));
+  --glass-sh:inset 0 1px 0 rgba(255,226,180,.14),inset 0 0 0 1px rgba(216,185,138,.4);
+  --ink:#2b1a10;--ink2:#5a3920;
+  --disp:CableRye,"Rockwell",Georgia,serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+html.cbeta[data-theme="western"] body .bx-ht{font-weight:400;letter-spacing:.005em;color:#f3d98e;text-shadow:0 2px 0 #1e120a,0 4px 12px rgba(0,0,0,.6)}
+html.cbeta[data-theme="western"] body .bx-hero{box-shadow:0 0 0 3px #e6cd98,0 0 0 6px #4a2e19,0 14px 34px rgba(0,0,0,.6)}
+html.cbeta[data-theme="western"] body .od-logo .odl1,html.cbeta[data-theme="western"] body .od-logo .odl2{font-family:var(--disp);font-weight:400}
+html.cbeta[data-theme="western"] body .od-logo .odl2{color:#e0b866}
+.tp-pv.m-western{background:repeating-linear-gradient(178deg,rgba(255,220,170,.05) 0 2px,transparent 2px 7px),linear-gradient(180deg,#3a2414,#1e120a);border:2px solid #c9a24a!important;border-radius:5px!important;font-family:Inter,system-ui,sans-serif;color:#f6e9cc}
+.tp-pv.m-western .tp-pv-top b{font-family:CableRye,Georgia,serif;font-weight:400;color:#f3d98e}
+.tp-pv.m-western .tp-pv-grid i{background:linear-gradient(180deg,rgba(90,57,32,.9),rgba(52,32,18,.92));color:#f6e9cc;border:1px solid rgba(216,185,138,.4);border-radius:3px}
+.tp-pv.m-western .tp-pv-grid i.hi{background:linear-gradient(180deg,#f1deb4,#d6b67c);color:#2b1a10}
+.tp-pv.m-western .tp-pv-grid i.ch{justify-content:center}
