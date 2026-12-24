@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Roku Beta · Sign-ups</title>
+<meta name="theme-color" content="#f7f7f5">
+<link rel="icon" type="image/png" href="/favicon-32.png?v=m1" sizes="32x32">
+<!-- 2026-12-24 Owner-only list of Roku Beta sign-ups (cable-beta worker). Sign in with a Cable owner account
+     (OWNERS in workers/cable-accounts); everyone else sees "Private". Not linked anywhere. -->
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Sora;src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f7f7f5 url(/beta/marble.jpg) center/cover fixed;color:#1b1d21;font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:1100px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 14px 40px}
+.card{background:rgba(255,255,255,.95);border:1px solid #e3e3df;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.07);margin-bottom:14px}
+h1{font:800 1.4rem/1.15 Sora,Inter,sans-serif;margin:0 0 4px}
+p{margin:0 0 10px;color:#3c3f45}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.muted{color:#6a6e76;font-size:.85rem}
+.kp{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.kp div{background:#1b1d21;color:#fff;border-radius:12px;padding:10px 14px;min-width:96px}
+.kp b{display:block;font:800 1.5rem/1 Sora,Inter,sans-serif}
+.kp span{font-size:.75rem;color:#b9bcc4}
+.btn{display:inline-block;padding:10px 16px;border-radius:999px;border:0;background:#2557d6;color:#fff;font:700 .92rem/1 Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:#ecece8;color:#1b1d21}.btn.red{background:#fbe5e8;color:#a0102a}
+.btn:disabled{opacity:.55}
+input{padding:10px 12px;border-radius:10px;border:2px solid #d9d9d4;font:500 .95rem Inter,sans-serif;width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{width:90px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #ecece8;vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:#6a6e76}
+td.n{font-weight:800;font-family:Sora,Inter,sans-serif}
+td .em{font-weight:700;word-break:break-all}
+td .nt{white-space:pre-wrap;color:#3c3f45;max-width:280px}
+.empty{text-align:center;color:#6a6e76;padding:24px 0}
+.gate{max-width:380px;margin:12vh auto 0;text-align:center}
+.gate form{display:grid;gap:10px;margin-top:14px}
+.err{color:#c4142b;font-weight:700;min-height:1.2em;font-size:.9rem}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #999;border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:720px){thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid #e3e3df;padding:10px 0}td{border:0;padding:3px 0}td[data-k]:before{content:attr(data-k) ": ";color:#6a6e76;font-size:.8rem}}
+</style>
+</head>
+<body>
+<main id="m"><div class="card"><span class="spin"></span> Loading…</div></main>
+<script>
+(function () {
+  "use strict";
+  var ACC = "https://cable-accounts.cable-tv.workers.dev", API = "https://cable-beta.cable-tv.workers.dev", TK = "cable_studio";
+  var D = document, m = D.getElementById("m"), S = { tok: "", me: null };
+  function $(s) { return D.querySelector(s); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function tokLoad() {
+    try { var t = localStorage.getItem(TK); if (t) return t; } catch (e) {}
+    try { if (localStorage.getItem(TK + "_out")) return ""; var s = JSON.parse(localStorage.getItem("hvplus_session") || "null"); if (s && /^cas_/.test(s.access_token || "")) return s.access_token; } catch (e) {}
+    return "";
+  }
+  function call(path, body) {
+    return fetch(API + path, { method: body ? "POST" : "GET", headers: Object.assign({ Authorization: "Bearer " + S.tok }, body ? { "Content-Type": "application/json" } : {}), body: body ? JSON.stringify(body) : undefined, cache: "no-store" })
+      .then(function (r) {
+        if (r.status === 401) { signOut(true); throw "signin"; }
+        if (r.status === 403) { gate("private"); throw "private"; }
+        return r;
+      });
+  }
+  function signOut(soft) {
+    var t = S.tok; S.tok = ""; try { localStorage.removeItem(TK); } catch (e) {}
+    if (!soft) { try { localStorage.setItem(TK + "_out", "1"); } catch (e) {} }
+    if (!soft && t) { var main = ""; try { main = (JSON.parse(localStorage.getItem("hvplus_session") || "{}") || {}).access_token || ""; } catch (e) {}
+      if (t !== main) fetch(ACC + "/logout", { method: "POST", headers: { Authorization: "Bearer " + t } }).catch(function () {}); }
+    gate("signin");
+  }
+  function gate(kind, msg) {
+    if (kind === "private") {
+      m.innerHTML = '<div class="card gate"><h1>Private</h1><p>Only Cable\u2019s owner can see this.' + (S.me ? "<br>Signed in as " + esc(S.me.email) : "") + '</p><button class="btn alt" id="so">Sign out</button></div>';
+      $("#so").onclick = function () { signOut(); }; return;
+    }
+    m.innerHTML = '<div class="card gate"><h1>Roku Beta sign-ups</h1><p>Sign in with your Cable account.</p><form id="f">'
+      + '<input type="email" id="em" autocomplete="username" placeholder="Email" required><input type="password" id="pw" autocomplete="current-password" placeholder="Password" required>'
+      + '<div class="err" id="er">' + esc(msg || "") + '</div><button class="btn" id="go">Sign in</button></form></div>';
+    $("#f").onsubmit = function (e) {
+      e.preventDefault(); var b = $("#go"); b.disabled = true; $("#er").textContent = "";
+      fetch(ACC + "/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: $("#em").value.trim(), password: $("#pw").value }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (x) {
+          if (!x.ok || !x.j.access_token) throw (x.j && x.j.msg) || "Sign-in failed.";
+          S.tok = x.j.access_token; try { localStorage.setItem(TK, S.tok); localStorage.removeItem(TK + "_out"); } catch (e) {} check();
+        }).catch(function (mm) { b.disabled = false; $("#er").textContent = typeof mm === "string" ? mm : "Couldn\u2019t reach Cable."; });
+    };
+  }
+  function check() {
+    if (!S.tok) return gate("signin");
+    fetch(ACC + "/owner/me", { headers: { Authorization: "Bearer " + S.tok }, cache: "no-store" }).then(function (r) {
+      if (r.status === 401) { S.tok = ""; try { localStorage.removeItem(TK); } catch (e) {} return gate("signin"); }
+      return r.json().then(function (j) { S.me = j; if (!j.owner) return gate("private"); load(); });
+    }).catch(function () { gate("signin", "Couldn\u2019t reach Cable. Check your connection."); });
+  }
+  function when(iso) { try { return new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " ET"; } catch (e) { return iso; } }
+  function load() {
+    call("/list").then(function (r) { return r.json(); }).then(render).catch(function (e) { if (e !== "signin" && e !== "private") m.innerHTML = '<div class="card">Couldn\u2019t load the list. <button class="btn alt" id="rt">Retry</button></div>', $("#rt").onclick = load; });
+  }
+  function render(j) {
+    var rows = j.entries.map(function (e) {
+      return '<tr><td class="n" data-k="Spot">#' + e.spot + '</td><td data-k="Name">' + esc(e.name) + '</td><td data-k="Roku email"><span class="em">' + esc(e.roku_email) + '</span></td>'
+        + '<td data-k="Device">' + esc(e.device) + (e.device_other ? "<br><span class=muted>" + esc(e.device_other) + "</span>" : "") + '</td>'
+        + '<td data-k="Watches">' + esc(e.freq) + '</td><td data-k="Cable account">' + (esc(e.cable_email) || "<span class=muted>—</span>") + '</td>'
+        + '<td data-k="Note"><div class="nt">' + (esc(e.notes) || "<span class=muted>—</span>") + '</div></td><td data-k="Signed up">' + esc(when(e.created_at)) + '</td>'
+        + '<td><button class="btn red rm" data-e="' + esc(e.roku_email) + '">Remove</button></td></tr>';
+    }).join("");
+    m.innerHTML = '<div class="card"><div class="top"><div><h1>Roku Beta sign-ups</h1><div class="muted">Public page: <a href="/roku-beta/">watch.cable-tv.workers.dev/roku-beta/</a></div></div>'
+      + '<div class="muted" style="text-align:right">' + esc(S.me.email) + '<br><a href="#" id="so">Sign out</a></div></div>'
+      + '<div class="kp"><div><b>' + j.taken + '</b><span>taken</span></div><div><b>' + Math.max(0, j.cap - j.taken) + '</b><span>left</span></div><div><b>' + j.cap + '</b><span>spots</span></div><div><b>' + (j.open ? "Open" : "Full") + '</b><span>status</span></div></div>'
+      + '<div class="row"><button class="btn" id="csv">Download CSV</button><button class="btn alt" id="cp">Copy Roku emails</button><button class="btn alt" id="rf">Refresh</button>'
+      + '<span class="muted" style="margin-left:auto">Spots:</span><input type="number" id="cap" min="1" max="1000" value="' + j.cap + '"><button class="btn alt" id="sc">Set</button></div><div class="err" id="er"></div></div>'
+      + '<div class="card">' + (rows ? '<table><thead><tr><th>#</th><th>Name</th><th>Roku email</th><th>Device</th><th>Watches</th><th>Cable account</th><th>Note</th><th>Signed up</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' : '<div class="empty">No sign-ups yet.</div>') + '</div>';
+    $("#so").onclick = function (e) { e.preventDefault(); signOut(); };
+    $("#rf").onclick = load;
+    $("#cp").onclick = function () { var t = j.entries.map(function (e) { return e.roku_email; }).join("\n"); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $("#cp").textContent = "Copied"; }).catch(function () { prompt("Roku emails", t); }); };
+    $("#csv").onclick = function () {
+      call("/list?format=csv").then(function (r) { return r.blob(); }).then(function (b) { var a = D.createElement("a"); a.href = URL.createObjectURL(b); a.download = "cable-roku-beta.csv"; D.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); });
+    };
+    $("#sc").onclick = function () {
+      var n = parseInt($("#cap").value, 10); if (!(n >= 1)) return;
+      call("/owner/cap", { cap: n }).then(function (r) { return r.json(); }).then(function (x) { if (x.error) $("#er").textContent = x.msg || x.error; else load(); });
+    };
+    Array.prototype.forEach.call(D.querySelectorAll(".rm"), function (b) {
+      b.onclick = function () {
+        var em = b.getAttribute("data-e"); if (!confirm("Remove " + em + " from the Roku Beta? Their spot opens up again.")) return;
+        call("/owner/remove", { email: em }).then(function (r) { return r.json(); }).then(function (x) { if (x.error) $("#er").textContent = x.msg || x.error; else load(); });
+      };
+    });
+  }
+  S.tok = tokLoad(); check();
+})();
+</script>
+</body>
+</html>

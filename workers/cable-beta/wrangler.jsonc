@@ -1,0 +1,11 @@
+// Cloudflare Worker "cable-beta" (account 6b4b77a1384887b1f8d9639169296604, https://cable-beta.cable-tv.workers.dev/).
+// Roku Beta sign-ups (first come, first served). Secret ADMIN_KEY is set separately and never committed.
+{
+  "name": "cable-beta",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "BETA", "class_name": "Beta" }] },
+  "services": [{ "binding": "ACCOUNTS", "service": "cable-accounts" }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Beta"] }]
+}
