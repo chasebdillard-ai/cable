@@ -15130,17 +15130,18 @@ forever hardcore the documentary	m	1464	0	Forever Hardcore: The Documentary	2005
 the authentic untold story of ecw	m	1465	0	The Authentic Untold Story of ECW	0
 superman	m	1466	0	Superman	2025
 prey	m	1467	0	Prey	2022
+corey feldman vs the world	m	1468	0	Corey Feldman vs. The World	2025
 action	g	0	0	Action	643
 adventure	g	1	0	Adventure	360
 animation	g	2	1	Animation	300
 comedy	g	3	0	Comedy	1029
 crime	g	4	0	Crime	283
-documentary	g	5	0	Documentary	96
+documentary	g	5	0	Documentary	97
 drama	g	6	0	Drama	724
 family	g	7	1	Family	287
 fantasy	g	8	0	Fantasy	293
 horror	g	9	0	Horror	226
-music	g	10	0	Music	143
+music	g	10	0	Music	144
 mystery	g	11	0	Mystery	116
 reality	g	12	0	Reality	101
 romance	g	13	0	Romance	282
@@ -15200,7 +15201,7 @@ cable combat	n	32	0	Cable Combat	36
 dc	n	33	0	DC	34
 comedy central	n	34	0	Comedy Central	27
 spike	n	35	0	Spike	20
-vh1	n	36	0	VH1	34
+vh1	n	36	0	VH1	35
 usa network	n	37	0	USA Network	12
 fox kids	n	38	0	Fox Kids	19
 cable guide	n	39	0	Cable Guide	7
