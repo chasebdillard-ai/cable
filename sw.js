@@ -15,7 +15,7 @@ try { importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js")
    - epg.json: stale-while-revalidate (instant guide + silent background refresh)
    - versioned files (?v=<hash>: app.js, app.css, live.json, catalog.json ...), logos, fonts, icons: cache first
    - everything else (YouTube, video streams, guide APIs, Supabase, relays): not touched */
-var V = "cable-plus-v70"; /* v70 (2026-12-24): TV sign-in works with the remote; phone sign-in QR -> /link/. v69 (2026-12-24): desktop mouse can slide rows (railnav.js), On Demand pages laid out under era themes. v68 (2026-12-24): Watch Later (watchlater.js). v67 (2026-12-23): never touches /studio/ (owner-only apps with their own workers) */
+var V = "cable-plus-v71"; /* v71 (2026-12-24): Cable Play (play.js: Points, Pick 'Em, Bingo, Trivia, Share a Moment, Request Line, First Look, Premiere Night) + Profile Pack. v70 (2026-12-24): TV sign-in works with the remote; phone sign-in QR -> /link/. v69 (2026-12-24): desktop mouse can slide rows (railnav.js), On Demand pages laid out under era themes. v68 (2026-12-24): Watch Later (watchlater.js). v67 (2026-12-23): never touches /studio/ (owner-only apps with their own workers) */
 /* S: long-lived cache for logos, fonts, images and ?v=<hash> files. It is NOT wiped when V changes,
    so a lineup push no longer forces every TV to re-download 600+ logos and the 1.7 MB catalog.
    Old ?v= copies of the same file are pruned when a new one is stored. */

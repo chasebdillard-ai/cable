@@ -1,0 +1,27 @@
+{
+  "_about": "Cable Play settings (2026-12-24). Read by play.js (app) and the cable-play worker (every 5 min). Owner-tunable: change numbers here and push. points = Cable Points earned; redeem = what points buy (days of Cable+, max 31 per option); bingo.channels = live channel ids where Cable Bingo runs (match = optional regex on the program title); bingo.squares = the moments a card draws from (24 per card); trivia.every_min = minimum minutes between Trivia Breaks.",
+  "points": { "watch_per_10min": 5, "watch_daily_cap": 60, "streak_daily": 10, "streak_week_bonus": 50, "pick_correct": 25, "pick_double_mult": 2, "pick_event_winner": 100, "bingo_win": 50, "trivia_correct": 5, "trivia_daily_cap": 25 },
+  "redeem": [ { "id": "plus7", "cost": 1000, "days": 7, "label": "7 days of Cable+" } ],
+  "season": { "name": "2027 Season", "start": "2026-12-01" },
+  "trivia": { "every_min": 20, "first_min": 6 },
+  "reqline": { "per_day": 3, "open_max": 10 },
+  "bingo": {
+    "channels": [
+      { "ch": "wrestlingnet" },
+      { "ch": "wwf" },
+      { "ch": "mynetworktv", "match": "SmackDown|WWE|Wrestl" },
+      { "ch": "spike", "match": "TNA|Impact|WWE|Wrestl|UFC" },
+      { "ch": "upn", "match": "WWE|Wrestl|SmackDown|Mixed Match" }
+    ],
+    "squares": [
+      "Pyro on an entrance", "Title belt held high", "Finisher hits", "Kick-out at 2.9", "Ref gets knocked down", "Steel chair shot",
+      "Someone goes through a table", "Run-in interference", "Heel cheats to win", "Promo in the ring", "Crowd chants \"This is awesome\"",
+      "Count-out", "Disqualification", "Tag team miscommunication", "Dive to the outside", "Submission hold", "Someone taps out",
+      "Clean pinfall win", "Commentator yells \"Oh my!\"", "Manager at ringside", "Backstage segment", "Surprise return", "Title changes hands",
+      "Ladder comes out", "Wrestler grabs the mic", "Slap to the face", "Brawl in the crowd", "Ref checks on a hurt wrestler", "Hair pull",
+      "Low blow", "Roll-up out of nowhere", "Moonsault", "Suplex", "Spear", "Powerbomb", "DDT", "Big boot", "Clothesline over the top rope",
+      "Belt shot", "Handshake after the match", "Fan sign on camera", "Slow-motion replay of the finish", "Masked wrestler", "Top-rope elbow drop",
+      "Referee argues with a wrestler", "Double count-out tease", "Someone thrown into the steel steps", "Wrestler poses on the turnbuckle"
+    ]
+  }
+}

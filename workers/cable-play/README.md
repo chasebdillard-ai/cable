@@ -1,0 +1,35 @@
+# cable-play (Cloudflare Worker + Durable Object)
+
+Backend for **Cable Play** (2026-12-24): Cable Points, Pick 'Em (+ Pick 'Em Pro), Cable Bingo, Trivia Break,
+Request Line, First Look and Premiere Night. Client: `play.js` (both looks, phones/computers/TVs). Owner page:
+`/studio/play/` (sources `studio/_src/play.*`). Settings: `play.json` (repo root, read every 5 min).
+
+- URL: https://cable-play.cable-tv.workers.dev  ·  account 6b4b77a1384887b1f8d9639169296604
+- One SQLite DO (`Play`, name `all`). No secrets. Sessions are checked with cable-accounts `/session` over the
+  `ACCOUNTS` service binding (cached 10 min). Owners: chasebdillard@icloud.com, officialcable@protonmail.com.
+- Deploy: `./deploy.sh` (CLOUDFLARE_API_TOKEN or the auth gateway). First deploy used `MIGRATE=1`.
+- Trivia answers live only in `trivia.js` (bundled into the worker, never served). Regenerate with
+  `/workspace/work/features-qa/mktrivia.py` or edit by hand (keep ids stable).
+
+## Endpoints (JSON, CORS: Cable origins)
+Public: `GET /firstlook` · `GET /trivia/shows` · `GET /trivia/q?s=<show>&x=<ids>` · `POST /trivia/a {id,c}` ·
+`GET /bingo/winners?air=` · `POST /bingo/win {ch,start,title,dev,marks}` · `GET /pickem[?ph=]` ·
+`GET /pickem/board?e=<event|season>&l=<league>` · `GET /premiere/<id>`
+
+Signed in (Bearer cas_…): `GET|POST /me {ph}` · `POST /checkin` · `POST /watch {m}` · `POST /redeem {id}` ·
+`POST /pickem/pick {e,m,dbl,ph}` · `POST /league/create {name,ph}` · `POST /league/join {code}` · `POST /league/leave {code}` ·
+`GET /leagues` · `POST /req {kind,text,ph}` · `GET /req` · `POST /premiere {title,start,slot,chname,src,ph}` ·
+`POST /premiere/cancel {id}` · `GET /premieres`
+
+Owner: `GET /owner/overview` · `POST /owner/event {id?,title,sub,starts,status,matches}` · `POST /owner/event/result {e,m,w}` ·
+`POST /owner/event/final {e}` · `POST /owner/event/delete {e,force}` · `POST /owner/req {id,status,note}` ·
+`POST /owner/firstlook {items}`
+
+## Rules
+- Points need a signed-in account. Watch credit = minutes since the last ping (max 5), daily cap; trivia once per
+  question per ET day, daily cap; Bingo once per account and per device per airing, 12 wins/hour per IP.
+- Redemption (default 1,000 pts = 7 days) sets `plus_until` on the account; the app turns Cable+ on through
+  `CABLE_PERKS._ptsSet` on every device signed in to it, and members-only server actions accept it.
+- Cable+ check for members-only actions: points unlock, card subscription by account email (perks.json `subs`), or the
+  device's code hash `ph` listed in perks.json (bound to the first account that uses it; honor-level like Cable+ codes).
+- After Dark (`afterdark`, `#ad`) is refused everywhere (Bingo, First Look, Premiere).

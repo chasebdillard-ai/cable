@@ -1,0 +1,6 @@
+:root{--ac:#c8102e}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem}.form label{display:flex;flex-direction:column;gap:.25rem;font-size:.8rem;color:var(--tx3)}
+.form input,.form select,.mt input,.rq input,td input,td select{font:inherit;font-size:.95rem;padding:.5rem .6rem;border-radius:8px;border:1px solid var(--ln);background:#fff;color:inherit}
+.mt{border-top:1px solid var(--ln);padding:.6rem 0}.mt .mq{flex:1;min-width:240px}.op{display:inline-flex;gap:.3rem;align-items:center;margin:.15rem .4rem .15rem 0}
+.rq{border-top:1px solid var(--ln);padding:.7rem 0}.rq .nt{flex:1;min-width:200px}.badge.late{background:#fde2e2;color:#a11}
+h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:1.1rem 0 .3rem}.cfg{font-size:.8rem;overflow:auto;background:#f2f2ef;padding:.8rem;border-radius:8px}

@@ -1,0 +1,12 @@
+{
+  // Cable Play (Points, Pick 'Em, Bingo, Trivia, Request Line, First Look, Premiere Night). Deployed by deploy.sh
+  // (Cloudflare API script upload) or `npx wrangler deploy`. No secrets. Sessions are checked with cable-accounts over the
+  // ACCOUNTS service binding.
+  "name": "cable-play",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "PLAY", "class_name": "Play" }] },
+  "services": [{ "binding": "ACCOUNTS", "service": "cable-accounts" }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Play"] }]
+}

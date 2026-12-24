@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds Cable's private Studio apps (owner only) from these sources:
-   studio/live/  Cable Live Ratings   (core + live)   studio/od/  Cable On Demand Ratings (core + od)
+   studio/live/  Cable Live Ratings   (core + live)   studio/od/  Cable On Demand Ratings (core + od)   studio/play/  Cable Play Admin (core + play, 2026-12-24)
 Each app: index.html (CSS/JS inlined), manifest.webmanifest, sw.js (network only), icons. Run: python3 studio/_src/build.py
 Icons come from studio/_src/icons/{live,od}_1024.png."""
 import json, os
@@ -10,6 +10,7 @@ rd = lambda f: open(os.path.join(H, f), encoding="utf-8").read()
 APPS = {
   "live": dict(name="Cable Live Ratings", short="Cable Live", theme="#8f0f24", desc="Private live TV ratings for Cable's owner."),
   "od": dict(name="Cable On Demand Ratings", short="Cable OD", theme="#08706c", desc="Private On Demand ratings for Cable's owner."),
+  "play": dict(name="Cable Play Admin", short="Cable Play", theme="#c8102e", desc="Private Cable Play controls for Cable's owner: Pick 'Em, Request Line, First Look."),
 }
 for k, a in APPS.items():
   out = os.path.join(ROOT, k); os.makedirs(out, exist_ok=True)

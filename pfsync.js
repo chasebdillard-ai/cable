@@ -212,7 +212,7 @@
   function cleanProf(v) {
     v = v || {};
     return { name: String(v.name || "Profile").replace(/[<>]/g, "").slice(0, 20), av: String(v.av || "\ud83d\ude00").slice(0, 8),
-      col: /^#[0-9a-fA-F]{3,8}$/.test(v.col || "") ? v.col : "#e8173f", kids: !!v.kids, c: String(v.c || "").slice(0, 16), img: (typeof v.img === "string" && v.img.length < 40000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v.img)) ? v.img : "" };
+      col: /^#[0-9a-fA-F]{3,8}$/.test(v.col || "") ? v.col : "#e8173f", kids: !!v.kids, c: String(v.c || "").slice(0, 16), ax: /^[a-z]{2,12}$/.test(v.ax || "") ? v.ax : "", img: (typeof v.img === "string" && v.img.length < 40000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v.img)) ? v.img : "" };
   }
 
   // write the merged doc back into localStorage + the profiles state object

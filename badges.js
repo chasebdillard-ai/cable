@@ -18,6 +18,7 @@
   var DEFS = [
     ["founder", "\ud83d\udc51", "Founder", "Lifetime Cable+ member", 100],
     ["streak30", "\ud83c\udfc6", "Cable Lifer", "Watch 30 days in a row", 90],
+    ["pickem", "\ud83e\udd47", "Pick \u2019Em Champ", "Win a Pick \u2019Em event in Cable Play (Pick \u2019Em Pro)", 85],
     ["finisher", "\ud83c\udfc1", "Series Finisher", "Watch the last episode of a series in On Demand", 80],
     ["eventjunkie", "\ud83c\udf9f", "Event Junkie", "Catch 5 different specials or premieres live", 75],
     ["streak7", "\ud83d\udd25", "Week Warrior", "Watch 7 days in a row", 70],
@@ -38,7 +39,7 @@
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function dkey(t) { var d = new Date(t); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
   function prevKey(k) { var p = k.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2], 12); d.setDate(d.getDate() - 1); return dkey(d.getTime()); }
-  function blank() { return { v: 1, e: {}, days: {}, nite: {}, morn: {}, sp: {}, od: {}, fin: {}, lg: {}, surf: { d: "", ids: [] }, best: 0, hosted: 0 }; }
+  function blank() { return { v: 1, e: {}, days: {}, nite: {}, morn: {}, sp: {}, od: {}, fin: {}, lg: {}, pk: {}, surf: { d: "", ids: [] }, best: 0, hosted: 0 }; }
   function norm(b) {
     var o = blank(); if (!b || typeof b !== "object") return o;
     for (var k in o) if (b[k] != null && typeof b[k] === typeof o[k]) o[k] = b[k];
@@ -71,6 +72,7 @@
     if (bingeHit) q.push("binge");
     if (count(b.lg) >= 1) q.push("firstword");
     if (count(b.lg) >= 3) q.push("regular");
+    if (count(b.pk)) q.push("pickem");
     return q;
   }
   // awards new badges into b.e (members only). Returns the list of newly earned ids.
@@ -88,7 +90,7 @@
     a = norm(a); b = norm(b); var o = norm(JSON.parse(JSON.stringify(a))), k;
     for (k in b.e) if (!o.e[k] || b.e[k] < o.e[k]) o.e[k] = b.e[k];
     ["days", "nite", "morn", "sp"].forEach(function (f) { for (var x in b[f]) o[f][x] = Math.max(o[f][x] || 0, b[f][x] || 0); });
-    ["fin", "lg"].forEach(function (f) { for (var x in b[f]) o[f][x] = 1; });
+    ["fin", "lg", "pk"].forEach(function (f) { for (var x in b[f]) o[f][x] = 1; });
     for (k in b.od) { o.od[k] = o.od[k] || {}; for (var s in b.od[k]) o.od[k][s] = Math.max(o.od[k][s] || 0, b.od[k][s]); }
     o.best = Math.max(a.best || 0, b.best || 0); if (b.hosted) o.hosted = 1;
     if (b.surf.d > o.surf.d) o.surf = b.surf;
@@ -183,6 +185,13 @@
   function top(n) { var b = load(); return member() ? ranked(b.e).slice(0, n || 3) : []; }
   function icons(ids) { return (ids || []).filter(function (id) { return BY[id]; }).map(function (id) { return '<i class="bd-ic" title="' + CX.esc(BY[id][2]) + '">' + BY[id][1] + "</i>"; }).join(""); }
   function topHTML(n) { return icons(top(n)); }
+  // 2026-12-24 Pick 'Em Pro: play.js reports each Pick 'Em event this account won (the cable-play worker decides); the
+  // trophy badge is awarded while Cable+ is on, like every badge
+  function trophy(eid) {
+    eid = String(eid || "").slice(0, 20); if (!eid) return;
+    var b = load(); if (!b.pk[eid]) { b.pk[eid] = 1; save(b); }
+    if (member() && !b.e.pickem) { b.e.pickem = Date.now(); save(b); try { pop("pickem"); } catch (e) {} }
+  }
   function mergeRaw(raw) { try { var r = typeof raw === "string" ? JSON.parse(raw) : raw; save(merge(load(), r)); return true; } catch (e) { return false; } }
 
   /* ---------- panel ---------- */
@@ -232,5 +241,5 @@
   setInterval(function () { try { if (!kids()) tick(); } catch (e) {} }, TICK * 1000);
   CX.remote("badges", "Badges", "\ud83c\udfc5", open);
 
-  W.CABLE_BADGES = { open: open, top: top, topHTML: topHTML, icons: icons, note: note, merge: merge, mergeRaw: mergeRaw, load: load, DEFS: DEFS, BY: BY, streak: function () { return streak(load().days, dkey(Date.now())); } };
+  W.CABLE_BADGES = { trophy: trophy, open: open, top: top, topHTML: topHTML, icons: icons, note: note, merge: merge, mergeRaw: mergeRaw, load: load, DEFS: DEFS, BY: BY, streak: function () { return streak(load().days, dkey(Date.now())); } };
 })(typeof window !== "undefined" ? window : this);

@@ -103,6 +103,7 @@
     });
   }
   function acctApply() {
+    var sx = sess(); if (st && st.pts && (!sx || sx.user.id.toLowerCase() !== st.uid)) { st = {}; write(LS, null); } // Cable Points unlock: that account only
     var a = ACC, ue = a && a.eh ? subsOf(a.eh) : 0, ua = a ? subsOf(a.h) : 0, u = ue || ua, was = on();
     var mh = a ? (ue ? a.eh : a.h) : "", mc = a ? (ue ? a.ecode : a.code) : "";
     if (a && u) {
@@ -116,6 +117,19 @@
     if (box) render();
   }
   function acctCheck() { return acctRefresh().then(acctApply); }
+  // 2026-12-24 Cable Points (play.js): redeeming points turns Cable+ on for the signed-in account until "until"; the worker
+  // cable-play keeps the real ledger and play.js re-reads it on every start, so this follows the account to each device.
+  function ptsSet(until, uid) {
+    uid = String(uid || "").toLowerCase(); var was = on(), x = sess();
+    if (until > Date.now() && uid && x && x.user.id.toLowerCase() === uid) {
+      if (was && !st.pts && st.until >= until) return; // a longer membership already runs here
+      if (st && st.pts && st.until === until && st.uid === uid) return;
+      st = { h: "pts:" + uid.slice(0, 8), until: until, at: Date.now(), pts: 1, uid: uid }; write(LS, st);
+      try { W.dispatchEvent(new CustomEvent("cable-perks", { detail: { on: true } })); } catch (e) {}
+      if (!was) toast("\u2726 Cable+ is on from your Cable Points.", 4500);
+    } else if (st && st.pts && (!(until > Date.now()) || !x || x.user.id.toLowerCase() !== st.uid)) { st = {}; write(LS, null); }
+    if (box) render();
+  }
   setInterval(function () { var r = null; try { r = localStorage.getItem(SKEY); } catch (e) {} if (r !== accRaw) acctCheck(); }, 4000);
   function pend() { var p = read(LS_PEND); return p && p.code && Date.now() - (+p.at || 0) < 7 * DAY ? p : null; }
   function setPend(code, plan) { var p = { code: code, plan: plan, at: Date.now() }; write(LS_PEND, p); return p; }
@@ -149,7 +163,7 @@
         cfg.price = sl.price;
         if (cfg.plans && cfg.plans[0]) { cfg.plans = cfg.plans.slice(); cfg.plans[0] = { price: sl.price + " (" + (sl.label || "sale") + ", was " + (sl.was || cfg.plans[0].price) + ")", label: cfg.plans[0].label }; }
       }
-      if (st && st.h && ((termOf(st.h) < 0 && (cfg.forever || []).indexOf(st.h) < 0) || cfg.revoked.indexOf(st.h) >= 0)) { st = {}; write(LS, null); }
+      if (st && st.h && !st.pts && ((termOf(st.h) < 0 && (cfg.forever || []).indexOf(st.h) < 0) || cfg.revoked.indexOf(st.h) >= 0)) { st = {}; write(LS, null); }
       if (ad && ad.h && (cfg.codes_ad || []).indexOf(ad.h) < 0 && (cfg.forever_ad || []).indexOf(ad.h) < 0 && (cfg.codes_ad || []).length) { ad = {}; write(LS_AD, null); }
       if (ad && ad.h && (cfg.revoked || []).indexOf(ad.h) >= 0) { ad = {}; write(LS_AD, null); }
       if (st && st.h && subsOf(st.h) && (st.until !== subsOf(st.h) || !st.sub)) { st.until = subsOf(st.h); st.sub = 1; write(LS, st); } // renewals move the end date
@@ -683,5 +697,5 @@
   // ?perks=home|card|join|unlock opens Cable+ on that screen (join.html's "Open Cable" after a card checkout)
   try { var qv = /[?&]perks=(home|card|join|unlock)(&|$)/.exec(location.search); if (qv) { var qo = function () { setTimeout(function () { if (!box) open(qv[1]); }, 1500); }; if (D.readyState === "complete") qo(); else W.addEventListener("load", qo); } } catch (e) {}
 
-  W.CABLE_PERKS = { welcome: welcome, adOn: adOn, adDaysLeft: function () { return adOn() ? Math.ceil((ad.until - Date.now()) / DAY) : 0; }, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf, cardOn: cardOn, _subsOf: subsOf, _reload: loadCfg, _acct: function () { return ACC; } };
+  W.CABLE_PERKS = { welcome: welcome, adOn: adOn, adDaysLeft: function () { return adOn() ? Math.ceil((ad.until - Date.now()) / DAY) : 0; }, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf, cardOn: cardOn, _subsOf: subsOf, _reload: loadCfg, _acct: function () { return ACC; }, _ptsSet: ptsSet };
 })(window, document);
