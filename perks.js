@@ -423,7 +423,7 @@
       '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="join">\ud83d\udcb5 Cash App / Venmo</button></div>' + backBtn();
     return '<h2>Subscribe with card</h2><p>Pick a plan. Your card is charged now and again each period, so you never have to donate by hand. ' +
       (isTV() ? 'You pay on your phone (secure card checkout by Square).' : 'Secure card checkout by Square.') + '</p>' +
-      (p ? '<div class="pk-status">\u23f3 Waiting for your payment. Cable+ turns on by itself a few minutes after you pay.</div>' : '') +
+      (p ? '<div class="pk-status">\u23f3 No confirmed card payment yet. If you just paid, Cable+ turns on automatically within 15 minutes. If you didn\u2019t finish checking out, pick a plan below or clear this notice.</div>' : '') +
       (ACC ? '<p class="pk-note">\u2714 Signed in' + (ACC.email ? ' as <b>' + esc(ACC.email) + '</b>. Use that same email at checkout and your membership unlocks on every device you sign in to.' : ACC.name ? ' as <b>' + esc(ACC.name) + '</b>. After you pay, enter the email you used at checkout under \u201cAlready subscribed\u201d.' : '.') + '</p>'
         : '<p class="pk-note">Sign in to your Cable account first and use the same email at checkout: your membership then unlocks on every device you sign in to (TV: sign in with your phone). Not signed in? After you pay, enter the email or phone you used at checkout under \u201cAlready subscribed\u201d.</p>' +
           '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="acct">\ud83d\udc64 Sign in / Create account</button></div>') +

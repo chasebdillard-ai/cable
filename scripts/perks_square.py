@@ -123,14 +123,31 @@ def compute(subs, customers, list_of_var, now):
 
 def apply(cfg, active, now):
     """Write the active set into the perks.json dict in place. Returns True if anything but the heartbeat changed."""
-    before = json.dumps([cfg.get("subs"), {k: cfg.get(k) for k in LISTS}], sort_keys=True)
+    def snap(c):
+        return json.dumps([c.get("subs") or {}, {k: sorted(set(c.get(k) or [])) for k in LISTS}], sort_keys=True)
+    before = snap(cfg)
     old = set((cfg.get("subs") or {}).keys())
+    want_lists = {k: set() for k in LISTS}
+    for h, (_, lst) in active.items():
+        want_lists[lst].add(h)
+    new_subs = {h: active[h][0] for h in sorted(active)}
+    changed = False
+    if new_subs != (cfg.get("subs") or {}):
+        changed = True
     for k in LISTS:
-        cfg[k] = [h for h in (cfg.get(k) or []) if h not in old]
-    for h in sorted(active):
-        cfg[active[h][1]].append(h)
-    cfg["subs"] = {h: active[h][0] for h in sorted(active)}
-    changed = before != json.dumps([cfg.get("subs"), {k: cfg.get(k) for k in LISTS}], sort_keys=True)
+        cur = cfg.get(k) or []
+        base = [h for h in cur if h not in old]
+        if set(base) | want_lists[k] != set(cur):
+            changed = True
+    if changed:
+        for k in LISTS:
+            base = [h for h in (cfg.get(k) or []) if h not in old]
+            for h in sorted(want_lists[k]):
+                if h not in base:
+                    base.append(h)
+            cfg[k] = base
+        cfg["subs"] = new_subs
+        changed = before != snap(cfg)
     card = cfg.setdefault("card", {})
     last = card.get("ok")
     try: age = now - datetime.datetime.fromisoformat(last.replace("Z", "+00:00")).timestamp()

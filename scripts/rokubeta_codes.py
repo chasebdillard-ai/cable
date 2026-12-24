@@ -23,7 +23,9 @@ HEX = re.compile(r"^[0-9a-f]{6,16}$")
 
 def apply(cfg, codes, now_ms):
     """codes: [{h, until}] from the Worker. Edits cfg in place; returns (changed, live_count)."""
-    before = json.dumps([cfg.get("codes90"), cfg.get("rokubeta")], sort_keys=True)
+    def snap(c):
+        return json.dumps([sorted(set(c.get("codes90") or [])), c.get("rokubeta") or {}], sort_keys=True)
+    before = snap(cfg)
     want = {}
     for c in codes:
         h, u = str(c.get("h") or ""), int(c.get("until") or 0)
@@ -32,12 +34,16 @@ def apply(cfg, codes, now_ms):
     other = set()  # hashes codes90 holds for other reasons (card subscriptions, sold codes): never touch those
     for k in ("subs",):
         if isinstance(cfg.get(k), dict): other |= set(cfg[k].keys())
-    lst = [h for h in (cfg.get("codes90") or []) if not (h in old and h not in other)]
+    cur = cfg.get("codes90") or []
+    lst = [h for h in cur if not (h in old and h not in other)]
     for h in sorted(want):
         if h not in lst: lst.append(h)
-    cfg["codes90"] = lst
-    cfg["rokubeta"] = {h: want[h] for h in sorted(want)}
-    return before != json.dumps([cfg.get("codes90"), cfg.get("rokubeta")], sort_keys=True), len(want)
+    want_rb = {h: want[h] for h in sorted(want)}
+    changed = set(lst) != set(cur) or want_rb != old
+    if changed:
+        cfg["codes90"] = lst
+        cfg["rokubeta"] = want_rb
+    return before != snap(cfg), len(want)
 
 
 def main(argv):

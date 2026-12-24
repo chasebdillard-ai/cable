@@ -31,8 +31,9 @@ p{margin:0 0 12px;color:#3c3f45}
 .btn.alt{background:#ecece8;color:#1b1d21}
 .note{font-size:.9rem;color:#555;margin-top:14px}
 .code{display:inline-block;font:700 1.45rem/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;background:#1b1d21;color:#7dff4a;padding:.35em .55em;border-radius:8px;margin:4px 0 10px;user-select:all;word-break:break-all}
-.st{display:inline-block;padding:7px 12px;border-radius:999px;background:#ecece8;font-weight:700;margin:4px 0 12px}
+.st{display:inline-block;padding:7px 12px;border-radius:999px;background:#ecece8;color:#1b1d21;font-weight:700;margin:4px 0 12px}
 .st.on{background:#2fbf71;color:#04140a}
+.st.warn{background:#fff3cd;color:#664d03}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 input{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #d9d9d4;font:600 1.1rem/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
 input:focus{border-color:#2557d6;outline:none}
@@ -96,6 +97,7 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
   function cardOn() { var c = cfg && cfg.card, t = c && c.ok ? Date.parse(c.ok) : 0; return !!(c && c.plans && c.plans.length && t > 0 && Date.now() - t < 48 * 36e5); }
   function plans() { return (cfg && cfg.card && cfg.card.plans) || []; }
   function planOf(id) { var r = null; plans().forEach(function (p) { if (p.id === id) r = p; }); return r; }
+  function retryHref() { var sq = q.get("sq"); return sq && planOf(sq) ? "?plan=" + encodeURIComponent(sq) : "./join"; }
   function email() { return (cfg && cfg.card && cfg.card.email) || EMAIL; }
   function renew() { return '<p class="note">Renews automatically. To cancel, email <a href="mailto:' + esc(email()) + '">' + esc(email()) + '</a>.</p>'; }
   function subsOf(h) { var s = cfg && cfg.subs; return s && +s[h] > 0 ? +s[h] : 0; }
@@ -130,34 +132,79 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     [].forEach.call(app.querySelectorAll(".plan"), function (b) { b.onclick = function () { checkout(b.dataset.plan); }; });
     wireFind();
   }
-  // Waits for the sync to list one of `codes`, then turns Cable+ on in this browser and shows the member code.
-  function wait(codes, isAcct, who) {
+  function wireRetry() {
+    var r = D.getElementById("retry");
+    if (r) r.onclick = function () { clearTimeout(timer); write(LS_PEND, null); };
+    var ca = D.getElementById("checkagain");
+    if (ca) ca.onclick = function () { load().then(function () { if (ca._run) ca._run(); }, function () {}); };
+  }
+  // Never claims "Payment received" until perks.json "subs" actually lists one of `codes`.
+  function wait(codes, isAcct, who, fromDone) {
     clearTimeout(timer);
-    var me = acct(), shown = codes[0] || "", first = true;
-    function paint(active) {
-      app.innerHTML = (active ? '<div class="st on">✔ Cable+ is on</div><h1>You’re in. Thank you!</h1>' : '<div class="st"><span class="spin"></span>Activating your membership</div><h1>Payment received. You’re in!</h1>') +
-        (isAcct ? '<p>' + (active ? 'Cable+ is on your Cable account. ' : 'It goes on your Cable account and turns on by itself in a few minutes (usually under 15). ') + 'Every device you sign in to unlocks on its own, TV included.</p>'
-          : active ? '<p>Every perk is unlocked in this browser. Open Cable to start.</p>' : '<p>Looking for the subscription for <b>' + esc(who) + '</b>. It turns on by itself in a few minutes (usually under 15); keep this page open.</p>') +
-        (active && shown ? '<p>Your member code (use it on Roku, a TV or any other device: Cable+ › Enter code):</p><div class="code">' + esc(shown) + '</div>' : '') +
-        renew() + '<div class="row"><a class="btn" href="./?perks=home">Open Cable</a></div>' + (active ? '' : '<hr>' + FIND);
-      if (!active) wireFind();
+    var me = acct(), shown = codes[0] || "", tries = 0, maxTries = 80; // ~20 min at 15 s
+    function paint(state) {
+      if (state === "active") {
+        app.innerHTML = '<div class="st on">✔ Cable+ is on</div><h1>You’re in. Thank you!</h1>' +
+          (isAcct ? '<p>Cable+ is on your Cable account. Every device you sign in to unlocks on its own, TV included.</p>'
+            : '<p>Every perk is unlocked in this browser. Open Cable to start.</p>') +
+          (shown ? '<p>Your member code (use it on Roku, a TV or any other device: Cable+ › Enter code):</p><div class="code">' + esc(shown) + '</div>' : '') +
+          renew() + '<div class="row"><a class="btn" href="./?perks=home">Open Cable</a></div>';
+        return;
+      }
+      var timedOut = state === "timeout";
+      var badge = timedOut
+        ? '<div class="st warn">No active subscription found</div>'
+        : '<div class="st' + (fromDone ? ' warn' : '') + '"><span class="spin"></span>' + (fromDone ? 'Checking for your payment' : 'Checking subscription') + '</div>';
+      var heading = timedOut
+        ? 'No payment confirmed yet'
+        : (fromDone ? 'Waiting for payment confirmation' : 'No active subscription found yet');
+      var body = timedOut
+        ? '<p>We still didn’t find an active Square subscription for <b>' + esc(who) + '</b>. If you didn’t finish paying or your card was declined, you have <b>not</b> been charged.</p><p class="note">If you were charged, make sure you checked with the same email or phone used at checkout, or email <a href="mailto:' + esc(email()) + '">' + esc(email()) + '</a>.</p>'
+        : (fromDone
+          ? '<p>We haven’t received confirmation from Square for <b>' + esc(who) + '</b> yet. If you just completed checkout, it usually turns on within 5–15 minutes — keep this page open and we’ll keep checking.</p><p class="note">Didn’t finish paying or card declined? You have <b>not</b> been charged.</p>'
+          : '<p>We don’t see an active Square subscription for <b>' + esc(who) + '</b> yet. If you just paid, it usually appears within 5–15 minutes — keep this page open and we’ll keep checking.</p><p class="note">Haven’t subscribed yet or payment didn’t go through? Pick a plan to try checkout.</p>');
+      app.innerHTML = badge + '<h1>' + heading + '</h1>' + body +
+        '<div class="row"><a class="btn" id="retry" href="' + esc(fromDone ? retryHref() : './join') + '">' + (fromDone ? 'Try checkout again' : 'Choose a plan') + '</a>' +
+        (timedOut ? '<button class="btn alt" id="checkagain" type="button">Check again</button>' : '') +
+        '<a class="btn alt" href="./?perks=home">Open Cable</a></div>' +
+        '<hr>' + FIND;
+      wireFind();
+      wireRetry();
+      var ca = D.getElementById("checkagain");
+      if (ca) ca._run = function () { tries = 0; paint("pending"); tick(); };
     }
-    paint(false);
-    (function tick() {
-      (first ? Promise.resolve() : load()).then(function () {
-        first = false;
-        for (var i = 0; i < codes.length; i++) {
-          var h = hashOf(codes[i]), u = subsOf(h);
-          if (u) {
-            shown = codes[i];
-            write(LS, isAcct && me ? { h: h, until: u, at: Date.now(), sub: 1, acct: 1, code: shown } : { h: h, until: u, at: Date.now(), sub: 1, code: shown });
-            write(LS_PEND, null);
-            return paint(true);
-          }
+    function checkNow() {
+      for (var i = 0; i < codes.length; i++) {
+        var h = hashOf(codes[i]), u = subsOf(h);
+        if (u) {
+          shown = codes[i];
+          write(LS, isAcct && me ? { h: h, until: u, at: Date.now(), sub: 1, acct: 1, code: shown } : { h: h, until: u, at: Date.now(), sub: 1, code: shown });
+          write(LS_PEND, null);
+          paint("active");
+          return true;
         }
+      }
+      return false;
+    }
+    function tick() {
+      (tries === 0 ? Promise.resolve() : load()).then(function () {
+        if (checkNow()) return;
+        tries++;
+        if (tries === 1) paint("pending");
+        if (tries >= maxTries) { paint("timeout"); return; }
         timer = setTimeout(tick, 15000);
-      }, function () { timer = setTimeout(tick, 20000); });
-    })();
+      }, function () {
+        tries++;
+        if (tries === 1) paint("pending");
+        if (tries >= maxTries) { paint("timeout"); return; }
+        timer = setTimeout(tick, 20000);
+      });
+    }
+    if (!checkNow()) {
+      paint("pending");
+      tries = 1;
+      timer = setTimeout(tick, 15000);
+    }
   }
   function wireFind() {
     var b = D.getElementById("find"), inp = D.getElementById("who"); if (!b || !inp) return;
@@ -165,16 +212,25 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
       var v = inp.value.trim(), e = D.getElementById("err");
       idCode(v).then(function (c) {
         if (!c) { e.textContent = "Type the email or phone number you used at checkout."; return; }
-        wait([c], false, v);
+        e.textContent = "";
+        b.disabled = true; b.textContent = "Checking…";
+        load().then(function () {
+          wait([c], false, v, false);
+        }, function () {
+          b.disabled = false; b.textContent = "Find my subscription";
+          e.textContent = "Couldn’t reach Cable to check right now. Try again.";
+        });
       });
     };
     b.onclick = run; inp.onkeydown = function (ev) { if (ev.key === "Enter") run(); };
   }
   function done() {
     var me = acct();
-    if (me && me.email) return Promise.all([idCode(me.email), codeFrom("cable-perks-acct:" + me.id)]).then(function (r) { wait(r.filter(Boolean), true, me.email); });
-    app.innerHTML = '<div class="st on">✔ Payment received</div><h1>Thank you! One last step</h1><p>Enter the email or phone number you used at checkout to turn on Cable+ in this browser and get your member code for other devices.</p>' + FIND + renew();
+    if (me && me.email) return Promise.all([idCode(me.email), codeFrom("cable-perks-acct:" + me.id)]).then(function (r) { wait(r.filter(Boolean), true, me.email, true); });
+    app.innerHTML = '<div class="st warn">Verify your payment</div><h1>Check your subscription status</h1><p>Enter the email or phone number you used at Square checkout to verify your payment, turn on Cable+ in this browser, and get your member code for other devices.</p><p class="note">If you didn’t finish paying or your card was declined, you have <b>not</b> been charged.</p>' + FIND +
+      '<div class="row"><a class="btn alt" id="retry" href="' + esc(retryHref()) + '">Try checkout again</a><a class="btn alt" href="./?perks=home">Open Cable</a></div>' + renew();
     wireFind();
+    wireRetry();
   }
   load().then(function () {
     if (q.get("done")) return done();
@@ -183,7 +239,10 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     if (plan) return checkout(plan);
     pick();
   }, function () {
-    if (q.get("done")) { cfg = {}; return done(); }
+    if (q.get("done")) {
+      app.innerHTML = '<div class="st warn">Couldn’t verify right now</div><h1>Couldn’t reach Cable</h1><p>We can’t check your payment status right now. If you completed checkout, your membership will turn on automatically once your connection is back.</p><div class="row"><button class="btn" type="button" onclick="location.reload()">Try again</button><a class="btn alt" href="./?perks=home">Open Cable</a></div>';
+      return;
+    }
     app.innerHTML = '<h1>Couldn’t reach Cable</h1><p>Check your connection and reload this page.</p>';
   });
 })();

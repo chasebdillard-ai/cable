@@ -86,6 +86,29 @@ class T(unittest.TestCase):
             self.assertTrue(p["variation"] and p["url"].startswith("https://square.link/"), p)
         self.assertTrue(cfg["card"].get("location"))
 
+    def test_no_ping_pong_with_rokubeta_codes(self):
+        import rokubeta_codes as rb
+        sub_h = ps.code_hash(ps.email_code("sub@example.com"))
+        rb_h = "deadbeef01"
+        ok_ts = datetime.datetime.fromtimestamp(NOW - 60, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        until_ms = NOW * 1000 + 30 * DAY * 1000
+        cfg = {
+            "codes": [],
+            "codes90": [sub_h, rb_h],
+            "codes365": [],
+            "subs": {sub_h: until_ms},
+            "rokubeta": {rb_h: until_ms},
+            "card": {"ok": ok_ts},
+        }
+        order = list(cfg["codes90"])
+        self.assertFalse(ps.apply(cfg, {sub_h: (until_ms, "codes90")}, NOW))
+        self.assertEqual(cfg["codes90"], order)
+        self.assertEqual(cfg["card"]["ok"], ok_ts)
+        changed, live = rb.apply(cfg, [{"h": rb_h, "until": until_ms}], NOW * 1000)
+        self.assertFalse(changed)
+        self.assertEqual(live, 1)
+        self.assertEqual(cfg["codes90"], order)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
