@@ -307,11 +307,11 @@
     if (!W.EventSource) { toast("This TV can't do phone typing. Use the keyboard."); return; }
     var r = new Uint8Array(6), code = "", i; (W.crypto || W.msCrypto).getRandomValues(r);
     for (i = 0; i < 6; i++) code += TYPAL.charAt(r[i] % TYPAL.length);
-    var topic = "cbl-typ-" + cyrb53("cabletype:" + code), url = location.origin + "/cable/link/type.html#" + code;
+    var topic = "cbl-typ-" + cyrb53("cabletype:" + code), url = location.origin + location.pathname.replace(/[^\/]*$/, "") + "link/type.html#" + code; /* 2026-12-24: was /cable/link/ (404 since the Cloudflare move) */
     KB.phone = true;
     qrLib(function () {
       if (!KB) return; var q = W.qrcode(0, "M"); q.addData(url); q.make();
-      kbDraw('<div class="pk-ph"><div class="pk-qr sm">' + q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) + '</div><div><p><b>Scan with your phone</b>, or go to <b>' + esc(location.host) + '/cable/link/type.html</b> and enter</p><div class="pk-code">' + code + '</div><p>Type it on your phone and tap Send. Press Back to use the keyboard.</p></div></div>');
+      kbDraw('<div class="pk-ph"><div class="pk-qr sm">' + q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) + '</div><div><p><b>Scan with your phone</b>, or go to <b>' + esc(location.host + location.pathname.replace(/[^\/]*$/, "")) + 'link/type.html</b> and enter</p><div class="pk-code">' + code + '</div><p>Type it on your phone and tap Send. Press Back to use the keyboard.</p></div></div>');
       var es = new EventSource("https://ntfy.sh/" + topic + "/sse"); KB.es = es;
       es.onmessage = function (ev) {
         try { var m = JSON.parse(JSON.parse(ev.data).message); if (!KB || m.t !== "txt") return; KB.el.value = String(m.v || "").slice(0, 300); toast("\u2714 Got it from your phone."); fi = items().indexOf(KB.el) + 1; kbClose(); } catch (e) {}

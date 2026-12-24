@@ -1,7 +1,7 @@
 /* TV sign-in with your phone (2026-11-30). Shared by Cable and WrestleWorld+ (same origin, same "hvplus_session" member session).
    TV side: CableTVLogin.mount(el, { app: "cable" | "ww", qr: "qrcode.js", onDone: fn(name) }).
      Shows a QR (opens the phone page) + a random 6-character code that changes every 10 minutes.
-   Phone side: /cable/link/ (link.js). The viewer types the code and signs in there; nothing is typed with the remote.
+   Phone side: link/ beside the site's index (watch.cable-tv.workers.dev/link/). The viewer types the code and signs in there; nothing is typed with the remote.
    Relay: ntfy.sh topic cbl-tvl-<SHA-256("tvlogin:"+CODE)[0:32]>, every message cache=no (never stored on the server).
      phone -> {t:"hi", n}            TV -> {t:"pk", n, pk, dev}   (TV's one-time ECDH P-256 public key)
      phone -> {t:"tok", n, pk, iv, ct}  = the member session, AES-256-GCM with the ECDH(phone, TV) key; only this TV can read it
@@ -19,8 +19,11 @@
   function post(topic, obj) { return fetch(NTFY + topic + "?cache=no", { method: "POST", body: JSON.stringify(obj), mode: "cors", credentials: "omit" }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function dev() { var ua = navigator.userAgent; if (/AFT[A-Z]/.test(ua)) return "Fire TV"; if (/GoogleTV|Google TV|Chromecast|CrKey/i.test(ua)) return "Google TV"; if (/Android TV|BRAVIA|SHIELD/i.test(ua)) return "Android TV"; if (/Tizen|Web0S|SMART-TV|SmartTV/i.test(ua)) return "Smart TV"; return "TV"; }
-  function linkUrl(app) { return location.origin + "/cable/link/" + (app === "ww" ? "?app=ww" : ""); }
-  function shortUrl(app) { return location.host + (app === "ww" ? "/wrestleworld-plus/link" : "/cable/link"); }
+  /* 2026-12-24: the phone page is link/ next to this page (watch.cable-tv.workers.dev/link/). It was hardcoded to /cable/link/,
+     the old github.io path, which has been a 404 since the move to Cloudflare, so the QR code and the short address led nowhere. */
+  function siteBase() { return location.pathname.replace(/[^\/]*$/, ""); }
+  function linkUrl(app) { return location.origin + siteBase() + "link/" + (app === "ww" ? "?app=ww" : ""); }
+  function shortUrl(app) { return location.host + siteBase() + "link" + (app === "ww" ? "/?app=ww" : ""); }
   function css() {
     if (D.getElementById("tvl-css")) return;
     var st = D.createElement("style"); st.id = "tvl-css";
