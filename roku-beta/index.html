@@ -17,7 +17,11 @@
      hold at the Cloudflare Worker cable-beta (repo workers/cable-beta), then sends the viewer to that hold's own Square payment
      link. Payments are matched within ~5 min by the GitHub Action perks-square.yml (POST /square-sync). The hold's token is kept
      in localStorage ("cable_rokubeta") so returning (or Square's redirect to ?paid=1&r=REF) shows the result; viewers on another
-     device can look up their spot by Roku email. Counts are fetched live (no-store). Owner list: /roku-beta/list/ -->
+     device can look up their spot by Roku email. Counts are fetched live (no-store). Owner list: /roku-beta/list/
+     2026-12-24 (Chase): the paid screen shows the member's own Roku Cable+ code (good for 60 days, same as the Cable+ gift on
+     their Cable account) and, only while the owner turns it on, the Roku beta install code. The code is shown only with the
+     spot's token: this device's saved hold, the private link ?k=<token> (saved here, then removed from the address bar), or
+     the "Get my code" form (email + RB- reference). Spot lookups by email alone never show it. -->
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Sora;src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -88,6 +92,15 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
 .lk summary{cursor:pointer;font-weight:700;color:#2557d6;font-size:.92rem}
 .lk form{display:flex;gap:8px;margin-top:10px}.lk input{flex:1}.lk .btn{width:auto;margin:0;padding:12px 18px}
 .lkr{font-size:.92rem;margin-top:8px;font-weight:600}
+.code{margin:16px 0 0;text-align:left;background:#1b1d21;color:#fff;border-radius:16px;padding:16px}
+.code h2{color:#fff}.code p{color:#d6d8de;font-size:.92rem}.code .cv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 10px}
+.code .cv b{font:800 1.45rem/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;background:#fff;color:#1b1d21;border-radius:10px;padding:8px 12px;word-break:break-all}
+.code .btn{width:auto;margin:0;padding:10px 16px;font-size:.9rem;background:#6b2bd6}.code .path{font-weight:700;color:#fff}
+.code .live{font-size:.82rem;font-weight:700;color:#7ee2a8;margin-top:8px}.code .soon{font-size:.82rem;font-weight:700;color:#ffd27a;margin-top:8px}
+.inst{margin:12px 0 0;text-align:left;background:#efe7fd;border-radius:14px;padding:14px 16px}.inst b.ac{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.priv{margin:12px 0 0;text-align:left;font-size:.86rem;background:#f3f3f0;border-radius:12px;padding:12px}.priv input{font-size:.82rem;padding:9px 10px;margin:6px 0}
+.priv .btn{width:auto;display:inline-block;margin:0;padding:9px 14px;font-size:.85rem}
+.gc{text-align:left;margin-top:16px;background:#f7f7f5;border-radius:14px;padding:14px 16px}.gc form{display:grid;gap:8px;margin-top:8px}
 .warn{background:#fff6e0;border:1px solid #f1dca4;color:#6b4a00;border-radius:12px;padding:10px 12px;font-size:.9rem;margin:10px 0}
 @media (min-width:720px){main{padding-top:48px}.card{padding:32px 34px}h1{font-size:2.05rem}.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}.spin{animation:none}}
@@ -238,6 +251,48 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
     if (go) setTimeout(function () { if ($("#pay")) location.href = j.checkout_url; }, 1600);
     poll = setInterval(function () { var m = $("#ml"); if (m) m.textContent = minsLeft(j.hold_until) + " min"; checkMine(true); }, 20000);
   }
+  // ---- 2026-12-24: the member's Roku Cable+ code, Cable+ gift, private link, Roku beta install code (owner switch) ----
+  function day(t) { try { return new Date(t).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "long", day: "numeric", year: "numeric" }); } catch (e) { return ""; } }
+  function memberHtml(j) {
+    if (!j.roku) {
+      var sv = saved(), r = (Q.get("r") || (sv && sv.ref) || "").toUpperCase();
+      return '<div class="gc"><h2>Get your Roku Cable+ code</h2><p class="fine" style="margin:0">Your spot comes with 2 months of Cable+. To see your code, enter the email you signed up with and your reference (starts with RB-; it\u2019s in the address of the page Square sent you back to). No reference? Email OfficialCable@protonmail.com for your private link.</p>'
+        + '<form id="gcf" novalidate><input type="email" id="gce" inputmode="email" autocomplete="email" placeholder="Email you signed up with" aria-label="Email you signed up with" value="' + esc(j.email || "") + '">'
+        + '<input type="text" id="gcr" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Reference, e.g. RB-AB2CD3EF" aria-label="Reference" value="' + esc(/^RB-[A-Z2-9]{8}$/.test(r) ? r : "") + '">'
+        + '<button class="btn" type="submit">Show my code</button></form><div class="err" id="gcer" role="alert"></div></div>';
+    }
+    var c = j.roku, until = day(c.until), cp = j.cable_plus || {}, link = location.origin + location.pathname + "?k=" + encodeURIComponent(j.token || "");
+    var h = '<div class="code" id="rcode"><h2>Your Cable+ code for Roku</h2>'
+      + '<div class="cv"><b id="cv">' + esc(c.code) + '</b><button class="btn" type="button" id="cvc">Copy</button></div>'
+      + '<p>On Roku: <span class="path">Cable \u2192 Cable+ \u2192 Enter code \u2192 ' + esc(c.code) + '</span>. Good until ' + esc(until) + '.</p>'
+      + '<p class="fine" style="color:#b9bcc4">On the current Roku version, Cable+ is the \u201cDonors\u201d tab at the top, then \u201cEnter a code\u201d. Dashes and spaces don\u2019t matter. Your code is just for you, so please don\u2019t share it.</p>'
+      + (c.live ? '<div class="live">\u2714 Ready to use</div>' : '<div class="soon">\u23f3 Turning on \u2014 your code usually starts working within 30 minutes of your payment. Check back here.</div>')
+      + '</div>'
+      + '<div class="steps"><h2>2 months of Cable+ on your Cable account</h2><p style="margin:0;font-size:.93rem">Sign in to Cable at watch.cable-tv.workers.dev with the email you used here'
+      + (cp.emails && cp.emails.length ? ' (<b>' + cp.emails.map(esc).join("</b> or <b>") + '</b>)' : '') + ' and Cable+ turns on by itself on every device you sign in to'
+      + (cp.state === "granted" ? '. It\u2019s on your account now, until ' + esc(day(cp.until)) + '.' : ', until ' + esc(day(cp.until)) + '.') + '</p></div>';
+    if (j.install && j.install.code) h += '<div class="inst"><h2>Install the Cable Roku beta</h2><p style="margin:0 0 6px;font-size:.93rem">Signed in to your Roku account, open <a href="' + esc(j.install.url) + '" rel="noopener">' + esc(j.install.url.replace(/^https:\/\//, "")) + '</a> and add the channel, or add a channel with the access code <b class="ac">' + esc(j.install.code) + '</b> at my.roku.com. It shows up on your Roku home screen (it can take up to a day, or check for updates in Settings \u2192 System).</p></div>';
+    if (j.token) h += '<div class="priv"><b>Come back to this page anytime</b> with your private link (bookmark it, don\u2019t share it):<input type="text" id="pl" readonly value="' + esc(link) + '" aria-label="Your private link"><button class="btn alt" type="button" id="plc">Copy link</button></div>';
+    return h;
+  }
+  function copyTxt(t, b, done) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = done; }).catch(function () { try { window.prompt("Copy", t); } catch (e) {} }); }
+  function wireMember(j) {
+    if (j.token) { var sv = saved() || {}; if (sv.token !== j.token) save({ token: j.token, ref: j.ref || sv.ref, email: j.email || sv.email }); }
+    var b = $("#cvc"); if (b) b.onclick = function () { copyTxt(j.roku.code, b, "Copied"); };
+    var pb = $("#plc"); if (pb) pb.onclick = function () { copyTxt($("#pl").value, pb, "Copied"); };
+    var f = $("#gcf"); if (!f) return;
+    f.onsubmit = function (e) {
+      e.preventDefault(); var em = ($("#gce").value || "").trim(), rf = ($("#gcr").value || "").trim().toUpperCase().replace(/\s+/g, ""), er = $("#gcer");
+      if (rf && !/^RB-/.test(rf)) rf = "RB-" + rf;
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) { er.textContent = "Enter the email you signed up with."; return; }
+      if (!/^RB-[A-Z2-9]{8}$/.test(rf)) { er.textContent = "Enter your reference (RB- and 8 letters or numbers)."; return; }
+      er.textContent = "Checking\u2026";
+      post("/retrieve", { email: em, ref: rf }).then(function (x) {
+        if (x.st === 200 && x.j.status === "paid" && x.j.roku) { if (!x.j.email) x.j.email = em; return showPaid(x.j); }
+        er.textContent = (x.j && x.j.msg) || "We couldn\u2019t find a paid spot with that email and reference.";
+      }).catch(function () { er.textContent = "Couldn\u2019t reach Cable. Check your connection."; });
+    };
+  }
   function showPaid(j) {
     stop();
     app.innerHTML = '<div class="ok"><div class="tag">' + TV + ' Roku Beta Project</div><h1>Payment received \u2014 you\u2019re spot #' + esc(j.spot) + '</h1>'
@@ -248,8 +303,8 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
       + '<li>Open the link signed in to that Roku account and add the Cable beta channel. It shows up on your Roku home screen.</li>'
       + '<li>Use it, and report any bugs you find. Please keep beta builds private.</li>'
       + '<li>The beta runs for up to 120 days, per Roku\u2019s rules for beta channels.</li>'
-      + '</ol></div></div>';
-    D.title = "Cable · You\u2019re in the Roku Beta Project"; top();
+      + '</ol></div>' + memberHtml(j) + '</div>';
+    D.title = "Cable · You\u2019re in the Roku Beta Project"; top(); wireMember(j);
   }
   function showRefund() {
     stop();
@@ -290,6 +345,11 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
   }
   function boot() {
     app.innerHTML = '<p><span class="spin"></span>Loading\u2026</p>';
+    var k = Q.get("k") || "";
+    if (/^rbt_[A-Za-z0-9]{32}$/.test(k)) { // private link: remember it on this device, then take it out of the address bar
+      var o = saved() || {}; if (o.token !== k) save({ token: k });
+      Q.delete("k"); try { history.replaceState(null, "", location.pathname + (Q.toString() ? "?" + Q.toString() : "")); } catch (e) {}
+    }
     var sv = saved(), r = Q.get("r") || "";
     if ((sv && sv.token) || /^RB-/.test(r)) {
       checkMine(false).then(function (j) {

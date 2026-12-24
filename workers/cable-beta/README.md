@@ -39,11 +39,27 @@ Every **paid** spot gets **2 months (60 days) of Cable+ free** on the member's C
 - Owner list shows "Cable+ 2 months: granted until <date>" or "pending account"; CSV column `cable_plus`.
 - Not on Roku: the Roku channel has no Cable accounts (Cable+ there is code-only).
 
+## Roku Cable+ code (2026-12-24, Chase)
+- Every paid spot gets one Roku Cable+ code `RBP-XXXX-XXXX` (40 random bits), made once when the spot becomes paid (spots
+  paid earlier were backfilled), valid until `grant_start + 60 days` (same 60 days as the account gift). Columns
+  `roku_code`, `roku_hash` (cyrb53 like perks.js), `roku_until`, `roku_live` (seen in the published perks.json).
+- `/square-sync` answers with `roku_codes` [{h, until}] (paid, non-test spots, hashes only). The Action perks-square.yml runs
+  `scripts/rokubeta_codes.py`, which keeps them in perks.json `codes90` + `rokubeta` {hash: until} and drops each code once
+  its date passes or its spot is no longer paid. Roku (Perks.brs) / web clear a stored code whose hash is in no list the next
+  time they load perks.json. Roku can't hold a per-code end date and codes aren't single-use (checked offline); the Roku
+  counter shows up to 92 days, but the code stops on its end date.
+- Member view (code, Cable+ gift, install code when on): `GET /me?t=<token>` or `POST /retrieve {email, ref}` (Roku, checkout
+  or Cable email + the RB- reference; 12 tries/IP/10 min). Private link `/roku-beta/?k=<token>` (on the paid page and the
+  owner list). `/me?r=` and `/lookup` never return the code; `/lookup` no longer returns the ref.
+- Roku beta install code (KN6LMT5, https://my.roku.com/account/add/KN6LMT5): on the paid page only while the owner switch is
+  on (`POST /owner/install {on}`, owner list "Show it / Hide it"); off by default.
+
 ## Endpoints
-See the header of `worker.js`. Public: `/status`, `/signup`, `/me?t=|?r=`, `/lookup`, `/square-sync`.
+See the header of `worker.js`. Public: `/status`, `/signup`, `/me?t=|?r=`, `/lookup`, `/retrieve`, `/square-sync`.
 Owner (Cable owner session or `X-Admin-Key`): `/list[?format=csv]`, `/owner/confirm`, `/owner/test-payment` (QA),
 `/owner/refunded`, `/owner/remove`, `/owner/pool-add`, `/owner/cap`, `/owner/reset`, `/owner/clear-limits`,
-`/owner/purge-test` (QA, @example.com; also purges cable-play test grants), `/owner/grant-run`, `/owner/test-age` (QA), `/owner/pool-take`.
+`/owner/purge-test` (QA, @example.com; also purges cable-play test grants), `/owner/grant-run`, `/owner/test-age` (QA), `/owner/pool-take`,
+`/owner/install`, `/owner/roku-codes` (QA: code hashes incl. test spots).
 
 Rules kept from v1: CORS only https://watch.cable-tv.workers.dev; honeypot `website`; 6 sign-ups per IP per 10 min;
 one live sign-up per Roku email (retry allowed once a hold expired unpaid).

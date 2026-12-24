@@ -9,7 +9,9 @@
 <meta name="theme-color" content="#f7f7f5">
 <link rel="icon" type="image/png" href="/favicon-32.png?v=m1" sizes="32x32">
 <!-- 2026-12-24 Owner-only list of Roku Beta Project sign-ups (cable-beta worker; paid $10 spots: status, amount, Square payment id). Sign in with a Cable owner account
-     (OWNERS in workers/cable-accounts); everyone else sees "Private". Not linked anywhere. -->
+     (OWNERS in workers/cable-accounts); everyone else sees "Private". Not linked anywhere.
+     2026-12-24: each paid spot's Roku Cable+ code (+ end date, whether it's live in perks.json yet) and private link (/roku-beta/?k=...),
+     and the "Roku beta install code" switch: off = paid members don't see the install code/link on their page. -->
 <style>
 @font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Sora;src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -49,6 +51,10 @@ tr.r-expired td{opacity:.7}.pid{font-family:ui-monospace,Menlo,monospace;font-si
 td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin:2px 0}.kp div.hot{background:#a0102a}
 @media (max-width:720px){thead{display:none}table,tbody,tr,td{display:block;width:100%}tr{border-bottom:1px solid #e3e3df;padding:10px 0}td{border:0;padding:3px 0}td[data-k]:before{content:attr(data-k) ": ";color:#6a6e76;font-size:.8rem}}
 .cpok{color:#7ee2a8;font-size:.85em}
+.rk{display:inline-block;margin-top:4px;font-family:ui-monospace,Menlo,monospace;font-weight:800;background:#1b1d21;color:#fff;border-radius:8px;padding:3px 7px;font-size:.82rem}
+.btn.xs{padding:5px 9px;font-size:.75rem;margin-top:4px}
+.sw{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f3f3f0;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.88rem}
+.sw b.on{color:#11652d}.sw b.off{color:#6a6e76}
 </style>
 </head>
 <body>
@@ -56,7 +62,7 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
 <script>
 (function () {
   "use strict";
-  var ACC = "https://cable-accounts.cable-tv.workers.dev", API = "https://cable-beta.cable-tv.workers.dev", TK = "cable_studio";
+  var ACC = "https://cable-accounts.cable-tv.workers.dev", API = "https://cable-beta.cable-tv.workers.dev", TK = "cable_studio", PAGE = "https://watch.cable-tv.workers.dev/roku-beta/";
   var D = document, m = D.getElementById("m"), S = { tok: "", me: null };
   function $(s) { return D.querySelector(s); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -119,7 +125,13 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
     var t = e.grant_state === "granted" ? "Cable+ 2 months: granted until " + day(e.grant_until) + (e.grant_ext ? " (added on top of Cable+ they had)" : "")
       : e.grant_state === "expired" ? "Cable+ 2 months: ran out before they signed in"
       : "Cable+ 2 months: pending account \u00b7 goes on when they sign in to Cable with their Cable, Roku or checkout email \u00b7 runs until " + day(e.grant_ends || (e.grant_start ? e.grant_start + 60 * 864e5 : Date.now() + 60 * 864e5));
-    return '<br><span class="' + (e.grant_state === "granted" ? "cpok" : "muted") + '">' + esc(t) + '</span>';
+    return '<br><span class="' + (e.grant_state === "granted" ? "cpok" : "muted") + '">' + esc(t) + '</span>' + rokuCode(e);
+  }
+  // Roku Cable+ code (2026-12-24): one per paid spot, 60 days; private link lets the member get back to their page
+  function rokuCode(e) {
+    if (e.status !== "paid" || !e.roku_code) return "";
+    return '<br><span class="muted">Roku Cable+ code (until ' + esc(day(e.roku_until)) + (e.roku_live ? ", live" : ", turning on") + '):</span><br><span class="rk">' + esc(e.roku_code) + '</span>'
+      + (e.token ? ' <button class="btn alt xs pl" data-l="' + esc(PAGE + "?k=" + e.token) + '">Copy private link</button>' : '');
   }
   function render(j) {
     var paid = j.entries.filter(function (e) { return e.status === "paid"; });
@@ -151,7 +163,10 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
       + '<div><b>' + (j.open ? "Open" : "Full") + '</b><span>status</span></div><div' + (refunds ? ' class="hot"' : '') + '><b>' + refunds + '</b><span>needs refund</span></div><div><b>' + money(paid.reduce(function (a, e) { return a + (e.amount_cents || 0); }, 0)) + '</b><span>collected</span></div></div>'
       + '<div class="muted" style="margin-bottom:10px">Payments are matched every ~5 min' + (j.last_sync ? ' · last Square check ' + esc(when(j.last_sync)) : ' · no Square check yet') + ' · ' + j.pool + ' checkout links ready</div>'
       + '<div class="row"><button class="btn" id="csv">Download CSV</button><button class="btn alt" id="cp">Copy Roku emails (paid)</button><button class="btn alt" id="rf">Refresh</button>'
-      + '<span class="muted" style="margin-left:auto">Spots:</span><input type="number" id="cap" min="1" max="1000" value="' + j.cap + '"><button class="btn alt" id="sc">Set</button></div><div class="err" id="er"></div></div>'
+      + '<span class="muted" style="margin-left:auto">Spots:</span><input type="number" id="cap" min="1" max="1000" value="' + j.cap + '"><button class="btn alt" id="sc">Set</button></div>'
+      + '<div class="sw"><span>Roku beta install code (' + esc(j.install ? j.install.code : "") + ') on paid members’ page: <b class="' + (j.install_on ? 'on">Shown' : 'off">Hidden') + '</b></span>'
+      + '<button class="btn ' + (j.install_on ? 'alt' : '') + '" id="inst" data-on="' + (j.install_on ? 1 : 0) + '">' + (j.install_on ? "Hide it" : "Show it") + '</button>'
+      + '<span class="muted">Turn on once the beta build is uploaded and tested.</span></div><div class="err" id="er"></div></div>'
       + '<div class="card">' + (rows ? '<table><thead><tr><th>#</th><th>Status</th><th>Name</th><th>Roku email</th><th>Device</th><th>Cable account</th><th>Note</th><th>Amount</th><th>Square payment</th><th>Signed up</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>' : '<div class="empty">No sign-ups yet.</div>') + '</div>'
       + (prow ? '<div class="card"><h1 style="font-size:1.05rem">Payments to review</h1><p class="muted">Roku Beta payments that didn\u2019t become a spot. Refund them in the Square dashboard, then press Refunded.</p><table><thead><tr><th>Square payment</th><th>Amount</th><th>Checkout email</th><th>What happened</th><th>When</th><th></th></tr></thead><tbody>' + prow + '</tbody></table></div>' : '');
     $("#so").onclick = function (e) { e.preventDefault(); signOut(); };
@@ -166,6 +181,12 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
     };
     function act(sel, fn) { Array.prototype.forEach.call(D.querySelectorAll(sel), function (b) { b.onclick = function () { fn(b); }; }); }
     var done = function (x) { if (x.error) $("#er").textContent = x.msg || x.error; else load(); };
+    act(".pl", function (b) { var t = b.getAttribute("data-l"); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Copied"; }).catch(function () { prompt("Private link (send only to this member)", t); }); });
+    $("#inst").onclick = function () {
+      var on = $("#inst").getAttribute("data-on") !== "1";
+      if (on && !confirm("Show the Roku beta install code to every paid member on their page?")) return;
+      call("/owner/install", { on: on }).then(function (r) { return r.json(); }).then(done);
+    };
     act(".rm", function (b) { if (!confirm("Remove " + b.getAttribute("data-e") + " from the Roku Beta? Their spot opens up again (no refund is made).")) return; call("/owner/remove", { ref: b.getAttribute("data-r") }).then(function (r) { return r.json(); }).then(done); });
     act(".mp", function (b) { var pid = prompt("Mark " + b.getAttribute("data-e") + " as paid. Square payment ID (optional):", ""); if (pid === null) return; call("/owner/confirm", { ref: b.getAttribute("data-r"), payment_id: pid.trim() }).then(function (r) { return r.json(); }).then(function (x) { if (x.outcome && /^needs_refund/.test(x.outcome.outcome)) alert("All spots are taken, so this was flagged as needs refund."); done(x); }); });
     act(".rf", function (b) { if (!confirm("Mark payment " + b.getAttribute("data-p") + " as refunded? (Refund it in the Square dashboard first.)")) return; call("/owner/refunded", { payment_id: b.getAttribute("data-p") }).then(function (r) { return r.json(); }).then(done); });

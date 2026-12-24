@@ -6,7 +6,9 @@ name: Cable+ card subscriptions (Square sync)
 # reads each subscriber's email and phone, and writes the member-code hashes of paid-up subscriptions into perks.json
 # (subs + codes/codes90/codes365), so web, the TV app and Roku unlock on their own; cancelled ones drop out.
 # card.ok is stamped only after Square answered. See scripts/perks_square.py.
-# The first step also syncs Roku Beta Project payments to the cable-beta Worker (POST /square-sync).
+# The first step also syncs Roku Beta Project payments to the cable-beta Worker (POST /square-sync); its answer lists the
+# hashes of the paid spots' Roku Cable+ codes, which scripts/rokubeta_codes.py keeps in perks.json codes90 until each
+# code's end date (2026-12-24, Chase).
 # Needs the repo secret SQUARE_ACCESS_TOKEN (Square production access token, app "Cable+"). Without it this does nothing
 # and card checkout hides itself 48 h after the last good sync.
 on:
@@ -47,13 +49,14 @@ jobs:
         env:
           SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
         run: |
-          python3 scripts/test_perks_square.py
+          python3 scripts/test_perks_square.py && python3 scripts/test_rokubeta_codes.py
           if [ -z "$SQUARE_ACCESS_TOKEN" ]; then echo "::warning::SQUARE_ACCESS_TOKEN secret is not set; card subscriptions are not syncing."; exit 0; fi
           git config user.name "cable-bot"
           git config user.email "cable-bot@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/perks_square.py
+            python3 scripts/rokubeta_codes.py /tmp/beta.json || true
             git add perks.json
             git diff --cached --quiet && { echo "no change"; exit 0; }
             git commit -q -m "Cable+: card subscriptions sync (Square)"

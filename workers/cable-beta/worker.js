@@ -47,6 +47,20 @@
 // those emails (extending any Cable+ it already has) or keeps it until that email signs in to Cable. The 60 days run
 // from payment confirmation (grant_start; spots already paid before the gift existed: from when this version first ran).
 // needs_refund / pending / expired / removed spots never get it. Each grant applies once, however often it is pushed.
+//
+// Roku Cable+ code (2026-12-24, Chase): the Roku app (Perks.brs, 4.0.x) unlocks Cable+ only with a code whose cyrb53 hash is in
+// perks.json. Every paid spot gets one code ("RBP-XXXX-XXXX", 40 random bits, made once when the spot becomes paid; spots paid
+// before this version are backfilled), valid until grant_start + 60 days, the same 60 days as the account gift.
+// Delivery: /square-sync returns roku_codes [{h, until}] (hashes only, paid non-test spots); the GitHub Action perks-square.yml
+// hands them to scripts/rokubeta_codes.py, which keeps them in perks.json codes90 (the Roku/web list for 92-day codes) plus
+// "rokubeta" {hash: until ms}, and drops each code from codes90 once its date passes (or its spot is no longer paid), which
+// switches it off on Roku the next time the app loads perks.json (the web clears it the same way).
+// Perks codes can't carry their own expiry on Roku and aren't single-use (any Roku can enter a valid code; nothing is
+// checked server-side), so the end date is enforced by that removal. The Roku day counter shows up to 92 days.
+// The member sees the code on the paid page: GET /me?t=<token> (the token is the spot's private key: kept on the device that
+// signed up, and in the private link /roku-beta/?k=<token> shown on the page and on the owner list), or POST /retrieve
+// {email, ref} (the sign-up's Roku/checkout/Cable email + its RB- reference; returns the token). /me?r= and /lookup never show it.
+// Roku beta install code: shown on the paid page only while the owner setting install_on is on (POST /owner/install {on}).
 
 const ORIGINS = new Set(["https://watch.cable-tv.workers.dev"]);
 const DEFAULT_CAP = 20;
@@ -63,7 +77,28 @@ const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/;
 const DEVICES = ["Roku Express", "Roku Express 4K+", "Roku Streaming Stick", "Roku Streaming Stick 4K", "Roku Ultra", "Roku TV (built-in)", "Other"];
 const FREQS = ["Every day", "A few times a week", "About once a week", "Now and then", "I'm new to Cable"];
 const GIFT_DAYS = 60, GIFT_LABEL = "Roku Beta Project: 2 months of Cable+";
-const LIMITS = { signupIp: [6, 10 * 60000], lookupIp: [40, 10 * 60000] };
+const LIMITS = { signupIp: [6, 10 * 60000], lookupIp: [40, 10 * 60000], retrieveIp: [12, 10 * 60000] };
+const ROKU_DAYS = 60, INSTALL = { code: "KN6LMT5", url: "https://my.roku.com/account/add/KN6LMT5" };
+// same cyrb53("cableperks:" + code) as perks.js / Perks.brs / scripts/perks_codes.py
+function cyrb53(str) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+const perksHash = (code) => cyrb53("cableperks:" + String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""));
+const newRokuCode = () => "RBP-" + rnd(4) + "-" + rnd(4);
+// Is a code hash live in the published perks.json yet? (cached per isolate for 60 s)
+let PJ = { t: 0, set: null };
+async function publishedHashes() {
+  if (PJ.set && Date.now() - PJ.t < 60000) return PJ.set;
+  for (const url of ["https://watch.cable-tv.workers.dev/perks.json", "https://raw.githubusercontent.com/chasebdillard-ai/cable/main/perks.json"]) {
+    try { const r = await fetch(url, { cf: { cacheTtl: 30 } }); if (!r.ok) continue; const j = await r.json(); if (!Array.isArray(j.codes90)) continue;
+      PJ = { t: Date.now(), set: new Set(j.codes90) }; return PJ.set; } catch (e) {}
+  }
+  return null;
+}
 
 function cors(origin) {
   const h = { "Vary": "Origin" };
@@ -176,6 +211,16 @@ async function grantRun(env, stub) {
 
 export default {
   async fetch(req, env) {
+    // a paid member's code: say whether it is in the published perks.json yet (Roku reads that file); never send the hash out
+    const withLive = async (r) => {
+      if (!r.ok) return r;
+      const j = await r.json(), rk = j.roku;
+      if (rk && rk.h) {
+        if (!rk.live) { const set = await publishedHashes(); if (set && set.has(rk.h)) { rk.live = true; try { await stub().fetch("https://beta/code-live", { method: "POST", body: JSON.stringify({ h: rk.h }) }); } catch (e) {} } }
+        delete rk.h;
+      }
+      return J(j, r.status, origin);
+    };
     const origin = req.headers.get("Origin") || "", u = new URL(req.url), p = u.pathname.replace(/\/+$/, "") || "/";
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
     if (origin && !ORIGINS.has(origin) && req.method === "POST" && (p === "/signup" || p === "/lookup")) return J({ error: "forbidden", msg: "Sign up at watch.cable-tv.workers.dev/roku-beta/." }, 403, origin);
@@ -185,7 +230,12 @@ export default {
     try {
       if (p === "/") return J({ service: "cable-beta", page: PAGE }, 200, origin);
       if (req.method === "GET" && p === "/status") return await fwd("/status");
-      if (req.method === "GET" && p === "/me") return await fwd("/me", { t: clean(u.searchParams.get("t"), 80), r: clean(u.searchParams.get("r"), 20) });
+      if (req.method === "GET" && p === "/me") return await withLive(await fwd("/me", { t: clean(u.searchParams.get("t"), 80), r: clean(u.searchParams.get("r"), 20) }));
+      if (req.method === "POST" && p === "/retrieve") {
+        if (origin && !ORIGINS.has(origin)) return J({ error: "forbidden" }, 403, origin);
+        let b; try { b = await req.json(); } catch (e) { return J({ error: "bad_request", msg: "Something went wrong. Try again." }, 400, origin); }
+        return await withLive(await fwd("/retrieve", b));
+      }
       if (req.method === "POST" && (p === "/signup" || p === "/lookup")) {
         let b; try { b = await req.json(); } catch (e) { return J({ error: "bad_request", msg: "Something went wrong. Try again." }, 400, origin); }
         return await fwd(p, b, { "X-UA": clean(req.headers.get("User-Agent"), 200) });
@@ -202,13 +252,16 @@ export default {
         if (st !== 200) return J({ error: st === 403 ? "private" : st === 503 ? "unavailable" : "unauthorized" }, st, origin);
         if (req.method === "GET" && p === "/list") {
           const r = await fwd("/list"); const j = await r.json();
+          const notLive = j.entries.filter((e) => e.status === "paid" && e.roku_hash && !e.roku_live);
+          if (notLive.length) { const set = await publishedHashes(); if (set) for (const e of notLive) if (set.has(e.roku_hash)) { e.roku_live = 1; await stub().fetch("https://beta/code-live", { method: "POST", body: JSON.stringify({ h: e.roku_hash }) }); } }
           if (u.searchParams.get("format") === "csv") {
-            const cols = ["spot", "status", "name", "roku_email", "device", "device_other", "freq", "cable_email", "notes", "amount", "payment_id", "checkout_email", "paid_at", "created_at", "ref", "flag", "cable_plus"];
+            const cols = ["spot", "status", "name", "roku_email", "device", "device_other", "freq", "cable_email", "notes", "amount", "payment_id", "checkout_email", "paid_at", "created_at", "ref", "flag", "cable_plus", "roku_code", "roku_code_until", "private_link"];
             const q = (v) => { let s = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
             const day = (t) => t ? new Date(t).toISOString().slice(0, 10) : "";
             const rows = j.entries.map((e) => ({ ...e, amount: e.amount_cents ? (e.amount_cents / 100).toFixed(2) : "",
               cable_plus: e.status !== "paid" ? "" : e.grant_state === "granted" ? "2 months granted until " + day(e.grant_until) + (e.grant_ext ? " (extended)" : "")
-                : e.grant_state === "expired" ? "expired before claimed" : "pending account (until " + day(e.grant_ends || (e.grant_start + GIFT_DAYS * 86400000)) + " once claimed)" }));
+                : e.grant_state === "expired" ? "expired before claimed" : "pending account (until " + day(e.grant_ends || (e.grant_start + GIFT_DAYS * 86400000)) + " once claimed)",
+              roku_code_until: e.roku_until ? day(e.roku_until) : "", private_link: e.status === "paid" && e.token ? PAGE + "?k=" + e.token : "" }));
             const csv = [cols.join(",")].concat(rows.map((e) => cols.map((c) => q(e[c])).join(","))).join("\r\n") + "\r\n";
             return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="cable-roku-beta.csv"', "Cache-Control": "no-store", ...cors(origin) } });
           }
@@ -260,6 +313,39 @@ export class Beta {
     }
     for (const [c, t] of [["grant_state", "TEXT DEFAULT ''"], ["grant_until", "INTEGER DEFAULT 0"], ["grant_ends", "INTEGER DEFAULT 0"], ["grant_ext", "INTEGER DEFAULT 0"], ["grant_at", "INTEGER DEFAULT 0"]])
       if (!cols.has(c)) this.sql.exec("ALTER TABLE signups ADD COLUMN " + c + " " + t);
+    // Roku Cable+ code columns (2026-12-24)
+    for (const [c, t] of [["roku_code", "TEXT DEFAULT ''"], ["roku_hash", "TEXT DEFAULT ''"], ["roku_until", "INTEGER DEFAULT 0"], ["roku_live", "INTEGER DEFAULT 0"]])
+      if (!cols.has(c)) this.sql.exec("ALTER TABLE signups ADD COLUMN " + c + " " + t);
+    this.ensureCodes(); // backfill spots paid before codes existed
+  }
+  // One Roku Cable+ code per paid spot, made once (idempotent): valid until grant_start + 60 days.
+  ensureCodes() {
+    const rows = this.sql.exec("SELECT ref, grant_start, paid_at FROM signups WHERE status='paid' AND (roku_code IS NULL OR roku_code='')").toArray();
+    for (const r of rows) {
+      let code, h, n = 0;
+      do { code = newRokuCode(); h = perksHash(code); n++; } while (n < 5 && this.sql.exec("SELECT COUNT(*) AS n FROM signups WHERE roku_hash=?", h).one().n);
+      const start = r.grant_start || Date.parse(r.paid_at || "") || Date.now();
+      this.sql.exec("UPDATE signups SET roku_code=?, roku_hash=?, roku_until=?, roku_live=0 WHERE ref=? AND (roku_code IS NULL OR roku_code='')", code, h, start + ROKU_DAYS * 86400000, r.ref);
+    }
+    return rows.length;
+  }
+  rokuCodes(withTest) { // what perks.json should hold: hashes only
+    return this.sql.exec("SELECT roku_hash, roku_until FROM signups WHERE status='paid' AND roku_hash!=''" + (withTest ? "" : " AND test=0") + " ORDER BY spot").toArray()
+      .map((r) => ({ h: r.roku_hash, until: r.roku_until }));
+  }
+  // The paid member's own view (only with the spot's token): code, Cable+ gift, install code when the owner turned it on.
+  member(s) {
+    const o = this.pub(s, true);
+    if (s && s.status === "paid") {
+      this.ensureCodes(); s = this.sql.exec("SELECT * FROM signups WHERE ref=?", s.ref).toArray()[0];
+      o.ref = s.ref; o.token = s.token;
+      if (s.roku_code) o.roku = { code: s.roku_code, until: s.roku_until, live: !!s.roku_live, h: s.roku_hash };
+      const start = s.grant_start || Date.parse(s.paid_at || "") || Date.now();
+      o.cable_plus = { state: s.grant_state || "pending", until: s.grant_state === "granted" && s.grant_until ? s.grant_until : start + GIFT_DAYS * 86400000,
+        emails: [...new Set([s.cable_email, s.roku_email, s.checkout_email].map(normEmail).filter((e) => EMAIL_RE.test(e)))] };
+      if (this.kv("install_on") === "1") o.install = INSTALL;
+    }
+    return o;
   }
   kv(k, v) { if (v === undefined) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0]; return r ? r.v : null; } this.sql.exec("INSERT INTO kv (k,v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v", k, String(v)); }
   cap() { const n = parseInt(this.kv("cap") || "", 10); return n > 0 ? n : DEFAULT_CAP; }
@@ -294,7 +380,7 @@ export class Beta {
     if (p === "/signup") return this.signup(b, ip, clean(req.headers.get("X-UA"), 200), origin);
     if (p === "/me") {
       this.sweep();
-      if (b.t) { const s = this.sql.exec("SELECT * FROM signups WHERE token=?", b.t).toArray()[0]; return J(this.pub(s, true), 200, origin); }
+      if (b.t) { const s = this.sql.exec("SELECT * FROM signups WHERE token=?", b.t).toArray()[0]; return J(this.member(s), 200, origin); }
       if (REF_RE.test(b.r || "")) { const s = this.sql.exec("SELECT * FROM signups WHERE ref=?", b.r).toArray()[0]; return J(this.pub(s, false), 200, origin); }
       return J({ status: "none" }, 200, origin);
     }
@@ -303,8 +389,24 @@ export class Beta {
       this.sweep(); const em = normEmail(b.email);
       if (!EMAIL_RE.test(em)) return J({ error: "invalid", msg: "Enter the Roku email you signed up with." }, 400, origin);
       const rows = this.sql.exec("SELECT * FROM signups WHERE (roku_email=? OR checkout_email=?) AND status!='removed' ORDER BY (status='paid') DESC, created_at DESC", em, em).toArray();
-      return J(this.pub(rows[0], false), 200, origin);
+      const o = this.pub(rows[0], false); delete o.ref; // the ref is half of the /retrieve key; never hand it out by email alone
+      return J(o, 200, origin);
     }
+    if (p === "/retrieve") { // email + RB- reference -> the member view (incl. token, so the page remembers this device)
+      if (this.hit("retrieveIp", ip)) return J({ error: "rate_limited", msg: "Too many tries. Wait a few minutes." }, 429, origin);
+      const em = normEmail(b.email), ref = String(b.ref || "").trim().toUpperCase();
+      const no = J({ error: "no_match", msg: "We couldn\u2019t find a paid spot with that email and reference. Check both and try again." }, 404, origin);
+      if (!EMAIL_RE.test(em) || !/^RB-[A-Z2-9]{8}$/.test(ref)) return no;
+      const s = this.sql.exec("SELECT * FROM signups WHERE ref=? AND status='paid' AND (roku_email=? OR checkout_email=? OR cable_email=?)", ref, em, em, em).toArray()[0];
+      if (!s) return no;
+      return J(this.member(s), 200, origin);
+    }
+    if (p === "/code-live") { if (/^[0-9a-f]{6,16}$/.test(b.h || "")) this.sql.exec("UPDATE signups SET roku_live=1 WHERE roku_hash=?", b.h); return J({ ok: true }); }
+    if (p === "/owner/install") {
+      if (typeof b.on === "boolean") this.kv("install_on", b.on ? "1" : "0");
+      return J({ ok: true, install_on: this.kv("install_on") === "1", install: INSTALL }, 200, origin);
+    }
+    if (p === "/owner/roku-codes") return J({ roku_codes: this.rokuCodes(true) }, 200, origin); // QA: incl. test spots
     if (p === "/sync-plan") {
       this.sweep();
       const pool = this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n;
@@ -319,7 +421,8 @@ export class Beta {
       for (const l of b.made || []) this.poolAdd(l);
       for (const id of b.deleted || []) this.sql.exec("UPDATE signups SET link_dead=1 WHERE link_id=?", id);
       this.kv("last_sync", new Date().toISOString());
-      return J({ ...res, ...this.status(), pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n });
+      this.ensureCodes();
+      return J({ ...res, ...this.status(), pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, roku_codes_ok: true, roku_codes: this.rokuCodes(false) });
     }
     if (p === "/grant-plan") { // paid spots whose Cable+ gift isn't on an account yet
       const rows = this.sql.exec("SELECT ref, roku_email, cable_email, checkout_email, grant_start, paid_at, test FROM signups WHERE status='paid' AND grant_state NOT IN ('granted','expired') ORDER BY spot LIMIT 100").toArray();
@@ -333,12 +436,14 @@ export class Beta {
       return J({ ok: true });
     }
     if (p === "/list") {
-      this.sweep();
+      this.sweep(); this.ensureCodes();
       const entries = this.sql.exec(`SELECT ref, status, spot, name, roku_email, device, device_other, freq, cable_email, notes, created_at, hold_until,
-        payment_id, amount_cents, checkout_email, paid_at, flag, pooled, test, grant_start, grant_state, grant_until, grant_ends, grant_ext FROM signups WHERE status!='removed'
+        payment_id, amount_cents, checkout_email, paid_at, flag, pooled, test, grant_start, grant_state, grant_until, grant_ends, grant_ext,
+        roku_code, roku_hash, roku_until, roku_live, CASE WHEN status='paid' THEN token ELSE '' END AS token FROM signups WHERE status!='removed'
         ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'needs_refund' THEN 1 WHEN 'pending' THEN 2 ELSE 3 END, spot, created_at DESC`).toArray();
       const payments = this.sql.exec("SELECT * FROM payments ORDER BY created_at DESC LIMIT 200").toArray();
-      return J({ ...this.status(), entries, payments, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, general_link: GENERAL_LINK }, 200, origin);
+      return J({ ...this.status(), entries, payments, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, general_link: GENERAL_LINK,
+        install_on: this.kv("install_on") === "1", install: INSTALL, page: PAGE }, 200, origin);
     }
     if (p === "/owner/pool-add") { let n = 0; for (const l of b.links || []) if (this.poolAdd(l)) n++; return J({ ok: true, added: n, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n }, 200, origin); }
     if (p === "/owner/confirm") {
@@ -437,7 +542,7 @@ export class Beta {
         const spot = this.freeSpot();
         this.sql.exec("UPDATE signups SET status='paid', spot=?, payment_id=?, amount_cents=?, checkout_email=?, paid_at=?, flag=?, grant_start=?, grant_state='', test=CASE WHEN ? THEN 1 ELSE test END WHERE ref=?",
           spot, pay.id, pay.amount_cents || PRICE, email, now, ownHold ? "" : "paid after hold expired (spot was free)", Date.parse(now), test ? 1 : 0, s.ref);
-        outcome = "paid:spot" + spot;
+        outcome = "paid:spot" + spot; this.ensureCodes();
       } else {
         this.sql.exec("UPDATE signups SET status='needs_refund', payment_id=?, amount_cents=?, checkout_email=?, paid_at=?, flag='paid after hold expired; all spots taken', test=CASE WHEN ? THEN 1 ELSE test END WHERE ref=?",
           pay.id, pay.amount_cents || PRICE, email, now, test ? 1 : 0, s.ref);
