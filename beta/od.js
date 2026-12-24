@@ -158,6 +158,25 @@
     var dl = dlOK(i) ? dlIcon(i) : "";
     return dl ? '<div class="bx-epw">' + tile + dl + "</div>" : tile;
   }
+  function wlInner(t) {
+    var h = BX.wlCards ? BX.wlCards(24) : "";
+    if (h && t === "movies") h = h.replace(/<button type="button" class="card f bx-card poster" data-bx="sh:[\s\S]*?<\/button>/g, "");
+    if (h && t === "tv") h = h.replace(/<button type="button" class="card f bx-card poster" data-bx="mv:[\s\S]*?<\/button>/g, "");
+    return h && /class="card/.test(h) ? "<h2>Watch Later <small>Saved for later</small></h2><div class=\"rail\">" + h + "</div>" : "";
+  }
+  function wlRow(t) { var h = t === "kids" ? "" : wlInner(t); return '<section class="row bx-row bx-wlrowod" data-t="' + t + '"' + (h ? "" : " hidden") + ">" + h + "</section>"; }
+  function wlPaintRoot() {
+    var L = list(), r = L && L.querySelector(".odx-root .bx-wlrowod"); if (!r) return;
+    var h = wlInner(r.getAttribute("data-t") || "home");
+    if (r.__h === undefined) r.__h = r.innerHTML;
+    if (r.__h !== h) {
+      var cur = curEl(), fk = cur && r.contains(cur) ? cur.getAttribute("data-bx") : null, rl = r.querySelector(".rail"), sl = rl ? rl.scrollLeft : 0;
+      r.innerHTML = h; r.__h = h; r.hidden = !h;
+      var r2 = r.querySelector(".rail"); if (r2) r2.scrollLeft = sl;
+      if (fk) { var nf = r.querySelector('[data-bx="' + fk + '"]') || r.querySelector(".bx-card"); focus(nf || L.querySelector(".odx .bx-tabs .chip.on")); }
+    }
+  }
+  (function () { if (W.CABLE_WL) W.CABLE_WL.onChange(function () { setTimeout(function () { try { if (C() && C().S.mode === "od") wlPaintRoot(); } catch (e) {} }, 0); }); })();
   function chip(act, label, on) { return '<button type="button" class="chip f' + (on ? " on" : "") + '" data-bx="' + esc(act) + '">' + esc(label) + "</button>"; }
   function row(title, small, cards, more) {
     if (!cards) return "";
@@ -195,6 +214,8 @@
       var ks = Object.keys(res).filter(function (id) { return c.VIDX[id] != null && BX.okVid(c.VIDX[id]); }).sort(function (a, b) { return res[b][2] - res[a][2]; }).slice(0, 16);
       return row("Continue Watching", "", ks.map(function (id) { return epCard(c.VIDX[id], "", res[id]); }).join(""));
     });
+    // Watch Later (2026-12-24): this profile's saved shows and movies, newest first (kept hidden while empty so a + can bring it in)
+    out.push(function () { return wlRow(t); });
     if (tst.lastS != null && t !== "movies") out.push(function () {
       var sim = BX.similar(tst.lastS, 20).filter(function (k) { return !tst.seen["s" + k] && (!kidsOnly || isKidsS(D0.series[k])); });
       return row("Because you watched " + D0.series[tst.lastS].n, "", sim.map(function (k) { return sCard(D0.series[k]); }).join(""));
@@ -344,7 +365,7 @@
     var g = (s.g || []).map(function (x) { return '<button type="button" class="chip f" data-bx="g:' + x + ':home">' + esc(gname(x)) + "</button>"; }).join("");
     var html = '<div class="bx-det"><div class="bx-dbg" style="background-image:url(\'' + esc(BX.seriesArt(s)).replace(/'/g, "%27") + '\')"></div><div class="bx-dshade"></div><div class="bx-din"><div class="bx-dpo"><img alt="" src="' + esc(BX.seriesArt(s)) + '"><i class="bx-gloss"></i></div><div class="bx-dtx">' +
       '<div class="bx-kick">' + esc(seriesSub(s)) + '</div><h1 class="bx-ht">' + esc(s.n) + "</h1>" + (s.d ? '<p class="bx-hd">' + esc(s.d) + "</p>" : "") +
-      '<div class="bx-hb">' + (first != null ? '<button type="button" class="btn pri f" data-bx="vi:' + first + '" data-ctx="s' + s.k + '"><svg><use href="#i-play"/></svg>' + (resumeI != null ? "Resume" : "Play") + "</button>" : "") + '<button type="button" class="btn f" data-bx="shuf:' + s.k + '">Shuffle</button>' + (anyDL ? '<button type="button" class="btn f bx-dlseason" data-bx="dlseason:">&#8595; Download season</button>' : "") + "</div>" +
+      '<div class="bx-hb">' + (first != null ? '<button type="button" class="btn pri f" data-bx="vi:' + first + '" data-ctx="s' + s.k + '"><svg><use href="#i-play"/></svg>' + (resumeI != null ? "Resume" : "Play") + "</button>" : "") + '<button type="button" class="btn f" data-bx="shuf:' + s.k + '">Shuffle</button>' + (BX.wlBtn ? BX.wlBtn("sh", s.k) : "") + (anyDL ? '<button type="button" class="btn f bx-dlseason" data-bx="dlseason:">&#8595; Download season</button>' : "") + "</div>" +
       (g ? '<div class="bx-chipsrow">' + g + "</div>" : "") + (s.c && s.c.length ? '<div class="bx-castl">Cast</div><div class="bx-chipsrow">' + castChips(s.c) + "</div>" : "") + "</div></div></div>" +
       (sk.length > 1 ? '<div class="bx-seasons">' + sk.map(function (n) { return chip("season:" + n, "Season " + n, n === cur); }).join("") + (other.length ? chip("season:0", "More", false) : "") + "</div>" : "") +
       '<div class="bx-grid bx-eps"></div><div class="bx-sent"></div>' +
@@ -391,7 +412,7 @@
     var g = (m[1] || []).map(function (x) { return '<button type="button" class="chip f" data-bx="g:' + x + ':movies">' + esc(gname(x)) + "</button>"; }).join("");
     var html = '<div class="bx-det"><div class="bx-dbg" style="background-image:url(\'' + esc(BX.thumb(t[0])).replace(/'/g, "%27") + '\')"></div><div class="bx-dshade"></div><div class="bx-din"><div class="bx-dpo"><img alt="" src="' + esc(BX.thumb(t[0])) + '"><i class="bx-gloss"></i></div><div class="bx-dtx">' +
       '<div class="bx-kick">Movie' + (t[8] ? " · " + t[8] : "") + " · " + BX.dur(t[2]) + (srcName(t[3]) ? " · " + esc(srcName(t[3])) : "") + '</div><h1 class="bx-ht">' + esc(title) + "</h1>" +
-      '<div class="bx-hb"><button type="button" class="btn pri f" data-bx="vi:' + i + '"><svg><use href="#i-play"/></svg>' + (res ? "Resume" : "Play") + "</button>" + dlBtn(i) + (dlOK(i) ? '<button type="button" class="btn f bx-dlrm" data-bx="dlrm:' + i + '"' + (DL().has(dlURL(i)) ? "" : " hidden") + ">Remove download</button>" : "") + "</div>" +
+      '<div class="bx-hb"><button type="button" class="btn pri f" data-bx="vi:' + i + '"><svg><use href="#i-play"/></svg>' + (res ? "Resume" : "Play") + "</button>" + (BX.wlBtn ? BX.wlBtn("mv", i) : "") + dlBtn(i) + (dlOK(i) ? '<button type="button" class="btn f bx-dlrm" data-bx="dlrm:' + i + '"' + (DL().has(dlURL(i)) ? "" : " hidden") + ">Remove download</button>" : "") + "</div>" +
       (g ? '<div class="bx-chipsrow">' + g + "</div>" : "") + (m[2] && m[2].length ? '<div class="bx-castl">Starring</div><div class="bx-chipsrow">' + castChips(m[2]) + "</div>" : "") + "</div></div></div><div class=\"bx-likes\"></div>";
     return page(title, html, function (list) {
       var sc = [], gs = {}; (m[1] || []).forEach(function (x, j) { gs[x] = 3 - Math.min(2, j); });
@@ -580,6 +601,7 @@
     if (soloLeft && soloLeft === o) { soloLeft = null; setTimeout(function () { takeover(); }, 0); return; }
     soloLeft = null;
     dlPaint();
+    try { if (BX.wlPaint) BX.wlPaint(); wlPaintRoot(); } catch (e) {}
     var st = o.__st; if (!st) return;
     var n = 0;
     while (L.scrollHeight < st.top + L.clientHeight && L.__fill && L.__fill() && ++n < 60) {}

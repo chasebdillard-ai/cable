@@ -617,3 +617,16 @@ html.cbeta:not([data-theme]):not(.cbm0) .cx-ts .cx-box { background:#000;box-sha
 html.cbeta:not([data-theme]):not(.cbm0) .cx-wr .cx-box { background:radial-gradient(ellipse at 30% 10%,#2a3a7a 0%,#0a0f22 55%,#3a0a18 100%);color:#f3f5fa }
 html.cbeta:not([data-theme]):not(.cbm0) .cx-ts .cx-b,html.cbeta:not([data-theme]):not(.cbm0) .cx-wr .cx-b { background:#20263a;color:#fff;box-shadow:none }
 html.cbeta:not([data-theme]):not(.cbm0) .cx-ts .cx-b.pri,html.cbeta:not([data-theme]):not(.cbm0) .cx-wr .cx-b.pri { background:#e8173f }
+/* Watch Later (2026-12-24): + on show / movie cards (TVs: shown on the highlighted card, Up then OK), button on show and movie pages, rows on Home and On Demand */
+.bx-wlb { position:absolute;z-index:3;top:.4rem;right:.4rem;display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:rgba(10,14,30,.72);color:#fff;font-weight:800;font-size:1.15rem;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.28),0 .2rem .6rem rgba(0,0,0,.35);transition:transform .15s ease,background .15s ease }
+.bx-wlb.on { color:#3ddc84;font-size:1rem }
+.bx-wlb:active { transform:scale(.9) }
+@media (hover:hover) { .bx-wlb:hover { background:rgba(10,14,30,.92);transform:scale(1.08) } }
+html.tv .bx-wlb { display:none;width:2.6rem;height:2.6rem;font-size:1.5rem }
+html.tv .card.focus .bx-wlb,html.tv .bx-wlb.focus { display:inline-flex }
+html.tv .bx-wlb.focus { background:#fff;color:#14161c;box-shadow:0 0 0 .22rem var(--pf,#3d6bff),0 .4rem 1rem rgba(0,0,0,.4);transform:scale(1.12) }
+html.tv .bx-wlb.focus.on { color:#11843f }
+.bx-wlbtn.on { color:#11843f }
+html.cbeta[data-theme] .bx-wlbtn.on,html.cbeta.cbm0 .bx-wlbtn.on { color:#3ddc84 }
+.bx-wlrowod[hidden] { display:none!important }
+@media (max-width:760px) { html.cbeta:not(.tv) #toast { bottom:calc(var(--tabh,4.5rem) + env(safe-area-inset-bottom,0px) + 1rem);z-index:2147483100 } }

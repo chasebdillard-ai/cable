@@ -272,11 +272,89 @@
   }
 
   function card(kind, id, art, title, sub, poster) {
-    return '<button type="button" class="card f bx-card' + (poster ? " poster" : "") + '" data-bx="' + kind + ":" + id + '"><div class="art"><img class="th" loading="lazy" decoding="async" alt="" src="' + esc(art) + '"></div><div class="ct">' + esc(title) + '</div><div class="cs">' + esc(sub || "") + "</div></button>";
+    return '<button type="button" class="card f bx-card' + (poster ? " poster" : "") + '" data-bx="' + kind + ":" + id + '"><div class="art"><img class="th" loading="lazy" decoding="async" alt="" src="' + esc(art) + '">' + wlBadge(kind, id) + '</div><div class="ct">' + esc(title) + '</div><div class="cs">' + esc(sub || "") + "</div></button>";
   }
   BX.card = card;
   BX.seriesCard = function (s, sub) { return card("sh", s.k, BX.seriesArt(s), s.n, sub || [BX.netOf(s), s.y || ""].filter(Boolean).join(" · "), true); };
   BX.movieCard = function (i, sub) { var t = BX.item(i); if (!t) return ""; return card("mv", i, BX.thumb(t[0]), String(t[1]).replace(/\s*\((19|20)\d\d\)$/, ""), sub || ((t[8] ? t[8] + " · " : "") + BX.dur(t[2])), true); };
+  /* ---------- Watch Later (2026-12-24, Chase; store + account sync in watchlater.js / CABLE_WL) ----------
+     A + on every show and movie card (one tap / click; TVs: Up from the highlighted card, then OK), "+ Watch Later" on show
+     and movie pages (beta/od.js), and a "Watch Later" row on Home and in On Demand, newest first, hidden when empty. */
+  function WL() { return W.CABLE_WL; }
+  BX.wlKey = function (kind, id) {
+    var x = WL(); if (!x || !BX.d) return "";
+    if (kind === "sh") { var s = BX.d.series[+id]; return s && s.n ? x.showKey(s.n) : ""; }
+    if (kind === "mv") { var t = BX.item(+id); return t && x.ok(t[0]) ? x.movieKey(t[0]) : ""; }
+    return "";
+  };
+  BX.wlTitle = function (kind, id) {
+    if (kind === "sh") { var s = BX.d && BX.d.series[+id]; return s ? s.n : ""; }
+    var t = BX.item(+id); return t ? String(t[1]).replace(/\s*\((19|20)\d\d\)$/, "") : "";
+  };
+  function wlBadge(kind, id) {
+    if (kind !== "sh" && kind !== "mv") return "";
+    var k = BX.wlKey(kind, id); if (!k) return "";
+    var on = WL().has(k);
+    return '<span class="f bx-wlb' + (on ? " on" : "") + '" role="button" data-wl="' + kind + ":" + id + '" aria-label="' + (on ? "In Watch Later. Press to remove" : "Add to Watch Later") + '" title="' + (on ? "In Watch Later" : "Watch Later") + '">' + (on ? "&#10003;" : "+") + "</span>";
+  }
+  BX.wlBtn = function (kind, id) {
+    var k = BX.wlKey(kind, id); if (!k) return "";
+    var on = WL().has(k);
+    return '<button type="button" class="btn f bx-wlbtn' + (on ? " on" : "") + '" data-wl="' + kind + ":" + id + '">' + (on ? "&#10003; Watch Later" : "+ Watch Later") + "</button>";
+  };
+  // every badge / button for this title, wherever it is on screen
+  BX.wlPaint = function () {
+    var x = WL(); if (!x) return;
+    $$("[data-wl]").forEach(function (b) {
+      var a = (b.getAttribute("data-wl") || "").split(":"), k = BX.wlKey(a[0], a[1]); if (!k) return;
+      var on = x.has(k), big = b.className.indexOf("bx-wlbtn") >= 0;
+      var h = big ? (on ? "&#10003; Watch Later" : "+ Watch Later") : (on ? "&#10003;" : "+");
+      if (b.__h !== h) { b.innerHTML = h; b.__h = h; }
+      b.classList.toggle("on", on);
+      if (!big) { b.setAttribute("aria-label", on ? "In Watch Later. Press to remove" : "Add to Watch Later"); b.title = on ? "In Watch Later" : "Watch Later"; }
+    });
+  };
+  function wlTap(b) {
+    var a = (b.getAttribute("data-wl") || "").split(":"), k = BX.wlKey(a[0], a[1]); if (!k) return;
+    WL().toggle(k, BX.wlTitle(a[0], a[1]));
+    BX.wlPaint();
+  }
+  // capture: before Home / On Demand / Search open the card the badge sits on
+  D.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-wl]"); if (!b || !W.CABLE_WL || !b.closest(".bx-card,.bx-det,.odx,#home,#search")) return;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    wlTap(b);
+  }, true);
+  // Watch Later cards: series / movie cards, newest saved first (kids profiles: only what Kids allows)
+  BX.wlCards = function (max) {
+    var x = WL(), d = BX.d, c = C(); if (!x || !d || !c || !c.VIDX) return "";
+    var byName = BX.__wlN; if (!byName || byName.d !== d) { byName = BX.__wlN = { d: d, m: {} }; d.series.forEach(function (s) { if (!(s.n in byName.m)) byName.m[s.n] = s.k; }); }
+    var out = [];
+    x.list().forEach(function (it) {
+      if (out.length >= (max || 24)) return;
+      if (it.k.charAt(0) === "s") { var k = byName.m[it.k.slice(2)], s = k != null ? d.series[k] : null; if (s && BX.okSeries(s)) out.push(BX.seriesCard(s)); }
+      else { var i = c.VIDX[it.k.slice(2)]; if (i != null && BX.okVid(i)) out.push(BX.movieCard(i)); }
+    });
+    return out.join("");
+  };
+  function homeWL() {
+    var hr = $("#hrows"); if (!hr || !WL()) return;
+    var old = $(".bx-wlrow", hr), html = BX.d ? BX.wlCards(24) : null;
+    if (html === null) return;
+    if (!html) { if (old) old.parentNode.removeChild(old); return; }
+    var inner = '<h2>Watch Later <small>Saved for later</small></h2><div class="rail">' + html + "</div>";
+    if (old) {
+      if (old.getAttribute("data-h") !== inner) { var r0 = $(".rail", old), sl = r0 ? r0.scrollLeft : 0, f = C() && C().tvnav.cur(), fk = f && old.contains(f) ? f.getAttribute("data-bx") || f.getAttribute("data-wl") : null; old.innerHTML = inner; old.setAttribute("data-h", inner); var r1 = $(".rail", old); if (r1) r1.scrollLeft = sl; if (fk) { var nf = old.querySelector('[data-bx="' + fk + '"]') || old.querySelector(".bx-card"); if (nf) C().tvnav.focus(nf, $("#home")); } }
+      return;
+    }
+    var el = D.createElement("div"); el.className = "row bx-row bx-wlrow"; el.innerHTML = inner; el.setAttribute("data-h", inner);
+    homeBusy = 1;
+    var first = hr.firstElementChild;
+    var after = first && /^Continue Watching/.test((first.querySelector("h2") || {}).textContent || "") ? first.nextSibling : first;
+    hr.insertBefore(el, after || null);
+    homeBusy = 0;
+  }
+  BX.homeWL = homeWL;
   function row(title, small, html) { return html ? '<div class="row bx-row"><h2>' + esc(title) + (small ? " <small>" + esc(small) + "</small>" : "") + '</h2><div class="rail">' + html + "</div></div>" : ""; }
   BX.row = row;
 
@@ -355,28 +433,31 @@
     homeBusy = 1;
     var first = hr.firstElementChild;
     var after = !off && first && /^Continue Watching/.test((first.querySelector("h2") || {}).textContent || "") ? first.nextSibling : first;
+    if (!off && after && after.className && after.className.indexOf("bx-wlrow") >= 0) after = after.nextSibling;
     hr.insertBefore(el, after || null);
     homeBusy = 0;
   }
   function homeRows() {
     var hr = $("#hrows"); if (!hr || homeBusy) return;
-    if ($(".bx-row:not(.bx-dlrow)", hr) || !BX.d) return;
+    if ($(".bx-row:not(.bx-dlrow):not(.bx-wlrow)", hr) || !BX.d) return;
     var html = personalRows(); if (!html) return;
     homeBusy = 1;
     var first = hr.firstElementChild, wrap = D.createElement("div"); wrap.innerHTML = html;
     var after = first && /^Continue Watching/.test((first.querySelector("h2") || {}).textContent || "") ? first.nextSibling : first;
+    while (after && after.className && /\b(bx-wlrow|bx-dlrow)\b/.test(after.className)) after = after.nextSibling;
     while (wrap.firstChild) hr.insertBefore(wrap.firstChild, after);
     homeBusy = 0;
   }
   function onHome() {
     hello();
     try { homeDL(); } catch (e) {}
-    if (BX.d && odLoaded()) homeRows();
-    else BX.ready().then(function () { if ((C() && C().S.mode) === "home") homeRows(); }).catch(function () {});
+    if (BX.d && odLoaded()) { try { homeWL(); } catch (e) {} homeRows(); }
+    else BX.ready().then(function () { if ((C() && C().S.mode) === "home") { try { homeWL(); } catch (e) {} homeRows(); } }).catch(function () {});
   }
   function watchHome() {
     var hr = $("#hrows"); if (!hr || !W.MutationObserver) return;
-    new MutationObserver(function () { if (!homeBusy && !$(".bx-row:not(.bx-dlrow)", hr) && $(".hmore", hr) !== null) onHome(); }).observe(hr, { childList: true });
+    new MutationObserver(function () { if (!homeBusy && !$(".bx-row:not(.bx-dlrow):not(.bx-wlrow)", hr) && $(".hmore", hr) !== null) onHome(); }).observe(hr, { childList: true });
+    if (W.CABLE_WL) W.CABLE_WL.onChange(function () { BX.wlPaint(); if ((C() && C().S.mode) === "home" && BX.d) { try { homeWL(); } catch (e) {} } });
     if (W.CABLE_DL && W.CABLE_DL.onChange) { var dlT = 0; W.CABLE_DL.onChange(function () { clearTimeout(dlT); dlT = setTimeout(function () { if ((C() && C().S.mode) === "home") homeDL(); }, 300); }); }
     W.addEventListener("online", function () { if ((C() && C().S.mode) === "home") homeDL(); });
     W.addEventListener("offline", function () { if ((C() && C().S.mode) === "home") homeDL(); });

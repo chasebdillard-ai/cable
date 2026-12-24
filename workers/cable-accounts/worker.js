@@ -26,6 +26,12 @@
 //   GET  /owner/me      Authorization: Bearer  -> {owner:true|false, email, name}   (cable-counts asks this to guard its ratings)
 //   POST /owner/users   Authorization: Bearer (owner) {ids:[account ids]} -> {users:{id:{email, name}}}   401/403 otherwise
 //
+// Small per-account app data (2026-12-24, Cable's "Watch Later" list, synced between a viewer's devices):
+//   GET  /data/<name>  Authorization: Bearer        -> {v: <saved JSON or null>, t: <ms of the last save, 0 if none>}
+//   POST /data/<name>  Authorization: Bearer  {v}   -> {ok, t}
+//   name = [a-z0-9_-]{1,40} (the web app uses "wl-<profile id>", e.g. "wl-p1"); v = any JSON up to 32 KB; up to 20 names per
+//   account; writes rate limited per account. The client merges (newest change per item wins) before it saves.
+//
 // Passwords: imported Supabase users keep their bcrypt hash ($2a$10$...) and sign in with their old password; on the first
 // successful sign-in the hash is upgraded to PBKDF2-SHA256 (100k iterations, 16-byte salt, Web Crypto). New users get PBKDF2.
 // Session tokens are 32 random bytes ("cas_" + base64url); only their SHA-256 is stored. Sessions last 400 days, sliding.
@@ -34,7 +40,7 @@ import bcrypt from "./bcrypt.js";
 const ORIGINS = new Set(["https://watch.cable-tv.workers.dev", "https://chasebdillard-ai.github.io"]);
 const SESSION_MS = 400 * 86400000, PBKDF2_ITER = 100000;
 const LIMITS = { // [max attempts, window ms]
-  loginIp: [60, 10 * 60000], loginEmail: [8, 15 * 60000], signupIp: [20, 60 * 60000], pwUser: [8, 15 * 60000], recoverIp: [5, 60 * 60000] };
+  loginIp: [60, 10 * 60000], loginEmail: [8, 15 * 60000], signupIp: [20, 60 * 60000], pwUser: [8, 15 * 60000], recoverIp: [5, 60 * 60000], dataUser: [300, 10 * 60000] };
 const DUMMY_HASH = "$2a$10$XQq0VtQFvQHRnt/g2rPKg.kLg49.lf8M7or6417WZzaAqAZcvumYe"; // bcrypt of a random string: unknown emails cost the same as wrong passwords
 const OWNERS = new Set(["chasebdillard@icloud.com", "officialcable@protonmail.com"]);
 const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/, UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -101,6 +107,7 @@ export class Accounts {
     this.sql.exec(`CREATE INDEX IF NOT EXISTS sessions_uid ON sessions(uid)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER, reset INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS resets (h TEXT PRIMARY KEY, uid TEXT NOT NULL, expires INTEGER)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS udata (uid TEXT NOT NULL, k TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (uid, k))`);
   }
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r[0] || null; }
 
@@ -146,6 +153,7 @@ export class Accounts {
       if (req.method === "POST" && p === "/password") return await this.password(req, body, ip, origin);
       if (req.method === "POST" && p === "/recover") return await this.recover(body, ip, origin);
       if (p === "/owner/me" || p === "/owner/users") return await this.owner(req, p, body, origin);
+      if (p.startsWith("/data/")) return await this.data(req, p, body, origin);
       return E(404, "not_found", "Not found.", origin);
     } catch (e) {
       return E(500, "server_error", "Something went wrong. Try again.", origin);
@@ -191,6 +199,28 @@ export class Accounts {
     const sub = jwtSub(t);
     if (sub) return E(401, "legacy_session", "Cable accounts moved. Please sign in again.", origin, { migrated: UUID_RE.test(sub) && !!this.one("SELECT id FROM users WHERE id=?", sub) });
     return E(401, "session_not_found", "Please sign in again.", origin);
+  }
+
+  // per-account app data (see the header): one JSON value per name
+  async data(req, p, b, origin) {
+    const name = p.slice(6);
+    if (!/^[a-z0-9_-]{1,40}$/.test(name)) return E(404, "not_found", "Not found.", origin);
+    const { s } = await this.sessionOf(req); if (!s) return E(401, "session_not_found", "Please sign in again.", origin);
+    if (req.method === "GET") {
+      const r = this.one("SELECT v, t FROM udata WHERE uid=? AND k=?", s.uid, name); let v = null;
+      if (r) { try { v = JSON.parse(r.v); } catch (e) { v = null; } }
+      return J({ v, t: r ? r.t : 0 }, 200, origin);
+    }
+    if (req.method !== "POST") return E(405, "method_not_allowed", "Not allowed.", origin);
+    if (!b || typeof b !== "object" || !("v" in b)) return E(400, "validation_failed", "Nothing to save.", origin);
+    const tx = JSON.stringify(b.v === undefined ? null : b.v);
+    if (tx.length > 32768) return E(413, "too_large", "That's too much to save.", origin);
+    if (this.hit("dataUser", s.uid)) return E(429, "over_request_rate_limit", "Too many saves. Try again in a few minutes.", origin);
+    if (!this.one("SELECT k FROM udata WHERE uid=? AND k=?", s.uid, name) && this.one("SELECT COUNT(*) n FROM udata WHERE uid=?", s.uid).n >= 20)
+      return E(400, "too_many", "Too many saved lists on this account.", origin);
+    const t = Date.now();
+    this.sql.exec("INSERT INTO udata (uid,k,v,t) VALUES (?,?,?,?) ON CONFLICT(uid,k) DO UPDATE SET v=excluded.v, t=excluded.t", s.uid, name, tx, t);
+    return J({ ok: true, t }, 200, origin);
   }
 
   async password(req, b, ip, origin) {
@@ -252,7 +282,7 @@ export class Accounts {
     }
     if (p === "/admin/test" && req.method === "DELETE") {
       const ids = this.sql.exec("SELECT id FROM users WHERE test=1 OR email LIKE 'test-%'").toArray().map((r) => r.id);
-      for (const id of ids) { this.sql.exec("DELETE FROM sessions WHERE uid=?", id); this.sql.exec("DELETE FROM users WHERE id=?", id); }
+      for (const id of ids) { this.sql.exec("DELETE FROM sessions WHERE uid=?", id); this.sql.exec("DELETE FROM udata WHERE uid=?", id); this.sql.exec("DELETE FROM users WHERE id=?", id); }
       return J({ removed: ids.length });
     }
     if (p === "/admin/qa-session" && req.method === "POST") {

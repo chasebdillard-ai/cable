@@ -24,3 +24,9 @@ Not part of the static site (`workers` is in .assetsignore). Endpoints and stora
 `GET /owner/me` and `POST /owner/users` (owner sessions only; OWNERS in worker.js = chasebdillard@icloud.com, officialcable@protonmail.com)
 back Chase's private Studio apps (/studio/live/, /studio/od/) and cable-counts' owner check (service binding from cable-counts).
 `POST /admin/qa-session {email}` (admin key) mints a 1-hour session for end-to-end checks; sign it out with /logout afterwards.
+
+## Per-account app data (2026-12-24)
+`GET /data/<name>` and `POST /data/<name> {v}` (viewer session) keep one small JSON value per name per account (table `udata`,
+created automatically; up to 32 KB each, 20 names, 300 saves / 10 min). Used by watchlater.js: name `wl-<profile id>` holds that
+profile's Watch Later list, so it follows a signed-in viewer between devices. The client merges (newest change per item wins,
+removals kept 60 days) before saving. `DELETE /admin/test` also removes test accounts' data.
