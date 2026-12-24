@@ -1082,7 +1082,6 @@ night court santa goes downtown	50087
 night court the former harry stone	50088
 night court welcome back momma	50089
 night court the eye of the beholder	50090
-night court quadrangle of love	50093
 night court wonder drug	50094
 night court some like it hot	50095
 night court harry and the rock star	50096
@@ -1099,8 +1098,6 @@ night court harry and the madam	50106
 night court inside harry stone	50107
 night court the blizzard	50108
 night court take my wife please	50109
-night court world war iii	50119
-night court walk dont wheel	50120
 night court hello goodbye	50121
 night court the hostage	50122
 night court dads first date	50123
@@ -3998,3 +3995,6 @@ stardom nagoya two days day 2 28 02 21	53017
 stardom new century 2021 in sendai 21 03 21	53018
 stardom new century 2021 in yamagata 20 03 21	53019
 stardom new summer day 2 12 07 20	53020
+stardom new year stars 2021 day 11 23 02 21	53021
+stardom new year stars 2021 day 6 evening show 24 01 21	53022
+stardom new year stars 2022 day 2 in tajimi gifu 15 01 22	53023

@@ -1,11 +1,3 @@
-the screen savers 2004 07 12	85498
-the screen savers 2004 07 13	85499
-the screen savers 2004 07 14	85500
-the screen savers 2004 07 15	85501
-the screen savers 2004 07 19	85502
-the screen savers 2004 07 22	85503
-the screen savers 2004 07 26	85504
-the screen savers 2004 07 28	85505
 the screen savers 2004 08 02	85506
 the screen savers 2004 08 04	85507
 the screen savers 2004 08 05	85508
@@ -3998,3 +3990,11 @@ im your puppet alf	89495
 tequila alf	89496
 we are family alf	89497
 varity drag alf	89498
+stop in the name of love alf	89499
+stairway to heaven alf	89500
+breaking up is hard to do alf	89501
+tonight tonight 1 alf	89502
+tonight tonight 2 alf	89503
+promises promises alf	89504
+turkey in the straw 1 alf	89505
+turkey in the straw 2 alf	89506

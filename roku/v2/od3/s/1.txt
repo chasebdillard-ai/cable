@@ -1,6 +1,3 @@
-stardom new year stars 2021 day 11 23 02 21	53021
-stardom new year stars 2021 day 6 evening show 24 01 21	53022
-stardom new year stars 2022 day 2 in tajimi gifu 15 01 22	53023
 stardom new year stars 2022 day 3 in toyohashi 16 01 22	53024
 stardom new year stars day 10 21 02 21	53025
 stardom new year stars day 4 09 01 21	53026
@@ -3998,3 +3995,6 @@ important things with demetri martin s2 e5 two 2	57353
 important things with demetri martin s2 e6 two pt 2	57354
 important things with demetri martin s2 e7 lines	57355
 important things with demetri martin s2 e8 nature	57356
+important things with demetri martin s2 e9 space	57357
+important things with demetri martin s2 e10 control	57358
+battlebots s2 e0	57359
