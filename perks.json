@@ -225,6 +225,8 @@
     "35a964a82e983",
     "8b698241ec9d5",
     "153519b9f7a7a4",
+    "109ffe0b1d0947",
+    "123f3aedd506f1",
     "16782b13236542",
     "2ceace7b91769"
   ],
@@ -376,12 +378,14 @@
         "variation": "WG22CI32ZML4CJG4FA6GTPLZ"
       }
     ],
-    "ok": "2026-12-24T19:51:13Z",
+    "ok": "2026-12-24T20:16:13Z",
     "by": "Square",
     "location": "LS259Q4EWA3ER",
     "plan": "AHMA5H45MNRSLRCAOHVMCDFP"
   },
   "subs": {
+    "109ffe0b1d0947": 1806148800000,
+    "123f3aedd506f1": 1806148800000,
     "16d7dbd030310": 1800878400000,
     "1fcee7a2b0b33e": 1800878400000
   },
