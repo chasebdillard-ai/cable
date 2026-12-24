@@ -80,7 +80,9 @@
     "b5e57d3cf5ee",
     "1157e29ea79b8f",
     "2455e9f5a6243",
-    "19bc06026166f6"
+    "19bc06026166f6",
+    "16d7dbd030310",
+    "1fcee7a2b0b33e"
   ],
   "revoked": [],
   "donors": [
@@ -374,12 +376,15 @@
         "variation": "WG22CI32ZML4CJG4FA6GTPLZ"
       }
     ],
-    "ok": "2026-12-24T17:01:15Z",
+    "ok": "2026-12-24T19:36:15Z",
     "by": "Square",
     "location": "LS259Q4EWA3ER",
     "plan": "AHMA5H45MNRSLRCAOHVMCDFP"
   },
-  "subs": {},
+  "subs": {
+    "16d7dbd030310": 1801051200000,
+    "1fcee7a2b0b33e": 1801051200000
+  },
   "rokubeta": {
     "16782b13236542": 1803321827304,
     "2ceace7b91769": 1803321827304
