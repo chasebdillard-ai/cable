@@ -72,7 +72,7 @@ button.go:disabled{opacity:.55}
 <script>
 (function () {
   "use strict";
-  var SB = "https://cubbuiahnhgfpdeubldu.supabase.co", SBK = "sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi", PHONE_DOMAIN = "phone.blockbuster-plus.app", NTFY = window.__TVL_NTFY || "https://ntfy.sh/";
+  var ACC = "https://cable-accounts.cable-tv.workers.dev", PHONE_DOMAIN = "phone.blockbuster-plus.app", NTFY = window.__TVL_NTFY || "https://ntfy.sh/";
   var APP = /[?&]app=ww\b/.test(location.search) ? "ww" : "cable", $ = function (s) { return document.getElementById(s); };
   if (APP === "ww") { document.body.className = "ww"; $("brand").innerHTML = '<img src="../../wrestleworld-plus/logo.svg" alt="WrestleWorld+">'; document.title = "Sign in your TV - WrestleWorld+"; }
   else document.title = "Sign in your TV - Cable";
@@ -117,8 +117,10 @@ button.go:disabled{opacity:.55}
       $("nmw").hidden = mode !== "up"; $("pw").setAttribute("autocomplete", mode === "up" ? "new-password" : "current-password"); $("go2").textContent = mode === "up" ? "Create account & sign in my TV" : "Sign in my TV"; $("e2").textContent = ""; });
   });
   function toEmail(id) { id = String(id || "").trim(); if (id.indexOf("@") > 0) return { email: id.toLowerCase(), phone: "" }; var dg = id.replace(/\D/g, ""); if (dg.length === 10) dg = "1" + dg; if (dg.length < 11) return null; return { email: "p" + dg + "@" + PHONE_DOMAIN, phone: "+" + dg }; }
-  function sb(path, body) { return fetch(SB + path, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.text().then(function (t) { var j = {}; try { j = t ? JSON.parse(t) : {}; } catch (e) {} if (!r.ok) { var er = new Error(j.msg || j.error_description || j.message || ("Error " + r.status)); er.code = j.error_code || j.code; throw er; } return j; }); }); }
+  // Cable accounts Worker (moved off Supabase Auth 2026-12-23): POST /signup or /login returns {access_token, refresh_token, expires_at, user}
+  function sb(path, body) { return fetch(ACC + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.text().then(function (t) { var j = {}; try { j = t ? JSON.parse(t) : {}; } catch (e) {} if (!r.ok) { var er = new Error(j.msg || j.error_description || j.message || ("Error " + r.status)); er.code = j.error_code || j.code; throw er; } return j; }); }); }
   function friendly(e) { var m = String(e && e.message || ""), c = String(e && e.code || "");
+    if (/over_request_rate_limit/.test(c)) return m;
     if (/invalid_credentials|Invalid login/i.test(c + m)) return "That email/phone and password don't match.";
     if (/already|exists|registered/i.test(c + m)) return "That email or phone already has an account. Tap Sign in instead.";
     if (/weak|least 6|password/i.test(c + m)) return "Password needs at least 6 characters.";
@@ -131,9 +133,9 @@ button.go:disabled{opacity:.55}
     if (pw.length < 6) { e2.textContent = "Password needs at least 6 characters."; return; }
     e2.textContent = ""; b.disabled = true; b.textContent = "Signing in\u2026";
     var p = mode === "up"
-      ? sb("/auth/v1/signup", { email: who.email, password: pw, data: { display_name: ($("nm").value || "").trim() || (who.phone ? "Member" : who.email.split("@")[0]), phone: who.phone, signup_site: APP === "ww" ? "wrestleworld" : "cable" } })
-          .then(function (j) { var s = j && j.session && j.session.access_token ? j.session : j; return s && s.access_token ? s : sb("/auth/v1/token?grant_type=password", { email: who.email, password: pw }); })
-      : sb("/auth/v1/token?grant_type=password", { email: who.email, password: pw });
+      ? sb("/signup", { email: who.email, password: pw, data: { display_name: ($("nm").value || "").trim() || (who.phone ? "Member" : who.email.split("@")[0]), phone: who.phone, signup_site: APP === "ww" ? "wrestleworld" : "cable" } })
+          .then(function (j) { var s = j && j.session && j.session.access_token ? j.session : j; return s && s.access_token ? s : sb("/login", { email: who.email, password: pw }); })
+      : sb("/login", { email: who.email, password: pw });
     p.then(function (s) {
       if (!s || !s.access_token) throw new Error("Couldn't sign in.");
       var u = s.user || {}, md = u.user_metadata || {};

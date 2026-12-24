@@ -1,0 +1,10 @@
+{
+  // Cable viewer accounts (sign-in). Deployed by deploy.sh (Cloudflare API script upload) or `npx wrangler deploy`.
+  // Secret: ADMIN_KEY (`wrangler secret put ADMIN_KEY`), never committed.
+  "name": "cable-accounts",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "ACCOUNTS", "class_name": "Accounts" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Accounts"] }]
+}

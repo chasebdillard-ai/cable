@@ -81,50 +81,29 @@ button:disabled{opacity:.55}
 </main>
 <script>
 (function(){
-  var SB="https://cubbuiahnhgfpdeubldu.supabase.co",KEY="sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi",
-      PHONE="phone.blockbuster-plus.app",HERE="https://watch.cable-tv.workers.dev/reset.html",SESS="hvplus_session";
+  // Cable accounts live on the Cloudflare Worker cable-accounts since 2026-12-23 (moved off Supabase Auth).
+  // Reset links look like reset.html#reset_token=car_...; they go out once a mail sender is set up in the Worker
+  // (sendResetEmail hook). Until then /recover answers 501 with a "contact us" message, which is shown as is.
+  var ACC="https://cable-accounts.cable-tv.workers.dev",PHONE="phone.blockbuster-plus.app";
   var PHONE_MSG="Accounts made with a phone number can\u2019t get a reset email. Email OfficialCable@protonmail.com from any address with your phone number and we\u2019ll reset it.";
   var EXPIRED="This link expired. Request a new one.";
+  var OLD="This reset link is from before Cable\u2019s account upgrade and no longer works. Request a new one.";
   var $=function(i){return document.getElementById(i)};
   function show(id){["req","set","done","bad"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});
     var f=$(id).querySelector("input,button,a");if(f)setTimeout(function(){try{f.focus()}catch(e){}},30)}
-  function api(path,method,body,token){
-    var h={apikey:KEY,"Content-Type":"application/json"};if(token)h.Authorization="Bearer "+token;
-    return fetch(SB+"/auth/v1/"+path,{method:method,headers:h,body:body?JSON.stringify(body):void 0})
+  function api(path,body){
+    return fetch(ACC+"/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})})
       .then(function(r){return r.text().then(function(t){var j={};try{j=t?JSON.parse(t):{}}catch(e){}return{ok:r.ok,status:r.status,j:j}})})}
   function errText(j){return j&&(j.msg||j.error_description||j.message||j.error)||""}
-  function isExpiredErr(s){return /expired|invalid|not found|otp|jwt|session|token/i.test(s||"")}
 
   // read tokens from hash and query, then strip them from the address bar
   var hp=new URLSearchParams((location.hash||"").replace(/^#/,"")),qp=new URLSearchParams(location.search||"");
   function g(k){return hp.get(k)||qp.get(k)}
-  var access=g("access_token"),refresh=g("refresh_token"),type=g("type"),err=g("error")||g("error_code"),
-      errDesc=g("error_description"),code=qp.get("code"),tokenHash=g("token_hash");
-  if(access||err||code||tokenHash){try{history.replaceState(null,"",location.pathname)}catch(e){}}
-
+  var rtok=g("reset_token"),old=g("access_token")||g("error")||g("error_code")||qp.get("code")||g("token_hash");
+  if(rtok||old){try{history.replaceState(null,"",location.pathname)}catch(e){}}
   function badLink(t){$("badtxt").textContent=t||EXPIRED;show("bad")}
-  function startSet(tok,rt){
-    access=tok;refresh=rt||refresh;show("set");
-    api("user","GET",null,tok).then(function(r){
-      if(r.ok&&r.j&&r.j.email){var e=r.j.email;$("who").textContent=e.indexOf("@"+PHONE)>0?"Choose a new password for your Cable account.":"Choose a new password for "+e+".";}
-      else if(r.status===401||r.status===403)badLink();
-    }).catch(function(){});
-  }
-
-  if(err){badLink(/expired|otp_expired|access_denied/i.test(err+" "+errDesc)?EXPIRED:(errDesc?errDesc.replace(/\+/g," ")+". Request a new link.":EXPIRED))}
-  else if(access&&(!type||type==="recovery"))startSet(access,refresh);
-  else if(tokenHash){
-    show("set");$("smsg").textContent="Checking your link\u2026";
-    api("verify","POST",{type:type||"recovery",token_hash:tokenHash}).then(function(r){
-      $("smsg").textContent="";if(r.ok&&r.j.access_token)startSet(r.j.access_token,r.j.refresh_token);else badLink();
-    }).catch(function(){$("smsg").textContent="Network error - try again."});
-  }
-  else if(code){
-    // PKCE code: needs the verifier saved by the browser that asked for the link (only exists if a supabase-js client started it)
-    var ver=null;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/code-verifier$/.test(k)){ver=JSON.parse(localStorage.getItem(k));break}}}catch(e){}
-    if(!ver)badLink("This link has to be opened on the same device and browser that asked for it, or it expired. Request a new one.");
-    else{show("set");api("token?grant_type=pkce","POST",{auth_code:code,code_verifier:ver}).then(function(r){if(r.ok&&r.j.access_token)startSet(r.j.access_token,r.j.refresh_token);else badLink()}).catch(function(){badLink()})}
-  }
+  if(rtok){show("set");$("who").textContent="Choose a new password for your Cable account."}
+  else if(old)badLink(OLD);
   else{show("req");var pre=qp.get("email");if(pre)$("em").value=pre}
 
   $("again").addEventListener("click",function(){show("req")});
@@ -136,7 +115,7 @@ button:disabled{opacity:.55}
     if(lv.indexOf("@"+PHONE)>0||(lv.indexOf("@")<0&&v.replace(/\D/g,"").length>=10)){m.textContent=PHONE_MSG;return}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lv)){m.textContent="That doesn\u2019t look like an email address.";return}
     b.disabled=true;m.textContent="Sending\u2026";
-    api("recover?redirect_to="+encodeURIComponent(HERE),"POST",{email:lv}).then(function(r){
+    api("recover",{email:lv}).then(function(r){
       b.disabled=false;
       if(r.ok){m.className="msg ok";m.textContent="If that email has an account, a reset link is on its way. Check spam."}
       else if(r.status===429)m.textContent="Too many reset emails were sent just now. Wait a little while and try again.";
@@ -148,18 +127,13 @@ button:disabled{opacity:.55}
     ev.preventDefault();var m=$("smsg"),a=$("p1").value,c=$("p2").value,b=$("save");m.className="msg";
     if(a.length<6){m.textContent="Use at least 6 characters.";$("p1").focus();return}
     if(a!==c){m.textContent="The passwords don\u2019t match.";$("p2").focus();return}
-    if(!access){badLink();return}
+    if(!rtok){badLink();return}
     b.disabled=true;m.textContent="Saving\u2026";
-    api("user","PUT",{password:a},access).then(function(r){
+    api("password",{password:a,reset_token:rtok}).then(function(r){
       b.disabled=false;m.textContent="";
-      if(r.ok){
-        // sign this browser in to Cable with the recovery session
-        try{if(refresh&&r.j&&r.j.id&&!localStorage.getItem(SESS))localStorage.setItem(SESS,JSON.stringify({access_token:access,refresh_token:refresh,user:{id:r.j.id,user_metadata:{display_name:(r.j.user_metadata||{}).display_name}}}))}catch(e){}
-        show("done");return}
+      if(r.ok){rtok="";show("done");return}
       var t=errText(r.j);
-      if(r.status===401||r.status===403||/expired|jwt|session/i.test(t))badLink();
-      else if(/same|different from the old/i.test(t))m.textContent="Pick a password you haven\u2019t used here before.";
-      else if(/weak|short|characters/i.test(t))m.textContent=t;
+      if(r.status===400&&/expired/i.test(t))badLink();
       else m.textContent=t||"Couldn\u2019t update the password. Request a new link and try again.";
     }).catch(function(){b.disabled=false;m.textContent="Network error - try again."});
   });
