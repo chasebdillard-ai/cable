@@ -1,5 +1,5 @@
 {
-  "_about": "Cable Play settings (2026-12-24). Read by play.js (app) and the cable-play worker (every 5 min). Owner-tunable: change numbers here and push. points = Cable Points earned; redeem = what points buy (days of Cable+, max 31 per option); bingo.channels = live channel ids where Cable Bingo runs (match = optional regex on the program title); bingo.squares = the moments a card draws from (24 per card); trivia.every_min = minimum minutes between Trivia Breaks.",
+  "_about": "Cable Play settings (2026-12-24). Read by play.js (app) and the cable-play worker (every 5 min). Owner-tunable: change numbers here and push. points = Cable Points earned; redeem = what points buy (days of Cable+, max 31 per option); bingo.channels = live channel ids where Cable Bingo runs (match = optional regex on the program title); bingo.squares = the moments a card draws from (24 per card); trivia.every_min = minimum minutes between Trivia Breaks. collect = Cable Collectibles card packs (Cable+ only): a pack is offered after a random min_hours..max_hours of real watching, at most daily_cap a day (ET), kept offer_ttl_hours if not opened; pack_size cards by weights (at least one rare or better); golden_odds = 1 in N packs is the Golden Cable Card (golden_plus_days of Cable+ and an NBC 8 PM movie pick); on:false turns packs off.",
   "points": { "watch_per_10min": 5, "watch_daily_cap": 60, "streak_daily": 10, "streak_week_bonus": 50, "pick_correct": 25, "pick_double_mult": 2, "pick_event_winner": 100, "bingo_win": 50, "trivia_correct": 5, "trivia_daily_cap": 25 },
   "redeem": [ { "id": "plus7", "cost": 1000, "days": 7, "label": "7 days of Cable+" } ],
   "season": { "name": "2027 Season", "start": "2026-12-01" },
@@ -23,5 +23,6 @@
       "Belt shot", "Handshake after the match", "Fan sign on camera", "Slow-motion replay of the finish", "Masked wrestler", "Top-rope elbow drop",
       "Referee argues with a wrestler", "Double count-out tease", "Someone thrown into the steel steps", "Wrestler poses on the turnbuckle"
     ]
-  }
+  },
+  "collect": { "on": true, "min_hours": 2, "max_hours": 5, "daily_cap": 1, "offer_ttl_hours": 72, "pack_size": 5, "golden_odds": 50, "golden_plus_days": 31, "weights": { "common": 72, "rare": 22, "epic": 6 } }
 }

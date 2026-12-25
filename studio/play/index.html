@@ -211,8 +211,8 @@ function toLocal(ms) { var d = new Date(ms - new Date(ms).getTimezoneOffset() * 
 function fromLocal(v) { var t = Date.parse(v); return isFinite(t) ? t : 0; }
 function flash(m, txt, bad) { var e = $("#msg", m); if (e) { e.textContent = txt; e.className = bad ? "err" : "note"; } }
 var APP = {
-  title: "Cable Play Admin", sub: "Owner only \u00b7 Pick \u2019Em, Request Line, First Look", icon: "icon-192.png",
-  tabs: [["pickem", "Pick \u2019Em"], ["req", "Request Line"], ["fl", "First Look"], ["stats", "Stats"]],
+  title: "Cable Play Admin", sub: "Owner only \u00b7 Pick \u2019Em, Request Line, First Look, Golden Cards", icon: "icon-192.png",
+  tabs: [["pickem", "Pick \u2019Em"], ["req", "Request Line"], ["fl", "First Look"], ["golden", "Golden Cards"], ["stats", "Stats"]],
   onShow: function (t) { if (t !== "pickem" || !P.edit) go(t, true); },
   views: {
     pickem: function (m, arg) {
@@ -266,6 +266,34 @@ var APP = {
             read(); if (items.some(function (x) { return x.id === "afterdark" || /after\s*dark/i.test(x.label); })) return flash(m, "After Dark can\u2019t be a First Look.", 1);
             post("/owner/firstlook", { items: items.filter(function (x) { return x.id; }) }).then(function (r) { items = r.items; draw(); flash(m, "Saved \u00b7 " + r.items.length + " item(s). Apps pick it up within a minute or two."); }).catch(function (e) { flash(m, String(e), 1); });
           };
+        }
+        draw();
+      }).catch(function (e) { fail(m, e); });
+    },
+    golden: function (m) { // Cable Collectibles (2026-12-25): Golden Cable Card movie picks waiting for Chase's OK; approved ones are booked on NBC 8 PM ET by golden-nbc.yml
+      api("/owner/cards").then(function (j) {
+        if (CUR !== "golden") return;
+        var L = j.golden || [], s = j.stats || {}, c = j.cfg || {}, LBL = { pick: "Winner is picking", pending: "Waiting for you", approved: "Approved \u00b7 booking on NBC", scheduled: "Booked on NBC", aired: "Aired" };
+        function draw(list) {
+          L = list || L;
+          var pend = L.filter(function (g) { return g.state === "pending"; });
+          var h = '<div id="msg"></div><div class="kpis"><div class="kpi"><span>Collectors</span><b>' + fmt(s.collectors) + '</b><i>accounts with a pack</i></div><div class="kpi"><span>Packs opened</span><b>' + fmt(s.opened) + '</b><i>' + fmt(s.opened7) + ' in 7 days</i></div><div class="kpi"><span>Golden cards</span><b>' + fmt(s.goldens) + '</b><i>1 in ' + fmt(c.golden_odds) + ' packs</i></div><div class="kpi"><span>Full sets</span><b>' + fmt(s.complete) + '</b><i>all 50 cards</i></div></div>';
+          h += '<div class="card"><h2>Movie picks <span class="sub">' + pend.length + ' waiting. Approve and it airs on NBC at 8 PM ET in the next open night (booked automatically within 15 minutes); decline and the winner picks again.</span></h2>' + (L.length ? '<div class="scroll"><table><thead><tr><th class="l">Winner</th><th class="l">Movie</th><th class="l">Status</th><th class="l">Won</th><th></th></tr></thead><tbody>' + L.map(function (g) {
+            var st = LBL[g.state] || g.state; if (g.start) st += " \u00b7 " + dt(g.start * 1000);
+            return '<tr data-id="' + esc(g.id) + '"><td class="l">' + esc(g.name || "") + '<div class="sub">' + esc(g.email || "") + (g.test ? " \u00b7 test" : "") + '</div></td><td class="l">' + (g.od ? esc(g.od.title) + (g.od_dur ? '<div class="sub">' + hm(g.od_dur / 60) + '</div>' : "") : '<span class="sub">not picked yet</span>') + '</td><td class="l">' + esc(st) + (g.note ? '<div class="sub">' + esc(g.note) + '</div>' : "") + '</td><td class="l">' + esc(dt(g.won)) + '</td><td>' +
+              (g.state === "pending" ? '<button class="btn pri sm" data-ok="1">Approve</button> <button class="btn sm" data-ok="0">Decline</button>' : "") + '</td></tr>';
+          }).join("") + '</tbody></table></div>' : '<div class="empty">No Golden Cable Cards pulled yet.</div>') + '</div>';
+          h += '<div class="card"><h2>Pack settings <span class="sub">play.json \u203a collect (change it there and push)</span></h2><pre class="cfg">' + esc(JSON.stringify(c, null, 2)) + '</pre></div>';
+          m.innerHTML = h;
+          m.querySelectorAll("[data-ok]").forEach(function (b) {
+            b.onclick = function () {
+              var ok = b.getAttribute("data-ok") === "1", id = b.closest("tr").getAttribute("data-id"), note = "";
+              if (!ok) { note = prompt("Note for the winner (optional)", "Please pick a different movie.") ; if (note === null) return; }
+              b.disabled = true;
+              post("/owner/cards/golden/decide", { gid: id, ok: ok, note: note }).then(function (r) { draw(r.golden); flash(m, ok ? "Approved. It\u2019s booked in the next open NBC 8 PM ET night" + (r.dispatched ? " now." : " within 15 minutes.") : "Declined. The winner picks again."); })
+                .catch(function (e) { b.disabled = false; flash(m, String(e), 1); });
+            };
+          });
         }
         draw();
       }).catch(function (e) { fail(m, e); });

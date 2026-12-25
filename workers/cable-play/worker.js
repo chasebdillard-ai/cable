@@ -29,6 +29,7 @@
 // Tunables: play.json on the Cable site (points, redeem options, bingo channels...), re-read every 5 minutes.
 // Endpoints: see README.md. Source of truth: workers/cable-play/ in the Cable repo. ES2020 (Workers runtime).
 import TRIVIA from "./trivia.js";
+import { collectInit, collectRoute } from "./collect.js"; // Cable Collectibles (card packs, Golden Cable Card): see collect.js
 
 const SITE = "https://watch.cable-tv.workers.dev";
 const ORIGINS = new Set([SITE, "https://chasebdillard-ai.github.io"]);
@@ -113,7 +114,9 @@ export class Play {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS forever (id TEXT PRIMARY KEY, email TEXT DEFAULT '', tuid TEXT DEFAULT '', uid TEXT DEFAULT '', label TEXT DEFAULT '',
       by TEXT DEFAULT '', created INTEGER, applied INTEGER DEFAULT 0, revoked INTEGER DEFAULT 0, test INTEGER DEFAULT 0)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS gemails (email TEXT, gid TEXT, pos INTEGER, PRIMARY KEY (email, gid))`);
+    collectInit(this.sql);
   }
+  cors(o) { return cors(o); }
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r.length ? r[0] : null; }
   all(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
   kvGet(k, d) { const r = this.one("SELECT v FROM kv WHERE k=?", k); if (!r) return d; try { return JSON.parse(r.v); } catch (e) { return d; } }
@@ -136,6 +139,7 @@ export class Play {
       if (j.bingo && Array.isArray(j.bingo.channels)) v.bingo.channels = j.bingo.channels.filter((x) => x && x.ch && x.ch !== "afterdark");
       if (j.season && j.season.start) v.season = { name: clean(j.season.name || "Season", 40), start: clean(j.season.start, 10) };
       if (j.reqline) for (const k in v.reqline) if (+j.reqline[k] > 0) v.reqline[k] = +j.reqline[k];
+      if (j.collect && typeof j.collect === "object") v.collect = j.collect; // Cable Collectibles tunables (clamped in collect.js)
     }
     this.cfgC = { t: now, v: v }; return v;
   }
@@ -272,6 +276,7 @@ export class Play {
     const S = (ms) => Math.floor(ms / 1000), fmt = (ms) => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", year: "numeric" }).format(new Date(ms));
     const base = { card_until_s: S(card), plus_until_s: S(pu), gift: gift ? { src: gift.src, until_s: S(gift.until) } : null };
     if (u.owner) return Object.assign({ on: true, life: true, src: "owner", until_s: 0, until_txt: "", days: 0 }, base);
+    if (this.lifeOf(u)) return Object.assign({ on: true, life: true, src: "founder", until_s: 0, until_txt: "", days: 0 }, base); // founder grants (autoperks) on Roku too
     const until = Math.max(pu, card);
     if (until <= now) return Object.assign({ on: false, life: false, src: "", until_s: 0, until_txt: "", days: 0 }, base);
     const src = card >= pu ? "card" : (gift && gift.until >= pu - 60000 ? gift.src : "points");
@@ -326,6 +331,7 @@ export class Play {
       if (p === "/pickem" && req.method === "GET") return await this.pickem(req, url, origin);
       if (p === "/pickem/board" && req.method === "GET") return await this.board(req, url, origin);
 
+      { const cr = await collectRoute(this, req, p, b, url, origin, () => this.user(req)); if (cr) return cr; } // /cards/*, /owner/cards/*, /svc/cards/*
       if (req.method === "POST" && p.startsWith("/svc/")) return await this.svc(req, p, b, origin);
       // ---------- signed in ----------
       const u = await this.user(req);
