@@ -102,10 +102,11 @@ def inspect_plan(plan):
                 {"name": li.get("name"), "quantity": li.get("quantity"), "base_price_money": li.get("base_price_money")}
                 for li in (order.get("line_items") or [])
             ]
-            if info["order_state"] in ("COMPLETED", "CANCELED") or info["tenders_count"] > 0 or info["fulfillments_count"] > 0:
+            done_fulfill = any(s in ("COMPLETED", "RESERVED", "PREPARED") for s in info["fulfillment_states"])
+            if info["order_state"] in ("COMPLETED", "CANCELED") or info["tenders_count"] > 0 or done_fulfill:
                 info["used"] = True
-                info["reason"] = "order state=%s tenders=%d fulfillments=%d" % (
-                    info["order_state"], info["tenders_count"], info["fulfillments_count"]
+                info["reason"] = "order state=%s tenders=%d fulfillments=%s" % (
+                    info["order_state"], info["tenders_count"], info["fulfillment_states"]
                 )
         else:
             info["order_error"] = (odata or {}).get("errors") or (odata or {}).get("raw")
