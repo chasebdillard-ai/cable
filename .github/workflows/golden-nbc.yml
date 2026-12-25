@@ -1,0 +1,44 @@
+name: Golden Cable Card movie on NBC
+
+# 2026-12-25 (Chase): a Golden Cable Card winner's movie pick, once Chase approves it on /studio/play/, airs in the next
+# open NBC 8 PM ET slot. scripts/golden_nbc.py reads approved picks from cable-play (/svc/cards/approved, repo secret
+# SCHED_KEY = the Worker secret of the same name), books them in live.json, rebuilds data/, pushes, tells cable-play the
+# date and time (the winner sees it), and starts roku-v2.yml so Roku's guide has it. cable-play dispatches this workflow
+# the moment Chase approves (Worker secret GH_TOKEN); the schedule below is the fallback. No approved picks = no commit.
+on:
+  schedule:
+    - cron: '11,26,41,56 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: golden-nbc
+  cancel-in-progress: false
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Book approved Golden picks on NBC
+        env:
+          SCHED_KEY: ${{ secrets.SCHED_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "$SCHED_KEY" ] || { echo "SCHED_KEY secret missing"; exit 0; }
+          git config user.name "cable-bot"
+          git config user.email "cable-bot@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/golden_nbc.py && exit 0
+            rc=$?; [ $rc -eq 3 ] || exit $rc
+            sleep $((i * 15))
+          done
+          exit 1
