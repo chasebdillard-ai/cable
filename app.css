@@ -1057,5 +1057,6 @@ html.cx-flatvid #tv:not([data-mode="tv"]) #hls,html.cx-flatvid #tv:not([data-mod
 #bug.cb[data-id="cw"]{opacity:.55}#bug[data-id="cw"] img{object-position:left top} /* 2026-12-23 Chase: 25% smaller (bugsc 1.42, was 1.89) and translucent (.55, was .95) */
 
 #bug.cb[data-id="nbc"]{opacity:.95} /* 2026-12-23 Chase: new NBC peacock, thin logo, keep it nearly solid */
+#bug.cb[data-id="hbo"]{opacity:.62} /* 2026-12-25 Chase: Harry Potter Snitch HBO bug in color, translucent */
 /* 2026-12-24 TV sign-in: on TVs the form's own buttons are replaced by list items the remote can reach */
 html.tv .od-form .od-acb,html.tv .od-form .od-fp{display:none!important}
