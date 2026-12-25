@@ -20,6 +20,7 @@
 // Tunables: play.json on the Cable site (points, redeem options, bingo channels...), re-read every 5 minutes.
 // Endpoints: see README.md. Source of truth: workers/cable-play/ in the Cable repo. ES2020 (Workers runtime).
 import TRIVIA from "./trivia.js";
+import { soRoute, soEdge } from "./shoutouts.js"; // On-Air Shoutouts (Cable+), see shoutouts.js
 
 const SITE = "https://watch.cable-tv.workers.dev";
 const ORIGINS = new Set([SITE, "https://chasebdillard-ai.github.io"]);
@@ -75,6 +76,7 @@ export default {
     if (url.pathname === "/" && req.method === "GET") return J({ ok: true, service: "cable-play" }, 200, origin);
     const id = env.PLAY.idFromName("all"), h = new Headers(req.headers);
     h.set("X-Client-IP", req.headers.get("CF-Connecting-IP") || "0");
+    if (url.pathname.replace(/\/+$/, "") === "/so/live") return soEdge(req, () => env.PLAY.get(id).fetch(new Request(req.url, { method: "GET", headers: h })));
     return env.PLAY.get(id).fetch(new Request(req.url, { method: req.method, headers: h, body: req.method === "POST" ? await req.text() : undefined }));
   },
 };
@@ -279,6 +281,7 @@ export class Play {
     if (req.method === "POST") { try { const tx = await req.text(); if (tx.length > 20000) return E(413, "too_large", "Too much.", origin); b = tx ? JSON.parse(tx) : {}; } catch (e) { return E(400, "bad_json", "Bad request.", origin); } }
     if (!b || typeof b !== "object") b = {};
     try {
+      if (p.startsWith("/so/")) return await soRoute(this, req, p, b, url, origin, ip, { J, E, clean }); // On-Air Shoutouts
       // ---------- public ----------
       if (req.method === "GET") {
         if (this.hit("ipRead", ip)) return E(429, "slow_down", "Too many requests. Try again in a few minutes.", origin);

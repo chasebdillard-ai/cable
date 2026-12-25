@@ -4,3 +4,7 @@
 .mt{border-top:1px solid var(--ln);padding:.6rem 0}.mt .mq{flex:1;min-width:240px}.op{display:inline-flex;gap:.3rem;align-items:center;margin:.15rem .4rem .15rem 0}
 .rq{border-top:1px solid var(--ln);padding:.7rem 0}.rq .nt{flex:1;min-width:200px}.badge.late{background:#fde2e2;color:#a11}
 h3{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin:1.1rem 0 .3rem}.cfg{font-size:.8rem;overflow:auto;background:#f2f2ef;padding:.8rem;border-radius:8px}
+.so{border-top:1px solid var(--ln);padding:.9rem 0;display:flex;flex-direction:column;gap:.55rem}.so .nt{flex:1;min-width:220px}.som2{font-size:.92rem}
+.soc{display:flex;max-width:640px;border-radius:14px;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden}.soi{width:64px;flex:none;display:flex;align-items:center;justify-content:center;font-size:32px;background:rgba(0,0,0,.2)}
+.sot{padding:.6rem .9rem}.sok{font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.9}.soh{font-weight:800;font-size:1.15rem}.som{font-size:.95rem}.sof{font-size:.75rem;opacity:.9;margin-top:.2rem}
+.sob{display:inline-block;min-width:1.3em;padding:0 .35em;border-radius:999px;background:var(--ac);color:#fff;font-size:.72rem;font-weight:800;line-height:1.4;margin-left:.25rem}

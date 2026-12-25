@@ -40,3 +40,16 @@ Used by cable-beta for the Roku Beta Project's 2 months of Cable+. A grant goes 
 - Cable+ check for members-only actions: points unlock, card subscription by account email (perks.json `subs`), or the
   device's code hash `ph` listed in perks.json (bound to the first account that uses it; honor-level like Cable+ codes).
 - After Dark (`afterdark`, `#ad`) is refused everywhere (Bingo, First Look, Premiere).
+
+## On-Air Shoutouts (2026-12-25, Cable+) — `shoutouts.js`
+Members write a shoutout (occasion birthday | anniversary | graduation | gameday | congrats | holiday | memory | justbecause,
+recipient name, message, optional sign-off), pick a channel and an ET window (quarter-hour start, 30/60/120/180 min), and it waits
+in the owner queue. Approved = it airs by itself as a lower-third on that channel during the window (client `shoutouts.js`);
+unreviewed ones expire when the window ends. Kept in its own module; worker.js only routes `/so/*` to `soRoute` and serves
+`GET /so/live` through `soEdge` (isolate memory 30 s + colo cache 60 s). Tables `shoutouts`, `so_seen` (created lazily).
+Tunables: `shoutouts.json` on the site (per_month, max_pending, char limits, lead/ahead, durations, max_per_slot, show_sec,
+repeat_min, max_shows, extra_words, enabled). Word filter (leetspeak/spacing aware) + no links/emails/@handles/phone numbers.
+Channels are checked against roku/v2/guide.json (After Dark / adult refused). Test accounts (`test-…`) are flagged and only
+listed with `/so/live?qa=1`.
+Public: `GET /so/live[?qa=1]` · `POST /so/seen {id,dev}`. Signed in: `GET /so/mine` · `POST /so/new {occ,to,msg,sign,ch,start,dur,ph}` (Cable+) ·
+`POST /so/cancel {id}`. Owner: `GET /so/owner/list` · `POST /so/owner/decide {id, action: approve|reject|pull, note}` · `POST /so/owner/purge-test`.
