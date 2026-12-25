@@ -320,18 +320,42 @@
   }
   function kbStopPhone() { if (KB && KB.es) { try { KB.es.close(); } catch (e) {} KB.es = null; } if (KB) KB.phone = false; }
   function kbPhone() {
-    if (!W.EventSource) { toast("This TV can't do phone typing. Use the keyboard."); return; }
+    if (!W.WebSocket || !W.TextEncoder || !W.TextDecoder) { toast("This TV can't do phone typing. Use the keyboard."); return; }
     var r = new Uint8Array(6), code = "", i; (W.crypto || W.msCrypto).getRandomValues(r);
     for (i = 0; i < 6; i++) code += TYPAL.charAt(r[i] % TYPAL.length);
-    var topic = "cbl-typ-" + cyrb53("cabletype:" + code), url = location.origin + location.pathname.replace(/[^\/]*$/, "") + "link/type.html#" + code; /* 2026-12-24: was /cable/link/ (404 since the Cloudflare move) */
+    var topic = "cable-typ/" + cyrb53("cabletype:" + code), url = location.origin + location.pathname.replace(/[^\/]*$/, "") + "link/type.html#" + code; /* 2026-12-24: was /cable/link/ */
     KB.phone = true;
     qrLib(function () {
       if (!KB) return; var q = W.qrcode(0, "M"); q.addData(url); q.make();
       kbDraw('<div class="pk-ph"><div class="pk-qr sm">' + q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }) + '</div><div><p><b>Scan with your phone</b>, or go to <b>' + esc(location.host + location.pathname.replace(/[^\/]*$/, "")) + 'link/type.html</b> and enter</p><div class="pk-code">' + code + '</div><p>Type it on your phone and tap Send. Press Back to use the keyboard.</p></div></div>');
-      var es = new EventSource("https://ntfy.sh/" + topic + "/sse"); KB.es = es;
-      es.onmessage = function (ev) {
-        try { var m = JSON.parse(JSON.parse(ev.data).message); if (!KB || m.t !== "txt") return; KB.el.value = String(m.v || "").slice(0, 300); toast("\u2714 Got it from your phone."); fi = items().indexOf(KB.el) + 1; kbClose(); } catch (e) {}
-      };
+      var enc = new TextEncoder(), dec = new TextDecoder(), sockets = [];
+      function cat(a) { var n = 0, j; for (j = 0; j < a.length; j++) n += a[j].length; var o = new Uint8Array(n), p = 0; for (j = 0; j < a.length; j++) { o.set(a[j], p); p += a[j].length; } return o; }
+      function eStr(s) { var b = enc.encode(s), o = new Uint8Array(2 + b.length); o[0] = b.length >> 8; o[1] = b.length & 255; o.set(b, 2); return o; }
+      function eLen(n) { var o = []; do { var d = n & 127; n >>= 7; if (n) d |= 128; o.push(d); } while (n); return new Uint8Array(o); }
+      function pkt(t, p) { return cat([new Uint8Array([t]), eLen(p.length), p]); }
+      ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"].forEach(function (u) {
+        try {
+          var ws = new WebSocket(u, ["mqtt"]), buf = new Uint8Array(0); ws.binaryType = "arraybuffer"; sockets.push(ws);
+          ws.onopen = function () { ws.send(pkt(0x10, cat([eStr("MQTT"), new Uint8Array([4, 2, 0, 30]), eStr("cblpt-" + Math.random().toString(36).slice(2, 12))]))); };
+          ws.onmessage = function (ev) {
+            buf = cat([buf, new Uint8Array(ev.data)]);
+            while (buf.length >= 2) {
+              var idx = 1, mult = 1, len = 0, b;
+              do { if (idx >= buf.length) return; b = buf[idx++]; len += (b & 127) * mult; mult *= 128; } while (b & 128);
+              if (buf.length < idx + len) return;
+              var fr = buf.subarray(0, idx + len); buf = buf.subarray(idx + len);
+              var ft = fr[0] & 0xF0;
+              if (ft === 0x20 && fr[3] === 0) ws.send(pkt(0x82, cat([new Uint8Array([0, 1]), eStr(topic), new Uint8Array([0])])));
+              else if (ft === 0x30) {
+                var k = 1, x; do { x = fr[k++]; } while (x & 128);
+                var tl = (fr[k] << 8) | fr[k + 1]; k += 2 + tl; if (fr[0] & 6) k += 2;
+                try { var m = JSON.parse(dec.decode(fr.subarray(k))); if (!KB || m.t !== "txt") return; KB.el.value = String(m.v || "").slice(0, 300); toast("\u2714 Got it from your phone."); fi = items().indexOf(KB.el) + 1; kbClose(); } catch (e) {}
+              }
+            }
+          };
+        } catch (e) {}
+      });
+      KB.es = { close: function () { sockets.forEach(function (w) { try { w.close(); } catch (e) {} }); } };
     });
   }
 
