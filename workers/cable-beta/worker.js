@@ -262,6 +262,110 @@ async function grantRun(env, stub) {
   return { pushed: results.length, granted: results.filter((x) => x.state === "granted").length, pending: results.filter((x) => x.state === "pending").length };
 }
 
+// ---- Resend email delivery (2026-12-24, Chase): requires Worker secrets RESEND_API_KEY and MAIL_FROM ----
+const DEFAULT_REPLY_TO = "OfficialCable@protonmail.com";
+const escHtml = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function fmtDayET(t) {
+  try { return new Date(t).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "long", day: "numeric", year: "numeric" }); }
+  catch (e) { return t ? new Date(t).toISOString().slice(0, 10) : ""; }
+}
+async function sendResend(env, { to, subject, html, text, idempotencyKey }) {
+  const key = String(env.RESEND_API_KEY || "").trim(), from = String(env.MAIL_FROM || "").trim();
+  if (!key || !from) return { ok: false, skipped: true, err: "missing RESEND_API_KEY or MAIL_FROM" };
+  const addrs = [...new Set((Array.isArray(to) ? to : [to]).map(normEmail).filter((e) => EMAIL_RE.test(e)))];
+  if (!addrs.length) return { ok: false, err: "no valid recipient email" };
+  const headers = { "Authorization": "Bearer " + key, "Content-Type": "application/json" };
+  if (idempotencyKey) headers["Idempotency-Key"] = String(idempotencyKey).slice(0, 250);
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST", headers,
+      body: JSON.stringify({ from, to: addrs, reply_to: String(env.MAIL_REPLY_TO || DEFAULT_REPLY_TO).trim(), subject, html, text })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return { ok: false, err: clean((j && (j.message || j.name)) || ("http " + r.status), 120) };
+    return { ok: true, id: j.id || "", to: addrs };
+  } catch (e) {
+    return { ok: false, err: clean(e && e.message || "network error", 120) };
+  }
+}
+function betaEmailContent(s, installOn) {
+  const link = PAGE + "?k=" + encodeURIComponent(s.token);
+  const until = fmtDayET(s.roku_until || ((s.grant_start || Date.now()) + ROKU_DAYS * 86400000));
+  const giftEmails = [...new Set([s.cable_email, s.roku_email, s.checkout_email].map(normEmail).filter((e) => EMAIL_RE.test(e)))];
+  const subject = "You’re in! Cable Roku Beta Spot #" + s.spot + " (" + s.ref + ")";
+  const installText = installOn
+    ? "INSTALL THE CABLE ROKU BETA APP\nSigned in to your Roku account, open:\n" + INSTALL.url + "\nOr add a channel with access code: " + INSTALL.code + "\nThen check Settings -> System -> Check for updates on your Roku.\n\n"
+    : "ROKU BETA INSTALL LINK\nThe beta build install link isn't open yet. As soon as Chase switches it on, it will appear automatically on your private page below — bookmark it!\n\n";
+  const installHtml = installOn
+    ? `<div style="margin:20px 0;padding:16px 18px;border-radius:12px;background:#eef4ff;border:1px solid #bfdbfe;">
+         <div style="font-weight:700;color:#1e3a8a;margin-bottom:6px;">Install the Cable Roku Beta</div>
+         <p style="margin:0 0 10px;color:#1e293b;font-size:14px;line-height:1.45;">While signed in to your Roku account, add the channel with access code <strong style="font-family:monospace;font-size:15px;">${escHtml(INSTALL.code)}</strong>:</p>
+         <a href="${escHtml(INSTALL.url)}" style="display:inline-block;padding:10px 18px;border-radius:999px;background:#2557d6;color:#fff;text-decoration:none;font-weight:700;font-size:14px;">Add Cable Roku Beta</a>
+         <p style="margin:10px 0 0;color:#475569;font-size:13px;">It shows up on your Roku home screen within a day, or check <strong>Settings → System → Check for updates</strong>.</p>
+       </div>`
+    : `<div style="margin:20px 0;padding:14px 16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;color:#334155;font-size:14px;line-height:1.45;">
+         <strong>Roku beta install link:</strong> Not switched on yet — bookmark your private page below and the install link will appear there automatically as soon as it opens.
+       </div>`;
+  const text = [
+    "Hi " + (s.name || "there") + ",",
+    "",
+    "Thanks for joining the Cable Roku Beta Project! Your payment is confirmed.",
+    "Spot: #" + s.spot + "  |  Reference: " + s.ref,
+    "",
+    "YOUR PRIVATE PAGE (bookmark this, do not share):",
+    link,
+    "",
+    installText.trim(),
+    "",
+    "YOUR 60-DAY ROKU CABLE+ CODE (good until " + until + "):",
+    s.roku_code,
+    "In the Cable Roku app, go to Cable+ -> Enter code and type it in.",
+    "(Allow up to 30 minutes after payment for a brand-new code to turn live.)",
+    "",
+    "2 MONTHS OF CABLE+ ON WEB / FIRE TV / ANDROID TV:",
+    "Sign in at https://watch.cable-tv.workers.dev with " + (giftEmails.join(" or ") || "the email you used") + " and it unlocks automatically until " + until + ".",
+    "",
+    "Questions? Reply to this email or write to " + DEFAULT_REPLY_TO + "."
+  ].join("\n");
+  const html = `<!doctype html><html><body style="margin:0;padding:24px 12px;background:#f4f4f1;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1d21;">
+    <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e3e3df;border-radius:18px;padding:28px 24px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2557d6;">Cable Roku Beta Project</div>
+      <h1 style="margin:8px 0 6px;font-size:24px;line-height:1.2;">You’re in, ${escHtml(s.name || "there")}!</h1>
+      <p style="margin:0 0 18px;color:#3c3f45;font-size:15px;">Spot <strong>#${escHtml(s.spot)}</strong> confirmed · Reference <span style="font-family:monospace;">${escHtml(s.ref)}</span></p>
+      <a href="${escHtml(link)}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#1b1d21;color:#fff;text-decoration:none;font-weight:700;font-size:15px;">Open my private beta page</a>
+      <p style="margin:8px 0 0;color:#64748b;font-size:12.5px;">Bookmark that link (don’t share it) to come back anytime.</p>
+      ${installHtml}
+      <div style="margin:20px 0;padding:16px 18px;border-radius:12px;background:#1b1d21;color:#f8fafc;">
+        <div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1;">60-Day Roku Cable+ Code</div>
+        <div style="margin:8px 0 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:24px;font-weight:800;letter-spacing:.08em;color:#7dff4a;">${escHtml(s.roku_code)}</div>
+        <div style="font-size:13px;color:#cbd5e1;">Valid until ${escHtml(until)}. In the Cable Roku app: <strong>Cable+ › Enter code</strong>.<br>Brand-new codes usually turn live within 30 minutes of payment.</div>
+      </div>
+      <p style="margin:0 0 14px;color:#334155;font-size:14px;line-height:1.45;"><strong>Web / Fire TV / Android TV:</strong> Sign in at <a href="https://watch.cable-tv.workers.dev" style="color:#2557d6;">watch.cable-tv.workers.dev</a> with <strong>${escHtml(giftEmails.join(" or ") || "your sign-up email")}</strong> for 2 months of Cable+ free.</p>
+      <hr style="border:0;border-top:1px solid #ecece8;margin:20px 0;">
+      <p style="margin:0;color:#64748b;font-size:12.5px;">Questions? Reply to this email or contact <a href="mailto:${escHtml(DEFAULT_REPLY_TO)}" style="color:#2557d6;">${escHtml(DEFAULT_REPLY_TO)}</a>.</p>
+    </div></body></html>`;
+  return { subject, html, text };
+}
+async function emailRun(env, stub, opts) {
+  opts = opts || {};
+  if (!String(env.RESEND_API_KEY || "").trim() || !String(env.MAIL_FROM || "").trim()) {
+    return { skipped: "no RESEND_API_KEY / MAIL_FROM", sent: 0 };
+  }
+  const plan = await (await stub.fetch("https://beta/email-plan", { method: "POST", body: JSON.stringify({ ref: opts.ref || "", force: !!opts.force }) })).json();
+  const rows = plan.entries || [];
+  if (!rows.length) return { sent: 0, failed: 0 };
+  const results = [];
+  for (const s of rows) {
+    const to = [...new Set([s.roku_email, s.checkout_email].map(normEmail).filter((e) => EMAIL_RE.test(e)))];
+    const msg = betaEmailContent(s, !!plan.install_on);
+    const ik = opts.force ? "" : ("cable-rokubeta-paid-" + s.ref + "-" + (s.roku_code || ""));
+    const r = await sendResend(env, { to, subject: msg.subject, html: msg.html, text: msg.text, idempotencyKey: ik });
+    results.push({ ref: s.ref, ok: r.ok, to: (r.to || to).join(", "), err: r.err || "", at: r.ok ? Date.now() : 0 });
+  }
+  await stub.fetch("https://beta/email-result", { method: "POST", body: JSON.stringify({ results }) });
+  return { sent: results.filter((x) => x.ok).length, failed: results.filter((x) => !x.ok).length, results };
+}
+
 export default {
   async fetch(req, env) {
     // a paid member's code: say whether it is in the published perks.json yet (Roku reads that file); never send the hash out
@@ -297,7 +401,10 @@ export default {
         const tok = req.headers.get("X-Square-Token") || "";
         if (!/^[A-Za-z0-9_\-]{20,200}$/.test(tok)) return J({ error: "unauthorized" }, 401, origin);
         const r = await squareSync(tok, stub());
-        if (r.st === 200) { try { r.out.cable_plus = await grantRun(env, stub()); } catch (e) { r.out.cable_plus = { error: String(e && e.message || e).slice(0, 80) }; } }
+        if (r.st === 200) {
+          try { r.out.cable_plus = await grantRun(env, stub()); } catch (e) { r.out.cable_plus = { error: String(e && e.message || e).slice(0, 80) }; }
+          try { r.out.email = await emailRun(env, stub()); } catch (e) { r.out.email = { error: String(e && e.message || e).slice(0, 80) }; }
+        }
         return J(r.out, r.st, origin);
       }
       if (p === "/list" || p.startsWith("/owner/")) {
@@ -305,6 +412,7 @@ export default {
         if (st !== 200) return J({ error: st === 403 ? "private" : st === 503 ? "unavailable" : "unauthorized" }, st, origin);
         if (req.method === "GET" && p === "/list") {
           const r = await fwd("/list"); const j = await r.json();
+          j.email_configured = !!(String(env.RESEND_API_KEY || "").trim() && String(env.MAIL_FROM || "").trim());
           const notLive = j.entries.filter((e) => e.status === "paid" && e.roku_hash && !e.roku_live);
           if (notLive.length) { const set = await publishedHashes(); if (set) for (const e of notLive) if (set.has(e.roku_hash)) { e.roku_live = 1; await stub().fetch("https://beta/code-live", { method: "POST", body: JSON.stringify({ h: e.roku_hash }) }); } }
           if (u.searchParams.get("format") === "csv") {
@@ -321,10 +429,22 @@ export default {
           return J(j, 200, origin);
         }
         if (req.method === "POST" && p === "/owner/grant-run") return J(await grantRun(env, stub()), 200, origin);
+        if (req.method === "POST" && p === "/owner/email-run") return J(await emailRun(env, stub()), 200, origin);
+        if (req.method === "POST" && p === "/owner/email") {
+          let b = {}; try { b = await req.json(); } catch (e) {}
+          const ref = String(b.ref || "").trim().toUpperCase();
+          if (!REF_RE.test(ref)) return J({ error: "bad_ref", msg: "Missing spot reference." }, 400, origin);
+          return J(await emailRun(env, stub(), { ref, force: true }), 200, origin);
+        }
         if (req.method === "POST") {
           let b = {}; try { b = await req.json(); } catch (e) {}
           const r = await fwd(p, b);
-          if (r.ok && (p === "/owner/confirm" || p === "/owner/test-payment")) { const j = await r.json(); try { j.cable_plus = await grantRun(env, stub()); } catch (e) {} return J(j, 200, origin); }
+          if (r.ok && (p === "/owner/confirm" || p === "/owner/test-payment")) {
+            const j = await r.json();
+            try { j.cable_plus = await grantRun(env, stub()); } catch (e) {}
+            if (p === "/owner/confirm") { try { j.email = await emailRun(env, stub()); } catch (e) {} }
+            return J(j, 200, origin);
+          }
           if (r.ok && p === "/owner/purge-test" && env.PLAY && env.GRANT_KEY) {
             const j = await r.json();
             try { const q = await env.PLAY.fetch("https://cable-play/svc/purge-test", { method: "POST", headers: { "Content-Type": "application/json", "X-Grant-Key": env.GRANT_KEY }, body: "{}" }); j.cable_plus = await q.json(); } catch (e) { j.cable_plus = { error: "play" }; }
@@ -368,6 +488,9 @@ export class Beta {
       if (!cols.has(c)) this.sql.exec("ALTER TABLE signups ADD COLUMN " + c + " " + t);
     // Roku Cable+ code columns (2026-12-24)
     for (const [c, t] of [["roku_code", "TEXT DEFAULT ''"], ["roku_hash", "TEXT DEFAULT ''"], ["roku_until", "INTEGER DEFAULT 0"], ["roku_live", "INTEGER DEFAULT 0"]])
+      if (!cols.has(c)) this.sql.exec("ALTER TABLE signups ADD COLUMN " + c + " " + t);
+    // Email delivery tracking columns (2026-12-24, Resend)
+    for (const [c, t] of [["email_sent_at", "INTEGER DEFAULT 0"], ["email_to", "TEXT DEFAULT ''"], ["email_err", "TEXT DEFAULT ''"]])
       if (!cols.has(c)) this.sql.exec("ALTER TABLE signups ADD COLUMN " + c + " " + t);
     const pcols = new Set(this.sql.exec("PRAGMA table_info(payments)").toArray().map((r) => r.name));
     for (const [c, t] of [["refund_state", "TEXT DEFAULT ''"], ["refund_id", "TEXT DEFAULT ''"], ["refund_tries", "INTEGER DEFAULT 0"], ["refund_err", "TEXT DEFAULT ''"]])
@@ -519,11 +642,27 @@ export class Beta {
           x.state, +x.until || 0, +x.ends || 0, x.extended ? 1 : 0, x.state, Date.now(), x.ref);
       return J({ ok: true });
     }
+    if (p === "/email-plan") {
+      this.ensureCodes();
+      const ref = REF_RE.test(b.ref || "") ? b.ref : "";
+      const entries = ref
+        ? this.sql.exec("SELECT ref, token, spot, name, roku_email, cable_email, checkout_email, grant_start, roku_code, roku_until FROM signups WHERE status='paid' AND ref=? LIMIT 1", ref).toArray()
+        : this.sql.exec("SELECT ref, token, spot, name, roku_email, cable_email, checkout_email, grant_start, roku_code, roku_until FROM signups WHERE status='paid' AND test=0 AND (email_sent_at IS NULL OR email_sent_at=0) ORDER BY spot LIMIT 20").toArray();
+      return J({ install_on: this.kv("install_on") === "1", entries });
+    }
+    if (p === "/email-result") {
+      for (const x of b.results || []) {
+        if (!REF_RE.test(x.ref || "")) continue;
+        if (x.ok) this.sql.exec("UPDATE signups SET email_sent_at=?, email_to=?, email_err='' WHERE ref=?", +x.at || Date.now(), clean(x.to, 200), x.ref);
+        else this.sql.exec("UPDATE signups SET email_err=? WHERE ref=?", clean(x.err, 120), x.ref);
+      }
+      return J({ ok: true });
+    }
     if (p === "/list") {
       this.sweep(); this.ensureCodes();
       const entries = this.sql.exec(`SELECT ref, status, spot, name, roku_email, device, device_other, freq, cable_email, notes, created_at, hold_until,
         payment_id, amount_cents, checkout_email, paid_at, flag, pooled, test, grant_start, grant_state, grant_until, grant_ends, grant_ext,
-        roku_code, roku_hash, roku_until, roku_live, CASE WHEN status='paid' THEN token ELSE '' END AS token FROM signups WHERE status!='removed'
+        roku_code, roku_hash, roku_until, roku_live, email_sent_at, email_to, email_err, CASE WHEN status='paid' THEN token ELSE '' END AS token FROM signups WHERE status!='removed'
         ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'needs_refund' THEN 1 WHEN 'pending' THEN 2 ELSE 3 END, spot, created_at DESC`).toArray();
       const payments = this.sql.exec("SELECT * FROM payments ORDER BY created_at DESC LIMIT 200").toArray();
       return J({ ...this.status(), entries, payments, pool: this.sql.exec("SELECT COUNT(*) AS n FROM pool").one().n, general_link: this.general().url, general_state: this.general().state,

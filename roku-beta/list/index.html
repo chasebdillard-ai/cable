@@ -130,11 +130,17 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
   // Roku Cable+ code (2026-12-24): one per paid spot, 60 days; private link lets the member get back to their page
   function rokuCode(e) {
     if (e.status !== "paid" || !e.roku_code) return "";
+    var emNote = e.email_sent_at ? '<br><span class="cpok" style="color:#11652d">\u2714 Emailed ' + esc(when(new Date(e.email_sent_at).toISOString())) + '</span>'
+      : e.email_err ? '<br><span class="flag">Email error: ' + esc(e.email_err) + '</span>'
+      : '<br><span class="muted">Not emailed yet</span>';
     return '<br><span class="muted">Roku Cable+ code (until ' + esc(day(e.roku_until)) + (e.roku_live ? ", live" : ", turning on") + '):</span><br><span class="rk">' + esc(e.roku_code) + '</span>'
-      + (e.token ? ' <button class="btn alt xs pl" data-l="' + esc(PAGE + "?k=" + e.token) + '">Copy private link</button>' : '');
+      + (e.token ? ' <button class="btn alt xs pl" data-l="' + esc(PAGE + "?k=" + e.token) + '">Copy private link</button>' : '')
+      + ' <button class="btn alt xs ems" data-r="' + esc(e.ref) + '" data-e="' + esc(e.roku_email) + '">' + (e.email_sent_at ? "Resend email" : "Send email") + '</button>'
+      + emNote;
   }
   function render(j) {
     var paid = j.entries.filter(function (e) { return e.status === "paid"; });
+    var unsent = paid.filter(function (e) { return !e.test && !e.email_sent_at; }).length;
     var refunds = j.entries.filter(function (e) { return e.status === "needs_refund"; }).length
       + j.payments.filter(function (p) { return /^needs_refund:(unmatched|paid_twice|removed)/.test(p.outcome); }).length;
     var rows = j.entries.map(function (e) {
@@ -162,8 +168,11 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
       + '<div class="kp"><div><b>' + j.paid + '</b><span>paid</span></div><div><b>' + j.holds + '</b><span>on hold (30 min)</span></div><div><b>' + j.left + '</b><span>left of ' + j.cap + '</span></div>'
       + '<div><b>' + (j.open ? "Open" : "Full") + '</b><span>status</span></div><div' + (refunds ? ' class="hot"' : '') + '><b>' + refunds + '</b><span>needs refund</span></div><div><b>' + money(paid.reduce(function (a, e) { return a + (e.amount_cents || 0); }, 0)) + '</b><span>collected</span></div></div>'
       + '<div class="muted" style="margin-bottom:10px">Payments are matched every ~5 min' + (j.last_sync ? ' · last Square check ' + esc(when(j.last_sync)) : ' · no Square check yet') + ' · ' + j.pool + ' checkout links ready · general checkout link ' + (j.general_state === "live" ? "on" : "off (spots full)") + '</div>'
-      + '<div class="row"><button class="btn" id="csv">Download CSV</button><button class="btn alt" id="cp">Copy Roku emails (paid)</button><button class="btn alt" id="rf">Refresh</button>'
+      + '<div class="row"><button class="btn" id="csv">Download CSV</button><button class="btn alt" id="cp">Copy Roku emails (paid)</button>'
+      + (j.email_configured && unsent ? '<button class="btn alt" id="emall">Email ' + unsent + ' unsent</button>' : '')
+      + '<button class="btn alt" id="rf">Refresh</button>'
       + '<span class="muted" style="margin-left:auto">Spots:</span><input type="number" id="cap" min="1" max="1000" value="' + j.cap + '"><button class="btn alt" id="sc">Set</button></div>'
+      + '<div class="sw"><span>Auto-email (Resend): <b class="' + (j.email_configured ? 'on">On' : 'off">Off — add RESEND_API_KEY &amp; MAIL_FROM secrets') + '</b></span></div>'
       + '<div class="sw"><span>Roku beta install code (' + esc(j.install ? j.install.code : "") + ') on paid members’ page: <b class="' + (j.install_on ? 'on">Shown' : 'off">Hidden') + '</b></span>'
       + '<button class="btn ' + (j.install_on ? 'alt' : '') + '" id="inst" data-on="' + (j.install_on ? 1 : 0) + '">' + (j.install_on ? "Hide it" : "Show it") + '</button>'
       + '<span class="muted">Turn on once the beta build is uploaded and tested.</span></div><div class="err" id="er"></div></div>'
@@ -172,6 +181,15 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
     $("#so").onclick = function (e) { e.preventDefault(); signOut(); };
     $("#rf").onclick = load;
     $("#cp").onclick = function () { var t = paid.map(function (e) { return e.roku_email; }).join("\n"); if (!t) { $("#er").textContent = "No paid spots yet."; return; } (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $("#cp").textContent = "Copied " + paid.length; }).catch(function () { prompt("Roku emails (paid)", t); }); };
+    var emall = $("#emall");
+    if (emall) emall.onclick = function () {
+      if (!confirm("Send confirmation emails to " + unsent + " paid member(s) who haven't been emailed yet?")) return;
+      emall.disabled = true; emall.textContent = "Sending…";
+      call("/owner/email-run", {}).then(function (r) { return r.json(); }).then(function (x) {
+        if (x.error || x.skipped) { $("#er").textContent = x.skipped || x.msg || x.error; emall.disabled = false; emall.textContent = "Email " + unsent + " unsent"; }
+        else load();
+      });
+    };
     $("#csv").onclick = function () {
       call("/list?format=csv").then(function (r) { return r.blob(); }).then(function (b) { var a = D.createElement("a"); a.href = URL.createObjectURL(b); a.download = "cable-roku-beta.csv"; D.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); });
     };
@@ -182,6 +200,14 @@ td.acts{white-space:nowrap}td.acts .btn{padding:8px 12px;font-size:.82rem;margin
     function act(sel, fn) { Array.prototype.forEach.call(D.querySelectorAll(sel), function (b) { b.onclick = function () { fn(b); }; }); }
     var done = function (x) { if (x.error) $("#er").textContent = x.msg || x.error; else load(); };
     act(".pl", function (b) { var t = b.getAttribute("data-l"); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = "Copied"; }).catch(function () { prompt("Private link (send only to this member)", t); }); });
+    act(".ems", function (b) {
+      if (!confirm("Send the confirmation email (private link, Roku Cable+ code" + (j.install_on ? ", and install code" : "") + ") to " + b.getAttribute("data-e") + "?")) return;
+      b.disabled = true; b.textContent = "Sending…";
+      call("/owner/email", { ref: b.getAttribute("data-r") }).then(function (r) { return r.json(); }).then(function (x) {
+        if (x.skipped || x.error || x.failed) { $("#er").textContent = x.skipped || (x.results && x.results[0] && x.results[0].err) || x.msg || x.error || "Email failed."; b.disabled = false; b.textContent = "Retry"; }
+        else load();
+      });
+    });
     $("#inst").onclick = function () {
       var on = $("#inst").getAttribute("data-on") !== "1";
       if (on && !confirm("Show the Roku beta install code to every paid member on their page?")) return;

@@ -194,8 +194,104 @@ def fetch_customers(ids):
     return out
 
 
+def send_resend(api_key, mail_from, to_addrs, subject, html, text, reply_to="OfficialCable@protonmail.com", idempotency_key=""):
+    headers = {"Authorization": "Bearer " + api_key, "Content-Type": "application/json", "Accept": "application/json"}
+    if idempotency_key: headers["Idempotency-Key"] = str(idempotency_key)[:250]
+    body = {"from": mail_from, "to": list(to_addrs), "reply_to": reply_to, "subject": subject, "html": html, "text": text}
+    req = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(body).encode(), method="POST", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return True, (json.load(r) or {}).get("id", "")
+    except urllib.error.HTTPError as e:
+        return False, "HTTP %s: %s" % (e.code, e.read().decode("utf-8", "replace")[:160])
+    except Exception as e:
+        return False, str(e)[:160]
+
+
+def welcome_email_content(email, code, plan_label, plan_price, plan_per, until_ms, reply_to="OfficialCable@protonmail.com"):
+    import html as _h
+    until = datetime.datetime.fromtimestamp(until_ms / 1000.0, datetime.timezone.utc).strftime("%B %d, %Y") if until_ms else ""
+    subject = "Welcome to Cable+ — your member code is ready"
+    text = "\n".join([
+        "Welcome to Cable+!",
+        "",
+        "Your %s subscription (%s / %s) is active%s." % (plan_label, plan_price, plan_per, (" through " + until) if until else ""),
+        "",
+        "YOUR ROKU / TV MEMBER CODE:",
+        code,
+        "On Roku, open Cable -> Cable+ -> Enter code and type it in.",
+        "",
+        "ON WEB / FIRE TV / ANDROID TV:",
+        "Sign in at https://watch.cable-tv.workers.dev with " + email + " and every device unlocks automatically.",
+        "",
+        "Open Cable: https://watch.cable-tv.workers.dev/?perks=home",
+        "To cancel or get help, reply to this email or write to " + reply_to + ".",
+    ])
+    html = (
+        '<!doctype html><html><body style="margin:0;padding:24px 12px;background:#f4f4f1;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1d21;">'
+        '<div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e3e3df;border-radius:18px;padding:28px 24px;">'
+        '<div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2557d6;">Cable+ Membership</div>'
+        '<h1 style="margin:8px 0 6px;font-size:24px;line-height:1.2;">You’re in. Welcome to Cable+!</h1>'
+        '<p style="margin:0 0 18px;color:#3c3f45;font-size:15px;">Your <strong>%s</strong> plan (%s / %s) is active%s.</p>'
+        '<div style="margin:20px 0;padding:16px 18px;border-radius:12px;background:#1b1d21;color:#f8fafc;">'
+        '<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1;">Your Roku / TV Member Code</div>'
+        '<div style="margin:8px 0 6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:800;letter-spacing:.08em;color:#7dff4a;">%s</div>'
+        '<div style="font-size:13px;color:#cbd5e1;">On Roku: <strong>Cable+ › Enter code</strong>.</div></div>'
+        '<p style="margin:0 0 16px;color:#334155;font-size:14px;line-height:1.45;"><strong>Web / Fire TV / Android TV:</strong> Sign in with <strong>%s</strong> and every device unlocks automatically.</p>'
+        '<a href="https://watch.cable-tv.workers.dev/?perks=home" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#2557d6;color:#fff;text-decoration:none;font-weight:700;font-size:15px;">Open Cable</a>'
+        '<hr style="border:0;border-top:1px solid #ecece8;margin:20px 0;">'
+        '<p style="margin:0;color:#64748b;font-size:12.5px;">Renews automatically. To cancel or get help, email <a href="mailto:%s" style="color:#2557d6;">%s</a>.</p>'
+        '</div></body></html>'
+    ) % (_h.escape(plan_label), _h.escape(plan_price), _h.escape(plan_per), (" through " + _h.escape(until)) if until else "",
+         _h.escape(code), _h.escape(email), _h.escape(reply_to), _h.escape(reply_to))
+    return subject, html, text
+
+
+def send_welcome_emails(cfg, subs, customers, plans, now, api_key, mail_from, reply_to="OfficialCable@protonmail.com", dry=False, mark_only=False):
+    """Send one welcome email per active subscriber email whose hash is not in cfg['mail_sent']. Stores opaque hashes only."""
+    by_var = {p["variation"]: p for p in plans if p.get("variation")}
+    active_hashes = set()
+    targets = []
+    for s in subs:
+        p = by_var.get(s.get("plan_variation_id"))
+        if not p: continue
+        u = access_until(s, now)
+        if not u: continue
+        c = customers.get(s.get("customer_id")) or {}
+        em = norm_email(c.get("email_address"))
+        if not em: continue
+        code = email_code(em)
+        h = code_hash(code)
+        if h in active_hashes: continue
+        active_hashes.add(h)
+        targets.append((h, em, code, p, u * 1000))
+    prev = set(cfg.get("mail_sent") or [])
+    # Keep hashes for still-active members so a returning subscriber gets welcomed again.
+    kept = prev & active_hashes
+    sent = 0
+    failed = 0
+    if mark_only:
+        cfg["mail_sent"] = sorted(active_hashes)
+        return 0, 0
+    if not api_key or not mail_from or dry:
+        return 0, 0
+    for h, em, code, p, until_ms in sorted(targets, key=lambda x: x[0]):
+        if h in kept: continue
+        subj, html, text = welcome_email_content(em, code, p.get("label") or "Cable+", p.get("price") or "", p.get("per") or "", until_ms, reply_to)
+        ok, info = send_resend(api_key, mail_from, [em], subj, html, text, reply_to=reply_to, idempotency_key="cableplus-welcome-" + h + "-" + str(int(until_ms // (DAY * 1000))))
+        if ok:
+            kept.add(h); sent += 1
+        else:
+            failed += 1
+            print("::warning::Cable+ welcome email failed for %s: %s" % (h, info))
+    if kept or "mail_sent" in cfg:
+        cfg["mail_sent"] = sorted(kept)
+    return sent, failed
+
+
 def main():
     dry = "--dry-run" in sys.argv
+    mark_only = "--mark-welcomed" in sys.argv
     key = os.environ.get("SQUARE_ACCESS_TOKEN", "").strip()
     if not key and os.environ.get("SQUARE_VIA_PROXY") != "1":
         print("::notice::SQUARE_ACCESS_TOKEN is not set, so card subscriptions stay off (no changes made).")
@@ -216,9 +312,13 @@ def main():
     if old_n >= 4 and not active and "--force" not in sys.argv:
         raise SystemExit("Square returned no active members but perks.json has %d; refusing to drop everyone (re-run with --force if right)." % old_n)
     changed = apply(cfg, active, now)
+    resend_key = os.environ.get("RESEND_API_KEY", "").strip()
+    mail_from = os.environ.get("MAIL_FROM", "").strip()
+    reply_to = os.environ.get("MAIL_REPLY_TO", "").strip() or card.get("email") or "OfficialCable@protonmail.com"
+    em_sent, em_fail = send_welcome_emails(cfg, subs, customers, plans, now, resend_key, mail_from, reply_to=reply_to, dry=dry, mark_only=mark_only)
     out = json.dumps(cfg, indent=2, ensure_ascii=False) + ("\n" if raw.endswith("\n") else "")
     n_act = sum(1 for s in subs if access_until(s, now))
-    print("subscriptions=%d paid_up=%d active_codes=%d previously=%d members_changed=%s" % (len(subs), n_act, len(active), old_n, changed))
+    print("subscriptions=%d paid_up=%d active_codes=%d previously=%d members_changed=%s emails_sent=%d emails_failed=%d" % (len(subs), n_act, len(active), old_n, changed, em_sent, em_fail))
     if out != raw and not dry:
         with open(PERKS, "w", encoding="utf-8") as f: f.write(out)
         print("perks.json updated")

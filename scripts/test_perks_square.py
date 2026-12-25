@@ -109,6 +109,32 @@ class T(unittest.TestCase):
         self.assertEqual(live, 1)
         self.assertEqual(cfg["codes90"], order)
 
+    def test_send_welcome_emails_idempotent_and_hash_only(self):
+        from unittest import mock
+        cfg = {"mail_sent": []}
+        subs = [sub(var="V_M", cust="C1")]
+        cust = {"C1": {"email_address": "buyer@example.com"}}
+        plans = [{"variation": "V_M", "label": "Monthly", "price": "$10", "per": "month"}]
+        sent_calls = []
+
+        def fake_send(api_key, mail_from, to_addrs, subject, html, text, reply_to="", idempotency_key=""):
+            sent_calls.append((to_addrs, subject, text, idempotency_key))
+            return True, "msg_123"
+
+        with mock.patch.object(ps, "send_resend", side_effect=fake_send):
+            # Missing creds: no emails sent, nothing added
+            self.assertEqual(ps.send_welcome_emails(cfg, subs, cust, plans, NOW, "", ""), (0, 0))
+            self.assertEqual(sent_calls, [])
+            # First run with creds: sends once, stores opaque hash only (no raw email)
+            self.assertEqual(ps.send_welcome_emails(cfg, subs, cust, plans, NOW, "re_test", "Cable <hi@example.com>"), (1, 0))
+            self.assertEqual(len(sent_calls), 1)
+            self.assertIn(ps.email_code("buyer@example.com"), sent_calls[0][2])
+            self.assertNotIn("buyer@example.com", json.dumps(cfg["mail_sent"]))
+            self.assertEqual(cfg["mail_sent"], [ps.code_hash(ps.email_code("buyer@example.com"))])
+            # Second run: already welcomed -> skipped
+            self.assertEqual(ps.send_welcome_emails(cfg, subs, cust, plans, NOW + 300, "re_test", "Cable <hi@example.com>"), (0, 0))
+            self.assertEqual(len(sent_calls), 1)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

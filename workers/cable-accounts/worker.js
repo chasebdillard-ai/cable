@@ -90,11 +90,33 @@ async function checkPw(pw, stored) {
 function newToken() { return "cas_" + b64u(crypto.getRandomValues(new Uint8Array(32))); }
 function jwtSub(t) { try { const p = String(t).split("."); if (p.length !== 3) return ""; const j = JSON.parse(new TextDecoder().decode(ub64u(p[1]))); return String(j.sub || ""); } catch (e) { return ""; } }
 
-// HOOK (2026-12-23): Cable has no mail sender yet, so password-reset email can't go out. To turn it on, add a sender here
-// (e.g. Cloudflare Email Routing send_email binding, Resend or Postmark with a Worker secret) that emails `link` to `email`
-// and returns true; /recover then works and reset.html can post {reset_token, password} to /password.
-async function sendResetEmail(env, email, link) { // eslint-disable-line no-unused-vars
-  return false;
+// Cable password-reset email sender via Resend (2026-12-24). Needs Worker secrets RESEND_API_KEY and MAIL_FROM;
+// until both are set this returns false so /recover keeps returning 501 reset_unavailable.
+async function sendResetEmail(env, email, link) {
+  const key = String(env.RESEND_API_KEY || "").trim(), from = String(env.MAIL_FROM || "").trim();
+  if (!key || !from) return false;
+  if (!email || !link) return true; // non-existent email path: avoid leaking which emails exist
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const replyTo = String(env.MAIL_REPLY_TO || "OfficialCable@protonmail.com").trim();
+  const text = "Reset your Cable password\n\nOpen this link within 1 hour to choose a new password:\n" + link + "\n\nIf you didn't ask for this, you can safely ignore this email.\n\nQuestions? " + replyTo;
+  const html = `<!doctype html><html><body style="margin:0;padding:24px 12px;background:#f4f4f1;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b1d21;">
+    <div style="max-width:520px;margin:0 auto;background:#fff;border:1px solid #e3e3df;border-radius:18px;padding:28px 24px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2557d6;">Cable Account</div>
+      <h1 style="margin:8px 0 10px;font-size:24px;line-height:1.2;">Reset your password</h1>
+      <p style="margin:0 0 18px;color:#3c3f45;font-size:15px;line-height:1.45;">Click below within <strong>1 hour</strong> to set a new password for your Cable account.</p>
+      <a href="${esc(link)}" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#2557d6;color:#fff;text-decoration:none;font-weight:700;font-size:15px;">Reset password</a>
+      <p style="margin:18px 0 0;color:#64748b;font-size:12.5px;line-height:1.45;">If you didn’t ask to reset your password, ignore this email — your account is safe.</p>
+    </div></body></html>`;
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [email], reply_to: replyTo, subject: "Reset your Cable password", html, text })
+    });
+    return r.ok;
+  } catch (e) {
+    return false;
+  }
 }
 
 // ---------- Durable Object ----------
