@@ -1,9 +1,10 @@
 name: Retire Merry Christmas Network
 
-# Permanently removes Merry Christmas Network (ch 284, id=merrychristmas) from
-# live.json, epg.json, data/, cable.m3u, index.html, and roku/v2/ at
-# 11:59 PM ET on Christmas night (2026-12-25 23:59 EST = 2026-12-26 04:59 UTC).
-# Idempotent: once removed, retries and future years exit 0 with no commit.
+# Permanently removes Merry Christmas Network (ch 284, id=merrychristmas) and
+# pulls Christmas movies/specials/episodes from all live channel rotations and
+# future overrides at 11:59 PM ET on Christmas night (2026-12-25 23:59 EST =
+# 2026-12-26 04:59 UTC). catalog.json (On Demand) is untouched.
+# Idempotent: once retired, retries and future years exit 0 with no commit.
 on:
   schedule:
     - cron: "59 4 26 12 *" # 2026-12-25 11:59 PM ET (EST)
@@ -64,7 +65,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Retire Merry Christmas Network (ch 284) after Christmas night"
+          git commit -m "Retire Merry Christmas Network (ch 284) and remove Christmas titles from channel rotations"
           git checkout -- .
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
