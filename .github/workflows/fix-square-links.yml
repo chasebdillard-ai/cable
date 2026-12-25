@@ -1,0 +1,46 @@
+name: Fix Cable+ Square payment links
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "diagnose, fix (only used/broken), or force (all plans)"
+        required: false
+        default: "fix"
+      plans:
+        description: "Comma-separated plan ids for force mode (e.g. m,q or m,q,y)"
+        required: false
+        default: "m,q"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SQUARE_LOCATION_ID: LS259Q4EWA3ER
+      SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect and fix Square payment links
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          PLANS="${{ github.event.inputs.plans }}"
+          if [ "$MODE" = "diagnose" ]; then
+            python3 scripts/square_links.py
+          elif [ "$MODE" = "force" ]; then
+            python3 scripts/square_links.py --fix --force "$PLANS"
+          else
+            python3 scripts/square_links.py --fix
+          fi
+      - name: Commit updated perks.json if changed
+        run: |
+          git diff --quiet perks.json && { echo "perks.json unchanged"; exit 0; }
+          git config user.name "cable-bot"
+          git config user.email "cable-bot@users.noreply.github.com"
+          git add perks.json
+          git commit -m "Cable+: replace used/broken Square subscription payment links"
+          git pull --rebase origin main
+          git push origin HEAD:main
