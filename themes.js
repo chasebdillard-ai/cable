@@ -150,6 +150,13 @@
       desc: "Saddle leather and dark wood planks, parchment wanted-poster cards, rope trim, brass and rust, Old West lettering and a cowboy-hat Cable logo."
     },
     {
+      id: "timemachine", member: 1,
+      label: "Time Machine '95",
+      era: "1995 \u00b7 Cable+",
+      color: "#0a1240",
+      desc: "Flip Cable back to 1995 cable TV: CRT scanlines, static and a tracking roll between channels, a green on-screen channel number, the scrolling Cable Guide '95 and the click of an old cable box. Fine-tune it in Settings > Time Machine '95."
+    },
+    {
       id: "custom", member: 1,
       label: "Make Your Own",
       era: "You \u00b7 Custom",
@@ -181,6 +188,7 @@
     "hogwarts": "hogwarts", "cableandthesorcererstheme": "hogwarts", "sorcerer": "hogwarts", "harrypotter": "hogwarts", "wizard": "hogwarts",
     "dplus": "dplus", "thisisntlikedisneyplusatall": "dplus", "thisisntlikedisneyatall": "dplus", "disneyplus": "dplus", "disney": "dplus",
     "western": "western", "classicwestern": "western", "wildwest": "western", "oldwest": "western", "cowboy": "western", "rodeo": "western",
+    "timemachine": "timemachine", "timemachine95": "timemachine", "tm": "timemachine", "1995": "timemachine", "cable95": "timemachine", "cableguide95": "timemachine",
     "custom": "custom", "makeyourown": "custom", "mine": "custom"
   };
 
@@ -461,7 +469,13 @@
 
   // Initialize from ?theme=... query param or localStorage
   (function init() {
-    var m = /[?&]theme=([^&]+)/i.exec(location.search);
+    var m = /[?&]theme=([^&]+)/i.exec(location.search), tq = /[?&]timemachine=([01])(&|$)/.exec(location.search);
+    /* 2026-12-25 Time Machine '95: ?timemachine=1 turns it on (Cable+ only), ?timemachine=0 turns it off (back to the look you had before) */
+    if (tq && !m) {
+      var tcur = currentId();
+      if (tq[1] === "1") { if (perksOK(findTheme("timemachine"))) { if (tcur !== "timemachine") { try { localStorage.setItem("cable_tm_prev", tcur); } catch (e) {} } m = [0, "timemachine"]; } }
+      else if (tcur === "timemachine") { var tp = "modern"; try { tp = localStorage.getItem("cable_tm_prev") || "modern"; } catch (e) {} m = [0, tp === "timemachine" ? "modern" : tp]; }
+    }
     if (m) { var q0 = findTheme(normalize(decodeURIComponent(m[1]))); applyTheme(perksOK(q0) ? q0.id : "modern", true); }
     else { var c0 = findTheme(currentId()); applyTheme(perksOK(c0) ? c0.id : "modern", perksOK(c0)); }
   })();

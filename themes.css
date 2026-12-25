@@ -1717,3 +1717,136 @@ html.cbeta[data-theme="western"] body .od-logo .odl2{color:#e0b866}
 .tp-pv.m-western .tp-pv-grid i{background:linear-gradient(180deg,rgba(90,57,32,.9),rgba(52,32,18,.92));color:#f6e9cc;border:1px solid rgba(216,185,138,.4);border-radius:3px}
 .tp-pv.m-western .tp-pv-grid i.hi{background:linear-gradient(180deg,#f1deb4,#d6b67c);color:#2b1a10}
 .tp-pv.m-western .tp-pv-grid i.ch{justify-content:center}
+
+/* ==========================================================================
+   ERA 21: TIME MACHINE '95 (2026-12-25, Chase) - Cable+ only (Settings > Time Machine '95, Settings > Theme or ?timemachine=1)
+   Flips Cable back to 1995 cable TV. This block is the look (the "Cable Guide '95" guide skin, fonts, logo, bug, toasts);
+   timemachine.js adds the picture effects over the player (#tm95: scanlines, CRT vignette, 4:3 frame, static burst,
+   tracking roll, green channel OSD), the channel-change sound (synthesized, no downloads) and the guide auto-scroll.
+   Original art only: cable-guide-95.png / cable-logo-95.png (Hark-generated). Fonts OFL: VT323 (fonts/OFL-VT323.txt),
+   Barlow Condensed Bold (fonts/OFL-BarlowCondensed.txt). No real network/guide-channel marks.
+   ========================================================================== */
+@font-face{font-family:CableVT;src:url(fonts/vt323-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:CableBarlowC;src:url(fonts/barlowcond-700.woff2) format("woff2");font-weight:700;font-display:swap}
+html[data-theme="timemachine"]{
+  --bg:#060b2e;--bg2:#0a1240;--s1:#101b5a;--s2:#15236e;--s3:#1c2e86;--s4:#243a9c;
+  --ln:rgba(120,170,255,.25);--ln2:rgba(150,200,255,.5);
+  --tx:#ffffff;--tx2:#cfe0ff;--tx3:#93a9d8;
+  --red:#e8312a;--red2:#ff4a3a;--gold:#ffc21a;--ice:#7ff3ff;--ok:#3fd46b;
+  --r:3px;--r2:5px;
+  --disp:CableBarlowC,"Arial Narrow","Roboto Condensed",Impact,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --tmvt:CableVT,"Courier New",monospace;
+  --tmbev:linear-gradient(180deg,#2a48c4 0%,#1a30a0 48%,#122484 52%,#0d1c6a 100%);
+  --tmgold:linear-gradient(180deg,#ffe27a 0%,#ffc21a 50%,#f08a00 100%);
+}
+html[data-theme="timemachine"].wf{--disp:CableBarlowC,"Arial Narrow","Roboto Condensed",Impact,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+html[data-theme="timemachine"] body{background:#060b2e}
+html[data-theme="timemachine"] #tv{background:
+  repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),
+  radial-gradient(90% 70% at 50% 0%,rgba(80,120,255,.22),transparent 70%),
+  linear-gradient(180deg,#0e1a5c 0%,#0a1240 50%,#050a26 100%)}
+html[data-theme="timemachine"] #nav{background:linear-gradient(180deg,#14247a,#0a1240);border:0;border-bottom:3px solid #ffc21a;border-radius:0;box-shadow:0 4px 0 #0a0f30,0 8px 18px rgba(0,0,0,.45)}
+html[data-theme="timemachine"] .nv{background:transparent;border:0;color:#cfe0ff;font-family:var(--disp);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+html[data-theme="timemachine"] .nv.on{background:transparent!important;border:0!important;box-shadow:inset 0 -3px 0 #ffc21a!important;color:#ffe27a!important}
+html[data-theme="timemachine"] .nv-clock,html[data-theme="timemachine"] .g-clock{font-family:var(--tmvt)!important;font-weight:400!important;color:#ffe27a!important;font-size:1.5em;letter-spacing:.04em;text-shadow:0 0 6px rgba(255,194,26,.45)}
+/* panels: beveled royal blue, hard square-ish corners, no glass blur */
+html[data-theme="timemachine"] .banner,html[data-theme="timemachine"] #banner,html[data-theme="timemachine"] #vodbar,html[data-theme="timemachine"] #mini,html[data-theme="timemachine"] #numentry,html[data-theme="timemachine"] #remote button,html[data-theme="timemachine"] .li,html[data-theme="timemachine"] .btn,html[data-theme="timemachine"] .fbtn,html[data-theme="timemachine"] .chip,html[data-theme="timemachine"] .bbtn,html[data-theme="timemachine"] .g-tj button,html[data-theme="timemachine"] #cable-ticker{background:var(--tmbev);border:1px solid #6f8cff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.35),0 3px 0 #050a26;color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:3px;text-shadow:0 1px 0 #050a26}
+html[data-theme="timemachine"] .banner,html[data-theme="timemachine"] #vodbar{border:2px solid #ffc21a;border-radius:4px}
+html[data-theme="timemachine"] .chip.on,html[data-theme="timemachine"] .btn.pri,html[data-theme="timemachine"] .fbtn.pri{background:linear-gradient(180deg,#ff5a4a,#c81e16)!important;color:#fff!important;border:1px solid #ffd0c8!important}
+/* the Cable Guide '95 grid */
+html[data-theme="timemachine"] #guide .g-head{background:linear-gradient(180deg,#14247a,#0a1240);border:0;border-bottom:3px solid #ffc21a;color:#ffe27a;font-family:var(--tmvt);font-weight:400;font-size:1.25rem;letter-spacing:.04em}
+html[data-theme="timemachine"] #guide .g-ch{background:linear-gradient(180deg,#0f1c66,#07103f);color:#fff;border:1px solid #ffc21a;border-left:.45rem solid #ffc21a;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 #050a26}
+html[data-theme="timemachine"] #guide .g-ch .num,html[data-theme="timemachine"] .bn-num{font-family:var(--tmvt)!important;font-weight:400!important;font-size:1.45em;color:#ffe27a;letter-spacing:.02em}
+html[data-theme="timemachine"] .bn-num{color:#ffe27a}
+html[data-theme="timemachine"] #guide .g-ch *{color:#fff}
+html[data-theme="timemachine"] #guide .g-ch .num{color:#ffe27a!important}
+html[data-theme="timemachine"] #guide .g-cell{background:var(--tmbev);color:#fff;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.35);font-family:var(--disp);font-weight:700;font-size:1.02rem;letter-spacing:.02em;text-transform:uppercase;text-shadow:0 1px 0 #050a26}
+html[data-theme="timemachine"] #guide .g-cell small{font-family:var(--ui);text-transform:none;letter-spacing:0;color:#cfe0ff;font-weight:600}
+html[data-theme="timemachine"] #guide .g-cell.mv{background:linear-gradient(180deg,#c23a8a 0%,#8e1e64 50%,#6a1249 100%)}
+html[data-theme="timemachine"] #guide .g-cell.live{background:linear-gradient(180deg,#1aa58a 0%,#0e7a66 50%,#08594a 100%)}
+html[data-theme="timemachine"] .g-now{background:#ff4a3a;box-shadow:0 0 6px #ff4a3a}
+html[data-theme="timemachine"] .g-times .nowpin{background:#ff4a3a;color:#fff;border-radius:2px;font-family:var(--tmvt);font-weight:400}
+html[data-theme="timemachine"] #guide .g-brand img.brand{content:url(cable-guide-95.png)!important;height:3.1rem!important;width:auto!important;filter:drop-shadow(0 3px 0 #050a26)!important;background:none!important;padding:0!important}
+html[data-theme="timemachine"] .g-ititle,html[data-theme="timemachine"] .bn-title,html[data-theme="timemachine"] .hh-title,html[data-theme="timemachine"] .row h2,html[data-theme="timemachine"] .pane h1,html[data-theme="timemachine"] .pane h2,html[data-theme="timemachine"] .dt-body h2,html[data-theme="timemachine"] .dlg-t,html[data-theme="timemachine"] .odx h1,html[data-theme="timemachine"] .odx-page h1{font-family:var(--disp)!important;font-weight:700!important;letter-spacing:.03em;text-transform:uppercase;color:#ffe27a;text-shadow:0 2px 0 #050a26,0 0 10px rgba(255,194,26,.25)}
+html[data-theme="timemachine"] .row h2 small{font-family:var(--ui);text-transform:none;color:var(--tx3);text-shadow:none}
+/* focus: hot yellow fill, navy ink, white + red ring (D-pad legible at 10 ft) */
+html[data-theme="timemachine"] .nv.focus,html[data-theme="timemachine"] .btn.focus,html[data-theme="timemachine"] .fbtn.focus,html[data-theme="timemachine"] .chip.focus,html[data-theme="timemachine"] .li.focus,html[data-theme="timemachine"] #guide .g-cell.sel,html[data-theme="timemachine"] #guide .g-ch.focus,html[data-theme="timemachine"] #remote button.focus,html[data-theme="timemachine"] .nv:focus-visible,html[data-theme="timemachine"] .btn:focus-visible,html[data-theme="timemachine"] .fbtn:focus-visible,html[data-theme="timemachine"] .chip:focus-visible,html[data-theme="timemachine"] .od-item.sel{background:#fff35a!important;color:#0a1240!important;border:1px solid #fff!important;text-shadow:none!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #e8312a,0 6px 16px rgba(0,0,0,.6)!important}
+html[data-theme="timemachine"] #guide .g-cell.sel *,html[data-theme="timemachine"] .li.focus .v,html[data-theme="timemachine"] .li.focus .t,html[data-theme="timemachine"] .nv.focus svg,html[data-theme="timemachine"] .btn.focus svg,html[data-theme="timemachine"] .chip.focus svg,html[data-theme="timemachine"] .od-item.sel .c,html[data-theme="timemachine"] .od-item.sel .ic{color:#0a1240!important}
+html[data-theme="timemachine"] .pill.live,html[data-theme="timemachine"] .bn-live{background:#e8312a;color:#fff;border:1px solid #ffd0c8;border-radius:2px;font-family:var(--tmvt);font-weight:400;letter-spacing:.06em}
+html[data-theme="timemachine"] .hh-bar i,html[data-theme="timemachine"] .bn-bar i,html[data-theme="timemachine"] .card .prog i,html[data-theme="timemachine"] .mg-r .pb i{background:var(--tmgold)}
+html[data-theme="timemachine"] .card .art{border-radius:2px;box-shadow:0 0 0 2px #6f8cff,0 4px 0 #050a26}
+html[data-theme="timemachine"] .card.focus .art,html[data-theme="timemachine"] .card:focus-visible .art{box-shadow:0 0 0 3px #fff35a,0 0 0 6px #e8312a,0 8px 20px rgba(0,0,0,.7)!important}
+html[data-theme="timemachine"] #tv[data-mode="home"] .screen,html[data-theme="timemachine"] #tv[data-mode="guide"] .screen,html[data-theme="timemachine"] #tv[data-mode="od"] .screen{border-radius:14px/18px;border:5px solid #2a2a30;box-shadow:0 0 0 2px #55555e,0 10px 28px rgba(0,0,0,.65)}
+/* toasts read like a 1995 VCR on-screen display */
+html[data-theme="timemachine"] #toast{background:rgba(0,0,0,.82)!important;color:#7dff6a!important;font-family:var(--tmvt)!important;font-weight:400!important;font-size:1.35rem!important;letter-spacing:.05em;text-transform:uppercase;border-radius:2px!important;box-shadow:0 0 0 2px #2f6b2a!important;text-shadow:0 0 6px rgba(125,255,106,.6)}
+html[data-theme="timemachine"] #cable-ticker{border-top:3px solid #ffc21a;border-radius:0}
+html[data-theme="timemachine"] #cable-ticker .tk-brand{background:var(--tmgold);color:#0a1240;border-radius:2px;font-family:var(--disp)}
+/* 1995 corner bug: small, monochrome white, see-through */
+html[data-theme="timemachine"] #bug{opacity:.5}
+html[data-theme="timemachine"] #bug img{filter:grayscale(1) brightness(1.9) contrast(.85)}
+html[data-theme="timemachine"] #bug.cb,html[data-theme="timemachine"] #bug.sp{opacity:.55}
+/* every Cable logo becomes the Cable '95 logo (beats the logo picker and holiday.js); the guide uses Cable Guide '95 above */
+html[data-theme="timemachine"] body img.nv-logo,html[data-theme="timemachine"] body img.cbi-logo,html[data-theme="timemachine"] body img.brand,html[data-theme="timemachine"] body img[src$="cable-logo.png"],html[data-theme="timemachine"] body img[src$="cable-logo-marble.png"],html[data-theme="timemachine"] body img[src$="cable-logo-modern.png"],html[data-theme="timemachine"] body img[src$="cable-logo-rust.png"],html[data-theme="timemachine"] body img[src$="cable-logo-xmas.png"]{content:url(cable-logo-95.png)!important;object-fit:contain!important;background:none!important;padding:0!important}
+html[data-theme="timemachine"] body #guide .g-brand img.brand{content:url(cable-guide-95.png)!important}
+html[data-theme="timemachine"] .nv-logo{height:3.2rem!important;width:auto!important;margin:-.2rem 0!important}
+@media (max-width:700px){html[data-theme="timemachine"] .nv-logo{height:2.3rem!important}html[data-theme="timemachine"] #guide .g-brand img.brand{height:2.3rem!important}html[data-theme="timemachine"] #toast{font-size:1.1rem!important}}
+/* redesign (html.cbeta) On Demand pages: re-skin from marble to Cable Guide '95 blue */
+html.cbeta[data-theme="timemachine"] body #od.odx-on,html.cbeta[data-theme="timemachine"] body .odx{
+  --tx:#ffffff;--tx2:#cfe0ff;--tx3:#93a9d8;--pf:#ffc21a;--pf2:#e8312a;
+  --porc:#fff35a;--porc-sh:0 0 0 3px #fff,0 0 0 6px #e8312a,0 .5rem 1.2rem rgba(0,0,0,.55);
+  --glass:linear-gradient(180deg,#2a48c4 0%,#1a30a0 48%,#122484 52%,#0d1c6a 100%);
+  --glass-sh:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px #6f8cff;
+  --ink:#0a1240;--ink2:#1c2e86;
+  --disp:CableBarlowC,"Arial Narrow",Impact,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+html.cbeta[data-theme="timemachine"] body .bx-ht{letter-spacing:.03em;text-transform:uppercase;color:#ffe27a;text-shadow:0 2px 0 #050a26}
+html.cbeta[data-theme="timemachine"] body .bx-hero{box-shadow:0 0 0 3px #6f8cff,0 6px 0 #050a26}
+html.cbeta[data-theme="timemachine"] body .od-logo .odl1,html.cbeta[data-theme="timemachine"] body .od-logo .odl2{font-family:var(--disp);text-transform:uppercase}
+html.cbeta[data-theme="timemachine"] body .od-logo .odl2{color:#ffc21a}
+
+/* ---- the picture effects layer (#tm95, made by timemachine.js inside #screen). Static layers only; the only animation
+   runs for ~0.4 s on a channel change. html.tm-fx-off = no layer at all; tm-fx-light = no wobble, no vignette, CSS static. */
+#tm95{position:absolute;left:0;top:0;right:0;bottom:0;z-index:4;pointer-events:none;overflow:hidden;contain:strict}
+#tm95 i,#tm95 canvas,#tm95 div{position:absolute;left:0;top:0;right:0;bottom:0;display:block;pointer-events:none}
+#tm95 .tm-scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 1px,rgba(0,0,0,0) 1px,rgba(0,0,0,0) 3px)}
+html.tv #tm95 .tm-scan{background:repeating-linear-gradient(180deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 2px,rgba(0,0,0,0) 2px,rgba(0,0,0,0) 4px)}
+#tm95 .tm-vig{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.42) 100%);border-radius:3%/4%;box-shadow:inset 0 0 2.2vmin rgba(0,0,0,.55)}
+html.tm-fx-light #tm95 .tm-vig{display:none}
+#tm95 .tm-frame{display:none;left:50%;right:auto;width:auto;height:100%;aspect-ratio:4/3;transform:translateX(-50%);box-shadow:0 0 0 100vmax #000}
+html.tm43 #tv[data-mode="tv"] #tm95 .tm-frame,html.tm43 #tv[data-mode="vod"] #tm95 .tm-frame{display:block}
+#tm95 canvas.tm-static,#tm95 .tm-snow{opacity:0;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#tm95.burst canvas.tm-static,#tm95.burst .tm-snow{opacity:1}
+#tm95 .tm-snow{background-size:192px 108px}
+#tm95.burst .tm-snow{animation:tmSnow .24s steps(4) infinite}
+@keyframes tmSnow{0%{background-position:0 0}25%{background-position:-61px 37px}50%{background-position:43px -29px}75%{background-position:-17px -53px}100%{background-position:0 0}}
+#tm95 .tm-track{display:none;top:0;bottom:auto;height:14%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.22) 35%,rgba(210,230,255,.08) 65%,rgba(255,255,255,0))}
+#tm95.roll .tm-track{display:block;animation:tmRoll .5s linear forwards}
+@keyframes tmRoll{0%{transform:translateY(-120%)}100%{transform:translateY(760%)}}
+#tm95 .tm-osd{left:auto;bottom:auto;top:6%;right:6%;text-align:right;font-family:CableVT,"Courier New",monospace;color:#7dff6a;text-shadow:0 0 .35em rgba(125,255,106,.75),2px 2px 0 #000;line-height:.9;opacity:0;transition:opacity .2s}
+#tm95 .tm-osd.on{opacity:1;transition:none}
+#tm95 .tm-osd b{display:block;font-weight:400;font-size:clamp(28px,7.5vmin,96px);letter-spacing:.04em}
+#tm95 .tm-osd span{display:block;font-size:clamp(14px,3vmin,40px);letter-spacing:.08em;text-transform:uppercase;margin-top:.2em}
+#tv:not([data-mode="tv"]):not([data-mode="vod"]) #tm95 .tm-osd{display:none}
+html.tm43 #tv[data-mode="tv"] #tm95 .tm-osd,html.tm43 #tv[data-mode="vod"] #tm95 .tm-osd{right:calc(50% - 66.66vh + 4%)}
+/* tracking wobble on the picture itself (skipped on Fire TV / flat-video WebViews and in Light) */
+html:not(.cx-flatvid):not(.tm-fx-light) #screen.tm-wob>#hls,html:not(.cx-flatvid):not(.tm-fx-light) #screen.tm-wob>#ytwrap,html:not(.cx-flatvid):not(.tm-fx-light) #screen.tm-wob>#web{animation:tmWob .42s steps(7) 1}
+@keyframes tmWob{0%{transform:translate(0,0)}15%{transform:translate(-1.2%,0) skewX(2deg)}30%{transform:translate(.9%,.4%) skewX(-1.5deg)}45%{transform:translate(-.5%,-.3%)}60%{transform:translate(.4%,0) skewX(.8deg)}80%{transform:translate(-.2%,0)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){#tm95.roll .tm-track{animation:none;display:none}#screen.tm-wob>*{animation:none!important}}
+/* turn-on ident (once, when you switch Time Machine on) */
+#tm95-id{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147482500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;cursor:pointer;
+  background:linear-gradient(90deg,#c0c0c0 0 14.28%,#c0c000 0 28.57%,#00c0c0 0 42.85%,#00c000 0 57.14%,#c000c0 0 71.42%,#c00000 0 85.71%,#0000c0 0 100%);font-family:CableVT,"Courier New",monospace;color:#fff;transition:opacity .35s}
+#tm95-id .tmi-box{background:#000;padding:3vh 5vw 2.6vh;border:3px solid #fff;box-shadow:0 0 0 6px #000,0 1.4vh 3vh rgba(0,0,0,.6);text-align:center;max-width:88vw}
+#tm95-id img{display:block;width:min(56vw,620px);height:auto;margin:0 auto 1.4vh}
+#tm95-id b{display:block;font-weight:400;font-size:clamp(22px,4.6vmin,64px);color:#7dff6a;letter-spacing:.06em;text-shadow:0 0 .3em rgba(125,255,106,.7)}
+#tm95-id span{display:block;font-size:clamp(14px,2.6vmin,34px);letter-spacing:.12em;margin-top:.6vh;color:#fff35a}
+#tm95-id i{position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);pointer-events:none}
+#tm95-id.out{opacity:0}
+/* theme picker preview card */
+.tp-pv.m-timemachine{background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),linear-gradient(180deg,#14247a,#060b2e);border:2px solid #ffc21a!important;border-radius:4px!important;font-family:CableBarlowC,"Arial Narrow",sans-serif;color:#fff;text-transform:uppercase}
+.tp-pv.m-timemachine .tp-pv-top b{font-family:CableVT,monospace;font-weight:400;color:#7dff6a}
+.tp-pv.m-timemachine .tp-pv-grid i{background:linear-gradient(180deg,#2a48c4,#0d1c6a);color:#fff;border:1px solid #6f8cff;border-radius:2px}
+.tp-pv.m-timemachine .tp-pv-grid i.ch{background:linear-gradient(180deg,#ffe27a,#f08a00);color:#0a1240;font-family:CableVT,monospace;font-weight:400;justify-content:center}
+.tp-pv.m-timemachine .tp-pv-grid i.mv{background:linear-gradient(180deg,#c23a8a,#6a1249)}
+.tp-pv.m-timemachine .tp-pv-grid i.hi{background:#fff35a;color:#0a1240}
+html[data-theme="timemachine"] #guide .g-row.chsel .g-ch{background:#fff35a!important;border-color:#fff!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #e8312a!important}
+html[data-theme="timemachine"] #guide .g-row.chsel .g-ch *,html[data-theme="timemachine"] #guide .g-row.chsel .g-ch .num{color:#0a1240!important}
+html[data-theme="timemachine"] #guide .g-row.cur .g-ch{border-color:#7dff6a;border-left-color:#7dff6a}
