@@ -42,4 +42,10 @@ assert.deepStrictEqual(B.norm("x").e, {}); assert.deepStrictEqual(B.merge(null, 
 // prune caps
 for (var z = 0; z < 100; z++) b.days["2025-01-" + (z < 10 ? "0" : "") + z] = 1;
 B.prune(b); assert.ok(Object.keys(b.days).length <= 60);
+// Fantasy Network trophies (2026-12-25)
+var fb = B.blank(); fb.fn["top10:2026-12-28"] = 1;
+assert.deepStrictEqual(B.award(fb, { today: today, member: true }, 9).filter(function (x) { return /^fantasy/.test(x); }), []);
+fb.fn["win:2026-12-28:ABCDEF"] = 1; assert.deepStrictEqual(B.award(fb, { today: today, member: true }, 10).filter(function (x) { return /^fantasy/.test(x); }), ["fantasywin"]);
+fb.fn["global1:2027-01-04"] = 1; assert.deepStrictEqual(B.award(fb, { today: today, member: true }, 11).filter(function (x) { return /^fantasy/.test(x); }), ["fantasychamp"]);
+assert.ok(B.merge(B.blank(), fb).fn["win:2026-12-28:ABCDEF"]);
 console.log("badges.js: all tests passed");

@@ -31,6 +31,7 @@
 import TRIVIA from "./trivia.js";
 import { collectInit, collectRoute } from "./collect.js"; // Cable Collectibles (card packs, Golden Cable Card): see collect.js
 import { soRoute, soEdge } from "./shoutouts.js"; // On-Air Shoutouts (Cable+), see shoutouts.js
+import { fantasyInit, fantasyRoute } from "./fantasy.js"; // Fantasy Network (Cable+), all of it in fantasy.js
 
 const SITE = "https://watch.cable-tv.workers.dev";
 const ORIGINS = new Set([SITE, "https://chasebdillard-ai.github.io"]);
@@ -117,6 +118,7 @@ export class Play {
       by TEXT DEFAULT '', created INTEGER, applied INTEGER DEFAULT 0, revoked INTEGER DEFAULT 0, test INTEGER DEFAULT 0)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS gemails (email TEXT, gid TEXT, pos INTEGER, PRIMARY KEY (email, gid))`);
     collectInit(this.sql);
+    fantasyInit(this);
   }
   cors(o) { return cors(o); }
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r.length ? r[0] : null; }
@@ -320,6 +322,7 @@ export class Play {
     if (!b || typeof b !== "object") b = {};
     try {
       if (p.startsWith("/so/")) return await soRoute(this, req, p, b, url, origin, ip, { J, E, clean }); // On-Air Shoutouts
+      if (p === "/fantasy" || p.startsWith("/fantasy/")) return await fantasyRoute(this, req, p, b, url, origin, ip);
       // ---------- public ----------
       if (req.method === "GET") {
         if (this.hit("ipRead", ip)) return E(429, "slow_down", "Too many requests. Try again in a few minutes.", origin);

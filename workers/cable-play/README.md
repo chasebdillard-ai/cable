@@ -53,3 +53,8 @@ Channels are checked against roku/v2/guide.json (After Dark / adult refused). Te
 listed with `/so/live?qa=1`.
 Public: `GET /so/live[?qa=1]` · `POST /so/seen {id,dev}`. Signed in: `GET /so/mine` · `POST /so/new {occ,to,msg,sign,ch,start,dur,ph}` (Cable+) ·
 `POST /so/cancel {id}`. Owner: `GET /so/owner/list` · `POST /so/owner/decide {id, action: approve|reject|pull, note}` · `POST /so/owner/purge-test`.
+
+## Fantasy Network (2026-12-25, not deployed yet)
+Cable+ fantasy game in `fantasy.js` (rules, endpoints, anti-gaming: `FANTASY.md`; settings: `fantasy.json` at the repo root).
+Needs the `COUNTS` service binding (cable-counts) and the secret `COUNTS_KEY` (= cable-counts RKEY) before deploying.
+QA: a throwaway copy with `FANTASY_QA=1` (mock days + test clock); tests in /workspace/work/fantasy/qa and `node scripts/test_fantasy.mjs`.
