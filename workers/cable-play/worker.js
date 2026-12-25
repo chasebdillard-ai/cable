@@ -17,6 +17,11 @@
 // left, so an active Cable+ is extended, never overlapped. An account Cable Play hasn't seen yet gets it the first time it
 // signs in to Cable (any device running the web app). Cable's owner emails are dropped (a member who typed Cable's own
 // address gets it on their Roku/checkout email instead). Each grant applies once (grants.applied + ledger ref "grant:<id>").
+// Founder (lifetime Cable+) grants (2026-12-24, Chase): a "forever" grant, owner-only, beyond the 120-day /svc/grant cap.
+// Set from /studio/play/ (POST /owner/founder {who: email or account id, label}, /owner/founder/revoke {id}, GET /owner/founders).
+// It binds to the account on its next sign-in (user(), like the Roku Beta gift) and makes plus() answer {src:"founder", life:true};
+// /me returns founder {since,label} and play.js turns Cable+ on as "Cable+ Founder · Lifetime". Cable+ only (After Dark stays
+// by hand, AD- codes). It never touches plus_until, so revoking it just stops it. Existing founder codes (perks.json forever) still work.
 // Tunables: play.json on the Cable site (points, redeem options, bingo channels...), re-read every 5 minutes.
 // Endpoints: see README.md. Source of truth: workers/cable-play/ in the Cable repo. ES2020 (Workers runtime).
 import TRIVIA from "./trivia.js";
@@ -101,6 +106,8 @@ export class Play {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER, reset INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS grants (id TEXT PRIMARY KEY, src TEXT, label TEXT, days INTEGER, start INTEGER, uid TEXT DEFAULT '',
       base INTEGER DEFAULT 0, until INTEGER DEFAULT 0, applied INTEGER DEFAULT 0, state TEXT DEFAULT 'pending', test INTEGER DEFAULT 0, created INTEGER)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS forever (id TEXT PRIMARY KEY, email TEXT DEFAULT '', tuid TEXT DEFAULT '', uid TEXT DEFAULT '', label TEXT DEFAULT '',
+      by TEXT DEFAULT '', created INTEGER, applied INTEGER DEFAULT 0, revoked INTEGER DEFAULT 0, test INTEGER DEFAULT 0)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS gemails (email TEXT, gid TEXT, pos INTEGER, PRIMARY KEY (email, gid))`);
   }
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r.length ? r[0] : null; }
@@ -155,6 +162,7 @@ export class Play {
       u.owner = OWNERS.has(u.email);
       this.sql.exec("INSERT INTO users (uid,name,email,created) VALUES (?,?,?,?) ON CONFLICT(uid) DO UPDATE SET name=excluded.name, email=excluded.email", u.id, u.name, u.email, now);
       try { await this.claim(u); } catch (e) {} // Cable+ gifts waiting for this email (Roku Beta)
+      try { this.sql.exec("UPDATE forever SET uid=?, applied=? WHERE revoked=0 AND uid='' AND ((email<>'' AND email=?) OR tuid=?)", u.id, now, u.email, u.id); } catch (e) {} // founder grants
     }
     return u;
   }
@@ -225,10 +233,20 @@ export class Play {
     return E(404, "not_found", "Not found.", origin);
   }
   row(uid) { return this.one("SELECT * FROM users WHERE uid=?", uid); }
+  lifeOf(u) { // a running founder (forever) grant for this account, or null
+    if (!u || !u.id) return null;
+    return this.one("SELECT * FROM forever WHERE revoked=0 AND (uid=? OR tuid=? OR (email<>'' AND email=?)) ORDER BY created LIMIT 1", u.id, u.id, u.email || "\u0000");
+  }
+  foundersOut() {
+    return this.all("SELECT f.*, u.name AS uname, u.email AS uemail FROM forever f LEFT JOIN users u ON u.uid=(CASE WHEN f.uid<>'' THEN f.uid ELSE f.tuid END) ORDER BY f.revoked>0, f.created DESC LIMIT 300")
+      .map((f) => ({ id: f.id, email: f.email || f.uemail || "", account: f.uid || f.tuid || "", name: f.uname || "", label: f.label, created: f.created, applied: f.applied, revoked: f.revoked,
+        state: f.revoked ? "revoked" : f.uid ? "on" : "waiting" }));
+  }
   // Cable+ for this account right now? -> {on, src, until}
   async plus(u, ph) {
     const now = Date.now(), r = this.row(u.id);
     if (u.owner) return { on: true, src: "owner", until: 0 }; // Cable's owners (their founder codes are public hashes)
+    if (this.lifeOf(u)) return { on: true, src: "founder", until: 0, life: true }; // founder grant: lifetime Cable+
     if (r && r.plus_until > now) return { on: true, src: "points", until: r.plus_until };
     const P = await this.perks(), subs = P.subs && typeof P.subs === "object" ? P.subs : {}, rev = new Set(P.revoked || []);
     if (u.email) { const h = perksHash(await memberCode("cable-perks-email:" + u.email)); if (+subs[h] > now && !rev.has(h)) return this.seen(u, { on: true, src: "card", until: +subs[h] }); }
@@ -266,8 +284,9 @@ export class Play {
     const tro = this.all("SELECT t.eid, e.title, t.t FROM trophies t LEFT JOIN events e ON e.id=t.eid WHERE t.uid=? ORDER BY t.t DESC", u.id);
     return { u: { id: u.id, name: u.name, owner: !!u.owner }, pts: r.pts, earned: r.earned, streak: r.sday === etDay() || r.sday === prevDay(etDay()) ? r.streak : 0, checked: r.sday === etDay(),
       today: { watch_pts: r.dwpts, watch_cap: c.points.watch_daily_cap, trivia: r.dtriv, trivia_cap: c.points.trivia_daily_cap },
-      plus: p, plus_until: r.plus_until, gift: this.giftOf(u.id), trophies: tro, recent, redeem: c.redeem, rates: c.points };
+      plus: p, plus_until: r.plus_until, gift: this.giftOf(u.id), founder: this.founderOf(u), trophies: tro, recent, redeem: c.redeem, rates: c.points };
   }
+  founderOf(u) { const f = this.lifeOf(u); return f ? { since: f.applied || f.created, label: f.label || "" } : null; }
   giftOf(uid) { // the latest Cable+ gift still running on this account (the app names it), or null
     const g = this.one("SELECT src, until FROM grants WHERE uid=? AND state='granted' AND until>? ORDER BY until DESC LIMIT 1", uid, Date.now());
     return g ? { src: g.src, until: g.until } : null;
@@ -524,7 +543,26 @@ export class Play {
           pts: this.one("SELECT COALESCE(SUM(pts),0) n FROM users").n, redeemed: this.one("SELECT COUNT(*) n FROM ledger WHERE k='redeem'").n, premieres: this.one("SELECT COUNT(*) n FROM premieres WHERE gone=0 AND start>?", now).n,
           bingo7: this.one("SELECT COUNT(*) n FROM bingo WHERE t>?", now - 7 * DAY).n }, cfg: await this.cfg() }, 200, origin);
     }
+    if (p === "/owner/founders") return J({ founders: this.foundersOut() }, 200, origin);
     if (req.method !== "POST") return E(405, "method", "Not allowed.", origin);
+    if (p === "/owner/founder") { // lifetime Cable+ for one account (by email or account id); no day cap
+      const who = String(b.who || "").trim().toLowerCase(), isEm = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(who) && who.length <= 254, isId = /^[0-9a-f][0-9a-f-]{7,63}$/.test(who);
+      if (!isEm && !isId) return E(400, "who", "Enter the viewer's Cable email or account id.", origin);
+      if (isEm && OWNERS.has(who)) return E(400, "owner", "Cable's own accounts already have everything.", origin);
+      const known = isEm ? this.one("SELECT uid, email FROM users WHERE email=?", who) : this.one("SELECT uid, email FROM users WHERE uid=?", who);
+      if (known && OWNERS.has(String(known.email || "").toLowerCase())) return E(400, "owner", "Cable's own accounts already have everything.", origin);
+      const em = isEm ? who : String((known && known.email) || "").toLowerCase(), tuid = isId ? who : "";
+      const cur = this.one("SELECT id FROM forever WHERE revoked=0 AND ((? <> '' AND email=?) OR (? <> '' AND (tuid=? OR uid=?)) OR (? <> '' AND uid=?))", em, em, tuid, tuid, tuid, known ? known.uid : "", known ? known.uid : "");
+      if (cur) return J({ ok: true, already: true, founders: this.foundersOut() }, 200, origin);
+      const id = "f" + rid(10);
+      this.sql.exec("INSERT INTO forever (id,email,tuid,uid,label,by,created,applied,test) VALUES (?,?,?,?,?,?,?,?,?)", id, em, tuid, known ? known.uid : "", clean(b.label, 80) || "Founder",
+        u.email, now, known ? now : 0, /^test-/.test(em) ? 1 : 0);
+      return J({ ok: true, id, founders: this.foundersOut() }, 200, origin);
+    }
+    if (p === "/owner/founder/revoke") {
+      this.sql.exec("UPDATE forever SET revoked=? WHERE id=? AND revoked=0", now, clean(b.id, 20));
+      return J({ ok: true, founders: this.foundersOut() }, 200, origin);
+    }
     if (p === "/owner/event") {
       const id = clean(b.id, 20) || rid(8), old = this.one("SELECT * FROM events WHERE id=?", id), starts = Math.floor(+b.starts || 0);
       if (!clean(b.title, 2)) return E(400, "title", "Give the event a title.", origin);
@@ -559,6 +597,7 @@ export class Play {
       return J({ ok: true }, 200, origin);
     }
     if (p === "/owner/purge-test") { // QA cleanup: everything test- accounts (cable-accounts test users) left on public lists
+      this.sql.exec("DELETE FROM forever WHERE test=1 OR email LIKE 'test-%' OR uid IN (SELECT uid FROM users WHERE email LIKE 'test-%') OR tuid IN (SELECT uid FROM users WHERE email LIKE 'test-%')");
       const ids = this.all("SELECT uid FROM users WHERE email LIKE 'test-%'").map((r) => r.uid); let n = 0;
       for (const id of ids) { n += this.one("SELECT COUNT(*) n FROM bingo WHERE uid=?", id).n; this.sql.exec("DELETE FROM bingo WHERE uid=?", id); this.sql.exec("DELETE FROM picks WHERE uid=?", id); this.sql.exec("DELETE FROM trophies WHERE uid=?", id); this.sql.exec("DELETE FROM lmembers WHERE uid=?", id); this.sql.exec("DELETE FROM leagues WHERE owner=?", id); this.sql.exec("DELETE FROM requests WHERE uid=?", id); this.sql.exec("UPDATE premieres SET gone=1 WHERE uid=?", id); this.sql.exec("DELETE FROM plusbind WHERE uid=?", id); }
       return J({ ok: true, accounts: ids.length, bingo: n }, 200, origin);

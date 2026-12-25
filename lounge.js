@@ -209,7 +209,7 @@
       h += '<div class="cx-row">' + QUICK.map(function (q) { return '<button type="button" class="cx-f cx-b" data-l="q" data-v="' + CX.esc(q) + '">' + CX.esc(q) + "</button>"; }).join("") + "</div>";
     } else {
       h += '<div class="lg-join"><b>\ud83d\udd12 Read-only</b> Only Cable+ members can chat and react in the Lounge.' +
-        '<div class="cx-row"><button type="button" class="cx-f cx-b pri cx-auto" data-l="join">\ud83d\udcb5 Join Cable+</button><button type="button" class="cx-f cx-b" data-l="code">\ud83d\udd11 I have a code</button></div></div>';
+        '<div class="cx-row"><button type="button" class="cx-f cx-b pri cx-auto" data-l="join">\ud83d\udcb3 Join Cable+</button><button type="button" class="cx-f cx-b" data-l="code">\ud83d\udd11 I have a code</button></div></div>';
     }
     h += '<div class="cx-row"><button type="button" class="cx-f cx-b warn" data-l="leave">Leave the Lounge</button></div>';
     m.render(h, mem ? (CX.isTV() ? '[data-l="r"]' : "#lg-in") : '[data-l="join"]');

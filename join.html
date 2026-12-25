@@ -97,6 +97,7 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
   function plans() { return (cfg && cfg.card && cfg.card.plans) || []; }
   function planOf(id) { var r = null; plans().forEach(function (p) { if (p.id === id) r = p; }); return r; }
   function email() { return (cfg && cfg.card && cfg.card.email) || EMAIL; }
+  var CARDONLY = "Card only. Cable+ unlocks automatically by matching your card payment at Square checkout, so we can't accept Cash App, Venmo or PayPal for Cable+.";
   function renew() { return '<p class="note">Renews automatically. To cancel, email <a href="mailto:' + esc(email()) + '">' + esc(email()) + '</a>.</p>'; }
   function subsOf(h) { var s = cfg && cfg.subs; return s && +s[h] > 0 ? +s[h] : 0; }
   function load() {
@@ -113,20 +114,20 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     else go();
   }
   function off() {
-    app.innerHTML = '<h1>Card subscriptions are taking a short break</h1><p>You can still join Cable+ with Cash App <b>$cableOfficial</b> or Venmo <b>@OfficialCable</b>, then enter the code you get back in Cable.</p>' +
-      '<div class="row"><a class="btn" href="./?perks=join">Open Cable+</a></div>';
+    app.innerHTML = '<h1>Card checkout isn’t available right now</h1><p>Please try again later.</p><p class="note">' + esc(CARDONLY) + '</p>' +
+      '<div class="row"><a class="btn" href="./?perks=home">Open Cable</a></div>';
   }
   var FIND = '<p><b>Already subscribed?</b> Enter the email or phone number you used at checkout.</p><input id="who" type="text" inputmode="email" placeholder="you@example.com or phone" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="80" style="text-transform:none">' +
     '<div class="row"><button class="btn alt" id="find">Find my subscription</button></div><div class="err" id="err"></div>';
   function pick(err) {
     if (!cardOn()) return off();
     var me = acct();
-    app.innerHTML = '<h1>Subscribe to Cable+</h1><p>Unlock every member perk on Cable. Your card is charged now and again each period, so you never have to donate by hand. Secure card checkout by Square.</p>' +
+    app.innerHTML = '<h1>Subscribe to Cable+</h1><p>Unlock every member perk on Cable. Your card is charged now and again each period, so it renews by itself. Secure card checkout by Square.</p>' +
       '<div class="plans">' + plans().map(function (p) {
         return '<button class="plan" data-plan="' + esc(p.id) + '"><span>' + esc(p.label) + '<small>Renews every ' + esc(p.per) + '</small></span><b>' + esc(p.price) + '</b></button>';
       }).join("") + '</div>' + renew() + (me ? '<p class="note">✔ Signed in to Cable' + (me.email ? ' as <b>' + esc(me.email) + '</b>. Use that same email at checkout and your membership unlocks on every device you sign in to, TV included.' : '.') + '</p>' : '<p class="note">Signed in to Cable? Use the same email at checkout and every device you sign in to unlocks by itself. Not signed in: after you pay, enter the email or phone you used at checkout to unlock and get a member code for other devices (Roku, TV).</p>') +
       '<hr>' + FIND + (err ? '<div class="err">' + esc(err) + '</div>' : '') +
-      '<p class="note">Rather donate by hand? <a href="./?perks=join">Cash App or Venmo</a>.</p>';
+      '<p class="note">' + esc(CARDONLY) + '</p>';
     [].forEach.call(app.querySelectorAll(".plan"), function (b) { b.onclick = function () { checkout(b.dataset.plan); }; });
     wireFind();
   }

@@ -1,4 +1,7 @@
 /* Cable+ (2026-12-12, Chase). $10 donation tier, unlocked with a code Chase hands out after proof of donation.
+   2026-12-24 (Chase): Cable+ is card only (Square checkout, unlocks automatically via perks-square.yml). No Cash App /
+   Venmo "send proof, get a code" path any more; Cash App / Venmo stay as plain tips with no code. Issued codes still work.
+   When card checkout is down the screens say "try again later" (no manual path). After Dark (AD- codes) is unchanged.
    2026-12-19: NEW Cable+ Lounge (lounge.js) and Badges & Streaks (badges.js); the member's top badges show beside their name on the Donors tab.
    Cable+: member themes, On Demand playback was members-only Dec 14-20 2026 and is FREE for everyone again since Dec 20 2026; channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, Cable Geeks stats overlay, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
    priority support, a free Cable+ Exclusive T-Shirt, and the viewer's name / X username on the Donors tab.
@@ -39,7 +42,7 @@
   }
   function hashOf(code) { return cyrb53("cableperks:" + norm(code)); }
   function on() { return !!(st && st.h && st.until > Date.now()); }
-  function isLife() { return !!(st && st.h && (cfg.forever || []).indexOf(st.h) >= 0); }
+  function isLife() { return !!(st && st.h && ((cfg.forever || []).indexOf(st.h) >= 0 || (st.life && on()))); }
   function daysLeft() { return on() ? Math.ceil((st.until - Date.now()) / DAY) : 0; }
   // ---- 2026-12-23 card subscriptions (Square payment links, renew until cancelled; moved from Stripe the same day).
   // scripts/perks_square.py writes perks.json "subs" {hash: until ms} (+ the hash in codes/codes90/codes365 for Roku) for
@@ -50,6 +53,8 @@
   function subsOf(h) { var s = cfg.subs; return s && typeof s === "object" && +s[h] > 0 ? +s[h] : 0; }
   function cardOn() { var c = cfg.card, t = c && c.ok ? Date.parse(c.ok) : 0; return !!(c && c.plans && c.plans.length && t > 0 && Date.now() - t < 48 * 36e5); }
   function cardEmail() { return (cfg.card && cfg.card.email) || (cfg.contact && cfg.contact.email) || "officialcable@protonmail.com"; }
+  var CARDONLY = "Card only. Cable+ unlocks automatically by matching your card payment at Square checkout, so we can't accept Cash App, Venmo or PayPal for Cable+.";
+  var LATER = '<p>Card checkout isn\u2019t available right now. Please try again later.</p><p class="pk-note">' + CARDONLY.replace("'", "&#39;") + '</p>';
   function renewTxt() { return "Renews automatically. To cancel, email " + cardEmail() + "."; }
   function planOf(id) { var r = null; ((cfg.card && cfg.card.plans) || []).forEach(function (p) { if (p.id === id) r = p; }); return r; }
   function newCode() {
@@ -121,14 +126,15 @@
   // 2026-12-24 Cable Points (play.js): redeeming points turns Cable+ on for the signed-in account until "until"; the worker
   // cable-play keeps the real ledger and play.js re-reads it on every start, so this follows the account to each device.
   // why = "rokubeta": the Roku Beta Project's 2 months of Cable+ (cable-play grant, 2026-12-24), same mechanism.
+  // why = "founder": an owner-set founder (forever) grant on the account (2026-12-24): lifetime Cable+, shown as Cable+ Founder.
   function ptsSet(until, uid, why) {
     uid = String(uid || "").toLowerCase(); var was = on(), x = sess();
     if (until > Date.now() && uid && x && x.user.id.toLowerCase() === uid) {
       if (was && !st.pts && st.until >= until) return; // a longer membership already runs here
-      if (st && st.pts && st.until === until && st.uid === uid) return;
-      st = { h: "pts:" + uid.slice(0, 8), until: until, at: Date.now(), pts: 1, uid: uid }; write(LS, st);
+      if (st && st.pts && st.until === until && st.uid === uid && !st.life === (why !== "founder")) return;
+      st = { h: "pts:" + uid.slice(0, 8), until: until, at: Date.now(), pts: 1, uid: uid }; if (why === "founder") st.life = 1; write(LS, st);
       try { W.dispatchEvent(new CustomEvent("cable-perks", { detail: { on: true } })); } catch (e) {}
-      if (!was) toast(why === "rokubeta" ? "\u2726 Cable+ is on: 2 months free with the Roku Beta Project. Thank you!" : "\u2726 Cable+ is on from your Cable Points.", 5000);
+      if (!was) toast(why === "founder" ? "\u2726 Cable+ Founder: lifetime Cable+ is on for your account. Thank you!" : why === "rokubeta" ? "\u2726 Cable+ is on: 2 months free with the Roku Beta Project. Thank you!" : "\u2726 Cable+ is on from your Cable Points.", 5000);
     } else if (st && st.pts && (!(until > Date.now()) || !x || x.user.id.toLowerCase() !== st.uid)) { st = {}; write(LS, null); }
     if (box) render();
   }
@@ -404,11 +410,10 @@
       ? '<div class="pk-row">' +
           '<button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="unlock">\ud83d\udd11 Enter code</button>' +
-          '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb5 Cash App / Venmo</button>' +
-        '</div><p class="pk-note">' + esc(renewTxt()) + '</p>'
+        '</div><p class="pk-note">' + esc(CARDONLY) + ' ' + esc(renewTxt()) + '</p>'
       : '<div class="pk-row">' +
           '<button type="button" class="pk-b pk-f pri" data-pk="unlock">\ud83d\udd11 Enter code</button>' +
-          '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb5 How to join</button>' +
+          '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb3 How to join</button>' +
         '</div>';
     return '<div class="pk-hd"><div><h2>Donors</h2><p>Thank you to everyone keeping Cable on the air.</p></div>' +
       '<button type="button" class="pk-b pk-f" data-pk="close">Done</button></div>' +
@@ -419,9 +424,8 @@
   }
   function cardHTML() {
     var pl = (cfg.card && cfg.card.plans) || [], p = pend();
-    if (!cardOn()) return '<h2>Subscribe with card</h2><p>Card subscriptions are taking a short break. You can still join with Cash App or Venmo.</p>' +
-      '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="join">\ud83d\udcb5 Cash App / Venmo</button></div>' + backBtn();
-    return '<h2>Subscribe with card</h2><p>Pick a plan. Your card is charged now and again each period, so you never have to donate by hand. ' +
+    if (!cardOn()) return '<h2>Subscribe with card</h2>' + LATER + backBtn();
+    return '<h2>Subscribe with card</h2><p>Pick a plan. Your card is charged now and again each period, so it renews by itself. ' +
       (isTV() ? 'You pay on your phone (secure card checkout by Square).' : 'Secure card checkout by Square.') + '</p>' +
       (p ? '<div class="pk-status">\u23f3 Waiting for your payment. Cable+ turns on by itself a few minutes after you pay.</div>' : '') +
       (ACC ? '<p class="pk-note">\u2714 Signed in' + (ACC.email ? ' as <b>' + esc(ACC.email) + '</b>. Use that same email at checkout and your membership unlocks on every device you sign in to.' : ACC.name ? ' as <b>' + esc(ACC.name) + '</b>. After you pay, enter the email you used at checkout under \u201cAlready subscribed\u201d.' : '.') + '</p>'
@@ -430,9 +434,8 @@
       '<div class="pk-row pk-plans">' + pl.map(function (x, i) {
         return '<button type="button" class="pk-b pk-f' + (i ? '' : ' pri') + '" data-pk="buy" data-plan="' + esc(x.id) + '"><b>' + esc(x.price) + '</b> / ' + esc(x.per) + '</button>';
       }).join("") + '</div>' +
-      '<p class="pk-note">' + esc(renewTxt()) + '</p>' +
+      '<p class="pk-note">' + esc(CARDONLY) + ' ' + esc(renewTxt()) + '</p>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="cardfind">\u2714 Already subscribed</button>' +
-      '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb5 Cash App / Venmo instead</button>' +
       (p ? '<button type="button" class="pk-b pk-f" data-pk="unpend">Clear waiting payment</button>' : '') + '</div>' + backBtn();
   }
   function acctScreen() { close(); setTimeout(function () { var C = W.CABLE; if (C && C.openOD && C.screens && C.screens.accountScreen) C.openOD(C.screens.accountScreen()); else toast("Sign in from Settings \u203a Account."); }, 60); }
@@ -458,13 +461,12 @@
     location.href = pl.url;
   }
   function joinHTML() {
-    return '<h2>Join Cable+</h2>' + (cardOn() ? '<div class="pk-row" style="margin:0 0 .8rem"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card (renews automatically)</button></div><p>Or donate by hand:</p>' : '') + '<ol class="pk-steps">' +
-      '<li>Donate <b>' + esc(plansTxt()) + '</b> on Cash App to <b>' + esc(cfg.cashtag) + '</b>' + (cfg.venmo ? ' or Venmo to <b>' + esc(cfg.venmo) + '</b>' : '') + '.</li>' +
-      '<li>Send a screenshot of the payment with the button below.</li>' +
-      '<li>You get a code back. Enter it here to unlock everything for your plan (31 days, 3 months or a year).</li></ol>' +
-      '<div class="pk-row"><button type="button" class="pk-b pk-f' + (cardOn() ? '' : ' pri') + '" data-pk="cash">\ud83d\udcb5 Donate</button>' +
-      '<button type="button" class="pk-b pk-f" data-pk="proof">\ud83d\udcf8 Send proof</button>' +
-      '<button type="button" class="pk-b pk-f" data-pk="unlock">\ud83d\udd11 I have a code</button></div>' + backBtn();
+    return '<h2>Join Cable+</h2><p>' + esc(CARDONLY) + '</p>' +
+      (cardOn() ? '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card (renews automatically)</button></div><p class="pk-note">' + esc(renewTxt()) + '</p>'
+        : '<p>Card checkout isn\u2019t available right now. Please try again later.</p>') +
+      '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="unlock">\ud83d\udd11 I have a code</button>' +
+      '<button type="button" class="pk-b pk-f" data-pk="cash">\ud83d\udcb5 Tip Cable</button></div>' +
+      '<p class="pk-note">Tips on Cash App or Venmo are thank-yous only: they don\u2019t unlock Cable+ and no code is sent.</p>' + backBtn();
   }
   function formHTML(title, sub, fields, act, label) {
     return '<h2>' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') +
@@ -506,7 +508,7 @@
   function lockedHTML(what) {
     return '<h2>' + esc(what) + '</h2><p>This is part of Cable+.</p>' +
       '<div class="pk-row">' + (cardOn() ? '<button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card</button>' : '') + '<button type="button" class="pk-b pk-f' + (cardOn() ? '' : ' pri') + '" data-pk="unlock">\ud83d\udd11 Enter code</button>' +
-      '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb5 How to join</button></div>' + backBtn();
+      '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb3 How to join</button></div>' + backBtn();
   }
   function viewHTML(v) {
     var o = owns()[SLOT] || {};
@@ -582,7 +584,6 @@
       case "unpend": write(LS_PEND, null); clearTimeout(pollT); toast("Cleared."); return go("card");
       case "welcome": case "lineup": case "home": case "join": case "card": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
       case "cash": if (W.HKDonate) { if (isTV()) W.HKDonate.open(); else W.HKDonate.go(); } return;
-      case "proof": return send("Proof of donation", "Hi! I donated (" + plansTxt() + ") to " + cfg.cashtag + (cfg.venmo ? " / " + cfg.venmo : "") + " for Cable+. My payment screenshot is attached.\n\nCash App or Venmo name on the payment: ", "Attach your screenshot and send.");
       case "doadunlock": var ea = adUnlock(val("code")); if (ea) return msg(ea); toast("\u2714 Cable After Dark unlocked for 31 days. Tune to 900.", 4000); close(); return;
       case "dounlock": var e = unlock(val("code")); if (e) return msg(e); if (pend() && hashOf(pend().code) === st.h) write(LS_PEND, null); toast("\u2714 Cable+ unlocked. Thank you!", 3500); return go(read(LS_NAME) ? "home" : "welcome");
       case "savename":
