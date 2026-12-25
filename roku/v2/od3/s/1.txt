@@ -1,4 +1,3 @@
-stardom new year stars day 7 06 02 21	53028
 stardom nippon budokan great eve festival 30 01 21	53029
 stardom osaka super wars 2021 18 12 21	53030
 stardom road to osaka dream cinderella 16 12 20	53031
@@ -3998,3 +3997,4 @@ battlebots s2 e5	57360
 battlebots s2 e7	57361
 battlebots s2 e8	57362
 battlebots s2 e10 part 1	57363
+battlebots s2 e11 h2	57364

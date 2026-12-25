@@ -1,8 +1,3 @@
-behind the music megadeth behind the music	65430
-bet teddy riley the man behind the music behind the music	65431
-behind the music styx behind the music	65432
-behind the music 1977 behind the music	65433
-behind the music alice cooper behind the music	65434
 behind the music badfinger behind the music	65435
 behind the music bob marley behind the music	65436
 behind the music chicago behind the music	65437
@@ -463,7 +458,6 @@ cheers s1 e19 pick a con any con	65892
 cheers s1 e20 someone single someone blue	65893
 diffrent strokes s1 e1 movin in	65894
 diffrent strokes s1 e2 the social worker	65895
-diffrent strokes s1 e9 the fight	65902
 diffrent strokes s1 e10 the club meeting	65903
 diffrent strokes s1 e11 the woman	65904
 diffrent strokes s1 e12 no time for arnold	65905
@@ -849,7 +843,6 @@ office space 1999	66284
 idiocracy 2006	66285
 the other guys 2010	66286
 forgetting sarah marshall 2008	66287
-meet the fockers 2004	66288
 shaun of the dead 2004	66289
 kingpin 1996	66290
 borat 2006	66291
@@ -931,7 +924,6 @@ grown ups 2 2013	66367
 tammy 2014	66368
 ride along 2014	66369
 wanderlust 2012	66370
-hall pass 2011	66371
 zoolander 2 2016	66372
 sausage party 2016	66373
 bad moms 2016	66374
@@ -1129,7 +1121,6 @@ the magnificent seven 1960	66565
 the great escape 1963	66566
 the dirty dozen 1967	66567
 the guns of navarone 1961	66568
-mad max 1979	66569
 enter the dragon 1973	66570
 point break 1991	66571
 the bourne identity 2002	66572
@@ -1217,10 +1208,8 @@ thor 2011	66653
 thor the dark world 2013	66654
 captain america the first avenger 2011	66655
 captain america civil war 2016	66656
-avengers age of ultron 2015	66657
 avengers infinity war 2018	66658
 avengers endgame 2019	66659
-ant man 2015	66660
 doctor strange 2016	66661
 black panther 2018	66662
 the amazing spider man 2012	66663
@@ -1233,16 +1222,13 @@ x men origins wolverine 2009	66669
 x men first class 2011	66670
 the wolverine 2013	66671
 x men days of future past 2014	66672
-deadpool 2016	66673
 deadpool 2 2018	66674
 logan 2017	66675
 x men apocalypse 2016	66676
 blade 1998	66677
 the punisher 2004	66678
-superman 1978	66679
 superman iii 1983	66680
 superman iv the quest for peace 1987	66681
-superman returns 2006	66682
 batman 1989	66683
 batman forever 1995	66684
 the dark knight rises 2012	66685
@@ -1383,7 +1369,6 @@ the a team 2010	66819
 top gun 1986	66820
 navy seals 1990	66821
 black hawk down 2001	66822
-behind enemy lines 2001	66823
 tears of the sun 2003	66824
 lone survivor 2013	66825
 where eagles dare 1968	66826
@@ -1418,7 +1403,6 @@ robocop 3 1993	66854
 starship troopers 1997	66855
 stargate 1994	66856
 universal soldier the return 1999	66857
-equilibrium 2002	66858
 minority report 2002	66859
 district 9 2009	66860
 looper 2012	66861
@@ -1998,76 +1982,6 @@ thunder in paradise e22	67434
 thunder in paradise e01 02	67435
 thunder in paradise e06 07	67436
 thunder in paradise e17 18	67437
-star trek the next generation s1 e1 encounter at farpoint	67438
-star trek the next generation s1 e3 the naked now	67439
-star trek the next generation s1 e4 code of honor	67440
-star trek the next generation s1 e5 the last outpost	67441
-star trek the next generation s1 e6 where no one has gone before	67442
-star trek the next generation s1 e7 lonely among us	67443
-star trek the next generation s1 e8 justice	67444
-star trek the next generation s1 e9 the battle	67445
-star trek the next generation s1 e20 heart of glory	67456
-star trek the next generation s1 e21 the arsenal of freedom	67457
-star trek the next generation s1 e22 symbiosis	67458
-star trek the next generation s1 e23 skin of evil	67459
-star trek the next generation s1 e24 well always have paris	67460
-star trek the next generation s1 e25 conspiracy	67461
-star trek the next generation s1 e26 the neutral zone	67462
-star trek the next generation s2 e1 the child	67463
-star trek the next generation s2 e2 where silence has lease	67464
-star trek the next generation s2 e3 elementary dear data	67465
-star trek the next generation s2 e4 the outrageous okona	67466
-star trek the next generation s2 e5 loud as a whisper	67467
-star trek the next generation s2 e6 the schizoid man	67468
-star trek the next generation s2 e7 unnatural selection	67469
-star trek the next generation s2 e8 a matter of honor	67470
-star trek the next generation s2 e9 the measure of a man	67471
-star trek the next generation s2 e10 the dauphin	67472
-star trek the next generation s2 e11 contagion	67473
-star trek the next generation s2 e12 the royale	67474
-star trek the next generation s2 e13 time squared	67475
-star trek the next generation s2 e14 the icarus factor	67476
-star trek the next generation s2 e15 pen pals	67477
-star trek the next generation s2 e16 q who	67478
-star trek the next generation s2 e17 samaritan snare	67479
-star trek the next generation s2 e18 up the long ladder	67480
-star trek the next generation s2 e19 manhunt	67481
-star trek the next generation s2 e20 the emissary	67482
-star trek the next generation s2 e21 peak performance	67483
-star trek the next generation s2 e22 shades of gray	67484
-star trek the next generation s3 e1 evolution	67485
-star trek the next generation s3 e2 the ensigns of command	67486
-star trek the next generation s3 e3 the survivors	67487
-star trek the next generation s3 e4 who watches the watchers	67488
-star trek the next generation s3 e5 the bonding	67489
-star trek the next generation s3 e6 booby trap	67490
-star trek the next generation s3 e7 the enemy	67491
-star trek the next generation s3 e8 the price	67492
-star trek the next generation s3 e9 the vengeance factor	67493
-star trek the next generation s3 e10 the defector	67494
-star trek the next generation s3 e11 the hunted	67495
-star trek the next generation s3 e12 the high ground	67496
-star trek the next generation s3 e13 deja q	67497
-star trek the next generation s3 e14 a matter of perspective	67498
-star trek the next generation s3 e15 yesterdays enterprise	67499
-star trek the next generation s3 e16 the offspring	67500
-star trek the next generation s3 e17 sins of the father	67501
-star trek the next generation s3 e18 allegiance	67502
-star trek the next generation s3 e19 captains holiday	67503
-star trek the next generation s3 e20 tin man	67504
-star trek the next generation s3 e21 hollow pursuits	67505
-star trek the next generation s3 e22 the most toys	67506
-star trek the next generation s3 e23 sarek	67507
-star trek the next generation s3 e24 menage a troi	67508
-star trek the next generation s3 e25 transfigurations	67509
-star trek the next generation s4 e1 the best of both worlds	67510
-star trek the next generation s4 e2 family	67511
-star trek the next generation s4 e3 brothers	67512
-star trek the next generation s4 e4 suddenly human	67513
-star trek the next generation s4 e5 remember me	67514
-star trek the next generation s4 e6 legacy	67515
-star trek the next generation s4 e7 reunion	67516
-star trek the next generation s4 e8 future imperfect	67517
 baywatch 1 panic at malibu pier	67518
 baywatch 2 in deep	67519
 baywatch 3 heat wave	67520
@@ -3998,3 +3912,89 @@ american idol s1 e20 top 4 finalists	69454
 supernanny s2 e13 the silva family	69455
 fear factor s4 e4	69456
 the simple life s4 e10	69457
+hells kitchen s3 e5 7 chefs compete	69458
+the mole s2 e9 neutralizer wine stomp wine wager assembly line & all night ball	69459
+dirty jobs discovery airing dec 26 2025 1 am	69460
+overhaulin s2 e2	69461
+the simple life s5 e1 welcome to camp shawnee	69462
+extreme makeover home edition s1 e12 powell family	69463
+nanny 911 s1 e14 the king family	69464
+american idol s1 e21 top 4 results	69465
+fear factor s4 e5	69466
+trading spaces boston ashfield street	69467
+supernanny s2 e14 the young family	69468
+hells kitchen s3 e6 7 chefs compete part two	69469
+the simple life s5 e2 big primpin	69470
+the apprentice s1 e13 the price is height	69471
+fear factor s4 e6	69472
+the mole s2 e10 buy and sell morality game & evader	69473
+murder in small town x e7	69474
+the simple life s5 e3 pageant girls just want to have fun	69475
+supernanny s2 e15 the harmony family	69476
+american idol s1 e22 top 3 finalists	69477
+hells kitchen s3 e7 6 chefs compete	69478
+fear factor s4 e7	69479
+the simple life s5 e4 showstoppers	69480
+nanny 911 s1 e15 the lawrence family	69481
+supernanny s2 e16 the wujcik family	69482
+trading spaces seattle 137th street	69483
+extreme makeover home edition s1 e13 cadigan scott family	69484
+the mole s2 e11 andersons fun house tiny bubbles by don ho & liar	69485
+the simple life s5 e5 flirting with disaster	69486
+hells kitchen s3 e8 5 chefs compete	69487
+american idol s1 e23 top 3 results	69488
+fear factor s4 e9	69489
+overhaulin s2 e3	69490
+the apprentice s1 e14 down to the wire part 1	69491
+the simple life s5 e6 committed	69492
+dirty jobs discovery airing dec 26 2025 2 am	69493
+supernanny s2 e17 the jackson family	69494
+hells kitchen s3 e9 3 chefs compete	69495
+fear factor s4 e10	69496
+the simple life s5 e7 say hello to myke hawke	69497
+nanny 911 s1 e16 silcock family special	69498
+the mole s2 e12 three questions top secret	69499
+american idol s1 e24 top 2 finalists	69500
+the simple life s5 e8 babes in the woods	69501
+supernanny s2 e18 the newton family	69502
+trading spaces oregon alsea court	69503
+fear factor s4 e12	69504
+hells kitchen s3 e10 2 chefs compete	69505
+extreme makeover home edition s1 e14 imbriani family	69506
+the simple life s5 e9 almost fame less	69507
+the apprentice s1 e15 16 down to the wire part 2	69508
+murder in small town x e8	69509
+american idol s1 e25 ai1 finale	69510
+fear factor s4 e13 christmas fear factor	69511
+the mole s2 e13 finale winner declared and mole revealed	69512
+supernanny s2 e19 the uva family	69513
+hells kitchen s3 e11 2 chefs compete winner announced	69514
+the simple life s5 e10 hollywood ending	69515
+overhaulin s2 e4	69516
+nanny 911 s1 e17 the dickson family	69517
+judging amy s1 e1	69518
+murder she wrote s1 e1 the murder of sherlock holmes	69519
+hart to hart s1 e1 hit jennifer hart	69520
+murder she wrote s1 e2 deadly lady	69521
+judging amy s1 e2	69522
+designing women s1 e1	69523
+murder she wrote s1 e3 birds of a feather	69524
+judging amy s1 e3	69525
+cagney & lacey s1 e1 bang bang youre dead aka you call this plain clothes	69526
+murder she wrote s1 e4 hooray for homicide	69527
+hart to hart s1 e2 passport to murder	69528
+murder she wrote s1 e5 its a dogs life	69529
+judging amy s1 e4	69530
+murder she wrote s1 e6 lovers and other killers	69531
+designing women s1 e2	69532
+hart to hart s1 e3 jonathan hart jr	69533
+judging amy s1 e5	69534
+murder she wrote s1 e7 hit run and homicide	69535
+cagney & lacey s1 e2 pop used to work chinatown	69536
+living single s5 e1 living single 1997 09 11 ep 501 love dont live here anymore part 1	69537
+murder she wrote s1 e8 were off to kill the wizard	69538
+judging amy s1 e6	69539
+murder she wrote s1 e9 death takes a curtain call	69540
+hart to hart s1 e4 death in the slow lane	69541
+murder she wrote s1 e10 death casts a spell	69542
+judging amy s1 e7	69543

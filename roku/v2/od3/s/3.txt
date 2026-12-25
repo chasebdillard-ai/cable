@@ -1,8 +1,3 @@
-legend s1 e3 legend on his presidents secret service	61400
-legend s1 e4 custers next to last stand	61401
-legend s1 e5 the life death and life of wild bill hickok	61402
-legend s1 e6 knee high noon	61403
-legend s1 e7 the gospel according to legend	61404
 legend s1 e8 bone of contention	61405
 legend s1 e9 revenge of the herd	61406
 legend s1 e10 fall of a legend	61407
@@ -3998,3 +3993,8 @@ behind the music pantera behind the music	65426
 behind the music thin lizzy behind the music	65427
 behind the music ac dc behind the music	65428
 behind the music the police behind the music	65429
+behind the music megadeth behind the music	65430
+bet teddy riley the man behind the music behind the music	65431
+behind the music styx behind the music	65432
+behind the music 1977 behind the music	65433
+behind the music alice cooper behind the music	65434
