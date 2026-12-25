@@ -1,4 +1,3 @@
-designing women s1 e3	69544
 murder she wrote s1 e11 capitol offense	69545
 cagney & lacey s1 e3 beyond the golden door	69546
 judging amy s1 e8	69547
@@ -3113,7 +3112,6 @@ legends of the hidden temple s1 e19	72692
 as told by ginger s1 e9 the right stuff as told by ginger	72693
 rugrats s2 e14 the santa experience	72694
 spongebob squarepants	72695
-drake & josh s3 e13	72696
 spongebob squarepants	72697
 rocket power s1 e19 e20 super mcvarial 900 & loss of squid	72698
 tuff puppy s1 e10	72699
@@ -3998,3 +3996,5 @@ the ren & stimpy show s3 e15 eat my cookies dd2 0 reaper6038	73577
 are you afraid of the dark s4 e4	73578
 the wild thornberrys s2 e23 the kung and i	73579
 the secret world of alex mack s3 e4 operation breakout	73580
+spongebob squarepants	73581
+avatar the last airbender	73582

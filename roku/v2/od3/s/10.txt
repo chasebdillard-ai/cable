@@ -1,6 +1,3 @@
-eyes babylon 5	89631
-a voice in the wilderness pt i babylon 5	89632
-legacies babylon 5	89633
 a voice in the wilderness pt ii babylon 5	89634
 babylon squared babylon 5	89635
 chrysalis babylon 5	89636
@@ -3998,3 +3995,6 @@ aew dark march 30 2021 aew dark	93812
 aew dark july 6 2021 aew dark	93813
 aew dark july 13 2021 aew dark	93814
 aew dark october 26 2021 aew dark	93815
+aew dark december 21 2021 aew dark	93816
+aew dark january 4 2022 aew dark	93817
+aew dark january 25 2022 aew dark	93818

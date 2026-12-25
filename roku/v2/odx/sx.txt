@@ -12902,7 +12902,7 @@ dr katz professional therapist	s	216	0	Dr. Katz, Professional Therapist	81
 dragnet	s	217	0	Dragnet	26
 dragon ball	s	218	1	Dragon Ball	82
 dragon ball z	s	219	1	Dragon Ball Z	150
-drake and josh	s	220	1	Drake & Josh	27
+drake and josh	s	220	1	Drake & Josh	26
 drawn together	s	221	0	Drawn Together	38
 dream	s	222	0	DREAM	4
 dream 10	s	223	0	DREAM 10	2
@@ -13215,7 +13215,7 @@ orange is the new black	s	529	0	Orange Is the New Black	91
 outdaughtered	s	530	0	OutDaughtered	2
 outlaw star	s	531	1	Outlaw Star	26
 over the edge	s	532	0	Over the Edge	9
-overhaulin	s	533	0	Overhaulin'	5
+overhaulin	s	533	0	Overhaulin'	4
 ozark	s	534	0	Ozark	44
 ozark jubilee	s	535	0	Ozark Jubilee	1
 ozzy and drix	s	536	1	Ozzy & Drix	26
@@ -13225,7 +13225,7 @@ pbs newshour	s	539	0	PBS NewsHour	12
 perfect strangers	s	540	0	Perfect Strangers	14
 perversions of science	s	541	0	Perversions of Science	10
 phil of the future	s	542	1	Phil of the Future	43
-phineas and ferb	s	543	1	Phineas and Ferb	85
+phineas and ferb	s	543	1	Phineas and Ferb	84
 picket fences	s	544	0	Picket Fences	88
 pickle and peanut	s	545	1	Pickle and Peanut	58
 pimp my ride	s	546	0	Pimp My Ride	73

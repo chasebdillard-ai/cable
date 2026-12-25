@@ -1,6 +1,3 @@
-x play s0 e37 episode 68	85630
-x play s0 e38 episode 69	85631
-x play s0 e39 episode 70	85632
 x play s0 e40 episode 71	85633
 x play s0 e41 episode 72	85634
 x play s0 e42 episode 73 jedi acadamy spawn g4 rewind	85635
@@ -3998,3 +3995,6 @@ signs and portents babylon 5	89627
 each night i dream of home babylon 5	89628
 the quality of mercy babylon 5	89629
 tko babylon 5	89630
+eyes babylon 5	89631
+a voice in the wilderness pt i babylon 5	89632
+legacies babylon 5	89633
