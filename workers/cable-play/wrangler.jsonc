@@ -7,6 +7,6 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "durable_objects": { "bindings": [{ "name": "PLAY", "class_name": "Play" }] },
-  "services": [{ "binding": "ACCOUNTS", "service": "cable-accounts" }],
+  "services": [{ "binding": "ACCOUNTS", "service": "cable-accounts" }, { "binding": "COUNTS", "service": "cable-counts" }], // COUNTS: Fantasy Network (secret COUNTS_KEY = cable-counts RKEY)
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Play"] }]
 }

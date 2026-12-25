@@ -18,7 +18,9 @@
   var DEFS = [
     ["founder", "\ud83d\udc51", "Founder", "Lifetime Cable+ member", 100],
     ["streak30", "\ud83c\udfc6", "Cable Lifer", "Watch 30 days in a row", 90],
+    ["fantasychamp", "\ud83c\udfc6", "Fantasy Champion", "Win a Fantasy Network league, or finish #1 in its Global League for a week", 88],
     ["pickem", "\ud83e\udd47", "Pick \u2019Em Champ", "Win a Pick \u2019Em event in Cable Play (Pick \u2019Em Pro)", 85],
+    ["fantasywin", "\ud83e\udd4a", "Fantasy Winner", "Win a weekly matchup in Fantasy Network", 65],
     ["finisher", "\ud83c\udfc1", "Series Finisher", "Watch the last episode of a series in On Demand", 80],
     ["eventjunkie", "\ud83c\udf9f", "Event Junkie", "Catch 5 different specials or premieres live", 75],
     ["streak7", "\ud83d\udd25", "Week Warrior", "Watch 7 days in a row", 70],
@@ -39,7 +41,7 @@
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function dkey(t) { var d = new Date(t); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
   function prevKey(k) { var p = k.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2], 12); d.setDate(d.getDate() - 1); return dkey(d.getTime()); }
-  function blank() { return { v: 1, e: {}, days: {}, nite: {}, morn: {}, sp: {}, od: {}, fin: {}, lg: {}, pk: {}, surf: { d: "", ids: [] }, best: 0, hosted: 0 }; }
+  function blank() { return { v: 1, e: {}, days: {}, nite: {}, morn: {}, sp: {}, od: {}, fin: {}, lg: {}, pk: {}, fn: {}, surf: { d: "", ids: [] }, best: 0, hosted: 0 }; }
   function norm(b) {
     var o = blank(); if (!b || typeof b !== "object") return o;
     for (var k in o) if (b[k] != null && typeof b[k] === typeof o[k]) o[k] = b[k];
@@ -73,6 +75,7 @@
     if (count(b.lg) >= 1) q.push("firstword");
     if (count(b.lg) >= 3) q.push("regular");
     if (count(b.pk)) q.push("pickem");
+    for (var f in b.fn) { if (/^(champ|global1):/.test(f)) q.push("fantasychamp"); if (/^win:/.test(f)) q.push("fantasywin"); }
     return q;
   }
   // awards new badges into b.e (members only). Returns the list of newly earned ids.
@@ -90,7 +93,7 @@
     a = norm(a); b = norm(b); var o = norm(JSON.parse(JSON.stringify(a))), k;
     for (k in b.e) if (!o.e[k] || b.e[k] < o.e[k]) o.e[k] = b.e[k];
     ["days", "nite", "morn", "sp"].forEach(function (f) { for (var x in b[f]) o[f][x] = Math.max(o[f][x] || 0, b[f][x] || 0); });
-    ["fin", "lg", "pk"].forEach(function (f) { for (var x in b[f]) o[f][x] = 1; });
+    ["fin", "lg", "pk", "fn"].forEach(function (f) { for (var x in b[f]) o[f][x] = 1; });
     for (k in b.od) { o.od[k] = o.od[k] || {}; for (var s in b.od[k]) o.od[k][s] = Math.max(o.od[k][s] || 0, b.od[k][s]); }
     o.best = Math.max(a.best || 0, b.best || 0); if (b.hosted) o.hosted = 1;
     if (b.surf.d > o.surf.d) o.surf = b.surf;
@@ -192,6 +195,14 @@
     var b = load(); if (!b.pk[eid]) { b.pk[eid] = 1; save(b); }
     if (member() && !b.e.pickem) { b.e.pickem = Date.now(); save(b); try { pop("pickem"); } catch (e) {} }
   }
+  // 2026-12-25 Fantasy Network: fantasy.js reports trophies the cable-play worker gave this account (kind: win, champ,
+  // global1, top10). Badges are awarded while Cable+ is on, like every badge
+  function fantasy(kind, ref) {
+    var key = String(kind || "").slice(0, 10) + ":" + String(ref || "").slice(0, 30); if (!/^[a-z0-9]+:/.test(key)) return;
+    var b = load(); if (!b.fn[key]) { b.fn[key] = 1; save(b); }
+    if (!member()) return;
+    var got = award(b, { today: dkey(Date.now()), member: true }, Date.now()); if (got.length) { save(b); try { pop(got[0]); } catch (e) {} }
+  }
   function mergeRaw(raw) { try { var r = typeof raw === "string" ? JSON.parse(raw) : raw; save(merge(load(), r)); return true; } catch (e) { return false; } }
 
   /* ---------- panel ---------- */
@@ -241,5 +252,5 @@
   setInterval(function () { try { if (!kids()) tick(); } catch (e) {} }, TICK * 1000);
   CX.remote("badges", "Badges", "\ud83c\udfc5", open);
 
-  W.CABLE_BADGES = { trophy: trophy, open: open, top: top, topHTML: topHTML, icons: icons, note: note, merge: merge, mergeRaw: mergeRaw, load: load, DEFS: DEFS, BY: BY, streak: function () { return streak(load().days, dkey(Date.now())); } };
+  W.CABLE_BADGES = { trophy: trophy, fantasy: fantasy, open: open, top: top, topHTML: topHTML, icons: icons, note: note, merge: merge, mergeRaw: mergeRaw, load: load, DEFS: DEFS, BY: BY, streak: function () { return streak(load().days, dkey(Date.now())); } };
 })(typeof window !== "undefined" ? window : this);

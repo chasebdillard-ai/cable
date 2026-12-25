@@ -160,6 +160,7 @@
     var bn = bingoNow(), next = nextEvent();
     h += '<div class="cp-tiles cp-body">';
     h += tile("pickem", "\ud83c\udfc6", "Pick \u2019Em", next ? (next.locked ? "Live now: " : "Next: ") + next.title : "Predict the winners of big events", true);
+    if (W.CABLE_FANTASY) h += W.CABLE_FANTASY.tile(); // Fantasy Network (fantasy.js)
     if (!kids()) h += tile("bingo", "\ud83c\udfaf", "Cable Bingo", bn ? "LIVE: " + bn.title : "During wrestling and other live shows");
     h += tile("trivia", "\u2753", "Trivia Break", trivOn() ? "On \u00b7 during reruns" : "Off");
     h += tile("points", "\ud83e\ude99", "Cable Points", ME ? fmtN(ME.pts) + " points" : "Earn points, get Cable+ days");
@@ -708,6 +709,7 @@
     if (x === "go") return go(y);
     if (x === "signin") return signIn();
     if (x === "join") { H.m.close(); return CX.nag("That"); }
+    if (x === "fantasy") { H.m.close(); return W.CABLE_FANTASY && W.CABLE_FANTASY.open(); }
     if (x === "redeem") return redeem(y);
     if (x === "ev") { H.draft = null; return go("ev", y); }
     if (x === "opt") return optTap(+k[1], +k[2]);
@@ -739,6 +741,7 @@
     function cd(k, ic, t, s, cls) { out.push('<button type="button" class="card f cp-card' + (cls ? " " + cls : "") + '" data-cpo="' + k + '"><span class="cp-ci">' + ic + '</span><span class="cp-ct">' + esc(t) + '</span><span class="cp-cs">' + esc(s) + "</span></button>"); }
     if (b) cd("bingo", "\ud83c\udfaf", "Bingo is live", b.title + " \u00b7 " + b.chname, "hot");
     cd("pickem", "\ud83c\udfc6", "Pick \u2019Em", e ? (e.locked ? "Live now: " : "Pick now: ") + e.title : "Predict the winners");
+    if (W.CABLE_FANTASY) out.push(W.CABLE_FANTASY.card()); // Fantasy Network (fantasy.js)
     cd("points", "\ud83e\ude99", "Cable Points", ME ? fmtN(ME.pts) + " pts \u00b7 \ud83d\udd25 " + (ME.streak || 0) : tok() ? "Your points" : "Sign in to earn");
     if (!kids()) cd("prem", "\ud83c\udfac", "Premiere Night", P.length ? "Your premieres" : plus() ? "Premiere on your channel" : "\u2726 Cable+");
     if (!kids()) cd("req", "\ud83d\udcde", "Request Line", plus() ? "Ask for a show" : "\u2726 Cable+");
@@ -853,5 +856,5 @@
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 
-  W.CABLE_PLAY = { open: open, me: function () { return ME; }, firstLook: firstLook, bingoNow: bingoNow, share: share, premiere: premOpen, _api: api, _cfg: CFG, _t: { trivShow: trivShow, openMoment: openMoment, TB: TB, flCard: flCard, bingoNow: bingoNow, paint: paint, cache: cache } };
+  W.CABLE_PLAY = { open: open, me: function () { return ME; }, firstLook: firstLook, bingoNow: bingoNow, share: share, premiere: premOpen, _api: api, _cfg: CFG, _fnRefresh: function () { fire(); }, _t: { trivShow: trivShow, openMoment: openMoment, TB: TB, flCard: flCard, bingoNow: bingoNow, paint: paint, cache: cache } };
 })(window, document);

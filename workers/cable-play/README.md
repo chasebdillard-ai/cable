@@ -40,3 +40,8 @@ Used by cable-beta for the Roku Beta Project's 2 months of Cable+. A grant goes 
 - Cable+ check for members-only actions: points unlock, card subscription by account email (perks.json `subs`), or the
   device's code hash `ph` listed in perks.json (bound to the first account that uses it; honor-level like Cable+ codes).
 - After Dark (`afterdark`, `#ad`) is refused everywhere (Bingo, First Look, Premiere).
+
+## Fantasy Network (2026-12-25, not deployed yet)
+Cable+ fantasy game in `fantasy.js` (rules, endpoints, anti-gaming: `FANTASY.md`; settings: `fantasy.json` at the repo root).
+Needs the `COUNTS` service binding (cable-counts) and the secret `COUNTS_KEY` (= cable-counts RKEY) before deploying.
+QA: a throwaway copy with `FANTASY_QA=1` (mock days + test clock); tests in /workspace/work/fantasy/qa and `node scripts/test_fantasy.mjs`.

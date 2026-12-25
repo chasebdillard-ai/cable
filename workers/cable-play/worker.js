@@ -20,6 +20,7 @@
 // Tunables: play.json on the Cable site (points, redeem options, bingo channels...), re-read every 5 minutes.
 // Endpoints: see README.md. Source of truth: workers/cable-play/ in the Cable repo. ES2020 (Workers runtime).
 import TRIVIA from "./trivia.js";
+import { fantasyInit, fantasyRoute } from "./fantasy.js"; // Fantasy Network (Cable+), all of it in fantasy.js
 
 const SITE = "https://watch.cable-tv.workers.dev";
 const ORIGINS = new Set([SITE, "https://chasebdillard-ai.github.io"]);
@@ -102,6 +103,7 @@ export class Play {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS grants (id TEXT PRIMARY KEY, src TEXT, label TEXT, days INTEGER, start INTEGER, uid TEXT DEFAULT '',
       base INTEGER DEFAULT 0, until INTEGER DEFAULT 0, applied INTEGER DEFAULT 0, state TEXT DEFAULT 'pending', test INTEGER DEFAULT 0, created INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS gemails (email TEXT, gid TEXT, pos INTEGER, PRIMARY KEY (email, gid))`);
+    fantasyInit(this);
   }
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r.length ? r[0] : null; }
   all(q, ...a) { return this.sql.exec(q, ...a).toArray(); }
@@ -279,6 +281,7 @@ export class Play {
     if (req.method === "POST") { try { const tx = await req.text(); if (tx.length > 20000) return E(413, "too_large", "Too much.", origin); b = tx ? JSON.parse(tx) : {}; } catch (e) { return E(400, "bad_json", "Bad request.", origin); } }
     if (!b || typeof b !== "object") b = {};
     try {
+      if (p === "/fantasy" || p.startsWith("/fantasy/")) return await fantasyRoute(this, req, p, b, url, origin, ip);
       // ---------- public ----------
       if (req.method === "GET") {
         if (this.hit("ipRead", ip)) return E(429, "slow_down", "Too many requests. Try again in a few minutes.", origin);
