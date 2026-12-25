@@ -1850,3 +1850,48 @@ html:not(.cx-flatvid):not(.tm-fx-light) #screen.tm-wob>#hls,html:not(.cx-flatvid
 html[data-theme="timemachine"] #guide .g-row.chsel .g-ch{background:#fff35a!important;border-color:#fff!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #e8312a!important}
 html[data-theme="timemachine"] #guide .g-row.chsel .g-ch *,html[data-theme="timemachine"] #guide .g-row.chsel .g-ch .num{color:#0a1240!important}
 html[data-theme="timemachine"] #guide .g-row.cur .g-ch{border-color:#7dff6a;border-left-color:#7dff6a}
+
+/* redesign Search (beta/search.js) styles only the default look (html.cbeta:not([data-theme])), so under any era theme its
+   results fall back to bare buttons. Time Machine gets the same layout (copied from beta.css) in Cable Guide '95 colours. */
+html.cbeta[data-theme="timemachine"]{--pf:#ffc21a;--pf2:#e8312a;--porc:#fff35a;--porc-sh:0 0 0 3px #fff,0 0 0 6px #e8312a,0 .5rem 1.2rem rgba(0,0,0,.55);--ink:#0a1240;--ink2:#1c2e86;--ring:0 0 0 3px #fff,0 0 0 6px #e8312a}
+html.cbeta[data-theme="timemachine"] .bxs-sec{margin-top:1.3rem}
+html.cbeta[data-theme="timemachine"] .bxs-sec h3{font:600 1.12rem var(--disp);letter-spacing:-.01em;margin:0 0 .7rem;color:#fff}
+html.cbeta[data-theme="timemachine"] .bxs-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+html.cbeta[data-theme="timemachine"] .bxs-hint{color:var(--tx3);margin-top:1.4rem}
+html.cbeta[data-theme="timemachine"] .bxs-top{display:flex;align-items:center;gap:1.4rem;width:100%;max-width:56rem;padding:1rem;border:0;border-radius:1.2rem;cursor:pointer;text-align:left;color:var(--tx);background:linear-gradient(150deg,rgba(80,110,230,.28),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(186,206,255,.1),0 1rem 2.4rem rgba(0,4,24,.45);transition:transform .2s var(--fx)}
+html.cbeta[data-theme="timemachine"] .bxs-ta{flex:none;width:7.5rem;aspect-ratio:2/3;border-radius:.8rem;overflow:hidden;background:#101b45;box-shadow:0 .6rem 1.4rem rgba(0,4,24,.5)}
+html.cbeta[data-theme="timemachine"] .bxs-ta.lg{aspect-ratio:16/9;width:10rem;display:flex;align-items:center;justify-content:center;padding:.8rem;background:rgba(255,255,255,.06)}
+html.cbeta[data-theme="timemachine"] .bxs-ta img{width:100%;height:100%;object-fit:cover;display:block}
+html.cbeta[data-theme="timemachine"] .bxs-ta.lg img{object-fit:contain}
+html.cbeta[data-theme="timemachine"] .bxs-tt{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+html.cbeta[data-theme="timemachine"] .bxs-tt small{font:700 .74rem var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--pf)}
+html.cbeta[data-theme="timemachine"] .bxs-tt b{font:700 1.7rem/1.1 var(--disp);letter-spacing:-.02em}
+html.cbeta[data-theme="timemachine"] .bxs-tt em{font-style:normal;color:var(--tx2)}
+html.cbeta[data-theme="timemachine"] .bxs-tt .btn{align-self:flex-start;margin-top:.5rem;pointer-events:none}
+html.cbeta[data-theme="timemachine"] .bxs-top.focus,html.cbeta[data-theme="timemachine"] .bxs-top:hover{transform:translateY(-.15rem);box-shadow:0 0 0 .19rem #fff,0 0 0 .45rem rgba(110,168,255,.42),0 1.2rem 2.6rem rgba(0,4,24,.55)!important}
+html.cbeta[data-theme="timemachine"] .bxs-ch{flex:none;display:flex;align-items:center;gap:.8rem;width:15rem;padding:.7rem .9rem;border:0;border-radius:1rem;cursor:pointer;text-align:left;color:var(--tx);background:var(--glass);box-shadow:var(--glass-sh)}
+html.cbeta[data-theme="timemachine"] .bxs-lg{flex:none;width:4.4rem;height:2.6rem;display:flex;align-items:center;justify-content:center}
+html.cbeta[data-theme="timemachine"] .bxs-lg img{max-width:100%;max-height:100%;object-fit:contain}
+html.cbeta[data-theme="timemachine"] .bxs-cht{display:flex;flex-direction:column;min-width:0}
+html.cbeta[data-theme="timemachine"] .bxs-cht b{font:600 .95rem var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.cbeta[data-theme="timemachine"] .bxs-cht small,html.cbeta[data-theme="timemachine"] .bxs-pp small{color:var(--tx3);font-size:.8rem}
+html.cbeta[data-theme="timemachine"] .bxs-pp{flex:none;display:flex;flex-direction:column;align-items:center;gap:.35rem;width:8.6rem;padding:.6rem .3rem;border:0;border-radius:1rem;cursor:pointer;color:var(--tx);background:none;text-align:center}
+html.cbeta[data-theme="timemachine"] .bxs-ini{width:5.4rem;height:5.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 1.6rem var(--disp);color:#fff;background:linear-gradient(150deg,#4a62d8,#22307a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 .6rem 1.4rem rgba(0,4,24,.45)}
+html.cbeta[data-theme="timemachine"] .bxs-pp b{font:600 .9rem/1.2 var(--ui);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.cbeta[data-theme="timemachine"] .bxs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:.55rem}
+html.cbeta[data-theme="timemachine"] .bxs-ep{display:flex;flex-direction:column;gap:.15rem;padding:.75rem 1rem;border:0;border-radius:.9rem;cursor:pointer;text-align:left;color:var(--tx);background:var(--glass);box-shadow:var(--glass-sh)}
+html.cbeta[data-theme="timemachine"] .bxs-ep b{font:600 .92rem var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.cbeta[data-theme="timemachine"] .bxs-ep small{color:var(--tx3);font-size:.78rem}
+html.cbeta[data-theme="timemachine"] .bxs-ch.focus,html.cbeta[data-theme="timemachine"] .bxs-ch:hover,html.cbeta[data-theme="timemachine"] .bxs-ep.focus,html.cbeta[data-theme="timemachine"] .bxs-ep:hover{background:var(--porc);color:var(--ink);box-shadow:var(--porc-sh)!important}
+html.cbeta[data-theme="timemachine"] .bxs-ch.focus small,html.cbeta[data-theme="timemachine"] .bxs-ep.focus small,html.cbeta[data-theme="timemachine"] .bxs-ep:hover small{color:var(--ink2)}
+html.cbeta[data-theme="timemachine"] .bxs-pp.focus,html.cbeta[data-theme="timemachine"] .bxs-pp:hover{box-shadow:none!important;transform:translateY(-.2rem)}
+html.cbeta[data-theme="timemachine"] .bxs-pp.focus .bxs-ini,html.cbeta[data-theme="timemachine"] .bxs-pp:hover .bxs-ini{box-shadow:0 0 0 .19rem #fff,0 0 0 .45rem rgba(110,168,255,.42)}
+@media (max-width:760px){html.cbeta[data-theme="timemachine"]:not(.tv) .bxs-top{gap:.9rem}html.cbeta[data-theme="timemachine"]:not(.tv) .bxs-ta{width:5.4rem}html.cbeta[data-theme="timemachine"]:not(.tv) .bxs-tt b{font-size:1.25rem}html.cbeta[data-theme="timemachine"]:not(.tv) .bxs-list{grid-template-columns:1fr}}
+html.cbeta[data-theme="timemachine"] .bxs-top,html.cbeta[data-theme="timemachine"] .bxs-ch,html.cbeta[data-theme="timemachine"] .bxs-ep{background:var(--tmbev)!important;border:1px solid #6f8cff!important;border-radius:3px!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #050a26!important}
+html.cbeta[data-theme="timemachine"] .bxs-top.focus,html.cbeta[data-theme="timemachine"] .bxs-top:hover,html.cbeta[data-theme="timemachine"] .bxs-ch.focus,html.cbeta[data-theme="timemachine"] .bxs-ch:hover,html.cbeta[data-theme="timemachine"] .bxs-ep.focus,html.cbeta[data-theme="timemachine"] .bxs-ep:hover{background:#fff35a!important;color:#0a1240!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #e8312a!important;transform:none}
+html.cbeta[data-theme="timemachine"] .bxs-top.focus *,html.cbeta[data-theme="timemachine"] .bxs-top:hover *,html.cbeta[data-theme="timemachine"] .bxs-ch.focus *,html.cbeta[data-theme="timemachine"] .bxs-ep.focus *{color:#0a1240!important}
+html.cbeta[data-theme="timemachine"] .bxs-tt b,html.cbeta[data-theme="timemachine"] .bxs-sec h3{font-family:var(--disp);text-transform:uppercase;letter-spacing:.03em;color:#ffe27a}
+html.cbeta[data-theme="timemachine"] .bxs-top.focus .bxs-tt b{color:#0a1240}
+html.cbeta[data-theme="timemachine"] .bxs-pp{background:none!important;border:0!important;color:#fff}
+html.cbeta[data-theme="timemachine"] .bxs-ini{background:var(--tmbev);color:#ffe27a;border:2px solid #6f8cff;font-family:CableVT,monospace;font-size:2rem}
+html.cbeta[data-theme="timemachine"] .bxs-pp.focus .bxs-ini,html.cbeta[data-theme="timemachine"] .bxs-pp:hover .bxs-ini{box-shadow:0 0 0 3px #fff35a,0 0 0 6px #e8312a!important}
