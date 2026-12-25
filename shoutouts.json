@@ -1,0 +1,17 @@
+{
+  "_about": "On-Air Shoutouts (Cable+, 2026-12-25). Read by the cable-play worker every 5 min (workers/cable-play/shoutouts.js). Owner-tunable: change and push. per_month = shoutouts per member per rolling 30 days (pending + approved count; rejected/cancelled don't); max_pending = waiting for approval at once; max_to/max_msg/max_sign = character limits; min_lead_min = earliest start from now (time to approve); max_ahead_days = latest start; durations = window lengths offered (minutes); max_per_slot = shoutouts that may overlap on one channel; show_sec = seconds on screen each time; repeat_min = minutes between showings on one screen; max_shows = showings per screen per shoutout; extra_words = more blocked words; enabled = false pauses new shoutouts and hides them on air.",
+  "enabled": true,
+  "per_month": 3,
+  "max_pending": 2,
+  "max_to": 30,
+  "max_msg": 120,
+  "max_sign": 40,
+  "min_lead_min": 20,
+  "max_ahead_days": 60,
+  "durations": [30, 60, 120, 180],
+  "max_per_slot": 4,
+  "show_sec": 14,
+  "repeat_min": 20,
+  "max_shows": 3,
+  "extra_words": []
+}

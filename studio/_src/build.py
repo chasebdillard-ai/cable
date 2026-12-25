@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds Cable's private Studio apps (owner only) from these sources:
-   studio/live/  Cable Live Ratings   (core + live)   studio/od/  Cable On Demand Ratings (core + od)   studio/play/  Cable Play Admin (core + play, 2026-12-24)
+   studio/live/  Cable Live Ratings   (core + live)   studio/od/  Cable On Demand Ratings (core + od)   studio/play/  Cable Play Admin (core + play + play_*.js add-on tabs, 2026-12-24)
 Each app: index.html (CSS/JS inlined), manifest.webmanifest, sw.js (network only), icons. Run: python3 studio/_src/build.py
 Icons come from studio/_src/icons/{live,od}_1024.png."""
 import json, os
@@ -49,7 +49,7 @@ for k, a in APPS.items():
 </head><body><noscript>This app needs JavaScript.</noscript>
 <script>{rd('core.js')}
 {rd(k + '.js')}
-{rd('boot.js')}</script>
+{''.join(rd(x) + chr(10) for x in sorted(os.listdir(H)) if x.startswith(k + '_') and x.endswith('.js'))}{rd('boot.js')}</script>
 </body></html>
 """
   open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(html)
