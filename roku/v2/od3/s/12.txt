@@ -543,3 +543,10 @@ one world s3 e10 marcis in hot salsa one world	98260
 one world s3 e11 roots one world	98261
 one world s3 e12 say cheese one world	98262
 one world s3 e13 hitting on a guy one world	98263
+baby reindeer s1 e1 episode 1 baby reindeer	98264
+baby reindeer s1 e2 episode 2 baby reindeer	98265
+baby reindeer s1 e3 episode 3 baby reindeer	98266
+baby reindeer s1 e4 episode 4 baby reindeer	98267
+baby reindeer s1 e5 episode 5 baby reindeer	98268
+baby reindeer s1 e6 episode 6 baby reindeer	98269
+baby reindeer s1 e7 episode 7 baby reindeer	98270
