@@ -12,6 +12,7 @@
   var SHORT = "watch.cable-tv.workers.dev/join";
   var CHS = { nbc: 1, fox: 1, cbs: 1, bet: 1, wgnamerica: 1 };
   var LS_BKT = "cable_cp_ad_bkt";
+  var SALE_END = 1798261200; // 2026-12-26T05:00:00Z = midnight ET: Christmas sale ($5.50 first month, perks.json card.promo)
 
   var css = "@font-face{font-family:CPX;src:url(fonts/archivo-xc900.ttf) format('truetype');font-weight:900}"
     + "@font-face{font-family:CPT;src:url(fonts/archivo-700.ttf) format('truetype');font-weight:700}"
@@ -92,6 +93,7 @@
   function build() {
     var sc = D.getElementById("screen");
     if (!sc) return null;
+    var sale = nowSec() < SALE_END;
     el = D.createElement("div");
     el.id = "cpad";
     el.setAttribute("aria-hidden", "true");
@@ -99,11 +101,11 @@
       + '<div class="cp-qr"><canvas aria-label="Cable+ QR code"></canvas></div>'
       + '<div class="cp-tx">'
       + '<div class="cp-top"><img class="cp-lg" src="cableplus-logo.png" alt="Cable+"><span class="cp-pill">Scan to Join</span></div>'
-      + '<div class="cp-sub">Lounge &middot; 6-View &middot; Rewind &amp; More</div>'
+      + (sale ? '<div class="cp-sub">Christmas sale &middot; today only</div>' : '<div class="cp-sub">Lounge &middot; 6-View &middot; Rewind &amp; More</div>')
       + '<div class="cp-tiers">'
-      + '<span class="cp-t">$10<small>/mo</small></span>'
+      + (sale ? '<span class="cp-t best">$5.50<small> 1st mo</small></span>' : '<span class="cp-t">$10<small>/mo</small></span>')
       + '<span class="cp-t">$25<small>/3mo</small></span>'
-      + '<span class="cp-t best">$65<small>/yr</small></span>'
+      + '<span class="cp-t' + (sale ? '' : ' best') + '">$65<small>/yr</small></span>'
       + '</div>'
       + '<div class="cp-url">' + SHORT + '</div>'
       + '</div></a>';

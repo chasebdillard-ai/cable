@@ -25,7 +25,10 @@ p{margin:0 0 12px;color:#3c3f45}
 .plans{display:grid;gap:10px;margin:14px 0}
 .plan{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 18px;border-radius:14px;border:2px solid #d9d9d4;background:#fff;color:#1b1d21;font:700 1.1rem/1.1 inherit;cursor:pointer;text-align:left}
 .plan small{display:block;font-weight:400;font-size:.85rem;color:#666;margin-top:3px}
-.plan b{font-size:1.25rem}
+.plan b{font-size:1.25rem;text-align:right}
+.plan b s{display:block;font-size:.8rem;font-weight:400;color:#888}
+.plan.on-sale{border-color:#c8102e}
+.sale{background:#c8102e;color:#fff;border-radius:12px;padding:10px 14px;font-weight:600;margin:4px 0 6px;line-height:1.35}
 .plan:hover,.plan:focus-visible{border-color:#2557d6;outline:none;box-shadow:0 0 0 3px rgba(37,87,214,.25)}
 .btn{display:inline-block;padding:13px 20px;border-radius:999px;border:0;background:#2557d6;color:#fff;font:700 1rem/1 inherit;text-decoration:none;cursor:pointer}
 .btn.alt{background:#ecece8;color:#1b1d21}
@@ -95,7 +98,14 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     var p = normPhone(v); return p ? codeFrom("cable-perks-phone:" + p) : Promise.resolve("");
   }
   function cardOn() { var c = cfg && cfg.card, t = c && c.ok ? Date.parse(c.ok) : 0; return !!(c && c.plans && c.plans.length && t > 0 && Date.now() - t < 48 * 36e5); }
-  function plans() { return (cfg && cfg.card && cfg.card.plans) || []; }
+  // 2026-12-25 card sale (Chase): perks.json card.promo swaps its plan's price, wording and Square link until card.promo.ends
+  // (checked at every render, so the regular plan is back by itself at the cutoff). Same as perks.js cardPlans().
+  function promo() { var p = cfg && cfg.card && cfg.card.promo, e = p && Date.parse(p.ends || ""); return p && p.url && p.price && e > Date.now() ? p : null; }
+  function plans() {
+    var pr = promo();
+    return ((cfg && cfg.card && cfg.card.plans) || []).map(function (x) { return pr && x.id === pr.plan ? { id: x.id, label: x.label, list: x.list, price: pr.price, per: pr.per, url: pr.url, was: x.price, sale: 1 } : x; });
+  }
+  function saleHTML() { var pr = promo(); return pr ? '<div class="sale">🎄 <b>' + esc(pr.label || "Sale") + ':</b> ' + esc(pr.tag || (pr.price + " / " + pr.per)) + (pr.ends_txt ? ' (' + esc(pr.ends_txt) + ')' : '') + '</div>' : ''; }
   function planOf(id) { var r = null; plans().forEach(function (p) { if (p.id === id) r = p; }); return r; }
   function retryHref() { var sq = q.get("sq"); return sq && planOf(sq) ? "?plan=" + encodeURIComponent(sq) : "./join"; }
   function email() { return (cfg && cfg.card && cfg.card.email) || EMAIL; }
@@ -108,7 +118,7 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
   function checkout(plan) {
     var p = planOf(plan); if (!p) return pick("That plan wasn't found. Pick one below.");
     var me = acct();
-    app.innerHTML = '<h1>Opening secure checkout…</h1><p>' + esc(p.price) + ' / ' + esc(p.per) + ' · secure card checkout by Square</p>' +
+    app.innerHTML = '<h1>Opening secure checkout…</h1><p>' + esc(p.price) + (p.sale ? ' ' : ' / ') + esc(p.per) + ' · secure card checkout by Square</p>' +
       (me && me.email ? '<p class="note">Use <b>' + esc(me.email) + '</b> at checkout so your Cable account unlocks by itself.</p>' : '') + renew() +
       '<div class="row"><a class="btn" id="go" href="' + esc(p.url) + '">Continue to checkout</a></div>';
     var go = function () { location.href = p.url; };
@@ -124,9 +134,9 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
   function pick(err) {
     if (!cardOn()) return off();
     var me = acct();
-    app.innerHTML = '<h1>Subscribe to Cable+</h1><p>Unlock every member perk on Cable. Your card is charged now and again each period, so it renews by itself. Secure card checkout by Square.</p>' +
+    app.innerHTML = '<h1>Subscribe to Cable+</h1><p>Unlock every member perk on Cable. Your card is charged now and again each period, so it renews by itself. Secure card checkout by Square.</p>' + saleHTML() +
       '<div class="plans">' + plans().map(function (p) {
-        return '<button class="plan" data-plan="' + esc(p.id) + '"><span>' + esc(p.label) + '<small>Renews every ' + esc(p.per) + '</small></span><b>' + esc(p.price) + '</b></button>';
+        return '<button class="plan' + (p.sale ? ' on-sale' : '') + '" data-plan="' + esc(p.id) + '"><span>' + esc(p.label) + (p.sale ? '<small>' + esc(p.price) + ' ' + esc(p.per) + ' · renews monthly</small>' : '<small>Renews every ' + esc(p.per) + '</small>') + '</span><b>' + esc(p.price) + (p.sale ? '<s>' + esc(p.was) + '</s>' : '') + '</b></button>';
       }).join("") + '</div>' + renew() + (me ? '<p class="note">✔ Signed in to Cable' + (me.email ? ' as <b>' + esc(me.email) + '</b>. Use that same email at checkout and your membership unlocks on every device you sign in to, TV included.' : '.') + '</p>' : '<p class="note">Signed in to Cable? Use the same email at checkout and every device you sign in to unlocks by itself. Not signed in: after you pay, enter the email or phone you used at checkout to unlock and get a member code for other devices (Roku, TV).</p>') +
       '<hr>' + FIND + (err ? '<div class="err">' + esc(err) + '</div>' : '') +
       '<p class="note">' + esc(CARDONLY) + '</p>';

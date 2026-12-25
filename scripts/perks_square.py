@@ -26,6 +26,18 @@ Access window per Square subscription status:
 Env: SQUARE_ACCESS_TOKEN (production access token with SUBSCRIPTIONS_READ + CUSTOMERS_READ), SQUARE_LOCATION_ID
 (defaults to perks.json card.location). SQUARE_VIA_PROXY=1 sends no auth header (Hark sandbox proxy adds it).
 Usage: python3 scripts/perks_square.py [--dry-run] [--force]
+
+2026-12-25 Christmas sale (Chase): perks.json card.promo {plan, price, per, tag, ends (ISO), url, link, variation} swaps
+the Monthly plan's price/wording/Square link on the web (perks.js, join.html) until "ends" (2026-12-26T05:00:00Z), then
+the regular plan comes back by itself in the browser. Once "ends" has passed, this script deletes the promo's Square
+payment link (so it can't be used any more) and removes card.promo from perks.json (cleanup_promo).
+card.extra lists plan variations that are not on the plan picker but still unlock Cable+ (kept for good, so sale
+buyers keep their access): the sale variation is ONE paid $5.50 MONTHLY phase that ends after 1 month (Square's checkout
+only supports one paid phase; a $5.50 -> $10 two-phase plan bought by checkout keeps billing $5.50). Its "then"
+variation (the regular $10 Monthly) is where the member continues: continue_sales() creates that $10 subscription on
+the buyer's card on file, starting the day the sale month ends, during the sale month's last 7 days, unless the sale
+subscription has a pending CANCEL action (cancelled in the Square dashboard) or the customer already has a pending or
+active $10 Monthly subscription. Needs SUBSCRIPTIONS_WRITE on the token for that step (it only warns without it).
 """
 import datetime, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
@@ -289,6 +301,95 @@ def send_welcome_emails(cfg, subs, customers, plans, now, api_key, mail_from, re
     return sent, failed
 
 
+def sq_soft(method, path, body=None):
+    """Like sq() but never exits: -> (http status, json or {})."""
+    req = urllib.request.Request(API + path, data=json.dumps(body).encode() if body is not None else None, method=method,
+                                 headers={"Square-Version": SQUARE_VERSION, "Content-Type": "application/json", "Accept": "application/json"})
+    key = os.environ.get("SQUARE_ACCESS_TOKEN", "").strip()
+    if key: req.add_header("Authorization", "Bearer " + key)
+    try:
+        with urllib.request.urlopen(req, timeout=40) as r: return r.status, json.load(r)
+    except urllib.error.HTTPError as e:
+        try: return e.code, json.loads(e.read().decode("utf-8", "replace") or "{}")
+        except Exception: return e.code, {}
+    except Exception as e:
+        return 0, {"error": str(e)[:200]}
+
+
+def iso_ms(s):
+    try: return int(datetime.datetime.fromisoformat(str(s).replace("Z", "+00:00")).timestamp() * 1000)
+    except Exception: return 0
+
+
+def cleanup_promo(cfg, now, dry=False, call=None):
+    """After card.promo "ends": delete its Square payment link, then drop card.promo. Returns True if removed."""
+    card = cfg.get("card") or {}
+    pr = card.get("promo")
+    if not isinstance(pr, dict): return False
+    end = iso_ms(pr.get("ends"))
+    if end and now * 1000 < end: return False
+    if dry: print("promo ended: would delete link %s and card.promo" % pr.get("link")); return False
+    call = call or sq_soft
+    if pr.get("link"):
+        st, j = call("DELETE", "online-checkout/payment-links/" + pr["link"])
+        if st not in (200, 404):
+            print("::warning::could not delete promo payment link %s (HTTP %s); will retry next run" % (pr["link"], st))
+            return False
+        print("promo payment link %s deleted (HTTP %s)" % (pr["link"], st))
+    card.pop("promo", None)
+    print("card.promo removed (ended %s)" % pr.get("ends"))
+    return True
+
+
+def _ymd(ts): return datetime.datetime.fromtimestamp(ts, datetime.timezone(datetime.timedelta(hours=-5))).strftime("%Y-%m-%d")
+
+
+def continue_sales(all_subs, extra, location, now, call=None, window_days=7):
+    """Sale variation subscriptions (one paid month) -> create the regular subscription ("then" variation) on the same
+    card, starting the day the sale month ends. Idempotent: skipped when the customer already has a PENDING/ACTIVE
+    subscription on the "then" variation; Square idempotency key = sale subscription id. Returns how many it made."""
+    call = call or sq_soft
+    made = 0
+    thens = {x["variation"]: x.get("then") for x in extra if x.get("then")}
+    if not thens: return 0
+    for s in all_subs:
+        then = thens.get(s.get("plan_variation_id"))
+        if not then or s.get("status") != "ACTIVE": continue
+        ct = s.get("charged_through_date")
+        cust = s.get("customer_id")
+        if not ct or not cust: continue  # first month not paid yet
+        end = _day(ct) - DAY  # start of the charged-through day (UTC-12)
+        if now < end - window_days * DAY: continue
+        if any(o.get("customer_id") == cust and o.get("plan_variation_id") == then and o.get("status") in ("PENDING", "ACTIVE")
+               and o.get("id") != s.get("id") for o in all_subs):
+            continue
+        st, j = call("GET", "subscriptions/%s?include=actions" % s["id"])
+        if st != 200:
+            print("::warning::sale continuation: could not read subscription actions (HTTP %s)" % st); continue
+        acts = (j.get("subscription") or {}).get("actions") or j.get("actions") or []
+        if any(a.get("type") == "CANCEL" for a in acts):
+            continue  # cancelled by the merchant/customer: don't continue it
+        card_id = s.get("card_id") or (j.get("subscription") or {}).get("card_id")
+        if not card_id:
+            cst, cj = call("GET", "cards?customer_id=%s" % cust)
+            cards = [c for c in (cj.get("cards") or []) if c.get("enabled", True)] if cst == 200 else []
+            card_id = cards[0]["id"] if cards else ""
+        if not card_id:
+            print("::warning::sale continuation: no card on file for a sale subscriber; not continued"); continue
+        start = max(ct, _ymd(now))
+        body = {"idempotency_key": "cpc-" + hashlib.sha1(s["id"].encode()).hexdigest()[:32], "location_id": location, "plan_variation_id": then,
+                "customer_id": cust, "card_id": card_id, "start_date": start, "timezone": s.get("timezone") or "America/New_York",
+                "source": {"name": "Cable+ (continues after Christmas sale month)"}}
+        st, j = call("POST", "subscriptions", body)
+        if st == 200 and j.get("subscription"):
+            made += 1
+            all_subs.append(j["subscription"])
+            print("sale continuation created: starts %s on the regular plan" % start)
+        else:
+            print("::warning::sale continuation failed (HTTP %s): %s" % (st, json.dumps(j.get("errors") or j)[:300]))
+    return made
+
+
 def main():
     dry = "--dry-run" in sys.argv
     mark_only = "--mark-welcomed" in sys.argv
@@ -302,10 +403,13 @@ def main():
     plans = card.get("plans") or []
     list_of_var = {p["variation"]: p["list"] for p in plans if p.get("variation") and p.get("list") in LISTS}
     if len(list_of_var) != len(plans) or not plans: raise SystemExit("perks.json card.plans is missing variation/list fields")
+    extra = [x for x in (card.get("extra") or []) if x.get("variation") and x.get("list") in LISTS]
+    for x in extra: list_of_var[x["variation"]] = x["list"]
     location = os.environ.get("SQUARE_LOCATION_ID", "").strip() or card.get("location") or ""
     if not location: raise SystemExit("No Square location (SQUARE_LOCATION_ID or perks.json card.location)")
     now = int(time.time())
-    subs = [s for s in fetch_subs(location) if s.get("plan_variation_id") in list_of_var]
+    all_subs = fetch_subs(location)
+    subs = [s for s in all_subs if s.get("plan_variation_id") in list_of_var]
     customers = fetch_customers(s.get("customer_id") for s in subs)
     active = compute(subs, customers, list_of_var, now)
     old_n = len(cfg.get("subs") or {})
@@ -315,7 +419,11 @@ def main():
     resend_key = os.environ.get("RESEND_API_KEY", "").strip()
     mail_from = os.environ.get("MAIL_FROM", "").strip()
     reply_to = os.environ.get("MAIL_REPLY_TO", "").strip() or card.get("email") or "OfficialCable@protonmail.com"
-    em_sent, em_fail = send_welcome_emails(cfg, subs, customers, plans, now, resend_key, mail_from, reply_to=reply_to, dry=dry, mark_only=mark_only)
+    em_sent, em_fail = send_welcome_emails(cfg, subs, customers, plans + extra, now, resend_key, mail_from, reply_to=reply_to, dry=dry, mark_only=mark_only)
+    if not dry:
+        made = continue_sales(all_subs, extra, location, now)
+        if made: print("sale continuations created: %d" % made)
+    cleanup_promo(cfg, now, dry=dry)
     out = json.dumps(cfg, indent=2, ensure_ascii=False) + ("\n" if raw.endswith("\n") else "")
     n_act = sum(1 for s in subs if access_until(s, now))
     print("subscriptions=%d paid_up=%d active_codes=%d previously=%d members_changed=%s emails_sent=%d emails_failed=%d" % (len(subs), n_act, len(active), old_n, changed, em_sent, em_fail))

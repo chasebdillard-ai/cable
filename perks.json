@@ -385,7 +385,31 @@
     "ok": "2026-12-25T02:21:11Z",
     "by": "Square",
     "location": "LS259Q4EWA3ER",
-    "plan": "AHMA5H45MNRSLRCAOHVMCDFP"
+    "plan": "AHMA5H45MNRSLRCAOHVMCDFP",
+    "promo": {
+      "id": "xmas2026",
+      "plan": "m",
+      "label": "Christmas sale",
+      "price": "$5.50",
+      "per": "first month, then $10/mo",
+      "tag": "$5.50 first month, today only, then $10/mo",
+      "ends": "2026-12-26T05:00:00Z",
+      "ends_txt": "ends 11:59 PM ET",
+      "url": "https://square.link/u/qbActT5b",
+      "link": "XRMZFNGN7GZWLLKA",
+      "variation": "CWXH3SO2X7OUSL3N2DRJNUT2"
+    },
+    "extra": [
+      {
+        "variation": "CWXH3SO2X7OUSL3N2DRJNUT2",
+        "list": "codes",
+        "label": "Monthly (Christmas sale)",
+        "price": "$5.50",
+        "per": "first month, then $10/month",
+        "then": "6S2QSSUUTC75SNYJFYSVGAJM",
+        "note": "2026-12-25 Christmas sale: one paid $5.50 month; scripts/perks_square.py continue_sales() moves the buyer onto the $10 Monthly when it ends. Keep this entry so sale buyers stay unlocked."
+      }
+    ]
   },
   "subs": {
     "109ffe0b1d0947": 1806148800000,

@@ -135,6 +135,60 @@ class T(unittest.TestCase):
             self.assertEqual(ps.send_welcome_emails(cfg, subs, cust, plans, NOW + 300, "re_test", "Cable <hi@example.com>"), (0, 0))
             self.assertEqual(len(sent_calls), 1)
 
+    # ---- 2026-12-25 Christmas sale: card.promo cleanup + card.extra continuation
+    def test_cleanup_promo_waits_then_deletes(self):
+        calls = []
+        fake = lambda m, path, body=None: (calls.append((m, path)) or (200, {}))
+        end = int(datetime.datetime(2026, 12, 26, 5, tzinfo=datetime.timezone.utc).timestamp())
+        cfg = {"card": {"promo": {"ends": "2026-12-26T05:00:00Z", "link": "L1"}, "plans": []}}
+        self.assertFalse(ps.cleanup_promo(cfg, end - 60, call=fake)); self.assertIn("promo", cfg["card"]); self.assertEqual(calls, [])
+        self.assertTrue(ps.cleanup_promo(cfg, end + 1, call=fake)); self.assertNotIn("promo", cfg["card"])
+        self.assertEqual(calls, [("DELETE", "online-checkout/payment-links/L1")])
+        cfg = {"card": {"promo": {"ends": "2026-12-26T05:00:00Z", "link": "L1"}}}
+        self.assertFalse(ps.cleanup_promo(cfg, end + 1, call=lambda m, p, b=None: (500, {}))); self.assertIn("promo", cfg["card"])  # retried next run
+        self.assertTrue(ps.cleanup_promo(cfg, end + 1, call=lambda m, p, b=None: (404, {})))  # already gone
+
+    def test_extra_variation_unlocks_31_days(self):
+        lv = dict(VARS); lv["V_SALE"] = "codes"
+        out = ps.compute([sub(var="V_SALE", ct=25)], {"C1": {"email_address": "a@b.co"}}, lv, NOW)
+        self.assertEqual([v[1] for v in out.values()], ["codes"])
+
+    def _cont(self, subs, actions=(), now=None):
+        calls = []
+        def fake(m, path, body=None):
+            calls.append((m, path, body))
+            if path.startswith("subscriptions/") and m == "GET": return 200, {"subscription": {"actions": list(actions)}}
+            if path == "subscriptions": return 200, {"subscription": {"id": "NEW", "customer_id": body["customer_id"], "plan_variation_id": body["plan_variation_id"], "status": "PENDING"}}
+            return 404, {}
+        extra = [{"variation": "V_SALE", "list": "codes", "then": "V_M"}]
+        n = ps.continue_sales(subs, extra, "LOC", now or NOW, call=fake)
+        return n, [c for c in calls if c[1] == "subscriptions"]
+
+    def test_continuation_only_in_last_week_of_sale_month(self):
+        n, made = self._cont([sub(var="V_SALE", ct=20, card_id="CARD")]); self.assertEqual(n, 0)
+        n, made = self._cont([sub(var="V_SALE", ct=5, card_id="CARD")]); self.assertEqual(n, 1)
+        b = made[0][2]
+        self.assertEqual((b["plan_variation_id"], b["card_id"], b["start_date"], b["customer_id"]), ("V_M", "CARD", d(5), "C1"))
+
+    def test_continuation_idempotent_and_respects_cancel(self):
+        subs = [sub(var="V_SALE", ct=5, card_id="CARD")]
+        n, _ = self._cont(subs); self.assertEqual(n, 1)
+        n, _ = self._cont(subs); self.assertEqual(n, 0)  # the new PENDING $10 sub is now in the list
+        n, _ = self._cont([sub(var="V_SALE", ct=5, card_id="CARD")], actions=[{"type": "CANCEL"}]); self.assertEqual(n, 0)
+        n, _ = self._cont([sub(var="V_SALE", ct=5, card_id="CARD"), dict(sub(var="V_M", ct=5), id="S2")]); self.assertEqual(n, 0)
+        n, _ = self._cont([sub(var="V_SALE", ct=None, card_id="CARD")]); self.assertEqual(n, 0)  # not paid yet
+        n, _ = self._cont([sub(status="CANCELED", var="V_SALE", ct=5, card_id="CARD")]); self.assertEqual(n, 0)
+
+    def test_perks_json_extra_and_promo(self):
+        cfg = json.load(open(ps.PERKS, encoding="utf-8"))
+        c = cfg["card"]; m = [p for p in c["plans"] if p["id"] == "m"][0]
+        for x in c.get("extra") or []:
+            self.assertEqual(x["list"], "codes"); self.assertEqual(x["then"], m["variation"]); self.assertNotEqual(x["variation"], m["variation"])
+        pr = c.get("promo")
+        if pr:
+            self.assertEqual(pr["plan"], "m"); self.assertTrue(pr["url"].startswith("https://square.link/")); self.assertTrue(ps.iso_ms(pr["ends"]))
+            self.assertIn(pr["variation"], [x["variation"] for x in c["extra"]])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

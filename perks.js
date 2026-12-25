@@ -56,7 +56,16 @@
   var CARDONLY = "Card only. Cable+ unlocks automatically by matching your card payment at Square checkout, so we can't accept Cash App, Venmo or PayPal for Cable+.";
   var LATER = '<p>Card checkout isn\u2019t available right now. Please try again later.</p><p class="pk-note">' + CARDONLY.replace("'", "&#39;") + '</p>';
   function renewTxt() { return "Renews automatically. To cancel, email " + cardEmail() + "."; }
-  function planOf(id) { var r = null; ((cfg.card && cfg.card.plans) || []).forEach(function (p) { if (p.id === id) r = p; }); return r; }
+  // 2026-12-25 card sale (Chase): perks.json card.promo {plan, price, per, tag, ends (ISO), ends_txt, url} swaps that plan's
+  // price, wording and Square link until "ends", then the regular plan is back by itself. Checked on every render, so an
+  // app left open flips at the cutoff with no reload or push. scripts/perks_square.py deletes the link + card.promo later.
+  function promo() { var p = cfg.card && cfg.card.promo, e = p && Date.parse(p.ends || ""); return p && p.url && p.price && e > Date.now() ? p : null; }
+  function cardPlans() {
+    var pr = promo();
+    return ((cfg.card && cfg.card.plans) || []).map(function (x) { return pr && x.id === pr.plan ? { id: x.id, label: x.label, list: x.list, price: pr.price, per: pr.per, url: pr.url, was: x.price, sale: 1 } : x; });
+  }
+  function saleHTML() { var pr = promo(); return pr ? '<div class="pk-status pk-sale">\ud83c\udf84 <b>' + esc(pr.label || "Sale") + ':</b> ' + esc(pr.tag || (pr.price + " / " + pr.per)) + (pr.ends_txt ? ' (' + esc(pr.ends_txt) + ')' : '') + '</div>' : ''; }
+  function planOf(id) { var r = null; cardPlans().forEach(function (p) { if (p.id === id) r = p; }); return r; }
   function newCode() {
     var b = new Uint8Array(12), s = "";
     try { (W.crypto || W.msCrypto).getRandomValues(b); } catch (e) { for (var j = 0; j < 12; j++) b[j] = Math.floor(Math.random() * 256); }
@@ -188,7 +197,10 @@
     if ((cfg.codes365 || []).indexOf(h) >= 0) return 365;
     return -1;
   }
-  function plansTxt() { return cfg.plans ? cfg.plans.map(function (x) { return x.price + " for " + x.label; }).join(" \u00b7 ") : cfg.price + " a month"; }
+  function plansTxt() {
+    var pr = promo();
+    return cfg.plans ? cfg.plans.map(function (x, i) { return pr && !i && cardOn() ? pr.tag || (pr.price + " " + pr.per) : x.price + " for " + x.label; }).join(" \u00b7 ") : cfg.price + " a month";
+  }
   function unlock(code) {
     var h = hashOf(code);
     if (!norm(code)) return "Type your code first.";
@@ -447,10 +459,10 @@
       acts + '</div></div>';
   }
   function cardHTML() {
-    var pl = (cfg.card && cfg.card.plans) || [], p = pend();
+    var pl = cardPlans(), p = pend();
     if (!cardOn()) return '<h2>Subscribe with card</h2>' + LATER + backBtn();
     return '<h2>Subscribe with card</h2><p>Pick a plan. Your card is charged now and again each period, so it renews by itself. ' +
-      (isTV() ? 'You pay on your phone (secure card checkout by Square).' : 'Secure card checkout by Square.') + '</p>' +
+      (isTV() ? 'You pay on your phone (secure card checkout by Square).' : 'Secure card checkout by Square.') + '</p>' + saleHTML() +
       (p ? '<div class="pk-status">\u23f3 No confirmed card payment yet. If you just paid, Cable+ turns on automatically within 15 minutes. If you didn\u2019t finish checking out, pick a plan below or clear this notice.</div>' : '') +
       (ACC ? '<p class="pk-note">\u2714 Signed in' + (ACC.email ? ' as <b>' + esc(ACC.email) + '</b>. Use that same email at checkout and your membership unlocks on every device you sign in to.' : ACC.name ? ' as <b>' + esc(ACC.name) + '</b>. After you pay, enter the email you used at checkout under \u201cAlready subscribed\u201d.' : '.') + '</p>'
         : '<p class="pk-note">Sign in to your Cable account first and use the same email at checkout: your membership then unlocks on every device you sign in to (TV: sign in with your phone). Not signed in? After you pay, enter the email or phone you used at checkout under \u201cAlready subscribed\u201d.</p>' +
@@ -486,7 +498,7 @@
   }
   function joinHTML() {
     return '<h2>Join Cable+</h2><p>' + esc(CARDONLY) + '</p>' +
-      (cardOn() ? '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card (renews automatically)</button></div><p class="pk-note">' + esc(renewTxt()) + '</p>'
+      (cardOn() ? saleHTML() + '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card (renews automatically)</button></div><p class="pk-note">' + esc(renewTxt()) + '</p>'
         : '<p>Card checkout isn\u2019t available right now. Please try again later.</p>') +
       '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="unlock">\ud83d\udd11 I have a code</button>' +
       '<button type="button" class="pk-b pk-f" data-pk="cash">\ud83d\udcb5 Tip Cable</button></div>' +
