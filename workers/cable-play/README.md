@@ -23,7 +23,14 @@ Signed in (Bearer cas_…): `GET|POST /me {ph}` · `POST /checkin` · `POST /wat
 
 Owner: `GET /owner/overview` · `POST /owner/event {id?,title,sub,starts,status,matches}` · `POST /owner/event/result {e,m,w}` ·
 `POST /owner/event/final {e}` · `POST /owner/event/delete {e,force}` · `POST /owner/req {id,status,note}` ·
-`POST /owner/firstlook {items}`
+`POST /owner/firstlook {items}` · `GET /owner/founders` · `POST /owner/founder {who,label}` · `POST /owner/founder/revoke {id}`
+
+## Founders: lifetime Cable+ (2026-12-24)
+Owner-only "forever" grants (no 120-day cap, unlike `/svc/grant`), set on the Founders tab of `/studio/play/`. `who` = the
+viewer's Cable email or account id. Table `forever`; it binds to the account at its next sign-in (`user()`), and `plus()` then
+answers `{src:"founder", life:true}`. `/me` returns `founder {since,label}`; play.js calls `CABLE_PERKS._ptsSet(2100-01-01, uid,
+"founder")`, which perks.js shows as "Cable+ Founder · Lifetime". It never changes `plus_until`, so a revoke just stops it.
+Cable+ only (After Dark stays by hand with AD- codes). Founder codes in perks.json `forever` keep working.
 
 ## Cable+ gifts (2026-12-24)
 `POST /svc/grant {grants:[{id, src, label, days, start, emails[], test}]}` and `/svc/grants`, `/svc/purge-test` — header

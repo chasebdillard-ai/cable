@@ -215,8 +215,8 @@ function toLocal(ms) { var d = new Date(ms - new Date(ms).getTimezoneOffset() * 
 function fromLocal(v) { var t = Date.parse(v); return isFinite(t) ? t : 0; }
 function flash(m, txt, bad) { var e = $("#msg", m); if (e) { e.textContent = txt; e.className = bad ? "err" : "note"; } }
 var APP = {
-  title: "Cable Play Admin", sub: "Owner only \u00b7 Pick \u2019Em, Request Line, First Look, Golden Cards", icon: "icon-192.png",
-  tabs: [["pickem", "Pick \u2019Em"], ["req", "Request Line"], ["fl", "First Look"], ["golden", "Golden Cards"], ["stats", "Stats"]],
+  title: "Cable Play Admin", sub: "Owner only \u00b7 Pick \u2019Em, Request Line, First Look, Golden Cards, Founders", icon: "icon-192.png",
+  tabs: [["pickem", "Pick \u2019Em"], ["req", "Request Line"], ["fl", "First Look"], ["golden", "Golden Cards"], ["founders", "Founders"], ["stats", "Stats"]],
   onShow: function (t) { if (t !== "pickem" || !P.edit) go(t, true); },
   views: {
     pickem: function (m, arg) {
@@ -298,6 +298,36 @@ var APP = {
                 .catch(function (e) { b.disabled = false; flash(m, String(e), 1); });
             };
           });
+        }
+        draw();
+      }).catch(function (e) { fail(m, e); });
+    },
+    founders: function (m) { // lifetime Cable+ (founder) grants on accounts, 2026-12-24. Cable+ only; After Dark stays by hand.
+      api("/owner/founders").then(function (j) {
+        if (CUR !== "founders") return;
+        var L = j.founders || [];
+        function draw(list) {
+          L = list || L;
+          var h = '<div id="msg"></div><div class="card"><h2>Founders <span class="sub">Lifetime Cable+ on a viewer\u2019s Cable account. It turns on the next time they sign in (any device running the Cable app or site), like the Roku Beta gift. Cable+ only: After Dark stays by hand.</span></h2>' +
+            '<div class="form"><label>Viewer\u2019s Cable email or account id<input id="fw" placeholder="viewer@example.com" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254"></label>' +
+            '<label>Note (only you see it)<input id="fn" placeholder="Founder" maxlength="80"></label></div>' +
+            '<div class="row"><button class="btn pri" id="fg">Grant lifetime Cable+</button></div></div>';
+          h += '<div class="card"><h2>Founder accounts <span class="sub">' + L.filter(function (f) { return !f.revoked; }).length + ' active</span></h2>' + (L.length ? '<div class="scroll"><table><thead><tr><th class="l">Viewer</th><th class="l">Note</th><th class="l">Status</th><th class="l">Granted</th><th></th></tr></thead><tbody>' + L.map(function (f) {
+            return '<tr><td class="l">' + esc(f.email || f.account) + (f.name ? '<div class="sub">' + esc(f.name) + '</div>' : '') + '</td><td class="l">' + esc(f.label) + '</td><td class="l">' +
+              (f.state === "on" ? "\u2714 On (lifetime)" : f.state === "waiting" ? "Waiting for sign-in" : "Revoked " + esc(dt(f.revoked))) + '</td><td class="l">' + esc(dt(f.created)) + '</td><td>' +
+              (f.revoked ? '' : '<button class="btn sm" data-rv="' + esc(f.id) + '">Revoke</button>') + '</td></tr>';
+          }).join("") + '</tbody></table></div>' : '<div class="empty">No founder accounts yet.</div>') + '</div>';
+          m.innerHTML = h;
+          $("#fg", m).onclick = function () {
+            var w = $("#fw", m).value.trim(); if (!w) return flash(m, "Enter the viewer\u2019s Cable email or account id.", 1);
+            var b = this; b.disabled = true;
+            post("/owner/founder", { who: w, label: $("#fn", m).value.trim() }).then(function (r) { draw(r.founders); flash(m, r.already ? "That account already has lifetime Cable+." : "Lifetime Cable+ granted to " + w + ". It turns on at their next sign-in."); })
+              .catch(function (e) { b.disabled = false; flash(m, String(e), 1); });
+          };
+          m.querySelectorAll("[data-rv]").forEach(function (b) { b.onclick = function () {
+            if (!confirm("Revoke lifetime Cable+ for this account? Their Cable+ turns off the next time their apps check in.")) return;
+            post("/owner/founder/revoke", { id: b.getAttribute("data-rv") }).then(function (r) { draw(r.founders); flash(m, "Revoked."); }).catch(function (e) { flash(m, String(e), 1); });
+          }; });
         }
         draw();
       }).catch(function (e) { fail(m, e); });
