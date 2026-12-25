@@ -1082,7 +1082,6 @@ night court santa goes downtown	50087
 night court the former harry stone	50088
 night court welcome back momma	50089
 night court the eye of the beholder	50090
-night court wonder drug	50094
 night court some like it hot	50095
 night court harry and the rock star	50096
 night court bulls baby	50097
@@ -1098,8 +1097,6 @@ night court harry and the madam	50106
 night court inside harry stone	50107
 night court the blizzard	50108
 night court take my wife please	50109
-night court the hostage	50122
-night court dads first date	50123
 night court mac and quon le no reservations	50124
 night court halloween too	50125
 night court best of friends	50126
@@ -3998,3 +3995,6 @@ stardom new year stars 2021 day 11 23 02 21	53021
 stardom new year stars 2021 day 6 evening show 24 01 21	53022
 stardom new year stars 2022 day 2 in tajimi gifu 15 01 22	53023
 stardom new year stars 2022 day 3 in toyohashi 16 01 22	53024
+stardom new year stars day 10 21 02 21	53025
+stardom new year stars day 4 09 01 21	53026
+stardom new year stars day 6 afternoon show 24 01 21	53027

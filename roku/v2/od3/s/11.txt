@@ -1,13 +1,3 @@
-aew dynamite may 13 2026 aew dynamite	93707
-aew dynamite may 20 2026 aew dynamite	93708
-aew dynamite may 27 2026 aew dynamite	93709
-aew dynamite june 10 2026 aew dynamite	93710
-aew dynamite june 24 2026 aew dynamite	93711
-aew dynamite july 1 2026 aew dynamite	93712
-aew dynamite july 15 2026 aew dynamite	93713
-aew dynamite august 12 2026 aew dynamite	93714
-aew dynamite august 19 2026 aew dynamite	93715
-aew dynamite august 26 2026 aew dynamite	93716
 aew dynamite september 2 2026 aew dynamite	93717
 aew dynamite september 16 2026 aew dynamite	93718
 aew dynamite september 23 2026 aew dynamite	93719
@@ -3998,3 +3988,13 @@ october 22 2022 nwa usa s04e07 nwa usa	97704
 october 29 2022 nwa usa s04e08 nwa usa	97705
 november 19 2022 nwa usa s05e01 nwa usa	97706
 december 3 2022 nwa usa s05e03 revolution rumble match nwa usa	97707
+december 10 2022 nwa usa s05e04 nwa usa	97708
+december 17 2022 nwa usa s05e05 nwa usa	97709
+february 4 2023 nwa usa nwa usa	97710
+february 18 2023 nwa usa nwa usa	97711
+february 25 2023 nwa usa nwa usa	97712
+march 4 2023 nwa usa nwa usa	97713
+march 21 2021 nwa back for the attack 2021 nwa pay per views & events	97714
+june 6 2021 nwa when our shadows fall 2021 nwa pay per views & events	97715
+march 19 2022 nwa crockett cup 2022 night 1 nwa pay per views & events	97716
+march 20 2022 nwa crockett cup 2022 night 2 nwa pay per views & events	97717

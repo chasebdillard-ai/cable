@@ -1,8 +1,3 @@
-special unit 2 s2 e11 the love	61395
-special unit 2 s2 e12 the piper	61396
-special unit 2 s2 e13 the wish	61397
-legend s1 e1 birth of a legend	61398
-legend s1 e2 mr pratt goes to sheridan	61399
 legend s1 e3 legend on his presidents secret service	61400
 legend s1 e4 custers next to last stand	61401
 legend s1 e5 the life death and life of wild bill hickok	61402
@@ -3998,3 +3993,8 @@ vh1 behind the music s05e03 behind the music	65421
 vh1 behind the music s05e17 behind the music	65422
 vh1 behind the music s07e04 behind the music	65423
 vh1 behind the music s09e02 behind the music	65424
+behind the music goo goo dolls behind the music	65425
+behind the music pantera behind the music	65426
+behind the music thin lizzy behind the music	65427
+behind the music ac dc behind the music	65428
+behind the music the police behind the music	65429

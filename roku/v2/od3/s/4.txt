@@ -1,8 +1,3 @@
-behind the music goo goo dolls behind the music	65425
-behind the music pantera behind the music	65426
-behind the music thin lizzy behind the music	65427
-behind the music ac dc behind the music	65428
-behind the music the police behind the music	65429
 behind the music megadeth behind the music	65430
 bet teddy riley the man behind the music behind the music	65431
 behind the music styx behind the music	65432
@@ -2011,7 +2006,6 @@ star trek the next generation s1 e6 where no one has gone before	67442
 star trek the next generation s1 e7 lonely among us	67443
 star trek the next generation s1 e8 justice	67444
 star trek the next generation s1 e9 the battle	67445
-star trek the next generation s1 e19 coming of age	67455
 star trek the next generation s1 e20 heart of glory	67456
 star trek the next generation s1 e21 the arsenal of freedom	67457
 star trek the next generation s1 e22 symbiosis	67458
@@ -3983,7 +3977,6 @@ hells kitchen s3 e2 11 chefs compete	69432
 the apprentice s1 e11 a look back part 1	69433
 the mole s2 e7 gladiator battle & gnome home romancing the stone movie	69434
 fear factor s2 e19 championship part 2	69435
-overhaulin s2 e1	69436
 the simple life s4 e6	69437
 murder in small town x e6	69438
 supernanny s2 e11 the carsley family	69439
@@ -3998,3 +3991,10 @@ the simple life s4 e8	69447
 supernanny s2 e12 the schwartz family	69448
 nanny 911 s1 e13 the mckelvain family	69449
 fear factor s4 e3 return to las vegas part 2	69450
+hells kitchen s3 e4 8 chefs compete	69451
+the apprentice s1 e12 circus circus	69452
+the simple life s4 e9	69453
+american idol s1 e20 top 4 finalists	69454
+supernanny s2 e13 the silva family	69455
+fear factor s4 e4	69456
+the simple life s4 e10	69457
