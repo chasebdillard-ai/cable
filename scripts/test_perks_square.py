@@ -182,8 +182,11 @@ class T(unittest.TestCase):
     def test_perks_json_extra_and_promo(self):
         cfg = json.load(open(ps.PERKS, encoding="utf-8"))
         c = cfg["card"]; m = [p for p in c["plans"] if p["id"] == "m"][0]
-        for x in c.get("extra") or []:
-            self.assertEqual(x["list"], "codes"); self.assertEqual(x["then"], m["variation"]); self.assertNotEqual(x["variation"], m["variation"])
+        cur = {p["variation"] for p in c["plans"]}
+        for x in c.get("extra") or []:  # sale variation (with "then") + old-price variations kept after the 2026-12-26 price cut
+            self.assertIn(x["list"], ps.LISTS); self.assertNotIn(x["variation"], cur)
+            if "then" in x: self.assertEqual(x["list"], "codes"); self.assertEqual(x["then"], m["variation"])
+        self.assertTrue(any("then" in x for x in c.get("extra") or []))
         pr = c.get("promo")
         if pr:
             self.assertEqual(pr["plan"], "m"); self.assertTrue(pr["url"].startswith("https://square.link/")); self.assertTrue(ps.iso_ms(pr["ends"]))
