@@ -1,7 +1,3 @@
-legend s1 e8 bone of contention	61405
-legend s1 e9 revenge of the herd	61406
-legend s1 e10 fall of a legend	61407
-legend s1 e11 clueless in san francisco	61408
 legend s1 e12 skeletons in the closet	61409
 the secret diary of desmond pfeiffer s1 e1 aol abe on line	61410
 the secret diary of desmond pfeiffer s1 e2 up up and away	61411
@@ -3998,3 +3994,7 @@ bet teddy riley the man behind the music behind the music	65431
 behind the music styx behind the music	65432
 behind the music 1977 behind the music	65433
 behind the music alice cooper behind the music	65434
+behind the music badfinger behind the music	65435
+behind the music bob marley behind the music	65436
+behind the music chicago behind the music	65437
+behind the music elton john behind the music	65438

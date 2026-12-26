@@ -1,7 +1,3 @@
-murder she wrote s1 e11 capitol offense	69545
-cagney & lacey s1 e3 beyond the golden door	69546
-judging amy s1 e8	69547
-hart to hart s1 e5 you made me kill you	69548
 murder she wrote s1 e12 broadway malody	69549
 murder she wrote s1 e13 murder to a jazz beat	69550
 judging amy s1 e9	69551
@@ -3119,7 +3115,6 @@ spongebob squarepants	72700
 the adventures of jimmy neutron	72701
 are you afraid of the dark s2 e2	72702
 the wild thornberrys s1 e15 lost and foundation	72703
-the fairly oddparents s3 e4 most wanted wish this is your wish	72704
 double dare the breakfast club vs the snoozer doozers	72705
 the angry beavers s1 e20 h 2 whoa	72706
 nickelodeon guts s1 e31 rachel eddie christina	72707
@@ -3998,3 +3993,8 @@ the wild thornberrys s2 e23 the kung and i	73579
 the secret world of alex mack s3 e4 operation breakout	73580
 spongebob squarepants	73581
 avatar the last airbender	73582
+clarissa explains it all s3 e8 take my adviceplease	73583
+hey dude s3 e5 sewn at the hip	73584
+doug s5 e5 doug a limited corporation	73585
+rugrats s4 e14 turtle recall & angelica orders out	73586
+the adventures of jimmy neutron	73587

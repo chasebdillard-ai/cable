@@ -1082,7 +1082,6 @@ night court santa goes downtown	50087
 night court the former harry stone	50088
 night court welcome back momma	50089
 night court the eye of the beholder	50090
-night court some like it hot	50095
 night court harry and the rock star	50096
 night court bulls baby	50097
 night court hi honey im home	50098
@@ -1097,8 +1096,6 @@ night court harry and the madam	50106
 night court inside harry stone	50107
 night court the blizzard	50108
 night court take my wife please	50109
-night court halloween too	50125
-night court best of friends	50126
 night court dans boss	50127
 night court up on the roof	50128
 night court wheels of justice pt 1	50129
@@ -3998,3 +3995,6 @@ stardom new year stars day 10 21 02 21	53025
 stardom new year stars day 4 09 01 21	53026
 stardom new year stars day 6 afternoon show 24 01 21	53027
 stardom new year stars day 7 06 02 21	53028
+stardom nippon budokan great eve festival 30 01 21	53029
+stardom osaka super wars 2021 18 12 21	53030
+stardom road to osaka dream cinderella 16 12 20	53031

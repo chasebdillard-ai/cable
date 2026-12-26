@@ -13085,7 +13085,7 @@ just shoot me	s	399	0	Just Shoot Me!	14
 justice league	s	400	1	Justice League	44
 kablam	s	401	1	KaBlam!	44
 kenan and kel	s	402	1	Kenan & Kel	12
-khloe in wonder land	s	403	0	Khloé in Wonder Land	26
+khloe in wonder land	s	403	0	Khloé in Wonder Land	24
 kick buttowski	s	404	1	Kick Buttowski	52
 kid nation	s	405	0	Kid Nation	13
 kid vs kat	s	406	1	Kid vs. Kat	52
@@ -13110,7 +13110,7 @@ life goes on	s	424	0	Life Goes On	83
 life unexpected	s	425	0	Life Unexpected	26
 life with louie	s	426	1	Life with Louie	39
 lil bush	s	427	0	Lil Bush	4
-lilo and stitch the series	s	428	1	Lilo & Stitch: The Series	63
+lilo and stitch the series	s	428	1	Lilo & Stitch: The Series	58
 lines	s	429	0	Lines	6
 liquid television	s	430	1	Liquid Television	22
 live pd special	s	431	0	Live PD Special	9
@@ -13187,7 +13187,7 @@ newhart	s	501	0	Newhart	14
 newsradio	s	502	0	NewsRadio	10
 nick arcade	s	503	0	Nick Arcade	83
 nickelodeon guts	s	504	1	Nickelodeon GUTS	128
-night court	s	505	0	Night Court	174
+night court	s	505	0	Night Court	171
 nightline	s	506	0	Nightline	34
 nikita	s	507	0	Nikita	6
 ninja warrior	s	508	0	Ninja Warrior	6
@@ -13225,7 +13225,7 @@ pbs newshour	s	539	0	PBS NewsHour	12
 perfect strangers	s	540	0	Perfect Strangers	14
 perversions of science	s	541	0	Perversions of Science	10
 phil of the future	s	542	1	Phil of the Future	43
-phineas and ferb	s	543	1	Phineas and Ferb	84
+phineas and ferb	s	543	1	Phineas and Ferb	83
 picket fences	s	544	0	Picket Fences	88
 pickle and peanut	s	545	1	Pickle and Peanut	58
 pimp my ride	s	546	0	Pimp My Ride	73
@@ -13334,7 +13334,7 @@ spongebob squarepants	s	648	1	SpongeBob SquarePants	456
 st elsewhere	s	649	0	St. Elsewhere	10
 star trek enterprise	s	650	0	Star Trek: Enterprise	97
 star trek lower decks	s	651	1	Star Trek: Lower Decks	50
-star trek voyager	s	652	0	Star Trek: Voyager	134
+star trek voyager	s	652	0	Star Trek: Voyager	133
 star vs the forces of evil	s	653	1	Star vs. the Forces of Evil	118
 stargate atlantis	s	654	0	Stargate Atlantis	99
 stargate universe	s	655	0	Stargate Universe	40
@@ -13408,7 +13408,7 @@ the dead zone	s	722	0	The Dead Zone	1
 the delta burke show	s	723	0	The Delta Burke Show	17
 the dukes of hazzard	s	724	0	The Dukes of Hazzard	13
 the emperor s new school	s	725	1	The Emperor's New School	52
-the fairly oddparents	s	726	1	The Fairly OddParents	146
+the fairly oddparents	s	726	1	The Fairly OddParents	145
 the famous jett jackson	s	727	1	The Famous Jett Jackson	63
 the first 48	s	728	0	The First 48	10
 the flash	s	729	1	The Flash	21
@@ -13500,7 +13500,7 @@ three s company	s	814	0	Three's Company	20
 thunder in paradise	s	815	0	Thunder in Paradise	16
 tiki bar tv	s	816	0	Tiki Bar TV	1
 time squad	s	817	1	Time Squad	26
-tiny toon adventures	s	818	1	Tiny Toon Adventures	46
+tiny toon adventures	s	818	1	Tiny Toon Adventures	40
 tna impact	s	819	0	TNA iMPACT!	157
 tna impact 2026	s	820	0	TNA iMPACT! (2026)	51
 tna pay per views	s	821	0	TNA Pay-Per-Views	10
@@ -13617,7 +13617,7 @@ xpw tv monday nightmare	s	931	0	XPW TV (Monday Nightmare)	6
 yes dear	s	932	0	Yes, Dear	14
 yin yang yo	s	933	1	Yin Yang Yo!	65
 yo mtv raps	s	934	0	Yo! MTV Raps	14
-young justice	s	935	1	Young Justice	94
+young justice	s	935	1	Young Justice	93
 zoids	s	936	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012

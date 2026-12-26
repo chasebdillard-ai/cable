@@ -1,7 +1,3 @@
-behind the music badfinger behind the music	65435
-behind the music bob marley behind the music	65436
-behind the music chicago behind the music	65437
-behind the music elton john behind the music	65438
 behind the music genesis behind the music	65439
 behind the music heart behind the music	65440
 behind the music marianne faithfull behind the music	65441
@@ -3998,3 +3994,7 @@ hart to hart s1 e4 death in the slow lane	69541
 murder she wrote s1 e10 death casts a spell	69542
 judging amy s1 e7	69543
 designing women s1 e3	69544
+murder she wrote s1 e11 capitol offense	69545
+cagney & lacey s1 e3 beyond the golden door	69546
+judging amy s1 e8	69547
+hart to hart s1 e5 you made me kill you	69548
