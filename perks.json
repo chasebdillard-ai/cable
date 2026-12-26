@@ -386,19 +386,6 @@
     "by": "Square",
     "location": "LS259Q4EWA3ER",
     "plan": "AHMA5H45MNRSLRCAOHVMCDFP",
-    "promo": {
-      "id": "xmas2026",
-      "plan": "m",
-      "label": "Christmas sale",
-      "price": "$5.50",
-      "per": "first month, then $10/mo",
-      "tag": "$5.50 first month, today only, then $10/mo",
-      "ends": "2026-12-26T05:00:00Z",
-      "ends_txt": "ends 11:59 PM ET",
-      "url": "https://square.link/u/qbActT5b",
-      "link": "XRMZFNGN7GZWLLKA",
-      "variation": "CWXH3SO2X7OUSL3N2DRJNUT2"
-    },
     "extra": [
       {
         "variation": "CWXH3SO2X7OUSL3N2DRJNUT2",
