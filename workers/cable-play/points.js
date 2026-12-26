@@ -44,7 +44,7 @@ export const ITEMS = [
   { id: "pack", cat: "collect", label: "Collectibles card pack", desc: "A fresh 5-card pack, ready to open.", cost: 200, who: "plus", kind: "collect", tv: true, kids: true },
   { id: "pickcard", cat: "collect", label: "Pick a card", desc: "Choose any one card from Series 1.", cost: 400, who: "plus", kind: "collect", need: "card", tv: false, kids: true },
   { id: "trade", cat: "collect", label: "Trade token", desc: "Swap one duplicate card for one you\u2019re missing.", cost: 150, who: "plus", kind: "collect", need: "trade", tv: false, kids: true },
-  { id: "guidename", cat: "onair", label: "Your name in the guide", desc: "\u201cTonight\u2019s movie picked by <you>\u201d on a movie night in the guide.", cost: 600, who: "plus", kind: "order", need: "movie", tv: false, kids: false },
+  { id: "guidename", cat: "onair", label: "Your name in the guide", desc: "\u201cTonight\u2019s movie picked by\u201d and your name, on a movie night in the guide.", cost: 600, who: "plus", kind: "order", need: "movie", tv: false, kids: false },
   { id: "shoutout", cat: "onair", label: "On-Air Shoutout", desc: "A shoutout on screen, outside your monthly shoutouts.", cost: 300, who: "plus", kind: "order", need: "shoutout", tv: false, kids: false },
   { id: "reqprio", cat: "onair", label: "Request Line priority", desc: "Your request goes to the top of the Request Line.", cost: 250, who: "all", kind: "order", need: "request", tv: false, kids: false },
   { id: "movienight", cat: "onair", label: "Movie of the night", desc: "Pick tonight\u2019s movie on a Cable movie channel (one per channel a week).", cost: 1500, who: "plus", kind: "order", need: "movienight", tv: false, kids: false },
