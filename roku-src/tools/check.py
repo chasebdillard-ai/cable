@@ -149,7 +149,7 @@ def assets3():
     for m in re.finditer(r'mkEmoji\([^,]+,\s*"([a-z0-9]+)",', src):
         if not os.path.isfile(os.path.join(ROOT, "images", "emoji", m.group(1) + ".png")):
             errs.append("missing emoji " + m.group(1))
-    for m in re.finditer(r'\["(palette|tv|popcorn|rewind|nerd|gift|party|pause|star2|tshirt|calendar|bell|lock)", "', src):
+    for m in re.finditer(r'\["(palette|tv|popcorn|rewind|nerd|gift|party|pause|star2|calendar|bell|lock)", "', src):
         if not os.path.isfile(os.path.join(ROOT, "images", "emoji", m.group(1) + ".png")):
             errs.append("missing emoji " + m.group(1))
     for m in re.finditer(r'\["([a-z]+)", "[^"]+"\]', src):

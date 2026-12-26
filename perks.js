@@ -4,7 +4,7 @@
    When card checkout is down the screens say "try again later" (no manual path). After Dark (AD- codes) is unchanged.
    2026-12-19: NEW Cable+ Lounge (lounge.js) and Badges & Streaks (badges.js); the member's top badges show beside their name on the Donors tab.
    Cable+: member themes, On Demand playback was members-only Dec 14-20 2026 and is FREE for everyone again since Dec 20 2026; channel-type filter, 6-picture Multiview, Start Over, Pause & Rewind Live, Catch Up TV, Watch Party (host), Cable Wrapped, Cable Geeks stats overlay, one Build-Your-Own 24/7 channel (ch 9999), voting, program requests,
-   priority support, a free Cable+ Exclusive T-Shirt, and the viewer's name / X username on the Donors tab.
+   priority support, and the viewer's name / X username on the Donors tab.
    Codes: only cyrb53 hashes live in perks.json (public repo). scripts/perks_codes.py makes new codes. A code unlocks one device
    for 31 days from when it's entered. Static site = honor-system locking (a determined user could bypass it).
    Exposes window.CABLE_PERKS { on, nag, open, close, isOpen, addOwn, own }. Loaded BEFORE app.js (addOwn hooks the lineup). */
@@ -292,7 +292,7 @@
   }
   function findN(n) { var r = null; (LIST || []).forEach(function (c) { if (!r && +c.n === +n) r = c; }); return r; }
 
-  // ---- messages to Chase (votes, requests, support, shirt, donor wall) ----
+  // ---- messages to Chase (votes, requests, support, donor wall) ----
   function contactUrl(subject, body) {
     var c = cfg.contact || {};
     if (c.email) return "mailto:" + c.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
@@ -422,7 +422,6 @@
     ["\ud83d\uddf3", "Vote", "Pick the next ideas and channels"],
     ["\ud83c\udfac", "Request a program", "Ask for something to air this month"],
     ["\ud83d\ude80", "Front-of-the-line support", ""],
-    ["\ud83d\udc55", "Free Cable+ Exclusive T-Shirt", ""],
     ["\ud83d\udc4b", "Welcome screen", "Cable greets you by name every time it opens"],
     ["\ud83d\ude4c", "Your name on the Donors tab", "Name and/or X username"]
   ];
@@ -462,7 +461,6 @@
           '<button type="button" class="pk-b pk-f" data-pk="vote">\ud83d\uddf3 Vote</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="req">\ud83c\udfac Request</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="sup">\ud83d\ude80 Support</button>' +
-          '<button type="button" class="pk-b pk-f" data-pk="shirt">\ud83d\udc55 T-Shirt</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="wall">\ud83d\ude4c Add my name</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="unlock">\ud83d\udd11 Code</button>' +
         '</div>' + (st.sub ? '<p class="pk-note">' + (st.acct ? 'On your Cable account: it unlocks on every device you sign in to. Roku code: <b>' + esc(st.code) + '</b>. ' : st.code ? 'Your member code: <b>' + esc(st.code) + '</b> (this device has it; enter it on Roku or another device). ' : '') + esc(renewTxt()) + '</p>' : '')
@@ -576,7 +574,7 @@
   }
   function viewHTML(v) {
     var o = owns()[SLOT] || {};
-    var memberOnly = { welcome: 1, lineup: 1, slot: 1, mych: 1, vote: 1, req: 1, sup: 1, shirt: 1, wall: 1 };
+    var memberOnly = { welcome: 1, lineup: 1, slot: 1, mych: 1, vote: 1, req: 1, sup: 1, wall: 1 };
     if (memberOnly[v] && !on()) return lockedHTML("Cable+");
     switch (v) {
       case "join": return joinHTML();
@@ -593,7 +591,6 @@
       case "vote": return voteHTML();
       case "req": return formHTML("Request a program", "Tell us what you want to see on Cable this month.", [["show", "Program", "", "Show, movie, event or match"], ["when", "When you'd like it (optional)", "", "Any night this month"]], "sendreq", "Send request");
       case "sup": return formHTML("Front-of-the-line support", "Members go to the top of the list.", [["issue", "What's going on?", "area", "Channel number, device, and what you see"]], "sendsup", "Send");
-      case "shirt": return formHTML("Your free T-Shirt", "Your Cable+ Exclusive T-Shirt ships free.", [["nm", "Name", "", "Full name"], ["size", "Size", "", "S, M, L, XL, 2XL, 3XL"], ["addr", "Shipping address", "area", "Street, city, state, ZIP"]], "sendshirt", "Claim shirt");
       case "wall": return formHTML("Add your name to the Donors tab", "Use your name, your X username, or both.", [["nm", "Name", "", "Your name"], ["xu", "X username", "", "@username"]], "sendwall", "Send");
     }
     return homeHTML();
@@ -658,7 +655,7 @@
       case "cardfind": return go("cardfind");
       case "docardfind": msg("Checking\u2026"); return cardFind(val("em")).then(function (e2) { if (e2) return msg(e2); toast("\u2714 Cable+ is on. Thank you!", 4000); go("home"); });
       case "unpend": write(LS_PEND, null); clearTimeout(pollT); toast("Cleared."); return go("card");
-      case "welcome": case "lineup": case "home": case "join": case "card": case "unlock": case "mych": case "vote": case "req": case "sup": case "shirt": case "wall": return go(a);
+      case "welcome": case "lineup": case "home": case "join": case "card": case "unlock": case "mych": case "vote": case "req": case "sup": case "wall": return go(a);
       case "cash": if (W.HKDonate) { if (isTV()) W.HKDonate.open(); else W.HKDonate.go(); } return;
       case "doadunlock": var ea = adUnlock(val("code")); if (ea) return msg(ea); toast("\u2714 Cable After Dark unlocked for 31 days. Tune to 900.", 4000); close(); return;
       case "dounlock": var e = unlock(val("code")); if (e) return msg(e); if (pend() && hashOf(pend().code) === st.h) write(LS_PEND, null); toast("\u2714 Cable+ unlocked. Thank you!", 3500); return go(read(LS_NAME) ? "home" : "welcome");
@@ -681,8 +678,6 @@
         return send("Program request", "Please air: " + val("show") + (val("when") ? "\nWhen: " + val("when") : ""), "Request sent.");
       case "sendsup": if (!val("issue")) return msg("Tell us what's going on first.");
         return send("PRIORITY support", val("issue") + "\n\nDevice: " + navigator.userAgent, "Sent. You're at the front of the line.");
-      case "sendshirt": if (!val("nm") || !val("size") || !val("addr")) return msg("Fill in your name, size and address.");
-        return send("Free T-Shirt claim", "Name: " + val("nm") + "\nSize: " + val("size") + "\nShip to: " + val("addr"), "Shirt claim sent.");
       case "sendwall": if (!val("nm") && !val("xu")) return msg("Add a name or an X username.");
         return send("Donors tab", "Name: " + (val("nm") || "-") + "\nX: " + (val("xu") || "-"), "Sent. You'll be on the wall soon.");
     }
