@@ -13176,7 +13176,7 @@ life goes on	s	489	0	Life Goes On	83
 life unexpected	s	490	0	Life Unexpected	26
 life with louie	s	491	1	Life with Louie	39
 lil bush	s	492	0	Lil Bush	4
-lilo and stitch the series	s	493	1	Lilo & Stitch: The Series	56
+lilo and stitch the series	s	493	1	Lilo & Stitch: The Series	55
 lines	s	494	0	Lines	6
 liquid television	s	495	1	Liquid Television	22
 live pd special	s	496	0	Live PD Special	9
@@ -13298,7 +13298,7 @@ orange is the new black	s	611	0	Orange Is the New Black	91
 outdaughtered	s	612	0	OutDaughtered	2
 outlaw star	s	613	1	Outlaw Star	26
 over the edge	s	614	0	Over the Edge	9
-overhaulin	s	615	0	Overhaulin'	4
+overhaulin	s	615	0	Overhaulin'	2
 ozark	s	616	0	Ozark	44
 ozark jubilee	s	617	0	Ozark Jubilee	1
 ozzy and drix	s	618	1	Ozzy & Drix	26
@@ -13309,7 +13309,7 @@ pbs newshour	s	622	0	PBS NewsHour	12
 perfect strangers	s	623	0	Perfect Strangers	14
 perversions of science	s	624	0	Perversions of Science	10
 phil of the future	s	625	1	Phil of the Future	43
-phineas and ferb	s	626	1	Phineas and Ferb	81
+phineas and ferb	s	626	1	Phineas and Ferb	80
 picket fences	s	627	0	Picket Fences	88
 pickle and peanut	s	628	1	Pickle and Peanut	58
 pimp my ride	s	629	0	Pimp My Ride	73
@@ -13780,7 +13780,7 @@ xpw tv monday nightmare	s	1093	0	XPW TV (Monday Nightmare)	6
 yes dear	s	1094	0	Yes, Dear	14
 yin yang yo	s	1095	1	Yin Yang Yo!	65
 yo mtv raps	s	1096	0	Yo! MTV Raps	14
-young justice	s	1097	1	Young Justice	90
+young justice	s	1097	1	Young Justice	89
 zoids	s	1098	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012

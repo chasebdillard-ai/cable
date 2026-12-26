@@ -1,8 +1,3 @@
-x play s0 e67 episode 99	85660
-x play s0 e68 episode 100	85661
-x play s0 e69 episode 10	85662
-x play s0 e70 episode 102	85663
-x play s0 e71 episode 103	85664
 x play s0 e72 episode 104	85665
 x play s0 e73 episode 105	85666
 x play s0 e74 episode 106	85667
@@ -3998,3 +3993,8 @@ matters of honor babylon 5	89666
 convictions babylon 5	89667
 a day in the strife babylon 5	89668
 passing through gethsemane babylon 5	89669
+voices of authority babylon 5	89670
+dust to dust babylon 5	89671
+exogenesis babylon 5	89672
+messages from earth babylon 5	89673
+point of no return babylon 5	89674

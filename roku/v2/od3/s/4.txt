@@ -3784,7 +3784,6 @@ nanny 911 s1 e6 the johnston family	69328
 murder in small town x e3	69329
 trading spaces home improv	69330
 the simple life s3 e3	69331
-overhaulin s1 e4	69332
 fear factor s2 e5	69333
 hells kitchen s2 e2 day two	69334
 dirty jobs discovery airing dec 25 2025 8 pm	69335
@@ -3937,7 +3936,6 @@ the simple life s5 e5 flirting with disaster	69486
 hells kitchen s3 e8 5 chefs compete	69487
 american idol s1 e23 top 3 results	69488
 fear factor s4 e9	69489
-overhaulin s2 e3	69490
 the apprentice s1 e14 down to the wire part 1	69491
 the simple life s5 e6 committed	69492
 dirty jobs discovery airing dec 26 2025 2 am	69493
@@ -3998,3 +3996,5 @@ judging amy s1 e8	69547
 hart to hart s1 e5 you made me kill you	69548
 murder she wrote s1 e12 broadway malody	69549
 murder she wrote s1 e13 murder to a jazz beat	69550
+judging amy s1 e9	69551
+murder she wrote s1 e14 my johnny lies over the ocean	69552

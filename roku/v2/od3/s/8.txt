@@ -1,8 +1,3 @@
-jackass s1 e3 bam kicking his dads ass all day today	81659
-wildboyz s1 e7	81660
-jackass s1 e4 poo poo platter	81661
-wildboyz s1 e8	81662
-jackass s1 e5 mianus	81663
 wildboyz s2 e1	81664
 jackass s1 e6 poo joust	81665
 wildboyz s2 e2	81666
@@ -3998,3 +3993,8 @@ x play s0 e63 episode 94	85656
 x play s0 e64 episode 95	85657
 x play s0 e65 episode 96	85658
 x play s0 e66 episode 97	85659
+x play s0 e67 episode 99	85660
+x play s0 e68 episode 100	85661
+x play s0 e69 episode 10	85662
+x play s0 e70 episode 102	85663
+x play s0 e71 episode 103	85664

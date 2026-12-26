@@ -1,5 +1,3 @@
-lilo & stitch the series s1 e10 phantasmo	77599
-lizzie mcguire s1 e10 i do i dont	77600
 phil of the future s1 e10 unification day	77601
 recess s1 e9 my fair gretchen	77602
 so weird s1 e10 tulpa	77603
@@ -254,7 +252,6 @@ brandy & mr whiskers s2 e3 the tell tale shoes time for waffles	77858
 dave the barbarian 4ru s01 ep03	77859
 good luck charlie s1 e24	77860
 kim possible s2 e3 two to tutor	77861
-lilo & stitch the series s1 e25 angel	77862
 lizzie mcguire s1 e24 night of the day of the dead	77863
 phil of the future s2 e3 dinner time	77864
 recess s1 e24 officer mikey	77865
@@ -1511,7 +1508,6 @@ hulk and the agents of smash s2 e3 the hulking commandos	79134
 jimmy two shoes 115a wish you werent here	79135
 kick buttowski s2 e16	79136
 kid vs kat s2 e3 cheeks of evil reap it and weep	79137
-phineas and ferb s2 e51 e52 the bully code & finding mary mcguffin	79138
 pickle and peanut s1 e30 cell phone tree	79139
 randy cunningham 9th grade ninja s2 e25	79140
 star vs the forces of evil s2 e15 e16	79141
@@ -2582,7 +2578,6 @@ krypto the superdog s2 e9 face time & catopia	80213
 static shock s3 e11 trouble squared	80214
 swamp thing s3 e2 powers of darkness	80215
 the batman s3 e9 cash for toys 1	80216
-young justice s2 e9	80217
 batman beyond s3 e2 untouchable	80218
 batman the animated series s1 e23 forgotten	80219
 batman the brave and the bold s2 e10 the power of shazam	80220
@@ -3998,3 +3993,8 @@ jackass s1 e1 poo cocktail	81655
 wildboyz s1 e5	81656
 jackass s1 e2 blind driver	81657
 wildboyz s1 e6	81658
+jackass s1 e3 bam kicking his dads ass all day today	81659
+wildboyz s1 e7	81660
+jackass s1 e4 poo poo platter	81661
+wildboyz s1 e8	81662
+jackass s1 e5 mianus	81663
