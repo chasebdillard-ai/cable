@@ -405,7 +405,10 @@ export class Play {
     if (b.od) { this.sql.exec("UPDATE users SET lastw=? WHERE uid=?", now, u.id); return J({ ok: true, got: 0, pts: r.pts }, 200, origin); }
     if (mins < 1) { const x = this.row(u.id); return J({ ok: true, got: 0, pts: x.pts, live_min: x.dlive, ask: !!x.liveask }, 200, origin); }
     const dl = Math.min((this.row(u.id).dlive || 0) + mins, c.live_block_min * 2), ask = dl >= c.live_block_min ? 1 : 0;
-    this.sql.exec("UPDATE users SET dwatch=dwatch+?, dlive=?, liveask=?, lastw=? WHERE uid=?", mins, dl, ask, now, u.id);
+    // Carry the leftover seconds when every whole minute since the last ping was credited, so a ping a few ms short of 5:00 (web, 300 s)
+    // doesn't lose a minute; after a gap or a capped credit start fresh from now. Never credits more than real elapsed time.
+    const lw = r.lastw && el === mins ? r.lastw + mins * 60000 : now;
+    this.sql.exec("UPDATE users SET dwatch=dwatch+?, dlive=?, liveask=?, lastw=? WHERE uid=?", mins, dl, ask, lw, u.id);
     return J({ ok: true, got: 0, pts: this.row(u.id).pts, live_min: dl, ask: !!ask, block: c.live_block_min }, 200, origin);
   }
   async redeem(u, b, origin) { // old app builds: "redeem" = buy Cable+ time in the Points Shop (same rules: once per month)
