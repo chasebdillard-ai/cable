@@ -102,7 +102,9 @@ sub ptsTick(now as Double)
     if d < 0 or d > 15 then d = 5
     m.ptsLast = now
     m.ptsLive = cbNum(m.ptsLive) + d
-    if m.ptsLive < 300 then return
+    ' 305, not 300: the worker credits whole minutes since the last ping it saw, so a ping that lands a few hundred ms early
+    ' (network jitter) would count 4 minutes and push "Still watching?" from 30 to 35 minutes
+    if m.ptsLive < 305 then return
     m.ptsLive = 0
     if m.tasks["ptsw"] <> invalid then return
     acctReq("ptsw", m.playApi + "/watch", "POST", {m: 5}, acctTok(), "onPtsWatch")
