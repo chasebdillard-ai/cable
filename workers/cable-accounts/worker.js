@@ -32,17 +32,39 @@
 //   name = [a-z0-9_-]{1,40} (the web app uses "wl-<profile id>", e.g. "wl-p1"); v = any JSON up to 32 KB; up to 20 names per
 //   account; writes rate limited per account. The client merges (newest change per item wins) before it saves.
 //
+// Roku sign-in with a link code (2026-12-24, Cable for Roku 4.1.0; no passwords typed with the remote):
+//   POST /tv/start  {dev}                      -> {code, poll, expires_in:600, interval:5, url, qr_url, qr:{n, rows:["0101..."]}}
+//        The Roku shows `code` + `url` + the QR (qr_url = url?c=<code>) and keeps `poll` (secret, only its SHA-256 is stored).
+//   POST /tv/poll   {poll}                     -> {status:"pending"} | {status:"ok", access_token, expires_at, user} (once) |
+//                                                 410 {status:"expired"}
+//   GET  /tv/check?code=XXXXXX                 -> {ok:true, dev} | 404   (the phone/PC page link/ finds the Roku by its code)
+//   POST /tv/approve Authorization: Bearer {code} -> {ok, dev, name}  the signed-in viewer (web session) approves the code; a NEW
+//        session is minted for the Roku (its own token, so signing out on the Roku never signs the phone out). The Roku's token
+//        waits in the row (10 minutes at most) until the Roku polls it, then the row is deleted.
+//   GET  /tv/qr?u=join|link                    -> {qr:{n, rows}, url}  QR matrices the Roku draws (Cable+ checkout = /join)
+//   Roku keeps the token in its registry, checks it with GET /session, and signs out with POST /logout.
+//
 // Passwords: imported Supabase users keep their bcrypt hash ($2a$10$...) and sign in with their old password; on the first
 // successful sign-in the hash is upgraded to PBKDF2-SHA256 (100k iterations, 16-byte salt, Web Crypto). New users get PBKDF2.
 // Session tokens are 32 random bytes ("cas_" + base64url); only their SHA-256 is stored. Sessions last 400 days, sliding.
 import bcrypt from "./bcrypt.js";
+import qrcode from "./qrcode.js";
 
 const ORIGINS = new Set(["https://watch.cable-tv.workers.dev", "https://chasebdillard-ai.github.io"]);
 const SESSION_MS = 400 * 86400000, PBKDF2_ITER = 100000;
 const LIMITS = { // [max attempts, window ms]
-  loginIp: [60, 10 * 60000], loginEmail: [8, 15 * 60000], signupIp: [20, 60 * 60000], pwUser: [8, 15 * 60000], recoverIp: [5, 60 * 60000], dataUser: [300, 10 * 60000] };
+  loginIp: [60, 10 * 60000], loginEmail: [8, 15 * 60000], signupIp: [20, 60 * 60000], pwUser: [8, 15 * 60000], recoverIp: [5, 60 * 60000], dataUser: [300, 10 * 60000],
+  tvStartIp: [40, 10 * 60000], tvPollIp: [900, 10 * 60000], tvCheckIp: [40, 10 * 60000], tvApprove: [20, 10 * 60000] };
 const DUMMY_HASH = "$2a$10$XQq0VtQFvQHRnt/g2rPKg.kLg49.lf8M7or6417WZzaAqAZcvumYe"; // bcrypt of a random string: unknown emails cost the same as wrong passwords
 const OWNERS = new Set(["chasebdillard@icloud.com", "officialcable@protonmail.com"]);
+const SITE = "https://watch.cable-tv.workers.dev", TV_MS = 600000, TV_A = "ACDEFGHJKLMNPQRTUVWXY34679"; // Roku link codes: no 0/O, 1/I, B/8, S/5
+const QR_URLS = { join: SITE + "/join", link: SITE + "/link/" };
+function qrOf(text) { // module matrix as rows of "0"/"1" (the Roku draws runs of dark modules as rectangles)
+  const q = qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(), rows = [];
+  for (let r = 0; r < n; r++) { let x = ""; for (let c = 0; c < n; c++) x += q.isDark(r, c) ? "1" : "0"; rows.push(x); }
+  return { n, rows };
+}
+function tvCode() { const b = crypto.getRandomValues(new Uint8Array(6)); let s = ""; for (const x of b) s += TV_A[x % TV_A.length]; return s; }
 const EMAIL_RE = /^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/, UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 function cors(origin) {
@@ -129,6 +151,7 @@ export class Accounts {
     this.sql.exec(`CREATE INDEX IF NOT EXISTS sessions_uid ON sessions(uid)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS rl (k TEXT PRIMARY KEY, n INTEGER, reset INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS resets (h TEXT PRIMARY KEY, uid TEXT NOT NULL, expires INTEGER)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS tvlinks (code TEXT PRIMARY KEY, ph TEXT NOT NULL UNIQUE, dev TEXT, created INTEGER, expires INTEGER, uid TEXT, tok TEXT, approved INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS udata (uid TEXT NOT NULL, k TEXT NOT NULL, v TEXT NOT NULL, t INTEGER NOT NULL, PRIMARY KEY (uid, k))`);
   }
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r[0] || null; }
@@ -142,7 +165,7 @@ export class Accounts {
     return false;
   }
   clear(kind, key) { this.sql.exec("DELETE FROM rl WHERE k=?", kind + ":" + key); }
-  async alarm() { const now = Date.now(); this.sql.exec("DELETE FROM rl WHERE reset<=?", now); this.sql.exec("DELETE FROM sessions WHERE expires<=?", now); this.sql.exec("DELETE FROM resets WHERE expires<=?", now); }
+  async alarm() { const now = Date.now(); this.sql.exec("DELETE FROM rl WHERE reset<=?", now); this.sql.exec("DELETE FROM sessions WHERE expires<=?", now); this.sql.exec("DELETE FROM resets WHERE expires<=?", now); this.sql.exec("DELETE FROM tvlinks WHERE expires<=?", now); }
 
   userOut(u) {
     let md = {}; try { md = JSON.parse(u.meta || "{}"); } catch (e) {}
@@ -176,6 +199,7 @@ export class Accounts {
       if (req.method === "POST" && p === "/recover") return await this.recover(body, ip, origin);
       if (p === "/owner/me" || p === "/owner/users") return await this.owner(req, p, body, origin);
       if (p.startsWith("/data/")) return await this.data(req, p, body, origin);
+      if (p.startsWith("/tv/")) return await this.tv(req, url, p, body, ip, origin);
       return E(404, "not_found", "Not found.", origin);
     } catch (e) {
       return E(500, "server_error", "Something went wrong. Try again.", origin);
@@ -294,6 +318,56 @@ export class Accounts {
     return E(501, "reset_unavailable", "Password reset by email isn\u2019t available right now. Email OfficialCable@protonmail.com from your account email and we\u2019ll reset it.", origin);
   }
 
+  // Roku link-code sign-in (see the header)
+  async tv(req, url, p, b, ip, origin) {
+    const now = Date.now();
+    if (p === "/tv/qr" && req.method === "GET") {
+      const u = QR_URLS[url.searchParams.get("u") || ""]; if (!u) return E(404, "not_found", "Not found.", origin);
+      return new Response(JSON.stringify({ url: u, qr: qrOf(u) }), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=86400", ...cors(origin) } });
+    }
+    if (p === "/tv/start" && req.method === "POST") {
+      if (this.hit("tvStartIp", ip)) return E(429, "over_request_rate_limit", "Too many codes from here. Try again in a few minutes.", origin);
+      this.sql.exec("DELETE FROM tvlinks WHERE expires<=?", now);
+      let code = ""; for (let i = 0; i < 8 && !code; i++) { const c = tvCode(); if (!this.one("SELECT code FROM tvlinks WHERE code=?", c)) code = c; }
+      if (!code) return E(503, "busy", "Try again.", origin);
+      const poll = "tvp_" + b64u(crypto.getRandomValues(new Uint8Array(24))), dev = String(b.dev || "Roku").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 40) || "Roku";
+      this.sql.exec("INSERT INTO tvlinks (code,ph,dev,created,expires) VALUES (?,?,?,?,?)", code, await sha256(poll), dev, now, now + TV_MS);
+      const cur = await this.ctx.storage.getAlarm(); if (!cur) await this.ctx.storage.setAlarm(now + 86400000);
+      const qu = QR_URLS.link + "?c=" + code;
+      return J({ code, poll, expires_in: TV_MS / 1000, interval: 5, url: QR_URLS.link.replace(/^https:\/\//, "").replace(/\/$/, ""), qr_url: qu, qr: qrOf(qu) }, 200, origin);
+    }
+    if (p === "/tv/poll" && req.method === "POST") {
+      if (this.hit("tvPollIp", ip)) return E(429, "over_request_rate_limit", "Slow down.", origin);
+      const r = this.one("SELECT * FROM tvlinks WHERE ph=?", await sha256(String(b.poll || "")));
+      if (!r || r.expires <= now) { if (r) this.sql.exec("DELETE FROM tvlinks WHERE code=?", r.code); return J({ status: "expired" }, 410, origin); }
+      if (!r.tok) return J({ status: "pending" }, 200, origin);
+      const u = this.one("SELECT * FROM users WHERE id=?", r.uid);
+      this.sql.exec("DELETE FROM tvlinks WHERE code=?", r.code);
+      if (!u) return J({ status: "expired" }, 410, origin);
+      return J({ status: "ok", access_token: r.tok, token_type: "bearer", expires_at: Math.floor((now + SESSION_MS) / 1000), user: this.userOut(u) }, 200, origin);
+    }
+    if (p === "/tv/check" && req.method === "GET") {
+      if (this.hit("tvCheckIp", ip)) return E(429, "over_request_rate_limit", "Too many tries. Wait a few minutes and try again.", origin);
+      const code = String(url.searchParams.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const r = code.length === 6 ? this.one("SELECT dev, expires, tok FROM tvlinks WHERE code=?", code) : null;
+      if (!r || r.expires <= now || r.tok) return E(404, "not_found", "No TV with that code.", origin);
+      this.clear("tvCheckIp", ip);
+      return J({ ok: true, dev: r.dev }, 200, origin);
+    }
+    if (p === "/tv/approve" && req.method === "POST") {
+      const { s } = await this.sessionOf(req); if (!s) return E(401, "session_not_found", "Please sign in again.", origin);
+      if (this.hit("tvApprove", s.uid)) return E(429, "over_request_rate_limit", "Too many tries. Wait a few minutes and try again.", origin);
+      const code = String(b.code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""), r = code.length === 6 ? this.one("SELECT * FROM tvlinks WHERE code=?", code) : null;
+      if (!r || r.expires <= now || r.tok) return E(404, "not_found", "That code has expired. Check the code on your TV.", origin);
+      const u = this.one("SELECT * FROM users WHERE id=?", s.uid); if (!u) return E(401, "session_not_found", "Please sign in again.", origin);
+      const t = newToken();
+      this.sql.exec("INSERT INTO sessions (h,uid,created,expires,seen) VALUES (?,?,?,?,?)", await sha256(t), u.id, now, now + SESSION_MS, now);
+      this.sql.exec("UPDATE tvlinks SET uid=?, tok=?, approved=? WHERE code=?", u.id, t, now, code);
+      return J({ ok: true, dev: r.dev, name: this.userOut(u).user_metadata.display_name, email: u.email }, 200, origin);
+    }
+    return E(404, "not_found", "Not found.", origin);
+  }
+
   async admin(req, p, b) {
     const key = req.headers.get("X-Admin-Key") || "";
     if (!this.env.ADMIN_KEY || !eq(key, this.env.ADMIN_KEY)) return E(401, "unauthorized", "Unauthorized.", "");
@@ -304,7 +378,7 @@ export class Accounts {
     }
     if (p === "/admin/test" && req.method === "DELETE") {
       const ids = this.sql.exec("SELECT id FROM users WHERE test=1 OR email LIKE 'test-%'").toArray().map((r) => r.id);
-      for (const id of ids) { this.sql.exec("DELETE FROM sessions WHERE uid=?", id); this.sql.exec("DELETE FROM udata WHERE uid=?", id); this.sql.exec("DELETE FROM users WHERE id=?", id); }
+      for (const id of ids) { this.sql.exec("DELETE FROM sessions WHERE uid=?", id); this.sql.exec("DELETE FROM udata WHERE uid=?", id); this.sql.exec("DELETE FROM tvlinks WHERE uid=?", id); this.sql.exec("DELETE FROM users WHERE id=?", id); }
       return J({ removed: ids.length });
     }
     if (p === "/admin/qa-session" && req.method === "POST") {

@@ -187,7 +187,7 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
       + cardOnly()
       + spotsHtml(s)
       + '<ul class="perks"><li>Your own spot in the Cable Roku beta channel, with new Roku builds before anyone else</li>'
-      + '<li>A direct line to tell us what works and what doesn\u2019t</li><li>Open to everyone — no Cable+ needed</li>'
+      + '<li>A direct line to tell us what works and what doesn\u2019t</li><li>Your first 2 months of Cable+ free \u2014 paid testers get it on their Cable account</li>'
       + '<li>The beta runs for up to 120 days, per Roku\u2019s rules for beta channels</li></ul>'
       + '<form id="f" novalidate autocomplete="on">'
       + '<div class="f"><label class="l" for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="80" required></div>'
@@ -272,7 +272,11 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
       + '<div class="steps"><h2>2 months of Cable+ on your Cable account</h2><p style="margin:0;font-size:.93rem">Sign in to Cable at watch.cable-tv.workers.dev with the email you used here'
       + (cp.emails && cp.emails.length ? ' (<b>' + cp.emails.map(esc).join("</b> or <b>") + '</b>)' : '') + ' and Cable+ turns on by itself on every device you sign in to'
       + (cp.state === "granted" ? '. It\u2019s on your account now, until ' + esc(day(cp.until)) + '.' : ', until ' + esc(day(cp.until)) + '.') + '</p></div>';
-    if (j.install && j.install.code) h += '<div class="inst"><h2>Install the Cable Roku beta</h2><p style="margin:0 0 6px;font-size:.93rem">Signed in to your Roku account, open <a href="' + esc(j.install.url) + '" rel="noopener">' + esc(j.install.url.replace(/^https:\/\//, "")) + '</a> and add the channel, or add a channel with the access code <b class="ac">' + esc(j.install.code) + '</b> at my.roku.com. It shows up on your Roku home screen (it can take up to a day, or check for updates in Settings \u2192 System).</p></div>';
+    if (j.install && j.install.code) h += '<div class="inst"><h2>Install the Cable Roku beta</h2><ol style="margin:0 0 6px;padding-left:1.2em;font-size:.93rem;line-height:1.5">'
+      + '<li>Sign in at <b>my.roku.com</b> with your Roku account, then go to <b>Account \u2192 Add channel with a code</b> (or open <a href="' + esc(j.install.url) + '" rel="noopener">' + esc(j.install.url.replace(/^https:\/\//, "")) + '</a>).</li>'
+      + '<li>Enter the access code <b class="ac">' + esc(j.install.code) + '</b> and choose <b>Add channel</b>. The Cable beta shows up on your Roku home screen (it can take up to a day, or go to <b>Settings \u2192 System \u2192 System update \u2192 Check now</b>).</li>'
+      + '<li>On your Roku, open Cable \u2192 <b>Settings \u2192 Cable account</b> and sign in with your phone: go to <b>watch.cable-tv.workers.dev/link</b> (or scan the code on screen) and enter the code your TV shows. Use the Cable account with the email from your sign-up and your 2 months of Cable+ turn on by themselves.</li>'
+      + '</ol></div>';
     if (j.token) h += '<div class="priv"><b>Come back to this page anytime</b> with your private link (bookmark it, don\u2019t share it):<input type="text" id="pl" readonly value="' + esc(link) + '" aria-label="Your private link"><button class="btn alt" type="button" id="plc">Copy link</button></div>';
     return h;
   }
@@ -298,10 +302,12 @@ a.btn{text-decoration:none;text-align:center;line-height:1}
     stop();
     app.innerHTML = '<div class="ok"><div class="tag">' + TV + ' Roku Beta Project</div><h1>Payment received \u2014 you\u2019re spot #' + esc(j.spot) + '</h1>'
       + '<div class="big">#' + esc(j.spot) + '</div><p>Spot #' + esc(j.spot) + ' of ' + esc(j.cap || 20) + ' is yours. Thanks for backing Cable on Roku.</p>'
-      + (j.email ? '<p>Chase will send your Roku beta invite to<br><span class="em">' + esc(j.email) + '</span></p>' : '<p>Chase will send your Roku beta invite to the Roku email you signed up with.</p>')
+      + (j.install && j.install.code ? '<p>Your Roku beta access code and install steps are below.</p>'
+        : (j.email ? '<p>Chase will send your Roku beta invite to<br><span class="em">' + esc(j.email) + '</span></p>' : '<p>Chase will send your Roku beta invite to the Roku email you signed up with.</p>'))
       + '<div class="steps"><h2>What happens next</h2><ol>'
-      + '<li>Watch that inbox for your Cable Roku beta invite link.</li>'
-      + '<li>Open the link signed in to that Roku account and add the Cable beta channel. It shows up on your Roku home screen.</li>'
+      + (j.install && j.install.code ? '<li>Add the Cable beta channel to your Roku with the access code below (steps under \u201cInstall the Cable Roku beta\u201d).</li>'
+        : '<li>Watch that inbox for your Cable Roku beta invite link.</li>'
+        + '<li>Open the link signed in to that Roku account and add the Cable beta channel. It shows up on your Roku home screen.</li>')
       + '<li>Use it, and report any bugs you find. Please keep beta builds private.</li>'
       + '<li>The beta runs for up to 120 days, per Roku\u2019s rules for beta channels.</li>'
       + '</ol></div>' + memberHtml(j) + '</div>';

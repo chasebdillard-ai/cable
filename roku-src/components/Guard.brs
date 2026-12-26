@@ -417,3 +417,59 @@ sub nwArrived(ev as Object)
         cbCrash(e, "nwArrived")
     end try
 end sub
+
+sub acctRecheck()
+    try
+        acctRecheckRun()
+    catch e
+        cbCrash(e, "acctRecheck")
+    end try
+end sub
+
+sub acctPollFire()
+    try
+        acctPollFireRun()
+    catch e
+        cbCrash(e, "acctPollFire")
+    end try
+end sub
+
+sub onAcctPlus(ev as Object)
+    try
+        onAcctPlusRun(ev)
+    catch e
+        cbCrash(e, "onAcctPlus")
+    end try
+end sub
+
+sub onAcctOut(ev as Object)
+    try
+        onAcctOutRun(ev)
+    catch e
+        cbCrash(e, "onAcctOut")
+    end try
+end sub
+
+sub onAcctStart(ev as Object)
+    try
+        onAcctStartRun(ev)
+    catch e
+        cbCrash(e, "onAcctStart")
+    end try
+end sub
+
+sub onAcctPoll(ev as Object)
+    try
+        onAcctPollRun(ev)
+    catch e
+        cbCrash(e, "onAcctPoll")
+    end try
+end sub
+
+sub onAcctJoinQR(ev as Object)
+    try
+        onAcctJoinQRRun(ev)
+    catch e
+        cbCrash(e, "onAcctJoinQR")
+    end try
+end sub

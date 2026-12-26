@@ -76,33 +76,59 @@ function perksTerm(h as String) as Integer
     return 0
 end function
 
+' Cable+ on this Roku: a valid code here OR the signed-in Cable account's Cable+ (Acct.brs, 4.1.0)
 function perksOn() as Boolean
+    if perksCodeOn() then return true
+    return acctPlusOn()
+end function
+
+function perksCodeOn() as Boolean
     st = m.perksSt
     if st = invalid or st.h = invalid then return false
     if cbTrue(st.life) then return true
     return cbNum(st.until) > cbNowSec()
 end function
 
-function perksDaysLeft() as Integer
-    if not perksOn() then return 0
+function perksCodeLife() as Boolean
+    return perksCodeOn() and cbTrue(m.perksSt.life)
+end function
+
+function perksCodeDays() as Integer
+    if not perksCodeOn() or perksCodeLife() then return 0
     s = cbNum(m.perksSt.until) - cbNowSec()
     d = Int(s / 86400)
     if d * 86400 < s then d = d + 1
     return d
 end function
 
+' days left of whichever runs longer (a code here or the account's Cable+); 0 when off or lifetime
+function perksDaysLeft() as Integer
+    if not perksOn() then return 0
+    a = perksCodeDays()
+    b = acctPlusDays()
+    if b > a then return b
+    return a
+end function
+
+function perksLife() as Boolean
+    return perksCodeLife() or acctPlusLife()
+end function
+
 function perksBadge() as String
     if not perksOn() then return ""
-    if cbTrue(m.perksSt.life) then return "PERKS " + Chr(183) + " FOUNDER"
-    return "PERKS " + Chr(183) + " " + perksDaysLeft().toStr() + " DAYS"
+    if perksCodeLife() then return "CABLE+ " + Chr(183) + " FOUNDER"
+    if acctPlusLife() then return "CABLE+"
+    return "CABLE+ " + Chr(183) + " " + perksDaysLeft().toStr() + " DAYS"
 end function
 
 function perksLabel() as String
-    if not perksOn() then return "Not a member on this Roku"
-    if cbTrue(m.perksSt.life) then return "Founder " + Chr(183) + " Lifetime"
-    d = perksDaysLeft()
-    if d = 1 then return "Member " + Chr(183) + " 1 day left"
-    return "Member " + Chr(183) + " " + d.toStr() + " days left"
+    if not perksOn() then return "No Cable+ on this Roku"
+    if perksCodeLife() then return "Founder " + Chr(183) + " Lifetime"
+    ' the account's Cable+ shows its date when it runs at least as long as a code here
+    if acctPlusOn() and (acctPlusLife() or acctPlusDays() >= perksCodeDays()) then return acctPlusText()
+    d = perksCodeDays()
+    if d = 1 then return "Cable+ code " + Chr(183) + " 1 day left"
+    return "Cable+ code " + Chr(183) + " " + d.toStr() + " days left"
 end function
 
 ' web nag(): toast, then the Perks panel
@@ -150,7 +176,12 @@ sub perksClear()
     m.perksSt = invalid
     cbRegDel("cable3", "perks")
     cbRegDel("cable2", "perks")
-    if m.pset <> invalid and m.T.member = 1
+    if not perksOn() then perksLapse()
+end sub
+
+' Cable+ ended on this Roku (code removed / revoked, account's Cable+ over, signed out): member themes go back to the default
+sub perksLapse()
+    if m.pset <> invalid and m.T <> invalid and m.T.member = 1
         m.pset.theme = "modern"
         pdSave()
         themeSet("modern")
@@ -206,6 +237,7 @@ end function
 ' ---------- Donors / Cable Perks panel ----------
 sub perksOpen()
     modalCustom("perks", perksDraw, perksKey, {sel: 0})
+    if m.acct <> invalid and cbNowSec() - cbNum(m.acct.chk) > 60 then acctCheck(false)
 end sub
 
 function perksBtns() as Object
@@ -213,11 +245,21 @@ function perksBtns() as Object
     if perksOn()
         b.push("My Channels (9999" + Chr(8211) + "9997)")
         if m.perksCfg <> invalid and m.perksCfg.polls.count() > 0 then b.push("Vote: " + cbStr(m.perksCfg.polls[0].q))
-        b.push("Enter another code")
-        b.push("Remove code from this Roku")
+        if perksCodeOn()
+            b.push("Enter another code")
+            b.push("Remove code from this Roku")
+        else
+            b.push("Enter a code")
+        end if
     else
+        b.push("Get Cable+ (card checkout on your phone)")
         b.push("Enter a code")
         b.push("How to get a code")
+    end if
+    if m.acct = invalid
+        b.push("Sign in to your Cable account")
+    else
+        b.push("Account: " + Left(acctName(), 26))
     end if
     return b
 end function
@@ -274,7 +316,7 @@ sub perksDraw(md as Object)
         by = by + 66
     end for
     ' program
-    mkLbl(g, "Cable Perks Program", 938, 214, 600, 34, "b", 700, 26, tc("txt"))
+    mkLbl(g, "Cable+", 938, 214, 600, 34, "b", 700, 26, tc("txt"))
     price = "$10"
     if m.perksCfg <> invalid and m.perksCfg.price <> invalid then price = cbStr(m.perksCfg.price)
     pl = "$10 for 31 days " + Chr(183) + " $25 for 3 months " + Chr(183) + " $65 for a year"
@@ -313,6 +355,10 @@ function perksKey(md as Object, k as String) as Boolean
             ownMenu()
         else if Left(b, 5) = "Vote:"
             pollOpen()
+        else if Left(b, 7) = "Get Cab"
+            acctJoinOpen()
+        else if Left(b, 7) = "Sign in" or Left(b, 8) = "Account:"
+            acctMenu()
         else if Left(b, 6) = "Remove"
             modalChoose("Remove your code?", "Cable Perks features lock again on this Roku. You can enter the code again later.", ["Cancel", "Remove"], "perksClear")
         else if Left(b, 3) = "How"

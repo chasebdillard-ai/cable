@@ -165,6 +165,7 @@ sub featureModalDone(action as String, choice as Integer, value as Dynamic)
     mineModalDone(action, choice, value)
     settingsModalDone(action, choice, value)
     perksModalDone(action, choice, value)
+    acctModalDone(action, choice, value)
     vodModalDone(action, choice)
     cwModalDone(action, choice, value)
     if action = "remAlert"

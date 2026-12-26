@@ -1,4 +1,13 @@
-# Cable for Roku 4.0.4 (source)
+# Cable for Roku 4.1.0 (source)
+
+4.1.0 (2026-12-24, beta): Cable accounts on Roku. Settings > Cable account (and the Cable+ panel) signs in with a link code:
+the Roku shows a 6-character code, watch.cable-tv.workers.dev/link and a QR (`Acct.brs`, `AcctTask`); the viewer signs in or
+confirms on a phone/computer at link/ and the Roku gets its own session from cable-accounts (`/tv/start`, `/tv/poll`; the page uses
+`/tv/check`, `/tv/approve`), kept in registry cable3/acct. Cable+ from the account comes from cable-play `GET /plus` (card
+subscription by account email, Cable Points days, gifts such as the Roku Beta Project's 2 months, owner accounts) and is checked at
+launch, every 30 minutes, after sign-in and when the Cable+ panel opens; `perksOn()` = a valid code OR the account's Cable+, shown as
+"Cable+ active until <date>". Codes work as before. No payment on the Roku: "Get Cable+" shows a QR to /join. Sign out = `/logout`.
+The zip is roku-app/cable-roku-4.1.0.zip; roku-app/cable-roku.zip stays on the stable build until Chase confirms 4.1.0.
 
 4.0.4 (2026-12-23): Fixed bottom-left (`bl`) and top-right (`tr`) corner bug placement in `Live.brs` (`bugDraw`) and `scripts/build_roku.py`, so WBtv (ch. 50), WWE TV (ch. 63), and Cable Perks Movie Night (ch. 398) render in the bottom-left corner matching the web app.
 

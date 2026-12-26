@@ -27,7 +27,7 @@ function setItems() as Object
     l.push({k: "cb", l: "Caption background", v: optLabel("cb", s.cb)})
     l.push({k: "rm", l: "Reduce motion", v: optLabel("rm", s.rm)})
     l.push({k: "lite", l: "Cable Lite (faster on older Rokus)", v: optLabel("lite", liteVal())})
-    l.push({k: "ver", l: "Cable version", v: "4.0.2 " + Chr(183) + " What" + Chr(8217) + "s new"})
+    l.push({k: "ver", l: "Cable version", v: m.version + " " + Chr(183) + " What" + Chr(8217) + "s new"})
     l.push({k: "prof", l: "Profiles " + Chr(183) + " Who's watching", v: pfCur().name + " " + Chr(183) + " Add more"})
     l.push({k: "sync", l: "Sync profiles to another device", v: "Code or backup"})
     l.push({k: "cwlink", l: "Link Cable Sync " + Chr(183) + " Continue Watching", v: cwLabel()})
@@ -39,7 +39,7 @@ function setItems() as Object
     l.push({k: "mvn", l: "Multiview layout", v: "2 pictures"})
     l.push({k: "ctype", l: "Channel types", v: ctypeLabel() + " channels " + perksTag("")})
     l.push({k: "remote", l: "Phone remote", v: "Pair"})
-    l.push({k: "account", l: "Sign in / create account", v: ""})
+    l.push({k: "account", l: "Cable account " + Chr(183) + " Cable+", v: acctLabel()})
     l.push({k: "app", l: "Get the App / Watch on TV", v: ""})
     l.push({k: "donate", l: "Donate " + Chr(183) + " Cash App or Venmo", v: "$cableOfficial " + Chr(183) + " @OfficialCable"})
     l.push({k: "clrcw", l: "Clear Continue Watching", v: ""})
@@ -214,7 +214,7 @@ sub settingsOpen(k as String)
     else if k = "pc"
         parentalMenu()
     else if k = "ver"
-        modalInfo("Cable 4.0.2 for Roku", "New in 4.0: the new Cable from the web, Fire TV and Google TV" + Chr(8212) + "a bouncing logo intro, the Porcelain look (navy, porcelain and gold, Inter and Sora type), personal profiles with their own accent color, a " + Chr(8220) + "Good evening" + Chr(8221) + " Home with Because you watched and your top genres, favorite channels first in the guide, a new On Demand (Featured, Movies, TV Shows, Kids; show, movie, genre, network, decade and actor pages) and instant, typo-tolerant search across channels, shows, movies, episodes, networks, genres and actors. The classic On Demand menus are one button away." + Chr(10) + Chr(10) + "Version " + m.version)
+        modalInfo("Cable " + m.version + " for Roku", "New in 4.1: sign in to your Cable account with your phone (Settings > Cable account: go to watch.cable-tv.workers.dev/link or scan the code, then enter the code shown here). Cable+ on your account" + Chr(8212) + "a card subscription, Cable Points days or the Roku Beta Project gift" + Chr(8212) + "now turns Cable+ on here too, with the date it runs until. Cable+ codes still work." + Chr(10) + Chr(10) + "New in 4.0: the new Cable from the web, Fire TV and Google TV" + Chr(8212) + "a bouncing logo intro, the Porcelain look (navy, porcelain and gold, Inter and Sora type), personal profiles with their own accent color, a " + Chr(8220) + "Good evening" + Chr(8221) + " Home with Because you watched and your top genres, favorite channels first in the guide, a new On Demand (Featured, Movies, TV Shows, Kids; show, movie, genre, network, decade and actor pages) and instant, typo-tolerant search across channels, shows, movies, episodes, networks, genres and actors. The classic On Demand menus are one button away." + Chr(10) + Chr(10) + "Version " + m.version)
     else if k = "prof"
         introReopen()
     else if k = "sync"
@@ -233,7 +233,7 @@ sub settingsOpen(k as String)
     else if k = "remote"
         openPair()
     else if k = "account"
-        modalInfo("Sign in / create account", "Cable accounts live in the web app (watch.cable-tv.workers.dev > Settings > Sign in). Once you" + Chr(8217) + "re signed in there, open Sync profiles on your phone to get a code, then enter it here under Sync profiles to bring your profiles and favorites to this Roku.")
+        acctMenu()
     else if k = "app"
         odGo("app", {})
     else if k = "donate"
