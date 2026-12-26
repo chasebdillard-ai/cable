@@ -1,18 +1,3 @@
-amanda show the 102 episode 2 the amanda show	101848
-amanda show the 103 episode 3 the amanda show	101849
-amanda show the 104 episode 4 the amanda show	101850
-amanda show the 105 episode 5 the amanda show	101851
-amanda show the 106 episode 6 the amanda show	101852
-amanda show the 107 episode 7 the amanda show	101853
-amanda show the 108 episode 8 stvr the amanda show	101854
-amanda show the 109 episode 9 the amanda show	101855
-amanda show the 110 episode 10 the amanda show	101856
-amanda show the 111 episode 11 the amanda show	101857
-amanda show the 112 episode 12 stvr the amanda show	101858
-amanda show the 113 episode 13 the amanda show	101859
-amanda show the 201 episode 14 the amanda show	101860
-amanda show the 202 episode 15 the amanda show	101861
-amanda show the 203 episode 16 the amanda show	101862
 amanda show the 204 episode 17 the amanda show	101863
 amanda show the 205 episode 18 the amanda show	101864
 amanda show the 206 episode 19 the amanda show	101865
@@ -3998,3 +3983,18 @@ joe rogan experience 1008 cody garbrandt & urijah faber the joe rogan experience
 joe rogan experience 1009 james damore the joe rogan experience	105845
 joe rogan experience 1010 brian redban the joe rogan experience	105846
 joe rogan experience 1011 tom papa the joe rogan experience	105847
+joe rogan experience 1012 brendan schaub the joe rogan experience	105848
+joe rogan experience 1013 cameron hanes the joe rogan experience	105849
+joe rogan experience 1014 dave smith the joe rogan experience	105850
+joe rogan experience 1015 reggie watts the joe rogan experience	105851
+joe rogan experience 1016 whitney cummings the joe rogan experience	105852
+joe rogan experience 1017 jim norton the joe rogan experience	105853
+joe rogan experience 1018 alonzo bodden the joe rogan experience	105854
+joe rogan experience 1019 bryan fogel the joe rogan experience	105855
+joe rogan experience 1020 amy alkon the joe rogan experience	105856
+joe rogan experience 1021 russell brand the joe rogan experience	105857
+joe rogan experience 1022 eric weinstein the joe rogan experience	105858
+joe rogan experience 1023 christina p the joe rogan experience	105859
+joe rogan experience 1024 bert kreischer the joe rogan experience	105860
+joe rogan experience 1025 greg fitzsimmons the joe rogan experience	105861
+joe rogan experience 1026 brian redban the joe rogan experience	105862

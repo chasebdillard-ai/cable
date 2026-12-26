@@ -1,13 +1,3 @@
-fetch with ruff ruffman s1 e3 how to get out your inner hip hop fetch with ruff ruffman	97841
-fetch with ruff ruffman s1 e4 cats i thought you said kites fetch with ruff ruffman	97842
-fetch with ruff ruffman s1 e5 ye olde colonial episode fetch with ruff ruffman	97843
-fetch with ruff ruffman s1 e6 saturday night with a slight fever fetch with ruff ruffman	97844
-fetch with ruff ruffman s1 e7 to bee or not to bee fetch with ruff ruffman	97845
-fetch with ruff ruffman s1 e8 blt for breakfast fetch with ruff ruffman	97846
-fetch with ruff ruffman s1 e9 the mystery of the missing thing in the haunted castle fetch with ruff ruffman	97847
-fetch with ruff ruffman s1 e10 this old lemonade stand fetch with ruff ruffman	97848
-fetch with ruff ruffman s1 e11 its raining cats and dogs fetch with ruff ruffman	97849
-fetch with ruff ruffman s1 e12 that doesnt float my boat fetch with ruff ruffman	97850
 fetch with ruff ruffman s1 e13 send in the clowns fetch with ruff ruffman	97851
 fetch with ruff ruffman s1 e14 grandma ruffmans recipe for success fetch with ruff ruffman	97852
 fetch with ruff ruffman s1 e15 tryin chef fetch with ruff ruffman	97853
@@ -3013,11 +3003,9 @@ s3 e10 the reckoning b3 t02 beauty and the beast 1987	100859
 s3 e11 legacies b4 t03 beauty and the beast 1987	100860
 american justice target mafia 1993 episode 1 3 american justice	100861
 american justice target mafia 1993 episode 4 5 american justice	100862
-06 the lindbergh baby kidnapping investigation reopened forensic files rare specials	100863
 02 eight men out forensic files rare specials	100864
 home movies s01e01 get away from my mom 1 home movies	100865
 home movies s01e02 i dont do well in parent teacher conferences 2 home movies	100866
-home movies s01e03 the art of the sucker punch 3 home movies	100867
 home movies s01e04 brendon gets rabies 4 home movies	100868
 home movies s01e05 yoko 5 home movies	100869
 home movies s01e06 directors cut 6 home movies	100870
@@ -3040,7 +3028,6 @@ home movies s02e09 class trip 9 home movies	100886
 home movies s02e10 history 10 home movies	100887
 home movies s02e11 writers block 11 home movies	100888
 home movies s02e12 pizza club 12 home movies	100889
-home movies s02e13 the wedding 13 home movies	100890
 home movies s03e01 shore leave 1 home movies	100891
 home movies s03e02 breaking up is hard to do 2 home movies	100892
 home movies s03e03 bad influences 3 home movies	100893
@@ -3049,14 +3036,12 @@ home movies s03e05 fours company 5 home movies	100895
 home movies s03e06 renaissance 6 home movies	100896
 home movies s03e07 my cheatin heart 7 home movies	100897
 home movies s03e08 guitarmaggedon 8 home movies	100898
-home movies s03e09 storm warning 9 home movies	100899
 home movies s03e10 time to pay the price 10 home movies	100900
 home movies s03e11 broken dreams 11 home movies	100901
 home movies s03e12 stowaway 12 home movies	100902
 home movies s03e13 coffins and cradels 13 home movies	100903
 home movies s04e01 camp 1 home movies	100904
 home movies s04e02 bye bye greasy 2 home movies	100905
-home movies s04e03 the heart smashers 3 home movies	100906
 home movies s04e04 everybodys entitled to my opinion 4 home movies	100907
 home movies s04e05 the wizards baker 5 home movies	100908
 home movies s04e06 psycho delicate 6 home movies	100909
@@ -3998,3 +3983,18 @@ s07e120 wheel of fortune nbc 1981 06 18 1683 wheel of fortune 1975 1981	101844
 s07e187 wheel of fortune nbc 1981 09 22 wheel of fortune 1975 1981	101845
 s07e255 wheel of fortune nbc 1981 12 25 1818 clip wheel of fortune 1975 1981	101846
 amanda show the 101 pilot the amanda show	101847
+amanda show the 102 episode 2 the amanda show	101848
+amanda show the 103 episode 3 the amanda show	101849
+amanda show the 104 episode 4 the amanda show	101850
+amanda show the 105 episode 5 the amanda show	101851
+amanda show the 106 episode 6 the amanda show	101852
+amanda show the 107 episode 7 the amanda show	101853
+amanda show the 108 episode 8 stvr the amanda show	101854
+amanda show the 109 episode 9 the amanda show	101855
+amanda show the 110 episode 10 the amanda show	101856
+amanda show the 111 episode 11 the amanda show	101857
+amanda show the 112 episode 12 stvr the amanda show	101858
+amanda show the 113 episode 13 the amanda show	101859
+amanda show the 201 episode 14 the amanda show	101860
+amanda show the 202 episode 15 the amanda show	101861
+amanda show the 203 episode 16 the amanda show	101862

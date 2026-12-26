@@ -1,4 +1,3 @@
-battlebots s2 e1	57368
 battlebots s2 e2	57369
 battlebots 03f2c330 4b62 4afb 9ffe 10b07a457126	57370
 battlebots s2 e3	57371
@@ -3998,3 +3997,4 @@ legend s1 e8 bone of contention	61405
 legend s1 e9 revenge of the herd	61406
 legend s1 e10 fall of a legend	61407
 legend s1 e11 clueless in san francisco	61408
+legend s1 e12 skeletons in the closet	61409

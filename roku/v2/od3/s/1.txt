@@ -1,4 +1,3 @@
-stardom road to osaka dream cinderella day 1 13 12 20	53032
 stardom road to yokohama dream cinderella 26 03 21	53033
 stardom tokyo dream cinderella special edition 12 06 21	53034
 terminus 3 21 07 22	53035
@@ -3998,3 +3997,4 @@ battlebots s2 e11 h2	57364
 battlebots s2 e12 part 1	57365
 battlebots s2 e12 part 2	57366
 battlebots s2 e13	57367
+battlebots s2 e1	57368

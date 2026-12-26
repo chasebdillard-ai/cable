@@ -1,4 +1,3 @@
-behind the music genesis behind the music	65439
 behind the music heart behind the music	65440
 behind the music marianne faithfull behind the music	65441
 behind the music milli vanilli behind the music	65442
@@ -3998,3 +3997,4 @@ murder she wrote s1 e11 capitol offense	69545
 cagney & lacey s1 e3 beyond the golden door	69546
 judging amy s1 e8	69547
 hart to hart s1 e5 you made me kill you	69548
+murder she wrote s1 e12 broadway malody	69549
