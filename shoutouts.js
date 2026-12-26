@@ -214,6 +214,8 @@
     var g = gate(); if (g === null) return h + busy(); if (g) return h + g;
     if (!F) F = fresh();
     var q = ME.quota || {}, o = OBY[F.occ] || OBY.birthday, ci = chInfo(F.ch), durs = (ME.cfg && ME.cfg.durations) || [30, 60, 120, 180];
+    var paid = !!(cur() && cur().a && cur().a.paid); // Points Shop: a shoutout paid with Cable Points (outside the monthly limit)
+    if (paid) h += '<div class="so-q">\ud83e\ude99 Paid with ' + (cur().a.cost || 300) + ' Cable Points \u00b7 outside your monthly shoutouts \u00b7 refunded if it isn\u2019t approved</div>'; else
     h += '<div class="so-q">' + (ME.owner ? "Owner: no monthly limit" : (q.left > 0 ? q.left + " of " + q.per_month + " shoutouts left this month" : "You\u2019ve used this month\u2019s shoutouts" + (q.resets ? " \u00b7 next one opens " + esc(day(q.resets)) : ""))) + '<button type="button" class="cx-f so-lnk" data-so="mine">My shoutouts \u203a</button></div>';
     h += '<div class="so-body"><h3>Occasion</h3><div class="so-occs">' + OCC.map(function (x, i) {
       return '<button type="button" class="cx-f so-occ so-o-' + x.id + (F.occ === x.id ? " on" : "") + (i === 0 ? " cx-auto" : "") + '" data-so="occ:' + x.id + '"><i>' + x.e + "</i><b>" + esc(x.label) + "</b></button>";
@@ -319,7 +321,12 @@
     if (F.sign.length > lim("sign")) return toast("Keep the sign-off to " + lim("sign") + " characters.");
     if (/https?:|www\.|@\w/.test(F.to + F.msg + F.sign)) return toast("Links and @handles can\u2019t go on screen.", 4000);
     var b = H.m.box.querySelector('[data-so="send"]'); if (b) { b.disabled = true; b.textContent = "Sending\u2026"; }
-    var ci = chInfo(F.ch);
+    var ci = chInfo(F.ch), pd = cur() && cur().a && cur().a.paid;
+    if (pd) return api("POST", "/shop/buy", { item: "shoutout", ph: ph(), kids: kids() ? 1 : 0, so: { occ: F.occ, to: F.to, msg: F.msg, sign: F.sign, ch: F.ch, chname: ci.name, chnum: String(ci.n || ""), start: F.start, dur: F.dur } }, function (err, j) {
+      if (err) { if (b) { b.disabled = false; b.innerHTML = "\ud83d\udce3 Send for approval"; } toast(err, 5000); return; }
+      F = null; try { W.CABLE_PLAY && W.CABLE_PLAY.refresh(); } catch (x) {} meLoad(function () { if (!H) return; H.st = [{ v: "mine" }]; paint(); });
+      toast("\ud83d\udce3 Sent with points! It\u2019s waiting for approval. Not approved = points back.", 5000);
+    });
     api("POST", "/so/new", { occ: F.occ, to: F.to, msg: F.msg, sign: F.sign, ch: F.ch, chname: ci.name, chnum: String(ci.n || ""), start: F.start, dur: F.dur, ph: ph() }, function (err, j) {
       if (err) { if (b) { b.disabled = false; b.innerHTML = "\ud83d\udce3 Send for approval"; } var f = j && j.field; toast(err, 5000); if (f && !isTV()) { var el = H && H.m.box.querySelector('[data-in="' + f + '"]'); if (el) try { el.focus(); } catch (x) {} } return; }
       F = null; meLoad(function () { if (!H) return; H.st = [{ v: "mine" }]; paint(); });

@@ -77,7 +77,11 @@
     }).catch(function () { CX.toast("Couldn't open the Cable+ Lounge. Check your connection.", 3500); leave(true); });
   }
   function track() { if (L && L.chan && L.ready) try { L.chan.track({ nm: L.nm, pm: CX.perk() ? 1 : 0, b: myBadge() }); } catch (e) {} }
-  function send(m) { if (!L || !L.chan || !L.ready) return false; m.s = sid; m.nm = L.nm; m.t = Date.now(); m.pm = 1; m.b = myBadge(); try { L.chan.send({ type: "broadcast", event: "m", payload: m }); } catch (e) { return false; } return true; }
+  function playOwns(k) { try { if (W.CABLE_PLAY && W.CABLE_PLAY.owns) return W.CABLE_PLAY.owns(k); var e = JSON.parse(localStorage.getItem("cable_play_ent") || "null"), s = JSON.parse(localStorage.getItem("hvplus_session") || "null"), u = e && e.unlocks && e.unlocks[k]; if (!u || !s || !s.user || String(s.user.id).toLowerCase() !== e.uid) return false; return typeof u !== "object" || !u.until || u.until > Date.now(); } catch (x) { return false; } } // Points Shop unlocks (play.js)
+  var NC = ["#ff5a5f", "#ffb400", "#3ddc84", "#4fc3f7", "#b388ff", "#ff80ab", "#ffd54f", "#80cbc4"]; // Points Shop name colors (points.js COLORS)
+  function myColor() { try { var P = W.CABLE_PLAY, c = P && P.me && P.me() && P.me().unlocks ? P.me().unlocks.namecolor : null; if (!c) { var e = JSON.parse(localStorage.getItem("cable_play_ent") || "null"); c = playOwns("namecolor") && e && e.unlocks ? e.unlocks.namecolor : null; } return NC.indexOf(c) >= 0 ? c : ""; } catch (x) { return ""; } }
+  function ncStyle(c) { return NC.indexOf(c) >= 0 ? ' style="color:' + c + '"' : ""; }
+  function send(m) { if (!L || !L.chan || !L.ready) return false; m.s = sid; m.nm = L.nm; m.t = Date.now(); m.pm = 1; m.b = myBadge(); var nc = myColor(); if (nc) m.nc = nc; try { L.chan.send({ type: "broadcast", event: "m", payload: m }); } catch (e) { return false; } return true; }
   function okRate(s, kind) {
     var now = Date.now(), Q = rxLog[s + kind] = (rxLog[s + kind] || []).filter(function (t) { return now - t < (kind === "r" ? 3000 : 20000); });
     if (Q.length >= (kind === "r" ? 6 : 10)) return false; Q.push(now); return true;
@@ -85,7 +89,7 @@
   function rx(m) {
     if (!L || !m || !m.s || muted[m.s] || m.pm !== 1) return;
     var B = W.CABLE_BADGES, b = B && B.BY && B.BY[m.b] ? m.b : "";
-    if (m.k === "c") { if (!okRate(m.s, "c")) return; var tx = clean(m.tx, 200); if (!tx || hasLink(tx)) return; msg(clean(m.nm, 20) || "Member", tx, b, m.s); return; }
+    if (m.k === "c") { if (!okRate(m.s, "c")) return; var tx = clean(m.tx, 200); if (!tx || hasLink(tx)) return; msg(clean(m.nm, 20) || "Member", tx, b, m.s, false, m.nc); return; }
     if (m.k === "r") { if (!okRate(m.s, "r")) return; if (REACT.indexOf(m.e) >= 0) float(m.e); }
   }
   function leave(silent) {
@@ -107,7 +111,7 @@
     tx = clean(tx, 200); if (!tx) return;
     if (hasLink(tx)) return CX.toast("Links can't be shared in the Lounge.");
     var r = rateOK(); if (r) return CX.toast(r);
-    if (send({ k: "c", tx: tx })) { msg(L.nm + " (you)", tx, myBadge(), sid); try { W.CABLE_BADGES && W.CABLE_BADGES.note("lounge"); } catch (e) {} }
+    if (send({ k: "c", tx: tx })) { msg(L.nm + " (you)", tx, myBadge(), sid, false, myColor()); try { W.CABLE_BADGES && W.CABLE_BADGES.note("lounge"); } catch (e) {} }
   }
   function react(e) {
     if (!L) return; if (!CX.perk()) return CX.nag("Reacting in the Cable+ Lounge");
@@ -116,12 +120,12 @@
     send({ k: "r", e: e }); float(e);
   }
   function sys(tx) { msg("", tx, "", "", true); }
-  function msg(nm, tx, b, s, isSys) {
+  function msg(nm, tx, b, s, isSys, nc) {
     if (!L) return;
-    L.msgs.push({ nm: nm, tx: tx, b: b, s: s, sys: isSys }); if (L.msgs.length > 80) L.msgs.shift();
+    L.msgs.push({ nm: nm, tx: tx, b: b, s: s, sys: isSys, nc: nc }); if (L.msgs.length > 80) L.msgs.shift();
     var f = ov && ov.querySelector(".lg-feed"); if (f && !(panel && panel.m.open)) {
       var d = D.createElement("div"); d.className = "pt-m" + (isSys ? " sys" : "");
-      d.innerHTML = (nm ? "<b>" + badgeIc(b) + CX.esc(nm) + "</b> " : "") + CX.esc(tx);
+      d.innerHTML = (nm ? "<b" + ncStyle(nc) + ">" + badgeIc(b) + CX.esc(nm) + "</b> " : "") + CX.esc(tx);
       f.appendChild(d); while (f.childNodes.length > 5) f.removeChild(f.firstChild);
       setTimeout(function () { d.classList.add("old"); }, 10000);
     }
@@ -217,7 +221,7 @@
   }
   function chatHTML() {
     var a = L.msgs.filter(function (x) { return !muted[x.s]; });
-    return a.length ? a.slice(-40).map(function (x) { return '<div class="pt-m' + (x.sys ? " sys" : "") + '">' + (x.nm ? "<b>" + badgeIc(x.b) + CX.esc(x.nm) + "</b> " : "") + CX.esc(x.tx) + "</div>"; }).join("") : '<div class="pt-m sys">' + (L.ready ? "It's quiet in here. Say hi!" : "Connecting\u2026") + "</div>";
+    return a.length ? a.slice(-40).map(function (x) { return '<div class="pt-m' + (x.sys ? " sys" : "") + '">' + (x.nm ? "<b" + ncStyle(x.nc) + ">" + badgeIc(x.b) + CX.esc(x.nm) + "</b> " : "") + CX.esc(x.tx) + "</div>"; }).join("") : '<div class="pt-m sys">' + (L.ready ? "It's quiet in here. Say hi!" : "Connecting\u2026") + "</div>";
   }
   function pplHTML() {
     var ks = Object.keys(L.people).filter(function (k) { return !muted[k]; }); if (!ks.length) return '<div class="pt-m sys">Just you so far.</div>';

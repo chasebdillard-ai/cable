@@ -19,6 +19,7 @@
     ["founder", "\ud83d\udc51", "Founder", "Lifetime Cable+ member", 100],
     ["streak30", "\ud83c\udfc6", "Cable Lifer", "Watch 30 days in a row", 90],
     ["fantasychamp", "\ud83c\udfc6", "Fantasy Champion", "Win a Fantasy Network league, or finish #1 in its Global League for a week", 88],
+    ["premseat", "\ud83c\udf9f", "Premiere Night VIP", "Reserve a Premiere Night seat in the Points Shop", 60],
     ["pickem", "\ud83e\udd47", "Pick \u2019Em Champ", "Win a Pick \u2019Em event in Cable Play (Pick \u2019Em Pro)", 85],
     ["fantasywin", "\ud83e\udd4a", "Fantasy Winner", "Win a weekly matchup in Fantasy Network", 65],
     ["finisher", "\ud83c\udfc1", "Series Finisher", "Watch the last episode of a series in On Demand", 80],
@@ -185,7 +186,10 @@
   }
 
   /* ---------- public helpers ---------- */
-  function top(n) { var b = load(); return member() ? ranked(b.e).slice(0, n || 3) : []; }
+  function playOwns(k) { try { if (W.CABLE_PLAY && W.CABLE_PLAY.owns) return W.CABLE_PLAY.owns(k); var e = JSON.parse(localStorage.getItem("cable_play_ent") || "null"), s = JSON.parse(localStorage.getItem("hvplus_session") || "null"), u = e && e.unlocks && e.unlocks[k]; if (!u || !s || !s.user || String(s.user.id).toLowerCase() !== e.uid) return false; return typeof u !== "object" || !u.until || u.until > Date.now(); } catch (x) { return false; } } // Points Shop unlocks (play.js)
+  function slots() { var x = 0; try { x = W.CABLE_PLAY && W.CABLE_PLAY.invN ? W.CABLE_PLAY.invN("showcase") : (JSON.parse(localStorage.getItem("cable_play_ent") || "{}").inv || {}).showcase || 0; } catch (e) {} return Math.min(3, +x || 0); } // Points Shop: extra showcase slots
+  function top(n) { var b = load(), e = {}, k; for (k in b.e) e[k] = b.e[k]; if (playOwns("badge:premseat") && !e.premseat) e.premseat = 1; var L = ranked(e), m = member(), x = slots(); // badges you earned while a member show if you're a member or bought showcase slots
+    if (!m) L = x ? L : (e.premseat ? ["premseat"] : []); return L.slice(0, (n || 3) + x); }
   function icons(ids) { return (ids || []).filter(function (id) { return BY[id]; }).map(function (id) { return '<i class="bd-ic" title="' + CX.esc(BY[id][2]) + '">' + BY[id][1] + "</i>"; }).join(""); }
   function topHTML(n) { return icons(top(n)); }
   // 2026-12-24 Pick 'Em Pro: play.js reports each Pick 'Em event this account won (the cable-play worker decides); the

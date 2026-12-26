@@ -14,6 +14,8 @@
      If Cable+ ends, the profiles past the first 6 are hidden (never deleted) and come back with Cable+; an animated avatar
      falls back to the profile's regular one. */
   function plusOn() { try { return !!(W.CABLE_PERKS && W.CABLE_PERKS.on()); } catch (e) { return false; } }
+  function playOwns(k) { try { if (W.CABLE_PLAY && W.CABLE_PLAY.owns) return W.CABLE_PLAY.owns(k); var e = JSON.parse(localStorage.getItem("cable_play_ent") || "null"), s = JSON.parse(localStorage.getItem("hvplus_session") || "null"), u = e && e.unlocks && e.unlocks[k]; if (!u || !s || !s.user || String(s.user.id).toLowerCase() !== e.uid) return false; return typeof u !== "object" || !u.until || u.until > Date.now(); } catch (x) { return false; } } // Points Shop unlocks (play.js)
+  function axOn() { return plusOn() || playOwns("frame"); } // animated avatars: Cable+ or the Points Shop unlock
   function maxN() { return plusOn() ? MAXP : MAX; }
   function vis() { return plusOn() ? st.list.slice() : st.list.slice(0, MAX); }
   function hiddenN() { return Math.max(0, st.list.length - vis().length); }
@@ -64,7 +66,7 @@
   var pick = null, edit = false;
   var IMGRE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
   function okImg(u) { return typeof u === "string" && u.length < 40000 && IMGRE.test(u); }
-  function face(p) { var ax = p.ax && plusOn() && !okImg(p.img) ? axOf(p.ax) : null; if (ax) return '<span class="pf-ax pf-ax-' + ax[0] + '" aria-hidden="true">' + ax[1] + "</span>"; return okImg(p.img) ? '<img class="pf-ph" src="' + p.img + '" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">' : esc(p.av || AV[0]); }
+  function face(p) { var ax = p.ax && axOn() && !okImg(p.img) ? axOf(p.ax) : null; if (ax) return '<span class="pf-ax pf-ax-' + ax[0] + '" aria-hidden="true">' + ax[1] + "</span>"; return okImg(p.img) ? '<img class="pf-ph" src="' + p.img + '" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:inherit">' : esc(p.av || AV[0]); }
   // device photo -> 192px square JPEG data URL (small enough for localStorage + profile sync)
   function readPhoto(file, cb) {
     if (!file || !/^image\//.test(file.type || "image/")) { CX.toast("Pick a photo."); return; }
@@ -89,7 +91,7 @@
     fr.readAsDataURL(file);
   }
   W.CABLE_PFFACE = function (p) { return face(p || {}); };
-  function avHTML(p, extra) { return '<span class="pf-av" style="background:' + esc(p.col || COL[0])+'">' + face(p) + (p.kids ? '<span class="pf-kid">KIDS</span>' : "") + (extra || "") + "</span>"; }
+  function avHTML(p, extra) { return '<span class="pf-av" style="background:' + esc(p.col || COL[0])+'">' + face(p) + (p.kids ? '<span class="pf-kid">KIDS</span>' : "") + (playOwns("frame") ? '<span class="pf-fr" aria-hidden="true"></span>' : "") + (extra || "") + "</span>"; }
   function pickHTML() {
     var h = '<div class="cx-h">' + (edit ? "Manage profiles" : "Who's watching?") + '</div><div class="pf-grid">';
     vis().forEach(function (p) {
@@ -131,7 +133,7 @@
       if (CX.isTV()) h += '<div class="cx-row">' + NAMES.concat(["Profile " + (st.list.length + (isNew ? 1 : 0))]).map(function (n) { return '<button type="button" class="cx-f cx-b" data-nm="' + esc(n) + '">' + esc(n) + "</button>"; }).join("") + "</div>";
       h += '<span class="cx-lbl">Photo</span><div class="cx-row">' + (CX.isTV() ? '<span class="cx-sub" style="margin:0">Add a photo from your phone or computer. It shows here after you sync profiles.</span>' : '<button type="button" class="cx-f cx-b" data-ph="pick">\ud83d\udcf7 ' + (okImg(d.img) ? 'Change photo' : 'Choose a photo') + '</button>') + (okImg(d.img) ? '<button type="button" class="cx-f cx-b" data-ph="rm">Remove photo</button>' : '') + '</div>';
       h += '<span class="cx-lbl">' + (okImg(d.img) ? 'Or pick an avatar' : 'Avatar') + '</span><div class="pf-opts">' + AV.map(function (a) { return '<button type="button" class="cx-f pf-opt' + (a === d.av ? " sel" : "") + '" data-av="' + a + '">' + a + "</button>"; }).join("") + "</div>";
-      h += '<span class="cx-lbl">Animated avatars \u2726 Cable+</span><div class="pf-opts">' + AVX.map(function (a) { return '<button type="button" class="cx-f pf-opt pf-axo' + (a[0] === d.ax ? " sel" : "") + (plusOn() ? "" : " lk") + '" data-ax="' + a[0] + '" aria-label="Animated ' + a[0] + '"><span class="pf-ax pf-ax-' + a[0] + '">' + a[1] + "</span></button>"; }).join("") + "</div>";
+      h += '<span class="cx-lbl">Animated avatars \u2726 Cable+</span><div class="pf-opts">' + AVX.map(function (a) { return '<button type="button" class="cx-f pf-opt pf-axo' + (a[0] === d.ax ? " sel" : "") + (axOn() ? "" : " lk") + '" data-ax="' + a[0] + '" aria-label="Animated ' + a[0] + '"><span class="pf-ax pf-ax-' + a[0] + '">' + a[1] + "</span></button>"; }).join("") + "</div>";
       h += '<span class="cx-lbl">Color</span><div class="pf-opts">' + COL.map(function (c) { return '<button type="button" class="cx-f pf-opt' + (c === d.col ? " sel" : "") + '" data-col="' + c + '" style="background:' + c + '" aria-label="Color ' + c + '"></button>'; }).join("") + "</div>";
       h += W.cbH("pf-editor-extra", d, isNew) || "";
       h += '<div class="cx-row" style="margin-top:1.1rem"><button type="button" class="cx-f cx-b pri" data-e="save">Save</button><button type="button" class="cx-f cx-b" data-e="cancel">Cancel</button>' +
@@ -145,7 +147,7 @@
     if (!CX.isTV()) setTimeout(function () { var i = m.box.querySelector("#pf-name"); if (i && isNew) try { i.focus(); } catch (e) {} }, 60);
     m.box.addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-nm],[data-av],[data-ax],[data-col],[data-e],[data-x],[data-ph]"); if (!b) return;
-      if (b.dataset.ax) { if (!plusOn()) { m.close(); return CX.nag("Animated avatars"); } d.ax = d.ax === b.dataset.ax ? "" : b.dataset.ax; d.img = ""; return re('[data-ax="' + b.dataset.ax + '"]'); }
+      if (b.dataset.ax) { if (!axOn()) { m.close(); return CX.nag("Animated avatars"); } d.ax = d.ax === b.dataset.ax ? "" : b.dataset.ax; d.img = ""; return re('[data-ax="' + b.dataset.ax + '"]'); }
       if (b.dataset.ph === "rm") { d.img = ""; return re('[data-ph="pick"]'); }
       if (b.dataset.ph === "pick") {
         var fi = D.createElement("input"); fi.type = "file"; fi.accept = "image/*"; fi.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
@@ -206,6 +208,7 @@
   setTimeout(function () { try { if (!plusOn() && st.list.length > MAX && !vis().some(function (p) { return p.id === st.act; })) { CX.toast("Cable+ ended, so profiles past the first " + MAX + " are hidden for now. They\u2019re saved."); switchTo("p1"); } } catch (e) {} }, 4000);
   (function () { var c = D.createElement("style"); c.textContent = ".pf-ax{display:inline-block;line-height:1}.pf-ax-fire,.pf-ax-heart{animation:pfxp 1.2s ease-in-out infinite}.pf-ax-party,.pf-ax-wave{animation:pfxw 1.4s ease-in-out infinite;transform-origin:70% 80%}.pf-ax-ufo,.pf-ax-ghost{animation:pfxf 2.4s ease-in-out infinite}.pf-ax-rocket{animation:pfxr 1.6s ease-in-out infinite}.pf-ax-unicorn,.pf-ax-robot,.pf-ax-tv{animation:pfxb 1.1s ease-in-out infinite}.pf-ax-star,.pf-ax-disco{animation:pfxs 3s linear infinite}" +
     "@keyframes pfxp{50%{transform:scale(1.18)}}@keyframes pfxw{25%{transform:rotate(14deg)}75%{transform:rotate(-10deg)}}@keyframes pfxf{50%{transform:translateY(-12%)}}@keyframes pfxr{50%{transform:translate(8%,-10%) rotate(-6deg)}}@keyframes pfxb{50%{transform:translateY(-14%) scale(1.04)}}@keyframes pfxs{to{transform:rotate(360deg)}}" +
+    ".pf-fr{position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 3px #f5b841,0 0 12px 2px rgba(245,184,65,.65);animation:pffr 2.4s ease-in-out infinite;pointer-events:none}@keyframes pffr{50%{box-shadow:0 0 0 3px #e8173f,0 0 16px 4px rgba(232,23,63,.55)}}html.lite .pf-fr,html.cx-noanim .pf-fr{animation:none}@media (prefers-reduced-motion:reduce){.pf-fr{animation:none}}" +
     ".pf-axo.lk{opacity:.55}html.lite .pf-ax,html.cx-noanim .pf-ax{animation:none}@media (prefers-reduced-motion:reduce){.pf-ax{animation:none}}"; (D.head || D.documentElement).appendChild(c); })();
 
   // "Who's watching?" on launch when there's more than one profile (once per app session)

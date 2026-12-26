@@ -20,6 +20,22 @@
   function get(id) { var o = read()[id]; return o && okD(o.d) ? o : null; }
   function slotId(k) { return IDS[Math.max(0, Math.min(2, +k || 0))]; }
   function perksOn() { try { return !!(W.CABLE_PERKS && W.CABLE_PERKS.on()); } catch (e) { return false; } }
+  function playOwns(k) { try { if (W.CABLE_PLAY && W.CABLE_PLAY.owns) return W.CABLE_PLAY.owns(k); var e = JSON.parse(localStorage.getItem("cable_play_ent") || "null"), s = JSON.parse(localStorage.getItem("hvplus_session") || "null"), u = e && e.unlocks && e.unlocks[k]; if (!u || !s || !s.user || String(s.user.id).toLowerCase() !== e.uid) return false; return typeof u !== "object" || !u.until || u.until > Date.now(); } catch (x) { return false; } } // Points Shop unlocks (play.js)
+  // Points Shop "Retro channel bug pack": six retro corner bugs drawn here (original art, the channel number in period styles)
+  var RETRO = [["vhs", "VHS blue"], ["uhf", "UHF rainbow"], ["neon", "Neon \u201985"], ["chrome", "Chrome \u201992"], ["local", "Local news"], ["crt", "Green CRT"]];
+  function retroBug(style, num) {
+    var c = D.createElement("canvas"); c.width = 320; c.height = 160; var g = c.getContext("2d"); if (!g) return "";
+    var t = String(num), r = function (x, y, w, h, rad) { g.beginPath(); g.moveTo(x + rad, y); g.arcTo(x + w, y, x + w, y + h, rad); g.arcTo(x + w, y + h, x, y + h, rad); g.arcTo(x, y + h, x, y, rad); g.arcTo(x, y, x + w, y, rad); g.closePath(); };
+    g.textAlign = "center"; g.textBaseline = "middle";
+    if (style === "vhs") { g.fillStyle = "#1638c8"; r(8, 24, 304, 112, 14); g.fill(); g.fillStyle = "#fff"; g.font = "bold 78px Arial,sans-serif"; g.fillText(t, 160, 82); }
+    else if (style === "uhf") { ["#e8173f", "#ff8a00", "#ffd200", "#3ddc84", "#1e88e5"].forEach(function (col, i) { g.fillStyle = col; g.fillRect(8, 30 + i * 20, 70, 20); }); g.fillStyle = "#fff"; g.font = "bold italic 84px Arial,sans-serif"; g.fillText(t, 196, 82); }
+    else if (style === "neon") { g.strokeStyle = "#ff3fb4"; g.lineWidth = 8; g.shadowColor = "#ff3fb4"; g.shadowBlur = 18; r(14, 28, 292, 104, 52); g.stroke(); g.fillStyle = "#7ff7ff"; g.shadowColor = "#7ff7ff"; g.font = "bold 76px 'Courier New',monospace"; g.fillText(t, 160, 82); }
+    else if (style === "chrome") { var gr = g.createLinearGradient(0, 30, 0, 130); gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.48, "#9aa3ad"); gr.addColorStop(0.52, "#4b535c"); gr.addColorStop(1, "#d9dee3"); g.fillStyle = gr; g.font = "bold italic 96px Georgia,serif"; g.lineWidth = 4; g.strokeStyle = "#1b1f24"; g.strokeText(t, 160, 84); g.fillText(t, 160, 84); }
+    else if (style === "local") { g.fillStyle = "#fff"; g.beginPath(); g.arc(80, 80, 62, 0, Math.PI * 2); g.fill(); g.fillStyle = "#c8102e"; g.font = "bold 64px Arial,sans-serif"; g.fillText(t.slice(-2), 80, 82); g.fillStyle = "#fff"; g.font = "bold 40px Arial,sans-serif"; g.textAlign = "left"; g.fillText("NEWS", 156, 82); }
+    else { g.fillStyle = "#032b12"; r(8, 24, 304, 112, 10); g.fill(); g.fillStyle = "#39ff6a"; g.shadowColor = "#39ff6a"; g.shadowBlur = 10; g.font = "bold 70px 'Courier New',monospace"; g.fillText("CH " + t.slice(-2), 160, 82); }
+    try { return c.toDataURL("image/png"); } catch (e) { return ""; }
+  }
+
   function toast(m, ms) { try { if (W.CX && W.CX.toast) return W.CX.toast(m, ms); } catch (e) {} var t = D.getElementById("toast"); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, ms || 2800); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
@@ -134,7 +150,7 @@
   var box = null;
   function close() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
   function open(slot) {
-    if (!perksOn()) { try { W.CABLE_PERKS.nag("Custom channel bugs"); } catch (e) { toast("Custom channel bugs are part of Cable+"); } return; }
+    if (!perksOn() && !playOwns("bugpack")) { try { W.CABLE_PERKS.nag("Custom channel bugs"); } catch (e) { toast("Custom channel bugs are part of Cable+"); } return; }
     close();
     var k = Math.max(0, Math.min(2, +slot || 0)), id = slotId(k), num = 9999 - k, own = null;
     try { own = W.CABLE_PERKS.owns()[k]; } catch (e) {}
@@ -153,7 +169,8 @@
           '<button type="button" class="pk-b pk-f pri" data-mb="pick">\ud83d\udcc1 ' + (o ? "Change logo" : "Upload logo") + '</button>' +
           (o ? '<button type="button" class="pk-b pk-f" data-mb="style">' + (o.w ? "Bug: white see-through \u00b7 switch to color" : "Bug: full color \u00b7 switch to white") + '</button>' +
                '<button type="button" class="pk-b pk-f" data-mb="del">Remove logo (back to default)</button>' : "") +
-        '</div><input type="file" accept="image/*" hidden data-mb="file"></div>';
+        '</div>' + (playOwns("bugpack") ? '<div class="mb-st">Retro bug pack</div><div class="pk-row" style="flex-wrap:wrap">' + RETRO.map(function (x) { return '<button type="button" class="pk-b pk-f" data-mb="retro:' + x[0] + '">\ud83d\udcfc ' + x[1] + "</button>"; }).join("") + "</div>" : "") +
+        '<input type="file" accept="image/*" hidden data-mb="file"></div>';
       var b = ov.querySelector(".pk-b.pri"); if (b) try { b.focus(); } catch (e) {}
     }
     paint();
@@ -163,6 +180,7 @@
       var a = el.getAttribute("data-mb"), o = get(id);
       if (a === "x") return close();
       if (a === "pick") return ov.querySelector('[data-mb="file"]').click();
+      if (a.indexOf("retro:") === 0) { var d0 = retroBug(a.slice(6), num); if (!okD(d0)) return paint("Couldn't draw that bug on this device."); if (save(id, { d: d0, t: Date.now(), w: 0, ar: 2 })) { paint("Retro bug saved. Updating your guide\u2026"); setTimeout(function () { location.reload(); }, 1200); } return; }
       if (a === "style" && o) { o.w = o.w ? 0 : 1; o.t = Date.now(); save(id, o); return paint(o.w ? "Corner bug is now white and see-through." : "Corner bug is now full color."); }
       if (a === "del") { save(id, { t: Date.now() }); toast("Channel " + num + " is back to the default look"); paint(); return setTimeout(function () { location.reload(); }, 900); }
     });

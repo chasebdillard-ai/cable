@@ -593,7 +593,7 @@ export class Play {
     const now = Date.now();
     if (p === "/owner/overview") {
       const evs = this.all("SELECT * FROM events ORDER BY starts DESC LIMIT 60").map((e) => this.evOut(e, true));
-      return J({ events: evs, requests: this.all("SELECT id, name, email, kind, text, status, note, t, ut FROM requests ORDER BY (status='received') DESC, t DESC LIMIT 200"),
+      return J({ events: evs, requests: this.all("SELECT id, name, email, kind, text, status, note, t, ut, prio FROM requests ORDER BY (status='received') DESC, prio DESC, t DESC LIMIT 200"),
         firstlook: this.kvGet("firstlook", []), stats: { users: this.one("SELECT COUNT(*) n FROM users").n, active7: this.one("SELECT COUNT(DISTINCT uid) n FROM ledger WHERE t>?", now - 7 * DAY).n,
           pts: this.one("SELECT COALESCE(SUM(pts),0) n FROM users").n, redeemed: this.one("SELECT COUNT(*) n FROM ledger WHERE k='redeem'").n, premieres: this.one("SELECT COUNT(*) n FROM premieres WHERE gone=0 AND start>?", now).n,
           bingo7: this.one("SELECT COUNT(*) n FROM bingo WHERE t>?", now - 7 * DAY).n }, cfg: await this.cfg() }, 200, origin);

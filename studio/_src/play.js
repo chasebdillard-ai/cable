@@ -42,7 +42,7 @@ var APP = {
         var h = '<div id="msg"></div><div class="card"><h2>Request Line <span class="sub">' + open + ' waiting \u00b7 members were promised an answer within 48 hours</span></h2>';
         h += j.requests.length ? j.requests.map(function (r) {
           var late = r.status === "received" && Date.now() - r.t > 36 * 36e5;
-          return '<div class="rq" data-id="' + esc(r.id) + '"><div class="t">' + esc(r.text) + ' <span class="badge">' + esc(r.kind) + '</span> <span class="badge' + (r.status === "approved" ? " ac" : "") + '">' + esc(r.status) + "</span>" + (late ? ' <span class="badge late">answer soon</span>' : "") +
+          return '<div class="rq" data-id="' + esc(r.id) + '"><div class="t">' + esc(r.text) + ' <span class="badge">' + esc(r.kind) + '</span>' + (r.prio ? ' <span class="badge late">\u2b50 priority \u00b7 points</span>' : "") + ' <span class="badge' + (r.status === "approved" ? " ac" : "") + '">' + esc(r.status) + "</span>" + (late ? ' <span class="badge late">answer soon</span>' : "") +
             '</div><div class="m">' + esc(r.name) + " \u00b7 " + esc(r.email) + " \u00b7 " + esc(dt(r.t)) + '</div><div class="row"><input class="nt" placeholder="Note to the member (optional)" value="' + esc(r.note || "") + '" maxlength="300"><button class="btn sm pri" data-st="approved">Approve</button><button class="btn sm" data-st="declined">Decline</button><button class="btn sm" data-st="received">Received</button></div></div>';
         }).join("") : '<div class="empty">No requests yet.</div>';
         m.innerHTML = h + "</div>";

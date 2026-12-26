@@ -23,7 +23,8 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   function C() { return W.CABLE; }
-  function perk() { var p = W.CABLE_PERKS; return !!(p && p.on()); }
+  function playOwns(k) { try { if (W.CABLE_PLAY && W.CABLE_PLAY.owns) return W.CABLE_PLAY.owns(k); var e = JSON.parse(localStorage.getItem("cable_play_ent") || "null"), s = JSON.parse(localStorage.getItem("hvplus_session") || "null"), u = e && e.unlocks && e.unlocks[k]; if (!u || !s || !s.user || String(s.user.id).toLowerCase() !== e.uid) return false; return typeof u !== "object" || !u.until || u.until > Date.now(); } catch (x) { return false; } } // Points Shop unlocks (play.js)
+  function perk() { var p = W.CABLE_PERKS; return !!(p && p.on()) || playOwns("pass:tmpass"); } // Cable+ or a Points Shop 24-hour day pass
   function toast(m, ms) { if (W.CX) CX.toast(m, ms); }
   function isOnAttr() { return HTML.getAttribute("data-theme") === ID; }
   function mode() { var c = C(); return c && c.S ? c.S.mode : ""; }
@@ -259,7 +260,7 @@
     var p = lsGet(K_PREV) || "modern"; if (p === ID) p = "modern";
     if (W.CABLE_THEME) {
       var t = null; (W.CABLE_THEME.THEMES || []).forEach(function (x) { if (x.id === p) t = x; });
-      if (t && t.member && !perk()) p = "modern";
+      if (t && t.member && !(W.CABLE_PERKS && W.CABLE_PERKS.on()) && !playOwns("theme:" + t.id)) p = "modern";
       W.CABLE_THEME.set(p);
     } else { HTML.removeAttribute("data-theme"); lsSet("cable_theme", "modern"); }
     if (!quiet) toast("Time Machine \u201995 off \u00b7 back to " + (W.CABLE_THEME ? W.CABLE_THEME.label() : "Cable"), 2600);

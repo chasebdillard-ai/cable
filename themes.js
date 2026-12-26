@@ -206,7 +206,8 @@
     return normalize(D.documentElement.getAttribute("data-theme") || (W.localStorage && localStorage.getItem(LS_KEY)) || "modern");
   }
 
-  function perksOK(t) { return !t.member || !!(W.CABLE_PERKS && W.CABLE_PERKS.on()); }
+  function playOwns(k) { try { if (W.CABLE_PLAY && W.CABLE_PLAY.owns) return W.CABLE_PLAY.owns(k); var e = JSON.parse(localStorage.getItem("cable_play_ent") || "null"), s = JSON.parse(localStorage.getItem("hvplus_session") || "null"), u = e && e.unlocks && e.unlocks[k]; if (!u || !s || !s.user || String(s.user.id).toLowerCase() !== e.uid) return false; return typeof u !== "object" || !u.until || u.until > Date.now(); } catch (x) { return false; } } // Points Shop unlocks (play.js)
+  function perksOK(t) { return !t.member || !!(W.CABLE_PERKS && W.CABLE_PERKS.on()) || playOwns("theme:" + t.id) || (t.id === "timemachine" && playOwns("pass:tmpass")); }
   function applyTheme(id, save) {
     var t = findTheme(normalize(id));
     if (save !== false && !perksOK(t)) { if (W.CABLE_PERKS) W.CABLE_PERKS.nag(t.label + " theme"); t = findTheme("modern"); var cur0 = currentId(); if (cur0 && cur0 !== t.id && perksOK(findTheme(cur0))) t = findTheme(cur0); }
@@ -347,7 +348,7 @@
       var cur = t.id === savedBeforeOpen ? " cur" : "";
       return '<button type="button" class="tp-card' + cur + '" data-tp="' + idx + '">' +
         buildPreviewHTML(t) +
-        '<div class="tp-meta"><span class="tp-name">' + t.label + (t.member ? ' <em class="tp-perk">\ud83d\udd12 Cable+</em>' : '') + '</span><span class="tp-era">' + t.era + '</span></div>' +
+        '<div class="tp-meta"><span class="tp-name">' + t.label + (t.member ? (perksOK(t) && !(W.CABLE_PERKS && W.CABLE_PERKS.on()) ? ' <em class="tp-perk">\ud83d\udd13 Yours</em>' : ' <em class="tp-perk">\ud83d\udd12 Cable+</em>') : '') + '</span><span class="tp-era">' + t.era + '</span></div>' +
         '<div class="tp-desc">' + t.desc + '</div>' +
       '</button>';
     }).join("");

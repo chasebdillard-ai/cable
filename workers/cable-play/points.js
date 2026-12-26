@@ -215,7 +215,7 @@ export async function ptsMe(P, u, ph) { // the extra fields /me returns (called 
   const used = P.one("SELECT id, item FROM porders WHERE uid=? AND item IN ('plus7','plus30') AND month=? AND refunded=0 LIMIT 1", u.id, mo);
   return {
     v: 2, tier: pl.on ? "plus" : "free", rates: Object.fromEntries(Object.entries(c.rates).map(([k, a]) => [k, a[t]])), rates_both: c.rates,
-    cap: c.cap[t], today: r.dearn || 0, live_min: r.dlive || 0, live_block: c.live_block_min, live_ask: !!r.liveask,
+    cap: c.cap[t], cap_both: c.cap, today: r.dearn || 0, live_min: r.dlive || 0, live_block: c.live_block_min, live_ask: !!r.liveask,
     expires: r.pts > 0 && r.last_login ? r.last_login + c.expire_days * DAY : 0, expire_days: c.expire_days,
     inv: inv(P, u.id), unlocks: unlocks(P, u.id), plus_month_used: used ? used.item : "", month: mo,
     orders: P.all("SELECT * FROM porders WHERE uid=? ORDER BY created DESC LIMIT 20", u.id).map((o) => ordOut(o)),
@@ -474,6 +474,12 @@ async function owner(P, u, req, p, b, url, origin, H) {
     const d = { label, desc: clean(b.desc, 200), cost, stock: Math.max(0, Math.round(+b.stock || 0)), who: ["all", "plus"].includes(b.who) ? b.who : "all",
       need: b.need === "text" ? "text" : "", approval: b.approval !== false, tv: !!b.tv, sold: old.sold || 0, set: now, by: u.email };
     P.kvSet("drop:" + mo, d); return J({ ok: true, drop: d, month: mo }, 200, origin);
+  }
+  if (p === "/owner/shop/qa-give") { // QA copies only (env PTS_QA): points for a test- account
+    if (!P.env || !P.env.PTS_QA) return E(404, "not_found", "Not found.", origin);
+    const r = P.one("SELECT uid FROM users WHERE email=?", String(b.email || "").toLowerCase()); if (!r || !/^test-/.test(String(b.email))) return E(400, "who", "Test accounts only.", origin);
+    P.give(r.uid, Math.round(+b.pts || 0), "qa", "qa:" + Date.now(), "QA points"); if (b.plus) P.sql.exec("UPDATE users SET plus_until=? WHERE uid=?", Date.now() + 30 * DAY, r.uid);
+    return J({ ok: true, pts: P.row(r.uid).pts }, 200, origin);
   }
   if (p === "/owner/shop/purge-test") {
     const ids = P.all("SELECT uid FROM users WHERE email LIKE 'test-%'").map((r) => r.uid); let n = 0;

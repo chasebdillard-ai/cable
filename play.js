@@ -1,5 +1,7 @@
 /* Cable Play (2026-12-24, Chase: "Let's add all of those"). Plain ES5 (old Fire TV / TV WebViews). Loaded deferred after app.js.
-   FREE:  Cable Points (watch minutes, daily streak, Pick 'Em, Bingo, Trivia; redeem 1,000 pts = 7 Cable+ days, see play.json),
+   FREE:  Cable Points v2 + Points & Shop (2026-12-25): daily login, finished On Demand episodes/movies (90%+), 30 live minutes with a
+          "Still watching?" tap, 7-day streak, Pick 'Em, Bingo, Trivia; 500 pts = 1 week of Cable+, 1,800 = 1 month; daily cap 60/30;
+          a Rewards Shop (looks, game boosts, Collectibles, on-air rewards with owner approval, passes). Rules live in the worker (points.js).
           Pick 'Em (predict winners before big events; picks lock at start; owner sets results; season / event leaderboards),
           Cable Bingo (5x5 card of show moments during flagged live shows, first BINGOs go on the airing's winners list),
           Share a Moment (On Demand player: a link that opens the title at the exact second; QR code on TVs),
@@ -67,7 +69,7 @@
   function meLoad(cb) {
     if (!tok()) { ME = null; fire(); return cb && cb(null); }
     api("POST", "/me", { ph: ph() }, function (err, j) {
-      if (!err && j) { ME = j; meAt = Date.now(); applyPlus(); trophies(); }
+      if (!err && j) { ME = j; meAt = Date.now(); applyPlus(); trophies(); entSave(); try { W.dispatchEvent(new Event("cable-play-ent")); } catch (e) {} }
       else if (j && j.error_code === "signin") ME = null;
       fire(); if (cb) cb(ME);
     });
@@ -102,10 +104,10 @@
     if (!S.playing || /^lock:/.test(S.playing) || S.mode === "settings") return false;
     var ch = c.CH[S.ch]; return !!(ch && ch.id !== "afterdark" && !ch.adult);
   }
-  setInterval(function () {
-    if (!tok() || !watching()) return;
+  setInterval(function () { // Points v2: live minutes only (On Demand earns per finished title, see odTick)
+    var c = C(); if (!tok() || !watching() || (c && c.S && c.S.vod)) return;
     wsec += 30;
-    if (wsec >= 300) { wsec = 0; api("POST", "/watch", { m: 5 }, function (err, j) { if (!err && j.got) { if (ME) ME.pts = j.pts; fire(); } }); }
+    if (wsec >= 300) { wsec = 0; api("POST", "/watch", { m: 5 }, function (err, j) { if (!err && j && j.ask) stillAsk(); }); }
   }, 30000);
 
   /* ---------------- modal shell (one modal, a stack of views) ---------------- */
@@ -164,7 +166,7 @@
     if (W.CABLE_FANTASY) h += W.CABLE_FANTASY.tile(); // Fantasy Network (fantasy.js)
     if (!kids()) h += tile("bingo", "\ud83c\udfaf", "Cable Bingo", bn ? "LIVE: " + bn.title : "During wrestling and other live shows");
     h += tile("trivia", "\u2753", "Trivia Break", trivOn() ? "On \u00b7 during reruns" : "Off");
-    h += tile("points", "\ud83e\ude99", "Cable Points", ME ? fmtN(ME.pts) + " points" : "Earn points, get Cable+ days");
+    h += tile("points", "\ud83e\ude99", "Points & Shop", ME ? fmtN(ME.pts) + " points \u00b7 Shop" : "Earn points, get rewards");
     if (!kids()) {
       h += tile("req", "\ud83d\udcde", "Request Line", plus() ? "Ask for a show or channel" : "\u2726 Cable+", false, !plus());
       h += tile("prem", "\ud83c\udfac", "Premiere Night", plus() ? "Premiere on your channel" : "\u2726 Cable+", false, !plus());
@@ -179,35 +181,206 @@
   function pointsCard(small) {
     if (!tok()) return signBox("earn Cable Points");
     if (!ME) return busy("Loading your points\u2026");
+    if (ME.v === 2) return progressCard();
     var r = (ME.redeem || [])[0], pct = r ? Math.min(100, Math.round(ME.pts / r.cost * 100)) : 0;
     return '<div class="cp-pts"><div class="cp-bal"><b>' + fmtN(ME.pts) + '</b><span>Cable Points</span></div><div class="cp-st"><span>\ud83d\udd25 ' + (ME.streak || 0) + "-day streak</span>" +
       (r ? '<div class="cp-bar"><i style="width:' + pct + '%"></i></div><small>' + (ME.pts >= r.cost ? "You can redeem " + esc(r.label) + "!" : fmtN(r.cost - ME.pts) + " to go for " + esc(r.label)) + "</small>" : "") + "</div>" +
       (small ? "" : "") + "</div>";
   }
 
+  /* ---------------- Points & Shop (Cable Points v2, 2026-12-25, Chase approved; worker points.js enforces every rule) ----------------
+     500 pts = 1 week of Cable+, 1,800 = 1 month. Free viewers earn about half. Daily cap 60 (Cable+) / 30 (free). Same On Demand title
+     earns once a day. Points expire after 90 days without signing in. One Cable+ time redemption a month. On-air items wait for the
+     owner's approval and come back as points if declined. Kids profiles: no on-air items. After Dark is never sold or counted. */
+  var ENT = lsg("cable_play_ent", null); // last known unlocks/boosts for this account, so themes/avatars/passes apply before /me answers
+  function entSave() { if (!ME || !ME.u) return; ENT = { uid: ME.u.id, unlocks: ME.unlocks || {}, inv: ME.inv || {}, t: Date.now() }; lss("cable_play_ent", ENT); }
+  function ent() { var s = sess(); if (ME && ME.unlocks) return { unlocks: ME.unlocks, inv: ME.inv || {} }; if (ENT && s && s.user && ENT.uid === String(s.user.id).toLowerCase()) return ENT; return { unlocks: {}, inv: {} }; }
+  function owns(k) { var u = ent().unlocks[k]; if (!u) return false; if (typeof u === "object" && u.until) return u.until > Date.now(); return true; }
+  function invN(k) { return +(ent().inv[k] || 0); }
+  function passUntil(k) { var u = ent().unlocks[k]; return u && u.until > Date.now() ? u.until : 0; }
+  var CAT = [["plus", "\u2726 Cable+ time"], ["games", "\ud83c\udfae Game boosts"], ["look", "\ud83c\udfa8 Look & feel"], ["collect", "\ud83c\udccf Collectibles"], ["onair", "\ud83d\udcfa On air"], ["early", "\ud83c\udf9f Early & exclusive"], ["drop", "\ud83c\udf81 Monthly drop"]];
+  var EARN = [["login", "Open Cable each day (daily login)"], ["od_ep", "Watch a full On Demand episode (90%+)"], ["od_movie", "Watch a full On Demand movie (90%+)"], ["live30", "30 minutes of live TV (tap \u201cStill watching?\u201d)"],
+    ["streak7", "7-day login streak bonus (doesn\u2019t count toward the daily cap)"], ["pick", "Each right Pick \u2019Em pick"], ["bingo", "A Cable Bingo line"], ["trivia", "A Trivia Break win"]];
+  function shopItems() {
+    var L = (ME && ME.shop && ME.shop.items) || [], k = kids();
+    return L.filter(function (it) { return !(k && !it.kids); });
+  }
+  function itemState(it) { // -> {ok, why}
+    if (!ME) return { ok: false, why: "" };
+    var pl = ME.tier === "plus";
+    if (it.who === "plus" && !pl) return { ok: false, why: "\u2726 Cable+ members", lock: 1 };
+    if (it.who === "free" && pl) return { ok: false, why: "Included with Cable+", have: 1 };
+    if (it.kind === "plustime" && ME.plus_month_used) return { ok: false, why: "One Cable+ redemption a month \u00b7 again on the 1st" };
+    if (it.kind === "plustime" && ME.founder) return { ok: false, why: "You have lifetime Cable+", have: 1 };
+    if (it.id === "flpass" && pl) return { ok: false, why: "Included with Cable+", have: 1 };
+    if (it.kind === "unlock" && it.need !== "theme" && owns(it.id)) return { ok: false, why: "\u2714 Yours", have: 1 };
+    if ((it.kind === "use" || it.kind === "stack") && it.max && invN(it.id) >= it.max) return { ok: false, why: "You have the most you can hold (" + it.max + ")", have: 1 };
+    if (it.kind === "drop" && it.stock && it.sold >= it.stock) return { ok: false, why: "Sold out" };
+    if (ME.pts < it.cost) return { ok: false, why: fmtN(it.cost - ME.pts) + " more points", short: 1 };
+    return { ok: true, why: "" };
+  }
+  function progressCard() {
+    if (!tok()) return signBox("earn Cable Points");
+    if (!ME) return busy("Loading your points\u2026");
+    var cap = ME.cap || 0, td = Math.min(cap, ME.today || 0), pct = cap ? Math.round(td / cap * 100) : 0, wk = 500, toWk = Math.max(0, wk - ME.pts);
+    var exp = ME.expires ? '<small class="cp-exp">Points stay as long as you sign in at least every ' + (ME.expire_days || 90) + " days (next: by " + esc(fdate(ME.expires)) + ").</small>" : "";
+    return '<div class="cp-pts"><div class="cp-bal"><b>' + fmtN(ME.pts) + '</b><span>Cable Points</span></div><div class="cp-st"><span>\ud83d\udd25 ' + (ME.streak || 0) + "-day streak \u00b7 " + (ME.tier === "plus" ? "\u2726 Cable+ rates" : "Free rates (Cable+ earns double)") + "</span>" +
+      '<div class="cp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + cap + '" aria-valuenow="' + td + '"><i style="width:' + pct + '%"></i></div><small>Today: ' + fmtN(td) + " of " + fmtN(cap) + " points" + (td >= cap ? " \u00b7 daily cap reached, back tomorrow" : "") + "</small>" +
+      "<small>" + (toWk ? fmtN(toWk) + " to go for a free week of Cable+" : "You have enough for a free week of Cable+!") + "</small>" + exp + "</div></div>";
+  }
   V.points = function (a, done) {
-    var h = '<div class="cx-h">\ud83e\ude99 Cable Points</div>';
-    if (!tok()) return h + signBox("earn Cable Points");
+    var h = '<div class="cx-h">\ud83e\ude99 Points &amp; Shop</div>';
+    if (!tok()) return h + '<div class="cx-sub">Earn points while you watch and trade them for Cable+ time, themes, game boosts and more.</div>' + signBox("earn Cable Points");
     if (!ME || Date.now() - meAt > 20000) { if (!V.points.ld) { V.points.ld = 1; meLoad(function () { V.points.ld = 0; done(); }); } if (!ME) return h + busy(); }
-    var R = ME.rates || {};
-    h += pointsCard();
-    h += '<div class="cp-body"><h3>Redeem</h3><div class="cx-row">' + (ME.redeem || []).map(function (r, i) {
-      return '<button type="button" class="cx-f cx-b' + (ME.pts >= r.cost ? " pri" : "") + (i === 0 ? " cx-auto" : "") + '" data-cp="redeem:' + esc(r.id) + '">' + esc(r.label) + " \u00b7 " + fmtN(r.cost) + " pts</button>";
+    if (ME.v !== 2) return h + progressCard() + errBox("The Points Shop is updating. Check back in a few minutes.");
+    var tab = (H.form && H.form.tab) || a || "shop";
+    h += progressCard();
+    h += '<div class="cx-row cp-tabs" role="tablist">' + [["shop", "\ud83d\udecd Shop"], ["earn", "\u2795 How to earn"], ["mine", "\ud83d\udce6 My rewards"]].map(function (x, i) {
+      return '<button type="button" role="tab" aria-selected="' + (tab === x[0]) + '" class="cx-f cx-b' + (tab === x[0] ? " pri" : "") + (tab === x[0] ? " cx-auto" : "") + '" data-cp="ptab:' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</div>";
+    h += '<div class="cp-body">';
+    if (tab === "earn") {
+      var R = ME.rates || {}, RB = ME.rates_both || {};
+      h += '<ul class="cp-ways">' + EARN.map(function (e) { var b = RB[e[0]] || [R[e[0]], R[e[0]]]; return "<li><b>+" + fmtN(R[e[0]] || 0) + "</b> " + esc(e[1]) + (ME.tier === "plus" ? "" : ' <small>(Cable+: +' + fmtN(b[0]) + ")</small>") + "</li>"; }).join("") + "</ul>";
+      h += '<div class="cp-tip">Up to <b>' + fmtN(ME.cap) + "</b> points a day" + (ME.tier === "plus" ? "" : " (Cable+ members: " + fmtN((ME.cap_both || [60])[0]) + ")") + ". Each On Demand title earns once a day. Points expire after " + (ME.expire_days || 90) + " days without signing in.</div>";
+      if (ME.conv) h += '<div class="cx-sub">Your balance moved to the new scale on ' + esc(fdate(ME.conv.t)) + ": " + fmtN(ME.conv.before) + " \u2192 " + fmtN(ME.conv.after) + " (500 points now = 1 week of Cable+, same value as before).</div>";
+      if (ME.recent && ME.recent.length) h += "<h3>Recent</h3><div class=\"cp-list\">" + ME.recent.map(function (x) {
+        return '<div class="cp-li cx-f" tabindex="0"><span>' + esc(x.note || x.k) + "<small>" + esc(fdate(x.t, true)) + '</small></span><b class="' + (x.d < 0 ? "neg" : "") + '">' + (x.d > 0 ? "+" : "") + (x.d ? fmtN(x.d) : "\u2022") + "</b></div>"; }).join("") + "</div>";
+      return h + "</div>";
+    }
+    if (tab === "mine") {
+      var inv = ent().inv, un = ent().unlocks, L2 = [];
+      [["mulligan", "Pick \u2019Em mulligans"], ["bingofree", "Bingo free squares"], ["lifeline", "Trivia lifelines"], ["faswap", "Fantasy free-agent swaps"], ["streaksaver", "Streak savers"], ["showcase", "Extra badge slots"]].forEach(function (x) { if (inv[x[0]]) L2.push([x[1], "\u00d7" + inv[x[0]]]); });
+      for (var k in un) { var u = un[k];
+        if (k.indexOf("theme:") === 0) L2.push(["Theme: " + themeLabel(k.slice(6)), "Yours"]);
+        else if (k === "frame") L2.push(["Animated avatars & profile frame", "Yours"]); else if (k === "namecolor") L2.push(["Lounge name color", '<i class="cp-sw" style="background:' + esc(String(u)) + '"></i>']);
+        else if (k === "bugpack") L2.push(["Retro channel bug pack", "Yours"]); else if (k === "badge:premseat") L2.push(["\ud83c\udf9f Premiere Night VIP badge", "Yours"]);
+        else if (k === "pass:flpass" && u.until) L2.push(["First Look pass", "until " + fdate(u.until)]); else if (k === "pass:tmpass" && u.until) L2.push(["Time Machine \u201995 day pass", "until " + fdate(u.until, true)]); }
+      h += L2.length ? '<div class="cp-list">' + L2.map(function (x, i) { return '<div class="cp-li cx-f' + (i === 0 ? " cx-auto" : "") + '" tabindex="0"><span>' + esc(x[0]) + "</span><b>" + (x[1].charAt(0) === "<" ? x[1] : esc(x[1])) + "</b></div>"; }).join("") + "</div>" : '<div class="cp-empty">Nothing yet. Rewards you get in the shop show up here.</div>';
+      if (un.namecolor) h += '<h3>Lounge name color</h3><div class="cx-row">' + ((ME.shop && ME.shop.colors) || []).map(function (c) { return '<button type="button" class="cx-f cp-swb' + (String(un.namecolor) === c ? " on" : "") + '" data-cp="setcolor:' + c + '" aria-label="Color ' + c + '" style="background:' + c + '"></button>'; }).join("") + "</div>";
+      var O = ME.orders || [];
+      if (O.length) h += "<h3>Orders</h3><div class=\"cp-list\">" + O.map(function (o) {
+        var st = { pending: "Waiting for approval", approved: "\u2714 Approved", done: "\u2714 Done", declined: "Declined", refunded: "Refunded", cancelled: "Cancelled" }[o.status] || o.status;
+        return '<div class="cp-lg"><div class="cp-li cx-f" tabindex="0" style="flex:1"><span>' + esc(o.label) + "<small>" + esc(fdate(o.created)) + " \u00b7 " + fmtN(o.cost) + " pts" + (o.note ? " \u00b7 \u201c" + esc(o.note) + "\u201d" : "") + (o.status === "refunded" ? " \u00b7 points returned" : "") + '</small></span><b class="cp-s ' + esc(o.status) + '">' + esc(st) + "</b></div>" +
+          (o.status === "pending" ? '<button type="button" class="cx-f cx-b" data-cp="ocancel:' + esc(o.id) + '">Cancel</button>' : "") + "</div>"; }).join("") + "</div>";
+      return h + "</div>";
+    }
+    // shop
+    var cat = (H.form && H.form.cat) || "plus", items = shopItems(), cats = CAT.filter(function (c) { return items.some(function (x) { return x.cat === c[0]; }); });
+    if (!cats.some(function (c) { return c[0] === cat; }) && cats.length) cat = cats[0][0];
+    h += '<div class="cx-row cp-cats">' + cats.map(function (c) { return '<button type="button" class="cx-f cp-chip' + (c[0] === cat ? " on" : "") + '" data-cp="pcat:' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>";
+    h += '<div class="cp-items">' + items.filter(function (x) { return x.cat === cat; }).map(function (it) {
+      var s = itemState(it), have = it.kind === "use" || it.kind === "stack" ? invN(it.id) : 0;
+      return '<button type="button" class="cx-f cp-item' + (s.ok ? "" : " dim") + '" data-cp="item:' + esc(it.id) + '"><span class="cp-it"><b>' + esc(it.label) + (it.who === "plus" ? ' <em class="cp-pl">\u2726 Cable+</em>' : "") + (have ? ' <em class="cp-hv">\u00d7' + have + "</em>" : "") + "</b><small>" + esc(it.desc || "") + "</small>" +
+        (s.why ? '<small class="cp-why">' + esc(s.why) + "</small>" : "") + '</span><span class="cp-cost">' + fmtN(it.cost) + "<small>pts</small></span></button>";
     }).join("") + "</div>";
-    if (ME.founder) h += '<div class="cx-sub">\u2726 Cable+ Founder \u00b7 lifetime Cable+ is on for your account.</div>';
-    else if (ME.plus_until > Date.now()) h += '<div class="cx-sub">\u2726 Cable+ ' + (ME.gift && ME.gift.src === "rokubeta" ? "(includes your Roku Beta Project gift: 2 months free)" : "from points") + " is on until " + esc(fdate(ME.plus_until, true)) + ".</div>";
-    h += "<h3>Ways to earn</h3><ul class=\"cp-ways\">" +
-      "<li><b>+" + (R.watch_per_10min || 5) + "</b> every 10 minutes you watch (up to " + (R.watch_daily_cap || 60) + " a day) \u00b7 today " + fmtN(ME.today ? ME.today.watch_pts : 0) + "</li>" +
-      "<li><b>+" + (R.streak_daily || 10) + "</b> every day you open Cable, <b>+" + (R.streak_week_bonus || 50) + "</b> every 7 days in a row</li>" +
-      "<li><b>+" + (R.pick_correct || 25) + "</b> for each right Pick \u2019Em pick, <b>+" + (R.pick_event_winner || 100) + "</b> for winning an event</li>" +
-      "<li><b>+" + (R.bingo_win || 50) + "</b> for a Cable Bingo win</li>" +
-      "<li><b>+" + (R.trivia_correct || 5) + "</b> per right Trivia Break answer (up to " + (R.trivia_daily_cap || 25) + " a day)</li></ul>";
-    if (ME.recent && ME.recent.length) h += "<h3>Recent</h3><div class=\"cp-list\">" + ME.recent.map(function (x) {
-      return '<div class="cp-li"><span>' + esc(x.note || x.k) + "<small>" + esc(fdate(x.t, true)) + '</small></span><b class="' + (x.d < 0 ? "neg" : "") + '">' + (x.d > 0 ? "+" : "") + fmtN(x.d) + "</b></div>";
-    }).join("") + "</div>";
-    if (ME.trophies && ME.trophies.length) h += "<h3>Trophies</h3><div class=\"cx-row\">" + ME.trophies.map(function (t) { return '<span class="cp-chip">\ud83e\udd47 ' + esc(t.title || "Pick \u2019Em winner") + "</span>"; }).join("") + "</div>";
+    if (cat === "onair") h += '<div class="cx-sub">On-air rewards are reviewed by Cable before they air. If one isn\u2019t approved, your points come back.</div>';
+    if (cat === "plus") h += '<div class="cx-sub">One Cable+ time redemption per month. Days add on to any Cable+ you already have.</div>';
     return h + "</div>";
   };
+  function themeLabel(id) { try { var T = (W.CABLE_THEME && W.CABLE_THEME.THEMES) || []; for (var i = 0; i < T.length; i++) if (T[i].id === id) return T[i].label; } catch (e) {} return id; }
+  function itemOf(id) { var r = null; shopItems().forEach(function (x) { if (x.id === id) r = x; }); return r; }
+  var CARDM = null;
+  function cardsMeta(cb) { if (CARDM) return cb(CARDM); var r = new XMLHttpRequest(); r.open("GET", "collect/cards.json?v=1", true); r.onload = function () { try { CARDM = JSON.parse(r.responseText); } catch (e) { CARDM = { cards: [] }; } cb(CARDM); }; r.onerror = function () { cb({ cards: [] }); }; r.send(); }
+  function dayAdd(n) { var d = new Date(Date.now() + n * DAY); return d.getFullYear() + "-" + (d.getMonth() < 9 ? "0" : "") + (d.getMonth() + 1) + "-" + (d.getDate() < 10 ? "0" : "") + d.getDate(); }
+  function dayTxt(s) { var p = s.split("-"); return fdate(new Date(+p[0], p[1] - 1, +p[2], 12).getTime()); }
+  V.buy = function (id, done) {
+    var it = itemOf(id); if (!it || !ME) return errBox("That isn\u2019t in the shop anymore.");
+    var f = H.form, s = itemState(it), h = '<div class="cx-h">' + esc(it.label) + '</div><div class="cx-sub">' + esc(it.desc || "") + " \u00b7 <b>" + fmtN(it.cost) + " points</b> (you have " + fmtN(ME.pts) + ")</div><div class=\"cp-body\">";
+    if (!s.ok && !(it.need === "theme" && !s.short && !s.lock)) { h += '<div class="cp-tip">' + esc(s.why || "Not available right now.") + "</div>"; if (s.lock) h += '<div class="cx-row"><button type="button" class="cx-f cx-b pri cx-auto" data-cp="join">\ud83d\udd11 Join Cable+</button></div>'; return h + "</div>"; }
+    var n = it.need, rows = "";
+    if (n === "theme") { var T = (ME.shop && ME.shop.themes) || []; if (!f.theme) f.theme = (T.filter(function (t) { return !owns("theme:" + t); })[0]) || ""; rows += "<h3>Pick a theme</h3><div class=\"cx-row\">" + T.map(function (t, i) { var o = owns("theme:" + t); return '<button type="button" class="cx-f cx-b' + (f.theme === t ? " pri" : "") + (i === 0 ? " cx-auto" : "") + '" data-cp="' + (o ? "noop" : "fset:theme:" + t) + '"' + (o ? ' aria-disabled="true"' : "") + ">" + esc(themeLabel(t)) + (o ? " \u2714" : "") + "</button>"; }).join("") + "</div>"; }
+    if (n === "color") { var CL = (ME.shop && ME.shop.colors) || []; if (!f.color) f.color = CL[0]; rows += "<h3>Pick a color</h3><div class=\"cx-row\">" + CL.map(function (c, i) { return '<button type="button" class="cx-f cp-swb' + (f.color === c ? " on" : "") + (i === 0 ? " cx-auto" : "") + '" data-cp="fset:color:' + c + '" aria-label="Color ' + c + '" style="background:' + c + '"></button>'; }).join("") + '</div><div class="cx-sub">Shows on your name when you post in the Members Lounge.</div>'; }
+    if (n === "card" || n === "trade") {
+      if (!CARDM) { cardsMeta(done); return h + busy() + "</div>"; }
+      var cm = get("cardsme", "/cards/me" + (ph() ? "?ph=" + ph() : ""), done, 30000); if (!cm.j) return h + (cm.err ? errBox(cm.err) : busy()) + "</div>";
+      var own = cm.j.owned || {}, C2 = CARDM.cards || [], nm = function (c) { return c.title + " \u00b7 " + c.character; };
+      if (n === "card") rows += "<h3>Pick a card</h3><div class=\"cp-cards\">" + C2.map(function (c, i) { return '<button type="button" class="cx-f cp-cd' + (f.card === c.id ? " on" : "") + (i === 0 ? " cx-auto" : "") + '" data-cp="fset:card:' + c.id + '"><b>#' + c.no + " " + esc(c.rarity) + "</b>" + esc(nm(c)) + (own[c.id] ? " <small>(have " + own[c.id] + ")</small>" : "") + "</button>"; }).join("") + "</div>";
+      else { var dup = C2.filter(function (c) { return own[c.id] >= 2; }), miss = C2.filter(function (c) { return !own[c.id]; });
+        if (!dup.length) rows += '<div class="cp-tip">You need a duplicate card to trade. Open more packs first.</div>';
+        else if (!miss.length) rows += '<div class="cp-tip">You have every card. Nice!</div>';
+        else rows += "<h3>Give (a duplicate)</h3><div class=\"cp-cards\">" + dup.map(function (c, i) { return '<button type="button" class="cx-f cp-cd' + (f.give === c.id ? " on" : "") + (i === 0 ? " cx-auto" : "") + '" data-cp="fset:give:' + c.id + '"><b>#' + c.no + " " + esc(c.rarity) + " \u00d7" + own[c.id] + "</b>" + esc(nm(c)) + "</button>"; }).join("") + "</div>" +
+          "<h3>Get (one you\u2019re missing)</h3><div class=\"cp-cards\">" + miss.map(function (c) { return '<button type="button" class="cx-f cp-cd' + (f.want === c.id ? " on" : "") + '" data-cp="fset:want:' + c.id + '"><b>#' + c.no + " " + esc(c.rarity) + "</b>" + esc(nm(c)) + "</button>"; }).join("") + '</div><div class="cx-sub">Epic cards trade only for epic cards.</div>'; }
+    }
+    if (n === "movie" || n === "movienight") {
+      if (!f.date) f.date = dayAdd(n === "movienight" ? 3 : 7);
+      rows += '<h3>Movie</h3><button type="button" class="cx-f cx-b cp-wide cx-auto" data-cp="ftext:title:Which movie (from On Demand)?:120">' + (f.title ? esc(f.title) + " \u270e" : "\u270e Type the movie title") + "</button>";
+      if (n === "movienight") { var MC = (ME.shop && ME.shop.movie_channels) || {}; if (!f.ch) f.ch = Object.keys(MC)[0]; rows += "<h3>Channel</h3><div class=\"cx-row\">" + Object.keys(MC).map(function (k) { return '<button type="button" class="cx-f cx-b' + (f.ch === k ? " pri" : "") + '" data-cp="fset:ch:' + k + '">' + esc(MC[k]) + "</button>"; }).join("") + "</div>"; }
+      rows += '<h3>Night</h3><div class="cp-when"><button type="button" class="cx-f cx-b" data-cp="fday:-1">\u2039 Day</button><b>' + esc(dayTxt(f.date)) + '</b><button type="button" class="cx-f cx-b" data-cp="fday:1">Day \u203a</button></div>' +
+        '<div class="cx-sub">' + (id === "nbcprime" ? "Airs on NBC at 8 PM ET that night once Cable approves it." : id === "guidename" ? "The guide will say \u201cTonight\u2019s movie picked by " + esc((ME.u && ME.u.name) || "you") + "\u201d." : "One member pick per channel each week.") + " Cable confirms the exact slot.</div>";
+    }
+    if (n === "request") { if (!f.kind) f.kind = "show"; rows += '<div class="cx-row"><button type="button" class="cx-f cx-b' + (f.kind === "show" ? " pri" : "") + ' cx-auto" data-cp="fset:kind:show">A show or movie</button><button type="button" class="cx-f cx-b' + (f.kind === "channel" ? " pri" : "") + '" data-cp="fset:kind:channel">A channel</button></div>' +
+      '<button type="button" class="cx-f cx-b cp-wide" data-cp="ftext:text:What should Cable add?:200">' + (f.text ? esc(f.text) + " \u270e" : "\u270e Write your request") + "</button>"; }
+    if (n === "party") { if (!f.when) { var d0 = new Date(Date.now() + 2 * 3600000); d0.setMinutes(0, 0, 0); f.when = d0.getTime(); }
+      rows += '<h3>What you\u2019re watching</h3><button type="button" class="cx-f cx-b cp-wide cx-auto" data-cp="ftext:title:Watch Party title:80">' + (f.title ? esc(f.title) + " \u270e" : "\u270e Name your Watch Party") + "</button>" +
+        '<h3>Starts</h3><div class="cp-when"><button type="button" class="cx-f cx-b" data-cp="fwhen:-60">\u2039 Hour</button><b>' + esc(fdate(f.when, true)) + '</b><button type="button" class="cx-f cx-b" data-cp="fwhen:60">Hour \u203a</button></div>'; }
+    if (n === "trophy") rows += '<h3>Trophy name</h3><button type="button" class="cx-f cx-b cp-wide cx-auto" data-cp="ftext:title:Name the trophy:40">' + (f.title ? esc(f.title) + " \u270e" : "\u270e e.g. The Remote Control Cup") + "</button>";
+    if (n === "text") rows += '<button type="button" class="cx-f cx-b cp-wide cx-auto" data-cp="ftext:text:Your details:120">' + (f.text ? esc(f.text) + " \u270e" : "\u270e Add the details") + "</button>";
+    if (n === "shoutout") rows += '<div class="cp-tip">Write your shoutout next. It\u2019s reviewed like every shoutout, and the points come back if it isn\u2019t approved.</div>';
+    if (n === "premiere") { rows += '<div class="cp-tip">Open a Premiere Night link from a friend and press <b>Reserve a seat</b> on its countdown.</div>'; return h + rows + "</div>"; }
+    h += rows + '<div class="cx-row"><button type="button" class="cx-f cx-b pri' + (rows ? "" : " cx-auto") + '" data-cp="dobuy:' + esc(id) + '">' + (n === "shoutout" ? "\u270e Write my shoutout" : "Get it \u00b7 " + fmtN(it.cost) + " pts") + "</button></div>";
+    return h + "</div>";
+  };
+  function doBuy(id) {
+    var it = itemOf(id), f = H.form || {}; if (!it) return;
+    if (it.need === "shoutout") { if (!W.CABLE_SO) return toast("Shoutouts aren\u2019t ready yet. Try again in a moment."); H.m.close(); return W.CABLE_SO.open("new", { paid: 1, cost: it.cost }); }
+    var b = { item: id, ph: ph(), kids: kids() ? 1 : 0 };
+    if (it.need === "theme") { if (!f.theme) return toast("Pick a theme."); b.theme = f.theme; }
+    if (it.need === "color") b.color = f.color;
+    if (it.need === "card") { if (!f.card) return toast("Pick a card."); b.card = f.card; }
+    if (it.need === "trade") { if (!f.give || !f.want) return toast("Pick a card to give and one to get."); b.give = f.give; b.want = f.want; }
+    if (it.need === "movie" || it.need === "movienight") { if (!f.title) return toast("Type the movie title first."); b.title = f.title; b.date = f.date; if (it.need === "movienight") b.ch = f.ch; }
+    if (it.need === "request") { if (!f.text) return toast("Write your request first."); b.text = f.text; b.kind = f.kind; }
+    if (it.need === "party") { if (!f.title) return toast("Name your Watch Party first."); b.title = f.title; b.when = f.when; }
+    if (it.need === "trophy") { if (!f.title) return toast("Name the trophy first."); b.title = f.title; }
+    if (it.need === "text") { if (!f.text) return toast("Add the details first."); b.text = f.text; }
+    var after = it.kind === "order" ? "It\u2019s waiting for approval. Not approved = points back." : it.kind === "plustime" ? "Cable+ turns on for your account on every device you\u2019re signed in to." : "It\u2019s yours right away.";
+    confirmBox("Spend " + fmtN(it.cost) + " points on " + it.label + "?", after, "Spend " + fmtN(it.cost), function () {
+      api("POST", "/shop/buy", b, function (err, j) {
+        if (err) return toast(err, 4500);
+        ME.pts = j.pts; if (j.inv) ME.inv = j.inv; if (j.unlocks) ME.unlocks = j.unlocks; if (j.plus_until) { ME.plus_until = j.plus_until; applyPlus(); }
+        entSave(); bust("cardsme"); meLoad(); fire();
+        if (j.pack && W.CABLE_CARDS && W.CABLE_CARDS._t && W.CABLE_CARDS._t.meLoad) try { W.CABLE_CARDS._t.meLoad(); } catch (e) {}
+        toast(it.kind === "plustime" ? "\u2726 Cable+ is on until " + fdate(j.plus_until, true) + ". Enjoy!" : it.kind === "order" ? "\u2714 Sent for approval. Track it in My rewards." : j.pack ? "\ud83c\udccf Your pack is ready. Open it in Collectibles." : "\u2714 " + it.label + " is yours!", 5000);
+        try { if (it.need === "theme" && W.CABLE_THEME) W.CABLE_THEME.set(b.theme); } catch (e) {}
+        H.st = [{ v: "hub" }, { v: "points" }]; H.form = { tab: "mine" }; paint();
+      });
+    });
+  }
+  /* "Still watching?" every 30 minutes of live TV: the tap earns the points (the worker counts the minutes) */
+  var ASK = null, askWait = 0;
+  function stillAsk() {
+    if (ASK || !tok()) return;
+    if (CX.top() || H) { askWait = Date.now(); return; }
+    var R = (ME && ME.rates) || {}, n0 = R.live30 || "";
+    var m = ASK = CX.modal({ cls: "cp-still", label: "Still watching?", onClose: function () { ASK = null; clearTimeout(t); } });
+    m.render('<div class="cx-h">\ud83d\udcfa Still watching?</div><div class="cx-sub">Thirty minutes of live TV' + (n0 ? " earns +" + n0 + " Cable Points" : " earns Cable Points") + '. Tap to keep counting.</div><div class="cx-row"><button type="button" class="cx-f cx-b pri cx-auto" data-y="1">\u2714 Yes, still watching</button><button type="button" class="cx-f cx-b" data-y="0">Not now</button></div>');
+    var t = setTimeout(function () { m.close(); }, 90000);
+    m.box.addEventListener("click", function (e) { var b = e.target.closest("[data-y]"); if (!b) return; m.close(); if (b.getAttribute("data-y") !== "1") return;
+      api("POST", "/earn/live", { tap: 1, ph: ph() }, function (err, j) { if (err || !j) return; if (j.got) { toast("\ud83d\udcfa +" + j.got + " Cable Points for watching live", 3000); if (ME) { ME.pts = j.pts; ME.today = j.today; } fire(); } else if (j.capped) toast("Daily points cap reached. More tomorrow!", 3000); }); });
+  }
+  /* On Demand: a title earns once it is 90% watched (the worker checks the time it really took, from this start) */
+  var OD = { tid: "", sent: 0, done: 0, at: 0 };
+  function odTick() {
+    var c = C(); if (!tok() || !c || !c.S || !c.S.vod || c.S.vod.lr || !(c.S.vod.i >= 0)) { OD.tid = ""; return; }
+    var r = null; try { r = c.G(c.S.vod.i); } catch (e) {} if (!r || !r[0] || /#ad$/.test(r[0])) return;
+    var v = D.getElementById("hls"); if (!v || !isFinite(v.duration) || !(v.duration > 60)) return;
+    var tid = odCode(r[0]).slice(0, 120);
+    if (tid !== OD.tid) {
+      var o = null; try { o = c.V(c.S.vod.i); } catch (e) {}
+      var isEp = !!(o && o.sh >= 0), tt = ""; try { var sh = isEp && c.shows ? c.shows()[o.sh] : null; tt = sh ? sh.n + " \u2013 " + o.t : (o && o.t) || r[1]; } catch (e) { tt = r[1]; }
+      OD = { tid: tid, sent: 0, done: 0, at: Date.now(), kind: isEp ? "ep" : "movie", dur: Math.round(v.duration), title: String(tt || "").slice(0, 80) };
+      api("POST", "/earn/od/start", { tid: tid, kind: OD.kind, dur: OD.dur, pos: Math.floor(v.currentTime || 0), title: OD.title }, function (err, j) { if (!err) { OD.sent = 1; if (j && j.done_today) OD.done = 1; } });
+      return;
+    }
+    if (!OD.sent || OD.done || v.currentTime < v.duration * 0.9) return;
+    OD.done = 1;
+    api("POST", "/earn/od/done", { tid: tid, pos: Math.floor(v.currentTime), title: OD.title, ph: ph() }, function (err, j) {
+      if (err || !j) return;
+      if (j.got) { toast("\ud83c\udfac +" + j.got + " Cable Points \u00b7 " + (OD.kind === "movie" ? "movie" : "episode") + " finished", 3500); if (ME) { ME.pts = j.pts; ME.today = j.today; } fire(); }
+      else if (j.capped) toast("Daily points cap reached. More tomorrow!", 3000);
+    });
+  }
+  setInterval(function () { try { odTick(); if (askWait && !CX.top() && !H) { askWait = 0; stillAsk(); } } catch (e) {} }, 5000);
   function redeem(id) {
     var r = null; ((ME && ME.redeem) || []).forEach(function (x) { if (x.id === id) r = x; });
     if (!r) return;
@@ -259,8 +432,9 @@
       var my = mine.m[m.id];
       h += '<div class="cp-m"><div class="cp-q">' + esc(m.q) + (mine.dbl === m.id ? ' <span class="cp-x2">\u2605 2x</span>' : "") + '</div><div class="cp-opts">' + m.opts.map(function (o, oi) {
         var cls = "cx-f cp-opt" + (my === oi ? " on" : "") + (m.w === oi ? " win" : "") + (m.w != null && my === oi && m.w !== oi ? " lose" : "") + (!lock && mi === 0 && oi === 0 ? " cx-auto" : "");
-        return '<button type="button" class="' + cls + '" data-cp="' + (lock || !tok() ? "noop" : "opt:" + mi + ":" + oi) + '"' + (lock || !tok() ? ' aria-disabled="true"' : "") + ">" + (m.w === oi ? "\u2714 " : "") + esc(o) + "</button>";
-      }).join("") + (!lock && tok() ? '<button type="button" class="cx-f cp-opt cp-dbl' + (mine.dbl === m.id ? " on" : "") + '" data-cp="dbl:' + mi + '" aria-label="Double points">\u2605</button>' : "") + "</div></div>";
+        var mo = lock && H.mull && H.mull.e === e.id && H.mull.mi === mi && m.w == null && my !== oi; // choosing the mulligan pick
+        return '<button type="button" class="' + cls + (mo ? " mo" : "") + '" data-cp="' + (mo ? "mopt:" + mi + ":" + oi : lock || !tok() ? "noop" : "opt:" + mi + ":" + oi) + '"' + ((lock && !mo) || !tok() ? ' aria-disabled="true"' : "") + ">" + (m.w === oi ? "\u2714 " : "") + esc(o) + "</button>";
+      }).join("") + (lock && e.status !== "final" && tok() && m.w == null && invN("mulligan") > 0 && !(H.mull && H.mull.e === e.id && H.mull.mi === mi) ? '<button type="button" class="cx-f cp-opt cp-mul" data-cp="mull:' + mi + '">\u21ba Mulligan (' + invN("mulligan") + ")</button>" : "") + (!lock && tok() ? '<button type="button" class="cx-f cp-opt cp-dbl' + (mine.dbl === m.id ? " on" : "") + '" data-cp="dbl:' + mi + '" aria-label="Double points">\u2605</button>' : "") + "</div></div>";
     });
     h += '<div class="cx-row">' + (!lock && tok() ? '<button type="button" class="cx-f cx-b pri" data-cp="save">' + (mine.dirty ? "Save my picks" : "\u2714 Picks saved") + "</button>" : "") +
       '<button type="button" class="cx-f cx-b' + (lock ? " cx-auto" : "") + '" data-cp="board:' + esc(e.id) + '">\ud83d\udcca Leaderboard</button></div>';
@@ -382,7 +556,7 @@
     api("GET", "/firstlook", null, function (err, j) { if (!err && j && j.items) { FL = j.items.filter(function (x) { return x.id !== "afterdark"; }); lss("cable_play_fl", { items: FL, t: Date.now() }); fire(); } });
   }
   function firstLook(id) { // -> {opens, label, locked} while not yet open to everyone, else null
-    for (var i = 0; i < FL.length; i++) if (FL[i].id === id && id !== "afterdark" && FL[i].opens > now()) return { opens: FL[i].opens, label: FL[i].label, kind: FL[i].kind, locked: !plus() };
+    for (var i = 0; i < FL.length; i++) if (FL[i].id === id && id !== "afterdark" && FL[i].opens > now()) return { opens: FL[i].opens, label: FL[i].label, kind: FL[i].kind, locked: !plus() && !owns("pass:flpass") };
     return null;
   }
   function flCard(x) {
@@ -395,7 +569,7 @@
     if (!FL.length) return h + '<div class="cp-empty">Nothing in First Look right now.</div></div>';
     return h + '<div class="cp-list">' + FL.map(function (x, i) {
       var open = x.opens <= now();
-      return '<div class="cp-li cx-f' + (i === 0 ? " cx-auto" : "") + '" tabindex="0"><span>' + esc(x.label || x.id) + "<small>" + (x.kind === "feature" ? "Feature" : "Channel") + '</small></span><b>' + (open ? "Open to everyone" : plus() ? "\u2726 Yours now" : "Opens " + esc(fdate(x.opens))) + "</b></div>";
+      return '<div class="cp-li cx-f' + (i === 0 ? " cx-auto" : "") + '" tabindex="0"><span>' + esc(x.label || x.id) + "<small>" + (x.kind === "feature" ? "Feature" : "Channel") + '</small></span><b>' + (open ? "Open to everyone" : plus() || owns("pass:flpass") ? "\u2726 Yours now" : "Opens " + esc(fdate(x.opens))) + "</b></div>";
     }).join("") + "</div>" + (plus() ? "" : '<div class="cx-row"><button type="button" class="cx-f cx-b pri" data-cp="join">\ud83d\udd11 Join Cable+</button></div>') + "</div>";
   };
   // channel gate: a First Look channel opens for members only until its date (never After Dark)
@@ -469,10 +643,20 @@
         var ms = p.start - (Date.now() + skew);
         if (ms <= 0) { m.close(); return premPlay(p, skew); }
         var el = m.box.querySelector(".cp-cd"); if (el) { el.textContent = left(ms); return; }
-        m.render('<div class="cp-pcb"><span class="cp-flb">\ud83c\udfac PREMIERE NIGHT</span><div class="cx-h">' + esc(p.title) + '</div><div class="cx-sub">Hosted by ' + esc(p.host) + (p.chname ? " on " + esc(p.chname) : "") + " \u00b7 " + esc(fdate(p.start, true)) + '</div><div class="cp-cdl">Starts in</div><div class="cp-cd">' + left(ms) + '</div><div class="cx-sub">Keep this open and it starts by itself for everyone at the same moment.</div><div class="cx-row" style="justify-content:center"><button type="button" class="cx-f cx-b pri cx-auto" data-q="share">Share</button><button type="button" class="cx-f cx-b" data-q="x">Close</button></div></div>');
+        m.render('<div class="cp-pcb"><span class="cp-flb">\ud83c\udfac PREMIERE NIGHT</span><div class="cx-h">' + esc(p.title) + '</div><div class="cx-sub">Hosted by ' + esc(p.host) + (p.chname ? " on " + esc(p.chname) : "") + " \u00b7 " + esc(fdate(p.start, true)) + '</div><div class="cp-cdl">Starts in</div><div class="cp-cd">' + left(ms) + '</div><div class="cx-sub">Keep this open and it starts by itself for everyone at the same moment.</div>' + (p.seats && p.seats.length ? '<div class="cx-sub cp-seats">\ud83c\udf9f Reserved seats: ' + p.seats.map(esc).join(", ") + "</div>" : "") + '<div class="cx-row" style="justify-content:center"><button type="button" class="cx-f cx-b pri cx-auto" data-q="share">Share</button>' + (tok() && !kids() ? '<button type="button" class="cx-f cx-b" data-q="seat">\ud83c\udf9f Reserve a seat \u00b7 250 pts</button>' : "") + '<button type="button" class="cx-f cx-b" data-q="x">Close</button></div></div>');
       }
       var t = setInterval(draw, 1000); draw();
-      m.box.addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (!b) return; if (b.getAttribute("data-q") === "x") m.close(); else shareBox("Share this premiere", p.title + " \u00b7 " + fdate(p.start, true), premLink(p.id), ""); });
+      m.box.addEventListener("click", function (e) { var b = e.target.closest("[data-q]"); if (!b) return; if (b.getAttribute("data-q") === "seat") return seatBuy(p, m); if (b.getAttribute("data-q") === "x") m.close(); else shareBox("Share this premiere", p.title + " \u00b7 " + fdate(p.start, true), premLink(p.id), ""); });
+    });
+  }
+  function seatBuy(p, m) { // Points Shop: a reserved seat with your name on this premiere + the VIP badge
+    var it = itemOf("premseat"), cost = it ? it.cost : 250;
+    confirmBox("Reserve a seat for " + fmtN(cost) + " points?", "Your name shows on this premiere\u2019s countdown, and you get the Premiere Night VIP badge.", "Reserve \u00b7 " + fmtN(cost), function () {
+      api("POST", "/shop/buy", { item: "premseat", premiere: p.id, ph: ph() }, function (err, j) {
+        if (err) return toast(err, 4500);
+        if (ME) { ME.pts = j.pts; ME.unlocks = j.unlocks; entSave(); } toast("\ud83c\udf9f Seat reserved! See you at the premiere.", 4000);
+        try { m.close(); } catch (e) {} premOpen(p.id); fire();
+      });
     });
   }
   function srcOf(s, off) {
@@ -603,7 +787,7 @@
   function trivShow(q) {
     TB.asked.push(q.id); TB.asked = TB.asked.slice(-60); lss("cable_play_tqx", TB.asked);
     var html = '<div class="cp-tqh">\u2753 Trivia Break \u00b7 ' + esc(q.s) + '</div><div class="cp-tqq">' + esc(q.q) + '</div><div class="cp-tqa">' + q.a.map(function (a, i) { return '<button type="button" class="cx-f cp-tqb' + (i === 0 ? " cx-auto" : "") + '" data-ta="' + i + '">' + esc(a) + "</button>"; }).join("") +
-      '</div><div class="cp-tqf"><button type="button" class="cx-f cp-tql" data-ta="x">Not now</button><button type="button" class="cx-f cp-tql" data-ta="off">Turn off trivia</button>' + (tok() ? "" : '<span>Sign in to earn points for right answers</span>') + "</div>";
+      '</div><div class="cp-tqf">' + (tok() && invN("lifeline") > 0 ? '<button type="button" class="cx-f cp-tql" data-ta="ll">\ud83d\udedf Lifeline (' + invN("lifeline") + ")</button>" : "") + '<button type="button" class="cx-f cp-tql" data-ta="x">Not now</button><button type="button" class="cx-f cp-tql" data-ta="off">Turn off trivia</button>' + (tok() ? "" : '<span>Sign in to earn points for right answers</span>') + "</div>";
     var box, closeIt, m = null;
     if (isTV()) { m = CX.modal({ cls: "cp-tqm", label: "Trivia Break", onClose: function () { TB.box = null; clearTimeout(auto); } }); m.render(html); box = m.box; closeIt = function () { m.close(); }; }
     else { box = D.createElement("div"); box.className = "cp-tq"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Trivia Break"); box.innerHTML = html; D.body.appendChild(box); closeIt = function () { if (box.parentNode) box.parentNode.removeChild(box); TB.box = null; clearTimeout(auto); }; }
@@ -613,6 +797,7 @@
       var b = e.target.closest("[data-ta]"); if (!b) return; e.stopPropagation();
       var a = b.getAttribute("data-ta");
       if (a === "x") return closeIt();
+      if (a === "ll") { if (done) return; b.disabled = true; return api("POST", "/trivia/lifeline", { id: q.id }, function (err, j) { if (err) return toast(err, 3500); (j.hide || []).forEach(function (i) { var x = box.querySelectorAll(".cp-tqb")[i]; if (x) { x.className += " gone"; x.disabled = true; x.setAttribute("aria-disabled", "true"); } }); if (ME && ME.inv) { ME.inv.lifeline = j.left; entSave(); } b.parentNode && b.parentNode.removeChild(b); var f0 = box.querySelector('.cp-tqb:not(.gone)'); try { if (f0 && CX.isTV()) f0.focus(); } catch (x2) {} }); }
       if (a === "off") { lss("cable_trivia", 0); toast("Trivia Break is off. Turn it back on in Settings."); try { CX.settingsRe("trivia"); } catch (x) {} return closeIt(); }
       if (done) return; done = 1; clearTimeout(auto);
       api("POST", "/trivia/a", { id: q.id, c: +a }, function (err, j) {
@@ -664,9 +849,9 @@
     var cd = card(b.air), st = bstate(b.air), bingo = lines(st.mk), w = get("bw:" + b.air, "/bingo/winners?air=" + encodeURIComponent(b.air), done, 20000);
     h += '<div class="cx-sub">' + esc(b.title) + " on " + esc(b.num + " " + b.chname) + ". Tap a square when it happens. Five in a row wins.</div><div class=\"cp-body\"><div class=\"cp-bg\">" + cd.map(function (s, i) {
       var on = i === 12 || st.mk.indexOf(i) >= 0;
-      return '<button type="button" class="cx-f cp-sq' + (on ? " on" : "") + (i === 12 ? " free" : "") + (i === 6 ? " cx-auto" : "") + '" data-cp="' + (i === 12 ? "noop" : "sq:" + i) + '">' + esc(s) + "</button>";
+      return '<button type="button" class="cx-f cp-sq' + (on ? " on" : "") + (i === 12 ? " free" : "") + (st.fs === i ? " fs" : "") + (i === 6 ? " cx-auto" : "") + '" data-cp="' + (i === 12 ? "noop" : "sq:" + i) + '">' + esc(s) + "</button>";
     }).join("") + "</div>";
-    h += '<div class="cx-row">' + (st.won ? '<span class="cp-chip win">\ud83c\udf89 You got BINGO' + (st.place ? " \u00b7 #" + st.place : "") + "</span>" : bingo ? '<button type="button" class="cx-f cx-b pri cp-big" data-cp="bingo">\ud83c\udf89 BINGO!</button>' : '<span class="cp-chip">Mark five in a row to win</span>') + '<button type="button" class="cx-f cx-b" data-cp="bclear">New card marks</button></div>';
+    h += '<div class="cx-row">' + (st.won ? '<span class="cp-chip win">\ud83c\udf89 You got BINGO' + (st.place ? " \u00b7 #" + st.place : "") + "</span>" : bingo ? '<button type="button" class="cx-f cx-b pri cp-big" data-cp="bingo">\ud83c\udf89 BINGO!</button>' : '<span class="cp-chip">Mark five in a row to win</span>') + '' + (!st.won && tok() && invN("bingofree") > 0 && typeof st.fs !== "number" ? '<button type="button" class="cx-f cx-b" data-cp="bfree">\u2b50 Free square (' + invN("bingofree") + ")</button>" : "") + '<button type="button" class="cx-f cx-b" data-cp="bclear">New card marks</button></div>';
     var WL = w.j ? w.j.winners : [];
     h += "<h3>Winners this airing</h3>" + (WL.length ? '<ol class="cp-win">' + WL.slice(0, 20).map(function (x) { return "<li>" + esc(x.name) + "</li>"; }).join("") + "</ol>" : '<div class="cp-empty">No BINGOs yet. Be first!</div>');
     if (!tok()) h += '<div class="cx-sub">Sign in to get Cable Points for a win. Signed out, you play as a guest.</div>';
@@ -675,6 +860,8 @@
   function sqTap(i) {
     var b = bingoNow(); if (!b) return paint();
     var st = bstate(b.air); if (st.won) return;
+    if (H && H.form && H.form.bfree) { H.form.bfree = 0; if (st.mk.indexOf(i) < 0) st.mk.push(i); st.fs = i; bsave(b.air, st); paint('[data-cp="sq:' + i + '"]'); if (lines(st.mk)) toast("\ud83c\udf89 You have a BINGO! Press BINGO to claim it.", 3000); return; }
+    if (st.fs === i) { delete st.fs; }
     var k = st.mk.indexOf(i); if (k >= 0) st.mk.splice(k, 1); else st.mk.push(i);
     bsave(b.air, st); paint('[data-cp="sq:' + i + '"]');
     if (lines(st.mk) && k < 0) toast("\ud83c\udf89 You have a BINGO! Press BINGO to claim it.", 3000);
@@ -682,7 +869,7 @@
   function claim() {
     var b = bingoNow(); if (!b) return;
     var st = bstate(b.air); if (!lines(st.mk)) return;
-    api("POST", "/bingo/win", { ch: b.ch, start: b.start, title: b.full || b.title, dev: devId(), marks: st.mk }, function (err, j) {
+    api("POST", "/bingo/win", { ch: b.ch, start: b.start, title: b.full || b.title, dev: devId(), marks: st.mk, fs: typeof st.fs === "number" ? st.fs : undefined, ph: ph() }, function (err, j) {
       if (err) return toast(err, 4000);
       st.won = 1; st.place = j.place || 0; bsave(b.air, st);
       if (cache["bw:" + b.air]) cache["bw:" + b.air].j = { winners: j.winners };
@@ -713,6 +900,19 @@
     if (x === "join") { H.m.close(); return CX.nag("That"); }
     if (x === "fantasy") { H.m.close(); return W.CABLE_FANTASY && W.CABLE_FANTASY.open(); }
     if (x === "redeem") return redeem(y);
+    if (x === "ptab") { H.form = { tab: y }; return paint('[data-cp="ptab:' + y + '"]'); }
+    if (x === "pcat") { H.form.cat = y; return paint('[data-cp="pcat:' + y + '"]'); }
+    if (x === "item") return go("buy", y);
+    if (x === "dobuy") return doBuy(y);
+    if (x === "fset") { var kv = y.split(":"); H.form[kv[0]] = kv.slice(1).join(":"); return paint('[data-cp="fset:' + y + '"]'); }
+    if (x === "ftext") { var tp = y.split(":"); return textIn(tp[1], H.form[tp[0]] || "", +tp[2] || 80, "", function (v) { H.form[tp[0]] = v; paint('[data-cp="' + a.replace(/"/g, "") + '"]'); }); }
+    if (x === "fday") { var nd = new Date(Date.parse(H.form.date + "T12:00:00") + (+y) * DAY), ds = nd.getFullYear() + "-" + (nd.getMonth() < 9 ? "0" : "") + (nd.getMonth() + 1) + "-" + (nd.getDate() < 10 ? "0" : "") + nd.getDate(); if (ds < dayAdd(1) || ds > dayAdd(60)) return toast("Pick a night from tomorrow up to 60 days out."); H.form.date = ds; return paint('[data-cp="fday:' + y + '"]'); }
+    if (x === "fwhen") { var nw = H.form.when + (+y) * 6e4; if (nw < Date.now() + 30 * 6e4 || nw > Date.now() + 30 * DAY) return toast("From 30 minutes to 30 days out."); H.form.when = nw; return paint('[data-cp="fwhen:' + y + '"]'); }
+    if (x === "setcolor") return api("POST", "/shop/set", { color: y }, function (err, j) { if (err) return toast(err); ME.unlocks = j.unlocks; entSave(); toast("Lounge name color saved."); paint('[data-cp="setcolor:' + y + '"]'); });
+    if (x === "ocancel") return confirmBox("Cancel this order?", "Your points come back right away.", "Cancel order", function () { api("POST", "/shop/cancel", { id: y }, function (err, j) { if (err) return toast(err, 4000); toast("Order cancelled. Points returned."); meLoad(function () { paint(); }); }); });
+    if (x === "mull") { H.mull = { e: H.draft && H.draft.e, mi: +y }; toast("Pick the new winner for this match. That uses one mulligan."); return paint('[data-cp="mull:' + y + '"]'); }
+    if (x === "mopt") { var ev0 = evOf(H.mull && H.mull.e), mm = ev0 && ev0.matches[+k[1]]; if (!mm) return; var body = { e: ev0.id, m: {}, mull: mm.id, ph: ph() }; body.m[mm.id] = +k[2];
+      return api("POST", "/pickem/pick", body, function (err, j) { if (err) return toast(err, 4000); var c0 = cache.pk && cache.pk.j; if (c0) { c0.mine = c0.mine || {}; c0.mine[ev0.id] = j.mine; } H.mull = null; H.draft = null; if (ME && ME.inv) { ME.inv.mulligan = Math.max(0, (ME.inv.mulligan || 1) - 1); entSave(); } toast("\u21ba Pick changed with a mulligan."); meLoad(); paint(); }); }
     if (x === "ev") { H.draft = null; return go("ev", y); }
     if (x === "opt") return optTap(+k[1], +k[2]);
     if (x === "dbl") return dblTap(+y);
@@ -725,8 +925,9 @@
     if (x === "rk") { H.form.kind = y; return paint(); }
     if (x === "rsend") return reqSend();
     if (x === "sq") return sqTap(+y);
+    if (x === "bfree") { H.form.bfree = 1; return toast("\u2b50 Tap any square to mark it free. It\u2019s used when you claim a BINGO.", 3500); }
     if (x === "bingo") return claim();
-    if (x === "bclear") { var bn = bingoNow(); if (bn) { var st = bstate(bn.air); if (!st.won) { st.mk = []; bsave(bn.air, st); } } return paint(); }
+    if (x === "bclear") { var bn = bingoNow(); if (bn) { var st = bstate(bn.air); if (!st.won) { st.mk = []; delete st.fs; bsave(bn.air, st); } } return paint(); }
     if (x === "pslot") { H.form.slot = +y; return paint(); }
     if (x === "ptitle") return textIn("Premiere title", H.form.title || "", 80, "Movie night: \u2026", function (v) { H.form.title = v; paint(); });
     if (x === "pt") { var f = H.form, t = f.start + (+y) * 6e4; if (t < Date.now() + 5 * 6e4) t = premDefault(); if (t > Date.now() + 30 * DAY) return toast("Up to a month ahead."); f.start = t; return paint('[data-cp="pt:' + y + '"]'); }
@@ -744,7 +945,7 @@
     if (b) cd("bingo", "\ud83c\udfaf", "Bingo is live", b.title + " \u00b7 " + b.chname, "hot");
     cd("pickem", "\ud83c\udfc6", "Pick \u2019Em", e ? (e.locked ? "Live now: " : "Pick now: ") + e.title : "Predict the winners");
     if (W.CABLE_FANTASY) out.push(W.CABLE_FANTASY.card()); // Fantasy Network (fantasy.js)
-    cd("points", "\ud83e\ude99", "Cable Points", ME ? fmtN(ME.pts) + " pts \u00b7 \ud83d\udd25 " + (ME.streak || 0) : tok() ? "Your points" : "Sign in to earn");
+    cd("points", "\ud83e\ude99", "Points & Shop", ME ? fmtN(ME.pts) + " pts \u00b7 \ud83d\udd25 " + (ME.streak || 0) : tok() ? "Your points" : "Sign in to earn");
     if (!kids()) cd("prem", "\ud83c\udfac", "Premiere Night", P.length ? "Your premieres" : plus() ? "Premiere on your channel" : "\u2726 Cable+");
     if (!kids()) cd("req", "\ud83d\udcde", "Request Line", plus() ? "Ask for a show" : "\u2726 Cable+");
     cd("trivia", "\u2753", "Trivia Break", trivOn() ? "On during reruns" : "Off");
@@ -807,7 +1008,7 @@
       ".cp-ov .cx-h{margin-top:1.4rem}" +
       ".cp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem;margin-top:.8rem}" +
       ".cp-tile{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:left;padding:.9rem;border-radius:14px;border:1px solid rgba(128,128,128,.25);background:rgba(128,128,128,.1);color:inherit;font:inherit;cursor:pointer;min-height:110px}" +
-      ".cp-tile i{font-style:normal;font-size:1.7rem}.cp-tile b{font-size:1.05rem}.cp-tile small{opacity:.7;font-size:.82rem;line-height:1.3}.cp-tile.lk{opacity:.7}.cp-tile.cx-on,.cp-ev.cx-on,.cp-opt.cx-on,.cp-sq.cx-on,.cp-li.cx-on,.cp-key.cx-on,.cp-chip.cx-on,.cp-tqb.cx-on,.cp-tql.cx-on{box-shadow:0 0 0 3px #7cc4ff;outline:none}" +
+      ".cp-tile i{font-style:normal;font-size:1.7rem}.cp-tile b{font-size:1.05rem}.cp-tile small{opacity:.7;font-size:.82rem;line-height:1.3}.cp-tile.lk{opacity:.7}.cp-tile.cx-on,.cp-ev.cx-on,.cp-opt.cx-on,.cp-sq.cx-on,.cp-li.cx-on,.cp-key.cx-on,.cp-chip.cx-on,.cp-tqb.cx-on,.cp-tql.cx-on,.cp-item.cx-on,.cp-cd.cx-on,.cp-swb.cx-on,.cp-chip:focus-visible,.cp-item:focus-visible{box-shadow:0 0 0 3px #7cc4ff;outline:none}" +
       ".cp-pts{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,rgba(245,184,65,.22),rgba(232,23,63,.14));border:1px solid rgba(245,184,65,.45);border-radius:14px;padding:.9rem 1.1rem}" +
       ".cp-bal b{display:block;font-size:2.4rem;line-height:1;font-weight:800}.cp-bal span{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}.cp-st{flex:1;min-width:180px;display:flex;flex-direction:column;gap:.3rem;font-weight:700}.cp-st small{font-weight:400;opacity:.8}" +
       ".cp-bar{height:8px;border-radius:8px;background:rgba(128,128,128,.25);overflow:hidden}.cp-bar i{display:block;height:100%;background:linear-gradient(90deg,#f5b841,#e8173f)}" +
@@ -841,6 +1042,16 @@
       ".cp-card.hot{background:linear-gradient(135deg,#e8173f,#5a1d26)}.cp-ci{font-size:1.7rem;line-height:1}.cp-ct{font-weight:800;font-size:1.05rem}.cp-cs{font-size:.8rem;opacity:.8;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
       ".cp-mine{display:flex;align-items:center;gap:.9rem;width:100%;text-align:left;margin:.2rem 0 .8rem;padding:.8rem 1rem;border-radius:14px;background:linear-gradient(135deg,rgba(245,184,65,.22),rgba(232,23,63,.12));border:1px solid rgba(245,184,65,.4);color:inherit;font:inherit;cursor:pointer}" +
       ".cp-mi{font-size:1.8rem}.cp-mt{flex:1;display:flex;flex-direction:column}.cp-mt small{opacity:.75}.cp-mg{font-weight:700;opacity:.8}" +
+      ".cp-tabs{margin:.8rem 0 .2rem}.cp-cats{gap:.4rem;margin:.2rem 0 .6rem;flex-wrap:wrap}.cp-cats .cp-chip{border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer}.cp-chip.on{background:#e8173f;color:#fff}" +
+      ".cp-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.5rem}.cp-item{display:flex;justify-content:space-between;align-items:center;gap:.8rem;text-align:left;padding:.75rem .9rem;border-radius:12px;border:1px solid rgba(128,128,128,.28);background:rgba(128,128,128,.09);color:inherit;font:inherit;cursor:pointer;min-height:84px}" +
+      ".cp-item.dim{opacity:.62}.cp-it{display:flex;flex-direction:column;gap:.15rem;min-width:0}.cp-it b{font-size:1rem}.cp-it small{opacity:.75;font-size:.8rem;line-height:1.3}.cp-it .cp-why{opacity:.95;color:#f5b841;font-weight:700}" +
+      ".cp-pl,.cp-hv{font-style:normal;font-size:.72rem;font-weight:800;padding:.1rem .4rem;border-radius:999px;background:linear-gradient(90deg,#d4af5a,#f5d77a);color:#111;margin-left:.3rem;white-space:nowrap}.cp-hv{background:rgba(124,196,255,.3);color:inherit}" +
+      ".cp-cost{font-weight:800;font-size:1.3rem;white-space:nowrap;text-align:right}.cp-cost small{display:block;font-size:.7rem;opacity:.7;letter-spacing:.08em;text-transform:uppercase}" +
+      ".cp-sw{display:inline-block;width:1.1em;height:1.1em;border-radius:50%;vertical-align:middle}.cp-swb{width:2.6rem;height:2.6rem;border-radius:50%;border:3px solid transparent;cursor:pointer}.cp-swb.on{border-color:currentColor}" +
+      ".cp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.35rem;max-height:46vh;overflow:auto;padding:.2rem}.cp-cd{text-align:left;font:inherit;font-size:.85rem;color:inherit;padding:.5rem .6rem;border-radius:10px;border:1px solid rgba(128,128,128,.3);background:rgba(128,128,128,.08);cursor:pointer}.cp-cd b{display:block;font-size:.72rem;text-transform:uppercase;opacity:.7}.cp-cd.on{background:#e8173f;border-color:#e8173f;color:#fff}" +
+      ".cp-exp{opacity:.7;font-weight:400}.cp-tqb.gone{opacity:.25;text-decoration:line-through}.cp-sq.fs{background:#f5b841;border-color:#f5b841;color:#111}.cp-opt.mo{border-color:#f5b841;border-style:dashed}.cp-mul{color:#f5b841;border-color:#f5b841}.cp-seats{margin-top:.4rem}" +
+      ".cp-s.pending{color:#f5b841}.cp-s.approved,.cp-s.done{color:#3ddc84}.cp-s.refunded,.cp-s.declined,.cp-s.cancelled{opacity:.7}" +
+      "html.tv .cp-items{grid-template-columns:repeat(3,1fr)}@media (max-width:520px){.cp-items{grid-template-columns:1fr}.cp-cost{font-size:1.1rem}.cp-tabs .cx-b{flex:1;padding-left:.4rem;padding-right:.4rem}}" +
       "html.tv .cp-ov .cx-box{font-size:1.1rem}html.tv .cp-tiles{grid-template-columns:repeat(4,1fr)}@media (max-width:520px){.cp-sq{font-size:.62rem;padding:.15rem}.cp-tiles{grid-template-columns:1fr 1fr}.cp-tile{min-height:96px}.cp-win{columns:1}}";
     (D.head || D.documentElement).appendChild(st);
   })();
@@ -858,5 +1069,5 @@
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 
-  W.CABLE_PLAY = { open: open, me: function () { return ME; }, firstLook: firstLook, bingoNow: bingoNow, share: share, premiere: premOpen, _api: api, _cfg: CFG, _fnRefresh: function () { fire(); }, _t: { trivShow: trivShow, openMoment: openMoment, TB: TB, flCard: flCard, bingoNow: bingoNow, paint: paint, cache: cache } };
+  W.CABLE_PLAY = { owns: owns, invN: invN, passUntil: passUntil, refresh: function () { meLoad(); }, shop: function () { open("hub"); go("points"); }, open: open, me: function () { return ME; }, firstLook: firstLook, bingoNow: bingoNow, share: share, premiere: premOpen, _api: api, _cfg: CFG, _fnRefresh: function () { fire(); }, _t: { trivShow: trivShow, openMoment: openMoment, TB: TB, flCard: flCard, bingoNow: bingoNow, paint: paint, cache: cache } };
 })(window, document);
