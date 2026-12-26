@@ -12,6 +12,7 @@
 // After Dark / adult titles are never in the pool. Touch points in worker.js: import, fantasyInit(this) in the
 // constructor, one route line in fetch(). Everything else lives in this file (tables are all prefixed fn_).
 
+import { useItem } from "./points.js"; // Points Shop: extra free-agent swaps
 const SITE = "https://watch.cable-tv.workers.dev";
 const DAY = 86400000;
 export const FDEF = {
@@ -685,15 +686,17 @@ export async function fantasyRoute(P, req, p, b, url, origin, ip) {
     const drop = String(b.drop || ""), add = String(b.add || ""), dk = drop.slice(0, 1), ak = add.slice(0, 1);
     if (dk !== ak || !/^[cs]:/.test(drop)) return E(400, "kind", "Swap a channel for a channel, or a show for a show.", origin);
     const left = c.roster.swaps_per_week - P.one("SELECT COUNT(*) n FROM fn_droster WHERE code=? AND uid=? AND to_day<>'' AND to_day>?", code, u.id, W.cur).n;
-    if (left <= 0) return E(400, "no_swaps", "No swaps left this week.", origin);
+    const useFa = left <= 0; // out of weekly swaps: a Points Shop free-agent swap covers one more
+    if (useFa && !P.one("SELECT n FROM pinv WHERE uid=? AND item='faswap' AND n>0", u.id)) return E(400, "no_swaps", "No swaps left this week. A free-agent swap from the Points Shop gives you one more.", origin);
     const cur = P.one("SELECT rowid AS r FROM fn_droster WHERE code=? AND uid=? AND k=? AND id=? AND to_day=''", code, u.id, dk, drop.slice(2));
     if (!cur) return E(400, "not_yours", "That isn\u2019t on your roster.", origin);
     if (P.one("SELECT uid FROM fn_droster WHERE code=? AND k=? AND id=? AND to_day=''", code, ak, add.slice(2))) return E(409, "taken", "Someone in your league has that one.", origin);
     const it = f.poolMap(await f.pool(now))[add]; if (!it) return E(400, "bad_pick", "That pick isn\u2019t in the pool.", origin);
     const from = dayAdd(W.today, 1);
+    if (useFa && !useItem(P, u.id, "faswap", "Fantasy free-agent swap \u00b7 " + lg.name)) return E(400, "no_swaps", "No swaps left this week.", origin);
     P.sql.exec("UPDATE fn_droster SET to_day=? WHERE rowid=?", from, cur.r);
     P.sql.exec("INSERT INTO fn_droster (code,uid,k,id,name,from_day,to_day,t) VALUES (?,?,?,?,?,?,'',?)", code, u.id, ak, it.id, it.name, from, now);
-    return J({ ok: true, from_day: from, swaps_left: left - 1 }, 200, origin);
+    return J({ ok: true, from_day: from, swaps_left: Math.max(0, left - 1), used_faswap: useFa }, 200, origin);
   }
   if (p === "/fantasy/league/captain" && req.method === "POST") {
     const code = clean(b.code, 6).toUpperCase(), item = clean(b.item, 130), wk = W.preseason ? W.first : dayAdd(W.cur, 7);

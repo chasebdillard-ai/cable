@@ -136,6 +136,53 @@ function liveList(P, qa) {
     .map((r) => ({ id: r.id, occ: r.occ, to: r.to_name, msg: r.msg, sign: r.sign, from: r.first, ch: r.ch, start: r.start, end: r.end }));
 }
 
+// create one shoutout (validation shared by /so/new and the Points Shop, which passes o.paid = true: no monthly quota, still owner-approved)
+const SE = (st, code, msg, extra) => ({ err: 1, st, code, msg, extra, field: extra && extra.field });
+export async function soCreate(P, u, b, o) {
+  ensure(P); o = o || {};
+  const c = await soCfg(P), now = Date.now(), clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+
+    if (!c.enabled && !u.owner && !o.paid) return SE(403, "off", "Shoutouts are paused right now. Try again soon.");
+    if (!o.paid && !(await P.plus(u, b.ph)).on) return SE(403, "plus", "On-Air Shoutouts are a Cable+ feature.");
+    const occ = SO_OCC.includes(b.occ) ? b.occ : "";
+    if (!occ) return SE(400, "occ", "Pick an occasion.");
+    const to = clean(b.to, 80), msg = clean(b.msg, 400), sign = clean(b.sign, 80);
+    if (to.length < 1) return SE(400, "to", "Who is the shoutout for?");
+    if (to.length > c.max_to) return SE(400, "to", "Keep the name to " + c.max_to + " characters.");
+    if (msg.length < 2) return SE(400, "msg", "Add a short message.");
+    if (msg.length > c.max_msg) return SE(400, "msg", "Keep the message to " + c.max_msg + " characters.");
+    if (sign.length > c.max_sign) return SE(400, "sign", "Keep the sign-off to " + c.max_sign + " characters.");
+    for (const [f, v] of [["to", to], ["msg", msg], ["sign", sign]]) {
+      if (soLinky(v)) return SE(400, f, "Links, emails, @handles and phone numbers can\u2019t go on screen.", { field: f });
+      if (soBad(v, c.extra_words)) return SE(400, f, "Let\u2019s keep it friendly for everyone watching. Try different wording.", { field: f });
+    }
+    const L = o.lineup !== undefined ? o.lineup : await lineup(P), chid = clean(b.ch, 40);
+    if (!/^[a-z0-9_-]{1,40}$/.test(chid) || chid === "afterdark") return SE(400, "ch", "Pick a channel.");
+    let ch = L ? L[chid] : null;
+    if (L && (!ch || ch.adult)) return SE(400, "ch", "That channel can\u2019t carry shoutouts.");
+    if (!ch) ch = { n: clean(b.chnum, 6), name: clean(b.chname, 40) || chid }; // lineup unreachable: the app's name, owner reviews it anyway
+    const start = Math.round(+b.start || 0), dur = Math.round(+b.dur || 0);
+    if (!c.durations.includes(dur)) return SE(400, "dur", "Pick how long it runs.");
+    if (start % (15 * MIN) !== 0) return SE(400, "time", "Start on the quarter hour.");
+    if (start < now + c.min_lead_min * MIN && !u.owner) return SE(400, "time", "Pick a start at least " + c.min_lead_min + " minutes from now so it can be approved in time.");
+    if (start < now - (u.owner ? 15 : 5) * MIN) return SE(400, "time", "That time has passed."); // owners may start in the current quarter hour (tests, last-minute)
+    if (start > now + c.max_ahead_days * DAY) return SE(400, "time", "Pick a time within the next " + c.max_ahead_days + " days.");
+    const end = start + dur * MIN;
+    expire(P);
+    if (!u.owner && !o.paid) { // a points Shoutout (shop) is outside the monthly quota
+      const q = quota(P, u, c, now);
+      if (q.left <= 0) return SE(429, "quota", "You\u2019ve used your " + c.per_month + " shoutouts for now. Your next one opens " + soEt(q.resets) + ".", { resets: q.resets });
+      if (q.pending >= c.max_pending) return SE(429, "pending", "You have " + q.pending + " shoutouts waiting for approval. Send more once they\u2019re reviewed.");
+    }
+    const slot = P.one("SELECT COUNT(*) n FROM shoutouts WHERE ch=? AND status IN ('pending','approved') AND start<? AND end>?", chid, end, start).n;
+    if (slot >= c.max_per_slot) return SE(409, "slot", "That time on " + ch.name + " is fully booked. Pick another time or channel.");
+    let id = ""; for (let i = 0; i < 6 && !id; i++) { const x = "s" + Math.random().toString(36).slice(2, 10); if (!P.one("SELECT id FROM shoutouts WHERE id=?", x)) id = x; }
+    P.sql.exec("INSERT INTO shoutouts (id,uid,name,first,email,occ,to_name,msg,sign,ch,chname,chnum,start,end,status,created,test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+      id, u.id, u.name, firstName(u.name), u.email, occ, to, msg, sign, chid, ch.name, String(ch.n || ""), start, end, "pending", now, /^test-/.test(u.email) ? 1 : 0);
+    return { id, ch: chid, start, end, item: out(P.one("SELECT * FROM shoutouts WHERE id=?", id), now), quota: quota(P, u, c, now) };
+  }
+export async function soLineup(P) { return await lineup(P); }
+
 export async function soRoute(P, req, p, b, url, origin, ip, H) {
   const { J, E, clean } = H;
   ensure(P);
@@ -170,44 +217,9 @@ export async function soRoute(P, req, p, b, url, origin, ip, H) {
   }
   if (req.method === "POST" && P.hit("userWrite", u.id)) return E(429, "slow_down", "Too many requests. Try again in a few minutes.", origin);
   if (p === "/so/new" && req.method === "POST") {
-    if (!c.enabled && !u.owner) return E(403, "off", "Shoutouts are paused right now. Try again soon.", origin);
-    if (!(await P.plus(u, b.ph)).on) return E(403, "plus", "On-Air Shoutouts are a Cable+ feature.", origin);
-    const occ = SO_OCC.includes(b.occ) ? b.occ : "";
-    if (!occ) return E(400, "occ", "Pick an occasion.", origin);
-    const to = clean(b.to, 80), msg = clean(b.msg, 400), sign = clean(b.sign, 80);
-    if (to.length < 1) return E(400, "to", "Who is the shoutout for?", origin);
-    if (to.length > c.max_to) return E(400, "to", "Keep the name to " + c.max_to + " characters.", origin);
-    if (msg.length < 2) return E(400, "msg", "Add a short message.", origin);
-    if (msg.length > c.max_msg) return E(400, "msg", "Keep the message to " + c.max_msg + " characters.", origin);
-    if (sign.length > c.max_sign) return E(400, "sign", "Keep the sign-off to " + c.max_sign + " characters.", origin);
-    for (const [f, v] of [["to", to], ["msg", msg], ["sign", sign]]) {
-      if (soLinky(v)) return E(400, f, "Links, emails, @handles and phone numbers can\u2019t go on screen.", origin, { field: f });
-      if (soBad(v, c.extra_words)) return E(400, f, "Let\u2019s keep it friendly for everyone watching. Try different wording.", origin, { field: f });
-    }
-    const L = await lineup(P), chid = clean(b.ch, 40);
-    if (!/^[a-z0-9_-]{1,40}$/.test(chid) || chid === "afterdark") return E(400, "ch", "Pick a channel.", origin);
-    let ch = L ? L[chid] : null;
-    if (L && (!ch || ch.adult)) return E(400, "ch", "That channel can\u2019t carry shoutouts.", origin);
-    if (!ch) ch = { n: clean(b.chnum, 6), name: clean(b.chname, 40) || chid }; // lineup unreachable: the app's name, owner reviews it anyway
-    const start = Math.round(+b.start || 0), dur = Math.round(+b.dur || 0);
-    if (!c.durations.includes(dur)) return E(400, "dur", "Pick how long it runs.", origin);
-    if (start % (15 * MIN) !== 0) return E(400, "time", "Start on the quarter hour.", origin);
-    if (start < now + c.min_lead_min * MIN && !u.owner) return E(400, "time", "Pick a start at least " + c.min_lead_min + " minutes from now so it can be approved in time.", origin);
-    if (start < now - (u.owner ? 15 : 5) * MIN) return E(400, "time", "That time has passed.", origin); // owners may start in the current quarter hour (tests, last-minute)
-    if (start > now + c.max_ahead_days * DAY) return E(400, "time", "Pick a time within the next " + c.max_ahead_days + " days.", origin);
-    const end = start + dur * MIN;
-    expire(P);
-    if (!u.owner) {
-      const q = quota(P, u, c, now);
-      if (q.left <= 0) return E(429, "quota", "You\u2019ve used your " + c.per_month + " shoutouts for now. Your next one opens " + soEt(q.resets) + ".", origin, { resets: q.resets });
-      if (q.pending >= c.max_pending) return E(429, "pending", "You have " + q.pending + " shoutouts waiting for approval. Send more once they\u2019re reviewed.", origin);
-    }
-    const slot = P.one("SELECT COUNT(*) n FROM shoutouts WHERE ch=? AND status IN ('pending','approved') AND start<? AND end>?", chid, end, start).n;
-    if (slot >= c.max_per_slot) return E(409, "slot", "That time on " + ch.name + " is fully booked. Pick another time or channel.", origin);
-    let id = ""; for (let i = 0; i < 6 && !id; i++) { const x = "s" + Math.random().toString(36).slice(2, 10); if (!P.one("SELECT id FROM shoutouts WHERE id=?", x)) id = x; }
-    P.sql.exec("INSERT INTO shoutouts (id,uid,name,first,email,occ,to_name,msg,sign,ch,chname,chnum,start,end,status,created,test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-      id, u.id, u.name, firstName(u.name), u.email, occ, to, msg, sign, chid, ch.name, String(ch.n || ""), start, end, "pending", now, /^test-/.test(u.email) ? 1 : 0);
-    return J({ ok: true, id, item: out(P.one("SELECT * FROM shoutouts WHERE id=?", id), now), quota: quota(P, u, c, now) }, 200, origin);
+    const r = await soCreate(P, u, b, {});
+    if (r.err) return E(r.st, r.code, r.msg, origin, r.extra);
+    return J({ ok: true, id: r.id, item: r.item, quota: r.quota }, 200, origin);
   }
   if (p === "/so/cancel" && req.method === "POST") {
     const r = P.one("SELECT * FROM shoutouts WHERE id=? AND uid=?", clean(b.id, 12), u.id);

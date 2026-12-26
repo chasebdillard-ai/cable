@@ -30,8 +30,9 @@
 // Endpoints: see README.md. Source of truth: workers/cable-play/ in the Cable repo. ES2020 (Workers runtime).
 import TRIVIA from "./trivia.js";
 import { collectInit, collectRoute } from "./collect.js"; // Cable Collectibles (card packs, Golden Cable Card): see collect.js
-import { soRoute, soEdge } from "./shoutouts.js"; // On-Air Shoutouts (Cable+), see shoutouts.js
+import { soRoute, soEdge, soCreate, soLineup } from "./shoutouts.js"; // On-Air Shoutouts (Cable+), see shoutouts.js
 import { fantasyInit, fantasyRoute } from "./fantasy.js"; // Fantasy Network (Cable+), all of it in fantasy.js
+import { pointsInit, pointsRoute, ptsMe, earn, useItem, pconf, streakNext } from "./points.js"; // Cable Points v2 + Rewards Shop, see points.js
 
 const SITE = "https://watch.cable-tv.workers.dev";
 const ORIGINS = new Set([SITE, "https://chasebdillard-ai.github.io"]);
@@ -41,7 +42,7 @@ const DAY = 86400000;
 const DEF = { // play.json overrides any of these
   points: { watch_per_10min: 5, watch_daily_cap: 60, streak_daily: 10, streak_week_bonus: 50, pick_correct: 25, pick_double_mult: 2,
     pick_event_winner: 100, bingo_win: 50, trivia_correct: 5, trivia_daily_cap: 25 },
-  redeem: [{ id: "plus7", cost: 1000, days: 7, label: "7 days of Cable+" }],
+  redeem: [{ id: "plus7", cost: 500, days: 7, label: "1 week of Cable+" }, { id: "plus30", cost: 1800, days: 30, label: "1 month of Cable+" }], // Points v2 (points.js) prices
   bingo: { channels: [{ ch: "wrestlingnet" }, { ch: "wwf" }, { ch: "mynetworktv", match: "SmackDown|WWE|Wrestl" }, { ch: "spike", match: "TNA|Impact|WWE|Wrestl|UFC" }, { ch: "upn", match: "WWE|Wrestl|SmackDown" }] },
   season: { name: "2027 Season", start: "2026-12-01" },
   reqline: { per_day: 3, open_max: 10 },
@@ -119,6 +120,8 @@ export class Play {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS gemails (email TEXT, gid TEXT, pos INTEGER, PRIMARY KEY (email, gid))`);
     collectInit(this.sql);
     fantasyInit(this);
+    pointsInit(this); // Points v2: new columns/tables + the one-time halving of old balances
+    this._soNew = (u, b, L) => soCreate(this, u, b, { paid: true, lineup: L }); this._soLineup = () => soLineup(this);
   }
   cors(o) { return cors(o); }
   one(q, ...a) { const r = this.sql.exec(q, ...a).toArray(); return r.length ? r[0] : null; }
@@ -139,11 +142,12 @@ export class Play {
     const v = JSON.parse(JSON.stringify(DEF));
     if (j && typeof j === "object") {
       if (j.points && typeof j.points === "object") for (const k in v.points) if (Number.isFinite(+j.points[k]) && +j.points[k] >= 0) v.points[k] = +j.points[k];
-      if (Array.isArray(j.redeem) && j.redeem.length) v.redeem = j.redeem.filter((x) => x && x.id && +x.cost > 0 && +x.days > 0 && +x.days <= 31).map((x) => ({ id: clean(x.id, 20), cost: Math.round(+x.cost), days: +x.days, label: clean(x.label || (x.days + " days of Cable+"), 60) }));
+      if (false && Array.isArray(j.redeem) && j.redeem.length) v.redeem = j.redeem.filter((x) => x && x.id && +x.cost > 0 && +x.days > 0 && +x.days <= 31).map((x) => ({ id: clean(x.id, 20), cost: Math.round(+x.cost), days: +x.days, label: clean(x.label || (x.days + " days of Cable+"), 60) }));
       if (j.bingo && Array.isArray(j.bingo.channels)) v.bingo.channels = j.bingo.channels.filter((x) => x && x.ch && x.ch !== "afterdark");
       if (j.season && j.season.start) v.season = { name: clean(j.season.name || "Season", 40), start: clean(j.season.start, 10) };
       if (j.reqline) for (const k in v.reqline) if (+j.reqline[k] > 0) v.reqline[k] = +j.reqline[k];
       if (j.collect && typeof j.collect === "object") v.collect = j.collect; // Cable Collectibles tunables (clamped in collect.js)
+      if (j.points2 && typeof j.points2 === "object") v.points2 = j.points2; // Points v2 tunables (clamped in points.js)
     }
     this.cfgC = { t: now, v: v }; return v;
   }
@@ -291,8 +295,8 @@ export class Play {
   // ---- points ledger ----
   dayRoll(r) { // reset the per-day counters on a new ET day
     const d = etDay(); if (r.day === d) return r;
-    this.sql.exec("UPDATE users SET day=?, dwatch=0, dwpts=0, dtriv=0 WHERE uid=?", d, r.uid);
-    return Object.assign(r, { day: d, dwatch: 0, dwpts: 0, dtriv: 0 });
+    this.sql.exec("UPDATE users SET day=?, dwatch=0, dwpts=0, dtriv=0, dearn=0, dlive=0, liveask=0 WHERE uid=?", d, r.uid);
+    return Object.assign(r, { day: d, dwatch: 0, dwpts: 0, dtriv: 0, dearn: 0, dlive: 0, liveask: 0 });
   }
   give(uid, d, k, ref, note) { // returns true when written (ref makes it once only)
     d = Math.round(d); if (!d) return false;
@@ -305,9 +309,10 @@ export class Play {
     const c = await this.cfg(), r = this.dayRoll(this.row(u.id)), p = await this.plus(u, ph);
     const recent = this.all("SELECT t, d, k, note FROM ledger WHERE uid=? ORDER BY id DESC LIMIT 12", u.id);
     const tro = this.all("SELECT t.eid, e.title, t.t FROM trophies t LEFT JOIN events e ON e.id=t.eid WHERE t.uid=? ORDER BY t.t DESC", u.id);
-    return { u: { id: u.id, name: u.name, owner: !!u.owner }, pts: r.pts, earned: r.earned, streak: r.sday === etDay() || r.sday === prevDay(etDay()) ? r.streak : 0, checked: r.sday === etDay(),
-      today: { watch_pts: r.dwpts, watch_cap: c.points.watch_daily_cap, trivia: r.dtriv, trivia_cap: c.points.trivia_daily_cap },
-      plus: p, plus_until: r.plus_until, gift: this.giftOf(u.id), founder: this.founderOf(u), trophies: tro, recent, redeem: c.redeem, rates: c.points };
+    const v2 = await ptsMe(this, u, ph), r2 = this.row(u.id) || r;
+    return { ...v2, u: { id: u.id, name: u.name, owner: !!u.owner }, pts: r2.pts, earned: r.earned, streak: r.sday === etDay() || r.sday === prevDay(etDay()) ? r.streak : 0, checked: r.sday === etDay(),
+      today_v1: { watch_pts: r.dwpts, watch_cap: c.points.watch_daily_cap, trivia: r.dtriv, trivia_cap: c.points.trivia_daily_cap },
+      plus: p, plus_until: r2.plus_until, gift: this.giftOf(u.id), founder: this.founderOf(u), trophies: tro, recent: this.all("SELECT t, d, k, note FROM ledger WHERE uid=? ORDER BY id DESC LIMIT 12", u.id), redeem: c.redeem, rates_v1: c.points };
   }
   founderOf(u) { const f = this.lifeOf(u); return f ? { since: f.applied || f.created, label: f.label || "" } : null; }
   giftOf(uid) { // the latest Cable+ gift still running on this account (the app names it), or null
@@ -332,6 +337,7 @@ export class Play {
         if (p === "/bingo/winners") return this.bingoWinners(url.searchParams.get("air") || "", origin);
         if (p.startsWith("/premiere/")) return this.premiereGet(p.slice(10), origin);
       }
+      if (req.method === "GET" && p === "/shop/items") return await pointsRoute(this, req, p, b, url, origin, null, { J, E, clean });
       if (req.method === "POST" && p === "/trivia/a") return await this.triviaA(req, b, ip, origin);
       if (req.method === "POST" && p === "/bingo/win") return await this.bingoWin(req, b, ip, origin);
       if (p === "/pickem" && req.method === "GET") return await this.pickem(req, url, origin);
@@ -344,6 +350,8 @@ export class Play {
       if (!u) return E(401, "signin", "Sign in to your Cable account first.", origin);
       if (req.method === "POST" && this.hit("userWrite", u.id)) return E(429, "slow_down", "Too many requests. Try again in a few minutes.", origin);
       if (p === "/me") return J(await this.me(u, b.ph || url.searchParams.get("ph")), 200, origin);
+      if (req.method === "POST" && p === "/trivia/lifeline") return await this.lifeline(u, b, origin);
+      { const pr = await pointsRoute(this, req, p, b, url, origin, u, { J, E, clean }); if (pr) return pr; } // /shop/*, /earn/*, /owner/shop*
       if (p === "/plus") return J(await this.rokuPlus(u), 200, origin);
       if (req.method === "POST") {
         if (p === "/checkin") return await this.checkin(u, b, origin);
@@ -374,34 +382,41 @@ export class Play {
   }
 
   // ---------- points: streak, watch minutes, redeem ----------
-  async checkin(u, b, origin) {
-    const c = await this.cfg(), r = this.row(u.id), d = etDay();
+  async checkin(u, b, origin) { // Points v2: daily login (capped) + 7-day streak bonus (uncapped); a streak saver covers one missed day
+    const c = await pconf(this), pl = await this.plus(u, b.ph); this._pc = c;
+    await ptsMe(this, u, b.ph); // runs the 90-day expiry check before this login counts
+    const r = this.row(u.id), d = etDay(), now = Date.now();
+    this.sql.exec("UPDATE users SET last_login=? WHERE uid=?", now, u.id);
     if (r.sday === d) return J({ ok: true, streak: r.streak, got: 0, pts: r.pts }, 200, origin);
-    const s = r.sday === prevDay(d) ? r.streak + 1 : 1;
-    this.sql.exec("UPDATE users SET streak=?, sday=? WHERE uid=?", s, d, u.id);
-    let got = 0;
-    if (this.give(u.id, c.points.streak_daily, "streak", "st:" + d, "Daily check-in \u00b7 day " + s)) got += c.points.streak_daily;
-    if (s % 7 === 0 && this.give(u.id, c.points.streak_week_bonus, "streak", "sw:" + d, s + "-day streak bonus")) got += c.points.streak_week_bonus;
-    return J({ ok: true, streak: s, got, pts: this.row(u.id).pts }, 200, origin);
+    const has = !!this.one("SELECT n FROM pinv WHERE uid=? AND item='streaksaver' AND n>0", u.id), nx = streakNext(r.sday, d, r.streak, has);
+    if (nx.saver) useItem(this, u.id, "streaksaver", "Streak saver kept your " + r.streak + "-day streak");
+    this.sql.exec("UPDATE users SET streak=?, sday=? WHERE uid=?", nx.s, d, u.id);
+    let got = 0; const e1 = earn(this, u.id, pl.on, "login", "st:" + d, "Daily login \u00b7 day " + nx.s, 1, "streak"); got += e1.got;
+    if (nx.s % 7 === 0) got += earn(this, u.id, pl.on, "streak7", "sw:" + d, nx.s + "-day streak bonus", 1, "streak").got;
+    return J({ ok: true, streak: nx.s, got, saver: nx.saver, pts: this.row(u.id).pts, today: this.row(u.id).dearn }, 200, origin);
   }
   async watch(u, b, origin) {
-    // the app sends one ping per 5 minutes of real watching; credit = minutes since the last ping (max 5), so faster pings earn nothing extra
-    const c = await this.cfg(), now = Date.now(); let r = this.dayRoll(this.row(u.id));
+    // Points v2: one ping per 5 minutes of real live watching (credit = minutes since the last ping, max 5). Every 30 live minutes the
+    // app asks "Still watching?" and the tap (POST /earn/live) earns the points. On Demand earns per finished title (/earn/od/*).
+    const c = await pconf(this), now = Date.now(); this._pc = c;
+    const r0 = this.row(u.id); if (!r0) return J({ ok: true, got: 0 }, 200, origin);
+    const r = this.dayRoll(r0);
     const el = r.lastw ? Math.floor((now - r.lastw) / 60000) : 5, mins = Math.max(0, Math.min(5, el, Math.round(+b.m || 0)));
-    if (mins < 1) return J({ ok: true, got: 0, pts: r.pts }, 200, origin);
-    const dw = r.dwatch + mins, per = c.points.watch_per_10min, want = Math.min(c.points.watch_daily_cap, Math.floor(dw / 10) * per), add = Math.max(0, want - r.dwpts);
-    this.sql.exec("UPDATE users SET dwatch=?, lastw=?, dwpts=dwpts+? WHERE uid=?", dw, now, add, u.id);
-    if (add) this.give(u.id, add, "watch", null, "Watching Cable");
-    return J({ ok: true, got: add, pts: this.row(u.id).pts, today: Math.min(want, c.points.watch_daily_cap), cap: c.points.watch_daily_cap }, 200, origin);
+    if (b.od) { this.sql.exec("UPDATE users SET lastw=? WHERE uid=?", now, u.id); return J({ ok: true, got: 0, pts: r.pts }, 200, origin); }
+    if (mins < 1) { const x = this.row(u.id); return J({ ok: true, got: 0, pts: x.pts, live_min: x.dlive, ask: !!x.liveask }, 200, origin); }
+    const dl = Math.min((this.row(u.id).dlive || 0) + mins, c.live_block_min * 2), ask = dl >= c.live_block_min ? 1 : 0;
+    this.sql.exec("UPDATE users SET dwatch=dwatch+?, dlive=?, liveask=?, lastw=? WHERE uid=?", mins, dl, ask, now, u.id);
+    return J({ ok: true, got: 0, pts: this.row(u.id).pts, live_min: dl, ask: !!ask, block: c.live_block_min }, 200, origin);
   }
-  async redeem(u, b, origin) {
-    const c = await this.cfg(), opt = c.redeem.find((x) => x.id === b.id); if (!opt) return E(400, "bad_option", "That reward isn't available.", origin);
-    const r = this.row(u.id); if (r.pts < opt.cost) return E(400, "not_enough", "You need " + opt.cost.toLocaleString("en-US") + " points for that.", origin);
-    const now = Date.now(), until = Math.max(now, r.plus_until || 0) + opt.days * DAY;
-    if (until - now > 93 * DAY) return E(400, "too_far", "You already have plenty of Cable+ days banked. Redeem again closer to the end.", origin);
-    if (!this.give(u.id, -opt.cost, "redeem", "rd:" + now + ":" + rid(4), "Redeemed " + opt.label)) return E(409, "busy", "Try again.", origin);
-    this.sql.exec("UPDATE users SET plus_until=? WHERE uid=?", until, u.id);
-    return J({ ok: true, plus_until: until, pts: this.row(u.id).pts }, 200, origin);
+  async redeem(u, b, origin) { // old app builds: "redeem" = buy Cable+ time in the Points Shop (same rules: once per month)
+    const id = b.id === "plus30" ? "plus30" : "plus7", url = new URL("https://cable-play/shop/buy");
+    return await pointsRoute(this, new Request(url, { method: "POST" }), "/shop/buy", { item: id, ph: b.ph }, url, origin, u, { J, E, clean });
+  }
+  async lifeline(u, b, origin) { // Trivia lifeline: two wrong answers to hide (uses one)
+    const q = TRIVIA.find((x) => x.id === b.id); if (!q) return E(404, "none", "That question is gone.", origin);
+    if (!useItem(this, u.id, "lifeline", "Trivia lifeline \u00b7 " + q.s)) return E(400, "none_left", "You don\u2019t have a Trivia lifeline. Get one in the Points Shop.", origin);
+    const wrong = q.a.map((_, i) => i).filter((i) => i !== q.c); for (let i = wrong.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [wrong[i], wrong[j]] = [wrong[j], wrong[i]]; }
+    return J({ ok: true, hide: wrong.slice(0, Math.min(2, wrong.length - 1 >= 1 ? 2 : wrong.length)), left: (this.one("SELECT n FROM pinv WHERE uid=? AND item='lifeline'", u.id) || { n: 0 }).n }, 200, origin);
   }
 
   // ---------- Trivia Break ----------
@@ -418,8 +433,8 @@ export class Play {
     const ok = +b.c === q.c; let got = 0, pts = null;
     const u = ok ? await this.user(req) : null;
     if (u) {
-      const c = await this.cfg(), r = this.dayRoll(this.row(u.id)), per = c.points.trivia_correct, room = Math.max(0, c.points.trivia_daily_cap - r.dtriv), add = Math.min(per, room);
-      if (add && this.give(u.id, add, "trivia", "tv:" + q.id + ":" + etDay(), "Trivia: " + q.s)) { this.sql.exec("UPDATE users SET dtriv=dtriv+? WHERE uid=?", add, u.id); got = add; }
+      const pc = await pconf(this), pl = await this.plus(u, b.ph); this._pc = pc; // Points v2: a right answer = a Trivia win (capped per day)
+      got = earn(this, u.id, pl.on, "trivia", "tv:" + q.id + ":" + etDay(), "Trivia: " + q.s).got;
       pts = this.row(u.id).pts;
     }
     return J({ ok, c: q.c, got, pts }, 200, origin);
@@ -436,12 +451,14 @@ export class Play {
     const marks = Array.isArray(b.marks) ? b.marks.filter((x) => Number.isInteger(x) && x >= 0 && x < 25) : [];
     if (!hasLine(marks)) return E(400, "no_bingo", "That card doesn't have a BINGO yet.", origin);
     if (this.hit("ipWin", ip)) return E(429, "slow_down", "Too many wins from here. Try again later.", origin);
-    const air = ch + ":" + start, u = await this.user(req);
+    const air = ch + ":" + start, u = await this.user(req), pc = await pconf(this), pl = u ? await this.plus(u, b.ph) : { on: false }; this._pc = pc;
+    const fs = Number.isInteger(b.fs) && b.fs >= 0 && b.fs < 25 && b.fs !== 12 ? b.fs : -1; // a Bingo free square from the Points Shop
+    if (fs >= 0 && (!u || !this.one("SELECT n FROM pinv WHERE uid=? AND item='bingofree' AND n>0", u.id))) return E(400, "no_free", "You don\u2019t have a Bingo free square.", origin);
     if (this.one("SELECT who FROM bingo WHERE air=? AND (who=? OR (uid IS NOT NULL AND uid=?))", air, "d:" + dev, u ? u.id : "-")) return J({ ok: true, dup: true, winners: this.winners(air) }, 200, origin);
     const name = u ? u.name : "Viewer " + (await sha256hex(dev)).slice(0, 4).toUpperCase();
     this.sql.exec("INSERT INTO bingo (air,who,uid,name,ch,title,t) VALUES (?,?,?,?,?,?,?)", air, "d:" + dev, u ? u.id : null, name, ch, title, Date.now());
     const place = this.one("SELECT COUNT(*) n FROM bingo WHERE air=?", air).n;
-    let got = 0; if (u && this.give(u.id, c.points.bingo_win, "bingo", "bg:" + air, "BINGO on " + (title || ch))) got = c.points.bingo_win;
+    let got = 0; if (u) { got = earn(this, u.id, pl.on, "bingo", "bg:" + air, "BINGO on " + (title || ch)).got; if (fs >= 0) useItem(this, u.id, "bingofree", "Bingo free square \u00b7 " + (title || ch)); }
     return J({ ok: true, place, got, pts: u ? this.row(u.id).pts : null, winners: this.winners(air) }, 200, origin);
   }
   winners(air) { return this.all("SELECT name, t FROM bingo WHERE air=? ORDER BY t LIMIT 50", air); }
@@ -465,8 +482,18 @@ export class Play {
   }
   async pick(u, b, origin) {
     const e = this.one("SELECT * FROM events WHERE id=?", clean(b.e, 20)); if (!e || e.status === "draft") return E(404, "none", "That event is gone.", origin);
-    if (Date.now() >= e.starts || e.status === "final") return E(400, "locked", "Picks are locked. This event has started.", origin);
     const ev = this.evOut(e), m = {}, src = b.m && typeof b.m === "object" ? b.m : {};
+    if (Date.now() >= e.starts || e.status === "final") { // locked: a Points Shop mulligan changes one pick (that match has no result yet)
+      if (e.status === "final" || !b.mull) return E(400, "locked", "Picks are locked. This event has started.", origin);
+      const old = this.one("SELECT data FROM picks WHERE eid=? AND uid=?", e.id, u.id); let od = { m: {}, dbl: "" }; try { if (old) od = JSON.parse(old.data); } catch (x) {}
+      const mt = ev.matches.find((x) => x.id === b.mull), v = mt ? src[mt.id] : null;
+      if (!mt || mt.w != null) return E(400, "decided", "That match already has a result.", origin);
+      if (!(Number.isInteger(v) && v >= 0 && v < mt.opts.length) || (od.m || {})[mt.id] === v) return E(400, "same", "Pick a different winner for that match.", origin);
+      if (!useItem(this, u.id, "mulligan", "Pick \u2019Em mulligan \u00b7 " + e.title)) return E(400, "none_left", "You don\u2019t have a mulligan. Get one in the Points Shop.", origin);
+      od.m = od.m || {}; od.m[mt.id] = v;
+      this.sql.exec("INSERT INTO picks (eid,uid,data,t) VALUES (?,?,?,?) ON CONFLICT(eid,uid) DO UPDATE SET data=excluded.data, t=excluded.t", e.id, u.id, JSON.stringify(od), Date.now());
+      return J({ ok: true, mine: od, mulligan: true }, 200, origin);
+    }
     for (const x of ev.matches) { const v = src[x.id]; if (Number.isInteger(v) && v >= 0 && v < x.opts.length) m[x.id] = v; }
     let dbl = "";
     if (b.dbl && ev.matches.some((x) => x.id === b.dbl) && m[b.dbl] != null) {
@@ -545,7 +572,8 @@ export class Play {
   premiereGet(id, origin) {
     const r = this.one("SELECT id, name, title, start, slot, chname, src, gone FROM premieres WHERE id=?", clean(id, 10));
     if (!r || r.gone) return E(404, "none", "This premiere isn't on anymore.", origin);
-    return J({ id: r.id, host: r.name, title: r.title, start: r.start, slot: r.slot, chname: r.chname, src: r.src, now: Date.now() }, 200, origin, "public, max-age=15");
+    let seats = []; try { seats = this.all("SELECT name FROM pseats WHERE pid=? ORDER BY t LIMIT 50", r.id).map((x) => x.name); } catch (e) {}
+    return J({ id: r.id, host: r.name, title: r.title, start: r.start, slot: r.slot, chname: r.chname, src: r.src, seats, now: Date.now() }, 200, origin, "public, max-age=15");
   }
   async premiereAdd(u, b, origin) {
     if (!(await this.plus(u, b.ph)).on) return E(403, "plus", "Premiere Night is a Cable+ feature.", origin);
@@ -647,16 +675,18 @@ export class Play {
   async finalize(eid, origin) {
     const e = this.one("SELECT * FROM events WHERE id=?", eid); if (!e) return E(404, "none", "No such event.", origin);
     const ev = this.evOut(e); if (ev.matches.some((m) => m.w == null)) return E(400, "results", "Set a winner for every match first.", origin);
-    const P = (await this.cfg()).points, rows = this.all("SELECT uid, data FROM picks WHERE eid=?", eid);
+    const P = (await this.cfg()).points, rows = this.all("SELECT uid, data FROM picks WHERE eid=?", eid), pc = await pconf(this); this._pc = pc;
+    const tierOf = {}; for (const r of rows) { const ur = this.one("SELECT uid, email, name FROM users WHERE uid=?", r.uid); tierOf[r.uid] = ur ? (await this.plus({ id: ur.uid, email: ur.email, owner: OWNERS.has(ur.email) }, "")).on : false; }
     let best = 0; const sc = {};
     for (const r of rows) {
       let pk = {}; try { pk = JSON.parse(r.data); } catch (x) {}
       const s = this.scoreOf(ev, pk, P); sc[r.uid] = s.s; if (s.s > best) best = s.s;
-      if (s.s) this.give(r.uid, s.s, "pickem", "pk:" + eid, "Pick 'Em: " + e.title + " (" + s.right + " right)");
+      const nr = ev.matches.reduce((n, x) => n + (x.w != null && pk.m && pk.m[x.id] === x.w ? (pk.dbl === x.id ? P.pick_double_mult : 1) : 0), 0); // right picks (double pick counts twice)
+      if (nr) earn(this, r.uid, tierOf[r.uid], "pick", "pk:" + eid, "Pick 'Em: " + e.title + " (" + s.right + " right)", nr, "pickem");
     }
     let champs = 0;
     if (best > 0) for (const uid in sc) if (sc[uid] === best) {
-      champs++; this.give(uid, P.pick_event_winner, "pickem", "pw:" + eid, "Pick 'Em winner: " + e.title);
+      champs++; // Points v2: no event-winner points bonus (not in the approved earn list); the trophy stays
       this.sql.exec("INSERT OR IGNORE INTO trophies (uid,eid,t) VALUES (?,?,?)", uid, eid, Date.now());
     }
     this.sql.exec("UPDATE events SET status='final', updated=? WHERE id=?", Date.now(), eid);
