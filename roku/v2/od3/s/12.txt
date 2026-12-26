@@ -1,49 +1,3 @@
-fetch with ruff ruffman s1 e13 send in the clowns fetch with ruff ruffman	97851
-fetch with ruff ruffman s1 e14 grandma ruffmans recipe for success fetch with ruff ruffman	97852
-fetch with ruff ruffman s1 e15 tryin chef fetch with ruff ruffman	97853
-fetch with ruff ruffman s1 e16 dont put the kart before the sea lion fetch with ruff ruffman	97854
-fetch with ruff ruffman s1 e17 relaxin with ruff fetch with ruff ruffman	97855
-fetch with ruff ruffman s1 e18 scat cat scat fetch with ruff ruffman	97856
-fetch with ruff ruffman s1 e19 ruff ruffman spaces out fetch with ruff ruffman	97857
-fetch with ruff ruffman s1 e20 the dogcathalon finale grand finale fetch with ruff ruffman	97858
-fetch with ruff ruffman s2 e1 ruff ruffman breaks the mold fetch with ruff ruffman	97859
-fetch with ruff ruffman s2 e2 ruffs case of blues on the brain fetch with ruff ruffman	97860
-fetch with ruff ruffman s2 e3 you lucky dog fetch with ruff ruffman	97861
-fetch with ruff ruffman s2 e4 ruffs big break fetch with ruff ruffman	97862
-fetch with ruff ruffman s2 e5 the mystery of dogtopia and catlantis fetch with ruff ruffman	97863
-fetch with ruff ruffman s2 e6 reducing the calories and cats in your life fetch with ruff ruffman	97864
-fetch with ruff ruffman s2 e7 im ok youre okra fetch with ruff ruffman	97865
-fetch with ruff ruffman s2 e8 the small fork is for dessert unless youre a dolphin fetch with ruff ruffman	97866
-fetch with ruff ruffman s2 e9 roughing it with ruff fetch with ruff ruffman	97867
-fetch with ruff ruffman s2 e10 ruffs bowling is going downhill fetch with ruff ruffman	97868
-fetch with ruff ruffman s2 e11 mush if by land mush mush if by sea fetch with ruff ruffman	97869
-fetch with ruff ruffman s2 e12 still more mush if by land mush mush if by sea fetch with ruff ruffman	97870
-fetch with ruff ruffman s2 e13 yippie tie yie yay get along little doggies fetch with ruff ruffman	97871
-fetch with ruff ruffman s2 e14 tape loops and loop the loops fetch with ruff ruffman	97872
-fetch with ruff ruffman s2 e15 a lobster bake oh buoy fetch with ruff ruffman	97873
-fetch with ruff ruffman s2 e16 how to get dogs and doggerel in better shape fetch with ruff ruffman	97874
-fetch with ruff ruffman s2 e17 scruff ruffman at large fetch with ruff ruffman	97875
-fetch with ruff ruffman s2 e18 take me out to the fashion show fetch with ruff ruffman	97876
-fetch with ruff ruffman s2 e19 csi ruff fetch with ruff ruffman	97877
-fetch with ruff ruffman s2 e20 the grand prizeless grand finale fetch with ruff ruffman	97878
-fetch with ruff ruffman s3 e1 the debut of smell o vision fetch with ruff ruffman	97879
-fetch with ruff ruffman s3 e2 when home is a house of cards fetch with ruff ruffman	97880
-fetch with ruff ruffman s3 e3 just call him spot fetch with ruff ruffman	97881
-fetch with ruff ruffman s3 e4 mr ruffman goes to washington fetch with ruff ruffman	97882
-fetch with ruff ruffman s3 e5 mission improbable fetch with ruff ruffman	97883
-fetch with ruff ruffman s3 e6 how not to impress a poodles mother fetch with ruff ruffman	97884
-fetch with ruff ruffman s3 e7 theres food safety and then theres food safety fetch with ruff ruffman	97885
-fetch with ruff ruffman s3 e8 do se dos and do se donts fetch with ruff ruffman	97886
-fetch with ruff ruffman s3 e9 the dogvinci code fetch with ruff ruffman	97887
-fetch with ruff ruffman s3 e10 whats bugging ruff fetch with ruff ruffman	97888
-fetch with ruff ruffman s3 e11 will they like the show its a shoe in fetch with ruff ruffman	97889
-fetch with ruff ruffman s3 e12 socket to me fetch with ruff ruffman	97890
-fetch with ruff ruffman s3 e13 dog of the rings fetch with ruff ruffman	97891
-fetch with ruff ruffman s3 e14 arrgh all me eggs are cracked fetch with ruff ruffman	97892
-fetch with ruff ruffman s3 e15 feeling sheepish ruff fetch with ruff ruffman	97893
-fetch with ruff ruffman s3 e16 ill ruff and ill ruff and ill blow your house down fetch with ruff ruffman	97894
-fetch with ruff ruffman s3 e17 the people vs grandma ruffman fetch with ruff ruffman	97895
-fetch with ruff ruffman s3 e18 just toying with ruff fetch with ruff ruffman	97896
 fetch with ruff ruffman s3 e19 the ol switcheroo fetch with ruff ruffman	97897
 fetch with ruff ruffman s3 e20 the season 3 finale ruff & scruff the untold story fetch with ruff ruffman	97898
 fetch with ruff ruffman s4 e1 season four is canceled fetch with ruff ruffman	97899
@@ -3179,7 +3133,6 @@ thegameshow 0210 the game show	101040
 thegameshow 0211 m4v the game show	101041
 thegameshow 0212 m4v the game show	101042
 thegameshow 0213 m4v the game show	101043
-thegameshow 0214 m4v the game show	101044
 thegameshow 0215 m4v the game show	101045
 thegameshow 0216 m4v the game show	101046
 thegameshow 0217 m4v the game show	101047
@@ -3998,3 +3951,50 @@ amanda show the 113 episode 13 the amanda show	101859
 amanda show the 201 episode 14 the amanda show	101860
 amanda show the 202 episode 15 the amanda show	101861
 amanda show the 203 episode 16 the amanda show	101862
+amanda show the 204 episode 17 the amanda show	101863
+amanda show the 205 episode 18 the amanda show	101864
+amanda show the 206 episode 19 the amanda show	101865
+amanda show the 207 episode 20 the amanda show	101866
+amanda show the 208 episode 21 the amanda show	101867
+amanda show the 209 episode 22 the amanda show	101868
+amanda show the 210 episode 23 the amanda show	101869
+amanda show the 211 episode 24 the amanda show	101870
+amanda show the 212 episode 25 the amanda show	101871
+amanda show the 213 episode 26 the amanda show	101872
+amanda show the 214 episode 27 the amanda show	101873
+amanda show the 215 episode 28 the amanda show	101874
+amanda show the 216 episode 29 the amanda show	101875
+amanda show the 217 episode 30 the amanda show	101876
+amanda show the 301 episode 31 the amanda show	101877
+amanda show the 302 episode 32 the amanda show	101878
+amanda show the 303 episode 33 the amanda show	101879
+amanda show the 304 episode 34 the amanda show	101880
+amanda show the 305 episode 35 the amanda show	101881
+amanda show the 306 episode 36 the amanda show	101882
+amanda show the 307 episode 37 the amanda show	101883
+amanda show the 308 episode 38 the amanda show	101884
+amanda show the 309 episode 39 the amanda show	101885
+amanda show the 310 episode 40 the amanda show	101886
+america s funniest home videos s12e01 ice skating capers babies are easy laughers and americas funniest home videos	101887
+america s funniest home videos s12e02 pets unleashed weekend warriors and birds on th americas funniest home videos	101888
+america s funniest home videos s12e03 camel chaos class clowns and balloon antics americas funniest home videos	101889
+america s funniest home videos s12e04 the tooth hurts afv at the movies and lotto nothin americas funniest home videos	101890
+america s funniest home videos s12e05 still stuck this business we call show and bad americas funniest home videos	101891
+america s funniest home videos s12e06 spray this beware of the dog and mysterious mys americas funniest home videos	101892
+america s funniest home videos s12e07 afv s 100 000 episode americas funniest home videos	101893
+america s funniest home videos s12e08 milk yes we got crash test smarties and ask tom americas funniest home videos	101894
+america s funniest home videos s12e09 ski crashes versus dogs in toilets mullet mania americas funniest home videos	101895
+america s funniest home videos s12e10 the nudnick s guide to child development to gran americas funniest home videos	101896
+america s funniest home videos s12e11 dog world teach a man to fish and i feel faint americas funniest home videos	101897
+america s funniest home videos s12e12 bicycle wrecks versus kids in goo nature strikes americas funniest home videos	101898
+america s funniest home videos s12e13 100 000 competition show americas funniest home videos	101899
+america s funniest home videos s13e01 brush with nature can t take a joke and you re americas funniest home videos	101900
+america s funniest home videos s13e02 wedded bliss comedy is not pretty and funeral f americas funniest home videos	101901
+america s funniest home videos s13e03 pet spa treatments baseball been good to me and americas funniest home videos	101902
+america s funniest home videos s13e04 monkeys versus relatives the naughty file and p americas funniest home videos	101903
+america s funniest home videos s13e05 scared silly trick or treat and a home wrecking americas funniest home videos	101904
+america s funniest home videos s13e06 dino sores a pair of dumbbells and nincompoop c americas funniest home videos	101905
+america s funniest home videos s13e07 better wed than dead graduation mishaps and the americas funniest home videos	101906
+america s funniest home videos s13e08 teeny bopper busted gross me out and teeter tot americas funniest home videos	101907
+america s funniest home videos s13e09 gobble gobble send in the cleaning crew and tra americas funniest home videos	101908
+america s funniest home videos s13e10 the jolly old fat man it s better to receive an americas funniest home videos	101909

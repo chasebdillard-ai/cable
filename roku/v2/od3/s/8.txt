@@ -1,9 +1,3 @@
-transworld first love 8	81653
-transworld a time to shine	81654
-jackass s1 e1 poo cocktail	81655
-wildboyz s1 e5	81656
-jackass s1 e2 blind driver	81657
-wildboyz s1 e6	81658
 jackass s1 e3 bam kicking his dads ass all day today	81659
 wildboyz s1 e7	81660
 jackass s1 e4 poo poo platter	81661
@@ -3998,3 +3992,9 @@ x play s0 e57 episode 88	85650
 x play s0 e58 episode 89	85651
 x play s0 e59 episode 90	85652
 x play s0 e60 episode 91	85653
+x play s0 e61 episode 92	85654
+x play s0 e62 episode 94 best of 2003 awards	85655
+x play s0 e63 episode 94	85656
+x play s0 e64 episode 95	85657
+x play s0 e65 episode 96	85658
+x play s0 e66 episode 97	85659

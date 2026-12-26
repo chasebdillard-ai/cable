@@ -12785,7 +12785,7 @@ bearcats	s	98	0	Bearcats!	14
 beast wars	s	99	1	Beast Wars	53
 beauty and the beast 1987	s	100	0	Beauty and the Beast (1987)	55
 beavis and butt head	s	101	1	Beavis and Butt-Head	213
-behind the music	s	102	0	Behind the Music	108
+behind the music	s	102	0	Behind the Music	68
 being human	s	103	0	Being Human	52
 bellator 142	s	104	0	Bellator 142	2
 benched	s	105	0	Benched	12
@@ -12912,7 +12912,7 @@ devs	s	225	0	Devs	8
 dew tour	s	226	0	Dew Tour	2
 dexter s laboratory	s	227	1	Dexter's Laboratory	80
 dharma and greg	s	228	0	Dharma & Greg	14
-diff rent strokes	s	229	0	Diff'rent Strokes	13
+diff rent strokes	s	229	0	Diff'rent Strokes	12
 digimon data squad	s	230	1	Digimon Data Squad	48
 digimon digital monsters	s	231	1	Digimon: Digital Monsters	104
 digimon frontier	s	232	1	Digimon Frontier	50
@@ -12929,7 +12929,7 @@ doctor who 2005	s	242	0	Doctor Who (2005)	24
 doctor who classic	s	243	0	Doctor Who (Classic)	693
 dopesick	s	244	0	Dopesick	8
 double dare	s	245	1	Double Dare	122
-doug	s	246	1	Doug	103
+doug	s	246	1	Doug	102
 downtown	s	247	1	Downtown	13
 dr katz professional therapist	s	248	0	Dr. Katz, Professional Therapist	81
 dragnet	s	249	0	Dragnet	26
@@ -13176,7 +13176,7 @@ life goes on	s	489	0	Life Goes On	83
 life unexpected	s	490	0	Life Unexpected	26
 life with louie	s	491	1	Life with Louie	39
 lil bush	s	492	0	Lil Bush	4
-lilo and stitch the series	s	493	1	Lilo & Stitch: The Series	57
+lilo and stitch the series	s	493	1	Lilo & Stitch: The Series	56
 lines	s	494	0	Lines	6
 liquid television	s	495	1	Liquid Television	22
 live pd special	s	496	0	Live PD Special	9
@@ -13307,7 +13307,7 @@ pbs newshour	s	620	0	PBS NewsHour	12
 perfect strangers	s	621	0	Perfect Strangers	14
 perversions of science	s	622	0	Perversions of Science	10
 phil of the future	s	623	1	Phil of the Future	43
-phineas and ferb	s	624	1	Phineas and Ferb	82
+phineas and ferb	s	624	1	Phineas and Ferb	81
 picket fences	s	625	0	Picket Fences	88
 pickle and peanut	s	626	1	Pickle and Peanut	58
 pimp my ride	s	627	0	Pimp My Ride	73
@@ -13523,12 +13523,12 @@ the dead zone	s	836	0	The Dead Zone	1
 the delta burke show	s	837	0	The Delta Burke Show	17
 the dukes of hazzard	s	838	0	The Dukes of Hazzard	13
 the emperor s new school	s	839	1	The Emperor's New School	52
-the fairly oddparents	s	840	1	The Fairly OddParents	144
+the fairly oddparents	s	840	1	The Fairly OddParents	143
 the famous jett jackson	s	841	1	The Famous Jett Jackson	63
 the first 48	s	842	0	The First 48	10
 the flash	s	843	1	The Flash	21
 the flash 1990	s	844	0	The Flash (1990)	22
-the game show	s	845	0	The Game Show	95
+the game show	s	845	0	The Game Show	94
 the girls next door	s	846	0	The Girls Next Door	90
 the golden palace	s	847	0	The Golden Palace	23
 the grim adventures of billy and mandy	s	848	1	The Grim Adventures of Billy & Mandy	77
@@ -13761,7 +13761,7 @@ xpw tv monday nightmare	s	1074	0	XPW TV (Monday Nightmare)	6
 yes dear	s	1075	0	Yes, Dear	14
 yin yang yo	s	1076	1	Yin Yang Yo!	65
 yo mtv raps	s	1077	0	Yo! MTV Raps	14
-young justice	s	1078	1	Young Justice	91
+young justice	s	1078	1	Young Justice	90
 zoids	s	1079	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012
