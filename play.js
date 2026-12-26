@@ -195,7 +195,7 @@
   var ENT = lsg("cable_play_ent", null); // last known unlocks/boosts for this account, so themes/avatars/passes apply before /me answers
   function entSave() { if (!ME || !ME.u) return; ENT = { uid: ME.u.id, unlocks: ME.unlocks || {}, inv: ME.inv || {}, t: Date.now() }; lss("cable_play_ent", ENT); }
   function ent() { var s = sess(); if (ME && ME.unlocks) return { unlocks: ME.unlocks, inv: ME.inv || {} }; if (ENT && s && s.user && ENT.uid === String(s.user.id).toLowerCase()) return ENT; return { unlocks: {}, inv: {} }; }
-  function owns(k) { var u = ent().unlocks[k]; if (!u) return false; if (typeof u === "object" && u.until) return u.until > Date.now(); return true; }
+  function hasU(k) { var u = ent().unlocks[k]; if (!u) return false; if (typeof u === "object" && u.until) return u.until > Date.now(); return true; }
   function invN(k) { return +(ent().inv[k] || 0); }
   function passUntil(k) { var u = ent().unlocks[k]; return u && u.until > Date.now() ? u.until : 0; }
   var CAT = [["plus", "\u2726 Cable+ time"], ["games", "\ud83c\udfae Game boosts"], ["look", "\ud83c\udfa8 Look & feel"], ["collect", "\ud83c\udccf Collectibles"], ["onair", "\ud83d\udcfa On air"], ["early", "\ud83c\udf9f Early & exclusive"], ["drop", "\ud83c\udf81 Monthly drop"]];
@@ -213,7 +213,7 @@
     if (it.kind === "plustime" && ME.plus_month_used) return { ok: false, why: "One Cable+ redemption a month \u00b7 again on the 1st" };
     if (it.kind === "plustime" && ME.founder) return { ok: false, why: "You have lifetime Cable+", have: 1 };
     if (it.id === "flpass" && pl) return { ok: false, why: "Included with Cable+", have: 1 };
-    if (it.kind === "unlock" && it.need !== "theme" && owns(it.id)) return { ok: false, why: "\u2714 Yours", have: 1 };
+    if (it.kind === "unlock" && it.need !== "theme" && hasU(it.id)) return { ok: false, why: "\u2714 Yours", have: 1 };
     if ((it.kind === "use" || it.kind === "stack") && it.max && invN(it.id) >= it.max) return { ok: false, why: "You have the most you can hold (" + it.max + ")", have: 1 };
     if (it.kind === "drop" && it.stock && it.sold >= it.stock) return { ok: false, why: "Sold out" };
     if (ME.pts < it.cost) return { ok: false, why: fmtN(it.cost - ME.pts) + " more points", short: 1 };
@@ -288,7 +288,7 @@
     var f = H.form, s = itemState(it), h = '<div class="cx-h">' + esc(it.label) + '</div><div class="cx-sub">' + esc(it.desc || "") + " \u00b7 <b>" + fmtN(it.cost) + " points</b> (you have " + fmtN(ME.pts) + ")</div><div class=\"cp-body\">";
     if (!s.ok && !(it.need === "theme" && !s.short && !s.lock)) { h += '<div class="cp-tip">' + esc(s.why || "Not available right now.") + "</div>"; if (s.lock) h += '<div class="cx-row"><button type="button" class="cx-f cx-b pri cx-auto" data-cp="join">\ud83d\udd11 Join Cable+</button></div>'; return h + "</div>"; }
     var n = it.need, rows = "";
-    if (n === "theme") { var T = (ME.shop && ME.shop.themes) || []; if (!f.theme) f.theme = (T.filter(function (t) { return !owns("theme:" + t); })[0]) || ""; rows += "<h3>Pick a theme</h3><div class=\"cx-row\">" + T.map(function (t, i) { var o = owns("theme:" + t); return '<button type="button" class="cx-f cx-b' + (f.theme === t ? " pri" : "") + (i === 0 ? " cx-auto" : "") + '" data-cp="' + (o ? "noop" : "fset:theme:" + t) + '"' + (o ? ' aria-disabled="true"' : "") + ">" + esc(themeLabel(t)) + (o ? " \u2714" : "") + "</button>"; }).join("") + "</div>"; }
+    if (n === "theme") { var T = (ME.shop && ME.shop.themes) || []; if (!f.theme) f.theme = (T.filter(function (t) { return !hasU("theme:" + t); })[0]) || ""; rows += "<h3>Pick a theme</h3><div class=\"cx-row\">" + T.map(function (t, i) { var o = hasU("theme:" + t); return '<button type="button" class="cx-f cx-b' + (f.theme === t ? " pri" : "") + (i === 0 ? " cx-auto" : "") + '" data-cp="' + (o ? "noop" : "fset:theme:" + t) + '"' + (o ? ' aria-disabled="true"' : "") + ">" + esc(themeLabel(t)) + (o ? " \u2714" : "") + "</button>"; }).join("") + "</div>"; }
     if (n === "color") { var CL = (ME.shop && ME.shop.colors) || []; if (!f.color) f.color = CL[0]; rows += "<h3>Pick a color</h3><div class=\"cx-row\">" + CL.map(function (c, i) { return '<button type="button" class="cx-f cp-swb' + (f.color === c ? " on" : "") + (i === 0 ? " cx-auto" : "") + '" data-cp="fset:color:' + c + '" aria-label="Color ' + c + '" style="background:' + c + '"></button>'; }).join("") + '</div><div class="cx-sub">Shows on your name when you post in the Members Lounge.</div>'; }
     if (n === "card" || n === "trade") {
       if (!CARDM) { cardsMeta(done); return h + busy() + "</div>"; }
@@ -556,7 +556,7 @@
     api("GET", "/firstlook", null, function (err, j) { if (!err && j && j.items) { FL = j.items.filter(function (x) { return x.id !== "afterdark"; }); lss("cable_play_fl", { items: FL, t: Date.now() }); fire(); } });
   }
   function firstLook(id) { // -> {opens, label, locked} while not yet open to everyone, else null
-    for (var i = 0; i < FL.length; i++) if (FL[i].id === id && id !== "afterdark" && FL[i].opens > now()) return { opens: FL[i].opens, label: FL[i].label, kind: FL[i].kind, locked: !plus() && !owns("pass:flpass") };
+    for (var i = 0; i < FL.length; i++) if (FL[i].id === id && id !== "afterdark" && FL[i].opens > now()) return { opens: FL[i].opens, label: FL[i].label, kind: FL[i].kind, locked: !plus() && !hasU("pass:flpass") };
     return null;
   }
   function flCard(x) {
@@ -569,7 +569,7 @@
     if (!FL.length) return h + '<div class="cp-empty">Nothing in First Look right now.</div></div>';
     return h + '<div class="cp-list">' + FL.map(function (x, i) {
       var open = x.opens <= now();
-      return '<div class="cp-li cx-f' + (i === 0 ? " cx-auto" : "") + '" tabindex="0"><span>' + esc(x.label || x.id) + "<small>" + (x.kind === "feature" ? "Feature" : "Channel") + '</small></span><b>' + (open ? "Open to everyone" : plus() || owns("pass:flpass") ? "\u2726 Yours now" : "Opens " + esc(fdate(x.opens))) + "</b></div>";
+      return '<div class="cp-li cx-f' + (i === 0 ? " cx-auto" : "") + '" tabindex="0"><span>' + esc(x.label || x.id) + "<small>" + (x.kind === "feature" ? "Feature" : "Channel") + '</small></span><b>' + (open ? "Open to everyone" : plus() || hasU("pass:flpass") ? "\u2726 Yours now" : "Opens " + esc(fdate(x.opens))) + "</b></div>";
     }).join("") + "</div>" + (plus() ? "" : '<div class="cx-row"><button type="button" class="cx-f cx-b pri" data-cp="join">\ud83d\udd11 Join Cable+</button></div>') + "</div>";
   };
   // channel gate: a First Look channel opens for members only until its date (never After Dark)
@@ -1069,5 +1069,5 @@
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", boot); else boot();
 
-  W.CABLE_PLAY = { owns: owns, invN: invN, passUntil: passUntil, refresh: function () { meLoad(); }, shop: function () { open("hub"); go("points"); }, open: open, me: function () { return ME; }, firstLook: firstLook, bingoNow: bingoNow, share: share, premiere: premOpen, _api: api, _cfg: CFG, _fnRefresh: function () { fire(); }, _t: { trivShow: trivShow, openMoment: openMoment, TB: TB, flCard: flCard, bingoNow: bingoNow, paint: paint, cache: cache } };
+  W.CABLE_PLAY = { owns: hasU, invN: invN, passUntil: passUntil, refresh: function () { meLoad(); }, shop: function () { open("hub"); go("points"); }, open: open, me: function () { return ME; }, firstLook: firstLook, bingoNow: bingoNow, share: share, premiere: premOpen, _api: api, _cfg: CFG, _fnRefresh: function () { fire(); }, _t: { trivShow: trivShow, openMoment: openMoment, TB: TB, flCard: flCard, bingoNow: bingoNow, paint: paint, cache: cache } };
 })(window, document);

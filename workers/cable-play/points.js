@@ -477,7 +477,7 @@ async function owner(P, u, req, p, b, url, origin, H) {
   }
   if (p === "/owner/shop/qa-give") { // QA copies only (env PTS_QA): points for a test- account
     if (!P.env || !P.env.PTS_QA) return E(404, "not_found", "Not found.", origin);
-    const r = P.one("SELECT uid FROM users WHERE email=?", String(b.email || "").toLowerCase()); if (!r || !/^test-/.test(String(b.email))) return E(400, "who", "Test accounts only.", origin);
+    const r = P.one("SELECT uid, email FROM users WHERE uid=?", String(b.uid || "")); if (!r || !/^test-/.test(String(r.email))) return E(400, "who", "Test accounts only.", origin);
     P.give(r.uid, Math.round(+b.pts || 0), "qa", "qa:" + Date.now(), "QA points"); if (b.plus) P.sql.exec("UPDATE users SET plus_until=? WHERE uid=?", Date.now() + 30 * DAY, r.uid);
     return J({ ok: true, pts: P.row(r.uid).pts }, 200, origin);
   }
