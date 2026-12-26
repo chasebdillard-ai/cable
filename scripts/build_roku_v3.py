@@ -421,6 +421,8 @@ class V3:
                 for c in live:
                     it.append({"l": chlabel(c), "ch": c["id"], "logo": c["id"]})
             o = sorted(nset, key=lambda x: -len(shows[x]["_vids"]))
+            if src[e][0] == "ia_powerrangers":  # Power Rangers hub (2026-12-26): series in air order
+                o = sorted(nset, key=lambda x: min(shows[x]["_vids"]))
             if o:
                 it.append({"hd": "Shows"})
                 it += [pi(x) for x in o]
@@ -619,6 +621,10 @@ class V3:
         if wwf >= 0:
             root.append({"l": "WWE TV", "ic": "\u2605", "c": len(bySrc.get(wwf, [])), "k": "net_%d" % wwf,
                          "info": "WWE TV|WWE 2002\u20132014: Monday Night RAW, SmackDown, ECW on SciFi, Superstars, Main Event, PPVs and Saturday Night's Main Event. By show and by year."})
+        prh = next((e for e, s in enumerate(src) if s[0] == "ia_powerrangers"), -1)
+        if prh >= 0 and bySrc.get(prh):
+            root.append({"l": "Power Rangers", "ic": "\u2605", "c": len(bySrc.get(prh, [])), "k": "net_%d" % prh,
+                         "info": "Power Rangers|Mighty Morphin to Cosmic Fury, plus the movies and specials, in air order."})
         root += [{"hd": "Browse by"},
                  {"l": "Networks", "ic": "\u25ba", "k": "nets"},
                  {"l": "TV Shows A-Z", "ic": "\u25a0", "c": len(shows), "k": "showsaz"},

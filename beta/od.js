@@ -253,7 +253,9 @@
       var cnt = {};
       seriesList(function (s) { return !kidsOnly || isKidsS(s); }).forEach(function (s) { if (BX.netOf(s)) cnt[s.s] = (cnt[s.s] || 0) + s.v.length; });
       var ks = Object.keys(cnt).filter(function (k) { return srcName(+k); }).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 24);
-      Object.keys(cnt).forEach(function (k) { var nm = srcName(+k); if ((nm === "NXT Hub" || nm === "AEW Hub") && ks.indexOf(k) < 0) ks.unshift(k); });
+      Object.keys(cnt).forEach(function (k) { var nm = srcName(+k); if ((nm === "NXT Hub" || nm === "AEW Hub" || nm === "Power Rangers") && ks.indexOf(k) < 0) ks.unshift(k); });
+      /* 2026-12-26 (Chase): the Power Rangers hub always leads the Networks row */
+      ks.sort(function (a, b) { return (srcName(+b) === "Power Rangers") - (srcName(+a) === "Power Rangers"); });
       return '<section class="row bx-row"><h2>Networks</h2><div class="rail bx-chips">' + ks.map(function (k) { return '<button type="button" class="f bx-net" data-bx="net:' + k + '"><b>' + esc(srcName(+k)) + "</b><small>" + cnt[k].toLocaleString() + " episodes</small></button>"; }).join("") + "</div></section>";
     }
     function decRow() {
@@ -334,7 +336,8 @@
   }
   function netPage(k) {
     k = +k;
-    var ss = seriesList(function (s) { return s.s === k; }).sort(function (a, b) { return b.v.length - a.v.length; });
+    var pr = srcName(k) === "Power Rangers"; /* Power Rangers hub: series in air order (catalog order), not by size */
+    var ss = seriesList(function (s) { return s.s === k; }).sort(function (a, b) { return pr ? a.v[0] - b.v[0] : b.v.length - a.v.length; });
     var ms = movieList(function (m) { var t = BX.item(m[0]); return t && t[3] === k; }).map(function (m) { return m[0]; });
     return gridPage(srcName(k), ss.length + " shows" + (ms.length ? " · " + ms.length + " movies" : ""), itemsOf(ss, ms));
   }
