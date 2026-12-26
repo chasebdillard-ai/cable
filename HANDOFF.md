@@ -7,6 +7,16 @@ All items below are **committed, pushed, and verified live** on `https://watch.c
 
 ---
 
+## 0. Cable+ prices (2026-12-26, Chase)
+
+- **$8/month, $20 every 3 months, $55/year** (was $10/$25/$65). 3 months saves $4 vs paying monthly; yearly is $55 vs $96.
+- Square (plan `AHMA5H45MNRSLRCAOHVMCDFP`): new variations Monthly `VHP6TX5PTTTPMARJB3LIOJLU`, Every 3 Months `RULSDNKPC3EOTOVVCM5WEHFD`, Yearly `LUWQ2NY3LMEKSGROJWHFAPCW`; links `HWH26FEMNYX2YHOM` (square.link/u/oIbQvuI7), `74XJR6SLTZ4G2RJZ` (u/tmuVOmij), `RXLLVX3UUBBNGRUT` (u/NFL52GOl). perks.json is updated with `scripts/cableplus_prices.py`; the old $10/$25/$65 variations stay in `card.extra` so members still billed on them stay unlocked until Square's scheduled SWAP_PLAN moves them at their next billing date. Christmas-sale buyers continue on the $8 Monthly (`card.extra[].then`).
+- Do **not** delete a used Square subscription link while a subscription still bills on it: its DRAFT order is that subscription's order template and deleting the link cancels the order.
+- PayPal plans keep their IDs; their pricing was updated in place (update-pricing-schemes), live and sandbox.
+- Roku source prices updated in roku-src (Perks.brs, Acct.brs); reaches Roku with the next Roku build.
+
+---
+
 ## 1. Completed & Live
 
 ### A. Cable+ Square Checkout — False "Payment received" + Sync Ping-Pong (`c37de054`)
