@@ -473,3 +473,67 @@ sub onAcctJoinQR(ev as Object)
         cbCrash(e, "onAcctJoinQR")
     end try
 end sub
+
+sub onPtsCheckin(ev as Object)
+    try
+        onPtsCheckinRun(ev)
+    catch e
+        cbCrash(e, "onPtsCheckin")
+    end try
+end sub
+
+sub onPtsMe(ev as Object)
+    try
+        onPtsMeRun(ev)
+    catch e
+        cbCrash(e, "onPtsMe")
+    end try
+end sub
+
+sub onPtsWatch(ev as Object)
+    try
+        onPtsWatchRun(ev)
+    catch e
+        cbCrash(e, "onPtsWatch")
+    end try
+end sub
+
+sub onPtsLive(ev as Object)
+    try
+        onPtsLiveRun(ev)
+    catch e
+        cbCrash(e, "onPtsLive")
+    end try
+end sub
+
+sub onPtsOdStart(ev as Object)
+    try
+        onPtsOdStartRun(ev)
+    catch e
+        cbCrash(e, "onPtsOdStart")
+    end try
+end sub
+
+sub onPtsOdDone(ev as Object)
+    try
+        onPtsOdDoneRun(ev)
+    catch e
+        cbCrash(e, "onPtsOdDone")
+    end try
+end sub
+
+sub onPtsBuy(ev as Object)
+    try
+        onPtsBuyRun(ev)
+    catch e
+        cbCrash(e, "onPtsBuy")
+    end try
+end sub
+
+sub onPtsAskTimeout()
+    try
+        onPtsAskTimeoutRun()
+    catch e
+        cbCrash(e, "onPtsAskTimeout")
+    end try
+end sub

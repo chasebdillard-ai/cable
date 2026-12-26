@@ -38,7 +38,7 @@ sub vodStart(o as Object)
         wrappedAdd("", t, 0)
         return
     end if
-    m.vodItem = {t: t, ci: o.i, src: o.id, kind: kind, so: 0, dur: o.d, sub: vodSubOf(o), art: o.art, ctx: pd.ctx}
+    m.vodItem = {t: t, ci: o.i, src: o.id, kind: kind, so: 0, dur: o.d, sub: vodSubOf(o), art: o.art, ctx: pd.ctx, sh: o.sh}
     ' 4.0: this profile's watch history feeds Because you watched / top-genre rows
     hk = ""
     hr = -1
@@ -140,6 +140,7 @@ sub vodPos()
     m.vodSaveN = m.vodSaveN + 1
     if m.vodSaveN mod 15 = 0 then vodSave()
     if m.vodG <> invalid and m.vodG.visible then vodOsdDraw()
+    if m.vodItem <> invalid then ptsVodPos(m.video.position - cbNum(m.vodItem.so), m.video.duration) ' Cable Points: start + 90% (Points.brs)
 end sub
 
 sub vodTick(now as Double)

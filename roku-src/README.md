@@ -1,4 +1,11 @@
-# Cable for Roku 4.1.0 (source)
+# Cable for Roku 4.2.0 (source)
+
+4.2.0 (2026-12-25, beta, branch points-shop): Cable Points & Shop for signed-in accounts (`Points.brs`). Daily check-in (cable-play
+`POST /checkin`, once per Eastern day), live TV pings `POST /watch {m:5}` every 5 playing minutes and the "Still watching?" dialog
+when the worker answers `ask:true` (OK -> `POST /earn/live {tap:1}`), On Demand `POST /earn/od/start` then `/earn/od/done` at 90%,
+and a D-pad Points & Shop panel (balance, today's progress bar, streak, Shop of `tv:true` items with confirm-to-buy `POST /shop/buy`,
+How to earn rates, My rewards) from Settings > Cable Points & Shop and from the Cable account menu. Signed out it offers sign-in.
+The zip is roku-app/cable-roku-4.2.0.zip; cable-roku.zip and the 4.1.0 zip are unchanged until Chase confirms it on his Roku.
 
 4.1.0 (2026-12-24, beta): Cable accounts on Roku. Settings > Cable account (and the Cable+ panel) signs in with a link code:
 the Roku shows a 6-character code, watch.cable-tv.workers.dev/link and a QR (`Acct.brs`, `AcctTask`); the viewer signs in or

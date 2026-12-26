@@ -99,6 +99,7 @@ end function
 
 sub acctRecheckRun()
     if m.acct <> invalid then acctCheck(false)
+    ptsCheckin() ' a day change or a launch without network still gets today's login (Points.brs)
 end sub
 
 sub acctCheck(manual as Boolean)
@@ -152,6 +153,8 @@ end sub
 
 sub acctForget()
     m.acct = invalid
+    m.pts = invalid ' Cable Points belong to the account (Points.brs)
+    m.ptsOd = invalid
     cbRegDel("cable3", "acct")
 end sub
 
@@ -165,6 +168,7 @@ sub acctMenu()
     if st = "" then st = "No Cable+ on this account"
     l = [{l: st + "  " + Chr(183) + "  Check now", k: "chk"}]
     if not acctPlusOn() then l.push({l: "Get Cable+ (card checkout on your phone)", k: "join"})
+    l.push({l: "Cable Points & Shop", k: "pts"})
     l.push({l: "Sign out of this Roku", k: "out"})
     sub1 = "Signed in as " + acctName()
     w = acctWho()
@@ -181,6 +185,8 @@ sub acctModalDone(action as String, choice as Integer, value as Dynamic)
             acctCheck(true)
         else if k = "join"
             acctJoinOpen()
+        else if k = "pts"
+            ptsOpen()
         else if k = "out"
             modalChoose("Sign out of Cable on this Roku?", "Cable+ from your account stops on this Roku. A Cable+ code you entered here keeps working.", ["Cancel", "Sign out"], "acctOut")
         end if
@@ -310,6 +316,7 @@ sub onAcctPollRun(ev as Object)
     toast(Chr(10004) + " Signed in as " + acctName() + ". Checking Cable+" + Chr(8230), 3500)
     acctAfter(wasOn)
     acctCheck(false)
+    ptsSignedIn() ' Cable Points: today's login, and back to the Points panel if that's where sign-in started (Points.brs)
 end sub
 
 function acctLinkKey(md as Object, k as String) as Boolean

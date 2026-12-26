@@ -40,6 +40,7 @@ function setItems() as Object
     l.push({k: "ctype", l: "Channel types", v: ctypeLabel() + " channels " + perksTag("")})
     l.push({k: "remote", l: "Phone remote", v: "Pair"})
     l.push({k: "account", l: "Cable account " + Chr(183) + " Cable+", v: acctLabel()})
+    l.push({k: "points", l: "Cable Points & Shop", v: ptsLabel()})
     l.push({k: "app", l: "Get the App / Watch on TV", v: ""})
     l.push({k: "donate", l: "Donate " + Chr(183) + " Cash App or Venmo", v: "$cableOfficial " + Chr(183) + " @OfficialCable"})
     l.push({k: "clrcw", l: "Clear Continue Watching", v: ""})
@@ -214,7 +215,7 @@ sub settingsOpen(k as String)
     else if k = "pc"
         parentalMenu()
     else if k = "ver"
-        modalInfo("Cable " + m.version + " for Roku", "New in 4.1: sign in to your Cable account with your phone (Settings > Cable account: go to watch.cable-tv.workers.dev/link or scan the code, then enter the code shown here). Cable+ on your account" + Chr(8212) + "a card subscription, Cable Points days or the Roku Beta Project gift" + Chr(8212) + "now turns Cable+ on here too, with the date it runs until. Cable+ codes still work." + Chr(10) + Chr(10) + "New in 4.0: the new Cable from the web, Fire TV and Google TV" + Chr(8212) + "a bouncing logo intro, the Porcelain look (navy, porcelain and gold, Inter and Sora type), personal profiles with their own accent color, a " + Chr(8220) + "Good evening" + Chr(8221) + " Home with Because you watched and your top genres, favorite channels first in the guide, a new On Demand (Featured, Movies, TV Shows, Kids; show, movie, genre, network, decade and actor pages) and instant, typo-tolerant search across channels, shows, movies, episodes, networks, genres and actors. The classic On Demand menus are one button away." + Chr(10) + Chr(10) + "Version " + m.version)
+        modalInfo("Cable " + m.version + " for Roku", "New in 4.2: Cable Points & Shop (Settings > Cable Points & Shop, or the Cable account menu). Signed in, you earn points for opening Cable each day, finishing On Demand titles and watching live TV (press OK on Still watching?), and trade them for Cable+ time, game boosts and more. Cable+ members earn double." + Chr(10) + Chr(10) + "New in 4.1: sign in to your Cable account with your phone (Settings > Cable account: go to watch.cable-tv.workers.dev/link or scan the code, then enter the code shown here). Cable+ on your account" + Chr(8212) + "a card subscription, Cable Points days or the Roku Beta Project gift" + Chr(8212) + "now turns Cable+ on here too, with the date it runs until. Cable+ codes still work." + Chr(10) + Chr(10) + "New in 4.0: the new Cable from the web, Fire TV and Google TV" + Chr(8212) + "a bouncing logo intro, the Porcelain look (navy, porcelain and gold, Inter and Sora type), personal profiles with their own accent color, a " + Chr(8220) + "Good evening" + Chr(8221) + " Home with Because you watched and your top genres, favorite channels first in the guide, a new On Demand (Featured, Movies, TV Shows, Kids; show, movie, genre, network, decade and actor pages) and instant, typo-tolerant search across channels, shows, movies, episodes, networks, genres and actors. The classic On Demand menus are one button away." + Chr(10) + Chr(10) + "Version " + m.version)
     else if k = "prof"
         introReopen()
     else if k = "sync"
@@ -234,6 +235,8 @@ sub settingsOpen(k as String)
         openPair()
     else if k = "account"
         acctMenu()
+    else if k = "points"
+        ptsOpen()
     else if k = "app"
         odGo("app", {})
     else if k = "donate"

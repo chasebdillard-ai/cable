@@ -27,6 +27,7 @@
   <script type="text/brightscript" uri="pkg:/components/Settings.brs" />
   <script type="text/brightscript" uri="pkg:/components/Perks.brs" />
   <script type="text/brightscript" uri="pkg:/components/Acct.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Points.brs" />
   <script type="text/brightscript" uri="pkg:/components/Features.brs" />
   <script type="text/brightscript" uri="pkg:/components/CwSync.brs" />
   <script type="text/brightscript" uri="pkg:/components/Remote.brs" />
