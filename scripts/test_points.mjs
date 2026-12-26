@@ -128,8 +128,8 @@ await t("live TV: 30 minutes + Still watching? tap = 5 / 3", async () => {
 await t("live TV: web pings a hair under 5:00 still credit 5 minutes each (leftover seconds carried)", async () => {
   const W = acct("live300"); await call("POST", "/checkin", {}, W.tk);
   let j; [, j] = await call("POST", "/watch", { m: 5 }, W.tk); // first ping
-  for (let i = 0; i < 6; i++) { NOW += 299800 + (i % 2) * 700; [, j] = await call("POST", "/watch", { m: 5 }, W.tk); }
-  assert.ok(j.live_min >= 30, "live_min " + j.live_min); assert.ok(j.ask);
+  for (let i = 0; i < 6; i++) { NOW += 299900; [, j] = await call("POST", "/watch", { m: 5 }, W.tk); } // 6 x 4:59.9 (whole-minute floor used to give 4 each = 29)
+  assert.strictEqual(j.live_min, 34); assert.ok(j.ask);
   const X = acct("livegap"); await call("POST", "/checkin", {}, X.tk); await call("POST", "/watch", { m: 5 }, X.tk);
   NOW += 3 * 3600000; [, j] = await call("POST", "/watch", { m: 5 }, X.tk); assert.strictEqual(j.live_min, 10); // first ping 5 + a long gap credits only 5, no banking
   NOW += 60000; [, j] = await call("POST", "/watch", { m: 5 }, X.tk); assert.strictEqual(j.live_min, 11);
