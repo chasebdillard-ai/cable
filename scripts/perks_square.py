@@ -41,6 +41,12 @@ active $10 Monthly subscription. Needs SUBSCRIPTIONS_WRITE on the token for that
 """
 import datetime, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 
+# 2026-12-25 (Chase) PayPal subscriptions (buyers outside the US): worker cable-paypal keeps them from PayPal's webhooks and
+# lists the paid-up ones' member-code hashes at /perks (no secret needed: the same hashes perks.json shows). They are merged
+# into "active" before apply(), so PayPal members unlock exactly like Square members (web, TV, Roku codes lists). If the
+# worker can't be reached, the PayPal hashes already in perks.json are carried over until their end date (merge_paypal).
+PAYPAL_PERKS = os.environ.get("PAYPAL_PERKS_URL", "https://cable-paypal.cable-tv.workers.dev/perks?env=live")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PERKS = os.path.join(ROOT, "perks.json")
 API = "https://connect.squareup.com/v2/"
@@ -167,6 +173,38 @@ def apply(cfg, active, now):
     if changed or age > 20 * 3600:
         card["ok"] = datetime.datetime.fromtimestamp(now, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     return changed
+
+
+def fetch_paypal(url=PAYPAL_PERKS):
+    """-> {hash: (until_ms, list)} from cable-paypal, or None when it can't be read."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "cable-perks-square-action", "Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r: j = json.load(r)
+        if not j.get("ok"): return None
+        out = {}
+        for h, v in (j.get("subs") or {}).items():
+            if re.match(r"^[0-9a-f]{6,16}$", h) and isinstance(v, list) and len(v) == 2 and v[1] in LISTS and int(v[0]) > 0:
+                out[h] = (int(v[0]), v[1])
+        return out
+    except Exception as e:
+        print("::warning::cable-paypal /perks unreachable (%s); keeping the PayPal members already listed" % e)
+        return None
+
+
+def merge_paypal(active, pp, cfg, now):
+    """Adds PayPal members to the Square `active` set in place. pp None (worker down) -> carry over perks.json card.pp hashes
+    that haven't ended. Returns the PayPal hash list to remember in card.pp."""
+    if pp is None:
+        old = (cfg.get("card") or {}).get("pp") or []
+        subs = cfg.get("subs") or {}
+        lists = {k: set(cfg.get(k) or []) for k in LISTS}
+        pp = {}
+        for h in old:
+            u = int(subs.get(h) or 0)
+            if u > now * 1000: pp[h] = (u, next((k for k in LISTS if h in lists[k]), "codes"))
+    for h, (u, lst) in pp.items():
+        if h not in active or active[h][0] < u: active[h] = (u, lst)
+    return sorted(pp)
 
 
 def sq(method, path, body=None):
@@ -412,8 +450,12 @@ def main():
     subs = [s for s in all_subs if s.get("plan_variation_id") in list_of_var]
     customers = fetch_customers(s.get("customer_id") for s in subs)
     active = compute(subs, customers, list_of_var, now)
+    n_sq = len(active)
+    pp_hashes = merge_paypal(active, fetch_paypal(), cfg, now)
+    if sorted((card.get("pp") or [])) != pp_hashes:
+        cfg.setdefault("card", {})["pp"] = pp_hashes
     old_n = len(cfg.get("subs") or {})
-    if old_n >= 4 and not active and "--force" not in sys.argv:
+    if old_n >= 4 and not n_sq and "--force" not in sys.argv:
         raise SystemExit("Square returned no active members but perks.json has %d; refusing to drop everyone (re-run with --force if right)." % old_n)
     changed = apply(cfg, active, now)
     resend_key = os.environ.get("RESEND_API_KEY", "").strip()
@@ -426,6 +468,7 @@ def main():
     cleanup_promo(cfg, now, dry=dry)
     out = json.dumps(cfg, indent=2, ensure_ascii=False) + ("\n" if raw.endswith("\n") else "")
     n_act = sum(1 for s in subs if access_until(s, now))
+    print("paypal_codes=%d" % len(pp_hashes))
     print("subscriptions=%d paid_up=%d active_codes=%d previously=%d members_changed=%s emails_sent=%d emails_failed=%d" % (len(subs), n_act, len(active), old_n, changed, em_sent, em_fail))
     if out != raw and not dry:
         with open(PERKS, "w", encoding="utf-8") as f: f.write(out)

@@ -53,8 +53,32 @@
   function subsOf(h) { var s = cfg.subs; return s && typeof s === "object" && +s[h] > 0 ? +s[h] : 0; }
   function cardOn() { var c = cfg.card, t = c && c.ok ? Date.parse(c.ok) : 0; return !!(c && c.plans && c.plans.length && t > 0 && Date.now() - t < 48 * 36e5); }
   function cardEmail() { return (cfg.card && cfg.card.email) || (cfg.contact && cfg.contact.email) || "officialcable@protonmail.com"; }
-  var CARDONLY = "Card only. Cable+ unlocks automatically by matching your card payment at Square checkout, so we can't accept Cash App, Venmo or PayPal for Cable+.";
-  var LATER = '<p>Card checkout isn\u2019t available right now. Please try again later.</p><p class="pk-note">' + CARDONLY.replace("'", "&#39;") + '</p>';
+  var CARDONLY = "Pay by card (Apple Pay and Google Pay too) or with PayPal. Cable+ unlocks automatically from your checkout, so Cash App and Venmo can't be used for Cable+.";
+  var LATER = '<p>Card checkout isn\u2019t available right now. PayPal still works.</p><p class="pk-note">' + CARDONLY.replace("'", "&#39;") + '</p>';
+  // ---- 2026-12-25 PayPal (Chase): international buyers' cards never reached Square, so every subscribe screen also offers
+  // "Pay with PayPal - works worldwide" (checkout on /join?pay=paypal, worker cable-paypal, unlock like Square via perks.json
+  // subs). Outside the US (Cloudflare country from cable-paypal /f, else the browser's region) PayPal comes first. TV: QR to /join.
+  var PPAPI = "https://cable-paypal.cable-tv.workers.dev", PPCC = "", ppAsked = 0, US_CC = { US: 1, PR: 1, GU: 1, VI: 1, AS: 1, MP: 1, UM: 1 };
+  function ppTrack(e) { // checkout funnel by country: the event name only, nothing personal
+    var b = JSON.stringify({ e: e });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(PPAPI + "/f", new Blob([b], { type: "text/plain" }))) return; } catch (x) {}
+    try { fetch(PPAPI + "/f", { method: "POST", body: b, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(function () {}); } catch (x) {}
+  }
+  function ppGuess() {
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "", m = /[-_]([A-Za-z]{2})\b/.exec(l);
+    if (m) return m[1].toUpperCase();
+    try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; if (/^America\/|^Pacific\/Honolulu|^US\//.test(tz)) return "US"; if (tz) return "ZZ"; } catch (e) {}
+    return "US";
+  }
+  function ppIntl() { var o = /[?&]cc=([A-Za-z]{2})/.exec(location.search); return !US_CC[(o ? o[1] : PPCC || ppGuess()).toUpperCase()]; }
+  function ppView() { // opening the subscribe screen: count it and learn the country once (re-draws if the answer changes the order)
+    if (ppAsked) return ppTrack("app_view");
+    ppAsked = 1; var was = ppIntl();
+    try { fetch(PPAPI + "/f", { method: "POST", body: JSON.stringify({ e: "app_view" }), headers: { "Content-Type": "text/plain" } }).then(function (r) { return r.json(); }).then(function (j) {
+      PPCC = String(j.cc || "").toUpperCase(); if (ppIntl() !== was && box && view === "card") render();
+    }).catch(function () {}); } catch (e) {}
+  }
+  function ppBtn(sec) { return '<button type="button" class="pk-b pk-f pk-pp' + (sec ? ' sec' : '') + '" data-pk="paypal">Pay with <i><em>Pay</em><span>Pal</span></i> \u2014 works worldwide \ud83c\udf0d</button>'; }
   function renewTxt() { return "Renews automatically. To cancel, email " + cardEmail() + "."; }
   // 2026-12-25 card sale (Chase): perks.json card.promo {plan, price, per, tag, ends (ISO), ends_txt, url} swaps that plan's
   // price, wording and Square link until "ends", then the regular plan is back by itself. Checked on every render, so an
@@ -444,10 +468,10 @@
         '</div>' + (st.sub ? '<p class="pk-note">' + (st.acct ? 'On your Cable account: it unlocks on every device you sign in to. Roku code: <b>' + esc(st.code) + '</b>. ' : st.code ? 'Your member code: <b>' + esc(st.code) + '</b> (this device has it; enter it on Roku or another device). ' : '') + esc(renewTxt()) + '</p>' : '')
       : cardOn()
       ? '<div class="pk-row">' +
-          '<button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card</button>' +
+          '<button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe (card or PayPal)</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="unlock">\ud83d\udd11 Enter code</button>' +
         '</div><p class="pk-note">' + esc(CARDONLY) + ' ' + esc(renewTxt()) + '</p>'
-      : '<div class="pk-row">' +
+      : '<div class="pk-row">' + ppBtn() +
           '<button type="button" class="pk-b pk-f pri" data-pk="unlock">\ud83d\udd11 Enter code</button>' +
           '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb3 How to join</button>' +
         '</div>';
@@ -460,16 +484,19 @@
   }
   function cardHTML() {
     var pl = cardPlans(), p = pend();
-    if (!cardOn()) return '<h2>Subscribe with card</h2>' + LATER + backBtn();
-    return '<h2>Subscribe with card</h2><p>Pick a plan. Your card is charged now and again each period, so it renews by itself. ' +
-      (isTV() ? 'You pay on your phone (secure card checkout by Square).' : 'Secure card checkout by Square.') + '</p>' + saleHTML() +
+    var world = ppIntl();
+    if (!cardOn()) return '<h2>Subscribe to Cable+</h2>' + LATER + '<div class="pk-row">' + ppBtn() + '</div>' + backBtn();
+    return '<h2>Subscribe to Cable+</h2><p>Pick a plan. You\u2019re charged now and again each period, so it renews by itself. ' +
+      (isTV() ? 'You pay on your phone: card (secure checkout by Square) or PayPal.' : 'Card (secure checkout by Square, Apple Pay, Google Pay) or PayPal.') + '</p>' +
+      (world ? '<div class="pk-status pk-intl">\ud83c\udf0d <b>Outside the US? PayPal is the easiest way to pay.</b> Prices are in US dollars; PayPal shows your currency.</div><div class="pk-row">' + ppBtn() + '</div>' : '') + saleHTML() +
       (p ? '<div class="pk-status">\u23f3 No confirmed card payment yet. If you just paid, Cable+ turns on automatically within 15 minutes. If you didn\u2019t finish checking out, pick a plan below or clear this notice.</div>' : '') +
       (ACC ? '<p class="pk-note">\u2714 Signed in' + (ACC.email ? ' as <b>' + esc(ACC.email) + '</b>. Use that same email at checkout and your membership unlocks on every device you sign in to.' : ACC.name ? ' as <b>' + esc(ACC.name) + '</b>. After you pay, enter the email you used at checkout under \u201cAlready subscribed\u201d.' : '.') + '</p>'
         : '<p class="pk-note">Sign in to your Cable account first and use the same email at checkout: your membership then unlocks on every device you sign in to (TV: sign in with your phone). Not signed in? After you pay, enter the email or phone you used at checkout under \u201cAlready subscribed\u201d.</p>' +
           '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="acct">\ud83d\udc64 Sign in / Create account</button></div>') +
+      (world ? '<p class="pk-note">\ud83d\udcb3 Or pay by card:</p>' : '') +
       '<div class="pk-row pk-plans">' + pl.map(function (x, i) {
-        return '<button type="button" class="pk-b pk-f' + (i ? '' : ' pri') + '" data-pk="buy" data-plan="' + esc(x.id) + '"><b>' + esc(x.price) + '</b> / ' + esc(x.per) + '</button>';
-      }).join("") + '</div>' +
+        return '<button type="button" class="pk-b pk-f' + (i || world ? '' : ' pri') + '" data-pk="buy" data-plan="' + esc(x.id) + '"><b>' + esc(x.price) + '</b> / ' + esc(x.per) + '</button>';
+      }).join("") + '</div>' + (world ? '' : '<div class="pk-row">' + ppBtn(1) + '</div>') +
       '<p class="pk-note">' + esc(CARDONLY) + ' ' + esc(renewTxt()) + '</p>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="cardfind">\u2714 Already subscribed</button>' +
       (p ? '<button type="button" class="pk-b pk-f" data-pk="unpend">Clear waiting payment</button>' : '') + '</div>' + backBtn();
@@ -479,6 +506,7 @@
     var pl = planOf(id); if (!pl || !cardOn()) return toast("Card checkout isn't available right now.");
     if (sess() && (!ACC || ACC.id !== sess().user.id.toLowerCase())) return acctRefresh().then(function () { buy(id); });
     var a = ACC;
+    ppTrack("app_click_sq");
     if (a && a.ecode) setPend(a.ecode, pl.id);
     if (isTV()) {
       var u = pl.url; // the plan's Square payment link
@@ -498,8 +526,8 @@
   }
   function joinHTML() {
     return '<h2>Join Cable+</h2><p>' + esc(CARDONLY) + '</p>' +
-      (cardOn() ? saleHTML() + '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card (renews automatically)</button></div><p class="pk-note">' + esc(renewTxt()) + '</p>'
-        : '<p>Card checkout isn\u2019t available right now. Please try again later.</p>') +
+      (cardOn() ? saleHTML() + '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe: card or PayPal (renews automatically)</button></div><p class="pk-note">' + esc(renewTxt()) + '</p>'
+        : '<p>Card checkout isn\u2019t available right now. PayPal still works.</p><div class="pk-row">' + ppBtn() + '</div>') +
       '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="unlock">\ud83d\udd11 I have a code</button>' +
       '<button type="button" class="pk-b pk-f" data-pk="cash">\ud83d\udcb5 Tip Cable</button></div>' +
       '<p class="pk-note">Tips on Cash App or Venmo are thank-yous only: they don\u2019t unlock Cable+ and no code is sent.</p>' + backBtn();
@@ -543,7 +571,7 @@
   }
   function lockedHTML(what) {
     return '<h2>' + esc(what) + '</h2><p>This is part of Cable+.</p>' +
-      '<div class="pk-row">' + (cardOn() ? '<button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe with card</button>' : '') + '<button type="button" class="pk-b pk-f' + (cardOn() ? '' : ' pri') + '" data-pk="unlock">\ud83d\udd11 Enter code</button>' +
+      '<div class="pk-row"><button type="button" class="pk-b pk-f pri" data-pk="card">\ud83d\udcb3 Subscribe (card or PayPal)</button><button type="button" class="pk-b pk-f" data-pk="unlock">\ud83d\udd11 Enter code</button>' +
       '<button type="button" class="pk-b pk-f" data-pk="join">\ud83d\udcb3 How to join</button></div>' + backBtn();
   }
   function viewHTML(v) {
@@ -552,8 +580,8 @@
     if (memberOnly[v] && !on()) return lockedHTML("Cable+");
     switch (v) {
       case "join": return joinHTML();
-      case "card": return cardHTML();
-      case "cardfind": return formHTML("Already subscribed by card?", "Enter the email or phone number you used at Square checkout. Cable+ turns on here, and you get a member code for Roku or other devices.", [["em", "Email or phone", "", "you@example.com"]], "docardfind", "Find my subscription");
+      case "card": ppView(); return cardHTML();
+      case "cardfind": return formHTML("Already subscribed?", "Enter the email or phone number you used at checkout (your PayPal email if you paid with PayPal). Cable+ turns on here, and you get a member code for Roku or other devices.", [["em", "Email or phone", "", "you@example.com"]], "docardfind", "Find my subscription");
       case "unlock": return formHTML("Enter your Cable+ code", "", [["code", "Code", "", "CP-XXXX-XXXX or CPS-XXXX-XXXX-XXXX"]], "dounlock", "Unlock");
       case "adunlock": return formHTML("Cable After Dark \u00b7 18+", "Channel 900 is a $3 add-on for 31 days, and anyone can get it (no Cable+ membership needed). Send $3 to Cash App " + esc(cfg.cashtag) + (cfg.venmo ? " or Venmo " + esc(cfg.venmo) : "") + " with the note \u201cAfter Dark\u201d, and you'll get an AD- code. Enter it here, then confirm you're 18 or older.", [["code", "After Dark code", "", "AD-XXXX-XXXX"]], "doadunlock", "Unlock After Dark");
       case "mych": return mychHTML();
@@ -614,6 +642,18 @@
       case "unline": var Lu = lineup(); delete Lu[el.dataset.id]; write(LS_LINE, Lu); toast("Undone."); return setTimeout(function () { location.reload(); }, 900);
       case "resetline": write(LS_LINE, null); toast("Back to the normal lineup."); return setTimeout(function () { location.reload(); }, 900);
       case "buy": return buy(el && el.dataset.plan);
+      case "paypal":
+        ppTrack("app_click_pp");
+        if (isTV()) return qrLib(function () {
+          var u = JOIN + "?pay=paypal" + (ACC && ACC.eh ? "&a=" + ACC.eh : ""), qq = W.qrcode(0, "M"); qq.addData(u); qq.make(); view = "cardqr"; ppTrack("tv_qr");
+          render('<h2>Pay with PayPal \u00b7 works worldwide \ud83c\udf0d</h2><div class="pk-ph"><div class="pk-qr sm">' + qq.createSvgTag({ cellSize: 5, margin: 2, scalable: true }) + '</div>' +
+            '<div><p>Scan with your phone camera to pay with PayPal (PayPal checkout can\u2019t run with a TV remote). Or go to <b>watch.cable-tv.workers.dev/join</b>.</p>' +
+            (ACC && ACC.email ? '<p>This code is linked to <b>' + esc(ACC.email) + '</b>: pay on your phone and this TV turns on Cable+ by itself a few minutes later, whatever email your PayPal uses.</p>'
+              : '<p>After you pay, choose \u201cAlready subscribed\u201d here and enter your PayPal email, or the member code shown on your phone.</p>') +
+            '</div></div><p class="pk-note">Renews automatically. Cancel anytime in PayPal.</p>' +
+            '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="cardfind">\u2714 Already subscribed</button><button type="button" class="pk-b pk-f" data-pk="card">\u25c0 Plans</button></div>');
+        });
+        location.href = JOIN + "?pay=paypal"; return;
       case "acct": return acctScreen();
       case "cardfind": return go("cardfind");
       case "docardfind": msg("Checking\u2026"); return cardFind(val("em")).then(function (e2) { if (e2) return msg(e2); toast("\u2714 Cable+ is on. Thank you!", 4000); go("home"); });

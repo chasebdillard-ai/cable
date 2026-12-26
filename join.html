@@ -13,7 +13,16 @@
      /join?plan=m|q|y           opens that plan's Square payment link (older TV QR codes with &u= / &code= land here too)
      /join?done=1&sq=m          Square's redirect after paying: "you're in". Signed in here (hvplus_session), the account
                                 email is checked; otherwise the buyer types the email or phone used at checkout. Cable+
-                                turns on when the sync (scripts/perks_square.py) lists that member code in perks.json "subs". -->
+                                turns on when the sync (scripts/perks_square.py) lists that member code in perks.json "subs".
+     2026-12-25 (Chase) PayPal for buyers outside the US: every plan also has "Pay with PayPal — works worldwide".
+     /join?pay=paypal&plan=m|q|y   PayPal checkout (PayPal JS SDK subscription button, same $10/$25/$65 USD plans; PayPal shows
+                                the buyer's own currency). Signed in, the subscription carries the account's member-code hash
+                                (custom_id) so the account unlocks whatever PayPal email is used; otherwise the PayPal email
+                                works like the Square checkout email (Already subscribed / Roku code). Worker cable-paypal gets
+                                PayPal's webhook; perks_square.py merges it into perks.json "subs" like Square members.
+     Visitors outside the US (Cloudflare country via cable-paypal /f, else the browser's region/time zone; ?cc=XX to test)
+     see PayPal first. On a TV the page shows a QR to /join (checkout can't run with a remote). ?ppenv=sandbox = PayPal Sandbox.
+     cable-paypal /f counts the funnel by country (view, checkout clicks, approvals, returns); nothing personal is sent. -->
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#f7f7f5 url(beta/marble.jpg) center/cover fixed;color:#1b1d21;font:16px/1.45 Lato,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -42,6 +51,28 @@ input{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #d9d9d4;f
 input:focus{border-color:#2557d6;outline:none}
 .err{color:#c4142b;font-weight:700;min-height:1.2em;margin-top:6px}
 hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
+.pc{background:#fff;border:2px solid #d9d9d4;border-radius:16px;padding:14px 14px 12px}
+.pc.on-sale{border-color:#c8102e}
+.pc .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:1.1rem;margin:0 2px 10px}
+.pc .ph small{display:block;font-weight:400;font-size:.85rem;color:#666;margin-top:2px}
+.pc .ph b{font-size:1.3rem;white-space:nowrap;text-align:right}
+.pc .ph b s{display:block;font-size:.8rem;font-weight:400;color:#888}
+.pay{display:block;width:100%;min-height:50px;padding:12px 14px;margin-top:8px;border-radius:999px;border:2px solid transparent;font-weight:700;font-size:1.02rem;line-height:1.2;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none}
+.pay.sq{background:#2557d6;color:#fff}
+.pay.pp{background:#ffc439;color:#111;border-color:#f2b600}
+.pay.pp i{font-style:normal;font-weight:800;font-size:1.08em;margin:0 1px;font-family:Verdana,Arial,sans-serif;letter-spacing:-.02em}
+.pay.pp i em{font-style:normal;color:#003087}.pay.pp i span{color:#0070e0}
+.pay:hover,.pay:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(37,87,214,.35);filter:brightness(1.04)}
+.pay.pp:focus-visible{box-shadow:0 0 0 4px rgba(0,48,135,.45)}
+.pay.sec{background:#fff;color:#1b1d21;border-color:#c9c9c3}
+.pay.sec.pp{background:#fff8e1;border-color:#f2b600}
+.intl{background:#003087;color:#fff;border-radius:12px;padding:12px 14px;font-weight:700;margin:6px 0 4px;line-height:1.35}
+.intl small{display:block;font-weight:400;opacity:.9;margin-top:2px}
+#ppbox{min-height:60px;margin:16px 0 6px}
+.qr{background:#fff;border-radius:14px;padding:12px;width:min(260px,70vw);margin:10px auto}
+.qr svg{display:block;width:100%;height:auto}
+.tvp{display:grid;gap:6px;margin:10px 0}
+.tvp div{display:flex;justify-content:space-between;padding:10px 14px;border-radius:10px;background:#fff;border:1px solid #e3e3df;font-weight:700}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid #999;border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes s{to{transform:rotate(360deg)}}
 </style>
@@ -57,6 +88,33 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
   var W = window, D = document, A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", DAY = 864e5;
   var LS = "cable_perks", LS_PEND = "cable_perks_pend", EMAIL = "officialcable@protonmail.com";
   var app = D.getElementById("app"), q = new URLSearchParams(location.search), cfg = null, timer = 0;
+  // ---- 2026-12-25 PayPal (Chase): same 3 plans as Square, in USD. Client IDs are public (they go in PayPal's button script).
+  var PPENV = q.get("ppenv") === "sandbox" ? "sandbox" : "live", PPAPI = "https://cable-paypal.cable-tv.workers.dev";
+  var PPCFG = {
+    live: { id: "BAAPjSWvZXS-RjDkDrVYH70QJdfQQ9o8tyJRZk_iyqcRhCKwfxtim3BRvz_IGhQUW_-qlsz08Lz93aE2ac", web: "https://www.paypal.com",
+      plans: { m: "P-8B631773FY5684026NMXUCIA", q: "P-0FU12619X7869784BNMXUCIA", y: "P-4CR12099XW190680DNMXUCIA" } },
+    sandbox: { id: "AQ-b8zWJ2I3AQIZVmG3KospH9yyV4li5hGaOWsPPdS7PTUwPMqVIfhJf73WcSmSBnsNwbAdIpnh3N4We", web: "https://www.sandbox.paypal.com",
+      plans: { m: "P-5L6303618L072291MNMXUCGY", q: "P-40281070JW438870CNMXUCGY", y: "P-2D214036E7171951JNMXUCHA" } }
+  }[PPENV];
+  var PPNAME = { m: ["Monthly", "$10", "month"], q: ["Every 3 months", "$25", "3 months"], y: ["Yearly", "$65", "year"] };
+  var CC = "", TV = /AFT[A-Z]|Large Screen|CableApp|SMART-TV|SmartTV|Tizen|Web0S|webOS|BRAVIA|CrKey|Android TV|GoogleTV|AppleTV|Roku/i.test(navigator.userAgent) || q.get("tv") === "1";
+  var US_CC = { US: 1, PR: 1, GU: 1, VI: 1, AS: 1, MP: 1, UM: 1 };
+  function guessCC() { // no Cloudflare answer: the browser's region, else its time zone
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "", m = /[-_]([A-Za-z]{2})\b/.exec(l);
+    if (m) return m[1].toUpperCase();
+    try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; if (/^America\/|^Pacific\/Honolulu|^US\//.test(tz)) return "US"; if (tz) return "ZZ"; } catch (e) {}
+    return "";
+  }
+  function intl() { var c = (q.get("cc") || CC || guessCC() || "US").toUpperCase(); return !US_CC[c]; }
+  function track(e, extra) { // checkout funnel by country (cable-paypal /f): event name only, nothing personal
+    var b = JSON.stringify({ e: e, plan: (extra && extra.plan) || "" });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(PPAPI + "/f", new Blob([b], { type: "text/plain" }))) return Promise.resolve(); } catch (x) {}
+    return fetch(PPAPI + "/f", { method: "POST", body: b, keepalive: true, headers: { "Content-Type": "text/plain" } }).catch(function () {});
+  }
+  function geo(e) { // the first funnel event also answers with the visitor's country
+    return Promise.race([fetch(PPAPI + "/f", { method: "POST", body: JSON.stringify({ e: e }), headers: { "Content-Type": "text/plain" } }).then(function (r) { return r.json(); }).then(function (j) { CC = String(j.cc || "").toUpperCase(); }),
+      new Promise(function (r) { setTimeout(r, 1500); })]).catch(function () {});
+  }
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
   function write(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -109,8 +167,11 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
   function planOf(id) { var r = null; plans().forEach(function (p) { if (p.id === id) r = p; }); return r; }
   function retryHref() { var sq = q.get("sq"); return sq && planOf(sq) ? "?plan=" + encodeURIComponent(sq) : "./join"; }
   function email() { return (cfg && cfg.card && cfg.card.email) || EMAIL; }
-  var CARDONLY = "Card only. Cable+ unlocks automatically by matching your card payment at Square checkout, so we can't accept Cash App, Venmo or PayPal for Cable+.";
-  function renew() { return '<p class="note">Renews automatically. To cancel, email <a href="mailto:' + esc(email()) + '">' + esc(email()) + '</a>.</p>'; }
+  var CARDONLY = "Pay by card (Apple Pay and Google Pay too) or with PayPal. Cable+ unlocks automatically from your checkout, so Cash App and Venmo can't be used for Cable+.";
+  function renew(pp) { return '<p class="note">Renews automatically. ' + (pp ? 'Cancel anytime in your PayPal account (Settings › Payments › Automatic payments) or email ' : 'To cancel, email ') + '<a href="mailto:' + esc(email()) + '">' + esc(email()) + '</a>.</p>'; }
+  var PPLOGO = '<i><em>Pay</em><span>Pal</span></i>';
+  function ppBtn(id, sec) { return '<button class="pay pp' + (sec ? ' sec' : '') + '" data-pp="' + esc(id) + '" type="button">Pay with ' + PPLOGO + ' — works worldwide 🌍</button>'; }
+  function sqBtn(id, sec) { return '<button class="pay sq' + (sec ? ' sec' : '') + '" data-sq="' + esc(id) + '" type="button">💳 Card, Apple Pay or Google Pay</button>'; }
   function subsOf(h) { var s = cfg && cfg.subs; return s && +s[h] > 0 ? +s[h] : 0; }
   function load() {
     return fetch("perks.json?j=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { cfg = j; return j; });
@@ -121,6 +182,7 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     app.innerHTML = '<h1>Opening secure checkout…</h1><p>' + esc(p.price) + (p.sale ? ' ' : ' / ') + esc(p.per) + ' · secure card checkout by Square</p>' +
       (me && me.email ? '<p class="note">Use <b>' + esc(me.email) + '</b> at checkout so your Cable account unlocks by itself.</p>' : '') + renew() +
       '<div class="row"><a class="btn" id="go" href="' + esc(p.url) + '">Continue to checkout</a></div>';
+    track("click_sq", { plan: p.id });
     var go = function () { location.href = p.url; };
     if (me && me.email) idCode(me.email).then(function (c) { if (c) write(LS_PEND, { code: c, plan: p.id, at: Date.now() }); go(); }, go);
     else go();
@@ -129,19 +191,107 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     app.innerHTML = '<h1>Card checkout isn’t available right now</h1><p>Please try again later.</p><p class="note">' + esc(CARDONLY) + '</p>' +
       '<div class="row"><a class="btn" href="./?perks=home">Open Cable</a></div>';
   }
-  var FIND = '<p><b>Already subscribed?</b> Enter the email or phone number you used at checkout.</p><input id="who" type="text" inputmode="email" placeholder="you@example.com or phone" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="80" style="text-transform:none">' +
+  var FIND = '<p><b>Already subscribed?</b> Enter the email or phone number you used at checkout (your PayPal email if you paid with PayPal).</p><input id="who" type="text" inputmode="email" placeholder="you@example.com or phone" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="80" style="text-transform:none">' +
     '<div class="row"><button class="btn alt" id="find">Find my subscription</button></div><div class="err" id="err"></div>';
   function pick(err) {
-    if (!cardOn()) return off();
+    var sqOn = cardOn(); // Square heartbeat stale: PayPal still sells (its own webhook), card buttons hide
     var me = acct();
-    app.innerHTML = '<h1>Subscribe to Cable+</h1><p>Unlock every member perk on Cable. Your card is charged now and again each period, so it renews by itself. Secure card checkout by Square.</p>' + saleHTML() +
+    if (TV) return tvPick();
+    var world = intl();
+    app.innerHTML = '<h1>Subscribe to Cable+</h1><p>Unlock every member perk on Cable. You’re charged now and again each period, so it renews by itself. Pay by card (secure checkout by Square) or with PayPal.</p>' +
+      (world ? '<div class="intl">🌍 Outside the US? PayPal is the easiest way to pay.<small>Use your PayPal account or a card through PayPal. Prices are in US dollars; PayPal shows the amount in your currency before you pay.</small></div>' : '') + saleHTML() +
       '<div class="plans">' + plans().map(function (p) {
-        return '<button class="plan' + (p.sale ? ' on-sale' : '') + '" data-plan="' + esc(p.id) + '"><span>' + esc(p.label) + (p.sale ? '<small>' + esc(p.price) + ' ' + esc(p.per) + ' · renews monthly</small>' : '<small>Renews every ' + esc(p.per) + '</small>') + '</span><b>' + esc(p.price) + (p.sale ? '<s>' + esc(p.was) + '</s>' : '') + '</b></button>';
+            return '<div class="pc' + (p.sale ? ' on-sale' : '') + '"><div class="ph"><span>' + esc(p.label) + (p.sale ? '<small>' + esc(p.price) + ' ' + esc(p.per) + ' · renews monthly</small>' : '<small>Renews every ' + esc(p.per) + '</small>') + '</span><b>' + esc(p.price) + (p.sale ? '<s>' + esc(p.was) + '</s>' : '') + '</b></div>' +
+          (world || !sqOn ? (PPCFG.plans[p.id] ? ppBtn(p.id) : '') + (sqOn ? sqBtn(p.id, 1) : '') : sqBtn(p.id) + (PPCFG.plans[p.id] ? ppBtn(p.id, 1) : '')) +
+          (p.sale && PPCFG.plans[p.id] ? '<p class="note" style="margin:6px 4px 0">PayPal: ' + esc(PPNAME[p.id][1]) + ' / ' + esc(PPNAME[p.id][2]) + ' (sale price is card only).</p>' : '') + '</div>';
       }).join("") + '</div>' + renew() + (me ? '<p class="note">✔ Signed in to Cable' + (me.email ? ' as <b>' + esc(me.email) + '</b>. Use that same email at checkout and your membership unlocks on every device you sign in to, TV included.' : '.') + '</p>' : '<p class="note">Signed in to Cable? Use the same email at checkout and every device you sign in to unlocks by itself. Not signed in: after you pay, enter the email or phone you used at checkout to unlock and get a member code for other devices (Roku, TV).</p>') +
       '<hr>' + FIND + (err ? '<div class="err">' + esc(err) + '</div>' : '') +
       '<p class="note">' + esc(CARDONLY) + '</p>';
-    [].forEach.call(app.querySelectorAll(".plan"), function (b) { b.onclick = function () { checkout(b.dataset.plan); }; });
+    [].forEach.call(app.querySelectorAll("[data-sq]"), function (b) { b.onclick = function () { checkout(b.getAttribute("data-sq")); }; });
+    [].forEach.call(app.querySelectorAll("[data-pp]"), function (b) { b.onclick = function () { track("click_pp", { plan: b.getAttribute("data-pp") }); ppView(b.getAttribute("data-pp")); }; });
     wireFind();
+    ppSdk(); // warm up PayPal's script so its button is ready on the next screen
+  }
+  // ---- TV: checkout can't run with a remote, so the TV shows a QR to /join (pay on the phone)
+  function tvPick(pp) {
+    var u = "https://watch.cable-tv.workers.dev/join" + (pp ? "?pay=paypal" : "");
+    track("tv_qr");
+    app.innerHTML = '<h1>Subscribe on your phone</h1><p>Scan this with your phone camera to pay by card or with PayPal (works worldwide 🌍). Checkout can’t run with a TV remote.</p><div class="qr" id="qr"></div>' +
+      '<p class="note" style="text-align:center">or go to <b>watch.cable-tv.workers.dev/join</b></p><div class="tvp">' + plans().map(function (p) { return '<div><span>' + esc(p.label) + '</span><span>' + esc(p.price) + (p.sale ? ' ' : ' / ') + esc(p.per) + '</span></div>'; }).join("") + '</div>' +
+      '<p class="note">Signed in to Cable on the TV? Pay with the same email (or sign in on your phone first) and the TV turns on Cable+ by itself a few minutes later.</p>' +
+      '<div class="row"><a class="btn" href="./?perks=home">Open Cable</a></div>';
+    var s = D.createElement("script"); s.src = "qrcode.js"; s.onload = function () { try { var x = W.qrcode(0, "M"); x.addData(u); x.make(); D.getElementById("qr").innerHTML = x.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) {} }; D.head.appendChild(s);
+    var b = app.querySelector(".btn"); if (b) try { b.focus(); } catch (e) {}
+  }
+  // ---- PayPal checkout (JS SDK subscription button; falls back to PayPal's hosted plan page)
+  var sdkP = null;
+  function ppSdk() {
+    if (sdkP) return sdkP;
+    sdkP = new Promise(function (ok, bad) {
+      if (W.paypal && W.paypal.Buttons) return ok(W.paypal);
+      var s = D.createElement("script"), t = setTimeout(function () { bad("timeout"); }, 12000);
+      s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(PPCFG.id) + "&vault=true&intent=subscription&components=buttons&disable-funding=paylater";
+      s.setAttribute("data-namespace", "paypal"); s.async = true;
+      s.onload = function () { clearTimeout(t); W.paypal && W.paypal.Buttons ? ok(W.paypal) : bad("no sdk"); };
+      s.onerror = function () { clearTimeout(t); bad("load"); };
+      D.head.appendChild(s);
+    });
+    sdkP.catch(function () { sdkP = null; });
+    return sdkP;
+  }
+  function hosted(id) { return PPCFG.web + "/webapps/billing/plans/subscribe?plan_id=" + encodeURIComponent(PPCFG.plans[id]); }
+  function ppView(id) {
+    if (!PPCFG.plans[id]) return pick();
+    if (TV) return tvPick(1);
+    try { history.replaceState(null, "", "?pay=paypal&plan=" + id + (q.get("a") ? "&a=" + encodeURIComponent(q.get("a")) : "") + (PPENV === "sandbox" ? "&ppenv=sandbox" : "") + (q.get("cc") ? "&cc=" + encodeURIComponent(q.get("cc")) : "")); } catch (e) {}
+    var n = PPNAME[id], me = acct();
+    app.innerHTML = '<h1>Pay with PayPal</h1><p><b>Cable+ ' + esc(n[0]) + ' · ' + esc(n[1]) + ' / ' + esc(n[2]) + '</b> (US dollars). PayPal shows the price in your currency before you pay. Use your PayPal balance, bank or a card through PayPal.</p>' +
+      (PPENV === "sandbox" ? '<div class="st warn">PayPal Sandbox (test mode, no real money)</div>' : '') +
+      (!me && /^[0-9a-f]{6,16}$/.test(q.get("a") || "") ? '<p class="note">✔ Linked to the Cable account on your TV: it turns on Cable+ by itself a few minutes after you pay.</p>' : '') +
+      (me ? '<p class="note">✔ Signed in to Cable' + (me.email ? ' as <b>' + esc(me.email) + '</b>' : '') + '. Cable+ turns on for this account by itself, whatever email your PayPal uses.</p>'
+        : '<p class="note">After you pay, Cable+ turns on in this browser and you get a member code for Roku or a TV. Other devices: sign in to Cable with your PayPal email, or use “Already subscribed” with it.</p>') +
+      '<div id="ppbox"><p><span class="spin"></span>Loading PayPal…</p></div><div class="err" id="pperr"></div>' + renew(1) +
+      '<div class="row"><a class="btn alt" href="./join' + (PPENV === "sandbox" ? '?ppenv=sandbox' : '') + '" id="back">◀ All plans</a></div>';
+    var qa = /^[0-9a-f]{6,16}$/.test(q.get("a") || "") ? q.get("a") : ""; // from the TV's QR: the TV account's member-code hash
+    var custom = me && me.email ? idCode(me.email).then(function (c) { return c ? hashOf(c) : qa; }) : Promise.resolve(qa);
+    ppSdk().then(function (paypal) {
+      var box = D.getElementById("ppbox"); if (!box) return; box.innerHTML = "";
+      return paypal.Buttons({
+        style: { shape: "pill", color: "gold", layout: "vertical", label: "subscribe", height: 50 },
+        createSubscription: function (data, actions) {
+          return custom.then(function (h) { var o = { plan_id: PPCFG.plans[id], application_context: { shipping_preference: "NO_SHIPPING", brand_name: "Cable+", user_action: "SUBSCRIBE_NOW" } }; if (h) o.custom_id = h; return actions.subscription.create(o); });
+        },
+        onApprove: function (data) { track("pp_approved", { plan: id }); ppDone(data.subscriptionID, id); },
+        onCancel: function () { track("pp_cancel", { plan: id }); var e = D.getElementById("pperr"); if (e) e.textContent = "PayPal checkout was closed. You have not been charged. Tap the PayPal button to try again."; },
+        onError: function () { track("pp_error", { plan: id }); ppFallback(id, "PayPal had a problem opening checkout."); }
+      }).render("#ppbox");
+    }).catch(function () { ppFallback(id, ""); });
+  }
+  function ppFallback(id, why) {
+    var box = D.getElementById("ppbox"); if (!box) return;
+    box.innerHTML = '<a class="pay pp" id="pphosted" href="' + esc(hosted(id)) + '" target="_blank" rel="noopener">Continue to ' + PPLOGO + ' — works worldwide 🌍</a>' +
+      '<p class="note">' + (why ? esc(why) + ' ' : '') + 'This opens PayPal’s own checkout page. Cable+ unlocks by your PayPal email: afterwards, sign in to Cable with that email, or enter it under “Already subscribed” on <b>watch.cable-tv.workers.dev/join</b>.</p>';
+    var a = D.getElementById("pphosted"); if (a) a.onclick = function () { track("click_pp", { plan: id }); };
+  }
+  // after PayPal approval: wait for PayPal's webhook (cable-paypal), then for perks.json to list the member code
+  function ppDone(sid, id) {
+    var me = acct(), tries = 0;
+    try { history.replaceState(null, "", "?done=1&pp=" + encodeURIComponent(sid) + (PPENV === "sandbox" ? "&ppenv=sandbox" : "")); } catch (e) {}
+    app.innerHTML = '<div class="st"><span class="spin"></span>Confirming with PayPal</div><h1>Payment approved. Thank you!</h1><p>Turning on Cable+… this usually takes under a minute.</p><p class="note">PayPal subscription <b>' + esc(sid) + '</b>. Keep this page open.</p>';
+    (function poll() {
+      fetch(PPAPI + "/sub/" + encodeURIComponent(sid) + "?env=" + PPENV, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.active) {
+          track("done_pp", { plan: id });
+          if (PPENV === "sandbox") { app.innerHTML = '<div class="st on">✔ Sandbox subscription active</div><h1>PayPal Sandbox test passed</h1><p>Member code: </p><div class="code">' + esc(j.code || "(none)") + '</div><p class="note">Sandbox payments never unlock the live site.</p>'; return; }
+          var codes = [j.code].filter(Boolean);
+          if (me && me.email) return Promise.all([idCode(me.email), codeFrom("cable-perks-acct:" + me.id)]).then(function (r) { wait(codes.concat(r.filter(Boolean)), true, me.email, true); });
+          return wait(codes, false, "your PayPal email", true);
+        }
+        if (++tries < 60) return setTimeout(poll, tries < 20 ? 3000 : 8000);
+        app.innerHTML = '<div class="st warn">Still confirming</div><h1>PayPal hasn’t confirmed yet</h1><p>If PayPal showed your subscription as active, Cable+ turns on by itself within a few minutes: sign in to Cable with your PayPal email, or enter it below.</p><hr>' + FIND + renew(1);
+        wireFind();
+      }).catch(function () { if (++tries < 60) setTimeout(poll, 8000); });
+    })();
   }
   function wireRetry() {
     var r = D.getElementById("retry");
@@ -170,10 +320,10 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
         ? 'No payment confirmed yet'
         : (fromDone ? 'Waiting for payment confirmation' : 'No active subscription found yet');
       var body = timedOut
-        ? '<p>We still didn’t find an active Square subscription for <b>' + esc(who) + '</b>. If you didn’t finish paying or your card was declined, you have <b>not</b> been charged.</p><p class="note">If you were charged, make sure you checked with the same email or phone used at checkout, or email <a href="mailto:' + esc(email()) + '">' + esc(email()) + '</a>.</p>'
+        ? '<p>We still didn’t find an active subscription for <b>' + esc(who) + '</b>. If you didn’t finish paying or your card was declined, you have <b>not</b> been charged.</p><p class="note">If you were charged, make sure you checked with the same email or phone used at checkout, or email <a href="mailto:' + esc(email()) + '">' + esc(email()) + '</a>.</p>'
         : (fromDone
-          ? '<p>We haven’t received confirmation from Square for <b>' + esc(who) + '</b> yet. If you just completed checkout, it usually turns on within 5–15 minutes — keep this page open and we’ll keep checking.</p><p class="note">Didn’t finish paying or card declined? You have <b>not</b> been charged.</p>'
-          : '<p>We don’t see an active Square subscription for <b>' + esc(who) + '</b> yet. If you just paid, it usually appears within 5–15 minutes — keep this page open and we’ll keep checking.</p><p class="note">Haven’t subscribed yet or payment didn’t go through? Pick a plan to try checkout.</p>');
+          ? '<p>We haven’t received payment confirmation for <b>' + esc(who) + '</b> yet. If you just completed checkout, it usually turns on within 5–15 minutes — keep this page open and we’ll keep checking.</p><p class="note">Didn’t finish paying or card declined? You have <b>not</b> been charged.</p>'
+          : '<p>We don’t see an active subscription for <b>' + esc(who) + '</b> yet. If you just paid, it usually appears within 5–15 minutes — keep this page open and we’ll keep checking.</p><p class="note">Haven’t subscribed yet or payment didn’t go through? Pick a plan to try checkout.</p>');
       app.innerHTML = badge + '<h1>' + heading + '</h1>' + body +
         '<div class="row"><a class="btn" id="retry" href="' + esc(fromDone ? retryHref() : './join') + '">' + (fromDone ? 'Try checkout again' : 'Choose a plan') + '</a>' +
         (timedOut ? '<button class="btn alt" id="checkagain" type="button">Check again</button>' : '') +
@@ -237,15 +387,18 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
   }
   function done() {
     var me = acct();
+    if (!q.get("pp")) track("done_sq", { plan: q.get("sq") || "" });
     if (me && me.email) return Promise.all([idCode(me.email), codeFrom("cable-perks-acct:" + me.id)]).then(function (r) { wait(r.filter(Boolean), true, me.email, true); });
     app.innerHTML = '<div class="st warn">Verify your payment</div><h1>Check your subscription status</h1><p>Enter the email or phone number you used at Square checkout to verify your payment, turn on Cable+ in this browser, and get your member code for other devices.</p><p class="note">If you didn’t finish paying or your card was declined, you have <b>not</b> been charged.</p>' + FIND +
       '<div class="row"><a class="btn alt" id="retry" href="' + esc(retryHref()) + '">Try checkout again</a><a class="btn alt" href="./?perks=home">Open Cable</a></div>' + renew();
     wireFind();
     wireRetry();
   }
-  load().then(function () {
+  Promise.all([load(), q.get("done") ? null : geo(q.get("pay") === "paypal" ? "click_pp" : "view")]).then(function () {
+    if (q.get("done") && q.get("pp")) return ppDone(q.get("pp"), "");
     if (q.get("done")) return done();
     var plan = q.get("plan");
+    if (q.get("pay") === "paypal") return ppView(PPCFG.plans[plan] ? plan : "m");
     if (plan && !cardOn()) return off();
     if (plan) return checkout(plan);
     pick();

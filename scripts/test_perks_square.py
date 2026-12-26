@@ -190,5 +190,33 @@ class T(unittest.TestCase):
             self.assertIn(pr["variation"], [x["variation"] for x in c["extra"]])
 
 
+class TPayPal(unittest.TestCase):
+    """2026-12-25 PayPal members (cable-paypal /perks) merge into the Square set."""
+    def test_merge_adds_and_keeps_longer(self):
+        act = {"aa11": (5000, "codes")}
+        pp = {"aa11": (9000, "codes"), "bb22": (7000, "codes365")}
+        got = ps.merge_paypal(act, pp, {}, 1)
+        self.assertEqual(got, ["aa11", "bb22"])
+        self.assertEqual(act["aa11"], (9000, "codes")); self.assertEqual(act["bb22"], (7000, "codes365"))
+
+    def test_worker_down_carries_over_unexpired(self):
+        cfg = {"card": {"pp": ["cc33", "dd44"]}, "subs": {"cc33": (NOW + 5 * DAY) * 1000, "dd44": (NOW - DAY) * 1000}, "codes90": ["cc33"]}
+        act = {}
+        got = ps.merge_paypal(act, None, cfg, NOW)
+        self.assertEqual(got, ["cc33"]); self.assertEqual(act["cc33"][1], "codes90")
+
+    def test_apply_keeps_paypal_hashes_in_lists(self):
+        cfg = {"subs": {}, "codes": [], "codes90": [], "codes365": [], "card": {}}
+        act = {}
+        ps.merge_paypal(act, {"ee55": ((NOW + 30 * DAY) * 1000, "codes")}, cfg, NOW)
+        ps.apply(cfg, act, NOW)
+        self.assertIn("ee55", cfg["codes"]); self.assertIn("ee55", cfg["subs"])
+        # next run without it (cancelled + period over) -> dropped
+        ps.apply(cfg, {}, NOW)
+        self.assertNotIn("ee55", cfg["codes"]); self.assertNotIn("ee55", cfg["subs"])
+
+    def test_fetch_paypal_bad_url_is_none(self):
+        self.assertIsNone(ps.fetch_paypal("http://127.0.0.1:9/perks"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

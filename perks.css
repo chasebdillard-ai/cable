@@ -69,3 +69,10 @@
 /* 2026-12-23 Cable+ rebrand: the Cable+ logo heads the membership column */
 #cable-perks h3.pk-brand{margin:0 0 .8rem;line-height:0}
 #cable-perks .pk-brand img{display:block;width:min(15rem,78%);height:auto;filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}
+/* 2026-12-25 PayPal button (works worldwide) + "Outside the US?" line */
+#cable-perks .pk-b.pk-pp{background:#ffc439;border-color:#f2b600;color:#111;font-weight:700}
+#cable-perks .pk-b.pk-pp.sec{background:#fff3c4}
+#cable-perks .pk-b.pk-pp i{font-style:normal;font-weight:800;font-family:Verdana,Arial,sans-serif;letter-spacing:-.02em}
+#cable-perks .pk-b.pk-pp i em{font-style:normal;color:#003087}#cable-perks .pk-b.pk-pp i span{color:#0070e0}
+#cable-perks .pk-b.pk-pp.focus,#cable-perks .pk-b.pk-pp:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #003087}
+#cable-perks .pk-intl{background:#003087;color:#fff}
