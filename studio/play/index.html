@@ -432,7 +432,7 @@ APP.views.funnel = function (m) {
       if (j.paypal.length) {
         var pc = {}; j.paypal.forEach(function (s) { var k = (s.cc || "ZZ") + "|" + s.plan + "|" + (s.active ? "active" : s.status); pc[k] = (pc[k] || 0) + 1; });
         h += '<div class="card"><h2>PayPal subscriptions <span class="sub">by payer country, plan and state</span></h2><div class="scroll"><table><thead><tr><th class="l">Country</th><th class="l">Plan</th><th class="l">State</th><th>Count</th></tr></thead><tbody>' +
-          Object.keys(pc).sort().map(function (k) { var p = k.split("|"); return '<tr><td class="l">' + fnFlag(p[0]) + " " + esc(fnName(p[0])) + '</td><td class="l">' + esc({ m: "Monthly $10", q: "3 months $25", y: "Yearly $65" }[p[1]] || p[1]) + '</td><td class="l">' + esc(p[2]) + "</td><td>" + pc[k] + "</td></tr>"; }).join("") + "</tbody></table></div></div>";
+          Object.keys(pc).sort().map(function (k) { var p = k.split("|"); return '<tr><td class="l">' + fnFlag(p[0]) + " " + esc(fnName(p[0])) + '</td><td class="l">' + esc({ m: "Monthly $8", q: "3 months $20", y: "Yearly $55" }[p[1]] || p[1]) + '</td><td class="l">' + esc(p[2]) + "</td><td>" + pc[k] + "</td></tr>"; }).join("") + "</tbody></table></div></div>";
       }
       m.innerHTML = h;
       m.querySelectorAll("[data-d]").forEach(function (b) { b.onclick = function () { FN_DAYS = +b.getAttribute("data-d"); load(); }; });

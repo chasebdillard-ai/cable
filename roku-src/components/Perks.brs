@@ -317,9 +317,9 @@ sub perksDraw(md as Object)
     end for
     ' program
     mkLbl(g, "Cable+", 938, 214, 600, 34, "b", 700, 26, tc("txt"))
-    price = "$10"
+    price = "$8"
     if m.perksCfg <> invalid and m.perksCfg.price <> invalid then price = cbStr(m.perksCfg.price)
-    pl = "$10 for 31 days " + Chr(183) + " $25 for 3 months " + Chr(183) + " $65 for a year"
+    pl = "$8 for 31 days " + Chr(183) + " $20 for 3 months " + Chr(183) + " $55 for a year"
     pw = textW(pl, "b", 700, 21) + 34
     mkSurf(g, "pill", 938, 258, pw, 44)
     mkLbl(g, pl, 938, 258, pw, 44, "b", 700, 21, tc("txt"), "center", "center")
@@ -364,7 +364,7 @@ function perksKey(md as Object, k as String) as Boolean
         else if Left(b, 3) = "How"
             how = "Cash App $cableOfficial or Venmo @OfficialCable"
             if m.perksCfg <> invalid then how = "Cash App " + cbStr(m.perksCfg.cashtag) + " or Venmo " + cbStr(m.perksCfg.venmo)
-            modalInfo("How to get a code", "1. Donate $10 (31 days), $25 (3 months) or $65 (a year) with " + how + "." + Chr(10) + "2. Send your receipt to OfficialCable@protonmail.com (or DM @OfficialCable)." + Chr(10) + "3. You get a code back. Enter it here to unlock everything for your plan (31 days, 3 months or a year) on this Roku.")
+            modalInfo("How to get a code", "1. Donate $8 (31 days), $20 (3 months) or $55 (a year) with " + how + "." + Chr(10) + "2. Send your receipt to OfficialCable@protonmail.com (or DM @OfficialCable)." + Chr(10) + "3. You get a code back. Enter it here to unlock everything for your plan (31 days, 3 months or a year) on this Roku.")
         end if
         return true
     else if k = "back"
@@ -378,7 +378,7 @@ end function
 
 function perksPrice() as String
     if m.perksCfg <> invalid and m.perksCfg.price <> invalid then return cbStr(m.perksCfg.price)
-    return "$10"
+    return "$8"
 end function
 
 sub ownMenu()

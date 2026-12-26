@@ -431,7 +431,7 @@ sub acctJoinDraw(md as Object)
         if st = "" then st = perksLabel()
         mkLbl(g, Chr(10004) + " " + st, x + 60, y + 108, 900, 32, "b", 700, 24, tc("accent"))
     end if
-    mkPara(g, "Card checkout is on the web, not on the Roku: $10 a month, $25 for 3 months or $65 a year.", x + 60, y + 170, 820, 0, "b", 600, 24, tc("txt"), 3)
+    mkPara(g, "Card checkout is on the web, not on the Roku: $8 a month, $20 for 3 months or $55 a year.", x + 60, y + 170, 820, 0, "b", 600, 24, tc("txt"), 3)
     mkLbl(g, "On your phone or computer, go to", x + 60, y + 270, 820, 32, "b", 500, 22, tc("txt2"))
     mkLbl(g, "watch.cable-tv.workers.dev/join", x + 60, y + 306, 860, 52, "h", 700, 36, tc("accent"))
     tip = "Pay with the same email as your Cable account. Signed in here, this Roku turns Cable+ on by itself (it checks every 30 minutes, or choose Check Cable+ now)."

@@ -1,5 +1,5 @@
 {
-  "price": "$10",
+  "price": "$8",
   "cashtag": "$cableOfficial",
   "venmo": "@OfficialCable",
   "contact": {
@@ -164,15 +164,15 @@
   ],
   "plans": [
     {
-      "price": "$10",
+      "price": "$8",
       "label": "31 days"
     },
     {
-      "price": "$25",
+      "price": "$20",
       "label": "3 months"
     },
     {
-      "price": "$65",
+      "price": "$55",
       "label": "a year"
     }
   ],
@@ -343,7 +343,7 @@
   ],
   "sale": {
     "price": "$5",
-    "was": "$10",
+    "was": "$8",
     "until": "2026-12-25T00:00:00-05:00",
     "label": "50% off through Christmas Eve"
   },
@@ -353,33 +353,33 @@
     "plans": [
       {
         "id": "m",
-        "price": "$10",
+        "price": "$8",
         "per": "month",
         "label": "Monthly",
         "list": "codes",
-        "link": "TAXPAE2K523LEINV",
-        "url": "https://square.link/u/ejrtO8vk",
-        "variation": "6S2QSSUUTC75SNYJFYSVGAJM"
+        "link": "HWH26FEMNYX2YHOM",
+        "url": "https://square.link/u/oIbQvuI7",
+        "variation": "VHP6TX5PTTTPMARJB3LIOJLU"
       },
       {
         "id": "q",
-        "price": "$25",
+        "price": "$20",
         "per": "3 months",
         "label": "Every 3 months",
         "list": "codes90",
-        "link": "22KAAOXUBM2E5VZY",
-        "url": "https://square.link/u/6CNefCz8",
-        "variation": "FRLJW7ZFXTAAIHYZJR3OCLHJ"
+        "link": "74XJR6SLTZ4G2RJZ",
+        "url": "https://square.link/u/tmuVOmij",
+        "variation": "RULSDNKPC3EOTOVVCM5WEHFD"
       },
       {
         "id": "y",
-        "price": "$65",
+        "price": "$55",
         "per": "year",
         "label": "Yearly",
         "list": "codes365",
-        "link": "435GHBFNC6BTWMVH",
-        "url": "https://square.link/u/EV8pT9jr",
-        "variation": "WG22CI32ZML4CJG4FA6GTPLZ"
+        "link": "RXLLVX3UUBBNGRUT",
+        "url": "https://square.link/u/NFL52GOl",
+        "variation": "LUWQ2NY3LMEKSGROJWHFAPCW"
       }
     ],
     "ok": "2026-12-25T22:21:17Z",
@@ -392,9 +392,33 @@
         "list": "codes",
         "label": "Monthly (Christmas sale)",
         "price": "$5.50",
-        "per": "first month, then $10/month",
-        "then": "6S2QSSUUTC75SNYJFYSVGAJM",
-        "note": "2026-12-25 Christmas sale: one paid $5.50 month; scripts/perks_square.py continue_sales() moves the buyer onto the $10 Monthly when it ends. Keep this entry so sale buyers stay unlocked."
+        "per": "first month, then $8/month",
+        "then": "VHP6TX5PTTTPMARJB3LIOJLU",
+        "note": "2026-12-25 Christmas sale: one paid $5.50 month; scripts/perks_square.py continue_sales() moves the buyer onto the regular Monthly ($8 since the 2026-12-26 price cut) when it ends. Keep this entry so sale buyers stay unlocked."
+      },
+      {
+        "variation": "6S2QSSUUTC75SNYJFYSVGAJM",
+        "list": "codes",
+        "label": "Monthly (before 2026-12-26 price cut)",
+        "price": "$10",
+        "per": "month",
+        "note": "Old price variation: existing members are moved to the new price at their next billing date (Square SWAP_PLAN). Keep so they stay unlocked."
+      },
+      {
+        "variation": "FRLJW7ZFXTAAIHYZJR3OCLHJ",
+        "list": "codes90",
+        "label": "Every 3 months (before 2026-12-26 price cut)",
+        "price": "$25",
+        "per": "3 months",
+        "note": "Old price variation: existing members are moved to the new price at their next billing date (Square SWAP_PLAN). Keep so they stay unlocked."
+      },
+      {
+        "variation": "WG22CI32ZML4CJG4FA6GTPLZ",
+        "list": "codes365",
+        "label": "Yearly (before 2026-12-26 price cut)",
+        "price": "$65",
+        "per": "year",
+        "note": "Old price variation: existing members are moved to the new price at their next billing date (Square SWAP_PLAN). Keep so they stay unlocked."
       }
     ]
   },

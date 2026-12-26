@@ -15,7 +15,7 @@
                                 email is checked; otherwise the buyer types the email or phone used at checkout. Cable+
                                 turns on when the sync (scripts/perks_square.py) lists that member code in perks.json "subs".
      2026-12-25 (Chase) PayPal for buyers outside the US: every plan also has "Pay with PayPal — works worldwide".
-     /join?pay=paypal&plan=m|q|y   PayPal checkout (PayPal JS SDK subscription button, same $10/$25/$65 USD plans; PayPal shows
+     /join?pay=paypal&plan=m|q|y   PayPal checkout (PayPal JS SDK subscription button, same $8/$20/$55 USD plans; PayPal shows
                                 the buyer's own currency). Signed in, the subscription carries the account's member-code hash
                                 (custom_id) so the account unlocks whatever PayPal email is used; otherwise the PayPal email
                                 works like the Square checkout email (Already subscribed / Roku code). Worker cable-paypal gets
@@ -96,7 +96,7 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     sandbox: { id: "AQ-b8zWJ2I3AQIZVmG3KospH9yyV4li5hGaOWsPPdS7PTUwPMqVIfhJf73WcSmSBnsNwbAdIpnh3N4We", web: "https://www.sandbox.paypal.com",
       plans: { m: "P-5L6303618L072291MNMXUCGY", q: "P-40281070JW438870CNMXUCGY", y: "P-2D214036E7171951JNMXUCHA" } }
   }[PPENV];
-  var PPNAME = { m: ["Monthly", "$10", "month"], q: ["Every 3 months", "$25", "3 months"], y: ["Yearly", "$65", "year"] };
+  var PPNAME = { m: ["Monthly", "$8", "month"], q: ["Every 3 months", "$20", "3 months"], y: ["Yearly", "$55", "year"] }; // 2026-12-26 price cut (was $10/$25/$65)
   var CC = "", TV = /AFT[A-Z]|Large Screen|CableApp|SMART-TV|SmartTV|Tizen|Web0S|webOS|BRAVIA|CrKey|Android TV|GoogleTV|AppleTV|Roku/i.test(navigator.userAgent) || q.get("tv") === "1";
   var US_CC = { US: 1, PR: 1, GU: 1, VI: 1, AS: 1, MP: 1, UM: 1 };
   function guessCC() { // no Cloudflare answer: the browser's region, else its time zone

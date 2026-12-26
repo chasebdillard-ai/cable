@@ -12,7 +12,7 @@
   "use strict";
   if (W.CABLE_PERKS) return;
   var LS = "cable_perks", LS_OWN = "cable_perks_own", LS_LINE = "cable_perks_lineup", LIST = null, SLOT = 0, LS_VOTE = "cable_perks_votes", LS_NAME = "cable_perks_name", DAY = 864e5, TERM = 31 * DAY;
-  var cfg = { codes: [], revoked: [], donors: [], polls: [], contact: {}, price: "$10", cashtag: "$cableOfficial", venmo: "@OfficialCable" };
+  var cfg = { codes: [], revoked: [], donors: [], polls: [], contact: {}, price: "$8", cashtag: "$cableOfficial", venmo: "@OfficialCable" };
   var st = read(LS) || {}, box = null, fi = 0, view = "home";
   // Cable After Dark (ch 900): a separate $3 / 31-day add-on anyone can buy (no Cable+ needed). AD- codes, hashes in perks.json codes_ad.
   var LS_AD = "cable_ad", ad = read(LS_AD) || {};

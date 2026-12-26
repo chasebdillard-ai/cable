@@ -3,7 +3,8 @@
 
 How it works (no server, no webhooks):
   1. The 3 plans in perks.json "card" are Square payment links for the Square subscription plan "Cable+" (one plan
-     variation each: $10 MONTHLY, $25 QUARTERLY, $65 ANNUAL). Square checkout asks the buyer for a phone number and an
+     variation each: $8 MONTHLY, $20 QUARTERLY, $55 ANNUAL since the 2026-12-26 price cut; the old
+     $10/$25/$65 variations are in card.extra so members billed on them stay unlocked until Square swaps them). Square checkout asks the buyer for a phone number and an
      email address; Square keeps them on the customer the subscription belongs to.
   2. This script (GitHub Action perks-square.yml, every 5 min) searches the location's subscriptions, keeps the ones on
      those 3 plan variations, reads each one's customer, and derives member codes from the customer's email and phone:
@@ -34,10 +35,10 @@ payment link (so it can't be used any more) and removes card.promo from perks.js
 card.extra lists plan variations that are not on the plan picker but still unlock Cable+ (kept for good, so sale
 buyers keep their access): the sale variation is ONE paid $5.50 MONTHLY phase that ends after 1 month (Square's checkout
 only supports one paid phase; a $5.50 -> $10 two-phase plan bought by checkout keeps billing $5.50). Its "then"
-variation (the regular $10 Monthly) is where the member continues: continue_sales() creates that $10 subscription on
+variation (the regular Monthly, $8 since 2026-12-26) is where the member continues: continue_sales() creates that subscription on
 the buyer's card on file, starting the day the sale month ends, during the sale month's last 7 days, unless the sale
 subscription has a pending CANCEL action (cancelled in the Square dashboard) or the customer already has a pending or
-active $10 Monthly subscription. Needs SUBSCRIPTIONS_WRITE on the token for that step (it only warns without it).
+active regular Monthly subscription. Needs SUBSCRIPTIONS_WRITE on the token for that step (it only warns without it).
 """
 import datetime, hashlib, json, os, re, sys, time, urllib.error, urllib.request
 

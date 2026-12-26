@@ -103,9 +103,9 @@
       + '<div class="cp-top"><img class="cp-lg" src="cableplus-logo.png" alt="Cable+"><span class="cp-pill">Scan to Join</span></div>'
       + (sale ? '<div class="cp-sub">Christmas sale &middot; today only</div>' : '<div class="cp-sub">Lounge &middot; 6-View &middot; Rewind &amp; More</div>')
       + '<div class="cp-tiers">'
-      + (sale ? '<span class="cp-t best">$5.50<small> 1st mo</small></span>' : '<span class="cp-t">$10<small>/mo</small></span>')
-      + '<span class="cp-t">$25<small>/3mo</small></span>'
-      + '<span class="cp-t' + (sale ? '' : ' best') + '">$65<small>/yr</small></span>'
+      + (sale ? '<span class="cp-t best">$5.50<small> 1st mo</small></span>' : '<span class="cp-t">$8<small>/mo</small></span>')
+      + '<span class="cp-t">$20<small>/3mo</small></span>'
+      + '<span class="cp-t' + (sale ? '' : ' best') + '">$55<small>/yr</small></span>'
       + '</div>'
       + '<div class="cp-url">' + SHORT + '</div>'
       + '</div></a>';
