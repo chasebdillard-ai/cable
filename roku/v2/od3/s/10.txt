@@ -2597,16 +2597,16 @@ eastern state penitentiary ghost adventures	92453
 trans allegheny lunatic asylum live pt 1 ghost adventures	92454
 trans allegheny lunatic asylum live pt 2 ghost adventures	92455
 trans allegheny lunatic asylum live pt 3 ghost adventures	92456
-episode 1 gold rush alaska	92457
-episode 2 gold rush alaska	92458
-episode 3 gold rush alaska	92459
-episode 4 gold rush alaska	92460
-episode 5 gold rush alaska	92461
-episode 6 gold rush alaska	92462
-episode 7 gold rush alaska	92463
-episode 8 gold rush alaska	92464
-episode 9 gold rush alaska	92465
-episode 10 gold rush alaska	92466
+gold rush s1 e1 no guts no glory gold rush alaska	92457
+gold rush s1 e2 gold guns and bears gold rush alaska	92458
+gold rush s1 e3 running dirt gold rush alaska	92459
+gold rush s1 e4 the ultimate price gold rush alaska	92460
+gold rush s1 e5 the pain barrier gold rush alaska	92461
+gold rush s1 e6 gold fever gold rush alaska	92462
+gold rush s1 e7 going for broke gold rush alaska	92463
+gold rush s1 e8 bad blood gold rush alaska	92464
+gold rush s1 e9 bedrock or bust gold rush alaska	92465
+gold rush s1 e10 never say die gold rush alaska	92466
 superman 2025	92467
 sugarwood ozark	92468
 blue cat ozark	92469
