@@ -1286,7 +1286,7 @@ jason segel	p	Jason Segel	1	Jason Segel	6
 cobie smulders	p	Cobie Smulders	0	Cobie Smulders	3
 neil patrick harris	p	Neil Patrick Harris	1	Neil Patrick Harris	5
 bob saget	p	Bob Saget	1	Bob Saget	2
-cristin milioti	p	Cristin Milioti	0	Cristin Milioti	1
+cristin milioti	p	Cristin Milioti	0	Cristin Milioti	2
 aziz ansari	p	Aziz Ansari	0	Aziz Ansari	2
 rob huebel	p	Rob Huebel	0	Rob Huebel	1
 paul scheer	p	Paul Scheer	0	Paul Scheer	1
@@ -2418,7 +2418,7 @@ wilmer valderrama	p	Wilmer Valderrama	0	Wilmer Valderrama	1
 kurtwood smith	p	Kurtwood Smith	1	Kurtwood Smith	7
 debra jo rupp	p	Debra Jo Rupp	0	Debra Jo Rupp	2
 ashton kutcher	p	Ashton Kutcher	1	Ashton Kutcher	4
-topher grace	p	Topher Grace	0	Topher Grace	2
+topher grace	p	Topher Grace	0	Topher Grace	3
 don stark	p	Don Stark	0	Don Stark	1
 tanya roberts	p	Tanya Roberts	0	Tanya Roberts	3
 lisa robin kelly	p	Lisa Robin Kelly	0	Lisa Robin Kelly	1
@@ -2610,7 +2610,7 @@ scott thompson	p	Scott Thompson	1	Scott Thompson	2
 kevin james	p	Kevin James	1	Kevin James	5
 jerry stiller	p	Jerry Stiller	1	Jerry Stiller	5
 victor williams	p	Victor Williams	0	Victor Williams	1
-patton oswalt	p	Patton Oswalt	1	Patton Oswalt	4
+patton oswalt	p	Patton Oswalt	1	Patton Oswalt	5
 gary valentine	p	Gary Valentine	0	Gary Valentine	1
 larry romano	p	Larry Romano	0	Larry Romano	2
 lisa rieffel	p	Lisa Rieffel	0	Lisa Rieffel	1
@@ -3363,7 +3363,7 @@ kareem abdul jabbar	p	Kareem Abdul-Jabbar	1	Kareem Abdul-Jabbar	3
 natasha lyonne	p	Natasha Lyonne	1	Natasha Lyonne	5
 stephen sondheim	p	Stephen Sondheim	1	Stephen Sondheim	1
 yo yo ma	p	Yo-Yo Ma	1	Yo-Yo Ma	1
-michael shannon	p	Michael Shannon	1	Michael Shannon	6
+michael shannon	p	Michael Shannon	1	Michael Shannon	7
 chris evans	p	Chris Evans	1	Chris Evans	9
 lakeith stanfield	p	LaKeith Stanfield	1	LaKeith Stanfield	1
 christopher plummer	p	Christopher Plummer	1	Christopher Plummer	9
@@ -3945,7 +3945,7 @@ robin atkin downes	p	Robin Atkin Downes	1	Robin Atkin Downes	2
 taylor momsen	p	Taylor Momsen	1	Taylor Momsen	1
 bill irwin	p	Bill Irwin	1	Bill Irwin	1
 molly shannon	p	Molly Shannon	1	Molly Shannon	4
-clint howard	p	Clint Howard	1	Clint Howard	10
+clint howard	p	Clint Howard	1	Clint Howard	11
 josh ryan evans	p	Josh Ryan Evans	1	Josh Ryan Evans	1
 ron howard	p	Ron Howard	1	Ron Howard	2
 anthony hopkins	p	Anthony Hopkins	1	Anthony Hopkins	7
@@ -8714,7 +8714,7 @@ david wain	p	David Wain	0	David Wain	1
 michael showalter	p	Michael Showalter	0	Michael Showalter	1
 michael ian black	p	Michael Ian Black	0	Michael Ian Black	1
 jordan peele	p	Jordan Peele	0	Jordan Peele	1
-keegan michael key	p	Keegan-Michael Key	0	Keegan-Michael Key	1
+keegan michael key	p	Keegan-Michael Key	0	Keegan-Michael Key	2
 penelope cruz	p	Penélope Cruz	0	Penélope Cruz	1
 kyle mooney	p	Kyle Mooney	0	Kyle Mooney	1
 amy stiller	p	Amy Stiller	0	Amy Stiller	1
@@ -12683,6 +12683,7 @@ felicia pearson	p	Felicia Pearson	0	Felicia Pearson	1
 lateef crowder dos santos	p	Lateef Crowder Dos Santos	0	Lateef Crowder Dos Santos	1
 miles doleac	p	Miles Doleac	0	Miles Doleac	1
 jonny coyne	p	Jonny Coyne	0	Jonny Coyne	1
+delaney quinn	p	Delaney Quinn	0	Delaney Quinn	1
 1000 lb sisters	s	0	0	1000-lb Sisters	1
 1000 ways to die	s	1	0	1000 Ways to Die	70
 106 and park	s	2	0	106 & Park	62
@@ -12812,7 +12813,7 @@ boy meets world	s	125	0	Boy Meets World	178
 brandy and mr whiskers	s	126	1	Brandy & Mr. Whiskers	39
 breaking bad	s	127	0	Breaking Bad	62
 breakout kings	s	128	0	Breakout Kings	1
-brooklyn nine nine	s	129	0	Brooklyn Nine-Nine	3
+brooklyn nine nine	s	129	0	Brooklyn Nine-Nine	151
 buffy the vampire slayer	s	130	0	Buffy the Vampire Slayer	136
 buzz lightyear of star command	s	131	1	Buzz Lightyear of Star Command	66
 cadillacs and dinosaurs	s	132	1	Cadillacs and Dinosaurs	13
@@ -13025,7 +13026,7 @@ gcw	s	338	0	GCW	195
 gene simmons family jewels	s	339	0	Gene Simmons: Family Jewels	1
 george carlin	s	340	0	George Carlin	14
 george carlin stand up archive	s	341	0	George Carlin Stand-Up Archive	20
-george lopez	s	342	1	George Lopez	25
+george lopez	s	342	1	George Lopez	27
 get smart	s	343	0	Get Smart	14
 ghost adventures	s	344	0	Ghost Adventures	4
 gilligan s island	s	345	0	Gilligan's Island	20
@@ -13105,7 +13106,7 @@ i love the 90s	s	418	0	I Love the '90s	10
 i love the 90s part deux	s	419	0	I Love the '90s: Part Deux	10
 i love the new millennium	s	420	0	I Love the New Millennium	8
 i love toys	s	421	0	I Love Toys	5
-i m in the band	s	422	1	I'm in the Band	23
+i m in the band	s	422	1	I'm in the Band	24
 icons	s	423	0	Icons	71
 igpx	s	424	1	IGPX	10
 important things with demetri martin	s	425	0	Important Things with Demetri Martin	17
@@ -15337,16 +15338,17 @@ monstervision in the mouth of madness	m	1543	0	MonsterVision: In the Mouth of Ma
 turbo a power rangers movie	m	1544	1	Turbo: A Power Rangers Movie	1997
 power rangers	m	1545	1	Power Rangers	2017
 mighty morphin power rangers once and always	m	1546	1	Mighty Morphin Power Rangers: Once & Always	2023
+buddy	m	1547	0	Buddy	2026
 action	g	0	0	Action	706
 adventure	g	1	0	Adventure	374
 animation	g	2	1	Animation	344
-comedy	g	3	0	Comedy	1108
+comedy	g	3	0	Comedy	1109
 crime	g	4	0	Crime	309
 documentary	g	5	0	Documentary	119
 drama	g	6	0	Drama	762
 family	g	7	1	Family	301
 fantasy	g	8	0	Fantasy	309
-horror	g	9	0	Horror	247
+horror	g	9	0	Horror	248
 music	g	10	0	Music	154
 mystery	g	11	0	Mystery	132
 reality	g	12	0	Reality	114
@@ -15354,7 +15356,7 @@ romance	g	13	0	Romance	283
 sci fi	g	14	0	Sci-Fi	381
 sports	g	15	0	Sports	158
 talk and variety	g	16	0	Talk & Variety	48
-thriller	g	17	0	Thriller	345
+thriller	g	17	0	Thriller	346
 war	g	18	0	War	69
 western	g	19	0	Western	28
 kids	g	20	1	Kids	453
