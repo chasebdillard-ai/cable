@@ -87,6 +87,7 @@
     "1ea276f29d8c7a",
     "1fcee7a2b0b33e",
     "52bfbc40655c8",
+    "5770eac91aff5",
     "5bf862fae9935",
     "904697d73bc3e"
   ],
@@ -387,7 +388,7 @@
         "variation": "LUWQ2NY3LMEKSGROJWHFAPCW"
       }
     ],
-    "ok": "2026-12-27T05:11:25Z",
+    "ok": "2026-12-27T17:37:05Z",
     "by": "Square",
     "location": "LS259Q4EWA3ER",
     "plan": "AHMA5H45MNRSLRCAOHVMCDFP",
@@ -428,7 +429,8 @@
     ],
     "pp": [
       "14c5f6a2655ed5",
-      "1ca2fe965344b2"
+      "1ca2fe965344b2",
+      "5770eac91aff5"
     ]
   },
   "subs": {
@@ -440,6 +442,7 @@
     "1ea276f29d8c7a": 1801310400000,
     "1fcee7a2b0b33e": 1800878400000,
     "52bfbc40655c8": 1801051200000,
+    "5770eac91aff5": 1801244187000,
     "5bf862fae9935": 1801051200000,
     "904697d73bc3e": 1801310400000
   },
