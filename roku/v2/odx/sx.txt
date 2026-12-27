@@ -12930,7 +12930,7 @@ divided	s	241	0	Divided	99
 doc martin	s	242	0	Doc Martin	15
 doctor in the house 1969	s	243	0	Doctor in the House (1969)	26
 doctor who 2005	s	244	0	Doctor Who (2005)	24
-doctor who classic	s	245	0	Doctor Who (Classic)	693
+doctor who classic	s	245	0	Doctor Who (Classic)	692
 dopesick	s	246	0	Dopesick	8
 double dare	s	247	1	Double Dare	122
 doug	s	248	1	Doug	100
@@ -13790,7 +13790,7 @@ xpw tv monday nightmare	s	1101	0	XPW TV (Monday Nightmare)	6
 yes dear	s	1102	0	Yes, Dear	14
 yin yang yo	s	1103	1	Yin Yang Yo!	65
 yo mtv raps	s	1104	0	Yo! MTV Raps	14
-young justice	s	1105	1	Young Justice	85
+young justice	s	1105	1	Young Justice	84
 zoids	s	1106	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012
