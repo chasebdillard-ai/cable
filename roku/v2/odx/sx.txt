@@ -12760,7 +12760,7 @@ astro boy	s	75	1	Astro Boy	50
 attack of the show	s	76	0	Attack of the Show	150
 austin and ally	s	77	1	Austin & Ally	44
 austin stories	s	78	0	Austin Stories	12
-avatar	s	79	1	Avatar	57
+avatar	s	79	1	Avatar	56
 avengers assemble	s	80	1	Avengers Assemble	101
 baby looney tunes	s	81	1	Baby Looney Tunes	51
 baby reindeer	s	82	0	Baby Reindeer	7
@@ -12929,7 +12929,7 @@ doctor who 2005	s	244	0	Doctor Who (2005)	24
 doctor who classic	s	245	0	Doctor Who (Classic)	693
 dopesick	s	246	0	Dopesick	8
 double dare	s	247	1	Double Dare	122
-doug	s	248	1	Doug	102
+doug	s	248	1	Doug	101
 downtown	s	249	1	Downtown	13
 dr katz professional therapist	s	250	0	Dr. Katz, Professional Therapist	81
 dragnet	s	251	0	Dragnet	26
@@ -13179,7 +13179,7 @@ life goes on	s	494	0	Life Goes On	83
 life unexpected	s	495	0	Life Unexpected	26
 life with louie	s	496	1	Life with Louie	39
 lil bush	s	497	0	Lil Bush	4
-lilo and stitch the series	s	498	1	Lilo & Stitch: The Series	55
+lilo and stitch the series	s	498	1	Lilo & Stitch: The Series	54
 lines	s	499	0	Lines	6
 liquid television	s	500	1	Liquid Television	22
 live pd special	s	501	0	Live PD Special	9
@@ -13274,7 +13274,7 @@ newhart	s	589	0	Newhart	14
 newsradio	s	590	0	NewsRadio	10
 nick arcade	s	591	0	Nick Arcade	83
 nickelodeon guts	s	592	1	Nickelodeon GUTS	128
-night court	s	593	0	Night Court	170
+night court	s	593	0	Night Court	166
 nightline	s	594	0	Nightline	34
 nikita	s	595	0	Nikita	6
 ninja warrior	s	596	0	Ninja Warrior	6
@@ -13315,7 +13315,7 @@ pbs newshour	s	630	0	PBS NewsHour	12
 perfect strangers	s	631	0	Perfect Strangers	14
 perversions of science	s	632	0	Perversions of Science	10
 phil of the future	s	633	1	Phil of the Future	43
-phineas and ferb	s	634	1	Phineas and Ferb	80
+phineas and ferb	s	634	1	Phineas and Ferb	79
 picket fences	s	635	0	Picket Fences	88
 pickle and peanut	s	636	1	Pickle and Peanut	58
 pimp my ride	s	637	0	Pimp My Ride	73
@@ -13548,7 +13548,7 @@ the dead zone	s	863	0	The Dead Zone	1
 the delta burke show	s	864	0	The Delta Burke Show	17
 the dukes of hazzard	s	865	0	The Dukes of Hazzard	13
 the emperor s new school	s	866	1	The Emperor's New School	52
-the fairly oddparents	s	867	1	The Fairly OddParents	143
+the fairly oddparents	s	867	1	The Fairly OddParents	142
 the famous jett jackson	s	868	1	The Famous Jett Jackson	63
 the first 48	s	869	0	The First 48	10
 the flash	s	870	1	The Flash	21
@@ -13708,7 +13708,7 @@ vh1 divas live	s	1023	0	VH1 Divas Live	1
 vh1 legends	s	1024	0	VH1 Legends	2
 vh1 storytellers	s	1025	0	VH1 Storytellers	3
 vh1 top 20 video countdown	s	1026	0	VH1 Top 20 Video Countdown	295
-victorious	s	1027	1	Victorious	52
+victorious	s	1027	1	Victorious	51
 video power	s	1028	1	Video Power	56
 viva la bam	s	1029	0	Viva La Bam	40
 viva variety	s	1030	0	Viva Variety	36
@@ -13786,7 +13786,7 @@ xpw tv monday nightmare	s	1101	0	XPW TV (Monday Nightmare)	6
 yes dear	s	1102	0	Yes, Dear	14
 yin yang yo	s	1103	1	Yin Yang Yo!	65
 yo mtv raps	s	1104	0	Yo! MTV Raps	14
-young justice	s	1105	1	Young Justice	89
+young justice	s	1105	1	Young Justice	87
 zoids	s	1106	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012

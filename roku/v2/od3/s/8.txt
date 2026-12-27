@@ -1,15 +1,3 @@
-jackass s1 e6 poo joust	81665
-wildboyz s2 e2	81666
-jackass s1 e7 casket	81667
-wildboyz s2 e3	81668
-jackass s1 e8 santa colonic	81669
-wildboyz s2 e4	81670
-transworld a time to shine 10	81671
-transworld a time to shine 14	81672
-transworld a time to shine 16	81673
-transworld a time to shine 4	81674
-transworld a time to shine 5	81675
-transworld a time to shine 6	81676
 transworld a time to shine 7	81677
 transworld a time to shine 8	81678
 transworld a time to shine 9	81679
@@ -3998,3 +3986,15 @@ x play s0 e69 episode 10	85662
 x play s0 e70 episode 102	85663
 x play s0 e71 episode 103	85664
 x play s0 e72 episode 104	85665
+x play s0 e73 episode 105	85666
+x play s0 e74 episode 106	85667
+x play s0 e75 episode 108	85668
+x play s0 e76 episode 109	85669
+x play s0 e77 episode 110	85670
+x play s0 e78 episode 111	85671
+x play s0 e79 episode 112	85672
+x play s0 e80 episode 112 the sims bustin out dragonball z budokai 2 g4 rewind	85673
+x play s0 e81 episode 113	85674
+x play s0 e82 episode 114	85675
+x play s0 e83 episode 115	85676
+x play s0 e84 episode 116	85677

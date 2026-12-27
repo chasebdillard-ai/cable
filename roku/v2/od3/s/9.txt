@@ -1,15 +1,3 @@
-x play s0 e73 episode 105	85666
-x play s0 e74 episode 106	85667
-x play s0 e75 episode 108	85668
-x play s0 e76 episode 109	85669
-x play s0 e77 episode 110	85670
-x play s0 e78 episode 111	85671
-x play s0 e79 episode 112	85672
-x play s0 e80 episode 112 the sims bustin out dragonball z budokai 2 g4 rewind	85673
-x play s0 e81 episode 113	85674
-x play s0 e82 episode 114	85675
-x play s0 e83 episode 115	85676
-x play s0 e84 episode 116	85677
 x play s0 e85 episode 117	85678
 x play s0 e86 episode 118	85679
 x play s0 e87 episode 119	85680
@@ -3998,3 +3986,15 @@ exogenesis babylon 5	89672
 messages from earth babylon 5	89673
 point of no return babylon 5	89674
 severed dreams babylon 5	89675
+ceremonies of light and dark babylon 5	89676
+sic transit vir babylon 5	89677
+a late delivery from avalon babylon 5	89678
+ship of tears babylon 5	89679
+interludes and examinations babylon 5	89680
+war without end pt i babylon 5	89681
+war without end pt ii babylon 5	89682
+walkabout babylon 5	89683
+grey 17 is missing babylon 5	89684
+and the rock cried out no hiding place babylon 5	89685
+shadow dancing babylon 5	89686
+zhadum babylon 5	89687
