@@ -6,9 +6,9 @@
 (function (W, D) {
   "use strict";
   var CS = D.currentScript, BASE = CS && CS.src ? CS.src.replace(/holiday\.js.*$/, "") : "";
-  var IMG = BASE + "cable-logo-xmas.png", END = 0 /* 2026-12-22: Christmas look retired early (Chase: "No more Christmas look") */, ID = "cable-season-logo";
+  var IMG = BASE + "wiz/cable-logo-wiz-480.png", END = 1798952340000 /* 2026-12-26 Wizarding Week logo until Sat 2027-01-02 11:59 PM ET (pages that load this file: tv.html, link/, remote/; the main app uses wiz/). Christmas look retired 2026-12-22. */, ID = "cable-season-logo";
   var SEL = "html body img.nv-logo,html body img.brand,html body img[src$='cable-logo.png'],html body img[src$='cable-logo-modern.png'],html body img[src$='cable-logo-rust.png']";
-  function on() { return Date.now() < END && !/[?&]season=off/.test(location.search); }
+  function on() { return Date.now() < END && !/[?&](season=off|wiz=0)/.test(location.search); }
   function apply() {
     var st = D.getElementById(ID);
     if (!on()) { if (st && st.parentNode) st.parentNode.removeChild(st); return; }

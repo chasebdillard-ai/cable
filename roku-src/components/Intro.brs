@@ -12,6 +12,10 @@ sub introStart()
         introTimer(0.4, "introPicker")
         return
     end if
+    if m.T.id = "wizard"
+        introWand()
+        return
+    end if
     ' 4.0 (web beta/intro.js): the logo drops in with bounce physics (stretch while falling, squash on each landing,
     ' a floor shadow that tightens as it lands, an impact ripple), a light sweep runs across it, then it glides up
     ' and "Who's watching?" springs in. About 3 s; any key skips.
@@ -394,6 +398,7 @@ sub introFinish(st as String)
     else
         go(st)
     end if
+    wizSortMaybe()
 end sub
 
 ' Data.brs: the lineup arrived (ok) or failed
@@ -644,4 +649,98 @@ sub introModalDone(action as String, choice as Integer, value as Dynamic)
             toast("Wrong PIN")
         end if
     end if
+end sub
+
+' ---------- Wizarding Week intro (4.2.0 rebuild, until 2027-01-02 11:59 PM ET; web beta/intro.js wand branch) ----------
+' A wand waves and twists through the air leaving a trail of gold light, flicks, and the wizarding Cable logo
+' materializes in a burst of sparks with a warm glow; then it glides up for "Who's watching?". ~2.85 s like the
+' bouncing logo, any key skips (introSkip). Reduce motion = On: the logo just fades in.
+sub introWand()
+    st = m.introG.createChild("Group")
+    st.id = "introStage"
+    m.introStage = st
+    ' the logo: outer group = final place/size (glides up), inner group = materialize scale about its centre
+    lgO = st.createChild("Group")
+    lgO.id = "introLgG"
+    lgO.translation = [672.0, 444.0]
+    m.introLgG = lgO
+    m.introLogo = lgO
+    gl = mkPoster(lgO, "pkg:/images/wiz/glow.png", -112, -304, 800, 800, "scaleToFill")
+    gl.id = "wzGlow"
+    gl.opacity = 0
+    lgI = lgO.createChild("Group")
+    lgI.id = "wzLgI"
+    lgI.scaleRotateCenter = [288.0, 96.0]
+    lgI.opacity = 0
+    mkPoster(lgI, logoUri(), 0, 0, 576, 193)
+    if cbStr(m.pset.rm) = "on"
+        animKeys(lgI, "opacity", [0.0, 1.0], [0.0, 1.0], 0.7, 0.1)
+        animKeys(lgO, "translation", [0.0, 1.0], [[672.0, 444.0], [768.0, 218.0]], 0.01, 1.2)
+        animKeys(lgO, "scale", [0.0, 1.0], [[1.0, 1.0], [0.6667, 0.6667]], 0.01, 1.2)
+        introTimer(1.3, "introPicker")
+        return
+    end if
+    ' the wand: a group at the grip (pivot) holding the 720 x 54 wand drawn from its handle end
+    wg = st.createChild("Group")
+    wg.id = "wzWand"
+    wp = mkPoster(wg, "pkg:/images/wiz/wand.png", -30, -27, 720, 54, "scaleToFill")
+    tk = [0.0, 0.10, 0.28, 0.46, 0.62, 0.78, 0.90, 1.0]
+    px = [-500.0, -300.0, 150.0, 460.0, 310.0, 420.0, 380.0, 380.0]
+    py = [1040.0, 950.0, 800.0, 650.0, 760.0, 710.0, 730.0, 750.0]
+    pa = [10.0, 15.0, 38.0, 8.0, 40.0, 14.0, 42.0, 22.0]
+    D = 1.45
+    tv = []
+    rv = []
+    for i = 0 to tk.count() - 1
+        tv.push([px[i], py[i]])
+        rv.push(pa[i] * 0.0174533)
+    end for
+    wg.translation = tv[0]
+    wg.rotation = rv[0]
+    wg.opacity = 0
+    animKeys(wg, "translation", tk, tv, D, 0.15)
+    animKeys(wg, "rotation", tk, rv, D, 0.15)
+    animKeys(wg, "opacity", [0.0, 0.1, 1.0], [0.0, 1.0, 1.0], D, 0.15)
+    ' the trail: a spark at the tip's place every 1/22 of the wave, lit as the tip passes
+    n = 22
+    for j = 1 to n
+        f = 0.08 + 0.92 * j / n
+        k = 0
+        while k < tk.count() - 2 and f > tk[k + 1]
+            k = k + 1
+        end while
+        u = (f - tk[k]) / (tk[k + 1] - tk[k])
+        x = px[k] + (px[k + 1] - px[k]) * u
+        y = py[k] + (py[k + 1] - py[k]) * u
+        a = (pa[k] + (pa[k + 1] - pa[k]) * u) * 0.0174533
+        tx = x + 690 * Cos(a)
+        ty = y - 690 * Sin(a)
+        sz = 22 + (j mod 3) * 6
+        sp = mkPoster(st, "pkg:/images/wiz/spark.png", tx - sz / 2, ty - sz / 2, sz, sz, "scaleToFill")
+        sp.opacity = 0
+        animKeys(sp, "opacity", [0.0, 0.08, 1.0], [0.0, 1.0, 0.0], 0.9, 0.15 + f * D)
+        animKeys(sp, "translation", [0.0, 1.0], [[tx - sz / 2, ty - sz / 2], [tx - sz / 2 + (j mod 5 - 2) * 4, ty - sz / 2 + 22]], 0.9, 0.15 + f * D)
+    end for
+    ' the flick: burst of sparks, glow, the logo materializes; the wand slips away
+    t1 = 0.15 + D
+    cx = 960.0
+    cy = 540.0
+    for j = 0 to 15
+        a = j * 6.2832 / 16 + (j mod 3) * 0.12
+        r = 300 + (j mod 4) * 40
+        sp = mkPoster(st, "pkg:/images/wiz/spark.png", cx - 16, cy - 16, 32, 32, "scaleToFill")
+        sp.opacity = 0
+        animKeys(sp, "translation", [0.0, 1.0], [[cx - 16 + 60 * Cos(a), cy - 16 + 30 * Sin(a)], [cx - 16 + r * Cos(a), cy - 16 + r * 0.55 * Sin(a)]], 0.9, t1)
+        animKeys(sp, "opacity", [0.0, 0.1, 1.0], [0.0, 1.0, 0.0], 0.9, t1)
+    end for
+    animKeys(gl, "opacity", [0.0, 0.35, 1.0], [0.0, 0.9, 0.5], 1.1, t1)
+    animKeys(lgI, "opacity", [0.0, 0.4, 1.0], [0.0, 1.0, 1.0], 0.8, t1)
+    animKeys(lgI, "scale", [0.0, 0.7, 1.0], [[0.86, 0.86], [1.03, 1.03], [1.0, 1.0]], 0.8, t1)
+    animKeys(wg, "opacity", [0.0, 1.0], [1.0, 0.0], 0.5, t1 + 0.35)
+    animKeys(wg, "translation", [0.0, 1.0], [[380.0, 750.0], [300.0, 900.0]], 0.5, t1 + 0.35)
+    ' glide up to where the picker wants it (384 x 126 at 768, 218)
+    animKeys(lgO, "translation", [0.0, 1.0], [[672.0, 444.0], [768.0, 218.0]], 0.55, 2.35)
+    animKeys(lgO, "scale", [0.0, 1.0], [[1.0, 1.0], [0.6667, 0.6667]], 0.55, 2.35)
+    animKeys(gl, "opacity", [0.0, 1.0], [0.5, 0.0], 0.4, 2.35)
+    introTimer(2.85, "introPicker")
 end sub

@@ -1,5 +1,15 @@
 # Cable for Roku 4.2.0 (source)
 
+4.2.0 rebuild (2026-12-26, Wizarding Week, Chase): until Sat 2027-01-02 11:59 PM ET (`wizOn()`, 1798952340 UTC seconds) the
+default look ("modern") is a wizarding night like the web's wiz/: `themeWizard()` in UI.brs (generated Make-Your-Own shapes:
+near-black slate, smoked surfaces, parchment type, Inter + Cinzel titles, night background images/wiz/bg.jpg, the wizarding
+Cable logo images/wiz/logo.png) with the profile's house colour on focus rings, progress, the live line and primary buttons.
+The Sorting (Settings.brs `wizSortMaybe`) asks once per profile after the intro; Settings > "Wizarding Week: House" changes
+it (pset.wizh: g/s/r/h, "u" = not now). Intro: `introWand()` (Intro.brs) waves the wand (images/wiz/wand.png) with a spark
+trail, flicks, and the logo materializes in a burst. Reduce motion On = plain fade. After the end date it is Marble again
+with no update needed; the Roku channel icon and splash stay Marble (manifest assets cannot be date-gated). Roku themes are
+built into the app, so this could not be switched from roku/v2 data. Picked themes are untouched.
+
 4.2.0 (2026-12-25, beta, branch points-shop): Cable Points & Shop for signed-in accounts (`Points.brs`). Daily check-in (cable-play
 `POST /checkin`, once per Eastern day), live TV pings `POST /watch {m:5}` every 5 playing minutes and the "Still watching?" dialog
 when the worker answers `ask:true` (OK -> `POST /earn/live {tap:1}`), On Demand `POST /earn/od/start` then `/earn/od/done` at 90%,

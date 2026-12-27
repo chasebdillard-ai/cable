@@ -16,7 +16,7 @@ errs = []
 BUILTIN_NODES = {"Scene", "Group", "Rectangle", "Label", "Poster", "Video", "Timer", "Task", "LabelList", "MarkupList",
                  "MarkupGrid", "Font", "ContentNode", "StandardKeyboardDialog", "KeyboardDialog", "BusySpinner", "Animation",
                  "Vector2DFieldInterpolator", "FloatFieldInterpolator", "ColorFieldInterpolator", "Audio"}
-BUILTINS = set("""createobject wait type parsejson formatjson str val int fix abs sqr rnd chr asc len left right mid instr ucase lcase
+BUILTINS = set("""createobject wait type parsejson formatjson str val int fix abs sqr rnd sin cos atn tan chr asc len left right mid instr ucase lcase
 string stri strtoi sleep getinterface box invalid tostr trim split join replace count push pop shift unshift delete keys exists
 lookup sort readasciifile writeasciifile uptime print getglobalaa observefield unobservefield observefieldscoped unobservefieldscoped
 findnode setfocus createchild appendchild removechildrenindex getchild getchildcount addfields getrosgnode getdata

@@ -13,6 +13,11 @@ end sub
 
 ' apply a theme by id (custom = user colors on generic shapes)
 sub themeSet(id as String)
+    ' 2026-12-26 Wizarding Week: the default look ("modern") is the wizarding night until Sat 2027-01-02 11:59 PM ET
+    if id = "modern" and wizOn()
+        themeWizard()
+        return
+    end if
     t = m.themes[id]
     if t = invalid then t = m.themes["modern"]
     m.T = t
@@ -21,6 +26,54 @@ sub themeSet(id as String)
         c = custGet()
         if cbTrue(c.set) then themeCustomize(c)
     end if
+end sub
+
+' ---------- Wizarding Week (4.2.0 rebuild, 2026-12-26, like the web's wiz/) ----------
+' Until 2027-01-02 23:59 EST (1798952340 UTC seconds) the default look is a moody wizarding night: near-black slate,
+' smoked surfaces, parchment type, Cinzel titles, the wizarding Cable logo, and the profile's house colour on focus,
+' progress and the live line (Settings > Wizarding Week: House, or the Sorting after the intro). Built on the generated
+' "Make Your Own" shapes (genSurf), so no extra 9-patches. After the end date it is the normal Marble look again by itself.
+function wizOn() as Boolean
+    d = CreateObject("roDateTime")
+    return d.AsSeconds() < 1798952340
+end function
+
+function wizHouse(k as String) as Object
+    if k = "g" then return {n: "Gryffindor", hc: "#c82c38", hcl: "#ff8c84"}
+    if k = "s" then return {n: "Slytherin", hc: "#1d7a4c", hcl: "#76dca6"}
+    if k = "r" then return {n: "Ravenclaw", hc: "#3e6cd6", hcl: "#94b6ff"}
+    if k = "h" then return {n: "Hufflepuff", hc: "#9a7108", hcl: "#fad470"}
+    return {n: "", hc: "#8a6a2e", hcl: "#ecd098"}
+end function
+
+function wizHouseLabel() as String
+    hs = wizHouse(cbStr(m.pset.wizh))
+    if hs.n = "" then return "Not sorted yet"
+    return hs.n
+end function
+
+sub themeWizard()
+    T = {}
+    for each k in m.themes["custom"]
+        T[k] = m.themes["custom"][k]
+    end for
+    hk = ""
+    if m.pset <> invalid then hk = cbStr(m.pset.wizh)
+    hs = wizHouse(hk)
+    cv = {bg: cbCol("#0a0b10"), s1: cbCol("#14161d"), s2: cbCol("#1b1e27"), s3: cbCol("#252a35"), tx: cbCol("#f1ebdf"), tx2: cbCol("#c9c1b1"), tx3: cbCol("#a29a8b"), ac: cbCol(hs.hc), light: false}
+    cv.foc = cbCol(cbMix(hs.hcl, "#ffffff", 0.35))
+    T.cv = cv
+    T.gen = true
+    T.id = "wizard"
+    T.label = "Wizarding Week (Cable default)"
+    T.era = "2026 " + Chr(183) + " until Jan 2"
+    T.logo = "wiz"
+    T.fb = "inter"
+    T.fh = "cinzel"
+    hl = cbCol(hs.hcl)
+    ft = "0x0A0C12FF"
+    T.c = {bg: cv.bg, txt: cv.tx, txt2: cv.tx2, mut: cv.tx3, nav: cv.tx2, navOn: cv.tx, clock: cv.tx2, num: cv.tx2, numCur: hl, prog: hl, progF: cv.ac, cell: cv.tx, focus: ft, chip: cv.tx2, chipOn: cv.tx, btn: cv.tx, btnPri: "0xFFFFFFFF", od: cv.tx, odSel: ft, accent: hl, crumb: cv.tx2, li: cv.tx, liF: ft, liV: ft, pill: hl, h2: cv.tx, ct: cv.tx, cs: cv.tx3, next: cv.tx3, nextB: cv.tx2, heroSub: cv.tx2, heroTitle: cv.tx, now: hl, now2: hl, gold: cbCol("#e2b662"), ink: "0xFFFFFFFF", ink2: cv.tx2}
+    m.T = T
 end sub
 
 ' ---------- fonts ----------
@@ -218,6 +271,7 @@ sub genSurf(p as Object, name as String, x as Double, y as Double, w as Double, 
     if name = "focus" or name = "btnF" or name = "btnPriF" or name = "liF" or name = "rbtnF" or name = "odSel"
         col = "0xFFFFFFFF"
         if C.light then col = C.tx
+        if m.T.id = "wizard" then col = C.foc
         ring = true
     else if name = "btnPri" or name = "chipOn" or name = "barF"
         col = C.ac
@@ -276,6 +330,7 @@ end sub
 
 ' the brand logo for the current theme (Settings > Logo can override it)
 function logoUri() as String
+    if m.T <> invalid and m.T.id = "wizard" then return "pkg:/images/wiz/logo.png"
     ' 2026-12-22 (4.0.3): Christmas logo removed, like the web; the marble default uses the marble Cable logo
     lg = "auto"
     if m.devset <> invalid and m.devset.logo <> invalid then lg = m.devset.logo

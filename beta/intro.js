@@ -123,6 +123,54 @@
     "@media (max-width:600px){#cbi.s3 .cbi-stage{-webkit-transform:translateY(-50%) translateY(-17vh) scale(.56);transform:translateY(-50%) translateY(-17vh) scale(.56)}#cbi .cbi-who{top:calc(50% - 17vh + 10vw + 34px)}}" +
     "@media (prefers-reduced-motion:reduce){#cbi .cbi-stage{transition:none}#cbi.s3 .cbi-h,#cbi.s3 .cbi-p,#cbi.s3 .cbi-m{-webkit-animation:none;animation:none;opacity:1;transform:none}#cbi .cbi-w .a{transition:none}}";
   var RM = false; try { RM = !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+  /*WIZWEEK*/ /* 2026-12-26 Wizarding Week (until Sat 2027-01-02 11:59 PM ET, wiz/wiz.js): on the default look the bouncing logo is
+     replaced by a wand that waves through the air leaving a trail of gold light, then flicks and the wizarding Cable logo
+     materializes in a burst of sparks. Same length (~2.4 s), same skip (tap / any key), transforms + opacity only, a short
+     trail of small dots (fewer on TVs); reduced motion gets the plain fade. Removed by retire-wizweek.yml. */
+  var WZ = !!(W.__wiz && W.__wiz.on && Date.now() < (W.__wiz.end || 0) + (/[?&]wiz=1/.test(q) ? 9e12 : 0) && !D.documentElement.hasAttribute("data-theme"));
+  if (WZ) css += "" +
+    "#cbi.wz{background:#07080b;color:#f1ebdf}" +
+    "#cbi.wz .cbi-bg{background:radial-gradient(46% 38% at 50% 48%,rgba(var(--hc,212,172,104),.20),rgba(0,0,0,0) 70%),radial-gradient(60% 50% at 85% 0%,rgba(40,50,72,.55),rgba(0,0,0,0) 70%),#07080b url(wiz/night.jpg) center/cover no-repeat}" +
+    "#cbi.wz .cbi-floor,#cbi.wz .cbi-shadow,#cbi.wz .cbi-rip{display:none}" +
+    "#cbi.wz .cbi-drop{opacity:0;-webkit-transform:scale(.9);transform:scale(.9)}" +
+    "#cbi.wz .cbi-logo{content:url(wiz/cable-logo-wiz.png)}" +
+    "#cbi.wz .cbi-glow{background:radial-gradient(closest-side,rgba(255,226,160,.55),rgba(var(--hc,212,172,104),.2) 55%,rgba(0,0,0,0))}" +
+    "#cbi.wz .cbi-stage{z-index:3}#cbi.wz .cbi-wand{position:absolute;left:0;top:0;width:44vw;max-width:720px;z-index:2;pointer-events:none;-webkit-transform-origin:4% 50%;transform-origin:4% 50%;opacity:0;will-change:transform,opacity}" +
+    "html.tv #cbi.wz .cbi-wand{width:36vw}" +
+    "#cbi.wz .cbi-wand img{display:block;width:100%;height:auto;filter:drop-shadow(0 .6vw 1vw rgba(0,0,0,.7))}" +
+    "#cbi.wz .cbi-wand .tip{position:absolute;right:0;top:50%;width:1.2vw;height:1.2vw;margin:-.6vw -.6vw 0 0;border-radius:50%;background:radial-gradient(circle,#fffdf4 0,#ffe7a8 35%,rgba(255,200,90,0) 70%);box-shadow:0 0 1.4vw .5vw rgba(255,214,130,.55)}" +
+    "@keyframes wzWave{0%{opacity:0;transform:translate(-30vw,96vh) rotate(-10deg)}10%{opacity:1}" +
+    "28%{transform:translate(8vw,74vh) rotate(-40deg)}46%{transform:translate(24vw,60vh) rotate(-6deg)}" +
+    "62%{transform:translate(16vw,70vh) rotate(-44deg)}78%{transform:translate(22vw,66vh) rotate(-16deg)}" +
+    "90%{transform:translate(20vw,68vh) rotate(-54deg)}100%{opacity:1;transform:translate(20vw,70vh) rotate(-34deg)}}" +
+    "@-webkit-keyframes wzWave{0%{opacity:0;-webkit-transform:translate(-30vw,96vh) rotate(-10deg)}10%{opacity:1}" +
+    "28%{-webkit-transform:translate(8vw,74vh) rotate(-40deg)}46%{-webkit-transform:translate(24vw,60vh) rotate(-6deg)}" +
+    "62%{-webkit-transform:translate(16vw,70vh) rotate(-44deg)}78%{-webkit-transform:translate(22vw,66vh) rotate(-16deg)}" +
+    "90%{-webkit-transform:translate(20vw,68vh) rotate(-54deg)}100%{opacity:1;-webkit-transform:translate(20vw,70vh) rotate(-34deg)}}" +
+    "@keyframes wzWout{0%{opacity:1;transform:translate(20vw,70vh) rotate(-34deg)}100%{opacity:0;transform:translate(12vw,86vh) rotate(-20deg)}}" +
+    "@-webkit-keyframes wzWout{0%{opacity:1;-webkit-transform:translate(20vw,70vh) rotate(-34deg)}100%{opacity:0;-webkit-transform:translate(12vw,86vh) rotate(-20deg)}}" +
+    "@keyframes wzMat{0%{opacity:0;transform:scale(.86)}40%{opacity:1}70%{transform:scale(1.03)}100%{opacity:1;transform:none}}" +
+    "@-webkit-keyframes wzMat{0%{opacity:0;-webkit-transform:scale(.86)}40%{opacity:1}70%{-webkit-transform:scale(1.03)}100%{opacity:1;-webkit-transform:none}}" +
+    "@keyframes wzBlur{0%{filter:blur(10px) brightness(2)}100%{filter:none}}" +
+    "#cbi.wz.w1 .cbi-wand{-webkit-animation:wzWave 1.45s cubic-bezier(.45,.05,.35,1) both;animation:wzWave 1.45s cubic-bezier(.45,.05,.35,1) both}" +
+    "#cbi.wz.w2 .cbi-wand{-webkit-animation:wzWout .55s ease-in .35s both;animation:wzWout .55s ease-in .35s both}" +
+    "#cbi.wz.w2 .cbi-drop{-webkit-animation:wzMat .8s cubic-bezier(.2,.8,.3,1) both;animation:wzMat .8s cubic-bezier(.2,.8,.3,1) both}" +
+    "html:not(.tv):not(.lite) #cbi.wz.w2 .cbi-logo{animation:wzBlur .7s ease-out both}" +
+    "#cbi.wz.w2 .cbi-glow{-webkit-animation:cbiGlow 1.1s ease-out both;animation:cbiGlow 1.1s ease-out both}" +
+    "#cbi.wz.sk .cbi-wand{display:none}#cbi.wz.sk .cbi-drop{opacity:1;-webkit-transform:none;transform:none;-webkit-animation:none;animation:none}" +
+    "#cbi.wz .wzt{position:absolute;z-index:2;width:1vw;height:1vw;min-width:7px;min-height:7px;margin:-.5vw 0 0 -.5vw;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fffaf0 0,rgba(255,215,130,.9) 35%,rgba(255,190,80,0) 70%);-webkit-animation:wzTr 1.1s ease-out forwards;animation:wzTr 1.1s ease-out forwards}" +
+    "@keyframes wzTr{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,1.4vh)) scale(.2)}}" +
+    "@-webkit-keyframes wzTr{0%{opacity:1;-webkit-transform:scale(1)}100%{opacity:0;-webkit-transform:translate(var(--dx,0),var(--dy,1.4vh)) scale(.2)}}" +
+    "#cbi.wz .wzb{position:absolute;z-index:4;width:.9vw;height:.9vw;min-width:6px;min-height:6px;margin:-.45vw 0 0 -.45vw;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fffdf6 0,rgba(var(--hcl,236,208,152),.95) 35%,rgba(var(--hc,212,172,104),0) 70%);-webkit-animation:wzBu .9s cubic-bezier(.15,.8,.3,1) forwards;animation:wzBu .9s cubic-bezier(.15,.8,.3,1) forwards}" +
+    "@keyframes wzBu{0%{opacity:1;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.1)}}" +
+    "@-webkit-keyframes wzBu{0%{opacity:1;-webkit-transform:translate(0,0) scale(.5)}100%{opacity:0;-webkit-transform:translate(var(--dx),var(--dy)) scale(1.1)}}" +
+    "#cbi.wz .cbi-h,#cbi.wz .cbi-w .l2{font-family:WizCinzel,Cinzel,Georgia,serif;letter-spacing:.03em}" +
+    "#cbi.wz .cbi-w .l2{background:linear-gradient(180deg,#fff8ea 30%,rgb(var(--hcl,236,208,152)));-webkit-background-clip:text;background-clip:text}" +
+    "#cbi.wz .cbi-w .l3{color:rgb(var(--hcl,236,208,152))}#cbi.wz .cbi-nm,#cbi.wz .cbi-w .l1{color:#c9c1b1}" +
+    "#cbi.wz .cbi-p:hover .cbi-av,#cbi.wz .cbi-p.f .cbi-av,#cbi.wz .cbi-p:focus-visible .cbi-av{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 3px #fff6e2,0 0 0 7px rgb(var(--hc,212,172,104)),0 0 2.4rem rgba(var(--hc,212,172,104),.6)}" +
+    "#cbi.wz .cbi-add .cbi-av{border-color:rgba(236,222,196,.4);color:#d8cfbd}#cbi.wz .cbi-m{border-color:rgba(236,222,196,.3);color:#d8cfbd}" +
+    "#cbi.wz .cbi-m.f,#cbi.wz .cbi-m:hover{background:#efe3c4;color:#2a1c0e}";
+  /*/WIZWEEK*/
 
   var ov = null, items = [], fi = 0, mode = "", started = false;
 
@@ -179,6 +227,7 @@
     ov.innerHTML = '<div class="cbi-bg"></div><div class="cbi-floor"></div><div class="cbi-stage"><div class="cbi-glow"></div><div class="cbi-shadow"></div><div class="cbi-rip"></div>' +
       '<div class="cbi-drop"><div class="cbi-sq"><img class="cbi-logo brand" src="cable-logo.png" alt="Cable"><div class="cbi-sheen"><i></i></div></div></div></div>' +
       '<div class="cbi-who"></div><div class="cbi-w"></div>';
+    if (WZ) { ov.className = "wz"; ov.insertAdjacentHTML("beforeend", '<div class="cbi-wand" aria-hidden="true"><img src="wiz/wand.svg" alt=""><i class="tip"></i></div>'); } /*WIZWEEK*/
     D.body.appendChild(ov);
     sheen();
     W.addEventListener("keydown", key, true);
@@ -270,8 +319,26 @@
     if (nav) focus(fi + nav); else if (ok) choose(items[fi]);
   }
   var tA = 0, tB = 0;
-  function skipLogo() { clearTimeout(tA); clearTimeout(tB); cl(ov, "s0 sk s3"); ov.classList.remove("s1"); ov.classList.remove("s2"); if (mode === "logo") showWho(); }
+  function skipLogo() { clearTimeout(tA); clearTimeout(tB); wzStop(); cl(ov, "s0 sk s3"); ov.classList.remove("s1"); ov.classList.remove("s2"); if (mode === "logo") showWho(); }
 
+  /*WIZWEEK*/ var wzI = 0;
+  function wzDot(cls, x, y, dx, dy) { var d = D.createElement("i"); d.className = cls; d.style.left = x + "px"; d.style.top = y + "px"; if (dx != null) { d.style.setProperty("--dx", dx + "px"); d.style.setProperty("--dy", dy + "px"); } ov.appendChild(d); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1200); }
+  function wzTrail() {   // a dot of light where the wand tip is, every 35 ms (70 ms on TVs)
+    var tip = ov && ov.querySelector(".cbi-wand .tip"); if (!tip) return;
+    var step = tv() ? 70 : 35;
+    wzI = setInterval(function () {
+      if (!ov) return wzStop();
+      var r = tip.getBoundingClientRect(); if (!r.width) return;
+      wzDot("wzt", r.left + r.width / 2, r.top + r.height / 2, ((Math.random() - .5) * 18).toFixed(0), (8 + Math.random() * 16).toFixed(0));
+    }, step);
+  }
+  function wzStop() { clearInterval(wzI); wzI = 0; }
+  function wzBurst() {
+    var lg = ov && ov.querySelector(".cbi-drop"); if (!lg) return;
+    var r = lg.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, n = tv() ? 12 : 22;
+    for (var i = 0; i < n; i++) { var a = (i / n) * Math.PI * 2 + Math.random() * .3, d = r.width * (.35 + Math.random() * .4); wzDot("wzb", cx + Math.cos(a) * r.width * .12, cy + Math.sin(a) * r.height * .12, (Math.cos(a) * d).toFixed(0), (Math.sin(a) * d * .55).toFixed(0)); }
+  }
+  /*/WIZWEEK*/
   function run() {
     if (locked()) { unhide(); W.addEventListener("cable-unlock", run, { once: true }); return; }
     if (done && !wel) { start(); return; }          // same session: start straight away
@@ -284,6 +351,10 @@
     if (RM) {   // reduced motion: no drop, no bounce; a plain fade, then the picker
       cl(ov, "s0 sk");
       tB = setTimeout(function () { ov.classList.add("s3"); showWho(); }, 900);
+    } else if (WZ) {   /*WIZWEEK*/ // wand: wave with a light trail (0-1.45 s), flick + burst + the logo materializes (1.45 s), picker at 2.42 s
+      requestAnimationFrame(function () { requestAnimationFrame(function () { cl(ov, "s0 w1"); wzTrail(); }); });
+      tA = setTimeout(function () { wzStop(); cl(ov, "w2 s2"); wzBurst(); }, 1450);
+      tB = setTimeout(function () { ov.classList.add("s3"); showWho(); }, 2420);
     } else {
       requestAnimationFrame(function () { requestAnimationFrame(function () { cl(ov, "s0 s1"); }); });
       tA = setTimeout(function () { ov.classList.add("s2"); }, 1560);       // light sweep + glow after the last landing

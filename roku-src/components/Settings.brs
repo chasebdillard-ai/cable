@@ -8,6 +8,7 @@ function setItems() as Object
     if cbTrue(m.devset.pc) then pcv = "On"
     l = []
     l.push({k: "theme", l: "Theme / Cable Era", v: m.T.label})
+    if m.T.id = "wizard" then l.push({k: "wizh", l: "Wizarding Week: House", v: wizHouseLabel()})
     l.push({k: "logo", l: "Logo", v: logoLabel()})
     l.push({k: "local", l: "Local Smart Dial", v: localLabel() + " " + Chr(183) + " " + localChannels().count().toStr() + " stations"})
     l.push({k: "pip", l: "Picture-in-Picture (PiP)", v: "Off"})
@@ -79,6 +80,7 @@ function setOpts(k as String) as Object
     if k = "geeks" then return [[0, "Off"], [1, "On"]]
     if k = "logo" then return [["auto", "Match theme"], ["new", "Cable (Porcelain)"], ["original", "Modern (Original)"], ["rust", "Rusted Steel"]]
     if k = "ctype" then return [["all", "All channels"], ["yt", "YouTube channels"], ["live", "Live networks"]]
+    if k = "wizh" then return [["", "Not sorted"], ["g", "Gryffindor"], ["s", "Slytherin"], ["r", "Ravenclaw"], ["h", "Hufflepuff"]]
     return []
 end function
 
@@ -197,6 +199,7 @@ sub settingsOpen(k as String)
         if k = "bgaudio" then sub1 = "Audio only covers the picture and keeps the sound going (Roku can't play in the background after Cable closes)."
         if k = "ts" then sub1 = "Makes the text in Cable bigger."
         if k = "hc" then sub1 = "Brighter text on darker surfaces."
+        if k = "wizh" then sub1 = "Wizarding Week, until Jan 2: your house colours light up Cable on this profile."
         if k = "lite" then sub1 = "Turns off the animations (intro, pop-ups, the Cable Guide scroll and the ticker crawl) so Cable runs lighter on older Rokus."
         if k = "cs" or k = "cb" then sub1 = "Applies to programs that carry captions. Your Roku's own caption settings (Settings > Accessibility) can override these."
         modalList(setItems()[m.stSel].l, sub1, items, "set")
@@ -264,6 +267,10 @@ sub ctypeMenu()
 end sub
 
 sub settingsModalDone(action as String, choice as Integer, value as Dynamic)
+    if action = "wizsort"
+        wizSortDone(choice, value)
+        return
+    end if
     if action = "clrcw" and choice = 1
         cwClear()
         pdSave()
@@ -298,6 +305,10 @@ sub settingsModalDone(action as String, choice as Integer, value as Dynamic)
                 slateDraw()
             else if k = "ts" or k = "hc"
                 restyle()
+            else if k = "wizh"
+                themeSet(m.pset.theme)
+                restyle()
+                if wizHouseLabel() <> "Not sorted yet" then toast("Welcome to " + wizHouseLabel() + "!")
             else if k = "cs" or k = "cb"
                 captionStyleApply()
             else if k = "ctype"
@@ -306,4 +317,40 @@ sub settingsModalDone(action as String, choice as Integer, value as Dynamic)
         end if
     end if
     if m.mode = "settings" then settingsRender()
+end sub
+
+' ---------- Wizarding Week: the Sorting (once per profile after the intro, like the web) ----------
+sub wizSortMaybe()
+    if m.T = invalid or m.T.id <> "wizard" then return
+    if cbStr(m.pset.wizh) <> "" or cbTrue(m.wizAsked) then return
+    m.wizAsked = true
+    m.wizT = CreateObject("roSGNode", "Timer")
+    m.wizT.duration = 1.6
+    m.wizT.observeField("fire", "wizSortAsk")
+    m.wizT.control = "start"
+end sub
+
+sub wizSortAsk()
+    if m.modals <> invalid and m.modals.count() > 0 then return
+    if m.mode = "intro" then return
+    items = [{l: "Gryffindor  " + Chr(183) + "  brave, daring", val: "g"}, {l: "Slytherin  " + Chr(183) + "  ambitious, cunning", val: "s"}, {l: "Ravenclaw  " + Chr(183) + "  clever, curious", val: "r"}, {l: "Hufflepuff  " + Chr(183) + "  loyal, kind", val: "h"}, {l: "Let the Hat decide", val: "?"}, {l: "Not now", val: "u"}]
+    modalList("The Sorting", "Wizarding Week, until Jan 2: pick your house and Cable lights up in its colours on this profile. Change it any time in Settings.", items, "wizsort", 4)
+end sub
+
+sub wizSortDone(choice as Integer, value as Dynamic)
+    v = "u"
+    if choice >= 0 and value <> invalid then v = cbStr(value.val)
+    if v = "?"
+        hk = ["g", "s", "r", "h"]
+        v = hk[Int(Rnd(0) * 4)]
+    end if
+    m.pset.wizh = v
+    pdSave()
+    if v = "u"
+        toast("You can be sorted any time in Settings")
+        return
+    end if
+    themeSet(m.pset.theme)
+    restyle()
+    toast(wizHouseLabel() + "!")
 end sub

@@ -1,0 +1,72 @@
+name: Retire Wizarding Week
+
+# 2026-12-26 (Chase): the Wizarding Week default look runs until Sat 2027-01-02 11:59 PM ET and switches itself off on every
+# device at that minute (index.html boot snippet, wiz/wiz.js and holiday.js compare the clock to 1798952340000; Roku 4.2.x
+# has the same date gate in roku-src). This workflow cleans the repo up afterwards: removes the <!--wiz--> blocks from
+# index.html, deletes wiz/ and fonts/cinzel-latin.woff2, bumps sw.js and restamps hashes (scripts/retire_wizweek.py).
+# 2027-01-03 12:05 AM ET (EST) = 05:05 UTC, retry 05:35 UTC. Idempotent: once retired, runs exit 0 with no commit.
+on:
+  schedule:
+    - cron: "5 5 3 1 *"
+    - cron: "35 5 3 1 *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Retire now even before 2027-01-02 11:59 PM ET"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retire-wizweek
+  cancel-in-progress: false
+
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Remove the Wizarding Week look if past its end
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python3 scripts/retire_wizweek.py --force
+          else
+            python3 scripts/retire_wizweek.py
+          fi
+
+      - name: Restamp hashes and validate
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then
+            echo "No retirement changes."
+            exit 0
+          fi
+          python3 scripts/sync_lineup.py
+          python3 scripts/sync_lineup.py --check
+
+      - name: Commit and push if updated
+        run: |
+          git add -A index.html sw.js wiz fonts data cable.m3u
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Retire Wizarding Week default look (ended 2027-01-02 11:59 PM ET)"
+          git checkout -- .
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

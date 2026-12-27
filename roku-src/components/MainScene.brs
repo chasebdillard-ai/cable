@@ -54,6 +54,11 @@ sub init()
 end sub
 
 sub applyBg()
+    if m.T.id = "wizard"
+        m.bg.uri = "pkg:/images/wiz/bg.jpg"
+        m.top.backgroundColor = m.T.cv.bg
+        return
+    end if
     m.bg.uri = "pkg:/images/bg/bg_" + m.T.id + ".jpg"
     m.top.backgroundColor = tc("bg")
     if cbTrue(m.T.gen)
