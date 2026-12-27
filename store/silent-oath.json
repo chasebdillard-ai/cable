@@ -7,11 +7,12 @@
   "statement_name": "GbC SILENT OATH",
   "location_name": "Game by Cable",
   "cable_location": "LS259Q4EWA3ER",
-  "location": "LS259Q4EWA3ER",
+  "location": "L4EA384DBRWAY",
   "support_email": "officialcable@protonmail.com",
   "redirect_url": "https://game.cable-tv.workers.dev/purchase/?paid=1",
   "builds_repo": "chasebdillard-ai/game-by-cable",
   "release_tag": "",
   "sales_since": "2026-12-27T00:00:00Z",
-  "link_id": ""
+  "link_id": "",
+  "location_note": "Separate Square location 'Game by Cable' (business name 'GbC SILENT OATH', created 2026-12-27 via create-location) so the card statement shows SQ *GBC SILENT OATH; Cable+ stays on LS259Q4EWA3ER."
 }

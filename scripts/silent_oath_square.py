@@ -166,7 +166,7 @@ def diagnose(cfg):
     _, m = sq("GET", "merchants/me", soft=True)
     mm = (m or {}).get("merchant") or {}
     print("merchant business_name=%r main_location=%s" % (mm.get("business_name"), mm.get("main_location_id")))
-    begin = (datetime.datetime.utcnow() - datetime.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    begin = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - datetime.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for loc in {cfg["cable_location"], cfg["location"]}:
         ps = fetch_payments(loc, begin)
         descs = {}
@@ -265,9 +265,9 @@ def sync(cfg):
     prev_ok = old.get("ok") or ""
     same = {k: old.get(k) for k in out} == out
     stale = True
-    try: stale = (datetime.datetime.utcnow() - datetime.datetime.strptime(prev_ok, "%Y-%m-%dT%H:%M:%SZ")).total_seconds() > 6 * 3600
+    try: stale = (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - datetime.datetime.strptime(prev_ok, "%Y-%m-%dT%H:%M:%SZ")).total_seconds() > 6 * 3600
     except Exception: pass
-    out["ok"] = prev_ok if (same and not stale) else datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    out["ok"] = prev_ok if (same and not stale) else datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(OUT, "w", encoding="utf-8") as f: json.dump(out, f, indent=1); f.write("\n")
     print("buyers written:", len(buyers), "build:", out["build"])
 

@@ -49,7 +49,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/silent_oath_square.py "$MODE"
-            git add store/silent-oath.json store/silent-oath-purchases.json 2>/dev/null || true
+            git add -A store
             git diff --cached --quiet && { echo "no change"; exit 0; }
             git commit -q -m "Silent Oath store: $MODE (Square)"
             git push -q origin HEAD:main && exit 0
