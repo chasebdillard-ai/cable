@@ -919,7 +919,7 @@ kevin tighe	p	Kevin Tighe	1	Kevin Tighe	3
 julie london	p	Julie London	0	Julie London	1
 bobby troup	p	Bobby Troup	0	Bobby Troup	1
 robert fuller	p	Robert Fuller	0	Robert Fuller	1
-zendaya	p	Zendaya	0	Zendaya	2
+zendaya	p	Zendaya	0	Zendaya	3
 maude apatow	p	Maude Apatow	0	Maude Apatow	1
 alexa demie	p	Alexa Demie	0	Alexa Demie	1
 hunter schafer	p	Hunter Schafer	0	Hunter Schafer	1
@@ -3113,7 +3113,7 @@ richard ayoade	p	Richard Ayoade	1	Richard Ayoade	1
 simon pegg	p	Simon Pegg	1	Simon Pegg	5
 james urbaniak	p	James Urbaniak	1	James Urbaniak	1
 art parkinson	p	Art Parkinson	1	Art Parkinson	1
-charlize theron	p	Charlize Theron	1	Charlize Theron	7
+charlize theron	p	Charlize Theron	1	Charlize Theron	8
 matthew mcconaughey	p	Matthew McConaughey	1	Matthew McConaughey	4
 rooney mara	p	Rooney Mara	1	Rooney Mara	2
 ralph fiennes	p	Ralph Fiennes	1	Ralph Fiennes	6
@@ -3843,7 +3843,7 @@ richard portnow	p	Richard Portnow	1	Richard Portnow	7
 floyd vivino	p	Floyd Vivino	0	Floyd Vivino	1
 ralph tabakin	p	Ralph Tabakin	0	Ralph Tabakin	1
 cu ba nguyen	p	Củ Bà Nguyễn	0	Củ Bà Nguyễn	1
-matt damon	p	Matt Damon	1	Matt Damon	12
+matt damon	p	Matt Damon	1	Matt Damon	13
 minnie driver	p	Minnie Driver	1	Minnie Driver	6
 stellan skarsgard	p	Stellan Skarsgård	0	Stellan Skarsgård	4
 scott william winters	p	Scott William Winters	0	Scott William Winters	1
@@ -3958,7 +3958,7 @@ michaela gallo	p	Michaela Gallo	1	Michaela Gallo	1
 jeremy howard	p	Jeremy Howard	1	Jeremy Howard	3
 gavin grazer	p	Gavin Grazer	1	Gavin Grazer	1
 q orianka kilcher	p	Q'orianka Kilcher	1	Q'orianka Kilcher	1
-john leguizamo	p	John Leguizamo	1	John Leguizamo	11
+john leguizamo	p	John Leguizamo	1	John Leguizamo	12
 goran visnjic	p	Goran Višnjić	1	Goran Višnjić	1
 peter ackerman	p	Peter Ackerman	1	Peter Ackerman	1
 josh hamilton	p	Josh Hamilton	1	Josh Hamilton	2
@@ -4118,7 +4118,7 @@ james remar	p	James Remar	1	James Remar	7
 teddy newton	p	Teddy Newton	1	Teddy Newton	1
 jake steinfeld	p	Jake Steinfeld	1	Jake Steinfeld	1
 stephane roux	p	Stéphane Roux	1	Stéphane Roux	1
-robert pattinson	p	Robert Pattinson	0	Robert Pattinson	3
+robert pattinson	p	Robert Pattinson	0	Robert Pattinson	4
 emilie de ravin	p	Emilie de Ravin	0	Emilie de Ravin	1
 chris cooper	p	Chris Cooper	0	Chris Cooper	6
 lena olin	p	Lena Olin	0	Lena Olin	1
@@ -6307,7 +6307,7 @@ bill nighy	p	Bill Nighy	1	Bill Nighy	5
 david suchet	p	David Suchet	1	David Suchet	2
 shane richie	p	Shane Richie	1	Shane Richie	1
 cory edwards	p	Cory Edwards	1	Cory Edwards	1
-anne hathaway	p	Anne Hathaway	1	Anne Hathaway	5
+anne hathaway	p	Anne Hathaway	1	Anne Hathaway	6
 chazz palminteri	p	Chazz Palminteri	1	Chazz Palminteri	3
 ken marino	p	Ken Marino	1	Ken Marino	2
 preston stutzman	p	Preston Stutzman	1	Preston Stutzman	1
@@ -7756,7 +7756,7 @@ anthony ingruber	p	Anthony Ingruber	0	Anthony Ingruber	1
 alicia vela bailey	p	Alicia Vela-Bailey	0	Alicia Vela-Bailey	1
 ilram choi	p	Ilram Choi	0	Ilram Choi	1
 marion cotillard	p	Marion Cotillard	0	Marion Cotillard	3
-elliot page	p	Elliot Page	0	Elliot Page	5
+elliot page	p	Elliot Page	0	Elliot Page	6
 tom hardy	p	Tom Hardy	0	Tom Hardy	4
 tom berenger	p	Tom Berenger	0	Tom Berenger	5
 claire geare	p	Claire Geare	0	Claire Geare	1
@@ -8683,7 +8683,7 @@ ari graynor	p	Ari Graynor	0	Ari Graynor	1
 bill burr	p	Bill Burr	0	Bill Burr	1
 darren le gallo	p	Darren Le Gallo	0	Darren Le Gallo	1
 gal gadot	p	Gal Gadot	0	Gal Gadot	8
-jon bernthal	p	Jon Bernthal	0	Jon Bernthal	1
+jon bernthal	p	Jon Bernthal	0	Jon Bernthal	2
 amber stevens west	p	Amber Stevens West	0	Amber Stevens West	3
 dustin nguyen	p	Dustin Nguyen	0	Dustin Nguyen	1
 rich eisen	p	Rich Eisen	0	Rich Eisen	1
@@ -11089,7 +11089,7 @@ oscar pearce	p	Oscar Pearce	0	Oscar Pearce	2
 elizabeth olsen	p	Elizabeth Olsen	0	Elizabeth Olsen	3
 frank grillo	p	Frank Grillo	0	Frank Grillo	2
 chadwick boseman	p	Chadwick Boseman	0	Chadwick Boseman	2
-tom holland	p	Tom Holland	0	Tom Holland	3
+tom holland	p	Tom Holland	0	Tom Holland	4
 jim rash	p	Jim Rash	0	Jim Rash	1
 benedict wong	p	Benedict Wong	0	Benedict Wong	2
 karen gillan	p	Karen Gillan	0	Karen Gillan	2
@@ -11108,7 +11108,7 @@ mark anthony brighton	p	Mark Anthony Brighton	0	Mark Anthony Brighton	1
 meera syal	p	Meera Syal	0	Meera Syal	1
 adam pelta pauls	p	Adam Pelta-Pauls	0	Adam Pelta-Pauls	1
 michael b jordan	p	Michael B. Jordan	0	Michael B. Jordan	1
-lupita nyong o	p	Lupita Nyong'o	0	Lupita Nyong'o	1
+lupita nyong o	p	Lupita Nyong'o	0	Lupita Nyong'o	2
 danai gurira	p	Danai Gurira	0	Danai Gurira	1
 winston duke	p	Winston Duke	0	Winston Duke	1
 florence kasumba	p	Florence Kasumba	0	Florence Kasumba	2
@@ -11134,7 +11134,7 @@ laura harrier	p	Laura Harrier	0	Laura Harrier	1
 donald glover	p	Donald Glover	0	Donald Glover	1
 abraham attah	p	Abraham Attah	0	Abraham Attah	1
 selenis leyva	p	Selenis Leyva	0	Selenis Leyva	1
-logan marshall green	p	Logan Marshall-Green	0	Logan Marshall-Green	1
+logan marshall green	p	Logan Marshall-Green	0	Logan Marshall-Green	2
 michael mando	p	Michael Mando	0	Michael Mando	1
 garcelle beauvais	p	Garcelle Beauvais	0	Garcelle Beauvais	2
 tiffany espensen	p	Tiffany Espensen	0	Tiffany Espensen	1
@@ -12177,7 +12177,7 @@ kiana tom	p	Kiana Tom	0	Kiana Tom	1
 james r black	p	James R. Black	0	James R. Black	1
 brent anderson	p	Brent Anderson	0	Brent Anderson	1
 sylvester terkay	p	Sylvester Terkay	0	Sylvester Terkay	1
-samantha morton	p	Samantha Morton	0	Samantha Morton	1
+samantha morton	p	Samantha Morton	0	Samantha Morton	2
 mike binder	p	Mike Binder	0	Mike Binder	1
 jessica capshaw	p	Jessica Capshaw	0	Jessica Capshaw	1
 joel gretsch	p	Joel Gretsch	0	Joel Gretsch	1
@@ -12681,6 +12681,10 @@ lateef crowder dos santos	p	Lateef Crowder Dos Santos	0	Lateef Crowder Dos Santo
 miles doleac	p	Miles Doleac	0	Miles Doleac	1
 jonny coyne	p	Jonny Coyne	0	Jonny Coyne	1
 delaney quinn	p	Delaney Quinn	0	Delaney Quinn	1
+benny safdie	p	Benny Safdie	0	Benny Safdie	1
+himesh patel	p	Himesh Patel	0	Himesh Patel	1
+mia goth	p	Mia Goth	0	Mia Goth	1
+travis scott	p	Travis Scott	0	Travis Scott	1
 1000 lb sisters	s	0	0	1000-lb Sisters	1
 1000 ways to die	s	1	0	1000 Ways to Die	70
 106 and park	s	2	0	106 & Park	62
@@ -15335,15 +15339,16 @@ turbo a power rangers movie	m	1543	1	Turbo: A Power Rangers Movie	1997
 power rangers	m	1544	1	Power Rangers	2017
 mighty morphin power rangers once and always	m	1545	1	Mighty Morphin Power Rangers: Once & Always	2023
 buddy	m	1546	0	Buddy	2026
-action	g	0	0	Action	705
-adventure	g	1	0	Adventure	373
+the odyssey	m	1547	0	The Odyssey	2026
+action	g	0	0	Action	706
+adventure	g	1	0	Adventure	374
 animation	g	2	1	Animation	344
 comedy	g	3	0	Comedy	1109
 crime	g	4	0	Crime	309
 documentary	g	5	0	Documentary	119
-drama	g	6	0	Drama	762
+drama	g	6	0	Drama	763
 family	g	7	1	Family	301
-fantasy	g	8	0	Fantasy	308
+fantasy	g	8	0	Fantasy	309
 horror	g	9	0	Horror	248
 music	g	10	0	Music	154
 mystery	g	11	0	Mystery	132
@@ -15353,7 +15358,7 @@ sci fi	g	14	0	Sci-Fi	381
 sports	g	15	0	Sports	158
 talk and variety	g	16	0	Talk & Variety	48
 thriller	g	17	0	Thriller	346
-war	g	18	0	War	69
+war	g	18	0	War	70
 western	g	19	0	Western	28
 kids	g	20	1	Kids	452
 news	g	21	0	News	32
