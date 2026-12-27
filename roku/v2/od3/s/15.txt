@@ -1776,3 +1776,13 @@ that 70s show s8 e19 sheer heart attack that 70s show	112431
 that 70s show s8 e20 leaving home aint easy that 70s show	112432
 that 70s show s8 e21 love of my life that 70s show	112433
 that 70s show s8 e22 that 70s finale that 70s show	112434
+landman s1 e1 landman landman	112435
+landman s1 e2 dreamers and losers landman	112436
+landman s1 e3 hell has a front yard landman	112437
+landman s1 e4 the sting of second chances landman	112438
+landman s1 e5 where is home landman	112439
+landman s1 e6 beware the second beating landman	112440
+landman s1 e7 all roads lead to a hole landman	112441
+landman s1 e8 clumsy this life landman	112442
+landman s1 e9 wolfcamp landman	112443
+landman s1 e10 the crumbs of hope landman	112444
