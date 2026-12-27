@@ -13,6 +13,10 @@
   "builds_repo": "chasebdillard-ai/game-by-cable",
   "release_tag": "",
   "sales_since": "2026-12-27T00:00:00Z",
-  "link_id": "",
-  "location_note": "Separate Square location 'Game by Cable' (business name 'GbC SILENT OATH', created 2026-12-27 via create-location) so the card statement shows SQ *GBC SILENT OATH; Cable+ stays on LS259Q4EWA3ER."
+  "link_id": "ZCZFL4PM2QVK3MKB",
+  "location_note": "Separate Square location 'Game by Cable' (business name 'GbC SILENT OATH', created 2026-12-27 via create-location) so the card statement shows SQ *GBC SILENT OATH; Cable+ stays on LS259Q4EWA3ER.",
+  "url": "https://square.link/u/U8clghi9",
+  "long_url": "https://checkout.square.site/merchant/ML2FN7N9JWGJW/order/OqwGs8waFObc4TGoRRqt4oSvSLdZY",
+  "order_template_id": "OqwGs8waFObc4TGoRRqt4oSvSLdZY",
+  "link_created_at": "2026-12-27T20:45:44Z"
 }
