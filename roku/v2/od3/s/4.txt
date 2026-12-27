@@ -1,4 +1,3 @@
-behind the music heart behind the music	65440
 behind the music marianne faithfull behind the music	65441
 behind the music milli vanilli behind the music	65442
 behind the music sheryl crow behind the music	65443
@@ -3998,3 +3997,4 @@ murder she wrote s1 e12 broadway malody	69549
 murder she wrote s1 e13 murder to a jazz beat	69550
 judging amy s1 e9	69551
 murder she wrote s1 e14 my johnny lies over the ocean	69552
+designing women s1 e4	69553

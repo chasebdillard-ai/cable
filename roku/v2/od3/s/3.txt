@@ -3639,7 +3639,6 @@ spider man 2 2004	65076
 spider man 3 2007	65077
 harry potter and the chamber of secrets 2002	65078
 harry potter and the prisoner of azkaban 2004	65079
-harry potter and the goblet of fire 2005	65080
 men in black 1997	65081
 men in black ii 2002	65082
 armageddon 1998	65083
@@ -3998,3 +3997,4 @@ behind the music bob marley behind the music	65436
 behind the music chicago behind the music	65437
 behind the music elton john behind the music	65438
 behind the music genesis behind the music	65439
+behind the music heart behind the music	65440
