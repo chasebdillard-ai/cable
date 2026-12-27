@@ -40,7 +40,10 @@ Used by cable-beta for the Roku Beta Project's 2 months of Cable+. A grant goes 
 `/me` returns `gift {src, until}`; play.js passes it to `CABLE_PERKS._ptsSet(until, uid, src)`.
 
 ## Rules
-- Points need a signed-in account. Watch credit = minutes since the last ping (max 5), daily cap; trivia once per
+- Points need a signed-in account. Watch credit = minutes since the last ping (max 5), daily cap; every 30 live minutes earn
+  live30 by themselves (`/watch` answers `got`, `auto:1`); "Still watching?" (`ask:true`) only after `points2.still_min` (default 360 =
+  6 h) of continuous live viewing without a confirmation (12+ min with no ping = new session); until the tap (`/earn/live`) nothing
+  earns and at most 2 blocks bank, which the tap credits (Dec 26 2026); trivia once per
   question per ET day, daily cap; Bingo once per account and per device per airing, 12 wins/hour per IP.
 - Redemption (default 1,000 pts = 7 days) sets `plus_until` on the account; the app turns Cable+ on through
   `CABLE_PERKS._ptsSet` on every device signed in to it, and members-only server actions accept it.

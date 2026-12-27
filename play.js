@@ -1,6 +1,6 @@
 /* Cable Play (2026-12-24, Chase: "Let's add all of those"). Plain ES5 (old Fire TV / TV WebViews). Loaded deferred after app.js.
-   FREE:  Cable Points v2 + Points & Shop (2026-12-25): daily login, finished On Demand episodes/movies (90%+), 30 live minutes with a
-          "Still watching?" tap, 7-day streak, Pick 'Em, Bingo, Trivia; 500 pts = 1 week of Cable+, 1,800 = 1 month; daily cap 60/30;
+   FREE:  Cable Points v2 + Points & Shop (2026-12-25): daily login, finished On Demand episodes/movies (90%+), every 30 live minutes (automatic;
+          "Still watching?" idle check every ~6 h), 7-day streak, Pick 'Em, Bingo, Trivia; 500 pts = 1 week of Cable+, 1,800 = 1 month; daily cap 60/30;
           a Rewards Shop (looks, game boosts, Collectibles, on-air rewards with owner approval, passes). Rules live in the worker (points.js).
           Pick 'Em (predict winners before big events; picks lock at start; owner sets results; season / event leaderboards),
           Cable Bingo (5x5 card of show moments during flagged live shows, first BINGOs go on the airing's winners list),
@@ -104,10 +104,24 @@
     if (!S.playing || /^lock:/.test(S.playing) || S.mode === "settings") return false;
     var ch = c.CH[S.ch]; return !!(ch && ch.id !== "afterdark" && !ch.adult);
   }
+  // Live TV earns every 30 minutes by itself (the worker counts the minutes, daily cap applies). "Still watching?" is only the idle
+  // check: about once every 6 hours of continuous live viewing (Dec 26 2026). A worker that answers auto:1 decides when to ask;
+  // an older worker asks every 30 minutes, so then the app taps for the viewer until its own 6 h clock runs out.
+  var STILL_MS = 6 * 3600000, liveOk = 0, liveLast = 0, askSnooze = 0;
+  function liveGot(j) { if (j && j.got > 0) { toast("\ud83d\udcfa +" + j.got + " Cable Points for watching live", 3000); if (ME) { ME.pts = j.pts; if (j.today != null) ME.today = j.today; } fire(); } }
+  function liveTap(quiet) {
+    api("POST", "/earn/live", { tap: 1, ph: ph() }, function (err, j) { if (err || !j) return; if (j.got) liveGot(j); else if (j.capped && !quiet) toast("Daily points cap reached. More tomorrow!", 3000); });
+  }
   setInterval(function () { // Points v2: live minutes only (On Demand earns per finished title, see odTick)
     var c = C(); if (!tok() || !watching() || (c && c.S && c.S.vod)) return;
+    var now = Date.now(); if (!liveLast || now - liveLast > 12 * 60000) liveOk = now; liveLast = now; // a 12+ minute break starts a new session
     wsec += 30;
-    if (wsec >= 300) { wsec = 0; api("POST", "/watch", { m: 5 }, function (err, j) { if (!err && j && j.ask) stillAsk(); }); }
+    if (wsec >= 300) { wsec = 0; api("POST", "/watch", { m: 5, ph: ph() }, function (err, j) {
+      if (err || !j) return; liveGot(j);
+      if (!j.ask) return;
+      if (!j.auto && Date.now() - liveOk < STILL_MS) { liveTap(true); return; } // older worker: credit the 30 minutes without asking
+      if (Date.now() >= askSnooze) stillAsk();
+    }); }
   }, 30000);
 
   /* ---------------- modal shell (one modal, a stack of views) ---------------- */
@@ -199,7 +213,7 @@
   function invN(k) { return +(ent().inv[k] || 0); }
   function passUntil(k) { var u = ent().unlocks[k]; return u && u.until > Date.now() ? u.until : 0; }
   var CAT = [["plus", "\u2726 Cable+ time"], ["games", "\ud83c\udfae Game boosts"], ["look", "\ud83c\udfa8 Look & feel"], ["collect", "\ud83c\udccf Collectibles"], ["onair", "\ud83d\udcfa On air"], ["early", "\ud83c\udf9f Early & exclusive"], ["drop", "\ud83c\udf81 Monthly drop"]];
-  var EARN = [["login", "Open Cable each day (daily login)"], ["od_ep", "Watch a full On Demand episode (90%+)"], ["od_movie", "Watch a full On Demand movie (90%+)"], ["live30", "30 minutes of live TV (tap \u201cStill watching?\u201d)"],
+  var EARN = [["login", "Open Cable each day (daily login)"], ["od_ep", "Watch a full On Demand episode (90%+)"], ["od_movie", "Watch a full On Demand movie (90%+)"], ["live30", "Every 30 minutes of live TV (a \u201cStill watching?\u201d check every 6 hours)"],
     ["streak7", "7-day login streak bonus (doesn\u2019t count toward the daily cap)"], ["pick", "Each right Pick \u2019Em pick"], ["bingo", "A Cable Bingo line"], ["trivia", "A Trivia Break win"]];
   function shopItems() {
     var L = (ME && ME.shop && ME.shop.items) || [], k = kids();
@@ -346,17 +360,17 @@
       });
     });
   }
-  /* "Still watching?" every 30 minutes of live TV: the tap earns the points (the worker counts the minutes) */
+  /* "Still watching?" about once every 6 hours of continuous live TV: the idle check (live points keep coming every 30 minutes) */
   var ASK = null, askWait = 0;
   function stillAsk() {
     if (ASK || !tok()) return;
     if (CX.top() || H) { askWait = Date.now(); return; }
-    var R = (ME && ME.rates) || {}, n0 = R.live30 || "";
-    var m = ASK = CX.modal({ cls: "cp-still", label: "Still watching?", onClose: function () { ASK = null; clearTimeout(t); } });
-    m.render('<div class="cx-h">\ud83d\udcfa Still watching?</div><div class="cx-sub">Thirty minutes of live TV' + (n0 ? " earns +" + n0 + " Cable Points" : " earns Cable Points") + '. Tap to keep counting.</div><div class="cx-row"><button type="button" class="cx-f cx-b pri cx-auto" data-y="1">\u2714 Yes, still watching</button><button type="button" class="cx-f cx-b" data-y="0">Not now</button></div>');
-    var t = setTimeout(function () { m.close(); }, 90000);
-    m.box.addEventListener("click", function (e) { var b = e.target.closest("[data-y]"); if (!b) return; m.close(); if (b.getAttribute("data-y") !== "1") return;
-      api("POST", "/earn/live", { tap: 1, ph: ph() }, function (err, j) { if (err || !j) return; if (j.got) { toast("\ud83d\udcfa +" + j.got + " Cable Points for watching live", 3000); if (ME) { ME.pts = j.pts; ME.today = j.today; } fire(); } else if (j.capped) toast("Daily points cap reached. More tomorrow!", 3000); }); });
+    var answered = false;
+    var m = ASK = CX.modal({ cls: "cp-still", label: "Still watching?", onClose: function () { ASK = null; clearTimeout(t); if (!answered) askSnooze = Date.now() + 30 * 60000; } });
+    m.render('<div class="cx-h">\ud83d\udcfa Still watching?</div><div class="cx-sub">You\u2019ve been watching live TV for a while. Tap to keep earning Cable Points.</div><div class="cx-row"><button type="button" class="cx-f cx-b pri cx-auto" data-y="1">\u2714 Yes, still watching</button><button type="button" class="cx-f cx-b" data-y="0">Not now</button></div>');
+    var t = setTimeout(function () { m.close(); }, 90000); // no answer in 90 s: nobody is watching, ask again in 30 minutes
+    m.box.addEventListener("click", function (e) { var b = e.target.closest("[data-y]"); if (!b) return; var y = b.getAttribute("data-y") === "1"; answered = y; m.close(); if (!y) return;
+      liveOk = Date.now(); askSnooze = 0; liveTap(false); });
   }
   /* On Demand: a title earns once it is 90% watched (the worker checks the time it really took, from this start) */
   var OD = { tid: "", sent: 0, done: 0, at: 0 };

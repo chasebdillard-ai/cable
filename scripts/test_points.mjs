@@ -114,22 +114,46 @@ await t("the next ET day resets the cap; same title earns again", async () => {
   let [, c] = await call("POST", "/checkin", {}, M.tk); assert.strictEqual(c.got, 10); assert.strictEqual(c.streak, 2);
   const j = await watchOd(M.tk, "ep1", "ep", 1500, 1400, 1300); assert.strictEqual(j.got, 15);
 });
-await t("live TV: 30 minutes + Still watching? tap = 5 / 3", async () => {
+await t("live TV: every 30 minutes earns 5 / 3 by itself; no Still watching? before 6 hours", async () => {
   const G = acct("live"); await call("POST", "/checkin", {}, G.tk);
   let j; for (let i = 0; i < 6; i++) { NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, G.tk); }
-  assert.ok(j.ask); assert.strictEqual(j.live_min, 30);
+  assert.ok(!j.ask); assert.strictEqual(j.got, 3); assert.strictEqual(j.live_min, 0); assert.strictEqual(j.auto, 1); assert.strictEqual(j.still, 360);
   let [, e] = await call("POST", "/earn/live", { tap: 0 }, G.tk); assert.strictEqual(e.got, 0);
-  [, e] = await call("POST", "/earn/live", { tap: 1 }, G.tk); assert.strictEqual(e.got, 3);
-  [, e] = await call("POST", "/earn/live", { tap: 1 }, G.tk); assert.strictEqual(e.got, 0); // no second claim without 30 more minutes
+  [, e] = await call("POST", "/earn/live", { tap: 1 }, G.tk); assert.strictEqual(e.got, 0); // nothing banked: an early tap earns nothing extra
   for (let i = 0; i < 6; i++) { [, j] = await call("POST", "/watch", { m: 5 }, G.tk); } // pinging fast earns no minutes
-  assert.ok(!j.ask);
+  assert.ok(!j.ask); assert.strictEqual(j.got, 0);
   NOW += 20 * 60000; [, e] = await call("POST", "/earn/live", { tap: 1 }, G.tk); assert.strictEqual(e.got, 0);
+});
+await t("live TV: Still watching? after 6 h of continuous viewing; tap credits banked blocks; the free cap still holds", async () => {
+  const T0 = NOW; NOW = Date.parse("Tue 2026-12-29 6:00 AM EST (UTC-05:00)"); // one ET day for the whole test
+  const L = acct("live6h"); // no checkin, so the whole free cap (30) is for live TV: 10 blocks x 3
+  let j, got = 0, asked = -1;
+  for (let i = 1; i <= 72; i++) { NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, L.tk); got += j.got; if (j.ask && asked < 0) asked = i * 5; }
+  assert.strictEqual(asked, 360); assert.strictEqual(got, 30); // 6 h: first ask exactly at 360 live minutes; earning stopped at the daily cap
+  const L2 = acct("live6hb", true); // Cable+ (cap 60 = 12 blocks x 5)
+  got = 0; asked = -1;
+  for (let i = 1; i <= 71; i++) { NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, L2.tk); got += j.got; if (j.ask && asked < 0) asked = i * 5; }
+  assert.strictEqual(got, 55); assert.strictEqual(asked, -1); // 355 minutes: 11 blocks, no ask yet
+  NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, L2.tk); assert.ok(j.ask); assert.strictEqual(j.got, 0); assert.strictEqual(j.live_min, 30); // the 12th block waits for the tap
+  for (let i = 0; i < 6; i++) { NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, L2.tk); assert.ok(j.ask); assert.strictEqual(j.got, 0); }
+  assert.strictEqual(j.live_min, 60); // banked while waiting for the tap (2 blocks max)
+  let [, e] = await call("POST", "/earn/live", { tap: 1 }, L2.tk); assert.strictEqual(e.got, 5); assert.ok(e.capped); assert.strictEqual(e.live_min, 0); // 12th block hits cap 60, 13th is capped
+  NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, L2.tk); assert.ok(!j.ask); // the tap restarts the 6 h clock
+  const L3 = acct("live6hc"); // a 12+ minute break starts a fresh session (and a fresh 6 h clock)
+  for (let i = 1; i <= 60; i++) { NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, L3.tk); }
+  NOW += 30 * 60000;
+  for (let i = 1; i <= 60; i++) { NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, L3.tk); assert.ok(!j.ask); }
+  const L4 = acct("live6hd"); // idle past the ask: banking stops at 2 blocks, so an idle TV can't stockpile
+  for (let i = 1; i <= 72; i++) { NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, L4.tk); }
+  for (let i = 0; i < 40; i++) { NOW += 5 * 60000; [, j] = await call("POST", "/watch", { m: 5 }, L4.tk); }
+  assert.ok(j.ask); assert.strictEqual(j.live_min, 60);
+  NOW = T0;
 });
 await t("live TV: web pings a hair under 5:00 still credit 5 minutes each (leftover seconds carried)", async () => {
   const W = acct("live300"); await call("POST", "/checkin", {}, W.tk);
   let j; [, j] = await call("POST", "/watch", { m: 5 }, W.tk); // first ping
   for (let i = 0; i < 6; i++) { NOW += 299900; [, j] = await call("POST", "/watch", { m: 5 }, W.tk); } // 6 x 4:59.9 (whole-minute floor used to give 4 each = 29)
-  assert.strictEqual(j.live_min, 34); assert.ok(j.ask);
+  assert.strictEqual(j.live_min, 4); assert.ok(!j.ask); assert.strictEqual(j.got, 3); // 34 minutes: one block credited by itself
   const X = acct("livegap"); await call("POST", "/checkin", {}, X.tk); await call("POST", "/watch", { m: 5 }, X.tk);
   NOW += 3 * 3600000; [, j] = await call("POST", "/watch", { m: 5 }, X.tk); assert.strictEqual(j.live_min, 10); // first ping 5 + a long gap credits only 5, no banking
   NOW += 60000; [, j] = await call("POST", "/watch", { m: 5 }, X.tk); assert.strictEqual(j.live_min, 11);

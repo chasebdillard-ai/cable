@@ -32,7 +32,7 @@ import TRIVIA from "./trivia.js";
 import { collectInit, collectRoute } from "./collect.js"; // Cable Collectibles (card packs, Golden Cable Card): see collect.js
 import { soRoute, soEdge, soCreate, soLineup } from "./shoutouts.js"; // On-Air Shoutouts (Cable+), see shoutouts.js
 import { fantasyInit, fantasyRoute } from "./fantasy.js"; // Fantasy Network (Cable+), all of it in fantasy.js
-import { pointsInit, pointsRoute, ptsMe, earn, useItem, pconf, streakNext } from "./points.js"; // Cable Points v2 + Rewards Shop, see points.js
+import { pointsInit, pointsRoute, ptsMe, earn, useItem, pconf, streakNext, liveCredit } from "./points.js"; // Cable Points v2 + Rewards Shop, see points.js
 
 const SITE = "https://watch.cable-tv.workers.dev";
 const ORIGINS = new Set([SITE, "https://chasebdillard-ai.github.io"]);
@@ -396,20 +396,26 @@ export class Play {
     return J({ ok: true, streak: nx.s, got, saver: nx.saver, pts: this.row(u.id).pts, today: this.row(u.id).dearn }, 200, origin);
   }
   async watch(u, b, origin) {
-    // Points v2: one ping per 5 minutes of real live watching (credit = minutes since the last ping, max 5). Every 30 live minutes the
-    // app asks "Still watching?" and the tap (POST /earn/live) earns the points. On Demand earns per finished title (/earn/od/*).
+    // Points v2: one ping per 5 minutes of real live watching (credit = minutes since the last ping, max 5). Every 30 live minutes
+    // earn live30 automatically (daily cap applies). "Still watching?" is only the idle check now (Dec 26 2026, Chase): after
+    // points2.still_min (default 360 = 6 h) of continuous live viewing without a confirmation, pings answer ask:true and stop
+    // earning until the tap (POST /earn/live) confirms, which also credits the minutes banked meanwhile (max 2 blocks).
+    // A new viewing session (no ping for 12+ minutes) starts the 6 h clock fresh. auto:1 tells new apps this worker credits by itself.
     const c = await pconf(this), now = Date.now(); this._pc = c;
     const r0 = this.row(u.id); if (!r0) return J({ ok: true, got: 0 }, 200, origin);
     const r = this.dayRoll(r0);
     const el = r.lastw ? Math.floor((now - r.lastw) / 60000) : 5, mins = Math.max(0, Math.min(5, el, Math.round(+b.m || 0)));
-    if (b.od) { this.sql.exec("UPDATE users SET lastw=? WHERE uid=?", now, u.id); return J({ ok: true, got: 0, pts: r.pts }, 200, origin); }
-    if (mins < 1) { const x = this.row(u.id); return J({ ok: true, got: 0, pts: x.pts, live_min: x.dlive, ask: !!x.liveask }, 200, origin); }
-    const dl = Math.min((this.row(u.id).dlive || 0) + mins, c.live_block_min * 2), ask = dl >= c.live_block_min ? 1 : 0;
+    if (b.od) { this.sql.exec("UPDATE users SET lastw=? WHERE uid=?", now, u.id); return J({ ok: true, got: 0, pts: r.pts, auto: 1 }, 200, origin); }
+    if (mins < 1) { const x = this.row(u.id); return J({ ok: true, got: 0, pts: x.pts, live_min: x.dlive, ask: !!x.liveask, auto: 1, still: c.still_min }, 200, origin); }
     // Carry the leftover seconds when every whole minute since the last ping was credited, so a ping a few ms short of 5:00 (web, 300 s)
     // doesn't lose a minute; after a gap or a capped credit start fresh from now. Never credits more than real elapsed time.
     const lw = r.lastw && el === mins ? r.lastw + mins * 60000 : now;
-    this.sql.exec("UPDATE users SET dwatch=dwatch+?, dlive=?, liveask=?, lastw=? WHERE uid=?", mins, dl, ask, lw, u.id);
-    return J({ ok: true, got: 0, pts: this.row(u.id).pts, live_min: dl, ask: !!ask, block: c.live_block_min }, 200, origin);
+    const fresh = !r.lastw || now - r.lastw > 12 * 60000, lok = fresh || !r.lastok ? now - mins * 60000 : r.lastok; // the first ping covers the 5 minutes before it
+    let dl = Math.min((r.dlive || 0) + mins, c.live_block_min * 2), ask = now - lok >= c.still_min * 60000 ? 1 : 0, got = 0, capped = false;
+    if (!ask && dl >= c.live_block_min) { const x = liveCredit(this, u.id, (await this.plus(u, b.ph)).on, dl, c, now); dl = x.dl; got = x.got; capped = x.capped; }
+    this.sql.exec("UPDATE users SET dwatch=dwatch+?, dlive=?, liveask=?, lastw=?, lastok=? WHERE uid=?", mins, dl, ask, lw, lok, u.id);
+    const x = this.row(u.id);
+    return J({ ok: true, got, capped, pts: x.pts, today: x.dearn, live_min: dl, ask: !!ask, block: c.live_block_min, auto: 1, still: c.still_min }, 200, origin);
   }
   async redeem(u, b, origin) { // old app builds: "redeem" = buy Cable+ time in the Points Shop (same rules: once per month)
     const id = b.id === "plus30" ? "plus30" : "plus7", url = new URL("https://cable-play/shop/buy");

@@ -20,7 +20,7 @@ import { CARDS } from "./collect.js";
 const DAY = 86400000, MIN = 60000;
 export const PDEF = {
   rates: { login: [10, 5], od_ep: [15, 8], od_movie: [25, 13], live30: [5, 3], streak7: [50, 25], pick: [10, 5], bingo: [10, 5], trivia: [10, 5] },
-  cap: [60, 30], expire_days: 90, live_block_min: 30, od_min_frac: 0.9, movie_min_sec: 2700,
+  cap: [60, 30], expire_days: 90, live_block_min: 30, still_min: 360, od_min_frac: 0.9, movie_min_sec: 2700,
 };
 // themes a points unlock can open (Cable+ themes in themes.js; Time Machine '95 has its own day pass, Make Your Own stays Cable+)
 export const THEMES = ["productred", "cableflix", "cableubi", "citysix", "ps2", "gbc", "hogwarts"];
@@ -72,6 +72,11 @@ const fmtN = (n) => String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g,
 
 // ---------- pure rules (unit-tested in scripts/test_points.mjs) ----------
 export const halve = (pts) => Math.ceil(Math.max(0, Math.round(+pts || 0)) / 2);
+export function liveCredit(P, uid, plusOn, dl, c, now) { // every whole 30-minute block of live TV in dl -> live30 (daily cap applies)
+  let got = 0, capped = false, i = 0;
+  while (dl >= c.live_block_min) { dl -= c.live_block_min; const e = earn(P, uid, plusOn, "live30", "lv:" + etDay() + ":" + now + ":" + i++, "30 minutes of live TV"); got += e.got || 0; capped = capped || !!e.capped; }
+  return { dl, got, capped };
+}
 export function capRoom(cap, today, amt) { return Math.max(0, Math.min(amt, cap - today)); }
 export function odQualifies(o) { // {pos, dur, startPos, startedAt, now, frac} -> true when 90%+ was really watched
   const dur = +o.dur || 0, pos = +o.pos || 0, sp = Math.max(0, +o.startPos || 0), frac = o.frac || 0.9;
@@ -89,7 +94,7 @@ export function streakNext(sday, today, streak, hasSaver) { // -> {s, saver}
 
 export function pointsInit(P) {
   const x = (q) => P.sql.exec(q), add = (t, c) => { try { P.sql.exec(`ALTER TABLE ${t} ADD COLUMN ${c}`); } catch (e) {} };
-  add("users", "dearn INTEGER DEFAULT 0"); add("users", "dlive INTEGER DEFAULT 0"); add("users", "last_login INTEGER DEFAULT 0"); add("users", "liveask INTEGER DEFAULT 0");
+  add("users", "dearn INTEGER DEFAULT 0"); add("users", "dlive INTEGER DEFAULT 0"); add("users", "last_login INTEGER DEFAULT 0"); add("users", "liveask INTEGER DEFAULT 0"); add("users", "lastok INTEGER DEFAULT 0");
   add("requests", "prio INTEGER DEFAULT 0");
   x(`CREATE TABLE IF NOT EXISTS pinv (uid TEXT, item TEXT, n INTEGER DEFAULT 0, PRIMARY KEY (uid, item))`);
   x(`CREATE TABLE IF NOT EXISTS punlock (uid TEXT, k TEXT, v TEXT DEFAULT '', until INTEGER DEFAULT 0, t INTEGER, PRIMARY KEY (uid, k))`);
@@ -123,6 +128,7 @@ export async function pconf(P) {
   const c = await P.cfg(), j = (c && c.points2) || {}, v = JSON.parse(JSON.stringify(PDEF));
   if (j.rates && typeof j.rates === "object") for (const k in v.rates) { const a = j.rates[k]; if (Array.isArray(a) && a.length === 2 && a.every((n) => Number.isFinite(+n) && +n >= 0 && +n <= 1000)) v.rates[k] = [Math.round(+a[0]), Math.round(+a[1])]; }
   if (Array.isArray(j.cap) && j.cap.length === 2 && j.cap.every((n) => +n >= 0 && +n <= 10000)) v.cap = [Math.round(+j.cap[0]), Math.round(+j.cap[1])];
+  if (+j.still_min >= 30 && +j.still_min <= 1440) v.still_min = Math.round(+j.still_min); // "Still watching?" idle check, live minutes
   if (+j.expire_days >= 7 && +j.expire_days <= 3650) v.expire_days = Math.round(+j.expire_days);
   const costs = j.costs && typeof j.costs === "object" ? j.costs : {}, off = new Set(Array.isArray(j.off) ? j.off : []);
   v.items = ITEMS.filter((it) => !off.has(it.id)).map((it) => Object.assign({}, it, +costs[it.id] >= 1 && +costs[it.id] <= 100000 ? { cost: Math.round(+costs[it.id]) } : {}));
@@ -215,7 +221,7 @@ export async function ptsMe(P, u, ph) { // the extra fields /me returns (called 
   const used = P.one("SELECT id, item FROM porders WHERE uid=? AND item IN ('plus7','plus30') AND month=? AND refunded=0 LIMIT 1", u.id, mo);
   return {
     v: 2, tier: pl.on ? "plus" : "free", rates: Object.fromEntries(Object.entries(c.rates).map(([k, a]) => [k, a[t]])), rates_both: c.rates,
-    cap: c.cap[t], cap_both: c.cap, today: r.dearn || 0, live_min: r.dlive || 0, live_block: c.live_block_min, live_ask: !!r.liveask,
+    cap: c.cap[t], cap_both: c.cap, today: r.dearn || 0, live_min: r.dlive || 0, live_block: c.live_block_min, live_ask: !!r.liveask, live_still: c.still_min,
     expires: r.pts > 0 && r.last_login ? r.last_login + c.expire_days * DAY : 0, expire_days: c.expire_days,
     inv: inv(P, u.id), unlocks: unlocks(P, u.id), plus_month_used: used ? used.item : "", month: mo,
     orders: P.all("SELECT * FROM porders WHERE uid=? ORDER BY created DESC LIMIT 20", u.id).map((o) => ordOut(o)),
@@ -263,14 +269,14 @@ export async function pointsRoute(P, req, p, b, url, origin, u, H) {
     P.sql.exec("DELETE FROM podplay WHERE uid=? AND tid=?", u.id, tid);
     return J({ ok: true, got: e.got, capped: !!e.capped, dup: !!e.dup, pts: P.row(u.id).pts, today: P.row(u.id).dearn, cap: c.cap[tier(pl.on)] }, 200, origin);
   }
-  if (p === "/earn/live" && req.method === "POST") { // "Still watching?" tap after 30 live minutes
+  if (p === "/earn/live" && req.method === "POST") { // "Still watching?" tap (every 6 h of live TV): confirms someone is watching and credits banked blocks
     const c = await pconf(P), pl = await P.plus(u, b.ph); P._pc = c;
     const r = urow(P, u.id), now = Date.now();
     if (!b.tap) return J({ ok: true, got: 0 }, 200, origin);
-    if ((r.dlive || 0) < c.live_block_min || !r.lastw || now - r.lastw > 12 * MIN) return J({ ok: true, got: 0, live_min: r.dlive || 0 }, 200, origin);
-    P.sql.exec("UPDATE users SET dlive=dlive-?, liveask=0 WHERE uid=?", c.live_block_min, u.id);
-    const e = earn(P, u.id, pl.on, "live30", "lv:" + etDay() + ":" + now, "30 minutes of live TV");
-    return J({ ok: true, got: e.got, capped: !!e.capped, pts: P.row(u.id).pts, today: P.row(u.id).dearn, cap: c.cap[tier(pl.on)] }, 200, origin);
+    if (!r.lastw || now - r.lastw > 12 * MIN) return J({ ok: true, got: 0, live_min: r.dlive || 0 }, 200, origin);
+    const x = liveCredit(P, u.id, pl.on, r.dlive || 0, c, now);
+    P.sql.exec("UPDATE users SET dlive=?, liveask=0, lastok=? WHERE uid=?", x.dl, now, u.id);
+    return J({ ok: true, got: x.got, capped: x.capped, pts: P.row(u.id).pts, today: P.row(u.id).dearn, cap: c.cap[tier(pl.on)], live_min: x.dl }, 200, origin);
   }
   if (p === "/trivia/lifeline" && req.method === "POST") return null; // handled in worker.js (needs the bank)
   // ---- owner ----

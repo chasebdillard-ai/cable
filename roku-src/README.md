@@ -1,5 +1,11 @@
 # Cable for Roku 4.2.0 (source)
 
+4.2.1 rebuild (2026-12-26, Chase): "Still watching?" (Points.brs) is now an idle check about once every 6 hours of continuous live
+viewing, not every 30 minutes. Live TV earns every 30 minutes by itself (cable-play `/watch` answers `got` and `auto:1`; the daily
+cap still applies); the worker answers `ask:true` after 6 h without a confirmation and banks up to 2 blocks until OK. With an older
+worker (no `auto`) the app taps `/earn/live` for the viewer until its own 6 h clock runs out. Not now / no answer = ask again in
+30 minutes. The sleep-timer "Still watching?" (Features.brs sleepCheck) is the viewer's own timer and is unchanged.
+
 4.2.0 rebuild (2026-12-26, Wizarding Week, Chase): until Sat 2027-01-02 11:59 PM ET (`wizOn()`, 1798952340 UTC seconds) the
 default look ("modern") is a wizarding night like the web's wiz/: `themeWizard()` in UI.brs (generated Make-Your-Own shapes:
 near-black slate, smoked surfaces, parchment type, Inter + Cinzel titles, night background images/wiz/bg.jpg, the wizarding

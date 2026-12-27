@@ -2,7 +2,9 @@
 ' the 4.1.0 link-code sign-in (Acct.brs). Same cable-play endpoints and rules as the web app (the worker enforces everything):
 '   daily login  POST /checkin (once a day, at launch / after sign-in)
 '   On Demand    POST /earn/od/start when a title starts, POST /earn/od/done at 90% (the worker checks the real time it took)
-'   live TV      POST /watch {m:5} every 5 minutes of live playing; when it answers ask:true -> "Still watching?" -> POST /earn/live {tap:1}
+'   live TV      POST /watch {m:5} every 5 minutes of live playing; the worker credits every 30 live minutes by itself (auto:1) and
+'                answers ask:true after ~6 h of continuous viewing -> "Still watching?" (idle check) -> POST /earn/live {tap:1}.
+'                An older worker (no auto) asks every 30 minutes: then the app taps for the viewer until its own 6 h clock runs out.
 '   balance, today's progress, earn rates, shop and orders: POST /me ; buying: POST /shop/buy {item}
 ' The Roku shop lists the items the worker marks tv:true (Cable+ time, game boosts, streak saver, badge slot, card pack, First Look
 ' pass): nothing on TV needs typing or picking from a long list. Items that need choices (themes, cards, on-air requests) say
@@ -17,6 +19,9 @@ sub ptsInit()
     m.ptsAskT = invalid
     m.ptsLive = 0
     m.ptsLast = 0
+    m.ptsSess = 0 ' start of this live viewing session / last "Still watching?" yes (seconds)
+    m.ptsSeen = 0
+    m.ptsSnooze = 0
     m.ptsOd = invalid
 end sub
 
@@ -90,7 +95,7 @@ sub onPtsMeRun(ev as Object)
     end if
 end sub
 
-' ---------- live TV: 5-minute pings, "Still watching?" ----------
+' ---------- live TV: 5-minute pings, "Still watching?" every ~6 h ----------
 sub ptsTick(now as Double)
     if not ptsLiveOk()
         m.ptsLast = 0
@@ -101,6 +106,8 @@ sub ptsTick(now as Double)
     if cbNum(m.ptsLast) > 0 then d = now - cbNum(m.ptsLast)
     if d < 0 or d > 15 then d = 5
     m.ptsLast = now
+    if cbNum(m.ptsSeen) <= 0 or now - cbNum(m.ptsSeen) > 720 then m.ptsSess = now ' a 12+ minute break starts a new session
+    m.ptsSeen = now
     m.ptsLive = cbNum(m.ptsLive) + d
     ' 305, not 300: the worker credits whole minutes since the last ping it saw, so a ping that lands a few hundred ms early
     ' (network jitter) would count 4 minutes and push "Still watching?" from 30 to 35 minutes
@@ -122,8 +129,18 @@ sub onPtsWatchRun(ev as Object)
     t = takeTask(ev)
     if t = invalid then return
     if t.code <> 200 or t.obj = invalid then return
-    if cbTrue(t.obj.ask) then ptsStillAsk()
     if m.pts <> invalid and t.obj.pts <> invalid then m.pts.pts = cbNum(t.obj.pts)
+    got = Int(cbNum(t.obj.got))
+    if got > 0 then toast("+" + got.toStr() + " Cable Points for watching live", 3000)
+    if not cbTrue(t.obj.ask) then return
+    now = cbNowSec()
+    if not cbTrue(t.obj.auto) and now - cbNum(m.ptsSess) < 21600
+        ' older worker asks every 30 minutes: credit them without a prompt, the idle check is every 6 hours
+        m.ptsLiveQuiet = true
+        if m.tasks["ptslive"] = invalid then acctReq("ptslive", m.playApi + "/earn/live", "POST", {tap: 1}, acctTok(), "onPtsLive")
+        return
+    end if
+    if now >= cbNum(m.ptsSnooze) then ptsStillAsk()
 end sub
 
 function ptsAskShowing() as Boolean
@@ -142,9 +159,7 @@ sub ptsStillAsk()
         m.ptsAskLater = true
         return
     end if
-    r = ""
-    if m.pts <> invalid and type(m.pts.rates) = "roAssociativeArray" and cbNum(m.pts.rates.live30) > 0 then r = " earns +" + Int(cbNum(m.pts.rates.live30)).toStr() + " Cable Points" else r = " earns Cable Points"
-    modalChoose("Still watching?", "Thirty minutes of live TV" + r + ". Press OK to keep counting.", ["Yes, still watching", "Not now"], "ptsStill")
+    modalChoose("Still watching?", "You" + Chr(8217) + "ve been watching live TV for a while. Press OK to keep earning Cable Points.", ["Yes, still watching", "Not now"], "ptsStill")
     ' like the web app: no answer in 90 seconds counts as "Not now" (nobody is watching)
     if m.ptsAskT = invalid
         m.ptsAskT = CreateObject("roSGNode", "Timer")
@@ -172,7 +187,7 @@ sub onPtsLiveRun(ev as Object)
             m.pts.pts = cbNum(t.obj.pts)
             m.pts.today = cbNum(t.obj.today)
         end if
-    else if cbTrue(t.obj.capped)
+    else if cbTrue(t.obj.capped) and not cbTrue(m.ptsLiveQuiet)
         toast("Daily points cap reached. More tomorrow!", 3000)
     end if
 end sub
@@ -319,7 +334,7 @@ function ptsRows(md as Object) as Object
         end for
         rows.push({l: "More rewards on your phone or computer", r: "", sub: "Themes, cards, shoutouts and on-air picks need typing or choosing: Cable " + Chr(8250) + " Cable Play " + Chr(8250) + " Points & Shop on the web app.", item: invalid, dim: true})
     else if md.tab = 1
-        names = [["login", "Open Cable each day"], ["od_ep", "Finish an On Demand episode (90%+)"], ["od_movie", "Finish an On Demand movie (90%+)"], ["live30", "30 minutes of live TV (press OK on Still watching?)"], ["streak7", "7-day login streak bonus (outside the daily cap)"], ["pick", "Each right Pick " + Chr(8217) + "Em pick (web)"], ["bingo", "A Cable Bingo line (web)"], ["trivia", "A Trivia Break win (web)"]]
+        names = [["login", "Open Cable each day"], ["od_ep", "Finish an On Demand episode (90%+)"], ["od_movie", "Finish an On Demand movie (90%+)"], ["live30", "Every 30 minutes of live TV (a Still watching? check every 6 hours)"], ["streak7", "7-day login streak bonus (outside the daily cap)"], ["pick", "Each right Pick " + Chr(8217) + "Em pick (web)"], ["bingo", "A Cable Bingo line (web)"], ["trivia", "A Trivia Break win (web)"]]
         r = p.rates
         if type(r) <> "roAssociativeArray" then r = {}
         for each n in names
@@ -555,7 +570,14 @@ sub ptsModalDone(action as String, choice as Integer, value as Dynamic)
         ptsBuyNow()
     else if action = "ptsStill"
         if m.ptsAskT <> invalid then m.ptsAskT.control = "stop"
-        if choice = 0 and ptsOn() then acctReq("ptslive", m.playApi + "/earn/live", "POST", {tap: 1}, acctTok(), "onPtsLive")
+        if choice = 0
+            m.ptsSess = cbNowSec()
+            m.ptsSnooze = 0
+            m.ptsLiveQuiet = false
+            if ptsOn() then acctReq("ptslive", m.playApi + "/earn/live", "POST", {tap: 1}, acctTok(), "onPtsLive")
+        else
+            m.ptsSnooze = cbNowSec() + 1800 ' Not now / no answer in 90 s: ask again in 30 minutes, no points meanwhile
+        end if
     else if action = "ptsSignin" and choice = 0
         m.ptsAfterSign = true ' back to this panel once the link code is confirmed (ptsSignedIn)
         acctLinkOpen()
