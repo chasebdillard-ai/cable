@@ -14,7 +14,7 @@ def d(off):  # date string `off` days from NOW
 
 
 def sub(status="ACTIVE", var="V_M", cust="C1", start=-10, ct=20, **kw):
-    s = {"id": "S1", "status": status, "plan_variation_id": var, "customer_id": cust, "start_date": d(start)}
+    s = {"id": "S1", "status": status, "plan_variation_id": var, "customer_id": cust, "start_date": d(start), "_paid": True}
     if ct is not None: s["charged_through_date"] = d(ct)
     s.update(kw); return s
 
@@ -40,19 +40,45 @@ class T(unittest.TestCase):
 
     def test_active_window(self):
         u = ps.access_until(sub(), NOW)
-        self.assertGreater(u, NOW + 21 * DAY); self.assertLess(u, NOW + 24 * DAY)
-        u = ps.access_until(sub(ct=None, start=0), NOW)  # first charge still processing: short grace only
-        self.assertGreater(u, NOW); self.assertLess(u, NOW + 4 * DAY)
+        self.assertGreater(u, NOW + 19 * DAY); self.assertLessEqual(u, NOW + 21 * DAY)  # paid period only, no grace
+        self.assertEqual(ps.access_until(sub(ct=None, start=0), NOW), 0)  # nothing paid yet: off
 
     def test_scheduled_cancel_no_grace(self):
         u = ps.access_until(sub(canceled_date=d(20)), NOW)
-        self.assertLessEqual(u, ps._day(d(20))); self.assertGreater(u, NOW + 19 * DAY)
+        self.assertLessEqual(u, ps._day(d(20))); self.assertGreater(u, NOW + 18 * DAY)
 
     def test_off_states(self):
         for st in ["PENDING", "PAUSED", "CANCELED", "DEACTIVATED", None]:
             self.assertEqual(ps.access_until(sub(st), NOW), 0, st)
         self.assertEqual(ps.access_until(sub(ct=-5), NOW), 0)  # long expired even if status lags
         self.assertEqual(ps.access_until("x", NOW), 0)
+
+    # ---- 2026-12-27 (Chase): never unlock a failed or unpaid payment
+    def test_unpaid_invoice_is_off(self):
+        for st in ["UNPAID", "FAILED", "CANCELED", "PAYMENT_PENDING", "PARTIALLY_PAID", "REFUNDED", "NONE"]:
+            self.assertEqual(ps.access_until(sub(_paid=False, _inv=st, ct=90), NOW), 0, st)
+        s = sub(ct=90); s.pop("_paid")
+        self.assertEqual(ps.access_until(s, NOW), 0)  # not checked = not unlocked
+
+    def test_annotate_uses_newest_issued_invoice(self):
+        inv = {"I1": {"status": "PAID", "created_at": "2026-09-24T10:00:00Z"},
+               "I2": {"status": "UNPAID", "created_at": "2026-12-24T10:00:00Z"},
+               "I3": {"status": "SCHEDULED", "created_at": "2026-12-26T10:00:00Z"}}
+        call = lambda m, p, b=None: (200, {"invoice": inv[p.split("/")[1]]})
+        a = {"id": "A", "status": "ACTIVE", "invoice_ids": ["I3", "I2", "I1"]}
+        b = {"id": "B", "status": "ACTIVE", "invoice_ids": ["I1"]}
+        c = {"id": "C", "status": "ACTIVE"}
+        ps.annotate_invoices([a, b, c], call=call)
+        self.assertEqual((a["_paid"], a["_inv"]), (False, "UNPAID"))
+        self.assertEqual((b["_paid"], b["_inv"]), (True, "PAID"))
+        self.assertEqual((c["_paid"], c["_inv"]), (False, "NONE"))
+        with self.assertRaises(SystemExit):
+            ps.annotate_invoices([{"status": "ACTIVE", "invoice_ids": ["X"]}], call=lambda m, p, b=None: (403, {}))
+        out = ps.compute([dict(sub(), **{"_paid": a["_paid"]}), dict(sub(cust="C2"), **{"_paid": b["_paid"]})],
+                         {"C1": {"email_address": "u@b.co"}, "C2": {"email_address": "p@b.co"}}, VARS, NOW)
+        self.assertEqual(list(out), [ps.code_hash(ps.email_code("p@b.co"))])
+        rep = ps.unpaid_report([dict(sub(), _paid=False, _inv="UNPAID")], {"C1": {"email_address": "u@b.co"}}, VARS)
+        self.assertEqual(rep, [("codes", "UNPAID", [ps.code_hash(ps.email_code("u@b.co"))])])
 
     def test_compute_maps_plans_and_codes(self):
         subs = [sub(), sub(var="V_Y", cust="C2"), sub(var="OTHER", cust="C3"), sub("CANCELED", cust="C4")]

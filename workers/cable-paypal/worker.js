@@ -20,7 +20,7 @@
 // Access: paid (first payment seen) -> until = next_billing_time (or payment time + period) + 2 days slack. Cancelled,
 // suspended or expired subscriptions keep access to the end of the period already paid. Refund / reversal ends it now.
 // After Dark is never sold or unlocked here.
-const PERIOD = { m: 31, q: 92, y: 366 }, LIST = { m: "codes", q: "codes90", y: "codes365" }, DAY = 864e5, SLACK = 2 * DAY;
+const PERIOD = { m: 31, q: 92, y: 366 }, LIST = { m: "codes", q: "codes90", y: "codes365" }, DAY = 864e5, SLACK = 0; // 2026-12-27: no grace past the paid period
 const PLANS = {
   live: { "P-8B631773FY5684026NMXUCIA": "m", "P-0FU12619X7869784BNMXUCIA": "q", "P-4CR12099XW190680DNMXUCIA": "y" },
   sandbox: { "P-5L6303618L072291MNMXUCGY": "m", "P-40281070JW438870CNMXUCGY": "q", "P-2D214036E7171951JNMXUCHA": "y" },
@@ -134,10 +134,16 @@ export class Pay {
       const bi = r.billing_info || {}, lp = bi.last_payment && Date.parse(bi.last_payment.time || ""), nb = Date.parse(bi.next_billing_time || "");
       let paid = row.paid || (lp > 0 ? 1 : 0) || (row.sale_t > 0 ? 1 : 0), until = row.until || 0;
       const status = String(r.status || type.split(".").pop());
+      // 2026-12-27 (Chase): Cable+ is never unlocked for a failed or unpaid payment. Access runs only to the end of the
+      // period a completed payment covers (next_billing_time is a schedule, not a payment, so it no longer extends access),
+      // and a failed renewal, suspension or payment-failure event ends it now. Cancelling keeps the period already paid.
       if (paid) {
-        if (status === "ACTIVE" && nb > 0) until = Math.max(until, nb + SLACK);
-        const base = Math.max(lp || 0, row.sale_t || 0); if (base) until = Math.max(until, base + PERIOD[plan] * DAY + SLACK);
+        const base = Math.max(lp || 0, row.sale_t || 0);
+        if (base) { let end = base + PERIOD[plan] * DAY + SLACK; if (nb > base && nb < end) end = nb; until = Math.max(until, end); }
       }
+      const owed = Number((bi.outstanding_balance && bi.outstanding_balance.value) || 0);
+      if (type === "BILLING.SUBSCRIPTION.PAYMENT.FAILED" || status === "SUSPENDED" || Number(bi.failed_payments_count || 0) > 0 || owed > 0)
+        until = Math.min(until, now);
       const cc = (r.subscriber && r.subscriber.shipping_address && r.subscriber.shipping_address.address && r.subscriber.shipping_address.address.country_code) || row.cc || "";
       if (type === "BILLING.SUBSCRIPTION.ACTIVATED" && !row.id) this.count(cc || "ZZ", "paid_pp");
       this.sql.exec(`INSERT INTO subs (env,id,plan,status,email_h,code,custom_h,until,paid,sale_t,cc,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -151,7 +157,7 @@ export class Pay {
         this.sql.exec("UPDATE subs SET paid=1, sale_t=MAX(sale_t,?), until=?, updated=? WHERE env=? AND id=?", t, until, now, env, row.id);
       } else this.sql.exec("INSERT INTO subs (env,id,plan,status,paid,sale_t,created,updated) VALUES (?,?,?,?,1,?,?,?)", env, r.billing_agreement_id, "m", "PENDING", t, now, now);
       kick = true;
-    } else if ((type === "PAYMENT.SALE.REVERSED" || type === "PAYMENT.SALE.REFUNDED") && r.billing_agreement_id) {
+    } else if ((type === "PAYMENT.SALE.REVERSED" || type === "PAYMENT.SALE.REFUNDED" || type === "PAYMENT.SALE.DENIED") && r.billing_agreement_id) {
       this.sql.exec("UPDATE subs SET until=MIN(until,?), status=?, updated=? WHERE env=? AND id=?", now, type.split(".").pop(), now, env, r.billing_agreement_id);
       kick = true;
     }

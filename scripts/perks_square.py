@@ -19,10 +19,15 @@ How it works (no server, no webhooks):
   4. Cancelled / deactivated subscriptions drop out on the next run. "card.ok" is a heartbeat (re-stamped at least every
      20 h) written only after Square answered; the site shows card checkout only while it is < 48 h old.
 
-Access window per Square subscription status:
-  ACTIVE      -> charged_through_date + 2 days renewal slack (capped at canceled_date when a cancel is scheduled);
-                 no charged_through_date yet (first charge still processing) -> start_date + 2 days
+Access window per Square subscription (2026-12-27, Chase: Cable+ is NEVER unlocked for a failed or unpaid payment):
+  ACTIVE and its latest invoice is PAID -> until the start of charged_through_date (the end of the paid period, no grace;
+                 capped at canceled_date when a cancel is scheduled)
+  ACTIVE but the latest invoice is UNPAID / overdue / FAILED / CANCELED / PAYMENT_PENDING / REFUNDED / no invoice paid yet -> off
+                 (Square advances charged_through_date when it ISSUES a renewal invoice, not when it is paid, so a declined
+                 card used to keep a member unlocked for the whole unpaid period)
   anything else (PENDING, PAUSED, CANCELED, DEACTIVATED) -> off
+Invoices are read with GET invoices/<id> (token needs INVOICES_READ). If invoices can't be read the run stops without
+writing perks.json, so nobody is added or extended on an unverified payment.
 
 Env: SQUARE_ACCESS_TOKEN (production access token with SUBSCRIPTIONS_READ + CUSTOMERS_READ), SQUARE_LOCATION_ID
 (defaults to perks.json card.location). SQUARE_VIA_PROXY=1 sends no auth header (Hark sandbox proxy adds it).
@@ -111,17 +116,57 @@ def _day(s):
 
 
 def access_until(sub, now):
-    """Unix seconds until which this Square subscription unlocks Cable+, or 0."""
+    """Unix seconds until which this Square subscription unlocks Cable+, or 0. Needs sub["_paid"] is True (set by
+    annotate_invoices: the subscription's latest invoice is PAID); anything else is off."""
     if not isinstance(sub, dict) or sub.get("status") != "ACTIVE": return 0
+    if sub.get("_paid") is not True: return 0
     ct = _day(sub.get("charged_through_date"))
-    if ct: u = ct + 2 * DAY
-    else:
-        st = _day(sub.get("start_date"))
-        if not st: return 0
-        u = st + 2 * DAY
+    if not ct: return 0
+    u = ct - DAY  # start of the charged-through day (UTC-12): the paid period's end, no renewal grace
     cd = _day(sub.get("canceled_date"))
-    if cd: u = min(u, max(cd, ct))
+    if cd: u = min(u, cd - DAY)
     return u if u > now else 0
+
+
+IGNORE_INV = ("DRAFT", "SCHEDULED")  # not issued yet: say nothing about whether the current period is paid
+
+
+def latest_invoice(sub, call):
+    """-> (status of the newest issued invoice of this subscription or "", ok). ok False = Square refused/failed."""
+    ids = [i for i in (sub.get("invoice_ids") or []) if i][:4]  # Square lists them newest first; read a few and sort
+    best = None
+    for iid in ids:
+        st, j = call("GET", "invoices/%s" % iid)
+        if st != 200 or not isinstance(j.get("invoice"), dict):
+            return "", False
+        inv = j["invoice"]
+        if inv.get("status") in IGNORE_INV: continue
+        k = str(inv.get("created_at") or "")
+        if best is None or k > best[0]: best = (k, str(inv.get("status") or ""))
+    return (best[1] if best else ""), True
+
+
+def annotate_invoices(subs, call=None):
+    """Sets s["_inv"] (latest invoice status) and s["_paid"] (True only when it is PAID) on every ACTIVE subscription.
+    Raises SystemExit when Square won't give the invoices, so the run writes nothing unverified."""
+    call = call or sq_soft
+    for s in subs:
+        if s.get("status") != "ACTIVE": s["_paid"] = False; continue
+        status, ok = latest_invoice(s, call)
+        if not ok: raise SystemExit("Square invoices could not be read (needs INVOICES_READ); perks.json left unchanged.")
+        s["_inv"] = status or "NONE"
+        s["_paid"] = status == "PAID"
+
+
+def unpaid_report(subs, customers, list_of_var):
+    """[(list, inv status, [hashes])] for ACTIVE subscriptions whose latest invoice isn't paid. Hashes only (no names)."""
+    out = []
+    for s in subs:
+        if s.get("status") != "ACTIVE" or s.get("_paid") is True: continue
+        c = customers.get(s.get("customer_id")) or {}
+        hs = sorted(code_hash(x) for x in (email_code(c.get("email_address")), phone_code(c.get("phone_number"))) if x)
+        out.append((list_of_var.get(s.get("plan_variation_id"), "?"), s.get("_inv") or "?", hs))
+    return out
 
 
 def compute(subs, customers, list_of_var, now):
@@ -394,6 +439,7 @@ def continue_sales(all_subs, extra, location, now, call=None, window_days=7):
     for s in all_subs:
         then = thens.get(s.get("plan_variation_id"))
         if not then or s.get("status") != "ACTIVE": continue
+        if s.get("_paid") is False: continue  # sale month not paid: never continue it
         ct = s.get("charged_through_date")
         cust = s.get("customer_id")
         if not ct or not cust: continue  # first month not paid yet
@@ -450,13 +496,17 @@ def main():
     all_subs = fetch_subs(location)
     subs = [s for s in all_subs if s.get("plan_variation_id") in list_of_var]
     customers = fetch_customers(s.get("customer_id") for s in subs)
+    annotate_invoices(subs)
+    for lst, inv, hs in unpaid_report(subs, customers, list_of_var):
+        print("::notice::unpaid subscription locked out: plan=%s latest_invoice=%s hashes=%s" % (lst, inv, ",".join(hs)))
     active = compute(subs, customers, list_of_var, now)
     n_sq = len(active)
     pp_hashes = merge_paypal(active, fetch_paypal(), cfg, now)
     if sorted((card.get("pp") or [])) != pp_hashes:
         cfg.setdefault("card", {})["pp"] = pp_hashes
     old_n = len(cfg.get("subs") or {})
-    if old_n >= 4 and not n_sq and "--force" not in sys.argv:
+    verified = any(s.get("_inv") not in (None, "NONE") for s in subs)  # Square really answered with invoices
+    if old_n >= 4 and not n_sq and not verified and "--force" not in sys.argv:
         raise SystemExit("Square returned no active members but perks.json has %d; refusing to drop everyone (re-run with --force if right)." % old_n)
     changed = apply(cfg, active, now)
     resend_key = os.environ.get("RESEND_API_KEY", "").strip()
