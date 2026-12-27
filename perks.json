@@ -81,7 +81,9 @@
     "1157e29ea79b8f",
     "2455e9f5a6243",
     "19bc06026166f6",
+    "14c5f6a2655ed5",
     "16d7dbd030310",
+    "1ca2fe965344b2",
     "1fcee7a2b0b33e",
     "52bfbc40655c8",
     "5bf862fae9935"
@@ -227,13 +229,13 @@
     "35a964a82e983",
     "8b698241ec9d5",
     "153519b9f7a7a4",
-    "109ffe0b1d0947",
-    "123f3aedd506f1",
     "14a39280fbf478",
     "16782b13236542",
     "19885fe79f9318",
     "2ceace7b91769",
-    "55b816f974ce7"
+    "55b816f974ce7",
+    "109ffe0b1d0947",
+    "123f3aedd506f1"
   ],
   "codes365": [
     "ac7b239f2ba10",
@@ -383,7 +385,7 @@
         "variation": "LUWQ2NY3LMEKSGROJWHFAPCW"
       }
     ],
-    "ok": "2026-12-26T18:26:14Z",
+    "ok": "2026-12-27T02:15:00Z",
     "by": "Square",
     "location": "LS259Q4EWA3ER",
     "plan": "AHMA5H45MNRSLRCAOHVMCDFP",
@@ -421,12 +423,18 @@
         "per": "year",
         "note": "Old price variation: existing members are moved to the new price at their next billing date (Square SWAP_PLAN). Keep so they stay unlocked."
       }
+    ],
+    "pp": [
+      "14c5f6a2655ed5",
+      "1ca2fe965344b2"
     ]
   },
   "subs": {
     "109ffe0b1d0947": 1806148800000,
     "123f3aedd506f1": 1806148800000,
+    "14c5f6a2655ed5": 1801188856000,
     "16d7dbd030310": 1800878400000,
+    "1ca2fe965344b2": 1801188856000,
     "1fcee7a2b0b33e": 1800878400000,
     "52bfbc40655c8": 1801051200000,
     "5bf862fae9935": 1801051200000
