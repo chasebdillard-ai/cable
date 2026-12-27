@@ -12,7 +12,7 @@
     "fullscreen"
   ],
   "orientation": "any",
-  "background_color": "#f7f7f5",
+  "background_color": "#0a0b10",
   "theme_color": "#050a1f",
   "categories": [
     "entertainment",
@@ -22,19 +22,19 @@
   ],
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "wiz/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "wiz/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "wiz/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -48,7 +48,7 @@
       "url": "./?start=tv",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "wiz/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -61,7 +61,7 @@
       "url": "./?start=guide",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "wiz/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -74,7 +74,7 @@
       "url": "./?start=od",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "wiz/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -87,7 +87,7 @@
       "url": "./?start=search",
       "icons": [
         {
-          "src": "icon-192.png",
+          "src": "wiz/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

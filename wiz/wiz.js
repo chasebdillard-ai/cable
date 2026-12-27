@@ -1,7 +1,8 @@
 /* Cable "Wizarding Week" (2026-12-26 to Sat 2027-01-02 11:59 PM ET = 1798952340000, Chase). Plain ES5, loaded (deferred) only
    while index.html's boot snippet found the week on (window.__wiz). Everything here acts only on the default look
    (no data-theme); a viewer on another theme keeps it untouched. At END the look switches itself off on open screens too,
-   and .github/workflows/retire-wizweek.yml removes the files after the week.
+   unless the viewer picked the "Wizarding Week" Cable+ theme (themes.js), which keeps it on after the week. The files stay;
+   .github/workflows/retire-wizweek.yml only puts the app icons back to Marble on 2027-01-03.
    - The Sorting: the first time each profile opens Cable this week it is asked to pick a house (or let the Hat decide).
      The house tints focus rings, progress bars and accents app-wide. Settings > "Wizarding Week: House" changes it.
    - Lumos / Nox: Settings > "Wizarding Week: Light" (Nox = darker room mode: dimmer panels, no embers).
@@ -11,6 +12,10 @@
 (function (W, D) {
   "use strict";
   var Z = W.__wiz; if (!Z || W.CABLE_WIZ) return;
+  /* 2026-12-26: after END the look lives on as the "Wizarding Week" Cable+ member theme (themes.js id "wizarding", kept as
+     localStorage cable_theme=wizarding with no data-theme attribute). themes.js calls CABLE_WIZ.enable()/off() when it is picked or left. */
+  function picked() { if (Z.force) return true; try { return localStorage.getItem("cable_theme") === "wizarding"; } catch (e) { return false; } } /* Z.force: themes.js picker preview */
+  function week() { return Date.now() < (Z.end || 1798952340000) || /[?&]wiz=1/.test(location.search); }
   var END = Z.end || 1798952340000, R = D.documentElement, LS = "cable_wiz";
   var HOUSES = [
     { k: "g", n: "Gryffindor", e: "\ud83e\udd81", c: "200,44,56", t: "Brave, daring, a little reckless" },
@@ -45,8 +50,12 @@
     ["wz-amb", "wz-ink", "wz-flash"].forEach(function (id) { var e = D.getElementById(id); if (e && e.parentNode) e.parentNode.removeChild(e); });
     icons(false);
   }
-  if (Date.now() >= END && !/[?&]wiz=1/.test(location.search)) { off(); return; }
-  var left = END - Date.now(); if (left > 0 && left < 2147483647) setTimeout(off, left + 500);
+  function enable() {
+    if (!R.classList.contains("hpw")) { R.classList.add("hpw"); var hk = house(); if (hOf(hk)) R.classList.add("wz-" + hk); if (nox()) R.classList.add("wz-nox"); }
+    if (!D.getElementById("wz-css")) { var l = D.createElement("link"); l.id = "wz-css"; l.rel = "stylesheet"; l.href = Z.c; D.head.appendChild(l); }
+    icons(true); amb(); maybeSort();
+  }
+  var left = END - Date.now(); if (left > 0 && left < 2147483647) setTimeout(function () { if (!picked()) off(); }, left + 500);
 
   /* ---------- favicon / touch icon ---------- */
   var ICO = [];
@@ -210,8 +219,8 @@
     W.CX.act("wiznox", function () { setNox(!nox()); toast(nox() ? "Nox \u2014 lights down" : "Lumos \u2014 lights up", 2000); });
   }
 
-  W.CABLE_WIZ = { on: on, end: END, houses: HOUSES, house: house, setHouse: setHouse, nox: nox, setNox: setNox, sort: openSort, burst: burst, ink: inkReveal, off: off };
-  function label() { try { var T = W.CABLE_THEME && W.CABLE_THEME.THEMES; if (T && T[0] && T[0].id === "modern" && !/Wizarding/.test(T[0].label)) { T[0].label = "Wizarding Week (Cable default)"; T[0].desc = "Cable's default look this week: a moody wizarding night in your house colours. Back to Cable Marble after Jan 2."; } } catch (e) {} }
-  function init() { icons(true); label(); setTimeout(label, 1500); watch(); amb(); maybeSort(); }
+  W.CABLE_WIZ = { on: on, end: END, week: week, picked: picked, enable: enable, houses: HOUSES, house: house, setHouse: setHouse, nox: nox, setNox: setNox, sort: openSort, burst: burst, ink: inkReveal, off: off };
+  function label() { if (!week()) return; try { var T = W.CABLE_THEME && W.CABLE_THEME.THEMES; if (T && T[0] && T[0].id === "modern" && !/Wizarding/.test(T[0].label)) { T[0].label = "Wizarding Week (Cable default)"; T[0].desc = "Cable's default look this week: a moody wizarding night in your house colours. Back to Cable Marble after Jan 2."; } } catch (e) {} }
+  function init() { watch(); if (!week() && !picked()) { off(); return; } icons(true); label(); setTimeout(label, 1500); amb(); maybeSort(); }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", init); else init();
 })(window, document);

@@ -199,7 +199,7 @@ sub settingsOpen(k as String)
         if k = "bgaudio" then sub1 = "Audio only covers the picture and keeps the sound going (Roku can't play in the background after Cable closes)."
         if k = "ts" then sub1 = "Makes the text in Cable bigger."
         if k = "hc" then sub1 = "Brighter text on darker surfaces."
-        if k = "wizh" then sub1 = "Wizarding Week, until Jan 2: your house colours light up Cable on this profile."
+        if k = "wizh" then sub1 = "Wizarding Week: your house colours light up Cable on this profile."
         if k = "lite" then sub1 = "Turns off the animations (intro, pop-ups, the Cable Guide scroll and the ticker crawl) so Cable runs lighter on older Rokus."
         if k = "cs" or k = "cb" then sub1 = "Applies to programs that carry captions. Your Roku's own caption settings (Settings > Accessibility) can override these."
         modalList(setItems()[m.stSel].l, sub1, items, "set")
@@ -334,7 +334,7 @@ sub wizSortAsk()
     if m.modals <> invalid and m.modals.count() > 0 then return
     if m.mode = "intro" then return
     items = [{l: "Gryffindor  " + Chr(183) + "  brave, daring", val: "g"}, {l: "Slytherin  " + Chr(183) + "  ambitious, cunning", val: "s"}, {l: "Ravenclaw  " + Chr(183) + "  clever, curious", val: "r"}, {l: "Hufflepuff  " + Chr(183) + "  loyal, kind", val: "h"}, {l: "Let the Hat decide", val: "?"}, {l: "Not now", val: "u"}]
-    modalList("The Sorting", "Wizarding Week, until Jan 2: pick your house and Cable lights up in its colours on this profile. Change it any time in Settings.", items, "wizsort", 4)
+    modalList("The Sorting", "Wizarding Week: pick your house and Cable lights up in its colours on this profile. Change it any time in Settings.", items, "wizsort", 4)
 end sub
 
 sub wizSortDone(choice as Integer, value as Dynamic)

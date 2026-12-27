@@ -126,8 +126,8 @@
   /*WIZWEEK*/ /* 2026-12-26 Wizarding Week (until Sat 2027-01-02 11:59 PM ET, wiz/wiz.js): on the default look the bouncing logo is
      replaced by a wand that waves through the air leaving a trail of gold light, then flicks and the wizarding Cable logo
      materializes in a burst of sparks. Same length (~2.4 s), same skip (tap / any key), transforms + opacity only, a short
-     trail of small dots (fewer on TVs); reduced motion gets the plain fade. Removed by retire-wizweek.yml. */
-  var WZ = !!(W.__wiz && W.__wiz.on && Date.now() < (W.__wiz.end || 0) + (/[?&]wiz=1/.test(q) ? 9e12 : 0) && !D.documentElement.hasAttribute("data-theme"));
+     trail of small dots (fewer on TVs); reduced motion gets the plain fade. After the week it plays for the "Wizarding Week" Cable+ theme (window.__wiz.pick). */
+  var WZ = !!(W.__wiz && W.__wiz.on && (W.__wiz.pick || Date.now() < (W.__wiz.end || 0) + (/[?&]wiz=1/.test(q) ? 9e12 : 0)) && !D.documentElement.hasAttribute("data-theme"));
   if (WZ) css += "" +
     "#cbi.wz{background:#07080b;color:#f1ebdf}" +
     "#cbi.wz .cbi-bg{background:radial-gradient(46% 38% at 50% 48%,rgba(var(--hc,212,172,104),.20),rgba(0,0,0,0) 70%),radial-gradient(60% 50% at 85% 0%,rgba(40,50,72,.55),rgba(0,0,0,0) 70%),#07080b url(wiz/night.jpg) center/cover no-repeat}" +

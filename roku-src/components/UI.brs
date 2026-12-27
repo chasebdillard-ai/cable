@@ -13,9 +13,10 @@ end sub
 
 ' apply a theme by id (custom = user colors on generic shapes)
 sub themeSet(id as String)
-    ' 2026-12-26 Wizarding Week: the default look ("modern") is the wizarding night until Sat 2027-01-02 11:59 PM ET
-    if id = "modern" and wizOn()
-        themeWizard()
+    ' 2026-12-26 Wizarding Week: the default look ("modern") is the wizarding night until Sat 2027-01-02 11:59 PM ET;
+    ' after that it stays a Cable+ member theme ("wizarding" in the Cable Era Themes list, perksLapse() drops it like the others)
+    if id = "wizarding" or (id = "modern" and wizOn())
+        themeWizard(id = "wizarding")
         return
     end if
     t = m.themes[id]
@@ -32,7 +33,8 @@ end sub
 ' Until 2027-01-02 23:59 EST (1798952340 UTC seconds) the default look is a moody wizarding night: near-black slate,
 ' smoked surfaces, parchment type, Cinzel titles, the wizarding Cable logo, and the profile's house colour on focus,
 ' progress and the live line (Settings > Wizarding Week: House, or the Sorting after the intro). Built on the generated
-' "Make Your Own" shapes (genSurf), so no extra 9-patches. After the end date it is the normal Marble look again by itself.
+' "Make Your Own" shapes (genSurf), so no extra 9-patches. After the end date the default is the normal Marble look again by itself,
+' and Cable+ members can keep it as the "Wizarding Week" theme (data/themes.json "wizarding", 4.2.0 rebuild 2026-12-26).
 function wizOn() as Boolean
     d = CreateObject("roDateTime")
     return d.AsSeconds() < 1798952340
@@ -52,7 +54,7 @@ function wizHouseLabel() as String
     return hs.n
 end function
 
-sub themeWizard()
+sub themeWizard(picked = false as Boolean)
     T = {}
     for each k in m.themes["custom"]
         T[k] = m.themes["custom"][k]
@@ -65,8 +67,17 @@ sub themeWizard()
     T.cv = cv
     T.gen = true
     T.id = "wizard"
-    T.label = "Wizarding Week (Cable default)"
-    T.era = "2026 " + Chr(183) + " until Jan 2"
+    if picked
+        T.label = "Wizarding Week"
+        T.era = "2026 " + Chr(183) + " Wizarding"
+        T.member = 1
+        T.pick = "wizarding"
+    else
+        T.label = "Wizarding Week (Cable default)"
+        T.era = "2026 " + Chr(183) + " until Jan 2"
+        T.member = 0
+        T.pick = "modern"
+    end if
     T.logo = "wiz"
     T.fb = "inter"
     T.fh = "cinzel"

@@ -165,7 +165,17 @@
     }
   ];
   /* 2026-12-22: on the redesign (html.cbeta) the default look is white marble (beta/beta.css); classic (?beta=0) keeps navy Porcelain */
-  if (/(^|\s)cbeta(\s|$)/.test(D.documentElement.className)) { THEMES[0].label = "Cable Marble"; THEMES[0].color = "#f7f7f5"; THEMES[0].desc = "Cable's main look: white marble with light grey accents, charcoal type and the marble Cable logo."; }
+  if (/(^|\s)cbeta(\s|$)/.test(D.documentElement.className)) { THEMES[0].label = "Cable Marble"; THEMES[0].color = "#f7f7f5"; THEMES[0].desc = "Cable's main look: white marble with light grey accents, charcoal type and the marble Cable logo.";
+    /* 2026-12-26 (Chase): Wizarding Week is Cable's default look until Sat 2027-01-02 11:59 PM ET (index.html <!--wiz--> + wiz/), and a
+       Cable+ member theme from now on. It is the redesign's default look plus the wiz/ layer, so it only exists on the redesign: applyTheme
+       keeps NO data-theme attribute for it (the wiz CSS is scoped to :not([data-theme])) and turns the layer on/off through wizMode(). */
+    for (var wi = 0; wi < THEMES.length; wi++) if (THEMES[wi].id === "hogwarts") { THEMES.splice(wi + 1, 0, {
+      id: "wizarding", member: 1,
+      label: "Wizarding Week",
+      era: "2026 \u00b7 Wizarding",
+      color: "#0a0b10",
+      desc: "A moody wizarding night: smoked glass, parchment type, the wizarding Cable logo and wand intro, the Sorting with your house's colours, and Lumos / Nox in Settings."
+    }); break; } }
 
   var ALIASES = {
     "modern": "modern", "default": "modern", "2026": "modern", "porcelain": "modern", "cableporcelain": "modern", "navy": "modern",
@@ -186,6 +196,7 @@
     "ps2": "ps2", "cablestation2": "ps2", "cablestation": "ps2", "playstation2": "ps2",
     "gbc": "gbc", "cableboycolor": "gbc", "cableboy": "gbc", "gameboycolor": "gbc",
     "hogwarts": "hogwarts", "cableandthesorcererstheme": "hogwarts", "sorcerer": "hogwarts", "harrypotter": "hogwarts", "wizard": "hogwarts",
+    "wizarding": "wizarding", "wizardingweek": "wizarding", "wizweek": "wizarding", "wiz": "wizarding", "lumos": "wizarding",
     "dplus": "dplus", "thisisntlikedisneyplusatall": "dplus", "thisisntlikedisneyatall": "dplus", "disneyplus": "dplus", "disney": "dplus",
     "western": "western", "classicwestern": "western", "wildwest": "western", "oldwest": "western", "cowboy": "western", "rodeo": "western",
     "timemachine": "timemachine", "timemachine95": "timemachine", "tm": "timemachine", "1995": "timemachine", "cable95": "timemachine", "cableguide95": "timemachine",
@@ -194,7 +205,32 @@
 
   function normalize(v) {
     var k = String(v || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-    return ALIASES[k] || "modern";
+    var id = ALIASES[k] || "modern";
+    return id === "wizarding" && !/(^|\s)cbeta(\s|$)/.test(D.documentElement.className) ? "modern" : id;
+  }
+
+  /* Wizarding Week layer (wiz/wiz.js): on for the picked/previewed "wizarding" theme; when leaving it, off again unless the
+     week's default-look takeover is still running (index.html sets window.__wiz for that). */
+  function wizMode(want) {
+    var R = D.documentElement, Z = W.CABLE_WIZ, S = W.__wizsrc;
+    if (want) {
+      if (Z) { if (W.__wiz) W.__wiz.force = 1; Z.enable(); return; }
+      if (!S || W.__wizLoading) return;
+      W.__wizLoading = 1;
+      W.__wiz = W.__wiz || { on: 1, end: S.end, c: S.c, j: S.j };
+      W.__wiz.pick = 1; W.__wiz.force = 1;
+      if (!/(^|\s)hpw(\s|$)/.test(R.className)) R.className += " hpw";
+      if (!D.getElementById("wz-css")) { var l = D.createElement("link"); l.id = "wz-css"; l.rel = "stylesheet"; l.href = S.c; D.head.appendChild(l); }
+      var s = D.createElement("script"); s.src = S.j; s.onload = function () { W.__wizLoading = 0; if (W.CABLE_WIZ && W.__wiz.force) W.CABLE_WIZ.enable(); }; D.head.appendChild(s);
+      return;
+    }
+    if (W.__wiz) W.__wiz.force = 0;
+    var off0 = false; try { off0 = localStorage.getItem("cable_wiz_off") === "1"; } catch (e) {}
+    var week = !!W.__cbeta && (Date.now() < ((S && S.end) || 1798952340000) || /[?&]wiz=1/.test(location.search)) && !off0;
+    if (!week && /(^|\s)hpw(\s|$)/.test(R.className)) {
+      if (Z) Z.off();
+      else { R.className = R.className.replace(/(^|\s)(hpw|wz-[gsrh]|wz-nox)(?=\s|$)/g, " "); var c = D.getElementById("wz-css"); if (c && c.parentNode) c.parentNode.removeChild(c); }
+    }
   }
 
   function findTheme(id) {
@@ -211,8 +247,10 @@
   function applyTheme(id, save) {
     var t = findTheme(normalize(id));
     if (save !== false && !perksOK(t)) { if (W.CABLE_PERKS) W.CABLE_PERKS.nag(t.label + " theme"); t = findTheme("modern"); var cur0 = currentId(); if (cur0 && cur0 !== t.id && perksOK(findTheme(cur0))) t = findTheme(cur0); }
-    if (t.id === "modern") D.documentElement.removeAttribute("data-theme");
+    if (t.id === "modern" || t.id === "wizarding") D.documentElement.removeAttribute("data-theme");
     else D.documentElement.setAttribute("data-theme", t.id);
+    if (save !== false) { try { localStorage.setItem(LS_KEY, t.id); } catch (e) {} }
+    wizMode(t.id === "wizarding");
     paintCustom(t.id === "custom");
 
     var meta = D.querySelector('meta[name="theme-color"]');

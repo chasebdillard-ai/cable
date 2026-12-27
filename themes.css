@@ -1895,3 +1895,10 @@ html.cbeta[data-theme="timemachine"] .bxs-top.focus .bxs-tt b{color:#0a1240}
 html.cbeta[data-theme="timemachine"] .bxs-pp{background:none!important;border:0!important;color:#fff}
 html.cbeta[data-theme="timemachine"] .bxs-ini{background:var(--tmbev);color:#ffe27a;border:2px solid #6f8cff;font-family:CableVT,monospace;font-size:2rem}
 html.cbeta[data-theme="timemachine"] .bxs-pp.focus .bxs-ini,html.cbeta[data-theme="timemachine"] .bxs-pp:hover .bxs-ini{box-shadow:0 0 0 3px #fff35a,0 0 0 6px #e8312a!important}
+/* 2026-12-26 Wizarding Week (Cable+ theme after the week; themes.js id "wizarding") picker preview */
+.tp-pv.m-wizarding{background:radial-gradient(2px 2px at 18% 30%,#f1ebdf,transparent),radial-gradient(2px 2px at 70% 18%,#f1ebdf,transparent),radial-gradient(80% 70% at 50% 110%,rgba(214,170,92,.28) 0,transparent 70%),radial-gradient(90% 70% at 80% -10%,#1a2030 0,transparent 70%),#0a0b10;border:1px solid rgba(226,182,98,.35);color:#f1ebdf}
+.tp-pv.m-wizarding .tp-pv-top span{color:#f1ebdf;font-family:Cinzel,"Palatino Linotype",Georgia,serif;letter-spacing:.08em}
+.tp-pv.m-wizarding .tp-pv-top b{color:#e2b662}
+.tp-pv.m-wizarding .tp-pv-grid i{background:rgba(27,30,39,.92);color:#f1ebdf;border:1px solid rgba(226,182,98,.22);border-radius:6px}
+.tp-pv.m-wizarding .tp-pv-grid i.hi{background:linear-gradient(180deg,#f3dcaa 0%,#e2b662 45%,#a87c34 100%);color:#14100a}
+.tp-pv.m-wizarding .tp-pv-grid i.ch{justify-content:center}

@@ -449,10 +449,15 @@ sub perksModalDone(action as String, choice as Integer, value as Dynamic)
 end sub
 
 ' ---------- Cable Era themes (themes.js picker) ----------
+function themeCurId() as String
+    if m.T <> invalid and m.T.pick <> invalid then return m.T.pick
+    return m.T.id
+end function
+
 sub themePicker()
     sel = 0
     for i = 0 to m.themeOrder.count() - 1
-        if m.themeOrder[i] = m.T.id then sel = i
+        if m.themeOrder[i] = themeCurId() then sel = i
     end for
     modalCustom("theme", themeDraw, themeKey, {sel: sel + 1, top: 0})
 end sub
@@ -490,7 +495,7 @@ sub themeDraw(md as Object)
         dcol = tc("txt2")
         if foc then dcol = tc("focus")
         mkPara(g, cbStr(t.desc), x + 16, y + 166, 340, 96, "b", 400, 16, dcol, 4)
-        if t.id = m.T.id then mkLbl(g, Chr(10003) + " ON", x + 300, y + 22, 50, 24, "b", 800, 15, "0x3DDC97FF", "right")
+        if t.id = themeCurId() then mkLbl(g, Chr(10003) + " ON", x + 300, y + 22, 50, 24, "b", 800, 15, "0x3DDC97FF", "right")
     end for
 end sub
 
