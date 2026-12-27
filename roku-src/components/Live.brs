@@ -392,7 +392,10 @@ sub slateDraw()
 end sub
 
 ' corner bug (web #bug): white logo, 42% opacity, top-left, bottom-left, top-right, or bottom-right
+' Live TV only (incl. Start Over / Catch Up, which are time-shifted live on the same channel). On Demand and DVR
+' playback (m.vmode "vod") is a clean screen: m.playCh still holds the last live channel there, so never draw it.
 sub bugDraw()
+    if m.vmode <> "live" then return
     if m.cgOn = true then return
     if m.nwOn = true then return
     c = m.playCh
