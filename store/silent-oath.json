@@ -127,5 +127,21 @@
       "link_created_at": "2026-12-27T21:44:20Z"
     }
   ],
-  "extras_files": {}
+  "extras_files": {
+    "soundtrack": {
+      "kind": "zip",
+      "title": "the soundtrack (MP3 zip)",
+      "name": "Silent-Oath-Soundtrack.zip",
+      "size": 49128139,
+      "url": "https://github.com/chasebdillard-ai/game-by-cable/releases/download/so-extras-2026-12-27/Silent-Oath-Soundtrack.zip"
+    },
+    "artbook": {
+      "kind": "pdf",
+      "title": "the digital art book (PDF)",
+      "name": "Silent-Oath-Art-Book.pdf",
+      "size": 4254117,
+      "url": "https://github.com/chasebdillard-ai/game-by-cable/releases/download/so-extras-2026-12-27/Silent-Oath-Art-Book.pdf"
+    }
+  },
+  "extras_note": "Digital extras (Oath Keeper Pack / soundtrack + art book add-ons): prerelease so-extras-2026-12-27 of game-by-cable (public repo, so concealment only, like the builds). Re-upload with game-by-cable workflow so-extras-upload.yml from the so-extras branch."
 }
