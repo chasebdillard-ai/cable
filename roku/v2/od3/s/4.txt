@@ -448,7 +448,6 @@ cheers s1 e19 pick a con any con	65892
 cheers s1 e20 someone single someone blue	65893
 diffrent strokes s1 e1 movin in	65894
 diffrent strokes s1 e2 the social worker	65895
-diffrent strokes s1 e11 the woman	65904
 diffrent strokes s1 e12 no time for arnold	65905
 diffrent strokes s1 e13 the relative	65906
 diffrent strokes s1 e14 the tutor	65907
@@ -3998,3 +3997,4 @@ hart to hart s1 e6 murder between friends	69554
 judging amy s1 e10	69555
 murder she wrote s1 e15 paint me a murder	69556
 cagney & lacey s1 e4 street scene	69557
+murder she wrote s1 e16 tough guys don t die	69558

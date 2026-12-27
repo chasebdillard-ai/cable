@@ -1,12 +1,3 @@
-x play s0 e85 episode 117	85678
-x play s0 e86 episode 118	85679
-x play s0 e87 episode 119	85680
-x play s0 e88 episode 120	85681
-x play s0 e89 episode 121	85682
-x play s0 e90 episode 122	85683
-x play s0 e91 episode 123	85684
-x play s0 e92 episode 124	85685
-x play s0 e93 episode 125	85686
 x play s0 e94 episode 126	85687
 x play s0 e95 episode 127	85688
 x play s0 e96 episode 128	85689
@@ -3998,3 +3989,12 @@ grey 17 is missing babylon 5	89684
 and the rock cried out no hiding place babylon 5	89685
 shadow dancing babylon 5	89686
 zhadum babylon 5	89687
+the hour of the wolf babylon 5	89688
+whatever happened to mr garibaldi babylon 5	89689
+the summoning babylon 5	89690
+falling toward apotheosis babylon 5	89691
+the long night babylon 5	89692
+into the fire babylon 5	89693
+epiphanies babylon 5	89694
+the illusion of truth babylon 5	89695
+atonement babylon 5	89696

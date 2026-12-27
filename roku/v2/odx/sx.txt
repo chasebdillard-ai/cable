@@ -12912,7 +12912,7 @@ devs	s	227	0	Devs	8
 dew tour	s	228	0	Dew Tour	2
 dexter s laboratory	s	229	1	Dexter's Laboratory	80
 dharma and greg	s	230	0	Dharma & Greg	14
-diff rent strokes	s	231	0	Diff'rent Strokes	12
+diff rent strokes	s	231	0	Diff'rent Strokes	11
 digimon data squad	s	232	1	Digimon Data Squad	48
 digimon digital monsters	s	233	1	Digimon: Digital Monsters	104
 digimon frontier	s	234	1	Digimon Frontier	50
@@ -12929,13 +12929,13 @@ doctor who 2005	s	244	0	Doctor Who (2005)	24
 doctor who classic	s	245	0	Doctor Who (Classic)	693
 dopesick	s	246	0	Dopesick	8
 double dare	s	247	1	Double Dare	122
-doug	s	248	1	Doug	101
+doug	s	248	1	Doug	100
 downtown	s	249	1	Downtown	13
 dr katz professional therapist	s	250	0	Dr. Katz, Professional Therapist	81
 dragnet	s	251	0	Dragnet	26
 dragon ball	s	252	1	Dragon Ball	82
 dragon ball z	s	253	1	Dragon Ball Z	150
-drake and josh	s	254	1	Drake & Josh	26
+drake and josh	s	254	1	Drake & Josh	25
 drawn together	s	255	0	Drawn Together	38
 dream	s	256	0	DREAM	4
 dream 10	s	257	0	DREAM 10	2
@@ -13179,7 +13179,7 @@ life goes on	s	494	0	Life Goes On	83
 life unexpected	s	495	0	Life Unexpected	26
 life with louie	s	496	1	Life with Louie	39
 lil bush	s	497	0	Lil Bush	4
-lilo and stitch the series	s	498	1	Lilo & Stitch: The Series	54
+lilo and stitch the series	s	498	1	Lilo & Stitch: The Series	53
 lines	s	499	0	Lines	6
 liquid television	s	500	1	Liquid Television	22
 live pd special	s	501	0	Live PD Special	9
@@ -13315,7 +13315,7 @@ pbs newshour	s	630	0	PBS NewsHour	12
 perfect strangers	s	631	0	Perfect Strangers	14
 perversions of science	s	632	0	Perversions of Science	10
 phil of the future	s	633	1	Phil of the Future	43
-phineas and ferb	s	634	1	Phineas and Ferb	79
+phineas and ferb	s	634	1	Phineas and Ferb	78
 picket fences	s	635	0	Picket Fences	88
 pickle and peanut	s	636	1	Pickle and Peanut	58
 pimp my ride	s	637	0	Pimp My Ride	73
@@ -13548,7 +13548,7 @@ the dead zone	s	863	0	The Dead Zone	1
 the delta burke show	s	864	0	The Delta Burke Show	17
 the dukes of hazzard	s	865	0	The Dukes of Hazzard	13
 the emperor s new school	s	866	1	The Emperor's New School	52
-the fairly oddparents	s	867	1	The Fairly OddParents	142
+the fairly oddparents	s	867	1	The Fairly OddParents	140
 the famous jett jackson	s	868	1	The Famous Jett Jackson	63
 the first 48	s	869	0	The First 48	10
 the flash	s	870	1	The Flash	21
@@ -13786,7 +13786,7 @@ xpw tv monday nightmare	s	1101	0	XPW TV (Monday Nightmare)	6
 yes dear	s	1102	0	Yes, Dear	14
 yin yang yo	s	1103	1	Yin Yang Yo!	65
 yo mtv raps	s	1104	0	Yo! MTV Raps	14
-young justice	s	1105	1	Young Justice	87
+young justice	s	1105	1	Young Justice	85
 zoids	s	1106	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012
