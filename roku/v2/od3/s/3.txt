@@ -598,33 +598,33 @@ getting a rise from the dead s5 2 1000 ways to die	62016
 ready or not here death comes s5 3 1000 ways to die	62017
 grave errors s5 4 1000 ways to die	62018
 killing them softly s5 5 1000 ways to die	62019
-chuck s1 e1 chuck versus the intersect	62020
-chuck s1 e2 chuck versus the helicopter	62021
-chuck s1 e3 chuck versus the tango	62022
-chuck s1 e4 chuck versus the wookiee	62023
-chuck s1 e5 chuck versus the sizzling shrimp	62024
-chuck s1 e6 chuck versus the sandworm	62025
-chuck s1 e7 chuck versus the alma mater	62026
-chuck s1 e8 chuck versus the truth	62027
-chuck s1 e11 chuck versus the crown vic	62028
-chuck s1 e12 chuck versus the undercover lover	62029
-chuck s1 e13 chuck versus the marlin	62030
-chuck s2 e1 chuck versus the first date	62031
-chuck s2 e2 chuck versus the seduction	62032
-chuck s2 e3 chuck versus the break up	62033
-chuck s2 e4 chuck versus the cougars	62034
-chuck s2 e5 chuck versus tom sawyer	62035
-chuck s2 e6 chuck versus the ex	62036
-chuck s2 e7 chuck versus the fat lady	62037
-chuck s2 e8 chuck versus the gravitron	62038
-chuck s2 e9 chuck versus the sensei	62039
-chuck s2 e10 chuck versus the delorean	62040
-chuck s2 e11 chuck versus santa claus	62041
-chuck s2 e12 chuck versus the third dimension	62042
-chuck s2 e13 chuck versus the suburbs	62043
-chuck s2 e14 chuck versus the best friend	62044
-chuck s2 e15 chuck versus the beefcake	62045
-chuck s2 e17 chuck versus the predator	62046
+chuck s1 e1 chuck versus the intersect chuck	62020
+chuck s1 e2 chuck versus the helicopter chuck	62021
+chuck s1 e3 chuck versus the tango chuck	62022
+chuck s1 e4 chuck versus the wookiee chuck	62023
+chuck s1 e5 chuck versus the sizzling shrimp chuck	62024
+chuck s1 e6 chuck versus the sandworm chuck	62025
+chuck s1 e7 chuck versus the alma mater chuck	62026
+chuck s1 e8 chuck versus the truth chuck	62027
+chuck s1 e11 chuck versus the crown vic chuck	62028
+chuck s1 e12 chuck versus the undercover lover chuck	62029
+chuck s1 e13 chuck versus the marlin chuck	62030
+chuck s2 e1 chuck versus the first date chuck	62031
+chuck s2 e2 chuck versus the seduction chuck	62032
+chuck s2 e3 chuck versus the break up chuck	62033
+chuck s2 e4 chuck versus the cougars chuck	62034
+chuck s2 e5 chuck versus tom sawyer chuck	62035
+chuck s2 e6 chuck versus the ex chuck	62036
+chuck s2 e7 chuck versus the fat lady chuck	62037
+chuck s2 e8 chuck versus the gravitron chuck	62038
+chuck s2 e9 chuck versus the sensei chuck	62039
+chuck s2 e10 chuck versus the delorean chuck	62040
+chuck s2 e11 chuck versus santa claus chuck	62041
+chuck s2 e12 chuck versus the third dimension chuck	62042
+chuck s2 e13 chuck versus the suburbs chuck	62043
+chuck s2 e14 chuck versus the best friend chuck	62044
+chuck s2 e15 chuck versus the beefcake chuck	62045
+chuck s2 e17 chuck versus the predator chuck	62046
 knight rider s1 e3 deadly maneuvers	62047
 knight rider s1 e4 good day at white rock	62048
 knight rider s1 e5 slammin sammys stunt show spectacular	62049

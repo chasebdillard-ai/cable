@@ -1052,31 +1052,31 @@ buffy the vampire slayer empty places	50057
 buffy the vampire slayer touched	50058
 buffy the vampire slayer end of days	50059
 buffy the vampire slayer chosen	50060
-that 70s show that 70s pilot	50061
-that 70s show erics birthday	50062
-that 70s show streaking	50063
-that 70s show battle of the sexists	50064
-that 70s show erics burger job	50065
-that 70s show the keg	50066
-that 70s show that disco episode	50067
-that 70s show drive in	50068
-that 70s show thanksgiving	50069
-that 70s show sunday bloody sunday	50070
-that 70s show erics buddy	50071
-that 70s show best christmas ever	50072
-that 70s show ski trip	50073
-that 70s show stolen car	50074
-that 70s show that wrestling show	50075
-that 70s show the first date	50076
-that 70s show the pill	50077
-that 70s show the career day	50078
-that 70s show prom night	50079
-that 70s show a new hope	50080
-that 70s show water tower	50081
-that 70s show punk chick	50082
-that 70s show grandmas dead	50083
-that 70s show hyde moves in	50084
-that 70s show the good son	50085
+that 70s show s1 e1 that 70s pilot that 70s show	50061
+that 70s show s1 e2 erics birthday that 70s show	50062
+that 70s show s1 e3 streaking that 70s show	50063
+that 70s show s1 e4 battle of the sexists that 70s show	50064
+that 70s show s1 e5 erics burger job that 70s show	50065
+that 70s show s1 e6 the keg that 70s show	50066
+that 70s show s1 e7 that disco episode that 70s show	50067
+that 70s show s1 e8 drive in that 70s show	50068
+that 70s show s1 e9 thanksgiving that 70s show	50069
+that 70s show s1 e10 sunday bloody sunday that 70s show	50070
+that 70s show s1 e11 erics buddy that 70s show	50071
+that 70s show s1 e12 the best christmas ever that 70s show	50072
+that 70s show s1 e13 ski trip that 70s show	50073
+that 70s show s1 e14 stolen car that 70s show	50074
+that 70s show s1 e15 that wrestling show that 70s show	50075
+that 70s show s1 e16 the first date that 70s show	50076
+that 70s show s1 e17 the pill that 70s show	50077
+that 70s show s1 e18 the career day that 70s show	50078
+that 70s show s1 e19 prom night that 70s show	50079
+that 70s show s1 e20 a new hope that 70s show	50080
+that 70s show s1 e21 water tower that 70s show	50081
+that 70s show s1 e22 punk chick that 70s show	50082
+that 70s show s1 e23 grandmas dead that 70s show	50083
+that 70s show s1 e24 hyde moves in that 70s show	50084
+that 70s show s1 e25 the good son that 70s show	50085
 night court all you need is love	50086
 night court santa goes downtown	50087
 night court the former harry stone	50088

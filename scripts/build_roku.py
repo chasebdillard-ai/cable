@@ -692,7 +692,7 @@ class Gen(V3, V4):
             if v[4] is None or v[4] < 0:
                 continue
             vid = v[0]
-            if not vid or vid in self.dead or HEVC_RE.search(vid):
+            if not vid or vid in self.dead or (HEVC_RE.search(vid) and not vid.endswith(".ia.mp4")):  # .ia.mp4 = archive.org H.264 derivative even when the name says x265
                 continue
             if vid.startswith("https://"):
                 kind = "hls" if re.search(r"\.m3u8(\?|$)", vid, re.I) else "mp4"

@@ -2630,40 +2630,40 @@ the flash s01e19 done with mirrors the flash 1990	100537
 the flash s01e20 good night central city the flash 1990	100538
 the flash s01e21 alpha the flash 1990	100539
 the flash s01e22 the trial of the trickster the flash 1990	100540
-cory in the house 2007 s01e01 the new kid in town 2007 01 12 rated tv ma cory in the house	100541
-cory in the house 2007 s01e02 aint miss bahavian 2007 01 19 rated tv ma cory in the house	100542
-cory in the house 2007 s01e03 everybody loves meena 2007 01 26 rated tv ma cory in the house	100543
-cory in the house 2007 s01e04 we built this kitty on rock n roll 2007 02 02 ra cory in the house	100544
-cory in the house 2007 s01e05 rock the vote 2007 02 09 rated tv ma cory in the house	100545
-cory in the house 2007 s01e06 nappers delight 2007 02 16 rated tv ma cory in the house	100546
-cory in the house 2007 s01e07 smells like school spirit 2007 02 23 rated tv ma cory in the house	100547
-cory in the house 2007 s01e08 just desserts 2007 03 02 rated tv ma cory in the house	100548
-cory in the house 2007 s01e09 bahavian idol 2007 03 09 rated tv ma cory in the house	100549
-cory in the house 2007 s01e10 beat the press 2007 03 23 rated tv ma cory in the house	100550
-cory in the house 2007 s01e11 mall of confusion 2007 04 13 rated tv ma cory in the house	100551
-cory in the house 2007 s01e12 get smarter 2007 05 11 rated tv ma cory in the house	100552
-cory in the house 2007 s01e13 and the weenie is 2007 05 18 rated tv ma cory in the house	100553
-cory in the house 2007 s01e14 no no nanoosh 2007 06 16 rated tv ma cory in the house	100554
-cory in the house 2007 s01e15 air force one too many 2007 06 30 rated tv ma cory in the house	100555
-cory in the house 2007 s01e16 thats so in the house 2007 07 08 rated tv ma cory in the house	100556
-cory in the house 2007 s01e17 gone wishin 2007 07 13 rated tv ma cory in the house	100557
-cory in the house 2007 s01e18 i aint got rhythm 2007 07 29 rated tv ma cory in the house	100558
-cory in the house 2007 s01e19 the kung fu kats kid 2007 08 04 rated tv ma cory in the house	100559
-cory in the house 2007 s01e20 a rat by any other name 2007 08 11 rated tv ma cory in the house	100560
-cory in the house 2007 s01e21 never the dwayne shall meet 2007 09 21 rated tv ma cory in the house	100561
-cory in the house 2007 s02e01 the presidential seal 2007 11 17 rated tv ma cory in the house	100562
-cory in the house 2007 s02e02 through the roof 2007 12 01 rated tv ma cory in the house	100563
-cory in the house 2007 s02e03 monsters ball 2007 12 08 rated tv ma cory in the house	100564
-cory in the house 2007 s02e04 lip service 2008 01 19 rated tv ma cory in the house	100565
-cory in the house 2007 s02e05 who let the dolls out 2008 02 16 rated tv ma cory in the house	100566
-cory in the house 2007 s02e06 we dont have chemistry 2008 03 15 rated tv ma cory in the house	100567
-cory in the house 2007 s02e07 uninvited pest 2008 04 19 rated tv ma cory in the house	100568
-cory in the house 2007 s02e08 making the braid 2008 05 31 rated tv ma cory in the house	100569
-cory in the house 2007 s02e09 model behavior 2008 06 14 rated tv ma cory in the house	100570
-cory in the house 2007 s02e10 sittin pretty 2008 07 05 rated tv ma cory in the house	100571
-cory in the house 2007 s02e11 macho libre 2008 07 12 rated tv ma cory in the house	100572
-cory in the house 2007 s02e12 peace love & misunderstanding 2008 08 30 rated t cory in the house	100573
-cory in the house 2007 s02e13 mad songs pay so much 2008 09 12 rated tv ma cory in the house	100574
+cory in the house s1 e1 new kid in town cory in the house	100541
+cory in the house s1 e2 aint miss bahavian cory in the house	100542
+cory in the house s1 e3 everybody loves meena cory in the house	100543
+cory in the house s1 e4 we built this kitty on rock & roll cory in the house	100544
+cory in the house s1 e5 rock the vote cory in the house	100545
+cory in the house s1 e6 nappers delight cory in the house	100546
+cory in the house s1 e7 smells like school spirit cory in the house	100547
+cory in the house s1 e8 just desserts cory in the house	100548
+cory in the house s1 e9 bahavian idol cory in the house	100549
+cory in the house s1 e10 beat the press cory in the house	100550
+cory in the house s1 e11 mall of confusion cory in the house	100551
+cory in the house s1 e12 get smarter cory in the house	100552
+cory in the house s1 e13 and the weenie is cory in the house	100553
+cory in the house s1 e14 no no nanoosh cory in the house	100554
+cory in the house s1 e15 air force one too many cory in the house	100555
+cory in the house s1 e16 thats so in the house cory in the house	100556
+cory in the house s1 e17 gone wishin cory in the house	100557
+cory in the house s1 e18 i aint got rhythm cory in the house	100558
+cory in the house s1 e19 the kung fu kats kid cory in the house	100559
+cory in the house s1 e20 a rat by any other name cory in the house	100560
+cory in the house s1 e21 never the dwayne shall meet cory in the house	100561
+cory in the house s2 e1 the presidential seal cory in the house	100562
+cory in the house s2 e2 through the roof cory in the house	100563
+cory in the house s2 e3 monsters ball cory in the house	100564
+cory in the house s2 e4 lip service cory in the house	100565
+cory in the house s2 e5 who let the dolls out cory in the house	100566
+cory in the house s2 e6 we dont have chemistry cory in the house	100567
+cory in the house s2 e7 uninvited pest cory in the house	100568
+cory in the house s2 e8 making the braid cory in the house	100569
+cory in the house s2 e9 model behavior cory in the house	100570
+cory in the house s2 e10 sittin pretty cory in the house	100571
+cory in the house s2 e11 macho libre cory in the house	100572
+cory in the house s2 e12 peace love and misunderstanding cory in the house	100573
+cory in the house s2 e13 mad songs pay so much cory in the house	100574
 alexander senki act 1 a prophecy born this day reign the conqueror	100575
 alexander senki act 10 persia shall fall reign the conqueror	100576
 alexander senki act 11 unification before division reign the conqueror	100577
