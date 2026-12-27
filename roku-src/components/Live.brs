@@ -143,15 +143,38 @@ sub playLive()
     if p.pe <> invalid then pe = cbNum(p.pe)
     if adS > 0 and pe > 0 and pe < p.end and (p.kind = "mp4" or p.kind = "hls" or p.kind = "yt")
         if t >= pe - 0.5
-            armBoundary(p.end - t)
+            ' the break's ads in order (pool pick / Roseanne seq); a file that ends a little early hands to the next ad
+            aL = cbAdList(j, p.ak)
+            aT = 0
+            for each x in aL
+                aT = aT + cbNum(x[1])
+            end for
+            if aT <= 0 then aT = adS
+            aj = 0
+            a0 = pe
+            while aj < aL.count() - 1 and t >= a0 + cbNum(aL[aj][1]) - 1.0
+                a0 = a0 + cbNum(aL[aj][1])
+                aj = aj + 1
+            end while
+            aE = p.end
+            if aj < aL.count() - 1 and a0 + cbNum(aL[aj][1]) < p.end then aE = a0 + cbNum(aL[aj][1])
+            ' an ad that is not the last one may end up to 1 s early (its file is a little shorter): finished -> next ad
+            if aE < p.end then m.liveEnd = aE - 1 else m.liveEnd = aE
+            armBoundary(aE - t)
             ' (a long Up Next gap after a scheduled block carries the ad at its start: past the ad, just the slate)
-            if m.adFail = p.end or p.end - t < 1.5 or t - pe >= adS - 1
+            if m.adFail = p.end or p.end - t < 1.5 or t - pe >= aT - 1
+                m.liveEnd = p.end
+                armBoundary(p.end - t)
                 m.video.control = "stop"
                 liveSlate("next", c)
             else
                 m.liveAd = true
                 liveSlate("tuning", c)
-                playUrl(cbStr(j.ad.url), "mp4", t - pe, false, c.name)
+                au = cbStr(j.ad.url)
+                if aL.count() > 0 then au = cbStr(aL[aj][0])
+                ao = t - a0
+                if ao < 0 then ao = 0
+                playUrl(au, "mp4", ao, false, c.name)
             end if
             return
         end if

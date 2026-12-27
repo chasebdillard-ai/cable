@@ -180,6 +180,26 @@ function cbAdSecs(j as Dynamic) as Double
     return cbNum(a.secs)
 end function
 
+' the ads of the break after loop slot k ([[url, secs], ...]; feed ad.seq / ad.pool / ad.url); k = -1: post-show break
+' pool pick matches app.js cbAL: x = (k*k*31 + k*17 + salt) mod 997, idx = floor(x*n/997)
+function cbAdList(j as Dynamic, k as Dynamic) as Object
+    if cbAdSecs(j) <= 0 then return []
+    a = j.ad
+    if type(a.seq) = "roArray" and a.seq.count() > 0 then return a.seq
+    if type(a.pool) = "roArray" and a.pool.count() > 0
+        n = a.pool.count()
+        q# = 0
+        if k <> invalid and cbNum(k) > 0 then q# = Int(cbNum(k)) * 1#
+        x# = q# * q# * 31# + q# * 17# + cbNum(a.salt)
+        x# = x# - Int(x# / 997#) * 997#
+        ix = Int(x# * n / 997#)
+        if ix < 0 then ix = 0
+        if ix >= n then ix = n - 1
+        return [a.pool[ix]]
+    end if
+    return [[cbStr(a.url), cbNum(a.secs)]]
+end function
+
 function cbLoopProg(j as Object, t as Double, cap as Double) as Dynamic
     lp = j.loop
     if type(lp) <> "roAssociativeArray" or type(lp.items) <> "roArray" or lp.items.count() = 0 then return invalid
@@ -194,11 +214,12 @@ function cbLoopProg(j as Object, t as Double, cap as Double) as Dynamic
     ' the ad after the program is not listed: the program's entry runs over it, pe = where the program itself ends
     adS = cbAdSecs(j)
     if adS > 0
-        ' ad.every > 1: only some slots carry the ad; a slot carries it when its length (st) leaves room for it
+        ' the break after slot i is whatever the slot length (st) leaves after the program (ad.every / pool / seq)
         if i + 1 < lp.items.count() then slt = cbNum(lp.st[i + 1]) - cbNum(lp.st[i]) else slt = TP - cbNum(lp.st[i])
-        if slt - dur < adS - 0.5 then adS = 0
+        adS = slt - dur
+        if adS < 0.5 then adS = 0
     end if
-    p = {start: s, end: s + dur + adS, live: false, fill: false, epg: false, cls: "", ci: -1, so: 0, ex: {}, pe: 0}
+    p = {start: s, end: s + dur + adS, live: false, fill: false, epg: false, cls: "", ci: -1, so: 0, ex: {}, pe: 0, ak: i}
     if adS > 0 then p.pe = s + dur
     if p.end > cap then p.end = cap
     if p.pe > p.end then p.pe = p.end
@@ -251,6 +272,8 @@ function cbRowProg(j as Object, r as Object) as Object
     if r.count() >= 6 then p.so = cbNum(r[5])
     p.pe = 0
     if r.count() >= 8 then p.pe = cbNum(r[7])
+    p.ak = 0
+    if r.count() >= 9 then p.ak = Int(cbNum(r[8]))
     p.t = p.title
     p.sub = ""
     if r.count() >= 7 and type(r[6]) = "roArray"

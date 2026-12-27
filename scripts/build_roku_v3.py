@@ -236,6 +236,8 @@ class V3:
             it = items[i]
             s = t - (n - st[i])
             e = s + it[2] + ((chf.get("ad") or {}).get("secs") or 0)  # unlisted ad rides on the program
+            if chf.get("ad"):
+                e = s + max(it[2], (st[i + 1] if i + 1 < len(st) else T) - st[i])  # break length varies per slot
             if t < e:
                 sh = it[4] if len(it) > 4 else -1
                 ttl = (sn[sh] + " - " + it[1]) if sh is not None and sh >= 0 and sh < len(sn) else it[1]
