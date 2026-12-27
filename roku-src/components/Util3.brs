@@ -193,6 +193,11 @@ function cbLoopProg(j as Object, t as Double, cap as Double) as Dynamic
     dur = cbNum(it[2])
     ' the ad after the program is not listed: the program's entry runs over it, pe = where the program itself ends
     adS = cbAdSecs(j)
+    if adS > 0
+        ' ad.every > 1: only some slots carry the ad; a slot carries it when its length (st) leaves room for it
+        if i + 1 < lp.items.count() then slt = cbNum(lp.st[i + 1]) - cbNum(lp.st[i]) else slt = TP - cbNum(lp.st[i])
+        if slt - dur < adS - 0.5 then adS = 0
+    end if
     p = {start: s, end: s + dur + adS, live: false, fill: false, epg: false, cls: "", ci: -1, so: 0, ex: {}, pe: 0}
     if adS > 0 then p.pe = s + dur
     if p.end > cap then p.end = cap

@@ -144,7 +144,8 @@ sub playLive()
     if adS > 0 and pe > 0 and pe < p.end and (p.kind = "mp4" or p.kind = "hls" or p.kind = "yt")
         if t >= pe - 0.5
             armBoundary(p.end - t)
-            if m.adFail = p.end or p.end - t < 1.5
+            ' (a long Up Next gap after a scheduled block carries the ad at its start: past the ad, just the slate)
+            if m.adFail = p.end or p.end - t < 1.5 or t - pe >= adS - 1
                 m.video.control = "stop"
                 liveSlate("next", c)
             else

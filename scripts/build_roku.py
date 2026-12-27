@@ -98,11 +98,25 @@ def cb_as(c):
         return 0
 
 
-def b2b_pre(g, seq, ad=0):
-    # each loop slot = program + the channel's ad (app.js cbPre(seq, c))
+def cb_ev(c):
+    """app.js cbEv(): the ad follows every Nth loop slot (ad.every, default 1)."""
+    try:
+        n = int(float(((c or {}).get("ad") or {}).get("every") or 1))
+    except (TypeError, ValueError):
+        n = 1
+    return n if n > 1 else 1
+
+
+def cb_ak(ad, every, k):
+    """app.js cbAk(): ad seconds after loop slot k (every Nth slot: (k + 1) % N == 0)."""
+    return ad if ad and (every < 2 or (k + 1) % every == 0) else 0
+
+
+def b2b_pre(g, seq, ad=0, every=1):
+    # each loop slot = program + the channel's ad when slot k carries one (app.js cbPre(seq, c))
     p = [0]
-    for idx in seq:
-        p.append(p[-1] + max(1, g[idx][2] or 0) + ad)
+    for k, idx in enumerate(seq):
+        p.append(p[-1] + max(1, g[idx][2] or 0) + cb_ak(ad, every, k))
     return p
 
 
@@ -177,7 +191,8 @@ class B2BChannel:
     def __init__(self, g, c, epoch, blocks):
         self.g, self.seq = g, c["seq"]
         self.ad = cb_as(c)
-        self.pre = pre = b2b_pre(g, self.seq, self.ad)
+        self.every = cb_ev(c)
+        self.pre = pre = b2b_pre(g, self.seq, self.ad, self.every)
         self.T = T = pre[-1]
         L = len(self.seq)
         b2, ep = c.get("b2"), c.get("ep") or 0
@@ -287,6 +302,8 @@ class B2BChannel:
                 pk = (p["k"] - 1) % L
                 r = self.item(pk, p["a"] - (self.pre[pk + 1] - self.pre[pk]), p["a"])
             r["sl"], r["gp"] = p["s"], 1
+            # previous block end: a held program that "ended" under that block gets its ad right after it (app.js U bE)
+            r["be"] = P[x - 1]["e"] if x > 0 else 0
             return r
         if t < p["e"]:
             r = self.prog(p["vf"] + (t - p["s"]), t, p["e"])
@@ -623,14 +640,23 @@ class Gen(V3, V4):
                             so = self.vso.get(src, 0) if src.startswith("https:") else 0
                             # ad channels: the row runs over the unlisted ad after the program;
                             # "pe" (program end) tells the player when to switch to the ad
-                            re_ = min(r["end"] + S.ad, r["sl"]) if S.ad and r["end"] < r["sl"] else r["end"]
+                            ak = cb_ak(S.ad, S.every, r["k"])
+                            re_ = min(r["end"] + ak, r["sl"]) if ak and r["end"] < r["sl"] else r["end"]
                             if re_ - r["start"] >= 1:
                                 row = {"start": r["start"], "end": re_, "kind": kind, "src": src, "title": v[1], "so": so, "meta": self.v3_rowmeta(r["i"])}
                                 if re_ > r["end"]:
                                     row["pe"] = round(r["end"], 2)
                                 seq_rows.append(row)
                             if r.get("gp") and r["sl"] - re_ >= 1:
-                                seq_rows.append({"start": re_, "end": r["sl"], "kind": "slate", "src": "Up Next", "title": "Up Next", "so": 0, "meta": ["Up Next", "", "", -1]})
+                                gs = max(re_, r.get("be") or 0)
+                                if S.ad and r["end"] < (r.get("be") or 0) and r["sl"] - gs >= 1.5:
+                                    # leftover gap right after a scheduled block: the unlisted ad plays from the block end
+                                    # (pe = row start), then the Up Next slate to the next listed start (Live.brs ad branch)
+                                    au = c["ad"]["url"]
+                                    seq_rows.append({"start": gs, "end": r["sl"], "kind": "mp4", "src": au if au.startswith("http") else SITE + au,
+                                                     "title": "Up Next", "so": 0, "meta": ["Up Next", "", "slate", -1], "pe": round(gs, 2)})
+                                else:
+                                    seq_rows.append({"start": re_, "end": r["sl"], "kind": "slate", "src": "Up Next", "title": "Up Next", "so": 0, "meta": ["Up Next", "", "", -1]})
                             t = max(r["sl"], t) + 0.01
                         ov = self.resolve(rows_in + seq_rows, lo, hi)
                 else:  # movienight: no loop, slate between premieres
@@ -642,6 +668,8 @@ class Gen(V3, V4):
                 if c.get("seq") and cb_as(c):
                     au = c["ad"]["url"]
                     chf["ad"] = {"url": au if au.startswith("http") else SITE + au, "secs": cb_as(c)}
+                    if cb_ev(c) > 1:
+                        chf["ad"]["every"] = cb_ev(c)  # info only: Roku reads each slot's length from loop.st / rows
                 if c.get("seq"):
                     chf["sn"] = sn
                     self.v3_soon(cid, S, lo, hi)
