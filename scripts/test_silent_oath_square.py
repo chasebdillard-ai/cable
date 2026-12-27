@@ -26,4 +26,10 @@ try:
     assert box["iv"] == "cT4n585EU4wnaFTB", box
 except ImportError:
     pass
+import datetime
+lc = {"launch": "2027-02-14T05:00:00Z"}
+U = datetime.timezone.utc
+assert not s.launch_passed(lc, datetime.datetime(2027, 2, 14, 4, 59, 59, tzinfo=U))
+assert s.launch_passed(lc, datetime.datetime(2027, 2, 14, 5, 0, 0, tzinfo=U))
+assert s.launch_passed({}, datetime.datetime(2020, 1, 1, tzinfo=U))
 print("silent_oath_square tests OK")

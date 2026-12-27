@@ -15,6 +15,9 @@ Modes (argv[1]):
                    Refuses when a link is already recorded unless FORCE_NEW_LINK=yes.
   sync             reads PAID Square payments for the item and writes store/silent-oath-purchases.json.
 
+Pre-orders: before config "launch" a paid buyer's sealed entry is {status: preorder, unlocks} with no links; from the
+first sync after launch it holds the download links (no manual step).
+
 Paid-only rule (same as Cable+ commit 10dc23f): a buyer unlocks only for a payment with status COMPLETED, card/wallet
 capture CAPTURED, for the full $15.99, not refunded (a full refund removes access on the next sync; a partial refund keeps
 it). APPROVED/PENDING/FAILED/CANCELED payments never unlock.
@@ -151,6 +154,14 @@ def current_downloads(cfg):
     raise SystemExit("No godot-* release with both a .zip and an .apk found in %s (pin=%r)" % (cfg["builds_repo"], pin))
 
 
+def launch_passed(cfg, now=None):
+    """Pre-order gate (Chase 2026-12-27): no download links are sealed for anyone before config "launch" (UTC)."""
+    L = cfg.get("launch")
+    if not L: return True
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return now >= datetime.datetime.strptime(L, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+
+
 # ------------------------------------------------------------------ modes
 def diagnose(cfg):
     st, tok = sq("POST", "https://connect.squareup.com/oauth2/token/status", {}, soft=True)
@@ -245,7 +256,8 @@ def sync(cfg):
     print("payments since %s: %d; $%.2f: %d; this item: %d; paid+unrefunded: %d; skipped (not paid / refunded): %s" % (
         begin, len(pays), cfg["price_cents"] / 100, len(cand), len(item), len(good),
         sorted({"%s/%s" % (p.get("status"), (p.get("card_details") or {}).get("status")) for p in item if p not in good})))
-    dl = current_downloads(cfg) if good else None
+    launched = launch_passed(cfg)
+    dl = current_downloads(cfg) if (good and launched) else None
     buyers, missing = {}, 0
     for p in good:
         e = norm_email(p.get("buyer_email_address"))
@@ -255,11 +267,12 @@ def sync(cfg):
         rc = norm_receipt(p.get("receipt_number"))
         if not e or not rc: missing += 1; continue
         k, bid = derive(e, rc)
-        buyers[bid] = seal(k, dict(dl, receipt=rc))
+        if launched: buyers[bid] = seal(k, dict(dl, status="ready", receipt=rc))
+        else: buyers[bid] = seal(k, {"status": "preorder", "unlocks": cfg["launch"], "receipt": rc})
     if missing: print("::warning::%d paid payments have no email or receipt number; they cannot unlock" % missing)
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     out = {"v": 1, "note": "Silent Oath purchases (scripts/silent_oath_square.py). Keys are salted PBKDF2 hashes; no emails.",
-           "kdf": {"alg": "PBKDF2-SHA256", "salt": SALT.decode(), "iter": ITER}, "build": (dl or {}).get("build") or old.get("build"),
+           "kdf": {"alg": "PBKDF2-SHA256", "salt": SALT.decode(), "iter": ITER}, "launch": cfg.get("launch"), "build": (dl or {}).get("build") if launched else None,
            "buyers": dict(sorted(buyers.items()))}
     # "ok" proves the sync ran; only bump it when the buyers/build changed or it is older than 6 h, so we don't commit every run
     prev_ok = old.get("ok") or ""
@@ -269,7 +282,7 @@ def sync(cfg):
     except Exception: pass
     out["ok"] = prev_ok if (same and not stale) else datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(OUT, "w", encoding="utf-8") as f: json.dump(out, f, indent=1); f.write("\n")
-    print("buyers written:", len(buyers), "build:", out["build"])
+    print("buyers written:", len(buyers), "launched:", launched, "build:", out["build"])
 
 
 def selftest():
