@@ -20,5 +20,58 @@
   "order_template_id": "OqwGs8waFObc4TGoRRqt4oSvSLdZY",
   "link_created_at": "2026-12-27T20:45:44Z",
   "launch": "2027-02-14T05:00:00Z",
-  "launch_note": "Launch Sun Feb 14, 2027 12:00 AM ET. Before it, paid buyers (pre-orders) are recorded but their sealed entry holds no download links; the first sync at/after launch (cron every 15 min) seals the links in. Site mode (off/preorder/live) is site/store.json in game-by-cable."
+  "launch_note": "Launch Sun Feb 14, 2027 12:00 AM ET. Before it, paid buyers (pre-orders) are recorded but their sealed entry holds no download links; the first sync at/after launch (cron every 15 min) seals the links in. Site mode (off/preorder/live) is site/store.json in game-by-cable.",
+  "early_access": "2027-02-12T05:00:00Z",
+  "early_access_note": "Oath Keeper Pack (Chase 2026-12-27): pre-order buyers (paid before launch) get download links from Fri Feb 12, 2027 12:00 AM ET (05:00Z), 48 hours early; everyone else from launch. Pre-order entries also hold an Oath Keeper redeem code and the digital extras (soundtrack zip + art book PDF).",
+  "addon_price_cents": 150,
+  "addon_item_prefix": "GAME by Cable | SILENT OATH – ",
+  "addons_note": "Post-launch add-ons (Chase 2026-12-27): each Oath Keeper bonus except early access sold alone, $1.50, card only, same location/statement. Links made by mode create-addon-links; the site shows them only from launch (game-by-cable site/store.json addons + store.js live mode).",
+  "addons": [
+    {
+      "id": "first_favor",
+      "name": "The First Favor",
+      "note": "Bonus mission (redeem code)"
+    },
+    {
+      "id": "sedan",
+      "name": "Brancati Black Sedan",
+      "note": "Car in the hideout (redeem code)"
+    },
+    {
+      "id": "sunday_best",
+      "name": "Sunday Best Outfit",
+      "note": "Outfit (redeem code)"
+    },
+    {
+      "id": "noir",
+      "name": "Noir Mode",
+      "note": "Black-and-white film mode (redeem code)"
+    },
+    {
+      "id": "engraved38",
+      "name": "Engraved .38 Revolver",
+      "note": "Revolver (redeem code)"
+    },
+    {
+      "id": "hideout",
+      "name": "Hideout Extras",
+      "note": "Jukebox, pool table, bar cart (redeem code)"
+    },
+    {
+      "id": "stake",
+      "name": "$5,000 Starting Stake",
+      "note": "In-game cash (redeem code)"
+    },
+    {
+      "id": "soundtrack",
+      "name": "Soundtrack",
+      "note": "MP3 zip download"
+    },
+    {
+      "id": "artbook",
+      "name": "Digital Art Book",
+      "note": "PDF download"
+    }
+  ],
+  "extras_files": {}
 }

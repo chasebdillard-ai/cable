@@ -13,7 +13,8 @@ Modes (argv[1]):
   create-link      creates the Square payment link (order checkout, one line item "GAME by Cable | SILENT OATH" $15.99 USD,
                    card + Apple Pay + Google Pay only) at config "location" and records link id/url in the config.
                    Refuses when a link is already recorded unless FORCE_NEW_LINK=yes.
-  sync             reads PAID Square payments for the item and writes store/silent-oath-purchases.json.
+  create-addon-links  creates the $1.50 payment link of every config "addons" entry that has none yet (idempotent).
+  sync             reads PAID Square payments for the game and the add-ons and writes store/silent-oath-purchases.json.
 
 Pre-orders: before config "launch" a paid buyer's sealed entry is {status: preorder, unlocks} with no links; from the
 first sync after launch it holds the download links (no manual step).
@@ -28,10 +29,21 @@ key = PBKDF2-HMAC-SHA256(secret, salt "silent-oath-store-v1", 150000 iterations,
 id  = sha256("id:" + key) hex, first 32 chars  -> the purchases file maps id -> {iv, ct};
 ct  = AES-256-GCM(key = sha256("enc:" + key), iv = sha256("iv:" + key + plaintext)[:12]) of the downloads JSON
       (current build's Windows zip + Android apk URLs). The game site's /purchase/ page repeats this in the browser.
-Download URLs therefore never appear in the site's code or in this file in the clear. They are GitHub release asset URLs of
+Download URLs therefore never appear in the site's code or in this file in the clear.
+
+Oath Keeper Pack (2026-12-27, Chase): every pre-order (a paid $15.99 payment made before config "launch") gets
+  - 48-hour early access: its download links are sealed from config "early_access" (Fri 2027-02-12 05:00Z = 12:00 AM ET)
+    instead of launch; everyone else gets them from launch (Sun 2027-02-14 05:00Z);
+  - an "Oath Keeper" redeem code (unlocks the seven in-game bonuses, checked offline by the game against hashes it ships);
+  - the digital extras (soundtrack MP3 zip + art book PDF, config "extras_files"), right away.
+Add-ons (after launch, Chase): each bonus except early access is also sold alone for $1.50 (config "addons", one Square
+payment link each, made by mode create-addon-links). A paid add-on payment gets its own sealed entry under its own
+email + receipt number: the in-game ones hold a per-item redeem code, the soundtrack / art book hold their file link.
+Codes come from tools/redeem_codes.py in game-by-cable (same functions below) and the secret SO_CODE_SEED (repo secret;
+until it is set, entries say the code is pending). Offline codes can be shared (honor system). They are GitHub release asset URLs of
 the public repo game-by-cable, so this is concealment, not protection (see the game repo's site/STORE.md).
 """
-import base64, datetime, hashlib, json, os, re, sys, time, urllib.error, urllib.request, uuid
+import base64, datetime, hashlib, hmac, json, os, re, sys, time, urllib.error, urllib.request, uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = os.path.join(ROOT, "store", "silent-oath.json")
@@ -40,6 +52,40 @@ API = "https://connect.squareup.com/v2/"
 SQUARE_VERSION = "2025-10-16"
 SALT = b"silent-oath-store-v1"
 ITER = 150000
+
+# ---- redeem codes: keep identical to game-by-cable games/silent-oath-godot/tools/redeem_codes.py
+CODE_SALT = "silent-oath-code-v1|"
+CODE_ALPHA = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
+POOLS = {"oath": ("OATH", 4096), "first_favor": ("FAVR", 2048), "sedan": ("SEDN", 2048), "sunday_best": ("SUIT", 2048),
+         "noir": ("NOIR", 2048), "engraved38": ("ENGR", 2048), "hideout": ("HIDE", 2048), "stake": ("STAK", 2048)}
+
+
+def code_seed():
+    s = os.environ.get("SO_CODE_SEED", "").strip()
+    try: return bytes.fromhex(s) if len(s) >= 32 else None
+    except ValueError: return None
+
+
+def norm_code(c): return "".join(ch for ch in str(c).upper() if ch.isalnum())
+
+
+def make_code(sd, item, i):
+    d = hmac.new(sd, ("code|%s|%d" % (item, i)).encode(), hashlib.sha256).digest()
+    body = "".join(CODE_ALPHA[b % 32] for b in d[:12])
+    return "%s-%s-%s-%s" % (POOLS[item][0], body[0:4], body[4:8], body[8:12])
+
+
+def code_hash(c): return hashlib.sha256((CODE_SALT + norm_code(c)).encode()).hexdigest()[:16]
+
+
+def code_slot(sd, item, payment_id):
+    d = hmac.new(sd, ("idx|%s|%s" % (item, payment_id)).encode(), hashlib.sha256).digest()
+    return int.from_bytes(d[:8], "big") % POOLS[item][1]
+
+
+def code_for(sd, item, payment_id):
+    """The redeem code a payment gets (None without the seed)."""
+    return make_code(sd, item, code_slot(sd, item, payment_id)) if sd and item in POOLS else None
 
 
 def sq(method, path, body=None, soft=False):
@@ -99,13 +145,45 @@ def is_item_payment(p, cfg, orders):
     return any((li.get("name") or "") == cfg["item_name"] for li in (o.get("line_items") or []))
 
 
-def paid(p, cfg):
+def paid(p, cfg, price=None):
     """True only for a fully paid, captured, not fully refunded payment (Chase 2026-12-27: only PAID unlocks)."""
     if p.get("status") != "COMPLETED": return False
     cd = p.get("card_details") or {}
     if cd and cd.get("status") != "CAPTURED": return False
     refunded = (p.get("refunded_money") or {}).get("amount") or 0
-    return refunded < cfg["price_cents"]
+    return refunded < (price or cfg["price_cents"])
+
+
+def addon_ref(a): return "GBC-SO-ADDON-" + a["id"].upper().replace("_", "")
+
+
+def addon_item_name(cfg, a): return cfg.get("addon_item_prefix", "GAME by Cable | SILENT OATH \u2013 ") + a["name"]
+
+
+def addon_of(p, cfg, orders):
+    """The config "addons" entry a $1.50 payment is for, or None."""
+    price = int(cfg.get("addon_price_cents") or 150)
+    am = p.get("amount_money") or {}
+    if am.get("amount") != price or am.get("currency") != "USD": return None
+    o = orders.get(p.get("order_id") or "") or {}
+    names = [(li.get("name") or "") for li in (o.get("line_items") or [])]
+    for a in cfg.get("addons") or []:
+        if o.get("reference_id") == addon_ref(a) or addon_item_name(cfg, a) in names: return a
+        if ("GbC SILENT OATH ADDON " + a["id"]) == (p.get("note") or "").strip(): return a
+    return None
+
+
+def created(p):
+    try: return datetime.datetime.strptime((p.get("created_at") or "")[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=datetime.timezone.utc)
+    except ValueError: return None
+
+
+def is_preorder(p, cfg):
+    """A paid game purchase made before launch = a pre-order (Oath Keeper Pack + 48 h early access)."""
+    L = cfg.get("launch")
+    c = created(p)
+    if not L or c is None: return False
+    return c < datetime.datetime.strptime(L, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
 
 
 def fetch_payments(location, begin):
@@ -154,9 +232,10 @@ def current_downloads(cfg):
     raise SystemExit("No godot-* release with both a .zip and an .apk found in %s (pin=%r)" % (cfg["builds_repo"], pin))
 
 
-def launch_passed(cfg, now=None):
-    """Pre-order gate (Chase 2026-12-27): no download links are sealed for anyone before config "launch" (UTC)."""
-    L = cfg.get("launch")
+def launch_passed(cfg, now=None, key="launch"):
+    """Pre-order gate (Chase 2026-12-27): no download links are sealed for anyone before config "launch" (UTC);
+    pre-orders get theirs from config "early_access" (key="early_access"; falls back to launch)."""
+    L = cfg.get(key) or cfg.get("launch")
     if not L: return True
     now = now or datetime.datetime.now(datetime.timezone.utc)
     return now >= datetime.datetime.strptime(L, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
@@ -245,34 +324,107 @@ def create_link(cfg):
     print("LINK", pl["id"], pl.get("url"))
 
 
+def create_addon_links(cfg):
+    """One $1.50 Square payment link per add-on (Chase 2026-12-27), same location / statement as the game."""
+    price = int(cfg.get("addon_price_cents") or 150)
+    made = 0
+    for a in cfg.get("addons") or []:
+        if a.get("link_id"): continue
+        name = addon_item_name(cfg, a)
+        body = {
+            "idempotency_key": "gbc-so-addon-%s-%s" % (a["id"], uuid.uuid4().hex[:16]),
+            "description": "Silent Oath add-on: %s. One-time $%.2f, card only. Game by Cable." % (a["name"], price / 100),
+            "order": {"location_id": cfg["location"], "reference_id": addon_ref(a),
+                      "line_items": [{"name": name, "quantity": "1", "base_price_money": {"amount": price, "currency": "USD"},
+                                      "note": a.get("note", "Silent Oath add-on")}]},
+            "payment_note": "GbC SILENT OATH ADDON " + a["id"],
+            "checkout_options": {"redirect_url": cfg["redirect_url"], "merchant_support_email": cfg["support_email"],
+                                 "ask_for_shipping_address": False, "allow_tipping": False, "enable_coupon": False,
+                                 "enable_loyalty": False,
+                                 "accepted_payment_methods": {"apple_pay": True, "google_pay": True, "cash_app_pay": False,
+                                                              "afterpay_clearpay": False, "bank_account": False}},
+        }
+        st, r = sq("POST", "online-checkout/payment-links", body, soft=True)
+        print("create add-on link", a["id"], "HTTP", st, json.dumps(r)[:400])
+        if st != 200: save_cfg(cfg); raise SystemExit(1)
+        pl = r["payment_link"]
+        a.update({"item_name": name, "price_cents": price, "link_id": pl["id"], "url": pl.get("url"),
+                  "order_template_id": pl.get("order_id"), "link_created_at": pl.get("created_at")})
+        made += 1
+        save_cfg(cfg)
+    print("add-on links created:", made, "total:", len(cfg.get("addons") or []))
+
+
+def preorder_entry(cfg, p, rc, sd, dl_early):
+    e = {"status": "ready" if dl_early else "preorder", "receipt": rc, "preorder": True,
+         "unlocks": cfg.get("early_access") or cfg.get("launch"), "launch": cfg.get("launch"),
+         "pack": "Oath Keeper Pack", "extras": list((cfg.get("extras_files") or {}).values())}
+    c = code_for(sd, "oath", p.get("id", ""))
+    if c: e["code"] = c
+    else: e["code_pending"] = True
+    if dl_early: e.update(dl_early)
+    return e
+
+
+def addon_entry(cfg, a, p, rc, sd):
+    e = {"status": "addon", "receipt": rc, "addon": a["id"], "name": a["name"]}
+    if a["id"] in POOLS:
+        c = code_for(sd, a["id"], p.get("id", ""))
+        if c: e["code"] = c
+        else: e["code_pending"] = True
+    else:
+        f = (cfg.get("extras_files") or {}).get(a["id"])
+        if f: e["files"] = [f]
+        else: e["files_pending"] = True
+    return e
+
+
 def sync(cfg):
     if not cfg.get("link_id"): print("no link yet; nothing to sync"); return
     begin = cfg.get("sales_since") or "2026-12-27T00:00:00Z"
     pays = fetch_payments(cfg["location"], begin)
-    cand = [p for p in pays if p.get("amount_money", {}).get("amount") == cfg["price_cents"]]
+    aprice = int(cfg.get("addon_price_cents") or 150)
+    cand = [p for p in pays if p.get("amount_money", {}).get("amount") in (cfg["price_cents"], aprice)]
     orders = fetch_orders(cfg["location"], [p.get("order_id") for p in cand])
-    item = [p for p in cand if is_item_payment(p, cfg, orders)]
+    item = [p for p in cand if p["amount_money"]["amount"] == cfg["price_cents"] and is_item_payment(p, cfg, orders)]
     good = [p for p in item if paid(p, cfg)]
-    print("payments since %s: %d; $%.2f: %d; this item: %d; paid+unrefunded: %d; skipped (not paid / refunded): %s" % (
-        begin, len(pays), cfg["price_cents"] / 100, len(cand), len(item), len(good),
+    adds = [(p, addon_of(p, cfg, orders)) for p in cand if p["amount_money"]["amount"] == aprice]
+    adds = [(p, a) for p, a in adds if a]
+    adds_good = [(p, a) for p, a in adds if paid(p, cfg, aprice)]
+    print("payments since %s: %d; game: %d, paid+unrefunded: %d (pre-orders %d); add-ons: %d, paid: %d; skipped (not paid / refunded): %s" % (
+        begin, len(pays), len(item), len(good), sum(1 for p in good if is_preorder(p, cfg)), len(adds), len(adds_good),
         sorted({"%s/%s" % (p.get("status"), (p.get("card_details") or {}).get("status")) for p in item if p not in good})))
     launched = launch_passed(cfg)
-    dl = current_downloads(cfg) if (good and launched) else None
+    early = launch_passed(cfg, key="early_access")
+    need_dl = any((early if is_preorder(p, cfg) else launched) for p in good)
+    dl = current_downloads(cfg) if need_dl else None
+    sd = code_seed()
+    if not sd and (good or adds_good): print("::warning::SO_CODE_SEED secret not set; redeem codes show as pending")
     buyers, missing = {}, 0
-    for p in good:
+
+    def who(p):
         e = norm_email(p.get("buyer_email_address"))
         if not e and p.get("customer_id"):
             _, c = sq("GET", "customers/" + p["customer_id"], soft=True)
             e = norm_email(((c or {}).get("customer") or {}).get("email_address"))
-        rc = norm_receipt(p.get("receipt_number"))
+        return e, norm_receipt(p.get("receipt_number"))
+
+    for p in good:
+        e, rc = who(p)
         if not e or not rc: missing += 1; continue
         k, bid = derive(e, rc)
-        if launched: buyers[bid] = seal(k, dict(dl, status="ready", receipt=rc))
+        if is_preorder(p, cfg): buyers[bid] = seal(k, preorder_entry(cfg, p, rc, sd, dl if early else None))
+        elif launched: buyers[bid] = seal(k, dict(dl, status="ready", receipt=rc))
         else: buyers[bid] = seal(k, {"status": "preorder", "unlocks": cfg["launch"], "receipt": rc})
+    for p, a in adds_good:
+        e, rc = who(p)
+        if not e or not rc: missing += 1; continue
+        k, bid = derive(e, rc)
+        buyers[bid] = seal(k, addon_entry(cfg, a, p, rc, sd))
     if missing: print("::warning::%d paid payments have no email or receipt number; they cannot unlock" % missing)
     old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     out = {"v": 1, "note": "Silent Oath purchases (scripts/silent_oath_square.py). Keys are salted PBKDF2 hashes; no emails.",
-           "kdf": {"alg": "PBKDF2-SHA256", "salt": SALT.decode(), "iter": ITER}, "launch": cfg.get("launch"), "build": (dl or {}).get("build") if launched else None,
+           "kdf": {"alg": "PBKDF2-SHA256", "salt": SALT.decode(), "iter": ITER}, "launch": cfg.get("launch"), "early_access": cfg.get("early_access"), "build": (dl or {}).get("build"),
            "buyers": dict(sorted(buyers.items()))}
     # "ok" proves the sync ran; only bump it when the buyers/build changed or it is older than 6 h, so we don't commit every run
     prev_ok = old.get("ok") or ""
@@ -282,7 +434,7 @@ def sync(cfg):
     except Exception: pass
     out["ok"] = prev_ok if (same and not stale) else datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(OUT, "w", encoding="utf-8") as f: json.dump(out, f, indent=1); f.write("\n")
-    print("buyers written:", len(buyers), "launched:", launched, "build:", out["build"])
+    print("buyers written:", len(buyers), "early access:", early, "launched:", launched, "build:", out["build"])
 
 
 def selftest():
@@ -298,4 +450,5 @@ if __name__ == "__main__":
     if not os.environ.get("SQUARE_ACCESS_TOKEN", "").strip():
         print("::warning::SQUARE_ACCESS_TOKEN not set"); sys.exit(0)
     c = load_cfg()
-    {"diagnose": diagnose, "create-location": create_location, "create-link": create_link, "sync": sync}[mode](c)
+    {"diagnose": diagnose, "create-location": create_location, "create-link": create_link,
+     "create-addon-links": create_addon_links, "sync": sync}[mode](c)
