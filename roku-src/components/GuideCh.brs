@@ -1,6 +1,6 @@
-' Cable Guide (ch 404, id cableguide) on Roku, like the web's cableguide.js (Dec 17 2026, Chase: "Scrolling guide should be
-' on every single device with a small video window of the doc"). While ch 404 plays full screen, the picture shrinks to a
-' 16:9 window in the upper left, a Cable Guide panel (logo, clock, date, what's on 404) sits beside it, and a live listings
+' Cable Guide (ch 33 since the 2026-12-28 renumbering, was 404; id cableguide) on Roku, like the web's cableguide.js (Dec 17 2026, Chase: "Scrolling guide should be
+' on every single device with a small video window of the doc"). While Cable Guide plays full screen, the picture shrinks to a
+' 16:9 window in the upper left, a Cable Guide panel (logo, clock, date, what's on) sits beside it, and a live listings
 ' grid of every channel (number + logo, NOW with its time slot, NEXT) scrolls up one row every 2.6 s underneath.
 ' NOW/NEXT come from the same per-channel feeds the Roku guide uses (chProg / cbProgNext), so the unlisted ad break on
 ' 401-408 is never a row. Rows are a fixed pool of 8 recycled groups; the scroll is one Vector2D animation per row.
@@ -91,7 +91,7 @@ sub cgBuild()
     m.cgClk = mkLbl(g, "", 944, 196, 928, 112, "b", 800, 96, "0xFFD43BFF", "center", "center")
     m.cgDate = mkLbl(g, "", 944, 304, 928, 52, "b", 700, 38, "0xCFE0FFFF", "center", "center")
     mkRect(g, 984, 372, 848, 124, "0x0A1E5AFF")
-    m.cgOnL = mkLbl(g, "NOW ON 404", 984, 384, 848, 36, "b", 800, 28, "0x7FE0FFFF", "center", "center")
+    m.cgOnL = mkLbl(g, "NOW ON 33", 984, 384, 848, 36, "b", 800, 28, "0x7FE0FFFF", "center", "center")
     m.cgOnT = mkLbl(g, "", 1000, 424, 816, 56, "b", 700, 38, "0xFFFFFFFF", "center", "center")
     ' red header with the half-hour slots
     mkRect(g, 0, 544, 1920, 4, "0xFFD43BFF")
@@ -270,7 +270,7 @@ sub cgTick(now as Double)
     end if
 end sub
 
-' Data.chArrived: a feed came in; refresh the rows showing that channel (and the 404 panel)
+' Data.chArrived: a feed came in; refresh the rows showing that channel (and the Cable Guide panel)
 sub cgOnFeed(id as String)
     if m.cgOn <> true then return
     now = cbNowSec()

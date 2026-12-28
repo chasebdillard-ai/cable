@@ -7,7 +7,7 @@
    >= 40 min apart, also across blocks. Roku-src Features.brs popupTimes() is the identical port; keep the two in step.
    Web: lower-right of the picture, ~30% of its width, fades/slides in, stays `secs` (20 s), then hides. Click opens the link in a new
    tab; the X closes it. Not shown in the first `skip_load` (120) s after the page loads, on On Demand, Multiview, or while the guide,
-   menus or the channel banner are up. On Cable Guide (ch 404) it sits inside the shrunken picture, above the listings grid. */
+   menus or the channel banner are up. On Cable Guide (ch 33) it sits inside the shrunken picture, above the listings grid. */
 (function (W, D) {
   "use strict";
   var M = 233280;

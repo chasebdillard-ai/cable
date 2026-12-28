@@ -1,7 +1,7 @@
-' Cable News (ch 411, id cablenews) on Roku, like the web's cablenews.js (Dec 18 2026, Chase: "updated news in a live
+' Cable News (ch 40 since the 2026-12-28 renumbering, was 411; id cablenews) on Roku, like the web's cablenews.js (Dec 18 2026, Chase: "updated news in a live
 ' feed similar to how Cable Guide works, pulling top news articles from around the country each day").
-' While ch 411 plays full screen: the newscast loop plays in a 16:9 window upper left, the Cable News panel (logo, clock,
-' date, what's on 411, when the headlines were updated) sits beside it, the headline board (Top Stories, National, Around
+' While Cable News plays full screen: the newscast loop plays in a 16:9 window upper left, the Cable News panel (logo, clock,
+' date, what's on 40, when the headlines were updated) sits beside it, the headline board (Top Stories, National, Around
 ' the Country by region, Business, Sports, Weather, Entertainment; each story with newsroom, place and time ago) scrolls
 ' up one row every 3.4 s underneath, and a headline crawl runs along the bottom. Headlines: news.json on the site
 ' (built hourly by scripts/build_news.py), re-read every 10 minutes; the last good copy stays in memory.
@@ -88,7 +88,7 @@ sub nwBuild()
     m.nwDate = mkLbl(g, "", 944, 340, 928, 44, "b", 700, 32, "0xC9D6FFFF", "center", "center")
     mkRect(g, 984, 392, 848, 96, "0x0A0F2AFF")
     mkRect(g, 984, 392, 8, 96, "0xD71920FF")
-    m.nwOnL = mkLbl(g, "NOW ON 411", 1008, 398, 810, 32, "b", 800, 24, "0xFF6B6BFF", "left", "center")
+    m.nwOnL = mkLbl(g, "NOW ON 40", 1008, 398, 810, 32, "b", 800, 24, "0xFF6B6BFF", "left", "center")
     m.nwOnT = mkLbl(g, "", 1008, 432, 810, 48, "b", 700, 32, "0xFFFFFFFF", "left", "center")
     m.nwUp = mkLbl(g, "", 944, 488, 928, 28, "b", 600, 20, "0x8FA6E6FF", "center", "center")
     ' red header: the section on screen + count / updated

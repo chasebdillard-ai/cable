@@ -1,5 +1,5 @@
 /* Cable Mobile Background & Lock-Screen Playback Engine:
-   - Routes Live Radio (Ch. 700-731) and optional Background Audio TV Mode through <audio id="radio-audio">
+   - Routes Live Radio (Ch. 1100-1132) and optional Background Audio TV Mode through <audio id="radio-audio">
      so iOS Safari, iOS PWA, and Android Chrome keep streaming with the screen locked or in other apps.
    - Registers full navigator.mediaSession Lock Screen / Control Center / CarPlay / Bluetooth controls
      (station artwork, live program title, Play/Pause, CH- / CH+ via Previous/Next Track).

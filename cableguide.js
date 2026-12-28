@@ -1,9 +1,9 @@
-/* Cable Guide (ch 404, id cableguide; 2026-12-17, Chase): our own take on the classic TV Guide Channel / Prevue Channel.
+/* Cable Guide (ch 33 since the 2026-12-28 renumbering, was 404; id cableguide; 2026-12-17, Chase): our own take on the classic TV Guide Channel / Prevue Channel.
    v2 (Dec 17 2026, Chase: "Scrolling guide should be on every single device with a small video window of the doc"):
-   whenever ch 404 is the picture (full screen, and the Home / Guide / On Demand preview slots too, on every device that
+   whenever Cable Guide is the picture (full screen, and the Home / Guide / On Demand preview slots too, on every device that
    loads the site: iPhone Home Screen app, phone/desktop web, Fire TV, Google TV/onn, Xbox, Samsung Tizen, LG webOS),
    the screen becomes a Prevue-style layout:
-     landscape: the doc plays in a small 16:9 window (upper left), a Cable Guide panel (logo, clock, date, what's on 404)
+     landscape: the doc plays in a small 16:9 window (upper left), a Cable Guide panel (logo, clock, date, what's on 33)
                 beside it, and the live listings grid scrolls endlessly in the lower ~55%;
      portrait (phone held upright): the doc on top full width, a slim logo/clock strip, the scrolling grid below.
    - Listings come from the app's own schedule (window.__cableProgs, the same data the guide uses); no schedule math here.
@@ -104,7 +104,7 @@
     var c = C.CH && C.CH[C.S.ch]; if (!(c && c.id === CH)) return false;
     var scr = D.getElementById("screen"); return !!scr;
   }
-  // app.js (portrait phone layout, Nt) asks this: while ch 404 is on in Live TV, the player is made taller (~60% of the
+  // app.js (portrait phone layout, Nt) asks this: while Cable Guide is on in Live TV, the player is made taller (~60% of the
   // screen) so the doc window + a readable scrolling listing fit above the now-playing card
   function tall() {
     var C = W.CABLE; if (!C || !C.S || !C.S.started || C.S.vod || C.S.mvOn || C.S.mode !== "tv") return false;
@@ -188,7 +188,7 @@
     root = D.createElement("div"); root.id = "cguide"; root.setAttribute("aria-hidden", "true");
     root.innerHTML = '<div class="cg-fr"></div>'
       + '<div class="cg-in"><img src="logos/cableguide-w.webp" alt="Cable Guide"><div class="cg-tm"><span></span><small></small></div>'
-      + '<div class="cg-dt"></div><div class="cg-on"><small>NOW ON 404</small><b></b></div></div>'
+      + '<div class="cg-dt"></div><div class="cg-on"><small>NOW ON 33</small><b></b></div></div>'
       + '<div class="cg-ls"><div class="cg-hd"><b>What\u2019s On Cable</b><div class="cg-sl"><span class="s1"></span><span class="s2"></span></div></div>'
       + '<div class="cg-vp"><div class="cg-tr"></div></div></div>';
     // behind the picture: first child of the screen, so every other overlay (tuning cover, slates, banner) stays on top

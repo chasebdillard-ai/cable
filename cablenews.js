@@ -1,10 +1,10 @@
-/* Cable News (ch 411, id cablenews, Dec 18 2026, Chase): "updated news in a live feed similar to how Cable Guide works,
+/* Cable News (ch 40 since the 2026-12-28 renumbering, was 411; id cablenews, Dec 18 2026, Chase): "updated news in a live feed similar to how Cable Guide works,
    pulling top news articles from around the country each day."
-   Whenever ch 411 is the picture (full screen, and the Home / Guide / On Demand preview slots, on every device that loads
+   Whenever Cable News is the picture (full screen, and the Home / Guide / On Demand preview slots, on every device that loads
    the site: iPhone Home Screen app, phone/desktop web, Fire TV, Google TV/onn, Xbox, Samsung Tizen, LG webOS), the screen
    becomes a broadcast-news board:
      landscape: the archive.org newscast loop plays in a 16:9 window (upper left); beside it the Cable News panel (logo,
-                clock, date, what's on 411, when the headlines were updated); below, the headline board scrolls through
+                clock, date, what's on 40, when the headlines were updated); below, the headline board scrolls through
                 Top Stories / National / Around the Country (by region) / Business / Sports / Weather / Entertainment,
                 each story with its newsroom, place ("Indianapolis, IN") and how long ago; a headline crawl runs along the bottom.
      portrait (phone held upright): the picture on top full width, a slim logo/clock strip, the board, the crawl.
@@ -158,7 +158,7 @@
     var c = C.CH && C.CH[C.S.ch]; if (!(c && c.id === CH)) return false;
     return !!D.getElementById("screen");
   }
-  // app.js portrait phone layout asks this (same hook as Cable Guide): taller Live TV player on 411
+  // app.js portrait phone layout asks this (same hook as Cable Guide): taller Live TV player on Cable News
   function tall() {
     var C = W.CABLE; if (!C || !C.S || !C.S.started || C.S.vod || C.S.mvOn || C.S.mode !== "tv") return false;
     var c = C.CH && C.CH[C.S.ch]; return !!(c && c.id === CH);
@@ -193,7 +193,7 @@
     root = D.createElement("div"); root.id = "cnews"; root.setAttribute("aria-hidden", "true");
     root.innerHTML = '<div class="cn-fr"></div>'
       + '<div class="cn-in"><img src="logos/cablenews.webp" alt="Cable News"><div class="cn-tm"><span></span><small></small></div>'
-      + '<div class="cn-dt"></div><div class="cn-on"><small>NOW ON 411</small><b></b></div><div class="cn-up"></div></div>'
+      + '<div class="cn-dt"></div><div class="cn-on"><small>NOW ON 40</small><b></b></div><div class="cn-up"></div></div>'
       + '<div class="cn-ls"><div class="cn-hd"><b>Cable News Headlines</b><span></span></div><div class="cn-vp"><div class="cn-tr"></div></div></div>'
       + '<div class="cn-cr"><div class="cn-lb">HEADLINES</div><div class="cn-cv"><div class="cn-ct tk-rail"></div></div></div>';
     scr.insertBefore(root, scr.firstChild);

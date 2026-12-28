@@ -1,5 +1,12 @@
 # Cable for Roku 4.2.0 (source)
 
+4.2.6 rebuild (2026-12-28, Chase: channel renumbering): typing an old channel number that now belongs to another channel still
+tunes the channel on that number, then shows a toast like "MTV moved to 850" (`chMovedMsg()` in Data.brs, after `tune()` in
+Live.brs `numCommitRun`). The map is guide.json `moved` (old number -> id) + `moved_until` (1801112399 = 2027-01-27 23:59:59 ET),
+written by build_roku.py from live.json; after that date, or with no map, nothing shows. Never names After Dark, and in a Kids
+profile only names kid channels. Numbers themselves need no rebuild (guide.json `n` / `renum`); older builds just skip the hint.
+The zip is roku-app/cable-roku-4.2.6.zip; cable-roku.zip is unchanged until Chase confirms it on his Roku.
+
 4.2.1 rebuild (2026-12-26, Chase): "Still watching?" (Points.brs) is now an idle check about once every 6 hours of continuous live
 viewing, not every 30 minutes. Live TV earns every 30 minutes by itself (cable-play `/watch` answers `got` and `auto:1`; the daily
 cap still applies); the worker answers `ask:true` after 6 h without a confirmation and banks up to 2 blocks until OK. With an older

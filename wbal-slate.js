@@ -1,5 +1,5 @@
 /* WBAL off-air slate (2026-12-10, Chase): WBAL-TV 11's live feed only runs during newscasts; between them its uplynk
-   variants answer 403 and the player shows "Technical difficulties". While WBAL (ch 1056) is tuned and the feed is dark,
+   variants answer 403 and the player shows "Technical difficulties". While WBAL (ch 1258) is tuned and the feed is dark,
    cover the picture with the WBAL logo centred, "Next live broadcast" time, and Christmas lounge music (SomaFM Christmas Lounge).
    Checks the real feed every 45 s; the moment it answers again the slate drops and the channel is retuned. */
 (function () {

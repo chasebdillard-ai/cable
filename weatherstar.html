@@ -354,7 +354,7 @@ html,body{
   }
 
   function renderWeather() {
-    document.getElementById("ws-loc").textContent = (market.city + ", " + market.state).toUpperCase() + "  ·  CH. 8 LIVE";
+    document.getElementById("ws-loc").textContent = (market.city + ", " + market.state).toUpperCase() + "  ·  CH. 127 LIVE";
     if (!wx || !wx.current) return;
     var cur = wx.current;
     var dly = wx.daily || {};
@@ -433,7 +433,7 @@ html,body{
     }
     pieces.push(market.city.toUpperCase() + ", " + market.state + " CURRENTLY " + Math.round(cur.temperature_2m) + "°F & " + info[1].toUpperCase() + " · FEELS LIKE " + Math.round(cur.apparent_temperature) + "°F · WIND " + compass(cur.wind_direction_10m || 0) + " " + Math.round(cur.wind_speed_10m || 0) + " MPH · HUMIDITY " + Math.round(cur.relative_humidity_2m) + "%");
     pieces.push("TODAY'S OUTLOOK: HIGH " + hi0 + "° / LOW " + lo0 + "° · CHANCE OF PRECIPITATION " + pop0 + "%");
-    pieces.push("CHANGE YOUR HOMETOWN ANYTIME VIA CABLE LOCAL SMART DIAL (PRESS L) · LIVE ON CHANNEL 8");
+    pieces.push("CHANGE YOUR HOMETOWN ANYTIME VIA CABLE LOCAL SMART DIAL (PRESS L) · LIVE ON CHANNEL 127");
     document.getElementById("ws-crawl").textContent = pieces.join("   ★   ");
   }
 
@@ -450,7 +450,7 @@ html,body{
   }
 
   function renderNWS(hourlyPeriods, dailyPeriods) {
-    document.getElementById("ws-loc").textContent = (market.city + ", " + market.state).toUpperCase() + "  ·  CH. 8 LIVE";
+    document.getElementById("ws-loc").textContent = (market.city + ", " + market.state).toUpperCase() + "  ·  CH. 127 LIVE";
     if (!hourlyPeriods || !hourlyPeriods.length) return;
     var p0 = hourlyPeriods[0];
     var temp = Math.round(p0.temperature);
@@ -547,7 +547,7 @@ html,body{
     var det = dailyPeriods && dailyPeriods[0] && dailyPeriods[0].detailedForecast ? dailyPeriods[0].detailedForecast.toUpperCase() : "";
     pieces.push(market.city.toUpperCase() + ", " + market.state + " CURRENTLY " + temp + "°F & " + cond.toUpperCase() + " · WIND " + wind.toUpperCase() + " · HUMIDITY " + hum);
     if (det) pieces.push("OFFICIAL NWS FORECAST: " + det);
-    pieces.push("CHANGE YOUR HOMETOWN ANYTIME VIA CABLE LOCAL SMART DIAL (PRESS L) · LIVE ON CHANNEL 8");
+    pieces.push("CHANGE YOUR HOMETOWN ANYTIME VIA CABLE LOCAL SMART DIAL (PRESS L) · LIVE ON CHANNEL 127");
     document.getElementById("ws-crawl").textContent = pieces.join("   ★   ");
   }
 

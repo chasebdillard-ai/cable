@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pull the latest TNA iMPACT! episode from Internet Archive and schedule it on
-AMC Network (ch. 41) for the upcoming Thursday at 8:00 PM ET (previous week's
+AMC Network (ch. 702; was 41 before the 2026-12-28 renumbering) for the upcoming Thursday at 8:00 PM ET (previous week's
 episode so the channel stays current), while keeping On Demand up to date.
 
 Safe to run repeatedly:
@@ -121,7 +121,7 @@ def main() -> int:
                 "y": 2026,
                 "net": "AMC",
                 "cast": [],
-                "sum": "Weekly episodes of TNA iMPACT! — airing Thursdays at 8 PM ET on AMC Network (Channel 41).",
+                "sum": "Weekly episodes of TNA iMPACT! — airing Thursdays at 8 PM ET on AMC Network (Channel 702).",
                 "img": "",
                 "tvm": 0,
             }
@@ -203,7 +203,7 @@ def main() -> int:
                         "manual": True,
                         "vod": True,
                         "yr": datetime.date.fromisoformat(chosen["date"]).year,
-                        "desc": "Last week's episode of TNA iMPACT! — airing every Thursday at 8 PM ET on AMC Network (Channel 41).",
+                        "desc": "Last week's episode of TNA iMPACT! — airing every Thursday at 8 PM ET on AMC Network (Channel 702).",
                     }
                 )
                 live["ov"].sort(key=lambda o: o["start"])

@@ -52,6 +52,11 @@ sub onGuideLoadedRun(ev as Object)
     if type(t.obj.alias) = "roAssociativeArray" then m.chAlias = t.obj.alias
     m.chRenum = {}
     if type(t.obj.renum) = "roAssociativeArray" then m.chRenum = t.obj.renum
+    ' 30-day "moved" hint after the 2026-12-28 renumbering (live.json moved / moved_until): old number -> channel id
+    m.chMoved = {}
+    m.chMovedUntil = 0
+    if type(t.obj.moved) = "roAssociativeArray" then m.chMoved = t.obj.moved
+    if t.obj.moved_until <> invalid then m.chMovedUntil = cbNum(t.obj.moved_until)
     favAliasFix()
     perksAddOwn()
     introLineup(true)
@@ -95,6 +100,20 @@ function chByNum(n as String) as Dynamic
     end for
     if m.chRenum <> invalid and m.chRenum[n] <> invalid then return chById(cbStr(m.chRenum[n]))
     return invalid
+end function
+
+' "MTV moved to 850" when an old number now belongs to another channel (until moved_until); "" otherwise
+function chMovedMsg(n as String) as String
+    if m.chMoved = invalid or m.chMovedUntil = invalid or m.chMovedUntil <= 0 then return ""
+    if cbNowSec() >= m.chMovedUntil then return ""
+    while Len(n) > 1 and Left(n, 1) = "0"
+        n = Mid(n, 2)
+    end while
+    if m.chMoved[n] = invalid then return ""
+    c = chById(cbStr(m.chMoved[n]))
+    if c = invalid or c.n = n or c.adult then return ""
+    if pfIsKids() and not c.kids then return ""
+    return c.name + " moved to " + c.n
 end function
 
 ' guide chips / Live Now rows (app.js ba)

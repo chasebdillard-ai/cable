@@ -1,5 +1,5 @@
 /* Cable Plus Engine (2026-12-08):
-   1. Gaming / Ambient Hub drawer (Cozy Ambient 599; the cloud-gaming channels 600-603 were removed Dec 17 2026)
+   1. Gaming / Ambient Hub drawer (Cozy Ambient 899; the cloud-gaming channels 600-603 were removed Dec 17 2026)
    2. Dead-Stream Watchdog & Auto-Recovery Fallback Card (retries once, then offers 3 live alternatives)
    3. Mobile Vertical Swipe-to-Surf & Pinch / Key-Z Video Fit<->Fill Zoom
    4. 1-Tap Bedtime Sleep Timer (15/30/45/60/90 min with gentle 10s audio fade-out) */
@@ -45,10 +45,10 @@
   }
 
   /* ========================================================================
-     1. GAMING / AMBIENT HUB DRAWER (Cozy Ambient 599)
+     1. GAMING / AMBIENT HUB DRAWER (Cozy Ambient 899)
      ======================================================================== */
   var GAMING_ITEMS = [
-    { id: "cozy99", n: 599, name: "Cozy Ambient", sub: "Fireplace, Rainy City, Cabin & Soundboard", logo: "logos/cozy99.png", col: "#f59e0b" }
+    { id: "cozy99", n: 899, name: "Cozy Ambient", sub: "Fireplace, Rainy City, Cabin & Soundboard", logo: "logos/cozy99.png", col: "#f59e0b" }
   ];
 
   function closeGaming() {
@@ -65,7 +65,7 @@
     ov.setAttribute("aria-modal", "true");
     ov.innerHTML =
       '<div class="cp-box">' +
-        '<div class="cp-hd"><div><h2>🎮 Ambient Hub</h2><p>Jump straight into Cable’s Ambient channel (Ch. 599)</p></div>' +
+        '<div class="cp-hd"><div><h2>🎮 Ambient Hub</h2><p>Jump straight into Cable’s Ambient channel (Ch. 899)</p></div>' +
         '<button type="button" class="cp-x" id="cg-close" aria-label="Close">✕</button></div>' +
         '<div class="cp-grid">' +
           GAMING_ITEMS.map(function (it) {

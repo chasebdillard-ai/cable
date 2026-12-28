@@ -819,6 +819,10 @@ sub numCommitRun()
         return
     end if
     tune(c)
+    if m.playCh <> invalid and m.playCh.id = c.id
+        mv = chMovedMsg(b)
+        if mv <> "" then toast(mv, 4000)
+    end if
 end sub
 
 ' ---------- OK remote panel (web #remote) ----------

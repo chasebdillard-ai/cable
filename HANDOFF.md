@@ -7,7 +7,27 @@ All items below are **committed, pushed, and verified live** on `https://watch.c
 
 ---
 
-## 0. Cable+ prices (2026-12-26, Chase)
+## 0. Channel renumbering (2026-12-28, Chase)
+
+- New lineup in live.json `ch[].n` (the only place numbers live; `ch[]` is kept sorted by number because the guide and channel
+  up/down follow the array order): Broadcast 1–8 (NBC 1, FOX 2, CBS 3, ABC 4), Diginets 10–28, **Cable Originals 30–45**,
+  News 101–127, Entertainment 150–176, Sports 203–288, Comedy 352–377, Drama & Crime 402–439, Reality 501–562, Docs 600–616,
+  Women 650–658, Movies 700–738, Kids 800–835, Music 850–855, Family 870–875, Cozy Ambient 899, **After Dark 900** (unchanged,
+  still gated), Spanish 1000–1012, Radio 1100–1132, Locals 1200–1339. Personal "My Channels" 9997–9999 untouched.
+- `renum` = old numbers no channel uses any more -> the channel that had them (plus older redirects that still don't collide).
+  Rule: when a new channel takes a number that has a `renum` key, delete that key.
+- `moved` (old number -> id) + `moved_until` (1801112399 = 2027-01-27 23:59:59 ET): typing an old number still tunes whatever is
+  on that number now, then toasts "MTV moved to 850". Web app.js `cbMv()` (typed numbers + `num:` remote/cast commands), phone
+  remote keypad (remote.js `kmoved`), Roku 4.2.6 (`chMovedMsg`). Never names After Dark; Kids profiles only see kid channels
+  named. After the date the keys can be deleted from live.json (code then does nothing).
+- Favorites, last channel, recents, ov specials, EPG, ratings are id-keyed, so nothing migrated. Promos/links should use
+  `ch:<id>`, not `num:`. Ratings history keeps the old numbers on rows logged before the switch.
+- Roku: numbers reach every installed build through roku/v2/guide.json; the "moved" toast needs roku-app/cable-roku-4.2.6.zip
+  (cable-roku.zip not promoted until Chase confirms it).
+
+---
+
+## 0b. Cable+ prices (2026-12-26, Chase)
 
 - **$8/month, $20 every 3 months, $55/year** (was $10/$25/$65). 3 months saves $4 vs paying monthly; yearly is $55 vs $96.
 - Square (plan `AHMA5H45MNRSLRCAOHVMCDFP`): new variations Monthly `VHP6TX5PTTTPMARJB3LIOJLU`, Every 3 Months `RULSDNKPC3EOTOVVCM5WEHFD`, Yearly `LUWQ2NY3LMEKSGROJWHFAPCW`; links `HWH26FEMNYX2YHOM` (square.link/u/oIbQvuI7), `74XJR6SLTZ4G2RJZ` (u/tmuVOmij), `RXLLVX3UUBBNGRUT` (u/NFL52GOl). perks.json is updated with `scripts/cableplus_prices.py`; the old $10/$25/$65 variations stay in `card.extra` so members still billed on them stay unlocked until Square's scheduled SWAP_PLAN moves them at their next billing date. Christmas-sale buyers continue on the $8 Monthly (`card.extra[].then`).

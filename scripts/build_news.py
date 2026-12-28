@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cable News (ch 411, id cablenews): builds news.json, the headline feed the Cable News board shows
+"""Cable News (ch 40, was 411 before the 2026-12-28 renumbering; id cablenews): builds news.json, the headline feed the Cable News board shows
 (web cablenews.js and Roku NewsCh.brs read it).
 
 Pulls today's top U.S. headlines from public RSS feeds of national newsrooms (AP, NPR, ABC, CBS, NBC, PBS NewsHour,
