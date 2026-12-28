@@ -17,6 +17,7 @@ Roku 3.0 copies the web app, so it needs the same data the web app has in memory
 2.1 ignores every new field, so both versions read the same feeds.
 """
 import hashlib, json, math, os, re, time, datetime as dt, unicodedata
+from fb_roku import roku_src, fb_unplayable
 
 TYPES = {"E": "Episode", "M": "Movie", "D": "Documentary", "S": "Special", "K": "Marathon", "F": "Full Event", "W": "Full Match", "C": "Compilation"}
 TYPES_PL = {"W": "Full Matches", "D": "Documentaries"}
@@ -269,7 +270,7 @@ class V3:
 
         def nood(i):  # no YouTube in On Demand (Chase, 2026-12-18); live channels still play their seq
             vid = g[i][0] or ""
-            return bad(i) or not vid.startswith("http") or vid.endswith("#ad") or bool(re.search(r"youtube|youtu\.be", vid, re.I)) or "facebook.com/" in vid  # Facebook embeds (web only, 2026-12-28): Roku has no iframe player
+            return bad(i) or not vid.startswith("http") or vid.endswith("#ad") or bool(re.search(r"youtube|youtu\.be", vid, re.I)) or fb_unplayable(vid)  # Facebook rows play on Roku via the watch Worker /fb/<id> redirect (fb_roku.py, 2026-12-28)
         # ---- indexes (app.js CABLE_IDX), dead titles hidden like heal.js
         byShow, byPerson, byGenre, byDec, byType, bySrc = {}, {}, {}, {}, {}, {}
         for i, v in enumerate(g):
@@ -333,7 +334,7 @@ class V3:
             for i in range(k * 1000, min(len(g), k * 1000 + 1000)):
                 v = g[i]
                 kind = "yt" if YT_RE.match(v[0] or "") else ("hls" if re.search(r"\.m3u8(\?|$)", v[0] or "", re.I) else "mp4")
-                rows.append([v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10] or [], v[11] or [], art(i), kidv(i), 1 if bad(i) else 0])
+                rows.append([roku_src(v[0]), v[1], v[2], v[3], v[4], v[5], v[6], v[7], v[8], v[9], v[10] or [], v[11] or [], art(i), kidv(i), 1 if bad(i) else 0])
             _w(os.path.join(base, "i", "%d.json" % k), rows)
             keep["i"].add("%d.json" % k)
 
@@ -513,8 +514,7 @@ class V3:
         menus["nets"] = {"title": "Networks", "items": [{"l": src[e][1], "c": len(bySrc[e]), "ic": "" if W(e) else "\u25ba", "logo": W(e), "k": "net_%d" % e,
                                                          "info": "%s|%s|%s|%d" % (src[e][1], src[e][2], src[e][4] if len(src[e]) > 4 else "", len(bySrc[e]))}
                                                         for e in sorted([e for e in bySrc if 0 <= e < len(src)], key=lambda e: src[e][1].lower())]}
-        fbsh = {v[4] for v in g if v and isinstance(v[0], str) and "facebook.com/" in v[0]}  # web-only Facebook embed shows (2026-12-28)
-        menus["showsaz"] = {"title": "TV Shows A-Z", "items": [pi(k) for k in sorted([k for k in range(len(shows)) if not (k in fbsh and not shows[k]["_vids"])], key=lambda k: shows[k]["n"].lower())]}
+        menus["showsaz"] = {"title": "TV Shows A-Z", "items": [pi(k) for k in sorted([k for k in range(len(shows))], key=lambda k: shows[k]["n"].lower())]}
         # actors
         def surname(p):
             return p.split(" ")[-1]
@@ -693,6 +693,9 @@ class V3:
             if nood(i):
                 continue
             xb.setdefault(hashlib.md5(v[0].encode("utf-8")).hexdigest()[:2], {})[v[0]] = i
+            rs = roku_src(v[0])
+            if rs != v[0]:  # Facebook row: the Roku's own id is the watch Worker URL (fb_roku.py), index it too
+                xb.setdefault(hashlib.md5(rs.encode("utf-8")).hexdigest()[:2], {})[rs] = i
         for bk, d in xb.items():
             _w(os.path.join(base, "x", bk + ".json"), d)
             keep["x"].add(bk + ".json")

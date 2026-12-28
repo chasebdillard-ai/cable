@@ -355,6 +355,7 @@ class B2BChannel:
 
 
 from build_roku_v3 import V3
+from fb_roku import roku_src, fb_unplayable
 from build_roku_v4 import V4
 
 
@@ -781,7 +782,9 @@ class Gen(V3, V4):
             else:
                 continue  # no YouTube in On Demand (Chase, 2026-12-18)
             if "facebook.com/" in vid:
-                continue  # Facebook embeds (web only, 2026-12-28): Roku has no iframe player
+                if fb_unplayable(vid):
+                    continue
+                kind = "mp4"  # Roku plays Facebook rows via the watch Worker /fb/<id> 302 (fb_roku.py, 2026-12-28)
             if re.search(r"youtube|youtu\.be", vid, re.I) or vid.endswith("#ad"):
                 continue  # "#ad" = Cable After Dark, live-only and 18+ gated, never On Demand
             by.setdefault(v[4], []).append((i, v, kind))
@@ -798,7 +801,7 @@ class Gen(V3, V4):
             while slug in used:
                 slug = "%s-%d" % (base, k); k += 1
             used.add(slug)
-            rows = [[v[0], kind, v[1], v[2]] for _, v, kind in lst]
+            rows = [[roku_src(v[0]), kind, v[1], v[2]] for _, v, kind in lst]
             with open(os.path.join(OUT, "od", slug + ".json"), "w", encoding="utf-8") as f:
                 json.dump(rows, f, separators=(",", ":"), ensure_ascii=False)
             written.add(slug + ".json")

@@ -15,6 +15,7 @@ Never in here: YouTube items, After Dark ('#ad' links), dead links (dead.json), 
 Never hand-edit roku/v2/odx: the roku-v2 workflow rebuilds it with the rest of roku/v2.
 """
 import json, os, re, unicodedata, hashlib
+from fb_roku import fb_unplayable
 
 PRE = ["https://archive.org/services/img/", "https://static.tvmaze.com/uploads/images/", "https://archive.org/download/",
        "https://image.tmdb.org/t/p/", "https://upload.wikimedia.org/wikipedia/"]
@@ -70,7 +71,7 @@ class V4:
             if i < 0 or i >= len(g):
                 return True
             vid = g[i][0] or ""
-            return (not vid) or vid in dead or not vid.startswith("http") or vid.endswith("#ad") or bool(re.search(r"youtube|youtu\.be", vid, re.I)) or "facebook.com/" in vid  # Facebook embeds (web only, 2026-12-28): Roku has no iframe player
+            return (not vid) or vid in dead or not vid.startswith("http") or vid.endswith("#ad") or bool(re.search(r"youtube|youtu\.be", vid, re.I)) or fb_unplayable(vid)  # Facebook rows play on Roku via the watch Worker /fb/<id> redirect (fb_roku.py, 2026-12-28)
         kidv = h.get("kidv") or (lambda i: 0)
         artf = h.get("artf") or (lambda i: "")
         base = os.path.join(root, "roku", "v2", "odx")
