@@ -227,6 +227,11 @@ sub playUrl(url as String, fmt as String, off as Double, live as Boolean, title 
     if m.pset.cc = 1 then m.video.globalCaptionMode = "On" else m.video.globalCaptionMode = "Off"
     captionStyleApply()
     m.video.control = "play"
+    ' big program files (1080p, 7-30 MB index before the first frame): 60 s, then more while the buffer still fills
+    m.stallFmt = fmt
+    m.stallPct = -1
+    m.stallExt = 0
+    if fmt = "mp4" then m.stallT.duration = 60 else m.stallT.duration = 25
     m.stallT.control = "stop"
     m.stallT.control = "start"
 end sub
@@ -236,6 +241,8 @@ sub onVideoStateRun()
     st = m.video.state
     if st = "playing"
         if m.stallT <> invalid then m.stallT.control = "stop"
+        m.stallExt = 0
+        m.stallPct = -1
         m.liveRetries = 0
         liveSlate("", invalid)
         liveRetryPill("")
@@ -269,6 +276,19 @@ end sub
 
 sub onLiveStallRun()
     if m.video.state = "buffering" or m.video.state = "none"
+        if m.stallFmt = "mp4" and m.stallExt < 3
+            pct = -1
+            bs = m.video.bufferingStatus
+            if bs <> invalid and bs.percentage <> invalid then pct = bs.percentage
+            if pct > m.stallPct
+                m.stallPct = pct
+                m.stallExt = m.stallExt + 1
+                m.stallT.duration = 45
+                m.stallT.control = "stop"
+                m.stallT.control = "start"
+                return
+            end if
+        end if
         if m.vmode = "vod" then vodFailed() else if cbTrue(m.liveAd) then liveAdFailed() else liveFailed()
     end if
 end sub

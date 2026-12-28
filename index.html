@@ -62,7 +62,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="gate.js?v=e1e000ba"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--cable-data: written by scripts/build_data.py (sync_lineup.py runs it); edit live.json / catalog.json / epg.json, never these -->
-<meta name="cable-cat" content="data/cat-meta.json?v=4c45b8ea">
+<meta name="cable-cat" content="data/cat-meta.json?v=efe954e2">
 <meta name="cable-catc" content="data/cat-0.json?v=3f55995b">
 <meta name="cable-catc" content="data/cat-1.json?v=045e6595">
 <meta name="cable-catc" content="data/cat-2.json?v=ca64b263">
@@ -77,13 +77,13 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <meta name="cable-catc" content="data/cat-11.json?v=7a60ce53">
 <meta name="cable-catc" content="data/cat-12.json?v=283c500d">
 <meta name="cable-catc" content="data/cat-13.json?v=39111783">
-<meta name="cable-live" content="data/live-core.json?v=c3e6cbda">
-<meta name="cable-livel" content="data/live-later.json?v=2b5effbe">
+<meta name="cable-live" content="data/live-core.json?v=3d9d83fa">
+<meta name="cable-livel" content="data/live-later.json?v=66a219e5">
 <meta name="cable-epg" content="data/epg-meta.json?v=b6872bc4">
-<meta name="cable-od" data-u="data/cat-od.json?v=ffa85ddf">
-<meta name="cable-od0" content="data/cat-od0.json?v=73bab955">
-<link rel="preload" href="data/live-core.json?v=c3e6cbda" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-meta.json?v=4c45b8ea" as="fetch" crossorigin="anonymous">
+<meta name="cable-od" data-u="data/cat-od.json?v=c930045d">
+<meta name="cable-od0" content="data/cat-od0.json?v=25ed3ff6">
+<link rel="preload" href="data/live-core.json?v=3d9d83fa" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/cat-meta.json?v=efe954e2" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-0.json?v=3f55995b" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-1.json?v=045e6595" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-2.json?v=ca64b263" as="fetch" crossorigin="anonymous">
@@ -100,6 +100,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="preload" href="data/cat-13.json?v=39111783" as="fetch" crossorigin="anonymous">
 <!--/cable-data-->
 <link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://archive.org">
 <meta name="theme-color" content="#050a1f">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -404,7 +405,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="cards.js?v=a2ac8eb1" defer></script>
 <script src="shoutouts.js?v=3c33cdc7" defer></script>
 <script src="fantasy.js?v=548b3cc4" defer></script>
-<script src="app.js?v=db9cbb0a" defer></script>
+<script src="app.js?v=1a7eb08f" defer></script>
 <script>window.__cbeta&&document.write('<script defer src="'+window.__cbeta.j+'"><\/script>');</script>
 <script src="tvsearch.js?v=f933ffc2" defer></script>
 <script src="gamepad.js?v=b29169bc" defer></script>
@@ -425,7 +426,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="railnav.js?v=0625d5e0" defer></script>
 <!-- loaded by later.js, in this order, once the first picture is up (or 3 s after Cable starts); ?later=0 loads them at once -->
 <div id="cable-later" hidden><script type="text/x-cable-later" data-src="push.js?v=9bac701d"></script><script type="text/x-cable-later" data-src="notify.js?v=db7af896"></script><script type="text/x-cable-later" data-src="donate.js?v=b7921773"></script><script type="text/x-cable-later" data-src="cast.js?v=e5b5d66a"></script><script type="text/x-cable-later" data-src="smartdial.js?v=87f4ff24"></script><script type="text/x-cable-later" data-src="pip.js?v=e3a447dd"></script><script type="text/x-cable-later" data-src="voice.js?v=41dee78c"></script><script type="text/x-cable-later" data-src="ambilight.js?v=08823a92"></script><script type="text/x-cable-later" data-src="mixer.js?v=f99f7585"></script><script type="text/x-cable-later" data-src="plus.js?v=aa325696"></script><script type="text/x-cable-later" data-src="sync.js?v=235aaaac"></script><script type="text/x-cable-later" data-src="ticker.js?v=bbcab662"></script><script type="text/x-cable-later" data-src="rlink.js?v=dea8225e"></script><script type="text/x-cable-later" data-src="remote-tv.js?v=e884a8f2"></script><script type="text/x-cable-later" data-src="tvlogin.js?v=75f1b7e7"></script><script type="text/x-cable-later" data-src="timeshift.js?v=9344aacd"></script><script type="text/x-cable-later" data-src="catchup.js?v=30a5ce73"></script><script type="text/x-cable-later" data-src="party.js?v=eb2dcfa1"></script><script type="text/x-cable-later" data-src="wrapped.js?v=754ac4eb"></script><script type="text/x-cable-later" data-src="badges.js?v=5b4ae956"></script><script type="text/x-cable-later" data-src="lounge.js?v=8ca8c8ca"></script><script type="text/x-cable-later" data-src="geeks.js?v=82fd15c8"></script><script type="text/x-cable-later" data-src="guideplus.js?v=35ed22da"></script><script type="text/x-cable-later" data-src="popup.js?v=3e9a1304"></script><script type="text/x-cable-later" data-src="flip.js?v=644789df"></script><script type="text/x-cable-later" data-src="promo-ps28.js?v=8d4c398a"></script><script type="text/x-cable-later" data-src="promo-me.js?v=870bfb53"></script><script type="text/x-cable-later" data-src="promo-ssm.js?v=b1800ca6"></script><script type="text/x-cable-later" data-src="aaa-bug.js?v=acf18883"></script><script type="text/x-cable-later" data-src="nightwatch.js?v=05ce0708"></script><script type="text/x-cable-later" data-src="promo-cableplus.js?v=57b604db"></script></div>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=58dd2dd3").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=0560dedc").catch(function () {}); });</script>
 <script>/* auto-update: Fire TV / TV apps keep the page open for days; check for a new build and reload */
 (function(){function cur(){var m=document.querySelector('meta[name="cable-live"]');return m&&m.content}
 var busy=0,pend=null;/* fast opening: fetch the new build's ?v= files into the service-worker cache first, so the reload opens instantly */
