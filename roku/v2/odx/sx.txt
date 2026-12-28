@@ -13050,7 +13050,7 @@ happily ever after fairy tales for every child	s	368	1	Happily Ever After: Fairy
 hard copy	s	369	0	Hard Copy	15
 harriet the spy	s	370	1	Harriet the Spy	10
 harry and his bucket full of dinosaurs	s	371	1	Harry and His Bucket Full of Dinosaurs	52
-harry potter chamber of secrets extras	s	372	1	Harry Potter: Chamber of Secrets Extras	48
+harry potter chamber of secrets extras	s	372	0	Harry Potter: Chamber of Secrets Extras	48
 hart to hart	s	373	0	Hart to Hart	86
 harvey birdman attorney at law	s	374	1	Harvey Birdman, Attorney at Law	73
 harvey girls forever	s	375	1	Harvey Girls Forever!	52
@@ -15312,7 +15312,7 @@ jerry springer braless brawlers	m	1522	0	Jerry Springer: Braless Brawlers	2011
 jerry springer too hot for tv pt ii	m	1523	0	Jerry Springer: Too Hot For TV Pt. II	1998
 carnival of souls	m	1524	0	Carnival of Souls	1962
 the league of extraordinary gentlemen	m	1525	1	The League of Extraordinary Gentlemen	2003
-twisted toonz chamber of secrets live read	m	1526	1	Twisted Toonz: Chamber of Secrets Live Read	2015
+twisted toonz chamber of secrets live read	m	1526	0	Twisted Toonz: Chamber of Secrets Live Read	2015
 nobody	m	1527	0	Nobody	2021
 fight club	m	1528	0	Fight Club	1999
 se7en	m	1529	0	Se7en	1995
