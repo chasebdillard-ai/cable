@@ -1,4 +1,3 @@
-behind the music twisted sister behind the music	65445
 behind the music billy joel behind the music	65446
 behind the music ozzy osbourne behind the music	65447
 behind the music blues traveler behind the music	65448
@@ -3955,7 +3954,6 @@ the mole s2 e13 finale winner declared and mole revealed	69512
 supernanny s2 e19 the uva family	69513
 hells kitchen s3 e11 2 chefs compete winner announced	69514
 the simple life s5 e10 hollywood ending	69515
-overhaulin s2 e4	69516
 nanny 911 s1 e17 the dickson family	69517
 judging amy s1 e1	69518
 murder she wrote s1 e1 the murder of sherlock holmes	69519
@@ -3998,3 +3996,5 @@ judging amy s1 e10	69555
 murder she wrote s1 e15 paint me a murder	69556
 cagney & lacey s1 e4 street scene	69557
 murder she wrote s1 e16 tough guys don t die	69558
+judging amy s1 e11	69559
+hart to hart s1 e7 cop out	69560
