@@ -269,7 +269,7 @@ class V3:
 
         def nood(i):  # no YouTube in On Demand (Chase, 2026-12-18); live channels still play their seq
             vid = g[i][0] or ""
-            return bad(i) or not vid.startswith("http") or vid.endswith("#ad") or bool(re.search(r"youtube|youtu\.be", vid, re.I))
+            return bad(i) or not vid.startswith("http") or vid.endswith("#ad") or bool(re.search(r"youtube|youtu\.be", vid, re.I)) or "facebook.com/" in vid  # Facebook embeds (web only, 2026-12-28): Roku has no iframe player
         # ---- indexes (app.js CABLE_IDX), dead titles hidden like heal.js
         byShow, byPerson, byGenre, byDec, byType, bySrc = {}, {}, {}, {}, {}, {}
         for i, v in enumerate(g):
@@ -513,7 +513,8 @@ class V3:
         menus["nets"] = {"title": "Networks", "items": [{"l": src[e][1], "c": len(bySrc[e]), "ic": "" if W(e) else "\u25ba", "logo": W(e), "k": "net_%d" % e,
                                                          "info": "%s|%s|%s|%d" % (src[e][1], src[e][2], src[e][4] if len(src[e]) > 4 else "", len(bySrc[e]))}
                                                         for e in sorted([e for e in bySrc if 0 <= e < len(src)], key=lambda e: src[e][1].lower())]}
-        menus["showsaz"] = {"title": "TV Shows A-Z", "items": [pi(k) for k in sorted([k for k in range(len(shows))], key=lambda k: shows[k]["n"].lower())]}
+        fbsh = {v[4] for v in g if v and isinstance(v[0], str) and "facebook.com/" in v[0]}  # web-only Facebook embed shows (2026-12-28)
+        menus["showsaz"] = {"title": "TV Shows A-Z", "items": [pi(k) for k in sorted([k for k in range(len(shows)) if not (k in fbsh and not shows[k]["_vids"])], key=lambda k: shows[k]["n"].lower())]}
         # actors
         def surname(p):
             return p.split(" ")[-1]

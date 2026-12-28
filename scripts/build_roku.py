@@ -780,6 +780,8 @@ class Gen(V3, V4):
                 kind = "hls" if re.search(r"\.m3u8(\?|$)", vid, re.I) else "mp4"
             else:
                 continue  # no YouTube in On Demand (Chase, 2026-12-18)
+            if "facebook.com/" in vid:
+                continue  # Facebook embeds (web only, 2026-12-28): Roku has no iframe player
             if re.search(r"youtube|youtu\.be", vid, re.I) or vid.endswith("#ad"):
                 continue  # "#ad" = Cable After Dark, live-only and 18+ gated, never On Demand
             by.setdefault(v[4], []).append((i, v, kind))
