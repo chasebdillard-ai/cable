@@ -198,6 +198,8 @@ def b2b_blocks(gen, lo, hi):
                 day = d0 + dt.timedelta(days=k)
                 if (day.weekday() + 1) % 7 != e.get("dow"):
                     continue
+                if e.get("until") and day > dt.date.fromisoformat(e["until"]):
+                    continue
                 n = round((_utc(day.year, day.month - 1, day.day) - a_ms) / 86400)
                 if n < 0:
                     continue
@@ -220,6 +222,19 @@ def b2b_blocks(gen, lo, hi):
                     if i is None:
                         continue
                     en = st + gen.g[i][2]
+                if e.get("fo") and not e.get("live") and en > st:
+                    # follow-on block: starts the moment the specials it overlaps end (same shift as $()/wk_expand)
+                    D8 = en - st
+                    for _ in range(8):
+                        c8 = 0
+                        for t8 in gen.ov:
+                            if t8.get("ch") == e["ch"] and not t8.get("ticker") \
+                                    and t8["start"] < st + D8 and t8["end"] > st and t8["end"] - st > c8:
+                                c8 = t8["end"] - st
+                        if not c8:
+                            break
+                        st += c8
+                    en = st + D8
                 if en > st and en > lo and st < hi:
                     m.setdefault(e["ch"], []).append([st, en])
     px = {c["id"]: cb_post(c) for c in (getattr(gen, "live", None) or {}).get("ch", []) if c.get("seq") and cb_post(c)}
@@ -416,6 +431,13 @@ class Gen(V3, V4):
         self.epoch = self.live["epoch"]
         self.ov = self.live.get("ov", []) or []
         self.wk = self.live.get("wk", []) or []
+        # wk pools may name videos by catalog index (int) to keep live.json small; resolve to vids like app.js cbWkN()
+        for e in self.wk:
+            for r in e.get("rot") or []:
+                for k in ("pool", "pad"):
+                    if r.get(k):
+                        r[k] = [self.g[v][0] if isinstance(v, int) and 0 <= v < len(self.g) and self.g[v] and self.g[v][0] else v
+                                for v in r[k]]
         self.zc = {}
 
     def _anchor(self, c):
@@ -482,6 +504,8 @@ class Gen(V3, V4):
             for e in self.wk:
                 if e.get("dow") != c:
                     continue
+                if e.get("until") and day > dt.date.fromisoformat(e["until"]):
+                    continue
                 ay, am, ad = (int(x) for x in e["anchor"].split("-"))
                 n = round((s_ms - _utc(ay, am - 1, ad)) / 86400)
                 if n < 0:
@@ -509,18 +533,24 @@ class Gen(V3, V4):
                         a = f + self.g[i][2]
                         if e.get("block"):
                             a = min(a, st + e["block"])
-                        title = self.g[i][1].split(" | ")[0] if d.get("ts") else d.get("title", "")
+                        if d.get("ts"):
+                            title = self.g[i][1].split(" | ")[0]
+                        elif d.get("sn"):  # per-item show name (prime-time night blocks)
+                            sh = self.g[i][4]
+                            title = self.cat["shows"][sh]["n"] if isinstance(sh, int) and 0 <= sh < len(self.cat["shows"]) else self.g[i][1].split(" | ")[0]
+                        else:
+                            title = d.get("title", "")
                         lst.append({"ch": e["ch"], "vid": vid, "title": title, "ep": self.g[i][1],
                                     "start": f, "end": a, "vod": True})
                         f = a
                 if lst:
                     groups.append({"ch": e["ch"], "day": s_ms, "st": st, "live": bool(e.get("live")),
-                                   "list": lst})
+                                   "list": lst, "fo": bool(e.get("fo"))})
         groups.sort(key=lambda x: (x["ch"], x["st"]))
         out, u, dl = [], {}, []
         for e in groups:
             key = "%s/%d" % (e["ch"], e["day"])
-            n = u.get(key, 0)
+            n = 0 if e.get("fo") else u.get(key, 0)  # follow-on blocks place themselves after the specials
             if e["live"]:
                 dl.append({"ch": e["ch"], "start": e["list"][0]["start"], "end": e["list"][0]["end"], "ov": 1})
                 for x in e["list"]:
@@ -533,7 +563,7 @@ class Gen(V3, V4):
                 for _ in range(8):
                     o0 = e["list"][0]["start"]; s1 = e["list"][-1]["end"]; c = 0
                     for t in self.ov + dl:
-                        if t.get("ch") == e["ch"] and not t.get("vod"):
+                        if t.get("ch") == e["ch"] and (not t.get("vod") or (e.get("fo") and not t.get("ticker"))):
                             en = t["end"]
                             if t["start"] < s1 and en > o0 and en - o0 > c:
                                 c = en - o0

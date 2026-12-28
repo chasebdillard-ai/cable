@@ -104,7 +104,10 @@ def collect(live, cat, hours, slice_n, now):
     for w in live.get("wk", []):
         for r in w.get("rot", []) or []:
             for v in (r.get("pool") or []) + (r.get("pad") or []):
-                add(v, "wk:" + w.get("ch", ""))
+                if isinstance(v, int):  # catalog index
+                    v = V[v][0] if 0 <= v < len(V) and V[v] else ""
+                if v:
+                    add(v, "wk:" + w.get("ch", ""))
     if slice_n:
         n = len(V)
         day = int(now // 86400)

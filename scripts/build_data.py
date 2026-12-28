@@ -134,6 +134,13 @@ def build(now: float | None = None):
     core = set()
     for c in live["ch"]:
         core.update(i for i in (c.get("seq") or []) if isinstance(i, int))
+    wkv = set()
+    for w in live.get("wk") or []:  # weekly blocks may name videos by catalog index
+        for r in w.get("rot") or []:
+            for i in (r.get("pool") or []) + (r.get("pad") or []):
+                if isinstance(i, int) and 0 <= i < len(V):
+                    core.add(i)
+                    wkv.add(V[i][0])  # every copy of that video, like ids named as strings (y[] is last-wins)
     strs = set()
 
     def walk(x):
@@ -146,6 +153,7 @@ def build(now: float | None = None):
             for y in x.values():
                 walk(y)
     walk(live)
+    strs |= wkv
     # every video whose id appears anywhere in live.json (ov vids, weekly pools, ...) - all copies of that id
     for i, v in enumerate(V):
         if v[0] in strs and v[0]:
