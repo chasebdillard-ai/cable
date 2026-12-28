@@ -10,7 +10,8 @@ cbLoopProg / cbRowProg) plays from the roku/v2/ch/<id>.json feeds, sampled every
 
 A sample matches when both sides play the same source (catalog URL / YouTube id /
 override stream) with the same start time (within 2 s), or both are in an ad break /
-an "Up Next" gap. Samples within 3 s of a program boundary on either side are skipped.
+an "Up Next" gap. A channel's station bumpers (live.json "bumps", MTV) that the web plays
+inside a leftover gap count as that gap: the Roku shows its Up Next card for the same window. Samples within 3 s of a program boundary on either side are skipped.
 
 Allowed (reported, never fail): YouTube sources (Roku can't play YouTube; the schedule
 must still be identical) and channels Roku leaves out on purpose (adult, radio).
@@ -108,6 +109,7 @@ JS = r"""
 (function(A){var T=A.T,ids=A.ids,out={};
 function lab(c,t){var q=null;try{q=CABLE.Q(c,t)}catch(e){return ['ERR:'+e,t,t+1]}
  if(q){if(q.cbad)return ['AD',q.start,q.end];if(q.slate)return ['GAP',q.start,q.end];
+  if(q.nosub&&c.bumps&&c.bumps.some(function(b){return b[0]===q.vid}))return ['GAP',q.start,q.end];
   var so=+q.so||0;
   if(/^ia:/.test(q.vid))return ['P:'+(q.hls&&q.hls[0]||''),q.start,q.end,so];
   return ['P:'+((q.hls&&q.hls.length?q.hls[0]:'')||q.src&&/^https?:/.test(q.src)&&q.src||q.vid),q.start,q.end,so]}
