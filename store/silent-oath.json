@@ -148,5 +148,6 @@
       "url": "https://github.com/chasebdillard-ai/game-by-cable/releases/download/so-extras-2026-12-27/Silent-Oath-Art-Book.pdf"
     }
   },
-  "extras_note": "Digital extras (Oath Keeper Pack / soundtrack + art book add-ons): prerelease so-extras-2026-12-27 of game-by-cable (public repo, so concealment only, like the builds). Re-upload with game-by-cable workflow so-extras-upload.yml from the so-extras branch."
+  "extras_note": "Digital extras (Oath Keeper Pack / soundtrack + art book add-ons): prerelease so-extras-2026-12-27 of game-by-cable (public repo, so concealment only, like the builds). Re-upload with game-by-cable workflow so-extras-upload.yml from the so-extras branch.",
+  "price_set_at": "2026-12-28T00:43:23Z"
 }
