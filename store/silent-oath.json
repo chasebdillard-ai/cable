@@ -1,7 +1,12 @@
 {
-  "note": "Silent Oath (Game by Cable) card sales via Square, 2026-12-27 (Chase): $15.99 one-time, card only. Managed by scripts/silent_oath_square.py + .github/workflows/silent-oath-square.yml. The Buy button's on/off switch is site/store.json \"enabled\" in chasebdillard-ai/game-by-cable.",
+  "note": "Silent Oath (Game by Cable) card sales via Square, 2026-12-27 (Chase): $15.99 one-time, card only; lowered to $10.35 on 2026-12-27 7:39 PM ET (Chase). Managed by scripts/silent_oath_square.py + .github/workflows/silent-oath-square.yml. The Buy button's on/off switch is site/store.json \"enabled\" in chasebdillard-ai/game-by-cable.",
   "item_name": "GAME by Cable | SILENT OATH",
-  "price_cents": 1599,
+  "price_cents": 1035,
+  "accepted_price_cents": [
+    1035,
+    1599
+  ],
+  "price_note": "Chase 2026-12-27 7:39 PM ET: price $15.99 -> $10.35 (one-time, card only). accepted_price_cents keeps any earlier $15.99 payment counting as paid.",
   "payment_note": "GbC SILENT OATH",
   "reference_id": "GBC-SILENT-OATH",
   "statement_name": "GbC SILENT OATH",

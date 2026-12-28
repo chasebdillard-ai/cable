@@ -56,4 +56,13 @@ e = s.addon_entry(ac, {"id": "noir", "name": "Noir Mode"}, {"id": "p9"}, "AB12",
 assert e["code"].startswith("NOIR-"), e
 e = s.addon_entry(ac, {"id": "soundtrack", "name": "Soundtrack"}, {"id": "p9"}, "AB12", sd)
 assert e.get("files_pending"), e
+# 2026-12-27 7:39 PM ET price change $15.99 -> $10.35: both count, refunds judged against the payment's own amount
+nc = dict(cfg, price_cents=1035, accepted_price_cents=[1035, 1599])
+np = dict(base, amount_money={"amount": 1035, "currency": "USD"})
+assert s.is_item_payment(np, nc, {}) and s.is_item_payment(base, nc, {})
+assert s.paid(np, nc) and s.paid(base, nc)
+assert not s.paid(dict(np, refunded_money={"amount": 1035}), nc)
+assert not s.paid(dict(base, refunded_money={"amount": 1599}), nc)
+assert s.paid(dict(base, refunded_money={"amount": 1035}), nc)
+assert not s.is_item_payment(dict(base, amount_money={"amount": 999, "currency": "USD"}), nc, {})
 print("silent_oath_square tests OK")

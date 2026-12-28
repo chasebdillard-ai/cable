@@ -1,9 +1,9 @@
 name: Silent Oath card sales (Square)
 
-# 2026-12-27 (Chase): Silent Oath (Game by Cable) sells for $15.99 one-time, card only, through Square.
+# 2026-12-27 (Chase): Silent Oath (Game by Cable) sells for $10.35 one-time (was $15.99 until 7:39 PM ET), card only, through Square.
 # Uses the same SQUARE_ACCESS_TOKEN secret as Cable+ (perks-square.yml). See scripts/silent_oath_square.py.
 #   - by hand: diagnose (read-only), create-location (separate location for the statement name, needs confirm=yes),
-#     create-link (the $15.99 payment link), create-addon-links (the nine $1.50 add-on links, 2026-12-27), sync
+#     create-link (the game payment link), set-price (reprice that link in place to store price_cents), create-addon-links (the nine $1.50 add-on links, 2026-12-27), sync
 #   - every 15 minutes: sync -> store/silent-oath-purchases.json (only PAID, captured, unrefunded payments unlock)
 # The Buy button on game.cable-tv.workers.dev stays hidden until site/store.json "enabled" is true in game-by-cable.
 on:
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "diagnose | create-location | create-link | create-addon-links | sync"
+        description: "diagnose | create-location | create-link | set-price | create-addon-links | sync"
         required: true
         default: "diagnose"
       confirm:

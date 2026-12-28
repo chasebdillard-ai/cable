@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Silent Oath (Game by Cable) card sales through Square. 2026-12-27 (Chase): $15.99 one-time, card only.
+"""Silent Oath (Game by Cable) card sales through Square. 2026-12-27 (Chase): $15.99 one-time, card only;
+2026-12-27 7:39 PM ET (Chase): price lowered to $10.35 (config "price_cents" 1035). Earlier $15.99 payments still count
+(config "accepted_price_cents").
 
 Runs from .github/workflows/silent-oath-square.yml (the Square token lives only as the repo secret SQUARE_ACCESS_TOKEN).
 Config: store/silent-oath.json (this repo). Output: store/silent-oath-purchases.json (this repo, public, no plain emails).
@@ -10,9 +12,11 @@ Modes (argv[1]):
   create-location  creates a separate Square location whose business name is the statement name (store/silent-oath.json
                    "statement_name"), so the card statement reads "SQ *<statement name>" without touching Cable+'s location.
                    Only when run by hand with CONFIRM_LOCATION=yes. Records the new location id in the config.
-  create-link      creates the Square payment link (order checkout, one line item "GAME by Cable | SILENT OATH" $15.99 USD,
+  create-link      creates the Square payment link (order checkout, one line item "GAME by Cable | SILENT OATH" at config price_cents,
                    card + Apple Pay + Google Pay only) at config "location" and records link id/url in the config.
                    Refuses when a link is already recorded unless FORCE_NEW_LINK=yes.
+  set-price        changes the recorded link's price to config "price_cents" in place (UpdateOrder on the link's order
+                   template + the link description), then reads the link back and fails unless the amount matches.
   create-addon-links  creates the $1.50 payment link of every config "addons" entry that has none yet (idempotent).
   sync             reads PAID Square payments for the game and the add-ons and writes store/silent-oath-purchases.json.
 
@@ -20,7 +24,7 @@ Pre-orders: before config "launch" a paid buyer's sealed entry is {status: preor
 first sync after launch it holds the download links (no manual step).
 
 Paid-only rule (same as Cable+ commit 10dc23f): a buyer unlocks only for a payment with status COMPLETED, card/wallet
-capture CAPTURED, for the full $15.99, not refunded (a full refund removes access on the next sync; a partial refund keeps
+capture CAPTURED, for a full game price (config "accepted_price_cents", $10.35 now, $15.99 before 2026-12-27 7:39 PM ET), not refunded (a full refund removes access on the next sync; a partial refund keeps
 it). APPROVED/PENDING/FAILED/CANCELED payments never unlock.
 
 Unlock scheme (no plain emails anywhere): the buyer enters the email used at checkout and the receipt number from the Square
@@ -31,7 +35,7 @@ ct  = AES-256-GCM(key = sha256("enc:" + key), iv = sha256("iv:" + key + plaintex
       (current build's Windows zip + Android apk URLs). The game site's /purchase/ page repeats this in the browser.
 Download URLs therefore never appear in the site's code or in this file in the clear.
 
-Oath Keeper Pack (2026-12-27, Chase): every pre-order (a paid $15.99 payment made before config "launch") gets
+Oath Keeper Pack (2026-12-27, Chase): every pre-order (a paid game payment made before config "launch") gets
   - 48-hour early access: its download links are sealed from config "early_access" (Fri 2027-02-12 05:00Z = 12:00 AM ET)
     instead of launch; everyone else gets them from launch (Sun 2027-02-14 05:00Z);
   - an "Oath Keeper" redeem code (unlocks the seven in-game bonuses, checked offline by the game against hashes it ships);
@@ -136,8 +140,13 @@ def seal(k, obj):
     return {"iv": base64.b64encode(iv).decode(), "ct": base64.b64encode(ct).decode()}
 
 
+def game_prices(cfg):
+    """Every game price that counts as a paid purchase: the current price plus earlier ones (Chase 2026-12-27: $15.99 -> $10.35)."""
+    return {int(cfg["price_cents"])} | {int(x) for x in (cfg.get("accepted_price_cents") or [])}
+
+
 def is_item_payment(p, cfg, orders):
-    if not p.get("amount_money") or p["amount_money"].get("amount") != cfg["price_cents"] or p["amount_money"].get("currency") != "USD":
+    if not p.get("amount_money") or p["amount_money"].get("amount") not in game_prices(cfg) or p["amount_money"].get("currency") != "USD":
         return False
     if cfg.get("payment_note") and cfg["payment_note"] in (p.get("note") or ""): return True
     o = orders.get(p.get("order_id") or "") or {}
@@ -151,7 +160,7 @@ def paid(p, cfg, price=None):
     cd = p.get("card_details") or {}
     if cd and cd.get("status") != "CAPTURED": return False
     refunded = (p.get("refunded_money") or {}).get("amount") or 0
-    return refunded < (price or cfg["price_cents"])
+    return refunded < (price or (p.get("amount_money") or {}).get("amount") or cfg["price_cents"])
 
 
 def addon_ref(a): return "GBC-SO-ADDON-" + a["id"].upper().replace("_", "")
@@ -302,7 +311,7 @@ def create_link(cfg):
         raise SystemExit("A link is already recorded (%s); set FORCE_NEW_LINK=yes to replace it" % cfg["link_id"])
     body = {
         "idempotency_key": "gbc-silent-oath-" + uuid.uuid4().hex[:24],
-        "description": "Silent Oath (PC + Android), one-time $15.99, card only. Game by Cable.",
+        "description": "Silent Oath (PC + Android), one-time $%.2f, card only. Game by Cable." % (cfg["price_cents"] / 100),
         "order": {"location_id": cfg["location"], "reference_id": cfg["reference_id"],
                   "line_items": [{"name": cfg["item_name"], "quantity": "1",
                                   "base_price_money": {"amount": cfg["price_cents"], "currency": "USD"},
@@ -322,6 +331,44 @@ def create_link(cfg):
                 "link_created_at": pl.get("created_at")})
     save_cfg(cfg)
     print("LINK", pl["id"], pl.get("url"))
+
+
+def set_price(cfg):
+    """Chase 2026-12-27 7:39 PM ET: $15.99 -> $10.35. Reprice the existing link in place (same URL), then verify."""
+    want = int(cfg["price_cents"])
+    _, r = sq("GET", "online-checkout/payment-links/" + cfg["link_id"])
+    pl = r["payment_link"]
+    oid = pl.get("order_id")
+    _, o = sq("GET", "orders/" + oid)
+    o = o["order"]
+    print("before: order state=%s version=%s lines=%s" % (o.get("state"), o.get("version"),
+          [(li.get("uid"), li.get("name"), li.get("base_price_money")) for li in o.get("line_items") or []]))
+    lis = o.get("line_items") or []
+    if len(lis) != 1 or lis[0].get("name") != cfg["item_name"]: raise SystemExit("unexpected link order lines; not changing")
+    if (lis[0].get("base_price_money") or {}).get("amount") != want:
+        body = {"idempotency_key": "gbc-so-price-%d-%s" % (want, uuid.uuid4().hex[:16]),
+                "order": {"location_id": o["location_id"], "version": o["version"],
+                          "line_items": [{"uid": lis[0]["uid"], "base_price_money": {"amount": want, "currency": "USD"}}]}}
+        st, u = sq("PUT", "orders/" + oid, body, soft=True)
+        print("UpdateOrder HTTP", st, json.dumps(u)[:900])
+        if st != 200: raise SystemExit(1)
+    d = "Silent Oath (PC + Android), one-time $%.2f, card only. Game by Cable." % (want / 100)
+    if pl.get("description") != d:
+        st, u = sq("PUT", "online-checkout/payment-links/" + cfg["link_id"],
+                   {"payment_link": {"version": pl["version"], "description": d}}, soft=True)
+        print("UpdatePaymentLink (description) HTTP", st, json.dumps(u)[:400])
+    _, r = sq("GET", "online-checkout/payment-links/" + cfg["link_id"])
+    pl = r["payment_link"]
+    _, o = sq("GET", "orders/" + pl["order_id"])
+    o = o["order"]
+    lines = [(li.get("name"), li.get("base_price_money"), li.get("total_money")) for li in o.get("line_items") or []]
+    print("after: link %s url=%s order=%s state=%s total=%s lines=%s payment_note=%r" % (pl["id"], pl.get("url"), o["id"],
+          o.get("state"), o.get("total_money"), lines, pl.get("payment_note")))
+    if (o.get("total_money") or {}).get("amount") != want or lines[0][1].get("amount") != want:
+        raise SystemExit("VERIFY FAILED: link order total is not %d" % want)
+    print("VERIFIED link %s charges %d cents (%s)" % (pl["id"], want, lines[0][0]))
+    cfg["price_set_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    save_cfg(cfg)
 
 
 def create_addon_links(cfg):
@@ -384,9 +431,10 @@ def sync(cfg):
     begin = cfg.get("sales_since") or "2026-12-27T00:00:00Z"
     pays = fetch_payments(cfg["location"], begin)
     aprice = int(cfg.get("addon_price_cents") or 150)
-    cand = [p for p in pays if p.get("amount_money", {}).get("amount") in (cfg["price_cents"], aprice)]
+    gp = game_prices(cfg)
+    cand = [p for p in pays if p.get("amount_money", {}).get("amount") in gp | {aprice}]
     orders = fetch_orders(cfg["location"], [p.get("order_id") for p in cand])
-    item = [p for p in cand if p["amount_money"]["amount"] == cfg["price_cents"] and is_item_payment(p, cfg, orders)]
+    item = [p for p in cand if p["amount_money"]["amount"] in gp and is_item_payment(p, cfg, orders)]
     good = [p for p in item if paid(p, cfg)]
     adds = [(p, addon_of(p, cfg, orders)) for p in cand if p["amount_money"]["amount"] == aprice]
     adds = [(p, a) for p, a in adds if a]
@@ -451,4 +499,4 @@ if __name__ == "__main__":
         print("::warning::SQUARE_ACCESS_TOKEN not set"); sys.exit(0)
     c = load_cfg()
     {"diagnose": diagnose, "create-location": create_location, "create-link": create_link,
-     "create-addon-links": create_addon_links, "sync": sync}[mode](c)
+     "create-addon-links": create_addon_links, "set-price": set_price, "sync": sync}[mode](c)
