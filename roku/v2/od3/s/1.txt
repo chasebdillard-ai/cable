@@ -1,6 +1,3 @@
-tjpw fall tour 2020 wrestling of my mind 13 09 20	53038
-tjpw positive chain 11 02 21	53039
-tjpw tokyo joshi 2021 winter lovers 20 02 21	53040
 tjpw tokyo joshi 2021 winter lovers 31 01 21	53041
 tjpw tokyo joshi pro 22 04 01 22	53042
 tjpw tokyo princess cup 2020 day 3 10 08 20	53043
@@ -3998,3 +3995,6 @@ battlebots 03f2c330 4b62 4afb 9ffe 10b07a457126	57370
 battlebots s2 e3	57371
 battlebots s2 e5	57372
 battlebots s2 e6	57373
+battlebots s2 e7	57374
+battlebots s2 e8	57375
+battlebots s2 e9	57376
