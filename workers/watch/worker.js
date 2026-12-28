@@ -5,6 +5,7 @@
 //  - redirect only: no video bytes are stored or proxied
 //  - resolved URL kept in memory at most CACHE_MS (fbcdn links are signed and expire)
 //  - 404 when it can't be resolved; every other path falls through to the static assets (unchanged 404s)
+//  - HD when Facebook's HD file is H.264 (its tag says so), else the SD file (H.264); VP9/AV1 files are never used
 // Web/app keep Facebook's official embedded player (app.js cbFbPlay); only Roku data points here (scripts/build_roku.py fbRoku).
 const CACHE_MS = 4 * 60 * 1000;
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
@@ -12,6 +13,21 @@ const memo = new Map(); // id -> {u, q, at}
 
 function unesc(s) {
   try { return JSON.parse('"' + s + '"'); } catch (e) { return ""; }
+}
+
+// Roku needs H.264: Facebook's HD file is sometimes VP9 or AV1 ("compressed_source", "av1_..."); its tag says h264 when it is.
+function tagOf(u) {
+  try {
+    const q = new URL(u).searchParams;
+    let t = q.get("tag") || "";
+    try { t += " " + (JSON.parse(atob((q.get("efg") || "").replace(/-/g, "+").replace(/_/g, "/"))).vencode_tag || ""); } catch (e) {}
+    return t.toLowerCase();
+  } catch (e) { return ""; }
+}
+function h264ok(u, q) {
+  const t = tagOf(u);
+  if (/vp9|vp09|av1|hevc|h265/.test(t)) return false;
+  return q === "hd" ? /h264/.test(t) : !/compressed_source/.test(t);
 }
 
 function pick(html, id) {
@@ -23,7 +39,7 @@ function pick(html, id) {
       const m = z.match(new RegExp('"' + k + '":"(https:[^"]+)"'));
       if (m) {
         const u = unesc(m[1]);
-        if (/^https:\/\/[^/]+\.fbcdn\.net\//.test(u) && !/\.mpd(\?|$)/.test(u)) return { u, q };
+        if (/^https:\/\/[^/]+\.fbcdn\.net\//.test(u) && !/\.mpd(\?|$)/.test(u) && h264ok(u, q)) return { u, q };
       }
     }
   }
