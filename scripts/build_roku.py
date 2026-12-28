@@ -146,6 +146,28 @@ def b2b_pre(g, seq, ad=0, every=1, c=None):
     return p
 
 
+def cb_sub(g, seq, k, bad):
+    """app.js cbSub(): the catalog index loop slot k plays. A slot whose source is dead
+    (dead.json, applied on the web by heal.js) plays a stand-in from about half the loop
+    away: not the slot's neighbours and at least 90% of its length when possible."""
+    i = seq[k]
+    if not bad or g[i][0] not in bad:
+        return i
+    L = len(seq)
+    d0 = g[i][2] if isinstance(g[i][2], (int, float)) else 0
+    c = 0
+    while c < 2 * L and c < 120:
+        j = seq[(k + (L >> 1) + c) % L]
+        dj = g[j][2]
+        if c < L and c < 60 and (j == seq[(k + 1) % L] or j == seq[(k + L - 1) % L] or (dj is None or isinstance(dj, (int, float))) and (dj or 0) < .9 * d0):
+            c += 1
+            continue
+        if g[j][0] and g[j][0] not in bad:
+            return j
+        c += 1
+    return i
+
+
 def _merge(iv):
     iv.sort()
     out = []
@@ -219,8 +241,9 @@ def _lv(f):
         return ""
 
 class B2BChannel:
-    def __init__(self, g, c, epoch, blocks):
+    def __init__(self, g, c, epoch, blocks, bad=None):
         self.g, self.seq = g, c["seq"]
+        self.bad = bad or set()
         self.ad = cb_as(c)
         self.every = cb_ev(c)
         self.c = c
@@ -303,8 +326,11 @@ class B2BChannel:
             t += d
         return out
 
+    def sub(self, k):
+        return cb_sub(self.g, self.seq, k, self.bad)
+
     def item(self, k, s, e):
-        i = self.seq[k]
+        i = self.sub(k)  # app.js cbIt -> cbSub
         return {"k": k, "i": i, "start": s, "end": min(s + self.g[i][2], e), "sl": e}
 
     def prog(self, v, t, cap):
@@ -369,6 +395,20 @@ class Gen(V3, V4):
         dead = load("dead.json", {}) or {}
         self.dead = set(dead.get("dead", []))
         self.g = self.cat["v"]
+        # web parity (heal.js): a dead source with a live backup in mirrors.json plays the backup;
+        # every other dead source is skipped (app.js S.bad -> cbSub / cbHD)
+        mir = (load("mirrors.json", {}) or {}).get("m") or {}
+        self.mirror_swaps = 0
+        if self.dead and mir:
+            g2 = list(self.g)
+            for i, v in enumerate(g2):
+                if v and v[0] in self.dead:
+                    alt = next((u for u in (mir.get(v[0]) or []) if isinstance(u, str) and u and u != v[0] and u not in self.dead), None)
+                    if alt:
+                        g2[i] = [alt] + list(v[1:])
+                        self.mirror_swaps += 1
+            self.g = g2
+        self.bad = self.dead
         self.y = {}
         for i, v in enumerate(self.g):
             self.y[v[0]] = i  # last wins, like g.forEach(y[e[0]]=t)
@@ -539,7 +579,11 @@ class Gen(V3, V4):
             return ("ytlive", vid[5:], 0)
         hl = o.get("hls")
         if hl:
-            u = hl[0]
+            # app.js cbHD: a special whose files are all dead is skipped (regular programming plays)
+            ok = [h for h in hl if h not in self.bad or re.search(r"\.m3u8", h, re.I)]
+            if not ok:
+                return None
+            u = ok[0]
             kind = "hls" if re.search(r"\.m3u8(\?|$)", u, re.I) else "mp4"
             return (kind, u, o.get("so") or self.vso.get(u, 0) or 0)
         if vid.startswith("https://"):
@@ -655,13 +699,17 @@ class Gen(V3, V4):
                 ov = self.resolve(rows_in, lo, hi)
                 if c.get("seq"):
                     seq = c["seq"]
-                    S = B2BChannel(self.g, c, self.epoch, bb.get(cid, []))
+                    S = B2BChannel(self.g, c, self.epoch, bb.get(cid, []), self.bad)
                     p = S.pre
                     items, st, sn = [], [], []
-                    for k_, idx in enumerate(seq):
+                    for k_, idx0 in enumerate(seq):
+                        idx = S.sub(k_)  # dead source: the same stand-in the web plays (app.js cbSub)
                         v = self.g[idx]
                         so = self.vso.get(v[0], 0) if v[0].startswith("https:") else 0
-                        items.append([v[0], v[1], v[2], so] + self.v3_item(idx, sn))
+                        du = v[2]
+                        if idx != idx0 and isinstance(du, (int, float)):
+                            du = min(du, p[k_ + 1] - p[k_])  # app.js cbIt: a stand-in never runs past its slot
+                        items.append([v[0], v[1], du, so] + self.v3_item(idx, sn))
                         st.append(p[k_])
                     # back to back: the plain loop (one ep) is right after the last
                     # scheduled block in the window; before that, every loop program
@@ -704,6 +752,9 @@ class Gen(V3, V4):
                                                      "title": "Up Next", "so": 0, "meta": ["Up Next", "", "slate", -1], "pe": round(gs, 2), "ak": r["k"]})
                                 else:
                                     seq_rows.append({"start": re_, "end": r["sl"], "kind": "slate", "src": "Up Next", "title": "Up Next", "so": 0, "meta": ["Up Next", "", "", -1]})
+                            elif not r.get("gp") and r["sl"] - re_ >= 1:
+                                # a stand-in shorter than its slot (dead source, cbSub): Up Next until the slot ends, as on the web (cbGap)
+                                seq_rows.append({"start": re_, "end": r["sl"], "kind": "slate", "src": "Up Next", "title": "Up Next", "so": 0, "meta": ["Up Next", "", "", -1]})
                             t = max(r["sl"], t) + 0.01
                         ov = self.resolve(rows_in + seq_rows, lo, hi)
                 else:  # movienight: no loop, slate between premieres

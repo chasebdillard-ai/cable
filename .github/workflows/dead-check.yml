@@ -53,12 +53,24 @@ jobs:
           if [ "$rc" = "2" ]; then echo "::warning::Check looked unreliable; dead.json left unchanged"; exit 0; fi
           exit $rc
 
-      - name: Rebuild data if a backup mirror was promoted
+      - name: Rebuild data if a backup mirror was promoted or the dead list changed
+        # The web skips dead sources the moment dead.json changes (heal.js), so Roku's feeds must be rebuilt
+        # in the same commit (a bot push does not trigger the roku-v2 workflow). Chase, 2026-12-28: same schedule everywhere.
         run: |
           if [ -n "$(git status --porcelain -- catalog.json)" ]; then
             python3 scripts/sync_lineup.py || echo "::warning::sync_lineup.py failed"
+          fi
+          if [ -n "$(git status --porcelain -- catalog.json dead.json mirrors.json)" ]; then
             python3 scripts/build_roku.py || echo "::warning::build_roku.py failed"
           fi
+
+      - name: Web vs Roku schedule parity (every channel, next 8 days)
+        id: parity
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium >/dev/null
+          python3 scripts/check_parity.py --days 8 --step 10
 
       - name: Commit dead.json / promoted mirrors if changed
         run: |
@@ -75,3 +87,9 @@ jobs:
             sleep $((i * 5))
           done
           echo "push failed"; exit 1
+
+      - name: Fail if web and Roku schedules differ
+        if: steps.parity.outcome == 'failure'
+        run: |
+          echo "::error::Web and Roku schedules differ (see the parity step)."
+          exit 1
