@@ -20,6 +20,8 @@ Modes (argv[1]):
                is config "statement_name_wanted" (GbC WRESTLEWORLD) so checkout + card statement read SQ *GBC WRESTLEWORLD instead of
                the shared location's GbC SILENT OATH; records it as config "location". Then run create-link with confirm=yes and
                update checkout_url in game-by-cable games/wrestleworld/src/store.json. Silent Oath's location is not touched.
+  delete-old-links  (by hand, confirm=yes) deletes the payment links listed in config "old_links" (WrestleWorld links replaced
+               by create-link); refuses any id that appears in store/silent-oath.json. Payments already made on them are still read.
   sync         reads PAID Square payments for the DLC (status COMPLETED, card CAPTURED, not fully refunded, amount = price,
                matched by payment note / order reference / line-item name) and writes both output files.
   selftest     prints the known-answer vector shared with site/wrestleworld/purchase/ (game-by-cable).
@@ -128,6 +130,11 @@ def diagnose(cfg):
 def create_link(cfg):
     if cfg.get("link_id") and os.environ.get("FORCE_NEW_LINK") != "yes":
         raise SystemExit("A link is already recorded (%s); set FORCE_NEW_LINK=yes to replace it" % cfg["link_id"])
+    if cfg.get("link_id"):  # keep the replaced link on record so sync still reads payments made on it
+        old = {"link_id": cfg["link_id"], "url": cfg.get("url"), "location": cfg.get("link_location") or cfg.get("shared_location") or cfg["location"],
+               "since": cfg.get("sales_since"), "replaced_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+        cfg["old_links"] = [o for o in cfg.get("old_links") or [] if o.get("link_id") != old["link_id"]] + [old]
+        for k in ("link_note", "link_verified_at"): cfg.pop(k, None)
     price = int(cfg["price_cents"])
     body = {"idempotency_key": "gbc-ww-omr-" + uuid.uuid4().hex[:24],
             "description": "WrestleWorld 2027: One More Run (DLC), 17 legends. One-time $%.2f, card only. Game by Cable." % (price / 100),
@@ -139,7 +146,7 @@ def create_link(cfg):
     print("create link HTTP", st, json.dumps(r)[:1200])
     if st != 200: raise SystemExit(1)
     pl = r["payment_link"]
-    cfg.update({"link_id": pl["id"], "url": pl.get("url"), "long_url": pl.get("long_url"), "order_template_id": pl.get("order_id"),
+    cfg.update({"link_id": pl["id"], "link_location": cfg["location"], "url": pl.get("url"), "long_url": pl.get("long_url"), "order_template_id": pl.get("order_id"),
                 "link_created_at": pl.get("created_at")})
     save_cfg(cfg)
     pl, o = read_link(cfg)
@@ -155,7 +162,7 @@ def create_link(cfg):
 def create_location(cfg):
     if os.environ.get("CONFIRM_LOCATION") != "yes": raise SystemExit("create-location needs confirm=yes (owner decision)")
     if cfg.get("own_location"): raise SystemExit("A WrestleWorld location is already recorded: %s" % cfg["location"])
-    body = {"location": {"name": "Game by Cable - WrestleWorld", "business_name": cfg.get("statement_name_wanted", "GbC WRESTLEWORLD"),
+    body = {"location": {"name": cfg.get("location_name_wanted", "Game by Cable - WrestleWorld"), "business_name": cfg.get("statement_name_wanted", "GbC WRESTLEWORLD"),
                          "description": "Game by Cable: WrestleWorld 2027 DLC sales.", "business_email": cfg["support_email"], "type": "MOBILE"}}
     st, r = so.sq("POST", "locations", body, soft=True)
     print("create location HTTP", st, json.dumps(r)[:800])
@@ -163,7 +170,52 @@ def create_location(cfg):
     cfg["shared_location"] = cfg["location"]; cfg["location"] = r["location"]["id"]; cfg["own_location"] = True
     cfg["sales_since"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if not cfg.get("link_id") else cfg["sales_since"]
     save_cfg(cfg)
-    print("location", r["location"]["id"], "business_name=%r" % r["location"].get("business_name"), "- now run create-link with confirm=yes")
+    l = r["location"]
+    cfg["location_business_name"] = l.get("business_name"); cfg["location_name"] = l.get("name")
+    save_cfg(cfg)
+    print("location", l["id"], "name=%r business_name=%r status=%s type=%s" % (l.get("name"), l.get("business_name"), l.get("status"), l.get("type")),
+          "- now run create-link with confirm=yes")
+    print("stored location fields:", json.dumps({k: l.get(k) for k in sorted(l) if k not in ("capabilities", "business_hours")}, ensure_ascii=False)[:1500])
+
+
+def protected_link_ids():
+    """Every payment link id in store/silent-oath.json (any depth): never deleted from here."""
+    ids = set()
+    def walk(x):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k == "link_id" and isinstance(v, str): ids.add(v)
+                walk(v)
+        elif isinstance(x, list):
+            for v in x: walk(v)
+    p = os.path.join(ROOT, "store", "silent-oath.json")
+    if not os.path.exists(p): raise SystemExit("store/silent-oath.json missing; refusing to delete links without the protected list")
+    walk(json.load(open(p, encoding="utf-8")))
+    return ids
+
+
+def delete_old_links(cfg):
+    if os.environ.get("CONFIRM_DELETE") != "yes": raise SystemExit("delete-old-links needs confirm=yes")
+    keep = protected_link_ids() | {cfg.get("link_id")}
+    for o in cfg.get("old_links") or []:
+        if o.get("deleted_at"): continue
+        if o["link_id"] in keep: print("refusing to delete protected/current link", o["link_id"]); continue
+        st, r = so.sq("DELETE", "online-checkout/payment-links/" + o["link_id"], soft=True)
+        print("delete link %s HTTP %s %s" % (o["link_id"], st, json.dumps(r)[:600]))
+        if st == 200:
+            o["deleted_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            st2, _ = so.sq("GET", "online-checkout/payment-links/" + o["link_id"], soft=True)
+            print("read-back after delete: HTTP", st2)
+    save_cfg(cfg)
+
+
+def read_spots(cfg):
+    """(location, begin) pairs sync reads: the current location plus every location an older WrestleWorld link lived on."""
+    spots = {cfg["location"]: cfg.get("sales_since") or "2026-12-29T00:00:00Z"}
+    for o in cfg.get("old_links") or []:
+        loc, since = o.get("location"), o.get("since") or "2026-12-29T00:00:00Z"
+        if loc and (loc not in spots or since < spots[loc]): spots[loc] = since
+    return spots
 
 
 def entry(cfg, p, rc, code):
@@ -200,11 +252,15 @@ def write_if_changed(path, out, keys):
 
 def sync(cfg):
     if not cfg.get("link_id"): print("no link yet; nothing to sync"); return
-    begin = cfg.get("sales_since") or "Mon 2026-12-28 7:00 PM EST (UTC-05:00)"
-    pays = so.fetch_payments(cfg["location"], begin)
     prices = {int(cfg["price_cents"])} | {int(x) for x in cfg.get("accepted_price_cents") or []}
-    cand = [p for p in pays if (p.get("amount_money") or {}).get("amount") in prices]
-    orders = so.fetch_orders(cfg["location"], [p.get("order_id") for p in cand])
+    pays, cand, orders, seen = [], [], {}, set()
+    for loc, since in read_spots(cfg).items():
+        ps = [p for p in so.fetch_payments(loc, since) if p.get("id") not in seen]
+        seen |= {p.get("id") for p in ps}
+        c = [p for p in ps if (p.get("amount_money") or {}).get("amount") in prices]
+        orders.update(so.fetch_orders(loc, [p.get("order_id") for p in c]))
+        pays += ps; cand += c
+    begin = ", ".join("%s since %s" % kv for kv in read_spots(cfg).items())
     item = [p for p in cand if is_dlc_payment(p, cfg, orders)]
     good = [p for p in item if so.paid(p, cfg, (p.get("amount_money") or {}).get("amount"))]
     print("payments since %s: %d; One More Run: %d, paid+unrefunded: %d; skipped (not paid / refunded): %s" % (
@@ -242,4 +298,4 @@ if __name__ == "__main__":
     if not os.environ.get("SQUARE_ACCESS_TOKEN", "").strip():
         print("::warning::SQUARE_ACCESS_TOKEN not set"); sys.exit(0)
     c = load_cfg()
-    {"diagnose": diagnose, "create-link": create_link, "create-location": create_location, "sync": sync}[mode](c)
+    {"diagnose": diagnose, "create-link": create_link, "create-location": create_location, "delete-old-links": delete_old_links, "sync": sync}[mode](c)

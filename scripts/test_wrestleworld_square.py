@@ -43,3 +43,11 @@ try:
 except ImportError:
     print("cryptography not installed; seal/unseal checks skipped")
 print("wrestleworld_square tests PASS")
+# sync reads the current location plus every location an older (replaced) WrestleWorld link lived on
+c2 = dict(cfg, location="LNEW", sales_since="2026-12-29T11:00:00Z",
+          old_links=[{"link_id": "OLD1", "location": "L4EA384DBRWAY", "since": "2026-12-29T00:00:00Z"}])
+assert w.read_spots(c2) == {"LNEW": "2026-12-29T11:00:00Z", "L4EA384DBRWAY": "2026-12-29T00:00:00Z"}
+assert w.read_spots(dict(cfg, old_links=[])) == {cfg["location"]: cfg["sales_since"]}
+prot = w.protected_link_ids()
+assert "ZCZFL4PM2QVK3MKB" in prot and "NJA3FKAU7IN5PTHJ" not in prot, "Silent Oath links must be protected"
+print("wrestleworld_square multi-location + protected-link tests PASS")

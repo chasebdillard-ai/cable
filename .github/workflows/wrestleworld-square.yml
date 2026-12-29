@@ -11,11 +11,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "diagnose | create-link | create-location | sync"
+        description: "diagnose | create-link | create-location | delete-old-links | sync"
         required: true
         default: "diagnose"
       confirm:
-        description: "yes = allow replacing an existing link"
+        description: "yes = allow replacing a link / creating the location / deleting replaced WrestleWorld links"
         required: false
         default: "no"
 
@@ -41,7 +41,7 @@ jobs:
         run: |
           pip install -q cryptography
           python3 scripts/test_wrestleworld_square.py
-          [ "$CONFIRM" = "yes" ] && export FORCE_NEW_LINK=yes CONFIRM_LOCATION=yes
+          [ "$CONFIRM" = "yes" ] && export FORCE_NEW_LINK=yes CONFIRM_LOCATION=yes CONFIRM_DELETE=yes
           git config user.name "cable-bot"
           git config user.email "cable-bot@users.noreply.github.com"
           for i in 1 2 3 4 5; do
