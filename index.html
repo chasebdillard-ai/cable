@@ -62,7 +62,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="gate.js?v=e1e000ba"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--cable-data: written by scripts/build_data.py (sync_lineup.py runs it); edit live.json / catalog.json / epg.json, never these -->
-<meta name="cable-cat" content="data/cat-meta.json?v=0d6e5512">
+<meta name="cable-cat" content="data/cat-meta.json?v=a9c27650">
 <meta name="cable-catc" content="data/cat-0.json?v=93b87120">
 <meta name="cable-catc" content="data/cat-1.json?v=045e6595">
 <meta name="cable-catc" content="data/cat-2.json?v=1b3cfb84">
@@ -77,13 +77,13 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <meta name="cable-catc" content="data/cat-11.json?v=16b62a8f">
 <meta name="cable-catc" content="data/cat-12.json?v=6b6f776c">
 <meta name="cable-catc" content="data/cat-13.json?v=9b935b40">
-<meta name="cable-live" content="data/live-core.json?v=4c3c3fed">
+<meta name="cable-live" content="data/live-core.json?v=f6f8d307">
 <meta name="cable-livel" content="data/live-later.json?v=5b230e89">
 <meta name="cable-epg" content="data/epg-meta.json?v=775f7b03">
-<meta name="cable-od" data-u="data/cat-od.json?v=c3b94784">
-<meta name="cable-od0" content="data/cat-od0.json?v=20266d18">
-<link rel="preload" href="data/live-core.json?v=4c3c3fed" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-meta.json?v=0d6e5512" as="fetch" crossorigin="anonymous">
+<meta name="cable-od" data-u="data/cat-od.json?v=79912154">
+<meta name="cable-od0" content="data/cat-od0.json?v=0d6d5761">
+<link rel="preload" href="data/live-core.json?v=f6f8d307" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/cat-meta.json?v=a9c27650" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-0.json?v=93b87120" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-1.json?v=045e6595" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-2.json?v=1b3cfb84" as="fetch" crossorigin="anonymous">
@@ -139,7 +139,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="stylesheet" href="a11y.css?v=ee947bfc">
 <link rel="stylesheet" href="clite.css?v=b51fd02d">
 <link rel="stylesheet" href="compat.css?v=712c56cf">
-<script>/* Cable beta (2026-12-21, Chase): the redesign is ON for everyone since 2026-12-22 (Chase launched it). ?beta=0 switches a device back to classic Cable (kept in localStorage cable_beta=0), ?beta=1 turns the new look back on. ES5. */(function(){try{var q=location.search,k="cable_beta",ls=localStorage;if(/[?&]beta=1(&|$)/.test(q))ls.setItem(k,"1");else if(/[?&]beta=0(&|$)/.test(q))ls.setItem(k,"0");if(ls.getItem(k)==="0")return;var B=window.__cbeta={i:"beta/intro.js?v=d26879d1",c:"beta/beta.css?v=89d8cb08",j:"beta/beta.js?v=80c0bed1",od:"beta/od.js?v=dca4e870",search:"beta/search.js?v=7638f66b",x:"search/odx.json?v=3a3c4391"};document.documentElement.className+=" cbeta";document.write('<link rel="stylesheet" href="'+B.c+'">')}catch(e){}})();</script>
+<script>/* Cable beta (2026-12-21, Chase): the redesign is ON for everyone since 2026-12-22 (Chase launched it). ?beta=0 switches a device back to classic Cable (kept in localStorage cable_beta=0), ?beta=1 turns the new look back on. ES5. */(function(){try{var q=location.search,k="cable_beta",ls=localStorage;if(/[?&]beta=1(&|$)/.test(q))ls.setItem(k,"1");else if(/[?&]beta=0(&|$)/.test(q))ls.setItem(k,"0");if(ls.getItem(k)==="0")return;var B=window.__cbeta={i:"beta/intro.js?v=d26879d1",c:"beta/beta.css?v=89d8cb08",j:"beta/beta.js?v=80c0bed1",od:"beta/od.js?v=dca4e870",search:"beta/search.js?v=7638f66b",x:"search/odx.json?v=05d9c635"};document.documentElement.className+=" cbeta";document.write('<link rel="stylesheet" href="'+B.c+'">')}catch(e){}})();</script>
 <!--wiz--><script>/* Wizarding Week (2026-12-26, Chase). Until Sat 2027-01-02 11:59 PM ET (END) the redesign's default look is a moody wizarding night with the viewer's house colours (wiz/); from END on it is the "Wizarding Week" Cable+ member theme (themes.js id "wizarding": stored as cable_theme=wizarding with NO data-theme attribute, so the default-look CSS scoped to :not([data-theme]) applies; themes.js turns it on/off and checks Cable+). ?wiz=0 turns the week's takeover off on a device, ?wiz=1 previews it. window.__wizsrc always names the files so themes.js can load them later. ES5. */(function(){try{var END=1798952340000,q=location.search,ls=localStorage,R=document.documentElement;if(/[?&]wiz=0(&|$)/.test(q))ls.setItem("cable_wiz_off","1");else if(/[?&]wiz=1(&|$)/.test(q))ls.removeItem("cable_wiz_off");var S=window.__wizsrc={end:END,c:"wiz/wiz-all.css?v=43ec9438",j:"wiz/wiz.js?v=177dcee7"};if(!window.__cbeta)return;var pick=ls.getItem("cable_theme")==="wizarding",week=(Date.now()<END||/[?&]wiz=1(&|$)/.test(q))&&ls.getItem("cable_wiz_off")!=="1";if(!pick&&!week)return;var Z=window.__wiz={on:1,end:END,pick:pick?1:0,c:S.c,j:S.j},o={},a="p1";try{o=JSON.parse(ls.getItem("cable_wiz")||"{}")||{};a=(JSON.parse(ls.getItem("cable_profiles")||"null")||{}).act||"p1"}catch(e){}var h=o.h&&o.h[a];R.className+=" hpw"+(/^[gsrh]$/.test(h||"")?" wz-"+h:"")+(o.n&&o.n[a]?" wz-nox":"");document.write('<link id="wz-css" rel="stylesheet" href="'+Z.c+'">')}catch(e){}})();</script><!--/wiz-->
 </head>
 <body>
@@ -405,7 +405,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="cards.js?v=a2ac8eb1" defer></script>
 <script src="shoutouts.js?v=3c33cdc7" defer></script>
 <script src="fantasy.js?v=548b3cc4" defer></script>
-<script src="app.js?v=a45a8e25" defer></script>
+<script src="app.js?v=e291cbca" defer></script>
 <script>window.__cbeta&&document.write('<script defer src="'+window.__cbeta.j+'"><\/script>');</script>
 <script src="tvsearch.js?v=f933ffc2" defer></script>
 <script src="gamepad.js?v=b29169bc" defer></script>
@@ -426,7 +426,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="railnav.js?v=0625d5e0" defer></script>
 <!-- loaded by later.js, in this order, once the first picture is up (or 3 s after Cable starts); ?later=0 loads them at once -->
 <div id="cable-later" hidden><script type="text/x-cable-later" data-src="push.js?v=9bac701d"></script><script type="text/x-cable-later" data-src="notify.js?v=db7af896"></script><script type="text/x-cable-later" data-src="donate.js?v=b7921773"></script><script type="text/x-cable-later" data-src="cast.js?v=e5b5d66a"></script><script type="text/x-cable-later" data-src="smartdial.js?v=87f4ff24"></script><script type="text/x-cable-later" data-src="pip.js?v=e3a447dd"></script><script type="text/x-cable-later" data-src="voice.js?v=0d704326"></script><script type="text/x-cable-later" data-src="ambilight.js?v=08823a92"></script><script type="text/x-cable-later" data-src="mixer.js?v=f99f7585"></script><script type="text/x-cable-later" data-src="plus.js?v=5fe4232a"></script><script type="text/x-cable-later" data-src="sync.js?v=235aaaac"></script><script type="text/x-cable-later" data-src="ticker.js?v=bbcab662"></script><script type="text/x-cable-later" data-src="rlink.js?v=dea8225e"></script><script type="text/x-cable-later" data-src="remote-tv.js?v=e884a8f2"></script><script type="text/x-cable-later" data-src="tvlogin.js?v=75f1b7e7"></script><script type="text/x-cable-later" data-src="timeshift.js?v=9344aacd"></script><script type="text/x-cable-later" data-src="catchup.js?v=30a5ce73"></script><script type="text/x-cable-later" data-src="party.js?v=eb2dcfa1"></script><script type="text/x-cable-later" data-src="wrapped.js?v=754ac4eb"></script><script type="text/x-cable-later" data-src="badges.js?v=5b4ae956"></script><script type="text/x-cable-later" data-src="lounge.js?v=aa2204cc"></script><script type="text/x-cable-later" data-src="geeks.js?v=82fd15c8"></script><script type="text/x-cable-later" data-src="guideplus.js?v=35ed22da"></script><script type="text/x-cable-later" data-src="popup.js?v=2c98c64b"></script><script type="text/x-cable-later" data-src="flip.js?v=644789df"></script><script type="text/x-cable-later" data-src="promo-ps28.js?v=8d4c398a"></script><script type="text/x-cable-later" data-src="promo-me.js?v=870bfb53"></script><script type="text/x-cable-later" data-src="promo-ssm.js?v=b1800ca6"></script><script type="text/x-cable-later" data-src="aaa-bug.js?v=a1107c8f"></script><script type="text/x-cable-later" data-src="nightwatch.js?v=05ce0708"></script><script type="text/x-cable-later" data-src="promo-cableplus.js?v=57b604db"></script></div>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=204d7134").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=9c686b7e").catch(function () {}); });</script>
 <script src="livesync.js?v=19178af9"></script>
 <script>/* "Cable has a new home" banner, through 2027-01-04. Shows once per device, tap to dismiss. ES5. */(function(){try{if(Date.now()>17991e8||localStorage.getItem("cable_home_seen"))return;var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;background:#111;color:#fff;border:1px solid #f5c542;border-radius:10px;padding:10px 16px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center;cursor:pointer";d.innerHTML="&#128250; Cable has a new home: <b>watch.cable-tv.workers.dev</b> &middot; Bookmark it! Your settings and Cable+ came with you.";d.onclick=function(){d.parentNode&&d.parentNode.removeChild(d)};document.body.appendChild(d);localStorage.setItem("cable_home_seen","1");setTimeout(function(){d.parentNode&&d.parentNode.removeChild(d)},12000)};if(document.body)setTimeout(f,2500);else document.addEventListener("DOMContentLoaded",function(){setTimeout(f,2500)})}catch(e){}})();</script>
 </body>
