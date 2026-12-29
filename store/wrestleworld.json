@@ -1,0 +1,18 @@
+{
+  "note": "WrestleWorld 2027 (Game by Cable): base game costs nothing; One More Run (DLC) $2.25 one-time, card only (Chase 2026-12-29 5:27 AM ET). Managed by scripts/wrestleworld_square.py + .github/workflows/wrestleworld-square.yml. Site/game switch: games/wrestleworld/src/store.json (mode off/auto/live) in chasebdillard-ai/game-by-cable. Silent Oath (store/silent-oath.json) is separate and untouched.",
+  "item_id": "omr",
+  "item_label": "One More Run (DLC)",
+  "item_name": "GAME by Cable | WRESTLEWORLD \u2013 One More Run (DLC)",
+  "price_cents": 225,
+  "accepted_price_cents": [225],
+  "payment_note": "GbC WRESTLEWORLD OMR",
+  "reference_id": "GBC-WW-OMR",
+  "code_prefix": "WWOMR",
+  "location": "L4EA384DBRWAY",
+  "location_note": "Same Square location as Silent Oath ('Game by Cable', business name 'GbC SILENT OATH'): Square payment links cannot set a per-link statement descriptor, so card statements read SQ *GBC SILENT OATH. A separate location with business name 'GbC WRESTLEWORLD' would be needed for SQ *GBC WRESTLEWORLD (owner decision).",
+  "support_email": "officialcable@protonmail.com",
+  "redirect_url": "https://game.cable-tv.workers.dev/wrestleworld/purchase/?paid=1",
+  "launch": "2027-01-04T22:00:00Z",
+  "launch_label": "Monday, January 4, 2027 at 5:00 PM ET",
+  "sales_since": "2026-12-29T00:00:00Z"
+}

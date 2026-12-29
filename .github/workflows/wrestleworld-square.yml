@@ -1,0 +1,57 @@
+name: WrestleWorld One More Run DLC (Square)
+
+# 2026-12-29 5:27 AM ET (Chase): WrestleWorld 2027 base game costs nothing; One More Run (DLC) is $2.25 one-time, card only, Square.
+# Same SQUARE_ACCESS_TOKEN secret and Game by Cable location as Silent Oath (silent-oath-square.yml, untouched).
+#   - by hand: diagnose (read-only), create-link (the $2.25 payment link; confirm=yes replaces an existing one), sync
+#   - every 15 minutes: sync -> store/wrestleworld-purchases.json + store/wrestleworld-codes.json (only PAID, captured, unrefunded payments)
+# The DLC button in the game follows games/wrestleworld/src/store.json "mode" in chasebdillard-ai/game-by-cable.
+on:
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "diagnose | create-link | sync"
+        required: true
+        default: "diagnose"
+      confirm:
+        description: "yes = allow replacing an existing link"
+        required: false
+        default: "no"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wrestleworld-square
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run
+        env:
+          MODE: ${{ github.event.inputs.mode || 'sync' }}
+          CONFIRM: ${{ github.event.inputs.confirm || 'no' }}
+        run: |
+          pip install -q cryptography
+          python3 scripts/test_wrestleworld_square.py
+          [ "$CONFIRM" = "yes" ] && export FORCE_NEW_LINK=yes
+          git config user.name "cable-bot"
+          git config user.email "cable-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/wrestleworld_square.py "$MODE"
+            git add store/wrestleworld.json store/wrestleworld-purchases.json store/wrestleworld-codes.json 2>/dev/null || true
+            git diff --cached --quiet && { echo "no change"; exit 0; }
+            git commit -q -m "WrestleWorld store: $MODE (Square)"
+            git push -q origin HEAD:main && exit 0
+            [ "$MODE" = "sync" ] || { echo "push failed after a one-time Square change; not repeating it"; exit 1; }
+            sleep $((i * 7))
+          done
+          exit 1
