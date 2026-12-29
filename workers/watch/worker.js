@@ -73,9 +73,34 @@ async function resolve(id) {
   return null;
 }
 
+// /ads/* (unlisted commercials played by <video> on iPhone/Safari, TVs and Roku): static assets ignore Range and answer 200,
+// but iOS Safari only plays media from servers that answer byte ranges (206). wrangler.jsonc run_worker_first ["/ads/*"]
+// sends these paths here first; the file still comes from the static assets, sliced to the requested range.
+async function adsRange(request, env) {
+  const rg = request.headers.get("Range");
+  const plain = new Request(request.url, { method: request.method === "HEAD" ? "HEAD" : "GET" });
+  const r = await env.ASSETS.fetch(plain);
+  if (r.status !== 200) return r;
+  const h = new Headers(r.headers);
+  h.set("Accept-Ranges", "bytes");
+  h.set("Access-Control-Allow-Origin", "*");
+  const m = rg && /^bytes=(\d*)-(\d*)$/.exec(rg.trim());
+  if (!m || request.method === "HEAD") return new Response(r.body, { status: 200, headers: h });
+  const buf = await r.arrayBuffer();
+  const n = buf.byteLength;
+  let a, b;
+  if (m[1] === "") { const k = parseInt(m[2] || "0", 10); a = Math.max(0, n - k); b = n - 1; }
+  else { a = parseInt(m[1], 10); b = m[2] === "" ? n - 1 : Math.min(parseInt(m[2], 10), n - 1); }
+  if (!(a <= b) || a >= n) { h.set("Content-Range", "bytes */" + n); h.delete("Content-Length"); return new Response(null, { status: 416, headers: h }); }
+  h.set("Content-Range", "bytes " + a + "-" + b + "/" + n);
+  h.set("Content-Length", String(b - a + 1));
+  return new Response(buf.slice(a, b + 1), { status: 206, headers: h });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/ads/") && (request.method === "GET" || request.method === "HEAD")) return adsRange(request, env);
     const m = url.pathname.match(/^\/fb\/(\d{5,25})(?:\.mp4)?\/?$/);
     if (!m) return env.ASSETS.fetch(request);
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("method not allowed", { status: 405 });
