@@ -1,0 +1,8 @@
+{
+ "v": 1,
+ "note": "WrestleWorld One More Run unlock-code hashes: sha256('ww-omr-code-v1|' + code)[:24]. Paid, unrefunded only.",
+ "item": "omr",
+ "salt": "ww-omr-code-v1|",
+ "hashes": [],
+ "ok": "2026-12-29T10:36:02Z"
+}
