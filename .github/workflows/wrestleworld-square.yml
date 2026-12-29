@@ -47,7 +47,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 scripts/wrestleworld_square.py "$MODE"
-            git add store/wrestleworld.json store/wrestleworld-purchases.json store/wrestleworld-codes.json 2>/dev/null || true
+            for f in store/wrestleworld.json store/wrestleworld-purchases.json store/wrestleworld-codes.json; do [ -f "$f" ] && git add "$f"; done
             git diff --cached --quiet && { echo "no change"; exit 0; }
             git commit -q -m "WrestleWorld store: $MODE (Square)"
             git push -q origin HEAD:main && exit 0
