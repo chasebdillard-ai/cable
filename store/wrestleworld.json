@@ -11,7 +11,7 @@
   "reference_id": "GBC-WW-OMR",
   "code_prefix": "WWOMR",
   "location": "L54J763CR93ER",
-  "location_note": "Same Square location as Silent Oath ('Game by Cable', business name 'GbC SILENT OATH'): Square payment links cannot set a per-link statement descriptor or checkout title, so the checkout page header and card statements read GbC SILENT OATH / SQ *GBC SILENT OATH (the line item reads 'GAME by Cable | WRESTLEWORLD – One More Run (DLC)'). Owner option: mode create-location (confirm=yes) makes a separate 'GbC WRESTLEWORLD' location, then create-link confirm=yes and update checkout_url in game-by-cable games/wrestleworld/src/store.json. Payments made on the shared location before a move would no longer be read (sales_since/location change) - move before any sales.",
+  "location_note": "Own Square location L54J763CR93ER (name \"Game by Cable - WrestleWorld '27\", business name \"GbC WrestleWorld '27\", created 2026-12-29 by create-location after Chase approved the name at 5:54 AM ET): the checkout page header shows GbC WrestleWorld '27 and card statements use that business name (Square adds the SQ * prefix and may shorten/uppercase it; Locations API has no separate statement descriptor field). The first link NJA3FKAU7IN5PTHJ lived on the shared Silent Oath location L4EA384DBRWAY (header GbC SILENT OATH); it was replaced and deleted (see old_links), and sync still reads that location for any payment made on it. Silent Oath's location and links are untouched.",
   "support_email": "officialcable@protonmail.com",
   "redirect_url": "https://game.cable-tv.workers.dev/wrestleworld/purchase/?paid=1",
   "launch": "2027-01-04T22:00:00Z",
