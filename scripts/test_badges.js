@@ -18,7 +18,7 @@ assert.deepStrictEqual(got, []); assert.strictEqual(b.best, 3);
 got = B.award(b, { today: today, member: true }, 2);
 assert.deepStrictEqual(got.sort(), ["member", "streak3"]);
 assert.deepStrictEqual(B.award(b, { today: today, member: true }, 3), []); // no double awards
-b.nite[today] = 1800; b.sp["hbo:1"] = 300; b.fin["Euphoria"] = 1; b.lg[today] = 1; b.od[today] = { 12: 4 };
+b.nite[today] = 1800; b.sp["hbo:1"] = 300; b.fin["Six Feet Under"] = 1; b.lg[today] = 1; b.od[today] = { 12: 4 };
 got = B.award(b, { today: today, member: true, hosting: true, life: true }, 4);
 assert.deepStrictEqual(got.sort(), ["binge", "finisher", "firstword", "founder", "frontrow", "host", "nightowl"]);
 for (var i = 0; i < 5; i++) b.sp["x:" + i] = 400;

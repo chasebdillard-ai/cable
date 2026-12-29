@@ -1,5 +1,3 @@
-jackass s2 e2 jai alai	81710
-wildboyz s2 e6	81711
 jackass s2 e3 the loop	81712
 wildboyz s2 e7	81713
 jackass s2 e4 wakeboarding	81714
@@ -3998,3 +3996,5 @@ x play s1 e14 episode 147	85707
 x play s1 e15 episode 148	85708
 x play s1 e16 episode 149	85709
 x play s1 e17 episode 150	85710
+x play s1 e18 episode 151	85711
+x play s1 e19 episode 152	85712

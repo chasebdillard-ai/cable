@@ -926,7 +926,7 @@ Samples below come from the same code in the local Workers runtime (wrangler dev
             ]
         },
         {
-            "show": "Euphoria",
+            "show": "Six Feet Under",
             "type": "episode",
             "adult": 0,
             "screens": 1,
@@ -962,7 +962,7 @@ Samples below come from the same code in the local Workers runtime (wrangler dev
     },
     "shows": [
         {
-            "show": "Euphoria",
+            "show": "Six Feet Under",
             "type": "episode",
             "adult": 0,
             "min": 2.3,
@@ -1044,7 +1044,7 @@ Samples below come from the same code in the local Workers runtime (wrangler dev
     ],
     "shows": [
         {
-            "show": "Euphoria",
+            "show": "Six Feet Under",
             "type": "episode",
             "adult": 0,
             "min": 2.3,

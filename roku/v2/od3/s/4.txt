@@ -2854,8 +2854,6 @@ the corner part 3 frans blues	68405
 the corner part 4 dope fiends blues	68406
 the corner part 5 corner boy blues	68407
 the corner part 6 everymans blues	68408
-the sopranos s5 e1 two tonys	68413
-the sopranos s6 e1 members only	68414
 todd mcfarlanes spawn s1 e1 burning visions	68415
 todd mcfarlanes spawn s1 e2 evil intent	68416
 todd mcfarlanes spawn s1 e3 no rest no peace	68417
@@ -3998,3 +3996,5 @@ judging amy s1 e12	69563
 murder she wrote s1 e18 footnote to murder	69564
 murder she wrote s1 e19 murder takes the bus	69565
 cagney & lacey s1 e5 suffer the children	69566
+hart to hart s1 e8 max in love	69567
+judging amy s1 e13	69568

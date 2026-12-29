@@ -404,7 +404,7 @@
   // ---- UI ----
   function backBtn() { return '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="home">\u25c0 Back</button></div>'; }
   var PERKS = [
-    ["\ud83d\udcac", "Cable+ Lounge", "Live chat and reactions on every channel, with specials highlighted: Euphoria Sundays, SmackDown and more. Cable+ members post; everyone can read", 1],
+    ["\ud83d\udcac", "Cable+ Lounge", "Live chat and reactions on every channel, with specials highlighted: SmackDown, premieres and more. Cable+ members post; everyone can read", 1],
     ["\ud83c\udfc5", "Badges & Streaks", "Earn badges for watch streaks, finishing a series, catching specials live, hosting a party, Night Owl and more. Your top badges show on the Donors tab", 1],
     ["\ud83c\udfa8", "Member themes", "Liquid Glass, iRed XR, Cableflix, Cable-ubi, Home for the Holidays, Cable City VI, CableStation 2, Cable Boy COLOR and Cable and the Sorcerer's Theme"],
     ["\ud83d\udcfa", "6 at once", "Multiview with six pictures"],

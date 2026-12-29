@@ -1,5 +1,5 @@
 /* Cable+: Cable+ Lounge (2026-12-19, Chase). A live chat + emoji reactions bar for what's on, one room per Cable channel.
-   Specials are highlighted: while one airs (Euphoria on HBO Sundays 9 PM ET, SmackDown on MyNetworkTV / UPN,
+   Specials are highlighted: while one airs (SmackDown on MyNetworkTV / UPN,
    Chase's Channel specials, countdown events, premieres...) a "Cable+ Lounge · LIVE SPECIAL" chip shows on the
    player for a few seconds after tuning in. The Lounge opens on ANY channel from the remote menu (Lounge) or the Cable+
    screen, and it follows you when you change channels.
@@ -20,7 +20,7 @@
   var SB = "https://cubbuiahnhgfpdeubldu.supabase.co", SBK = "sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi";
   var REACT = ["\ud83d\ude02", "\ud83d\udd25", "\ud83d\ude2e", "\ud83d\udc4f", "\u2764\ufe0f", "\ud83d\ude31"];
   var QUICK = ["\ud83d\ude02 LOL", "\ud83d\udd25 Let's go!", "\ud83d\ude2e No way", "\ud83d\udc4f Nice", "\ud83d\ude31 OMG", "\ud83c\udf7f Good one"];
-  var RX = /\b(premiere|special|euphoria|smackdown|finale|members-first|live event|movie night)\b/i;
+  var RX = /\b(premiere|special|smackdown|finale|members-first|live event|movie night)\b/i;
   var sid = "l" + Math.random().toString(36).slice(2, 10), L = null, cli = null, libP = null, panel = null, ov = null, chip = null;
   var sendLog = [], reactLog = [], rxLog = {}, muted = {}, hiddenAt = 0;
 
