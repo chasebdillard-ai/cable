@@ -15356,7 +15356,7 @@ syfy	n	4	0	Syfy	31
 the wb	n	5	0	The WB	25
 mtv	n	6	0	MTV	46
 cable sports	n	7	0	Cable Sports	19
-mountain dew sports	n	8	0	Mountain Dew Sports	41
+mountain dew x sports	n	8	0	Mountain Dew X-Sports	41
 cartoon network	n	9	0	Cartoon Network	26
 cable news	n	10	0	Cable News	35
 nbc	n	11	0	NBC	25
