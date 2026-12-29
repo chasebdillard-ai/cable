@@ -16,6 +16,10 @@ Modes (argv[1]):
   create-link  creates the $2.25 payment link (one line item "GAME by Cable | WRESTLEWORLD – One More Run (DLC)") at config
                "location", card + Apple Pay + Google Pay only; records link id/url in the config, then reads it back and
                fails unless the link's order charges config price_cents. Refuses if a link exists unless FORCE_NEW_LINK=yes.
+  create-location  (only by hand, CONFIRM_LOCATION=yes; owner decision) creates a separate Square location whose business name
+               is config "statement_name_wanted" (GbC WRESTLEWORLD) so checkout + card statement read SQ *GBC WRESTLEWORLD instead of
+               the shared location's GbC SILENT OATH; records it as config "location". Then run create-link with confirm=yes and
+               update checkout_url in game-by-cable games/wrestleworld/src/store.json. Silent Oath's location is not touched.
   sync         reads PAID Square payments for the DLC (status COMPLETED, card CAPTURED, not fully refunded, amount = price,
                matched by payment note / order reference / line-item name) and writes both output files.
   selftest     prints the known-answer vector shared with site/wrestleworld/purchase/ (game-by-cable).
@@ -148,6 +152,20 @@ def create_link(cfg):
     save_cfg(cfg)
 
 
+def create_location(cfg):
+    if os.environ.get("CONFIRM_LOCATION") != "yes": raise SystemExit("create-location needs confirm=yes (owner decision)")
+    if cfg.get("own_location"): raise SystemExit("A WrestleWorld location is already recorded: %s" % cfg["location"])
+    body = {"location": {"name": "Game by Cable - WrestleWorld", "business_name": cfg.get("statement_name_wanted", "GbC WRESTLEWORLD"),
+                         "description": "Game by Cable: WrestleWorld 2027 DLC sales.", "business_email": cfg["support_email"], "type": "MOBILE"}}
+    st, r = so.sq("POST", "locations", body, soft=True)
+    print("create location HTTP", st, json.dumps(r)[:800])
+    if st != 200: raise SystemExit(1)
+    cfg["shared_location"] = cfg["location"]; cfg["location"] = r["location"]["id"]; cfg["own_location"] = True
+    cfg["sales_since"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if not cfg.get("link_id") else cfg["sales_since"]
+    save_cfg(cfg)
+    print("location", r["location"]["id"], "business_name=%r" % r["location"].get("business_name"), "- now run create-link with confirm=yes")
+
+
 def entry(cfg, p, rc, code):
     return {"status": "ready", "item": cfg.get("item_id", "omr"), "name": cfg.get("item_label", "One More Run (DLC)"), "receipt": rc, "code": code}
 
@@ -224,4 +242,4 @@ if __name__ == "__main__":
     if not os.environ.get("SQUARE_ACCESS_TOKEN", "").strip():
         print("::warning::SQUARE_ACCESS_TOKEN not set"); sys.exit(0)
     c = load_cfg()
-    {"diagnose": diagnose, "create-link": create_link, "sync": sync}[mode](c)
+    {"diagnose": diagnose, "create-link": create_link, "create-location": create_location, "sync": sync}[mode](c)

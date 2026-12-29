@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "diagnose | create-link | sync"
+        description: "diagnose | create-link | create-location | sync"
         required: true
         default: "diagnose"
       confirm:
@@ -41,7 +41,7 @@ jobs:
         run: |
           pip install -q cryptography
           python3 scripts/test_wrestleworld_square.py
-          [ "$CONFIRM" = "yes" ] && export FORCE_NEW_LINK=yes
+          [ "$CONFIRM" = "yes" ] && export FORCE_NEW_LINK=yes CONFIRM_LOCATION=yes
           git config user.name "cable-bot"
           git config user.email "cable-bot@users.noreply.github.com"
           for i in 1 2 3 4 5; do

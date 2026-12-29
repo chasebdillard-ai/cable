@@ -11,7 +11,7 @@
   "reference_id": "GBC-WW-OMR",
   "code_prefix": "WWOMR",
   "location": "L4EA384DBRWAY",
-  "location_note": "Same Square location as Silent Oath ('Game by Cable', business name 'GbC SILENT OATH'): Square payment links cannot set a per-link statement descriptor, so card statements read SQ *GBC SILENT OATH. A separate location with business name 'GbC WRESTLEWORLD' would be needed for SQ *GBC WRESTLEWORLD (owner decision).",
+  "location_note": "Same Square location as Silent Oath ('Game by Cable', business name 'GbC SILENT OATH'): Square payment links cannot set a per-link statement descriptor or checkout title, so the checkout page header and card statements read GbC SILENT OATH / SQ *GBC SILENT OATH (the line item reads 'GAME by Cable | WRESTLEWORLD – One More Run (DLC)'). Owner option: mode create-location (confirm=yes) makes a separate 'GbC WRESTLEWORLD' location, then create-link confirm=yes and update checkout_url in game-by-cable games/wrestleworld/src/store.json. Payments made on the shared location before a move would no longer be read (sales_since/location change) - move before any sales.",
   "support_email": "officialcable@protonmail.com",
   "redirect_url": "https://game.cable-tv.workers.dev/wrestleworld/purchase/?paid=1",
   "launch": "2027-01-04T22:00:00Z",
@@ -23,5 +23,6 @@
   "order_template_id": "cFG8oUKYImN9VdlGMz46fY45q1cZY",
   "link_created_at": "2026-12-29T10:34:00Z",
   "link_verified_at": "2026-12-29T10:34:00Z",
-  "link_note": "Created by workflow run 52502007628 (create-link); verified in that run: order total 225 USD, one line item, location L4EA384DBRWAY. Recorded here by hand because that run's git add skipped the config (fixed)."
+  "link_note": "Created by workflow run 52502007628 (create-link); verified in that run: order total 225 USD, one line item, location L4EA384DBRWAY. Recorded here by hand because that run's git add skipped the config (fixed).",
+  "statement_name_wanted": "GbC WRESTLEWORLD"
 }
