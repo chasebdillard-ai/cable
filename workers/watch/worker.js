@@ -106,10 +106,10 @@ async function adsRange(request, env) {
 // a 404, which Roku's HLS player skips and then reports as the end of the title ("finished" -> back to On Demand).
 // Now: each origin fetch is retried (3 tries, 8 s for headers), a failure answers 503 + Retry-After (retried, never "end
 // of stream"), byte ranges work on a miss too, and every request keeps the next 3 segments warm in this edge's cache
-// (read-ahead), so a slow or failed origin fetch is retried long before the player needs that segment. Bodies stream
-// (a first try that buffered whole segments ran the isolate out of memory under load).
+// (read-ahead, 2 since 2026-12-30 evening), so a slow or failed origin fetch is retried long before the player needs it.
+// Read-ahead bodies stream into the cache; the one segment a player is waiting on is read whole and length-checked first.
 const OD_CV = "v3"; // cache-key version: bump to drop every cached segment at every edge
-const OD_AHEAD = 3; // segments kept warm ahead of the one being played
+const OD_AHEAD = 2; // segments kept warm ahead of the one being played
 function odHdr(len) {
   const h = new Headers();
   h.set("Content-Type", "video/mp2t");
@@ -119,7 +119,7 @@ function odHdr(len) {
   h.set("Content-Length", String(len));
   return h;
 }
-function odKey(origin, slug, name) { return new Request(origin + "/od/" + slug + "/" + name + "?cv=" + OD_CV, { method: "GET" }); }
+function odKey(origin, slug, name, cv) { return new Request(origin + "/od/" + slug + "/" + name + "?cv=" + (cv || OD_CV), { method: "GET" }); }
 let odLastErr = "";
 async function odOrigin(slug, name) { // the release's 200 response (body not read yet), or null after 3 tries
   const u = "https://github.com/chasebdillard-ai/cable/releases/download/od-media-" + slug + "/" + name;
@@ -140,17 +140,34 @@ async function odOrigin(slug, name) { // the release's 200 response (body not re
 }
 // a segment from the release, streamed (no buffering: many viewers on one isolate must not run it out of memory);
 // the cache copy is a tee of the same stream, and the cache drops it if the body arrives short of its Content-Length
-async function odFill(ctx, origin, slug, name, wantBody) {
-  const cache = caches.default, key = odKey(origin, slug, name);
+async function odFill(ctx, origin, slug, name, wantBody, cv) {
+  const cache = caches.default, key = odKey(origin, slug, name, cv);
   const hit = await cache.match(key);
   if (hit) { if (!wantBody) { try { await hit.body?.cancel(); } catch (e) {} } return hit; }
-  const r = await odOrigin(slug, name);
-  if (!r) return null;
-  const len = +r.headers.get("Content-Length");
-  if (!wantBody) { await cache.put(key, new Response(r.body, { status: 200, headers: odHdr(len) })); return true; }
-  const [b1, b2] = r.body.tee();
-  ctx.waitUntil(cache.put(key, new Response(b2, { status: 200, headers: odHdr(len) })).catch(() => {}));
-  return new Response(b1, { status: 200, headers: odHdr(len) });
+  if (!wantBody) {
+    const r = await odOrigin(slug, name);
+    if (!r) return null;
+    const len = +r.headers.get("Content-Length");
+    await cache.put(key, new Response(r.body, { status: 200, headers: odHdr(len) })); // cache drops a short body
+    return true;
+  }
+  // the segment a player is waiting for (one ~4-8 MB file): read it whole and check its length BEFORE answering, so a GitHub
+  // body cut mid-way is retried here instead of reaching the Roku as a short 200 (2026-12-30 evening; one viewer = one
+  // segment in memory at a time, the read-ahead above stays streamed)
+  for (let i = 0; i < 3; i++) {
+    const r = await odOrigin(slug, name);
+    if (!r) return null;
+    const len = +r.headers.get("Content-Length");
+    try {
+      const buf = await r.arrayBuffer();
+      if (buf.byteLength === len) {
+        ctx.waitUntil(cache.put(key, new Response(buf.slice(0), { status: 200, headers: odHdr(len) })).catch(() => {}));
+        return new Response(buf, { status: 200, headers: odHdr(len) });
+      }
+      odLastErr = "short body " + buf.byteLength + "/" + len;
+    } catch (e) { odLastErr = "body " + String(e && e.message || e).slice(0, 100); }
+  }
+  return null;
 }
 function odNext(name, k) { // cf007.ts -> cf008.ts (same digit width)
   const m = name.match(/^(.*?)(\d+)\.ts$/);
@@ -158,11 +175,11 @@ function odNext(name, k) { // cf007.ts -> cf008.ts (same digit width)
   const n = String(+m[2] + k);
   return m[1] + (n.length < m[2].length ? "0".repeat(m[2].length - n.length) + n : n) + ".ts";
 }
-async function odAhead(ctx, origin, slug, name) {
+async function odAhead(ctx, origin, slug, name, cv) {
   for (let k = 1; k <= OD_AHEAD; k++) {
     const nx = odNext(name, k);
     if (!nx) return;
-    try { const r = await odFill(ctx, origin, slug, nx, false); if (!r) return; } catch (e) { return; }
+    try { const r = await odFill(ctx, origin, slug, nx, false, cv); if (!r) return; } catch (e) { return; }
   }
 }
 function odRange(buf, range, h) {
@@ -177,9 +194,11 @@ function odRange(buf, range, h) {
   return new Response(buf.slice(a, b + 1), { status: 206, headers: h });
 }
 async function odSeg(request, ctx, slug, name) {
-  const origin = new URL(request.url).origin;
-  const cache = caches.default, key = odKey(origin, slug, name);
-  ctx.waitUntil(odAhead(ctx, origin, slug, name).catch(() => {}));
+  const u = new URL(request.url), origin = u.origin;
+  // ?cold=<tag> (tests only): a separate cache key, to exercise the cold GitHub path at any edge without touching viewers' copies
+  const ct = u.searchParams.get("cold"), cv = ct && /^[a-z0-9]{1,16}$/.test(ct) ? OD_CV + "-t" + ct : OD_CV;
+  const cache = caches.default, key = odKey(origin, slug, name, cv);
+  ctx.waitUntil(odAhead(ctx, origin, slug, name, cv).catch(() => {}));
   const range = request.headers.get("Range");
   let hit = await cache.match(key);
   if (hit && range) {
@@ -187,7 +206,7 @@ async function odSeg(request, ctx, slug, name) {
     if (ranged && ranged.status === 206) return ranged;
   }
   if (!hit) {
-    hit = await odFill(ctx, origin, slug, name, true);
+    hit = await odFill(ctx, origin, slug, name, true, cv);
     if (!hit) return new Response("segment temporarily unavailable", { status: 503, headers: { "X-OD-Err": odLastErr, "Retry-After": "1", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
   }
   if (request.method === "HEAD") return new Response(null, { status: 200, headers: hit.headers });
