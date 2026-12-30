@@ -476,10 +476,6 @@ sub guideOk()
             return
         end if
         if cbTrue(p.live) or not (p.kind = "mp4" or p.kind = "hls")
-            if p.kind = "yt"
-                launchYouTube(p.src)
-                return
-            end if
             toast("Catch Up works on Cable-programmed channels")
             return
         end if

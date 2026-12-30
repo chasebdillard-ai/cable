@@ -603,10 +603,8 @@ class Gen(V3, V4):
         vid = o.get("vid", "")
         if o.get("slate"):
             return ("slate", o.get("title", ""), 0)
-        if o.get("ls"):
-            return ("ytlive", o["ls"], 0)
-        if vid.startswith("live:"):
-            return ("ytlive", vid[5:], 0)
+        if o.get("ls") or vid.startswith("live:"):
+            return None  # no YouTube on live channels (Chase, 2026-12-30): never a ytlive row
         hl = o.get("hls")
         if hl:
             # app.js cbHD: a special whose files are all dead is skipped (regular programming plays)
@@ -619,9 +617,7 @@ class Gen(V3, V4):
         if vid.startswith("https://"):
             kind = "hls" if re.search(r"\.m3u8(\?|$)", vid, re.I) else "mp4"
             return (kind, vid, o.get("so") or self.vso.get(vid, 0) or 0)
-        if YT_RE.match(vid):
-            return ("yt", vid, o.get("so") or 0)
-        return None  # dm:, etc.
+        return None  # YouTube ids (no YouTube on live channels, Chase 2026-12-30), dm:, etc.
 
     def resolve(self, entries, lo, hi):
         """entries in priority order (first covering wins, like Z) ->
@@ -752,7 +748,7 @@ class Gen(V3, V4):
                             r = S.at(t)
                             v = self.g[r["i"]]
                             src = v[0]
-                            kind = "yt" if YT_RE.match(src) else ("hls" if re.search(r"\.m3u8(\?|$)", src, re.I) else "mp4")
+                            kind = "slate" if (YT_RE.match(src) or re.search(r"youtube\.com|youtu\.be", src, re.I)) else ("hls" if re.search(r"\.m3u8(\?|$)", src, re.I) else "mp4")  # never hand a live row to YouTube (2026-12-30)
                             so = self.vso.get(src, 0) if src.startswith("https:") else 0
                             # ad channels: the row runs over the unlisted ad after the program;
                             # "pe" (program end) tells the player when to switch to the ad

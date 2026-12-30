@@ -90,7 +90,55 @@ def validate_lineup() -> tuple[dict, list[str]]:
             if isinstance(logos_map, dict) and cid not in logos_map:
                 errors.append(f"CH {num} ({cid}) missing aspect-ratio entry in live.json['logos']")
 
+    errors.extend(check_no_youtube(live))
     return live, errors
+
+
+# Owner rule (Chase, 2026-12-30): no YouTube content on ANY live channel. A YouTube id, a youtube.com /
+# youtu.be / ytimg link, or an archive.org copy whose link says "youtube" fails validation (CI included),
+# so automation cannot put YouTube back on a channel loop, weekly block, special or embed.
+_YT_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+_YT_URL = re.compile(r"youtube|youtu\.be|ytimg", re.I)
+
+
+def _is_yt(src) -> bool:
+    return isinstance(src, str) and bool(_YT_ID.match(src) or _YT_URL.search(src))
+
+
+def check_no_youtube(live: dict) -> list[str]:
+    errs: list[str] = []
+    try:
+        g = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8")).get("v") or []
+    except Exception:
+        g = []
+    src = lambda i: g[i][0] if isinstance(i, int) and 0 <= i < len(g) and g[i] else i
+    for ch in live.get("ch", []):
+        cid, num = ch.get("id"), ch.get("n")
+        if _is_yt(ch.get("web") or ""):
+            errs.append(f"CH {num} ({cid}) is a YouTube embed (no YouTube on live channels)")
+        bad = [i for i in (ch.get("seq") or []) if _is_yt(src(i))]
+        if bad:
+            errs.append(f"CH {num} ({cid}) loop has {len(bad)} YouTube item(s), e.g. catalog #{bad[0]} (no YouTube on live channels)")
+        if any(_is_yt(h) for h in (ch.get("hls") or []) if isinstance(h, str)):
+            errs.append(f"CH {num} ({cid}) stream list has a YouTube link")
+    for w in live.get("wk", []):
+        for r in w.get("rot") or []:
+            n = sum(1 for i in (r.get("pool") or []) + (r.get("pad") or []) if _is_yt(src(i)))
+            if n:
+                errs.append(f"weekly block {w.get('id')} ({w.get('ch')}) has {n} YouTube item(s)")
+    n_ov = 0
+    for o in live.get("ov", []):
+        hl = o.get("hls") or []
+        hl = hl if isinstance(hl, list) else [hl]
+        vid = o.get("vid") or ""
+        if o.get("ls") or str(vid).startswith("live:") or _is_yt(o.get("web") or "") or \
+                (hl and any(_is_yt(h) for h in hl)) or (not hl and not o.get("slate") and o.get("rb") is None and _is_yt(vid)):
+            n_ov += 1
+            if n_ov <= 5:
+                errs.append(f"special '{o.get('title', '')}' on {o.get('ch')} is YouTube (no YouTube on live channels)")
+    if n_ov > 5:
+        errs.append(f"... {n_ov - 5} more YouTube specials")
+    return errs
 
 
 def build_m3u(live: dict) -> str:

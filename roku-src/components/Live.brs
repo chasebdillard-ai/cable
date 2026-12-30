@@ -185,8 +185,9 @@ sub playLive()
         m.video.control = "stop"
         liveSlate("next", c)
     else if p.kind = "yt" or p.kind = "ytlive"
+        ' no YouTube on live channels (Chase, 2026-12-30): never hand off to the YouTube app, show Up Next
         m.video.control = "stop"
-        liveSlate("yt", c)
+        liveSlate("next", c)
     else if p.kind = "mp4" or p.kind = "hls"
         liveSlate("tuning", c)
         playUrl(p.src, p.kind, t - p.start + p.so, false, progTitle(p))
@@ -639,9 +640,7 @@ sub liveKey(k as String)
     else if k = "right"
         liveBanner(true)
     else if k = "ok"
-        if m.slateKind = "yt" and m.liveP <> invalid
-            launchYouTube(m.liveP.src)
-        else if m.slateKind = "lock"
+        if m.slateKind = "lock"
             perksNag("Members-Only channels")
         else if m.slateKind = "pc" or m.slateKind = "a18"
             if parentalOk(m.playCh, "tune", m.playCh.id) then tune(m.playCh)
