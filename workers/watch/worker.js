@@ -202,16 +202,27 @@ async function odSeg(request, ctx, slug, name) {
 
 
 // 2026-12-30 debug (temporary): every /od/ request (playlist + segments) is logged with UA, range, status, bytes actually
-// delivered (or "abort" when the player hung up early), ms and colo, batched to a private ntfy topic so the Roku's own
-// requests can be read from anywhere: https://ntfy.sh/<OD_LOG_TOPIC>/json?poll=1&since=30m. Remove when On Demand is settled.
-const OD_LOG_TOPIC = "cable-od-f74a00ccec1b";
-let odLogBuf = [], odLogAt = 0;
-function odLog(ctx, line) {
-  odLogBuf.push(line);
-  const now = Date.now();
-  if (odLogBuf.length >= 25 || now - odLogAt > 3000 || /ABORT|ERR|EXC|st=(?!20)| pl /.test(line)) {
-    const body = odLogBuf.join("\n"); odLogBuf = []; odLogAt = now;
-    ctx.waitUntil(fetch("https://ntfy.sh/" + OD_LOG_TOPIC, { method: "POST", body }).catch(() => {}));
+// delivered (or "abort" when the player hung up early), ms and colo, kept in the OdLog Durable Object (last 3000 lines),
+// readable at /od-dbg/f74a00ccec1b. Remove when On Demand is settled.
+let odEnv = null;
+function odLog(ctx, line) { // one line to the OdLog Durable Object (global, so the Roku's colo doesn't matter)
+  try {
+    if (!odEnv || !odEnv.ODLOG) return;
+    const st = odEnv.ODLOG.get(odEnv.ODLOG.idFromName("od"));
+    ctx.waitUntil(st.fetch("https://odlog/add", { method: "POST", body: line }).catch(() => {}));
+  } catch (e) {}
+}
+export class OdLog {
+  constructor(state) { this.state = state; this.lines = null; }
+  async fetch(req) {
+    if (!this.lines) this.lines = (await this.state.storage.get("l")) || [];
+    if (req.method === "POST") {
+      this.lines.push(await req.text());
+      if (this.lines.length > 3000) this.lines.splice(0, this.lines.length - 3000);
+      this.state.storage.put("l", this.lines); // write-coalesced
+      return new Response("ok");
+    }
+    return new Response(this.lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   }
 }
 function odTrack(ctx, request, resp, t0, tag) {
@@ -240,7 +251,9 @@ function odTrack(ctx, request, resp, t0, tag) {
 
 export default {
   async fetch(request, env, ctx) {
+    odEnv = env;
     const url = new URL(request.url);
+    if (url.pathname === "/od-dbg/f74a00ccec1b") return env.ODLOG.get(env.ODLOG.idFromName("od")).fetch("https://odlog/read");
     const os = url.pathname.match(/^\/od\/([a-z0-9-]{2,40})\/([a-z0-9_-]{1,40}\.ts)$/);
     if (os && (request.method === "GET" || request.method === "HEAD")) {
       const t0 = Date.now();
