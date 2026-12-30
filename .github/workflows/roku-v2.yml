@@ -26,6 +26,8 @@ on:
       - search/odx.json
       - scripts/cache/**
       - scripts/build_data.py
+      - whats_new.json
+      - scripts/whats_new_card.py
   workflow_dispatch:
 
 permissions:
@@ -55,7 +57,10 @@ jobs:
           python3 scripts/sync_lineup.py || echo "::warning::sync_lineup.py validation failed (see above); data/ was still rebuilt"
 
       - name: Build roku/v2
-        run: python3 scripts/build_roku.py
+        run: |
+          # Pillow draws the Roku What's New card from whats_new.json (roku/whatsnew/card.png); without it the committed card is used
+          python3 -m pip install --quiet pillow || echo "::warning::pillow not installed; using the committed What's New card"
+          python3 scripts/build_roku.py
 
       - name: Web vs Roku schedule parity (every channel, next 8 days)
         id: parity
@@ -67,7 +72,7 @@ jobs:
 
       - name: Commit roku/v2 if it changed
         run: |
-          git add -A roku/v2 data search index.html cable.m3u catalog.json live.json
+          git add -A roku/v2 roku/whatsnew data search index.html cable.m3u catalog.json live.json
           if git diff --cached --quiet; then
             echo "roku/v2 and data/ unchanged"; exit 0
           fi

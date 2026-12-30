@@ -828,6 +828,8 @@ class Gen(V3, V4):
             for k in ("secs", "min", "max", "block", "gap", "salt", "skip_load", "start", "end"):
                 if pop.get(k) is not None:
                     popf[k] = pop[k]
+        if popf is None:
+            popf = self.whats_new_card()
         with open(os.path.join(OUT, "guide.json"), "w", encoding="utf-8") as f:
             json.dump({"gen": self.now, "popup": popf, "alias": self.live.get("alias") or {}, "renum": self.live.get("renum") or {}, "moved": self.live.get("moved") or {}, "moved_until": self.live.get("moved_until") or 0, "ch": [{k: e[k] for k in e if e[k] not in ("", None, [], 0) or k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in guide]},
                       f, separators=(",", ":"), ensure_ascii=False)
@@ -835,6 +837,41 @@ class Gen(V3, V4):
         self.v3_finish(guide)
         self.v4_odx()
         return left_out
+
+    def whats_new_card(self):
+        """2026-12-30: while the sponsor pop-up is off, Roku 4.2.x shows the 'What's New' card (whats_new.json
+        roku_card, drawn by scripts/whats_new_card.py) in the same lower-right pop-up slot, between roku_card.start
+        and roku_card.end. Roku 4.3+ has its own full What's New pop-up and ignores nothing here (same slot rules)."""
+        try:
+            with open(os.path.join(ROOT, "whats_new.json"), encoding="utf-8") as f:
+                wn = json.load(f)
+            rc = wn.get("roku_card") or {}
+            if not rc or rc.get("off"):
+                return None
+            ts = lambda v: int(dt.datetime.fromisoformat(v).timestamp()) if isinstance(v, str) and v else int(v or 0)
+            start, end = ts(rc.get("start")), ts(rc.get("end"))
+            if not end or self.now >= end:
+                return None
+            card = os.path.join(ROOT, "roku", "whatsnew", "card.png")
+            try:
+                sys.path.insert(0, os.path.join(ROOT, "scripts"))
+                from whats_new_card import render
+                render(wn, card)
+            except ImportError:
+                pass  # no Pillow here: use the committed card.png
+            if not os.path.exists(card):
+                return None
+            import hashlib
+            with open(card, "rb") as fh:
+                h = hashlib.md5(fh.read()).hexdigest()[:8]
+            out = {"id": "whatsnew", "img": SITE + "roku/whatsnew/card.png?v=" + h, "start": start, "end": end, "skip_load": 120}
+            for k in ("secs", "min", "max", "block", "gap", "salt"):
+                if rc.get(k) is not None:
+                    out[k] = rc[k]
+            return out
+        except Exception as e:
+            print("whats_new card skipped:", e, file=sys.stderr)
+            return None
 
     def thumb(self, vid):
         if vid.startswith("http"):
