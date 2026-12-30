@@ -1,0 +1,6 @@
+Verified 2026-12-13 2:50 AM ET (200 + CORS + m3u8). URLs from iptv-org all.m3u (/tmp/all.m3u) by exact name:
+SOCCER: FIFA+ United States (720p) | FIFA+ Women (720p) | FIFA+ Hispanic America (720p) | beIN SPORTS XTRA en Espanol (1080p) | Real Madrid TV English | MUTV (720p) | talkSPORT (1080p) | Eurovision Sport (1080p)
+COLLEGE/HS: ACC Digital Network (1080p) | BEK Sports West (720p) | Sports First TV (1080p) | TVS Sports Bureau (720p)
+LIFESTYLE: BBC Home & Garden (1080p) | The Jamie Oliver Channel (1080p) | PBS Travel (1080p) | Aspire TV Life (1080p) | Antiques Road Trip (1080p) | Global Fashion Channel (1080p) | 30A Luxe Life Discovered (720p) | Hobby Maker (720p) | Pets.TV (720p) | Bark TV (1080p)
+ENTERTAINMENT: Game Show Central (1080p) | Best of Dr Phil (1080p) | Lone Star (1080p) | Undercover Boss Global (720p) | Wipeout Xtra (1080p) | Absolute Reality by WE TV (1080p) | ALLBLK Gems (1080p) | The Graham Norton Show (1080p) | Hi-YAH! (1080p) | AsianCrush (1080p) | K-Content by CJ ENM (1080p) | Xplore TV (1080p) | People Are Awesome (1080p) | Great Entertainment Television (720p) | Strongman (720p) | XFC TV (720p)
+EXCLUDED: Big Ten/SEC (pirate restreams of paid nets), Golazo Network (Pluto dup of 168), Mystery TV/Circle/Kaloopy/Fight Network (no CORS), Electric Now (403), NBCLX (dup NBC LX Home).

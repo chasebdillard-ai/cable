@@ -1,0 +1,43 @@
+name: Live guide listings (COMET, CHARGE!, REELZ, ION, The Nest, Stadium, get., Scripps Sports)
+
+# 2026-12-23 (Chase): these network feeds must always show what is actually on. Every 6 hours this fetches their
+# schedules server-side (scripts/update_live_epg.py -> epg.json ch[...]), rebuilds data/ (scripts/build_data.py,
+# see scripts/DATA.md) and commits, so the guide always runs 2+ days ahead. A source that fails keeps the
+# channel's previous listings; once those run out the guide shows the channel's own text.
+on:
+  schedule:
+    - cron: '7 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-epg
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch listings, rebuild data/, commit
+        run: |
+          git config user.name "cable-bot"
+          git config user.email "cable-bot@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/update_live_epg.py
+            python3 scripts/build_data.py
+            python3 scripts/build_data.py --check
+            git add epg.json data index.html
+            git diff --cached --quiet && { echo "no change"; exit 0; }
+            git commit -q -m "Guide: refresh live listings (COMET, CHARGE!, REELZ, ION, The Nest, Stadium, get., Scripps Sports)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

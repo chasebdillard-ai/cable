@@ -1,0 +1,14 @@
+:root{--ac:#b3102b}
+.rep{max-width:34rem;margin:0 auto;background:#fff;border-radius:1.4rem;box-shadow:0 .6rem 2rem rgba(20,22,28,.14),inset 0 0 0 1px rgba(28,30,34,.08);padding:1.5rem 1.5rem 1.2rem;position:relative;overflow:hidden}
+.rep:before{content:"";position:absolute;left:0;right:0;top:0;height:.35rem;background:linear-gradient(90deg,#8f0f24,#e0183c,#d4a017)}
+.rh{display:flex;align-items:center;gap:.6rem;font:700 .78rem var(--ui);text-transform:uppercase;letter-spacing:.12em;color:var(--tx3)}
+.rh .lg{height:2rem;width:auto}
+.rep h3{font:800 1.6rem/1.15 var(--disp);margin:1rem 0 .25rem;letter-spacing:-.02em}
+.rep .rs{color:var(--tx2);margin:0 0 1.1rem;font-size:.9rem}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.rg div{background:var(--s2);border-radius:.9rem;padding:.8rem .9rem}
+.rg span{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3)}
+.rg b{display:block;font:800 1.9rem/1.1 var(--disp);letter-spacing:-.02em;margin:.15rem 0;color:#8f0f24;font-variant-numeric:tabular-nums}
+.rg i{font-style:normal;font-size:.78rem;color:var(--tx3)}
+.rx{font-weight:600;margin:1rem 0 .2rem;font-size:.9rem}
+.rf{font-size:.72rem;color:var(--tx3);margin:.9rem 0 0;border-top:1px solid var(--ln);padding-top:.7rem}

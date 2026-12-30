@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Continue Watching everywhere (2026-12-19): pulls, merges and publishes On Demand resume points for a Cable Sync
+     link code, in the web app's cwsync.js "cw1" format (AES-256-CBC + HMAC-SHA256 over ntfy.sh). -->
+<component name="CwSyncTask" extends="Task">
+  <interface>
+    <field id="mode" type="string" />
+    <field id="code" type="string" />
+    <field id="local" type="assocarray" />
+    <field id="known" type="assocarray" />
+    <field id="base" type="string" />
+    <field id="merged" type="assocarray" />
+    <field id="cis" type="assocarray" />
+    <field id="linked" type="string" />
+    <field id="pushed" type="boolean" />
+    <field id="error" type="string" />
+    <field id="done" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/CwSyncTask.brs" />
+</component>

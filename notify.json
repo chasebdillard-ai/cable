@@ -1,0 +1,67 @@
+{
+ "items": [
+  {
+   "id": "schitts-0",
+   "at": 1797202800,
+   "until": 1797253200,
+   "title": "Schitt’s Creek is coming to Cable",
+   "body": "Starts tomorrow at 5PM ET on Variety Television, Channel 122.",
+   "img": "promo/schitts-vtv.jpg",
+   "ch": 122
+  },
+  {
+   "id": "lemony-nbc-0",
+   "at": 1797206340,
+   "until": 1797209100,
+   "title": "Starting NOW on NBC",
+   "body": "Lemony Snicket's A Series of Unfortunate Events, Channel 372.",
+   "img": "promo/lemony-nbc.jpg",
+   "ch": 372
+  },
+  {
+   "id": "nxt-tlc-0",
+   "at": 1797209400,
+   "until": 1797211800,
+   "title": "NXT Tables, Ladders & Chairs",
+   "body": "Starts at 8PM ET on Syfy, Channel 72.",
+   "img": "promo/nxt-tlc-syfy.jpg",
+   "ch": 72
+  },
+  {
+   "id": "idol-s6-0",
+   "at": 1797209700,
+   "until": 1797211800,
+   "title": "American Idol Season 6",
+   "body": "Starts at 8PM ET on Variety Television, Channel 122.",
+   "img": "promo/idol-s6.jpg",
+   "ch": 122
+  },
+  {
+   "id": "schitts-1",
+   "at": 1797253200,
+   "until": 1797283800,
+   "title": "Schitt’s Creek is coming to Cable",
+   "body": "Starts today at 5PM ET on Variety Television, Channel 122.",
+   "img": "promo/schitts-vtv.jpg",
+   "ch": 122
+  },
+  {
+   "id": "schitts-2",
+   "at": 1797283800,
+   "until": 1797285300,
+   "title": "Schitt’s Creek is coming to Cable",
+   "body": "Starts in 30 minutes on Variety Television, Channel 122.",
+   "img": "promo/schitts-vtv.jpg",
+   "ch": 122
+  },
+  {
+   "id": "schitts-3",
+   "at": 1797285300,
+   "until": 1797287400,
+   "title": "Schitt’s Creek is coming to Cable",
+   "body": "Starts in 5 minutes on Variety Television, Channel 122.",
+   "img": "promo/schitts-vtv.jpg",
+   "ch": 122
+  }
+ ]
+}

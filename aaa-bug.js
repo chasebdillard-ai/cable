@@ -1,4 +1,4 @@
-/* WWE AAA | LIVE corner bug (2026-12-05, Chase): small upper-left bug on Skydance (ch 122) ONLY while the live Lucha Libre AAA override airs
+/* WWE AAA | LIVE corner bug (2026-12-05, Chase): small upper-left bug on Variety Television (ch 159 since the 2026-12-28 renumbering, was 122; was Skydance) ONLY while the live Lucha Libre AAA override airs
    (tonight's early cut-in 9:12-11:00 PM ET, and any later live AAA override whose resolved guide title starts "Lucha Libre AAA" with ov set).
    Official full-colour WWE logo + AAA logo (no box/plate) + red LIVE pill. CSS only, pointer-events none, full player only (not guide/home/OD previews).
    Hides on channel change, returns when the viewer comes back. Never on the MLW Late-Night Replay (its title is MLW, so it never matches).

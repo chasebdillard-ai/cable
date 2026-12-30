@@ -1,0 +1,57 @@
+/* Cable "Easier to See & Use" + Smarter Guide styles (2026-12-15). Classes are set on <html> by a11y.js. */
+.cx-sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- Reduce motion: device setting (app.css already shortens animations; stop infinite loops from strobing) ---- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-iteration-count:1!important;scroll-behavior:auto!important}}
+html.cx-rm *,html.cx-rm *::before,html.cx-rm *::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+html.cx-rm .focus,html.cx-rm .card.focus,html.cx-rm .chip.focus,html.cx-rm #remote button.focus{transform:none!important}
+
+/* ---- Text size: root font is scaled by a11y.js; keep long labels from spilling ---- */
+html.cx-ts .nv span,html.cx-ts .chip,html.cx-ts .fbtn,html.cx-ts #remote button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.cx-ts .hh-title{overflow-wrap:anywhere}
+html.cx-ts .li .tx{min-width:0}
+html.cx-ts .li .t{overflow-wrap:anywhere}
+html.cx-ts .g-cell{overflow:hidden}
+html.cx-ts .g-cell small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.cx-ts .g-hint{display:none}
+html.cx-nt1 .nv-clock{display:none!important}
+html.cx-nt1 #nav{gap:.7rem}
+html.cx-nt1 #nav .nv-items .nv{padding-left:.55em;padding-right:.55em}
+html.cx-nt2 #nav .nv-items .nv span{display:none}
+
+/* ---- High contrast ---- */
+html.cx-hc{--tx2:var(--tx)!important;--tx3:var(--tx)!important;--ln:rgba(255,255,255,.34)!important;--ln2:rgba(255,255,255,.6)!important}
+html.cx-hc .card .cs,html.cx-hc .hh-sub,html.cx-hc .hh-next,html.cx-hc .g-imeta,html.cx-hc .g-idesc,html.cx-hc .dt-desc,html.cx-hc .dt-k,html.cx-hc .row h2 small,html.cx-hc .bn-sub,html.cx-hc .bn-next,html.cx-hc .mg-r .s{color:var(--tx)!important;opacity:1!important}
+html.cx-hc .g-cell:not(.sel) small,html.cx-hc .li:not(.focus) .s,html.cx-hc .li:not(.focus) .n,html.cx-hc .li:not(.focus) .v{color:var(--tx)!important;opacity:1!important}
+html.cx-hc .g-cell:not(.sel){box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+html.cx-hc .card .art .shade{background:linear-gradient(180deg,rgba(0,0,0,.15) 20%,rgba(0,0,0,.92))}
+html.cx-hc .banner,html.cx-hc #mini,html.cx-hc #remote,html.cx-hc #vodbar,html.cx-hc .dt-box,html.cx-hc .dlg-box,html.cx-hc .cx-box,html.cx-hc #toast{background-color:#000!important;border:2px solid #fff!important}
+html.cx-hc #toast{color:#fff!important}
+html.cx-hc .pill{box-shadow:0 0 0 1px #000}
+/* thick focus ring everywhere (TV remote .focus, guide selection, our modals, keyboard focus) */
+html.cx-hc .focus,html.cx-hc .g-cell.sel,html.cx-hc .cx-on,html.cx-hc .f:focus-visible,html.cx-hc button:focus-visible{outline:.28rem solid #ffd400!important;outline-offset:.12rem!important}
+html.cx-hc .card.focus{outline:none!important}
+html.cx-hc .card.focus .art{outline:.3rem solid #ffd400!important;outline-offset:0!important;box-shadow:0 0 0 .5rem #000!important}
+html.cx-hc .g-cell.sel{outline-offset:-.28rem!important;background:#fff!important;color:#000!important}
+html.cx-hc .g-cell.sel small{color:#000!important}
+html.cx-hc .chip.on{box-shadow:inset 0 0 0 2px #fff}
+
+/* ---- Captions (native / hls.js tracks) ---- */
+html.cx-cs0 video::cue{font-size:.75em}
+html.cx-cs2 video::cue{font-size:1.3em}
+html.cx-cs3 video::cue{font-size:1.65em}
+html.cx-cb0 video::cue{background:transparent;background-color:transparent;text-shadow:0 0 .18em #000,0 0 .1em #000,.06em .06em .08em #000,-.06em -.06em .08em #000}
+html.cx-cb1 video::cue{background:rgba(0,0,0,.6);background-color:rgba(0,0,0,.6)}
+html.cx-cb2 video::cue{background:#000;background-color:#000;color:#fff}
+
+/* ---- Starting Soon (Home) ---- */
+.cx-sn{flex:none;display:flex;flex-direction:column;gap:.45rem}
+.cx-sn .card{flex:none}
+.cx-sn .cx-snb{align-self:flex-start;min-height:2.1rem;padding:.3em .9em;font-size:.82rem;border-radius:999px;border:1px solid var(--ln2,rgba(255,255,255,.2));background:var(--s2,#171b27);color:var(--tx,#fff);cursor:pointer;display:inline-flex;align-items:center;gap:.35em}
+.cx-sn .cx-snb.on{background:var(--gold,#f5b841);color:#090b12;border-color:transparent;font-weight:700}
+.cx-sn .cx-snb.focus{background:#fff!important;color:#0a0c12!important}
+.cx-sn .art .cx-snbig{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;padding:.6rem;text-align:center;font:800 1.15rem/1.15 var(--disp);color:var(--tx,#fff)}
+.cx-sn .art .cx-snbig small{font:600 .8rem var(--ui);opacity:.85}
+.cx-sn .art .cx-snch{position:absolute;left:.6rem;bottom:.55rem;right:3rem;font:700 .82rem/1.2 var(--ui);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-sn .ct{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;max-height:2.5em}
+.cx-sn .cx-snb svg{width:1.05em;height:1.05em;fill:currentColor;flex:none}

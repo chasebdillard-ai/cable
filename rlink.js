@@ -154,5 +154,5 @@
 
   W.CableLink = { Link: Link, Ntfy: Ntfy, ntfyPost: ntfyPost, topics: topics, sha256hex: H, hmac: hmac, rnd: rnd, code: function () { return rnd(6, CODEABC); }, CODEABC: CODEABC,
     pairTopic: function (code) { return "cable-pair-" + String(code).toUpperCase().replace(/[^A-Z0-9]/g, ""); }, newKey: function () { return rnd(22); },
-    REMOTE_URL: "https://chasebdillard-ai.github.io/cable/remote/" };
+    REMOTE_URL: "https://watch.cable-tv.workers.dev/remote/" };
 })(window);

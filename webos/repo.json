@@ -1,0 +1,39 @@
+{
+  "paging": {
+    "page": 1,
+    "count": 1,
+    "maxPage": 1,
+    "itemsTotal": 1,
+    "prevUrl": null,
+    "nextUrl": null
+  },
+  "packages": [
+    {
+      "id": "io.github.chasebdillardai.cable",
+      "title": "Cable",
+      "iconUri": "https://watch.cable-tv.workers.dev/webos/app/icon130.png",
+      "manifestUrl": "https://watch.cable-tv.workers.dev/webos/manifest.json",
+      "manifest": {
+        "id": "io.github.chasebdillardai.cable",
+        "version": "1.0.2",
+        "type": "web",
+        "title": "Cable",
+        "appDescription": "Cable: free live TV with a channel guide, plus thousands of On Demand movies and shows.",
+        "iconUri": "https://watch.cable-tv.workers.dev/webos/app/icon130.png",
+        "sourceUrl": "https://github.com/chasebdillard-ai/cable",
+        "rootRequired": false,
+        "ipkUrl": "https://watch.cable-tv.workers.dev/webos/cable-webos.ipk",
+        "ipkHash": {
+          "sha256": "ccd74858520f07fa84ea76b377772e420afed2188c11e1183532414e6182ce7c"
+        },
+        "ipkSize": 1331166
+      },
+      "pool": "main",
+      "category": "streaming",
+      "requirements": {
+        "webosRelease": ">=3.0"
+      },
+      "shortDescription": "Free live TV and On Demand"
+    }
+  ]
+}

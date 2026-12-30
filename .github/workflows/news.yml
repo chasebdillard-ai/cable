@@ -1,0 +1,54 @@
+name: Cable News headlines (news.json)
+
+# Cable News (ch 411): pulls today's top U.S. headlines from public RSS feeds of national and regional newsrooms
+# (scripts/build_news.py) and commits news.json when the stories changed. The web board (cablenews.js) and Roku
+# (NewsCh.brs) re-read it every 10 minutes.
+on:
+  schedule:
+    - cron: "12 * * * *" # every hour at :12 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cable-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build news.json
+        run: |
+          set +e
+          python3 scripts/build_news.py | tee news.log
+          rc=${PIPESTATUS[0]}
+          { echo "### Cable News headlines"; echo '```'; cat news.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # rc 2 = too few stories came back (feeds down): keep the old news.json
+          if [ "$rc" = "2" ]; then echo "::warning::Too few stories; news.json left unchanged"; exit 0; fi
+          exit $rc
+
+      - name: Commit news.json if it changed
+        run: |
+          if [ -z "$(git status --porcelain -- news.json)" ]; then
+            echo "news.json unchanged"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git commit -m "Cable News: update headlines (news.json)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 6))
+          done
+          echo "push failed"; exit 1

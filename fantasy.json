@@ -1,0 +1,15 @@
+{
+  "_about": "Fantasy Network settings (2026-12-25). Read by the cable-play worker every 5 minutes (it does all the scoring) and shown in the app's 'How scoring works'. Owner-tunable: change numbers here and push. Any key left out falls back to the worker's defaults (workers/cable-play/fantasy.js FDEF). Changes apply to days scored after the change; days already scored keep their points unless the owner re-scores them (POST /fantasy/owner/score). exclude lists can only ADD exclusions (After Dark is always excluded). premieres = owner-listed premiere airings {ch, from, to (ms), label} that earn the premiere bonus.",
+  "season": { "name": "Season 1", "start": "2026-12-28", "weeks": 12 },
+  "roster": { "channels": 5, "shows": 3, "cap": 100, "captain_mult": 1.5, "swaps_per_week": 2 },
+  "salary": { "min": 4, "max": 30, "window_days": 7 },
+  "pool": { "channels": 150, "shows": 150 },
+  "live": { "watch_mult": 1.5, "reach_mult": 0.5, "reach_cap": 1000, "rank_bonus": [10, 6, 6, 3, 3, 3, 3, 3, 3, 3], "rank_bonus_to25": 1,
+    "prime_start": 20, "prime_end": 23, "prime_bonus": 5, "premiere_bonus": 15, "premiere_min_reach": 10, "day_cap": 60 },
+  "od": { "watch_mult": 4, "viewer_mult": 3, "min_cap": 120, "anon_weight": 0.5, "complete_bonus": 1, "complete_cap": 10, "rank_bonus": [8, 4, 4, 4, 4], "day_cap": 60 },
+  "guard": { "spike_x": 3, "spike_min_extra": 600, "history_days": 4 },
+  "rewards": { "lineup": 10, "win": 40, "tie": 15, "league_high": 25, "global_top10": 100, "global_1": 250, "champion": 500, "week_cap": 400 },
+  "draft": { "clocks": [90, 3600, 28800], "max_league": 12 },
+  "exclude": { "channels": ["afterdark"], "shows": ["After Dark"] },
+  "premieres": []
+}

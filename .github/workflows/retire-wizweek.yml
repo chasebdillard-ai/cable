@@ -1,0 +1,74 @@
+name: Retire Wizarding Week
+
+# 2026-12-26 (Chase): Wizarding Week is Cable's default look until Sat 2027-01-02 11:59 PM ET. The LOOK switches by date on every
+# device (index.html boot snippet, wiz/wiz.js, themes.js, holiday.js and Roku 4.2.x compare the clock to 1798952340000) and from then
+# on stays available as the "Wizarding Week" Cable+ member theme, so NOTHING is deleted: wiz/, the <!--wiz--> blocks and the fonts stay.
+# This workflow only puts the APP ICONS back to Marble (they can't switch by date): manifest.json icons + background_color, the static
+# icon / apple-touch-icon links (index.html, tv.html, link/, roku-beta/), Roku 4.2.0 poster/splash (rebuilds roku-app/cable-roku-4.2.0.zip),
+# app/cable.apk, tizen/cable-tizen.wgt, webos/cable-webos.ipk (v1.0.3) from wiz/marble/, and bumps sw.js (scripts/retire_wizweek.py).
+# 2027-01-03 12:05 AM ET (EST) = 05:05 UTC, retry 05:35 UTC. Idempotent: once retired, runs exit 0 with no commit.
+on:
+  schedule:
+    - cron: "5 5 3 1 *"
+    - cron: "35 5 3 1 *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Put the Marble icons back now even before 2027-01-02 11:59 PM ET"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retire-wizweek
+  cancel-in-progress: false
+
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Put the app icons back to Marble if past the end
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python3 scripts/retire_wizweek.py --force
+          else
+            python3 scripts/retire_wizweek.py
+          fi
+
+      - name: Restamp hashes and validate
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then
+            echo "No retirement changes."
+            exit 0
+          fi
+          python3 scripts/sync_lineup.py
+          python3 scripts/sync_lineup.py --check
+
+      - name: Commit and push if updated
+        run: |
+          git add -A index.html tv.html link roku-beta manifest.json sw.js app tizen webos roku-src roku-app data cable.m3u
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Wizarding Week over (2027-01-02 11:59 PM ET): app icons back to Cable Marble; Wizarding Week stays a Cable+ theme"
+          git checkout -- .
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

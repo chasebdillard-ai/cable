@@ -1,0 +1,73 @@
+name: Retire Christmastown
+
+# Permanently removes Christmastown (ch 283, id=christmastown) from live.json,
+# epg.json, data/, cable.m3u, index.html, and roku/v2/ at 1:00 AM ET on Dec 26
+# (2026-12-26 01:00 EST = 2026-12-26 06:00 UTC).
+# Idempotent: once removed, retries and future years exit 0 with no commit.
+on:
+  schedule:
+    - cron: "0 6 26 12 *"  # 2026-12-26 1:00 AM ET (EST)
+    - cron: "15 6 26 12 *" # 2026-12-26 1:15 AM ET retry in case GitHub delays first tick
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Remove immediately even before 2026-12-26 1:00 AM ET"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retire-christmastown
+  cancel-in-progress: false
+
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Remove Christmastown if past sunset
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python3 scripts/retire_christmastown.py --force
+          else
+            python3 scripts/retire_christmastown.py
+          fi
+
+      - name: Rebuild web data, Roku v2, and validate if live.json changed
+        run: |
+          if git diff --quiet live.json epg.json; then
+            echo "No retirement changes to commit."
+            exit 0
+          fi
+          python3 scripts/build_data.py
+          python3 scripts/sync_lineup.py
+          python3 scripts/build_roku.py
+          python3 scripts/sync_lineup.py --check
+
+      - name: Commit and push if updated
+        run: |
+          git add -A live.json epg.json data search index.html cable.m3u roku/v2
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Retire Christmastown (ch 283) at 1 AM ET Dec 26"
+          git checkout -- .
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

@@ -1,0 +1,32 @@
+{
+  "name": "Cable Play Admin",
+  "short_name": "Cable Play",
+  "description": "Private Cable Play controls for Cable's owner: Pick 'Em, Request Line, First Look.",
+  "id": "/studio/play/",
+  "start_url": "/studio/play/",
+  "scope": "/studio/play/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f7f5",
+  "theme_color": "#c8102e",
+  "icons": [
+    {
+      "src": "/studio/play/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/studio/play/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/studio/play/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

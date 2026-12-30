@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="LaunchTask" extends="Task">
+  <interface>
+    <field id="videoId" type="string" />
+    <field id="status" type="string" />
+    <field id="detail" type="string" />
+    <field id="done" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/LaunchTask.brs" />
+</component>

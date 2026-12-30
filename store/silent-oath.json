@@ -1,0 +1,153 @@
+{
+  "note": "Silent Oath (Game by Cable) card sales via Square, 2026-12-27 (Chase): $15.99 one-time, card only; lowered to $10.35 on 2026-12-27 7:39 PM ET (Chase). Managed by scripts/silent_oath_square.py + .github/workflows/silent-oath-square.yml. The Buy button's on/off switch is site/store.json \"enabled\" in chasebdillard-ai/game-by-cable.",
+  "item_name": "GAME by Cable | SILENT OATH",
+  "price_cents": 1035,
+  "accepted_price_cents": [
+    1035,
+    1599
+  ],
+  "price_note": "Chase 2026-12-27 7:39 PM ET: price $15.99 -> $10.35 (one-time, card only). accepted_price_cents keeps any earlier $15.99 payment counting as paid.",
+  "payment_note": "GbC SILENT OATH",
+  "reference_id": "GBC-SILENT-OATH",
+  "statement_name": "GbC SILENT OATH",
+  "location_name": "Game by Cable",
+  "cable_location": "LS259Q4EWA3ER",
+  "location": "L4EA384DBRWAY",
+  "support_email": "officialcable@protonmail.com",
+  "redirect_url": "https://game.cable-tv.workers.dev/purchase/?paid=1",
+  "builds_repo": "chasebdillard-ai/game-by-cable",
+  "release_tag": "",
+  "sales_since": "2026-12-27T00:00:00Z",
+  "link_id": "ZCZFL4PM2QVK3MKB",
+  "location_note": "Separate Square location 'Game by Cable' (business name 'GbC SILENT OATH', created 2026-12-27 via create-location) so the card statement shows SQ *GBC SILENT OATH; Cable+ stays on LS259Q4EWA3ER.",
+  "url": "https://square.link/u/U8clghi9",
+  "long_url": "https://checkout.square.site/merchant/ML2FN7N9JWGJW/order/OqwGs8waFObc4TGoRRqt4oSvSLdZY",
+  "order_template_id": "OqwGs8waFObc4TGoRRqt4oSvSLdZY",
+  "link_created_at": "2026-12-27T20:45:44Z",
+  "launch": "2027-02-14T05:00:00Z",
+  "launch_note": "Launch Sun Feb 14, 2027 12:00 AM ET. Before it, paid buyers (pre-orders) are recorded but their sealed entry holds no download links; the first sync at/after launch (cron every 15 min) seals the links in. Site mode (off/preorder/live) is site/store.json in game-by-cable.",
+  "early_access": "2027-02-12T05:00:00Z",
+  "early_access_note": "Oath Keeper Pack (Chase 2026-12-27): pre-order buyers (paid before launch) get download links from Fri Feb 12, 2027 12:00 AM ET (05:00Z), 48 hours early; everyone else from launch. Pre-order entries also hold an Oath Keeper redeem code and the digital extras (soundtrack zip + art book PDF).",
+  "addon_price_cents": 150,
+  "addon_item_prefix": "GAME by Cable | SILENT OATH – ",
+  "addons_note": "Post-launch add-ons (Chase 2026-12-27): each Oath Keeper bonus except early access sold alone, $1.50, card only, same location/statement. Links made by mode create-addon-links; the site shows them only from launch (game-by-cable site/store.json addons + store.js live mode).",
+  "addons": [
+    {
+      "id": "first_favor",
+      "name": "The First Favor",
+      "note": "Bonus mission (redeem code)",
+      "item_name": "GAME by Cable | SILENT OATH – The First Favor",
+      "price_cents": 150,
+      "link_id": "KW3PLJJLLHJGLVGV",
+      "url": "https://square.link/u/QvKCXzlD",
+      "order_template_id": "Yd72p3uXrsdJwFNFrRTdgdHLk2XZY",
+      "link_created_at": "2026-12-27T21:44:18Z"
+    },
+    {
+      "id": "sedan",
+      "name": "Brancati Black Sedan",
+      "note": "Car in the hideout (redeem code)",
+      "item_name": "GAME by Cable | SILENT OATH – Brancati Black Sedan",
+      "price_cents": 150,
+      "link_id": "3LE4NL7LLZHDLSLS",
+      "url": "https://square.link/u/3mFMOrVZ",
+      "order_template_id": "MxufQN4Qqj94vRbAtH3Nj2TKYU9YY",
+      "link_created_at": "2026-12-27T21:44:18Z"
+    },
+    {
+      "id": "sunday_best",
+      "name": "Sunday Best Outfit",
+      "note": "Outfit (redeem code)",
+      "item_name": "GAME by Cable | SILENT OATH – Sunday Best Outfit",
+      "price_cents": 150,
+      "link_id": "LAUS3NIL7MYPHCRV",
+      "url": "https://square.link/u/3O61Wl7X",
+      "order_template_id": "klmLpPuNMdvOBWOQUXR04d3VhyOZY",
+      "link_created_at": "2026-12-27T21:44:19Z"
+    },
+    {
+      "id": "noir",
+      "name": "Noir Mode",
+      "note": "Black-and-white film mode (redeem code)",
+      "item_name": "GAME by Cable | SILENT OATH – Noir Mode",
+      "price_cents": 150,
+      "link_id": "BTUU4IJ3FMG746XZ",
+      "url": "https://square.link/u/BV6J7FB4",
+      "order_template_id": "yQuoQgg3VatyY6WBC2UgkvdcR9eZY",
+      "link_created_at": "2026-12-27T21:44:19Z"
+    },
+    {
+      "id": "engraved38",
+      "name": "Engraved .38 Revolver",
+      "note": "Revolver (redeem code)",
+      "item_name": "GAME by Cable | SILENT OATH – Engraved .38 Revolver",
+      "price_cents": 150,
+      "link_id": "YFANQAUGBCWA4CLU",
+      "url": "https://square.link/u/VqJ33Cef",
+      "order_template_id": "GQj1EwIS2WOPUdTlSbmLdb533T8YY",
+      "link_created_at": "2026-12-27T21:44:19Z"
+    },
+    {
+      "id": "hideout",
+      "name": "Hideout Extras",
+      "note": "Jukebox, pool table, bar cart (redeem code)",
+      "item_name": "GAME by Cable | SILENT OATH – Hideout Extras",
+      "price_cents": 150,
+      "link_id": "E4WKBV7L7EOTRGEQ",
+      "url": "https://square.link/u/UHUqNyFy",
+      "order_template_id": "WoxQEwjaNqzXWAJzFHddNYzgG1bZY",
+      "link_created_at": "2026-12-27T21:44:19Z"
+    },
+    {
+      "id": "stake",
+      "name": "$5,000 Starting Stake",
+      "note": "In-game cash (redeem code)",
+      "item_name": "GAME by Cable | SILENT OATH – $5,000 Starting Stake",
+      "price_cents": 150,
+      "link_id": "PK7IRQOX6F62THZZ",
+      "url": "https://square.link/u/YuiNyeWV",
+      "order_template_id": "sbfpAdH0QR5S6WIwW3YD7XQfTYTZY",
+      "link_created_at": "2026-12-27T21:44:20Z"
+    },
+    {
+      "id": "soundtrack",
+      "name": "Soundtrack",
+      "note": "MP3 zip download",
+      "item_name": "GAME by Cable | SILENT OATH – Soundtrack",
+      "price_cents": 150,
+      "link_id": "P2FDS3HCHYTYXITV",
+      "url": "https://square.link/u/Enc2vadc",
+      "order_template_id": "kt6vhcWpnAkIFjB19d47HFkccDaZY",
+      "link_created_at": "2026-12-27T21:44:20Z"
+    },
+    {
+      "id": "artbook",
+      "name": "Digital Art Book",
+      "note": "PDF download",
+      "item_name": "GAME by Cable | SILENT OATH – Digital Art Book",
+      "price_cents": 150,
+      "link_id": "C66YEE42WPLIRZPZ",
+      "url": "https://square.link/u/onAMyUfe",
+      "order_template_id": "Ihnf4bDh0TTrhzvVDCEAQ0KAd7FZY",
+      "link_created_at": "2026-12-27T21:44:20Z"
+    }
+  ],
+  "extras_files": {
+    "soundtrack": {
+      "kind": "zip",
+      "title": "the soundtrack (MP3 zip)",
+      "name": "Silent-Oath-Soundtrack.zip",
+      "size": 49128139,
+      "url": "https://github.com/chasebdillard-ai/game-by-cable/releases/download/so-extras-2026-12-27/Silent-Oath-Soundtrack.zip"
+    },
+    "artbook": {
+      "kind": "pdf",
+      "title": "the digital art book (PDF)",
+      "name": "Silent-Oath-Art-Book.pdf",
+      "size": 4254117,
+      "url": "https://github.com/chasebdillard-ai/game-by-cable/releases/download/so-extras-2026-12-27/Silent-Oath-Art-Book.pdf"
+    }
+  },
+  "extras_note": "Digital extras (Oath Keeper Pack / soundtrack + art book add-ons): prerelease so-extras-2026-12-27 of game-by-cable (public repo, so concealment only, like the builds). Re-upload with game-by-cable workflow so-extras-upload.yml from the so-extras branch.",
+  "price_set_at": "2026-12-28T00:43:23Z"
+}

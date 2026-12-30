@@ -1,0 +1,1 @@
+{"v":1,"note":"Data Saver: lighter copies of heavy MP4 files. alt maps the original URL used in catalog.json/live.json to a lighter copy of the same video (same duration, H.264/AAC, fast-start, CORS ok). Used only while Data Saver is active. Dec 15 2026 scan: none of the heavy archive.org files has a lighter derivative in its own item, so the map is empty.","alt":{}}

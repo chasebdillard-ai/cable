@@ -2,6 +2,10 @@
    Palette: night #07090f / surfaces #10131c #171b27 #20263a, ink #f3f5fa #aab1c3 #6f7790, Cable red #e8173f, live red #ff3355, gold #f5b841, ice #7cc4ff. */
 @font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;src:url(fonts/inter-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Lato;src:url(fonts/lato-300-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Lato;src:url(fonts/lato-300-latin-ext.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-ext.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Sora;src:url(fonts/sora-latin.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Sora;src:url(fonts/sora-latin-ext.woff2) format("woff2");font-weight:500 800;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
 :root{--bg:#07090f;--bg2:#0c0f17;--s1:#10131c;--s2:#171b27;--s3:#20263a;--s4:#2a3149;--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.16);
@@ -10,7 +14,8 @@
  --disp:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--ui:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 /* 2026-12-01 speed: Sora + Inter are switched on (html.wf) right after the lineup is ready, so the first launch downloads the lineup first;
    repeat launches (fonts already cached by the service worker) switch them on immediately from the inline script in index.html */
-html.wf{--disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+html.wf{--disp:Lato,"Segoe UI",system-ui,sans-serif;--ui:Lato,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-synthesis:none}
+/* 2026-12-14: Chase picked Lato for all UI text; now Lato Light (300), thicker than the old Hairline (100), per Chase 4:30 AM. */
 *{box-sizing:border-box}
 html{font-size:clamp(14px,.62vw + 7.5px,22px);-webkit-text-size-adjust:100%}
 html.tv{font-size:calc(100vw / 88);--sx:5vw;--sy:4.4vh}  /* 10-foot UI: everything scales with the TV; 5 % overscan-safe margins */
@@ -55,7 +60,7 @@ svg{width:1.15em;height:1.15em;fill:currentColor;flex:none}
 #bug{position:absolute;z-index:2;right:4%;bottom:5%;width:12%;height:7%;pointer-events:none;opacity:.42;display:flex;align-items:flex-end;justify-content:flex-end;contain:strict}
 #bug img{width:100%;height:100%;object-fit:contain;object-position:right bottom;display:block}
 #bug img[hidden]{display:none}
-#bug.cb{opacity:.72}#bug.sp{opacity:.88;right:auto;bottom:auto;left:4%;top:5%;align-items:flex-start;justify-content:flex-start}#bug.sp img{object-position:left top;filter:drop-shadow(0 0 .15em rgba(0,0,0,.4))}#bug.cb img{filter:drop-shadow(0 0 .15em rgba(0,0,0,.35))}
+#bug.cb{opacity:.72}#bug.sp{opacity:.88;right:auto;bottom:auto;left:4%;top:5%;align-items:flex-start;justify-content:flex-start}#bug.sp img{object-position:left top;filter:drop-shadow(0 0 .15em rgba(0,0,0,.4))}#bug.cb img{filter:drop-shadow(0 0 .15em rgba(0,0,0,.35))}#bug.tr{opacity:.6;bottom:auto;top:5%;align-items:flex-start}#bug.tr img{object-position:right top}
 #bug span{font:800 1em/1 var(--disp);color:#fff;white-space:nowrap}
 #bug.cn{opacity:.9;align-items:flex-end;justify-content:flex-start}#bug.cn img{object-position:left bottom;filter:none} /* 2026-12-04 Chase: Playhouse Disney (212) color bug flush lower-left */
 #ovslate{position:absolute;inset:0;z-index:2;background:#000;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;container-type:size}
@@ -468,7 +473,7 @@ html.app .pw-app{display:none}
   .od-side{max-height:17svh}
 }
 /* ---------- compact landscape (Duo outer 594x368, Duo inner 951x585, phones sideways) ---------- */
-@media (orientation:landscape) and (max-height:640px) and (max-width:1100px){
+@media (orientation:landscape) and (max-height:740px) and (max-width:1120px){
   html{font-size:clamp(11px,2.3vh,15px)}
   :root{--sx:max(1.2rem,env(safe-area-inset-left,0px));--sy:max(.6rem,env(safe-area-inset-top,0px));--nvh:3rem}
   .nv span{display:none}.nv{padding:.55em .75em}.nv-logo{height:1.8rem}
@@ -494,7 +499,7 @@ html.app .pw-app{display:none}
 }
 @media (pointer:coarse){#unmute{min-height:40px}a.hkd-btn.od-donate{min-height:40px!important;box-sizing:border-box}}
 /* touch: on-screen keyboard grid is for remotes only */
-@media (pointer:coarse){.kb{display:none}}
+@media (pointer:coarse){html:not(.tv) .kb{display:none}}
 /* scheduled-premiere countdown (2026-11-20), upper-right of the picture, clear of the bottom-right bug */
 #ovcd{position:absolute;z-index:3;top:max(8px,3.2%);right:max(8px,2.6%);display:flex;align-items:center;gap:.5em;padding:.35em .6em .35em .4em;border-radius:.55em;background:rgba(0,0,0,.62);border:1px solid rgba(255,215,90,.55);color:#fff;font:700 clamp(10px,1.5vw,22px)/1.15 Arial,Helvetica,sans-serif;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.5);max-width:46%}
 #ovcd[hidden]{display:none}
@@ -526,7 +531,7 @@ html.app .pw-app{display:none}
 #web{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;border:0;background:#000;z-index:1}
 #screen.webon #tap{pointer-events:none}
 
-/* memorial card (2026-11-27): lower-left of the picture on Wrestling Network 79 */
+/* memorial card (2026-11-27): lower-left of the picture on Cable Wrestling 402 (was Wrestling Network 79) */
 #ovmem{position:absolute;z-index:3;left:max(6px,2.6%);bottom:max(8px,5%);width:26%;min-width:140px;max-width:440px;pointer-events:none;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
 #ovmem[hidden]{display:none}
 #ovmem img{display:block;width:100%;height:auto}
@@ -590,17 +595,17 @@ html.tv #remote [data-r="up"],html.tv #remote [data-r="down"],html.tv #remote [d
 .g-cell{contain:layout paint style}
 .g-row .g-ch .lg img{content-visibility:auto}
 @media (pointer:coarse){.nv,.chip,.fbtn,.btn,.bbtn,.tg .tb,.od-item,.li{min-height:40px!important}.nv,.chip,.tg .tb,.bbtn{min-width:40px}#nav .nv{min-width:42px}}
-@media (pointer:coarse) and (orientation:landscape) and (max-height:640px){#nav{gap:.6rem}.nv-items{gap:.15rem}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:740px){#nav{gap:.6rem}.nv-items{gap:.15rem}}
 @media (orientation:portrait) and (max-width:820px) and (max-height:760px){
   .g-poster{display:none!important}.g-top{padding-bottom:.3rem}.g-imeta{margin-top:.15rem}
   html:not(.tv) .g-foot{display:none}
   .g-filter{padding:.1rem 0 .35rem}.chip{min-height:36px!important;padding:.5em .85em}
 }
-@media (orientation:landscape) and (max-height:640px) and (max-width:1100px){
+@media (orientation:landscape) and (max-height:740px) and (max-width:1120px){
   html:not(.tv) .g-foot{display:none}.g-top{height:30%}.g-filter{padding:.1rem 0 .4rem}
 }
 @media (orientation:portrait) and (max-width:820px){.scr .safe{top:0}}
-@media (orientation:landscape) and (max-height:640px) and (max-width:1100px){.g-ititle{-webkit-line-clamp:1;font-size:1.3rem}.g-idesc{display:none}}
+@media (orientation:landscape) and (max-height:740px) and (max-width:1120px){.g-ititle{-webkit-line-clamp:1;font-size:1.3rem}.g-idesc{display:none}}
 @media (orientation:portrait) and (max-width:820px){.od-fbtns .fbtn:not([data-o="back"]){display:none}.od-fbtns{justify-content:space-between;flex-wrap:nowrap}}
 @media (orientation:portrait) and (max-width:820px) and (max-height:760px){.od-side{display:none}.od-head{padding-bottom:.4rem}}
 @media (orientation:portrait) and (max-width:820px){#guide .safe{padding-bottom:calc(var(--tabh) + .4rem)}}
@@ -694,7 +699,7 @@ html.tv #remote [data-r="up"],html.tv #remote [data-r="down"],html.tv #remote [d
 @media (orientation:portrait) and (max-width:820px){.od-side{max-height:min(22svh,9.5rem)}}
 html:not(.tv) .g-chips{padding-right:2.4rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent)}
 /* phones on their side: the touch remote sits across the top of the picture, so "Tap for sound" moves to the middle instead of hiding under it */
-@media (orientation:landscape) and (max-height:640px) and (max-width:1100px){#tv:has(#remote:not([hidden])) #unmute{top:50%;right:auto;left:50%;transform:translate(-50%,-50%)}}
+@media (orientation:landscape) and (max-height:740px) and (max-width:1120px){#tv:has(#remote:not([hidden])) #unmute{top:50%;right:auto;left:50%;transform:translate(-50%,-50%)}}
 @media (orientation:portrait) and (max-width:820px) and (max-height:900px){.od-side{max-height:6.8rem}.od-info{font-size:.8rem}}
 /* remote keys grow to fill the space between the info card and the tab bar (no dead band on tall phones / Fold cover / iPad portrait) */
 @media (orientation:portrait) and (max-width:820px){#remote{grid-auto-rows:minmax(2.75rem,1fr);align-content:stretch}#remote button{max-height:none}}
@@ -758,3 +763,304 @@ html.lite #lnr i{box-shadow:none;animation:lnrDotL 2s ease-in-out infinite}
 html.lite #lnr b{background:none;-webkit-text-fill-color:#fff}
 @media (prefers-reduced-motion:reduce){#lnr,#lnr i{animation:none}}
 #lnr:not([hidden])~#aaabug{display:none!important} /* the LIVE AAA corner bug never shows over a Late-Night Replay (same upper-left corner) */
+/* ======================= 2026-12-07 Universal Mobile & iPhone Duo Polish =======================
+   Covers all phone sizes + iPhone Duo (folded 382x560 Safari / 466x678 PWA / 594x368 land,
+   unfolded 669x951 / 626x890 portrait, 890x626 / 951x585..669 landscape, Split View 385x669). */
+:root{--sxl:max(var(--sx),var(--sal));--sxr:max(var(--sx),var(--sar))}
+html,body{overscroll-behavior:none;touch-action:manipulation}
+#tv{width:100%;height:100vh;height:var(--apph,100dvh);overscroll-behavior:none}
+.pane,#home,.g-rows,.od-list,.dt-body,#remote{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.pill{white-space:nowrap;flex:none}
+#nav{padding-left:var(--sxl);padding-right:var(--sxr)}
+.safe,.pane{padding-left:var(--sxl);padding-right:var(--sxr)}
+.banner,#vodbar,#remote{left:var(--sxl);right:var(--sxr)}
+#mini{left:var(--sxl)}
+#rtoast,#numentry{right:var(--sxr)}
+.g-ch .num,.mg-r .n,.li .n{font-variant-numeric:tabular-nums}
+.mg-r .n,.li .n{width:2.9rem}
+.dlg-box,.dt-box{max-height:calc(var(--apph,100dvh) - var(--sat) - var(--sab) - 1.6rem);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#power{overflow-y:auto;padding:max(1rem,var(--sat)) var(--sxl) max(1rem,var(--sab)) var(--sxr)}
+
+/* Portrait phones, iPhone Duo folded (382x560, 466x678), Split View (385x669), & Duo unfolded portrait (626x890, 669x951) */
+@media (orientation:portrait) and (max-width:820px){
+  html{font-size:clamp(13.5px,2.3vw + 4.8px,16px)}
+  :root{--sx:max(.85rem,var(--sal),var(--sar));--sxl:var(--sx);--sxr:var(--sx);--gcw:clamp(7.4rem,26vw,9.6rem)}
+  #nav{padding:0 var(--sx) var(--sabr)}
+  .nv{position:relative;min-height:44px!important;padding:.35rem .15rem}
+  .nv.on::after{left:22%;right:22%;top:0;height:2.5px;border-radius:0 0 3px 3px;background:var(--red2)}
+  #toast{top:auto;bottom:calc(var(--tabh) + .85rem);max-width:calc(100% - 1.6rem);font-size:.88rem;padding:.65em 1.15em}
+  .g-ch{gap:.36rem;padding:0 .32rem 0 .22rem}
+  .g-ch .num{min-width:2.55rem;font-size:.82rem}
+  .g-ch .lgw{overflow:hidden}
+  .g-ch .lg img{max-height:min(1.85rem,calc(var(--rh,44px) * .54));max-width:100%}
+  .g-cell{font-size:.84rem;padding:.38em .5em}
+  .card{width:min(14.5rem,66vw)}.card.chan{width:min(12rem,46vw)}.card.poster{width:min(9.2rem,36vw)}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 2rem .2rem 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent)}
+  .tabs::-webkit-scrollbar{display:none}
+  .sr-in{flex-wrap:wrap}.sr-in input{flex:1 1 11rem;min-width:0}
+  .banner{left:max(.6rem,var(--sal));right:max(.6rem,var(--sar))}
+  /* Symmetrical 3x3 thumb-friendly remote deck (no orphan holes or stretched dead gaps) */
+  #remote{left:max(.6rem,var(--sal));right:max(.6rem,var(--sar));grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(3.2rem,4.9rem);gap:.55rem;align-content:center}
+  #remote button{max-height:4.9rem}
+  #remote [data-r="start"]{order:0;grid-column:1/-1}
+  #remote [data-r="down"]{order:7;grid-column:auto}
+  #remote [data-r="mini"]{order:8;grid-column:auto}
+  #remote [data-r="up"]{order:9;grid-column:auto}
+  #remote:has([data-r="start"][hidden]) [data-r="mini"]{grid-column:auto}
+  #vodbar,#mini,#rtoast{left:max(.6rem,var(--sal));right:max(.6rem,var(--sar))}
+  .bn-ch{width:5.2rem;padding-right:.7rem}
+  .bn-num{font-size:1.05rem}
+}
+
+/* Narrow portrait phones (375px..539px): balanced 2-row Home hero buttons (Watch now + Guide / Favorite + < + >) */
+@media (orientation:portrait) and (max-width:539px){
+  .hh-btns{gap:.45rem}
+  .hh-btns .btn{flex:1 1 calc(50% - .3rem);min-width:0;padding:.68em .75em;font-size:.92rem}
+  .hh-btns .btn[data-h="fav"]{flex:1 1 0}
+  .hh-btns .hh-prevb,.hh-btns .hh-nextb{flex:none;width:2.65rem;padding:0;font-size:1.35rem}
+}
+
+/* Short portrait: iPhone Duo folded Safari (382x560) & PWA (466x678), Split View (385x669), iPhone SE (375x667) */
+@media (orientation:portrait) and (max-width:820px) and (max-height:760px){
+  :root{--bnh:5.15rem;--gap:.42rem;--tabh:calc(3.3rem + var(--sabr))}
+  .banner{padding:.5rem .75rem;gap:.65rem}
+  .bn-ch{width:4.6rem;padding-right:.55rem}
+  .bn-logo .lg img{height:1.55rem;max-width:4.2rem}
+  .bn-title{font-size:1.05rem}.bn-sub{font-size:.82rem;margin-top:.18rem}.bn-bar{margin:.35rem 0 .2rem}
+  #remote{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(2.75rem,3.65rem);gap:.4rem;align-content:center}
+  #remote button{max-height:3.75rem;padding:.3em .25em;gap:.18em}
+  #remote button span{font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #remote [data-r="start"]{order:0;grid-column:1/-1}
+  #remote [data-r="down"]{order:7;grid-column:auto}
+  #remote [data-r="mini"]{order:8;grid-column:auto}
+  #remote [data-r="up"]{order:9;grid-column:auto}
+  #remote:has([data-r="start"][hidden]) [data-r="mini"]{grid-column:auto}
+  .g-top{padding-bottom:.22rem}
+  .g-ititle{font-size:.98rem}.g-imeta{font-size:.76rem;margin-top:.12rem}
+  .g-filter{padding:.05rem 0 .28rem}
+  .chip{min-height:2.15rem!important;padding:.42em .78em;font-size:.82rem}
+  .g-head{height:2.8rem!important}
+}
+
+/* Wide portrait: iPhone Duo unfolded portrait (626x890 / 669x951), Z Fold inner portrait, iPad mini portrait */
+@media (orientation:portrait) and (min-width:540px) and (max-width:820px){
+  :root{--bnh:6.6rem;--gap:.65rem;--gcw:9.6rem}
+  .banner,#remote,#vodbar{max-width:42rem;margin:0 auto}
+  #remote{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(3.6rem,5.2rem);gap:.65rem;align-content:center}
+  #remote button{max-height:5.2rem;font-size:.84rem}
+  .g-ch .num{min-width:2.7rem;font-size:.9rem}
+  .card{width:15.5rem}.card.chan{width:13rem}.card.poster{width:10rem}
+}
+
+/* Compact & foldable landscape: iPhone Duo unfolded (890x626, 951x585..669), Duo folded landscape (594x368), phones sideways */
+@media (orientation:landscape) and (max-height:740px) and (max-width:1120px){
+  html{font-size:clamp(11.5px,2.15vh,14.5px)}
+  :root{--sx:max(1.1rem,var(--sal),var(--sar));--sxl:var(--sx);--sxr:var(--sx);--sy:max(.55rem,var(--sat));--nvh:3.05rem;--gcw:clamp(9.4rem,17vw,11.6rem)}
+  #toast{top:calc(var(--nvh) + var(--sy) + .45rem);max-width:calc(100% - 2rem);font-size:.88rem;padding:.6em 1.1em}
+  .g-top{height:29%;min-height:7.2rem;padding-bottom:.55rem}
+  .g-ch .num{min-width:2.6rem;font-size:.9rem}
+  .banner{bottom:max(.55rem,var(--sab));padding:.75rem 1rem}
+  #vodbar{bottom:max(.55rem,var(--sab))}
+  #remote{top:max(.5rem,var(--sat));bottom:auto;left:var(--sxl);right:var(--sxr)}
+  #mini{top:max(.5rem,var(--sat));bottom:max(.5rem,var(--sab));width:min(26rem,46vw)}
+  .hm-hero{padding:.5rem var(--sx) 1rem;gap:1.5rem}
+  .hh-pv{flex:0 0 46%}
+  .hh-btns{gap:.42rem}
+  .hh-btns .btn{padding:.6em .95em;font-size:.86rem}
+  .hh-btns .hh-prevb,.hh-btns .hh-nextb{width:2.3rem;padding:0;font-size:1.3rem}
+  .od-foot>span:first-child{display:none}
+  .od-fbtns{width:100%;justify-content:flex-end}
+}
+
+/* Unfolded iPhone Duo landscape (820px..1120px wide): keep readable top-nav labels so it feels like a tablet/TV */
+@media (orientation:landscape) and (min-width:820px) and (max-width:1120px) and (max-height:740px){
+  .nv span{display:inline!important;font-size:.86rem}
+  .nv{padding:.5em .8em;gap:.4em}
+  #nav{gap:1rem}
+  .nv-logo{height:2rem}
+}
+
+/* Very short screens (Duo folded landscape 594x368, standard phones landscape, Duo folded Safari 382x560 splash) */
+@media (max-height:620px){
+  .brand.big{width:min(16rem,52vw)}
+  .pw-sub{margin-top:.55rem;font-size:.74rem;letter-spacing:.3em}
+  .pw-load{margin:.85rem 0 .75rem;font-size:.86rem}
+  .pw-tips{margin-top:.85rem;font-size:.76rem;line-height:1.45}
+  .pw-app,.pw-donate{margin-top:.65rem}
+}
+@media (orientation:landscape) and (max-height:430px){
+  .g-top{height:34%;min-height:5.5rem}
+  .pw-tips{display:none}
+  .banner{padding:.55rem .8rem;gap:.75rem}
+  .bn-ch{width:5rem;padding-right:.65rem}
+  .bn-logo .lg img{height:1.75rem;max-width:4.4rem}
+  .bn-title{font-size:1.15rem}
+  .hh-btns .btn{padding:.5em .75em;font-size:.82rem}
+  .hh-btns .hh-prevb,.hh-btns .hh-nextb{width:2.1rem;font-size:1.2rem}
+}
+
+/* Native AirPlay 2 & Google Cast controls (hidden on TV devices) */
+html.tv #castpill,html.tv #castbar,html.tv [data-cast="1"]{display:none!important}
+.bbtn.cast svg{width:1.15em;height:1.15em;flex:none}
+.bbtn.cast.on{background:#ffcc00;color:#0a0c12}
+#castpill{position:absolute;top:max(.7rem,var(--sat));right:max(.7rem,var(--sar));z-index:26;display:inline-flex;align-items:center;gap:.42em;padding:.48em .92em;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(11,14,23,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:700 .82rem/1 var(--ui);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#castpill[hidden]{display:none!important}
+#castpill svg{width:1.15em;height:1.15em;flex:none}
+#castpill.on{background:#ffcc00;color:#0a0c12;border-color:#fff}
+#castbar{position:absolute;inset:0;z-index:24;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:radial-gradient(circle at 50% 35%,rgba(22,35,71,.94) 0%,rgba(7,10,18,.97) 75%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#castbar[hidden]{display:none!important}
+#castbar .cb-card{width:min(34rem,100%);padding:1.35rem 1.45rem;border-radius:1rem;background:rgba(16,21,36,.92);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 48px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:.85rem}
+#castbar .cb-top{display:flex;align-items:center;gap:.5rem;color:#ffcc00;font:800 .86rem/1 var(--ui);letter-spacing:.04em;text-transform:uppercase}
+#castbar .cb-ic{width:1.25rem;height:1.25rem;flex:none}
+#castbar .cb-info{display:flex;align-items:center;gap:.85rem;min-width:0}
+#castbar .cb-logo{width:3.6rem;height:2.4rem;object-fit:contain;border-radius:.45rem;background:rgba(255,255,255,.08);padding:.25rem;flex:none}
+#castbar .cb-tx{min-width:0;flex:1}
+#castbar .cb-ch{font:700 .84rem/1.2 var(--ui);color:#9fb6ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#castbar .cb-ttl{font:700 1.15rem/1.25 var(--disp);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.15rem}
+#castbar .cb-note{font:600 .8rem/1.35 var(--ui);color:#ffd479;background:rgba(255,204,0,.1);border:1px solid rgba(255,204,0,.28);border-radius:.55rem;padding:.55rem .7rem}
+#castbar .cb-btns{display:flex;flex-wrap:wrap;gap:.45rem}
+#castbar .cb-btns button{flex:1 1 auto;min-width:4.4rem;min-height:2.5rem;padding:.45em .75em;border:1px solid rgba(255,255,255,.16);border-radius:.6rem;background:rgba(255,255,255,.1);color:#fff;font:700 .82rem/1 var(--ui);cursor:pointer}
+#castbar .cb-btns button.on{background:#ffcc00;color:#0a0c12;border-color:#ffcc00}
+#castbar .cb-btns button.stop{background:rgba(255,45,85,.22);border-color:rgba(255,45,85,.55);color:#ffd0da}
+@media (orientation:portrait) and (max-width:820px){
+  #castbar{padding:.65rem}
+  #castbar .cb-card{padding:.9rem 1rem;gap:.6rem}
+  #castbar .cb-btns button{min-height:2.2rem;font-size:.76rem;padding:.35em .55em}
+}
+
+
+#ovcd.cds-ae{right:auto;left:max(8px,2.6%);background:linear-gradient(180deg,rgba(18,18,18,.92),rgba(0,0,0,.92));border:0;border-left:.3em solid #fff;border-radius:.2em;padding:.45em .85em .45em .6em;font:800 clamp(10px,1.5vw,22px)/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
+#ovcd.cds-ae img{height:2.4em;max-width:4.2em;filter:none}
+#ovcd.cds-ae .cd-hd{color:#fff;letter-spacing:.08em;text-transform:uppercase}
+#ovcd.cds-ae .cd-t{color:#fff;font-weight:900}
+#ovcd.cds-ae .cd-lb{color:#c9c9c9;opacity:1;font-weight:500}
+
+#ovcd.cds-nxt{overflow:hidden;background:linear-gradient(135deg,rgba(10,10,10,.94),rgba(40,40,40,.92) 50%,rgba(8,8,8,.94));border:2px solid #d8d8d8;border-radius:.35em;padding:.45em .9em .45em .55em;font:900 clamp(11px,1.6vw,24px)/1.08 Impact,"Arial Black","Arial Narrow",sans-serif;letter-spacing:.03em;animation:nxtGlow 2.4s ease-in-out infinite}
+#ovcd.cds-nxt::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:nxtShine 3.2s ease-in-out infinite;pointer-events:none}
+#ovcd.cds-nxt img{height:3.3em;max-width:6em;filter:drop-shadow(0 0 4px rgba(255,255,255,.35));animation:nxtPop 2.4s ease-in-out infinite}
+#ovcd.cds-nxt .cd-hd{color:#f0f0f0;text-transform:uppercase}
+#ovcd.cds-nxt .cd-p{background:linear-gradient(180deg,#fff,#9a9a9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#ovcd.cds-nxt .cd-t{color:#ffd400;font-size:1.35em;text-shadow:0 0 8px rgba(255,212,0,.55);animation:nxtTick 1s steps(1) infinite}
+#ovcd.cds-nxt .cd-lb{font:700 .72em/1.2 Arial,Helvetica,sans-serif;color:#cfcfcf;opacity:1;letter-spacing:.02em}
+@keyframes nxtShine{0%{left:-40%}55%,100%{left:130%}}
+@keyframes nxtGlow{0%,100%{box-shadow:0 0 6px rgba(255,255,255,.25),0 2px 10px rgba(0,0,0,.6)}50%{box-shadow:0 0 18px rgba(255,212,0,.55),0 2px 10px rgba(0,0,0,.6);border-color:#ffd400}}
+@keyframes nxtPop{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes nxtTick{0%{opacity:1}50%{opacity:.82}}
+@media (prefers-reduced-motion:reduce){#ovcd.cds-nxt,#ovcd.cds-nxt img,#ovcd.cds-nxt::after,#ovcd.cds-nxt .cd-t{animation:none}}
+
+#ovcd.cds-mfc{overflow:hidden;padding:.5em 1em .5em 3.6em;background:linear-gradient(135deg,rgba(150,16,24,.95),rgba(196,30,40,.94) 45%,rgba(20,96,52,.95));border:3px solid #f6c945;border-radius:.8em;font:900 clamp(11px,1.6vw,24px)/1.08 "Trebuchet MS","Arial Rounded MT Bold",Arial,sans-serif;animation:mfcPop 6s cubic-bezier(.34,1.56,.64,1) infinite,mfcGlow 1.6s ease-in-out infinite;transform-origin:top left}
+#ovcd.cds-mfc::before{content:"";position:absolute;left:.25em;bottom:-.2em;width:3.1em;height:4.3em;background:url(promo/mfc_snowman.svg) no-repeat center bottom/contain;transform-origin:50% 100%;animation:mfcPeek 6s ease-in-out infinite}
+#ovcd.cds-mfc::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.8) 0 1px,transparent 1.5px);background-size:38px 38px,23px 23px;background-position:0 0,11px 7px;animation:mfcSnow 4s linear infinite;opacity:.75}
+#ovcd.cds-mfc img{height:3.6em;max-width:4.6em;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:mfcWobble 2.2s ease-in-out infinite;position:relative;z-index:1}
+#ovcd.cds-mfc .cd-hd,#ovcd.cds-mfc .cd-lb{position:relative;z-index:1}
+#ovcd.cds-mfc .cd-hd{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#ovcd.cds-mfc .cd-t{color:#f6c945;font-size:1.45em;text-shadow:0 0 10px rgba(246,201,69,.7),0 2px 0 rgba(0,0,0,.4);display:inline-block;animation:mfcBeat 1s ease-in-out infinite}
+#ovcd.cds-mfc .cd-lb{color:#fff3d1;opacity:1;font-weight:700}
+@keyframes mfcPop{0%{transform:scale(.2) rotate(-6deg);opacity:0}6%{transform:scale(1.08) rotate(2deg);opacity:1}10%,94%{transform:scale(1) rotate(0)}100%{transform:scale(1)}}
+@keyframes mfcPeek{0%,8%{transform:translateY(110%)}16%{transform:translateY(-6%) rotate(0)}22%{transform:translateY(0) rotate(-10deg)}28%{transform:rotate(10deg)}34%{transform:rotate(-8deg)}40%,80%{transform:rotate(0)}86%{transform:translateY(0) rotate(0)}92%,100%{transform:translateY(110%)}}
+@keyframes mfcSnow{from{background-position:0 -38px,11px -16px}to{background-position:0 0,11px 7px}}
+@keyframes mfcWobble{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
+@keyframes mfcBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}}
+@keyframes mfcGlow{0%,100%{box-shadow:0 0 8px rgba(246,201,69,.4),0 3px 12px rgba(0,0,0,.6)}50%{box-shadow:0 0 22px rgba(246,201,69,.9),0 3px 12px rgba(0,0,0,.6)}}
+@media (prefers-reduced-motion:reduce){#ovcd.cds-mfc,#ovcd.cds-mfc::before,#ovcd.cds-mfc::after,#ovcd.cds-mfc img,#ovcd.cds-mfc .cd-t{animation:none}}
+
+/* 2026-12-11 Chase: WWF Coliseum (371) bug bigger, upper-left */
+#bug[data-id="spike"]{right:auto;bottom:auto;left:4%;top:5%;width:18%;height:10.5%;align-items:flex-start;justify-content:flex-start}
+#bug[data-id="spike"] img{object-position:left top}
+#bug[data-id="coliseum"]{right:auto;bottom:auto;left:4%;top:5%;width:14%;height:14%;align-items:flex-start;justify-content:flex-start}#bug[data-id="coliseum"] img{object-position:left top}
+/* 2026-12-11 Chase: NBC (372) see-through bug, upper-left */
+#bug[data-id="nbc"]{right:auto;bottom:auto;left:4%;top:5%;width:14%;height:12%;align-items:flex-start;justify-content:flex-start}#bug[data-id="nbc"] img{object-position:left top}
+#ovslate.sls-nbc{background:radial-gradient(ellipse at 50% 38%,#3a2a08 0%,#1a1204 38%,#070502 72%,#000 100%)}
+#ovslate.sls-nbc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(242,194,48,.12) 0 2cqh,transparent 9cqh),radial-gradient(circle at 82% 22%,rgba(242,194,48,.10) 0 3cqh,transparent 12cqh),radial-gradient(circle at 70% 85%,rgba(200,30,40,.10) 0 4cqh,transparent 14cqh),radial-gradient(circle at 12% 18%,rgba(200,30,40,.09) 0 3cqh,transparent 12cqh);animation:nbcdrift 14s ease-in-out infinite alternate}
+#ovslate.sls-nbc .sl-in{position:relative}
+#ovslate.sls-nbc img{height:50cqh;max-width:80cqw;margin-bottom:3cqh;filter:drop-shadow(0 0 3cqh rgba(242,194,48,.45));animation:nbcglow 4s ease-in-out infinite alternate}
+#ovslate.sls-nbc .sl-p{font:700 3.2cqh/1 var(--ui);letter-spacing:.28em;padding-left:.28em;color:#f2d27a}
+#ovslate.sls-nbc .sl-t{font:800 15cqh/1 var(--ui);margin:1.6cqh 0 1.8cqh;color:#fff;letter-spacing:.02em;text-shadow:0 0 2cqh rgba(242,194,48,.55)}
+#ovslate.sls-nbc .sl-lb{font:600 3.4cqh/1.2 var(--ui);letter-spacing:.14em;color:#e9dcc0;border-top:.25cqh solid rgba(242,194,48,.6);padding-top:1.6cqh}
+@keyframes nbcglow{from{filter:drop-shadow(0 0 2cqh rgba(242,194,48,.3))}to{filter:drop-shadow(0 0 5cqh rgba(242,194,48,.65))}}
+@keyframes nbcdrift{from{transform:scale(1)}to{transform:scale(1.08) translateY(-1cqh)}}
+html.lite #ovslate.sls-nbc::before,html.lite #ovslate.sls-nbc img{animation:none}
+
+#bug{transition:opacity 1.2s ease}#bug.spfade{opacity:0!important}
+#spbug{position:absolute;z-index:2;left:3.5%;top:5%;width:11%;height:16%;pointer-events:none;opacity:0;transform:translate(-25%,0) scale(.85);transition:opacity 1.2s ease 1s,transform 1.2s ease 1s}
+#spbug img{width:100%;height:100%;object-fit:contain;object-position:left top;display:block}
+#spbug.on{opacity:.9;transform:none}
+
+#ovslate.sls-soon .sl-t{display:none}
+/* Variety Television off-air: old-school SMPTE color bars + WE'LL BE RIGHT BACK (2026-12-12, Chase) */
+#ovslate.sls-vtvbars{background:
+linear-gradient(90deg,#c0c0c0 0 14.2857%,#c0c000 0 28.5714%,#00c0c0 0 42.857%,#00c000 0 57.143%,#c000c0 0 71.429%,#c00000 0 85.714%,#0000c0 0) top/100% 67% no-repeat,
+linear-gradient(90deg,#0000c0 0 14.2857%,#131313 0 28.5714%,#c000c0 0 42.857%,#131313 0 57.143%,#00c0c0 0 71.429%,#131313 0 85.714%,#c0c0c0 0) 0 67%/100% 8% no-repeat,
+linear-gradient(90deg,#00214c 0 17.857%,#fff 0 35.714%,#32006a 0 53.571%,#131313 0 71.429%,#090909 0 76.19%,#131313 0 80.95%,#1d1d1d 0 85.714%,#131313 0) bottom/100% 25% no-repeat,#000}
+#ovslate.sls-vtvbars img,#ovslate.sls-vtvbars .sl-t,#ovslate.sls-vtvbars .sl-lb{display:none}
+#ovslate.sls-vtvbars .sl-in{background:#000;padding:3.2cqh 6cqw;border:.6cqh solid #fff;box-shadow:0 0 0 .6cqh #000}
+#ovslate.sls-vtvbars .sl-p{font:800 9cqh/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+#bug.tl{justify-content:flex-start;align-items:flex-start}
+#ovslate.sls-fox{background:radial-gradient(ellipse at 50% 40%,#2a72c4 0%,#1a5dac 55%,#0f3f7c 100%)}
+#ovslate.sls-fox img{height:30cqh;max-width:62cqw;margin-bottom:2.5cqh;box-shadow:0 1cqh 4cqh rgba(0,0,0,.35)}
+#ovslate.sls-fox .sl-p{font:700 3.6cqh/1 var(--ui);letter-spacing:.24em;padding-left:.24em;color:#fff}
+#ovslate.sls-fox .sl-t{font:800 15cqh/1 var(--ui);margin:1.4cqh 0 1.6cqh;color:#fff;text-shadow:0 .5cqh 2cqh rgba(0,0,0,.35)}
+#ovslate.sls-fox .sl-lb{font:600 3.4cqh/1.2 var(--ui);letter-spacing:.14em;color:#fff;border-top:.25cqh solid rgba(255,255,255,.6);padding-top:1.4cqh}
+#ovslate.sls-fox .sl-in::after{content:"";display:block;width:56cqw;height:9cqh;margin-top:3cqh;background:url(promo/homealone_logo.png) center/contain no-repeat}
+html:has(#ovslate.sls-fox:not([hidden])) #bug{z-index:3;opacity:.85}
+#ovslate.sls-espnc{background:#14042e url(promo/espnclassic_launch_bg.jpg) center/cover no-repeat}
+#ovslate.sls-espnc img{height:24cqh;max-width:66cqw;margin-bottom:2cqh;filter:drop-shadow(0 0 1.2cqh rgba(255,60,200,.85)) drop-shadow(0 .6cqh 0 #000)}
+#ovslate.sls-espnc .sl-in{background:rgba(10,0,30,.55);padding:3cqh 5cqw;border:.4cqh solid #ff3fc8;box-shadow:0 0 3cqh rgba(255,63,200,.7),inset 0 0 2cqh rgba(0,240,255,.35)}
+#ovslate.sls-espnc .sl-p{font:800 3.4cqh/1 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;padding-left:.2em;color:#00f0ff;text-shadow:0 0 1cqh #00f0ff}
+#ovslate.sls-espnc .sl-t{font:900 15cqh/1 "Courier New",monospace;margin:1.4cqh 0 1.6cqh;color:#ffe14d;text-shadow:0 0 1.5cqh #ff7a00,.4cqh .4cqh 0 #c8102e}
+#ovslate.sls-espnc .sl-lb{font:800 3.2cqh/1.2 "Arial Black","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;color:#fff;border-top:.25cqh solid #ff3fc8;padding-top:1.4cqh}
+html:has(#ovslate.sls-espnc:not([hidden])) #bug{z-index:3;opacity:.85}
+#ovslate.sls-dew{background:#021a06 url(promo/mtndew_launch_bg.jpg) center/cover no-repeat}
+#ovslate.sls-dew img{height:26cqh;max-width:80cqw;margin-bottom:2cqh;filter:drop-shadow(0 0 1.4cqh rgba(182,255,0,.9)) drop-shadow(.5cqh .7cqh 0 #000)}
+#ovslate.sls-dew .sl-in{background:rgba(0,0,0,.6);padding:3cqh 5cqw;border:.5cqh dashed #b6ff00;box-shadow:0 0 3cqh rgba(182,255,0,.6),inset 0 0 2cqh rgba(255,0,40,.35);transform:rotate(-1.5deg)}
+#ovslate.sls-dew .sl-p{font:900 3.4cqh/1 Impact,"Arial Black",sans-serif;letter-spacing:.18em;padding-left:.18em;color:#b6ff00;text-shadow:.3cqh .3cqh 0 #c8102e}
+#ovslate.sls-dew .sl-t{font:900 15cqh/1 Impact,"Arial Black",sans-serif;margin:1.4cqh 0 1.6cqh;color:#fff;-webkit-text-stroke:.3cqh #0b5d1e;text-shadow:0 0 2cqh #b6ff00,.6cqh .6cqh 0 #c8102e}
+#ovslate.sls-dew .sl-lb{font:900 3.2cqh/1.2 Impact,"Arial Black",sans-serif;letter-spacing:.14em;color:#ffe600;border-top:.3cqh solid #c8102e;padding-top:1.4cqh}
+html:has(#ovslate.sls-dew:not([hidden])) #bug{z-index:3;opacity:.85}
+
+/* 2026-12-14: CBS eye bug more solid (Chase) */
+#bug[data-id="cbs"]{opacity:.72}
+#bug[data-id="wwf"]{opacity:.85;justify-content:flex-start;align-items:flex-end}
+#bug[data-id="wwf"] img{object-position:left bottom;filter:brightness(.78) drop-shadow(0 0 .15em rgba(0,0,0,.45))}
+.sls-wgna{background:radial-gradient(ellipse at 50% 40%,#2a0f36 0%,#16061d 55%,#0b0310 100%)}
+.sls-wgna img{height:42cqh;max-width:70cqw;margin-bottom:3cqh;filter:drop-shadow(0 0 2.5cqh rgba(63,182,208,.35))}
+.sls-wgna .sl-p{font:700 3.2cqh/1 var(--ui);letter-spacing:.3em;padding-left:.3em;color:#3fb6d0}
+.sls-wgna .sl-t{font:800 15cqh/1 var(--ui);margin:1.6cqh 0 1.8cqh;color:#f2f0f4}
+.sls-wgna .sl-lb{font:600 3.2cqh/1.2 var(--ui);letter-spacing:.16em;color:#d9d3e0;border-top:.25cqh solid rgba(63,182,208,.6);padding-top:1.6cqh}
+.cds-wgna{background:#14061acc;border-left:.5em solid #3fb6d0}
+
+#bug.cb[data-id="chase"]{opacity:.9;width:16%;height:10%}
+/* 2026-12-19 Chase: Cable Dallas (415) pre-launch countdown, Dallas TV-series look (gold on teal) */
+#ovslate.sls-dallas{background:radial-gradient(ellipse at 50% 42%,#3d93a3 0%,#2a7686 30%,#155565 62%,#0a2f3b 100%)}
+#ovslate.sls-dallas::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 .4cqh,transparent .4cqh 1.2cqh),radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.45),transparent 60%);pointer-events:none}
+#ovslate.sls-dallas .sl-in{position:relative}
+#ovslate.sls-dallas img{height:34cqh;max-width:82cqw;margin-bottom:2.5cqh;filter:drop-shadow(0 .6cqh .8cqh rgba(0,0,0,.55)) drop-shadow(0 0 3cqh rgba(255,214,90,.35));animation:dlsglow 5s ease-in-out infinite alternate}
+#ovslate.sls-dallas .sl-p{font:700 3.6cqh/1 Georgia,"Times New Roman",serif;letter-spacing:.42em;padding-left:.42em;color:#f6dc8a;text-shadow:0 .2cqh .4cqh rgba(0,0,0,.6)}
+#ovslate.sls-dallas .sl-t{font:700 17cqh/1 Georgia,"Times New Roman",serif;margin:1.4cqh 0 2cqh;letter-spacing:.04em;color:#f3c44f;background:linear-gradient(180deg,#fff3b8 0%,#f5cf55 38%,#c98b13 62%,#f6d36b 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .5cqh .6cqh rgba(0,0,0,.55))}
+#ovslate.sls-dallas .sl-lb{font:600 3.6cqh/1.3 Georgia,"Times New Roman",serif;letter-spacing:.06em;color:#fff;text-shadow:0 .2cqh .5cqh rgba(0,0,0,.7);border-top:.3cqh solid rgba(243,196,79,.75);border-bottom:.3cqh solid rgba(243,196,79,.75);padding:1.4cqh 3cqw}
+@keyframes dlsglow{from{filter:drop-shadow(0 .6cqh .8cqh rgba(0,0,0,.55)) drop-shadow(0 0 2cqh rgba(255,214,90,.25))}to{filter:drop-shadow(0 .6cqh .8cqh rgba(0,0,0,.55)) drop-shadow(0 0 5cqh rgba(255,214,90,.6))}}
+html.lite #ovslate.sls-dallas img{animation:none}
+html.lite #ovslate.sls-dallas .sl-t{background:none;-webkit-text-fill-color:#f3c44f;color:#f3c44f;filter:none}
+@media (prefers-reduced-motion:reduce){#ovslate.sls-dallas img{animation:none}}
+
+/* 2026-12-19 iPhone Duo inner screen + iPhone Home Screen app: fill the whole screen in portrait.
+   In an installed app (black-translucent + viewport-fit=cover) iOS sizes height:100% one status bar short, which left a
+   dead band under the tab bar. 100vh is the full screen there, and a root at least screen-tall makes iOS give fixed
+   elements (the tab bar, the player) the full viewport. Browser tabs are unchanged. */
+@media (display-mode:standalone),(display-mode:fullscreen){
+  html,body{height:100vh;min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}
+}
+
+/* Fire TV / Android WebView (2026-12-21): the hardware video layer cannot be clipped to rounded corners or shadowed; doing so shows black with sound in the Home/Guide/On Demand preview. */
+html.cx-flatvid #tv .screen,html.cx-flatvid #tv #screen{border-radius:0!important;box-shadow:none!important;-webkit-mask:none!important;mask:none!important;filter:none!important;-webkit-filter:none!important;clip-path:none!important}
+html.cx-flatvid #tv:not([data-mode="tv"]) #hls,html.cx-flatvid #tv:not([data-mode="tv"]) #ytwrap{transform:none!important;-webkit-transform:none!important}
+#bug.cb[data-id="cw"]{opacity:.55}#bug[data-id="cw"] img{object-position:left top} /* 2026-12-23 Chase: 25% smaller (bugsc 1.42, was 1.89) and translucent (.55, was .95) */
+
+#bug.cb[data-id="nbc"]{opacity:.95} /* 2026-12-23 Chase: new NBC peacock, thin logo, keep it nearly solid */
+#bug.cb[data-id="hbo"]{opacity:.62} /* 2026-12-25 Chase: Harry Potter Snitch HBO bug in color, translucent */
+#bug.cb[data-id="roseannenetwork"]{opacity:.65}#bug[data-id="roseannenetwork"] img{object-position:left bottom} /* 2026-12-26 Chase: The Roseanne Network color BL bug, translucent */
+#bug.cb[data-id="tnt"]{opacity:.8} /* 2026-12-26 Chase: TNT Network colored corner bug, slightly translucent */
+#bug.cb[data-id="bet"]{opacity:.75} /* 2026-12-26 Chase: liquid chrome BET color corner bug, slightly translucent */
+#bug.cb[data-id="busted"]{opacity:.78} /* 2026-12-30 Chase: BUSTED electric blue corner bug, slightly translucent */
+/* 2026-12-24 TV sign-in: on TVs the form's own buttons are replaced by list items the remote can reach */
+html.tv .od-form .od-acb,html.tv .od-form .od-fp{display:none!important}

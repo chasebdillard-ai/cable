@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>/* Cable moved to Cloudflare: github.io forwards browsers to watch.cable-tv.workers.dev. ES5. */(function(){try{var L=location,h=L.hostname;if(h==="chasebdillard-ai.github.io"&&!/[?&]nomove=1/.test(L.search)){var d={},i,k;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);var v=localStorage.getItem(k);if(v!==null&&v.length<200000){d[k]=v}}}catch(e){}var p=L.pathname.replace(/^\/cable/,"")||"/",j=JSON.stringify(d),q="";if(j.length>2&&j.length<1500000){q="#lsmig="+encodeURIComponent(j)}else if(L.hash){q=L.hash}L.replace("https://watch.cable-tv.workers.dev"+p+L.search+q);return}if(/^#lsmig=/.test(L.hash)){var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o){if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k])}}localStorage.setItem("cable_moved","1");history.replaceState(null,"",L.pathname+L.search)}}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TNT — Ch. 151 · Launches Tonight at 6 PM ET</title>
+<link rel="icon" href="favicon-32.png">
+<style>
+@font-face{font-family:"TNTD";src:url("fonts/archivo-xc900.ttf") format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:"TNTT";src:url("fonts/sora-latin.woff2") format("woff2");font-weight:400 800;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:#090505;
+  color:#fff;
+  font-family:"TNTT",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  user-select:none;
+}
+
+.bg{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(255,204,24,.18) 0%, rgba(196,24,34,.22) 32%, rgba(16,6,8,.92) 72%, #070405 100%),
+    linear-gradient(180deg, #0c0405 0%, #140608 46%, #050203 100%);
+}
+
+/* Dramatic sweeping red & gold TNT studio spotlights */
+.beam{
+  position:fixed;top:-20%;left:50%;width:54vmax;height:130vmax;
+  pointer-events:none;opacity:.24;filter:blur(36px);
+  transform-origin:50% 0%;
+  mix-blend-mode:screen;
+}
+.beam.b1{
+  margin-left:-34vmax;
+  background:linear-gradient(180deg, rgba(255,216,48,.65) 0%, rgba(220,30,36,.32) 45%, transparent 80%);
+  animation:sweep1 11s ease-in-out infinite alternate;
+}
+.beam.b2{
+  margin-left:-20vmax;
+  background:linear-gradient(180deg, rgba(235,34,42,.62) 0%, rgba(255,190,32,.26) 45%, transparent 80%);
+  animation:sweep2 13s ease-in-out infinite alternate;
+}
+@keyframes sweep1{from{transform:rotate(-26deg)}to{transform:rotate(-6deg)}}
+@keyframes sweep2{from{transform:rotate(28deg)}to{transform:rotate(8deg)}}
+
+.grid{
+  position:fixed;inset:0;pointer-events:none;opacity:.08;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,210,70,.35) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(255,60,60,.35) 0 1px, transparent 1px 44px);
+}
+
+.vignette{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 84% 80% at 50% 48%, transparent 38%, rgba(4,2,2,.6) 78%, rgba(0,0,0,.92) 100%);
+}
+
+/* Main centered broadcast stage */
+.stage{
+  position:fixed;inset:0;z-index:3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(14px,3.6vh,42px) clamp(16px,4vw,48px);
+  text-align:center;
+  gap:clamp(10px,2.2vh,22px);
+}
+
+.pill-top{
+  display:inline-flex;align-items:center;gap:.55em;
+  padding:.42em 1.25em;border-radius:999px;
+  font:900 clamp(10px,1.55vmin,15px)/1 "TNTD",Arial Black,sans-serif;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:#ffe26a;
+  background:rgba(28,8,10,.78);
+  border:1.5px solid rgba(255,212,64,.55);
+  box-shadow:0 0 28px rgba(255,196,24,.18);
+}
+.dot{
+  width:.58em;height:.58em;border-radius:50%;
+  background:#ff2f3a;
+  box-shadow:0 0 10px #ff2f3a;
+  animation:blink 1.2s ease-in-out infinite;
+}
+@keyframes blink{50%{opacity:.25;transform:scale(.85)}}
+
+.logo-wrap{
+  position:relative;
+  width:min(42vw, 430px);
+  min-width:190px;
+  filter:drop-shadow(0 18px 42px rgba(0,0,0,.85)) drop-shadow(0 0 42px rgba(255,204,24,.30)) drop-shadow(0 0 22px rgba(220,30,40,.35));
+  animation:logoFloat 4.8s ease-in-out infinite;
+}
+.logo-wrap img{display:block;width:100%;height:auto}
+@keyframes logoFloat{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-6px) scale(1.03)}
+}
+
+.cd-pre{
+  font:900 clamp(12px,2vmin,20px)/1 "TNTD",Arial Black,sans-serif;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:#ffd94a;
+  text-shadow:0 2px 14px rgba(0,0,0,.8);
+}
+
+.clock{
+  display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.5vmin,18px);
+  font-family:"TNTD",Arial Black,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.unit{
+  min-width:clamp(62px,11.5vmin,128px);
+  padding:clamp(8px,1.6vmin,18px) clamp(10px,1.8vmin,22px) clamp(6px,1.1vmin,12px);
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(36,10,12,.92) 0%, rgba(16,5,7,.92) 100%);
+  border:1.5px solid rgba(255,212,64,.45);
+  box-shadow:0 12px 34px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,235,140,.25), 0 0 28px rgba(225,36,44,.22);
+}
+.unit b{
+  display:block;
+  font-size:clamp(30px,7.2vmin,80px);
+  line-height:.96;
+  color:#fff;
+  text-shadow:0 0 24px rgba(255,204,24,.35);
+}
+.unit small{
+  display:block;margin-top:.32em;
+  font-size:clamp(9px,1.3vmin,13px);
+  letter-spacing:.18em;color:#f5c542;
+}
+.sep{
+  font-size:clamp(26px,6vmin,66px);
+  color:#ff3d48;font-weight:900;
+  text-shadow:0 0 18px rgba(255,50,60,.65);
+  transform:translateY(-6px);
+}
+
+.premiere-card{
+  display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.7vh,8px);
+  width:min(88vw, 680px);
+  padding:clamp(12px,2vh,20px) clamp(18px,3.2vw,36px);
+  border-radius:18px;
+  background:linear-gradient(125deg, rgba(24,8,10,.88) 0%, rgba(44,10,14,.84) 55%, rgba(20,12,4,.88) 100%);
+  border:1.5px solid rgba(255,68,78,.55);
+  box-shadow:0 16px 46px rgba(0,0,0,.7), 0 0 38px rgba(220,30,42,.18);
+}
+.prem-eye{
+  font:800 clamp(10px,1.45vmin,13px)/1 "TNTT",sans-serif;
+  letter-spacing:.2em;text-transform:uppercase;color:#ff868c;
+}
+.prem-title{
+  font:900 clamp(22px,4.8vmin,48px)/1 "TNTD",Arial Black,sans-serif;
+  letter-spacing:.04em;text-transform:uppercase;color:#fff;
+  text-shadow:0 3px 16px rgba(0,0,0,.85), 0 0 24px rgba(255,64,64,.35);
+}
+.prem-sub{
+  font:600 clamp(11px,1.75vmin,16px)/1.35 "TNTT",sans-serif;
+  color:#f6e6b8;
+}
+.prem-meta{
+  margin-top:4px;
+  display:inline-flex;flex-wrap:wrap;justify-content:center;gap:.45em .9em;
+  font:700 clamp(10px,1.45vmin,13.5px)/1.2 "TNTT",sans-serif;
+  color:#e4e8f0;
+  padding-top:.45em;
+  border-top:1px solid rgba(255,212,64,.22);
+  width:100%;
+}
+.prem-meta span b{color:#ffd94a}
+
+.live-msg{
+  display:none;
+  font:900 clamp(20px,4vmin,40px)/1.1 "TNTD",Arial Black,sans-serif;
+  letter-spacing:.08em;color:#ffd94a;
+  text-shadow:0 0 30px rgba(255,204,24,.6);
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="beam b1"></div>
+<div class="beam b2"></div>
+<div class="grid"></div>
+<div class="vignette"></div>
+
+<main class="stage">
+  <div class="pill-top"><i class="dot"></i>TNT NETWORK &middot; CHANNEL 151</div>
+  <div class="logo-wrap">
+    <picture>
+      <source srcset="logos/tnt.webp" type="image/webp">
+      <img src="logos/tnt.png" alt="TNT">
+    </picture>
+  </div>
+  <div class="cd-pre" id="cdpre">THE GODFATHER PREMIERES IN</div>
+  <div class="clock" id="clock" aria-label="Countdown to TNT launch at 6 PM ET">
+    <div class="unit"><b id="hh">--</b><small>HOURS</small></div>
+    <span class="sep">:</span>
+    <div class="unit"><b id="mm">--</b><small>MIN</small></div>
+    <span class="sep">:</span>
+    <div class="unit"><b id="ss">--</b><small>SEC</small></div>
+  </div>
+  <div class="live-msg" id="livemsg">STARTING THE GODFATHER NOW&hellip;</div>
+  <section class="premiere-card">
+    <div class="prem-eye">Launch Night Premiere &middot; Tonight 6:00 PM ET</div>
+    <div class="prem-title">The Godfather (1972)</div>
+    <div class="prem-sub">Followed by John Wick, Fight Club, Nobody, Se7en, Training Day &amp; classic TNT MonsterVision</div>
+    <div class="prem-meta">
+      <span><b>AEW Dynamite</b> &middot; Tue 9–11 PM ET (from Ep. 1)</span>
+      <span><b>Inside the NBA</b> &middot; <b>Rizzoli &amp; Isles</b> &middot; <b>The Librarians</b> &middot; <b>Babylon 5</b></span>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var TARGET = 1798326000; // Sat Dec 26, 2026 6:00:00 PM ET (2026-12-26T23:00:00Z)
+  function nowSec() {
+    try {
+      if (window.__cableNow) return window.__cableNow() / 1000;
+      if (window.parent && window.parent !== window && window.parent.__cableNow) return window.parent.__cableNow() / 1000;
+    } catch (e) {}
+    return Date.now() / 1000;
+  }
+  function p(n) { return (n < 10 ? "0" : "") + n; }
+  var hh = document.getElementById("hh"),
+      mm = document.getElementById("mm"),
+      ss = document.getElementById("ss"),
+      clk = document.getElementById("clock"),
+      pre = document.getElementById("cdpre"),
+      live = document.getElementById("livemsg");
+  function tick() {
+    var rem = Math.max(0, Math.floor(TARGET - nowSec()));
+    if (rem <= 0) {
+      clk.style.display = "none";
+      pre.style.display = "none";
+      live.style.display = "block";
+      return;
+    }
+    var h = Math.floor(rem / 3600),
+        m = Math.floor((rem % 3600) / 60),
+        s = rem % 60;
+    hh.textContent = p(h);
+    mm.textContent = p(m);
+    ss.textContent = p(s);
+  }
+  tick();
+  setInterval(tick, 500);
+})();
+</script>
+</body>
+</html>

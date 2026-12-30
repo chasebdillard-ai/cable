@@ -1,0 +1,173 @@
+{
+ "norcal": {
+  "cid": "UC8UTsvNHj8ZTl72Emcq1arA",
+  "title": "NorCal SportsTV",
+  "last7": 18,
+  "last30": 18,
+  "oldest_on_page": 6,
+  "sample": "epKffymnUeo",
+  "embed": 200
+ },
+ "summit": {
+  "cid": "UCAedp6pamFje1YsCuO3YQ2g",
+  "title": "SummitCitySports",
+  "last7": 25,
+  "last30": 27,
+  "oldest_on_page": 8,
+  "sample": "xozFx4p-0v4",
+  "embed": 200
+ },
+ "tms": {
+  "cid": "UCZGEZpXXKgbND7KYcWkxx5g",
+  "title": "Total Media Sports",
+  "last7": 27,
+  "last30": 27,
+  "oldest_on_page": 6,
+  "sample": "2ql3MSzEYm0",
+  "embed": 200
+ },
+ "gaal": {
+  "cid": "UCLTylgXsfEY4lSGi8hrqRhg",
+  "title": "Georgia Alabama Sports Live",
+  "last7": 19,
+  "last30": 19,
+  "oldest_on_page": 6,
+  "sample": "Sm58Y7tHhhk",
+  "embed": 200
+ },
+ "cape": {
+  "cid": "UCQ0FaAtdOoRV9kovI6QryCg",
+  "title": "Cape-Atlantic LIVE",
+  "last7": 2,
+  "last30": 3,
+  "oldest_on_page": 300,
+  "sample": "3AEBTHNrkCA",
+  "embed": 200
+ },
+ "pac12": {
+  "cid": "UCtxdtF8iCxZw593FSUIPrxg",
+  "title": "Pac-12",
+  "last7": 18,
+  "last30": 26,
+  "oldest_on_page": 14,
+  "sample": "UIiSYxlJ_8Y",
+  "embed": 200
+ },
+ "bluehawk": {
+  "cid": "UCYlBD-gsWcp9eYmqXvLlimg",
+  "title": "Blue Hawk Sports Network",
+  "last7": 2,
+  "last30": 25,
+  "oldest_on_page": 60,
+  "sample": "KspowX34Dhs",
+  "embed": 200
+ },
+ "sesn": {
+  "cid": "UC7GzqIYZ4xUCBVTwkaZtzVw",
+  "title": "Southeast Sports Network",
+  "last7": 9,
+  "last30": 14,
+  "oldest_on_page": 12,
+  "sample": "MSgGGEB30x8",
+  "embed": 200
+ },
+ "nsbn": {
+  "cid": "UCtC0FrX31ado0ZSM0H5T5lA",
+  "title": "National Sports Broadcast Network",
+  "last7": 7,
+  "last30": 7,
+  "oldest_on_page": 2,
+  "sample": "hSmBbAvsMQ8",
+  "embed": 200
+ },
+ "mwsn": {
+  "cid": "UCLlhFXOkIgGwDbMxwC_8KQA",
+  "title": "Midwest Sports Network",
+  "last7": 3,
+  "last30": 3,
+  "oldest_on_page": 365,
+  "sample": "5tPH73e8n_M",
+  "embed": 200
+ },
+ "statechamps": {
+  "cid": "UCl-3A9kemBE67BNX91TIu2A",
+  "title": "State Champs! Sports Network",
+  "last7": 1,
+  "last30": 7,
+  "oldest_on_page": 300,
+  "sample": "U9qw50kUwZQ",
+  "embed": 200
+ },
+ "ydl": {
+  "cid": "UCd68jeMYYJU-PmG4xpSa9sA",
+  "title": "YDL Sports Network",
+  "last7": 8,
+  "last30": 29,
+  "oldest_on_page": 30,
+  "sample": "Pv1oh-PgE_0",
+  "embed": 200
+ },
+ "sc4": {
+  "cid": "UCmY8-bnnUtSSRJS_VM4OCcg",
+  "title": "SC4 Athletics",
+  "last7": 1,
+  "last30": 1,
+  "oldest_on_page": 0,
+  "sample": "4VXmjuSL_tI",
+  "embed": 200
+ },
+ "michiana": {
+  "cid": "UCF38AdKk3TPoT0F-6YWHlhQ",
+  "title": "Sports Michiana",
+  "last7": 3,
+  "last30": 4,
+  "oldest_on_page": 365,
+  "sample": "ftQJOXttcDg",
+  "embed": 200
+ },
+ "ccs": {
+  "cid": "UCx9w1r3Sigvs5TqnWg3hQeg",
+  "title": "Clinton County Sports - Live Stream",
+  "last7": 7,
+  "last30": 28,
+  "oldest_on_page": 60,
+  "sample": "hRC3Vwv3_oY",
+  "embed": 200
+ },
+ "astound": {
+  "cid": "UC-aQX4_-387M8tguBdawcTw",
+  "title": "Astound TV Network",
+  "last7": 0,
+  "last30": 0,
+  "oldest_on_page": null,
+  "sample": "CFIF2Y_C21E",
+  "embed": 200
+ },
+ "antler": {
+  "cid": "UCvLvO9NArdMAngVjINe0imA",
+  "title": "Antler Sports Network",
+  "last7": 2,
+  "last30": 4,
+  "oldest_on_page": 365,
+  "sample": "0TVRhVhjcLY",
+  "embed": 200
+ },
+ "wylie": {
+  "cid": "UCuG_iZEr3BTmr8H7Ou5Lrjw",
+  "title": "Wylie Bulldog Productions",
+  "last7": 0,
+  "last30": 12,
+  "oldest_on_page": 210,
+  "sample": "6YS5HSz2eEI",
+  "embed": 200
+ },
+ "berkshire": {
+  "cid": "UCX5p-H8Mr6JqajO6tRxRLtQ",
+  "title": "Berkshire Sports Network",
+  "last7": 2,
+  "last30": 2,
+  "oldest_on_page": 1,
+  "sample": "pGDsvoY8gKE",
+  "embed": 401
+ }
+}

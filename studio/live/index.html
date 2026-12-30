@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Cable Live Ratings: private owner-only app (2026-12-23). Not linked anywhere viewers can see; sources in studio/_src (not served). -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Cable Live Ratings</title>
+<meta name="theme-color" content="#8f0f24">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cable Live">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="/studio/live/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/studio/live/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/studio/live/icon-180.png">
+<style>@font-face{font-family:Inter;src:url(/fonts/inter-latin.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Sora;src:url(/fonts/sora-latin.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{--bg:#f7f7f5;--s1:#fff;--s2:#f3f3f0;--s3:#e8e8e4;--ln:rgba(28,30,34,.09);--ln2:rgba(28,30,34,.18);--tx:#1b1d21;--tx2:#454950;--tx3:#6a6e76;
+--ok:#13794a;--warn:#9a6200;--r:.8rem;--r2:1.2rem;--disp:Sora,Inter,"Segoe UI",system-ui,sans-serif;--ui:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+--glass-sh:inset 0 0 0 1px rgba(28,30,34,.10),0 1px 2px rgba(28,30,34,.05);--porc:linear-gradient(180deg,#373a40 0%,#202226 100%)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) url(/beta/marble.jpg) center/cover fixed;color:var(--tx);font:15px/1.4 var(--ui);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--ac)}
+.top{position:sticky;top:0;z-index:5;background:rgba(247,247,245,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);padding:calc(env(safe-area-inset-top) + .55rem) 1rem .55rem}
+.bar{display:flex;align-items:center;gap:.7rem;max-width:1200px;margin:0 auto}
+.bar img.ic{width:2.1rem;height:2.1rem;border-radius:.55rem;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.bar h1{font:700 1.08rem/1.1 var(--disp);margin:0;letter-spacing:-.01em}
+.bar h1 small{display:block;font:500 .72rem var(--ui);color:var(--tx3);letter-spacing:0}
+.bar .sp{flex:1}
+.who{font-size:.78rem;color:var(--tx3);text-align:right;line-height:1.2}
+.who button{border:0;background:none;color:var(--ac);font-weight:600;padding:0;cursor:pointer;font-size:.78rem}
+.tabs{display:flex;gap:.35rem;max-width:1200px;margin:.55rem auto 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;border-radius:999px;padding:.42rem .9rem;background:var(--s1);box-shadow:var(--glass-sh);font-weight:600;font-size:.86rem;cursor:pointer;color:var(--tx2)}
+.tabs button.on{background:var(--porc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 .3rem .8rem rgba(20,22,28,.22)}
+main{max-width:1200px;margin:0 auto;padding:1rem}
+.card{background:var(--s1);border-radius:var(--r2);box-shadow:var(--glass-sh);padding:1rem;margin-bottom:1rem}
+.card h2{font:700 1rem var(--disp);margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.card h2 .sub{font:500 .78rem var(--ui);color:var(--tx3)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.7rem;margin-bottom:1rem}
+.kpi{background:var(--s1);border-radius:var(--r);box-shadow:var(--glass-sh);padding:.75rem .85rem}
+.kpi b{display:block;font:700 1.55rem/1.1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.75rem;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.kpi i{display:block;font-style:normal;font-size:.75rem;color:var(--tx3);margin-top:.15rem}
+.row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem}
+.btn{border:0;border-radius:.65rem;padding:.5rem .85rem;background:var(--s1);box-shadow:var(--glass-sh);font-weight:600;cursor:pointer;font-size:.88rem}
+.btn.pri{background:var(--ac);color:#fff;box-shadow:0 .3rem .8rem rgba(0,0,0,.18)}
+.btn.sm{padding:.3rem .6rem;font-size:.8rem}
+input[type=date],input[type=search],input[type=email],input[type=password],select{border:1px solid var(--ln2);border-radius:.65rem;padding:.45rem .6rem;background:#fff;min-height:2.3rem}
+input[type=search]{min-width:12rem;flex:1}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--tx3);text-align:right;padding:.4rem .45rem;border-bottom:1px solid var(--ln2);white-space:nowrap;cursor:default}
+th.l,td.l{text-align:left}
+td{padding:.5rem .45rem;border-bottom:1px solid var(--ln);text-align:right;vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--s2)}
+td .t{font-weight:600;color:var(--tx)}td .m{font-size:.76rem;color:var(--tx3)}
+.rk{color:var(--tx3);font-weight:700;width:2rem}
+.net{display:inline-block;font-size:.72rem;font-weight:700;color:var(--tx2);background:var(--s2);border-radius:.4rem;padding:.08rem .38rem;margin-right:.3rem;white-space:nowrap}
+.live{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#e0183c;margin-right:.35rem;animation:pu 1.6s infinite}
+@keyframes pu{50%{opacity:.35}}
+.note{font-size:.8rem;color:var(--tx2);background:#fff8e6;border:1px solid #f0dcaa;border-radius:.7rem;padding:.55rem .75rem;margin-bottom:1rem}
+.muted{color:var(--tx3);font-size:.85rem}
+.empty{padding:1.5rem;text-align:center;color:var(--tx3)}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;border-radius:.4rem;padding:.05rem .35rem;background:var(--s2);color:var(--tx2);vertical-align:.1em}
+.badge.ac{background:var(--ac);color:#fff}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gate{max-width:24rem;margin:12vh auto;padding:1.5rem;text-align:center}
+.gate img{width:5.5rem;height:5.5rem;border-radius:1.3rem;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.22)}
+.gate h1{font:800 1.5rem var(--disp);margin:1rem 0 .3rem}
+.gate p{color:var(--tx3);margin:.2rem 0 1rem}
+.gate form{display:grid;gap:.6rem;text-align:left}
+.gate .err{color:#b3142f;font-size:.85rem;min-height:1.2em}
+.spin{display:inline-block;width:1rem;height:1rem;border:2px solid var(--ln2);border-top-color:var(--ac);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-.2em}
+@keyframes sp{to{transform:rotate(1turn)}}
+.hide-sm{}
+@media (max-width:640px){
+table.rt thead{display:none}
+table.rt tr{display:grid;grid-template-columns:1.7rem repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ln);padding:.55rem 0;column-gap:.2rem}
+table.rt.nr tr{grid-template-columns:repeat(4,minmax(0,1fr))}
+table.rt td{border:0;padding:.08rem .15rem;text-align:left}
+table.rt td.rk{grid-row:span 2;padding-top:.1rem}
+table.rt td.l:not(.rk){grid-column:2/-1;padding-bottom:.35rem}
+table.rt.nr td.l{grid-column:1/-1}
+table.rt td[data-l]:before{content:attr(data-l);display:block;font-size:.6rem;text-transform:uppercase;color:var(--tx3);font-weight:700;letter-spacing:.04em;margin-bottom:.05rem}
+table.rt td .m{font-size:.7rem}
+.hide-sm{display:none}main{padding:.7rem}.card{padding:.8rem;border-radius:1rem}td,th{padding:.45rem .3rem}.kpi b{font-size:1.3rem}body{font-size:14px}}
+:root{--ac:#b3102b}
+.rep{max-width:34rem;margin:0 auto;background:#fff;border-radius:1.4rem;box-shadow:0 .6rem 2rem rgba(20,22,28,.14),inset 0 0 0 1px rgba(28,30,34,.08);padding:1.5rem 1.5rem 1.2rem;position:relative;overflow:hidden}
+.rep:before{content:"";position:absolute;left:0;right:0;top:0;height:.35rem;background:linear-gradient(90deg,#8f0f24,#e0183c,#d4a017)}
+.rh{display:flex;align-items:center;gap:.6rem;font:700 .78rem var(--ui);text-transform:uppercase;letter-spacing:.12em;color:var(--tx3)}
+.rh .lg{height:2rem;width:auto}
+.rep h3{font:800 1.6rem/1.15 var(--disp);margin:1rem 0 .25rem;letter-spacing:-.02em}
+.rep .rs{color:var(--tx2);margin:0 0 1.1rem;font-size:.9rem}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.rg div{background:var(--s2);border-radius:.9rem;padding:.8rem .9rem}
+.rg span{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3)}
+.rg b{display:block;font:800 1.9rem/1.1 var(--disp);letter-spacing:-.02em;margin:.15rem 0;color:#8f0f24;font-variant-numeric:tabular-nums}
+.rg i{font-style:normal;font-size:.78rem;color:var(--tx3)}
+.rx{font-weight:600;margin:1rem 0 .2rem;font-size:.9rem}
+.rf{font-size:.72rem;color:var(--tx3);margin:.9rem 0 0;border-top:1px solid var(--ln);padding-top:.7rem}
+</style>
+</head><body><noscript>This app needs JavaScript.</noscript>
+<script>/* Cable Studio core (2026-12-23): owner sign-in through cable-accounts, API calls to cable-counts with the session. */
+var ACC = "https://cable-accounts.cable-tv.workers.dev", API = "https://cable-counts.cable-tv.workers.dev", TK = "cable_studio";
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function fmt(n, d) { if (n == null || n === "") return "–"; n = +n; return n.toLocaleString("en-US", { maximumFractionDigits: d == null ? (Math.abs(n) < 10 && n % 1 ? 1 : 0) : d, minimumFractionDigits: 0 }); }
+function hm(min) { min = Math.round(+min || 0); if (min < 60) return min + " min"; var h = Math.floor(min / 60), m = min % 60; return fmt(h) + " h" + (m ? " " + m + " m" : ""); }
+var ETF = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+function etDay(ms) { return ETF.format(new Date(ms == null ? Date.now() : ms)); }
+function dayAdd(d, n) { var p = d.split("-"); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2] + n, 12)).toISOString().slice(0, 10); }
+function dayLabel(d) { var p = d.split("-"); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2], 12)).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }); }
+function tET(ms) { return ms ? new Date(ms).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }) : ""; }
+var S = { tok: "", me: null };
+function tokLoad() {
+  try { var t = localStorage.getItem(TK); if (t) return t; } catch (e) {}
+  try { if (localStorage.getItem(TK + "_out")) return ""; var s = JSON.parse(localStorage.getItem("hvplus_session") || "null"); if (s && /^cas_/.test(s.access_token || "")) return s.access_token; } catch (e) {} // already signed in to Cable here
+  return "";
+}
+function api(path) {
+  return fetch(API + path, { headers: { Authorization: "Bearer " + S.tok }, cache: "no-store" }).then(function (r) {
+    if (r.status === 403) { gate("private"); throw "private"; }
+    if (r.status === 401) { signOut(true); throw "signin"; }
+    if (!r.ok) throw "HTTP " + r.status;
+    return r.json();
+  });
+}
+function signOut(soft) {
+  var t = S.tok; S.tok = ""; S.me = null; try { localStorage.removeItem(TK); } catch (e) {}
+  if (!soft) { try { localStorage.setItem(TK + "_out", "1"); } catch (e) {} }
+  if (!soft && t) { var main = ""; try { main = (JSON.parse(localStorage.getItem("hvplus_session") || "{}") || {}).access_token || ""; } catch (e) {}
+    if (t !== main) fetch(ACC + "/logout", { method: "POST", headers: { Authorization: "Bearer " + t } }).catch(function () {}); } // never signs this device out of Cable itself
+  gate("signin");
+}
+function gate(kind, msg) {
+  document.body.className = "gated";
+  var ic = APP.icon, h = APP.title;
+  if (kind === "private") {
+    document.body.innerHTML = '<div class="gate"><img src="' + ic + '" alt=""><h1>Private</h1><p>This app is only for Cable\u2019s owner.' + (S.me ? "<br>Signed in as " + esc(S.me.email) : "") + '</p><button class="btn" id="so">Sign out</button></div>';
+    $("#so").onclick = function () { signOut(); };
+    return;
+  }
+  document.body.innerHTML = '<div class="gate"><img src="' + ic + '" alt=""><h1>' + esc(h) + '</h1><p>Sign in with your Cable account.</p>'
+    + '<form id="f"><input type="email" id="em" autocomplete="username" placeholder="Email" required><input type="password" id="pw" autocomplete="current-password" placeholder="Password" required>'
+    + '<div class="err" id="er">' + esc(msg || "") + '</div><button class="btn pri" id="go">Sign in</button></form></div>';
+  $("#f").onsubmit = function (e) {
+    e.preventDefault(); var b = $("#go"); b.disabled = true; b.innerHTML = '<span class="spin"></span>'; $("#er").textContent = "";
+    fetch(ACC + "/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: $("#em").value.trim(), password: $("#pw").value }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok || !x.j.access_token) throw (x.j && x.j.msg) || "Sign-in failed.";
+        S.tok = x.j.access_token; try { localStorage.setItem(TK, S.tok); localStorage.removeItem(TK + "_out"); } catch (e) {} check();
+      }).catch(function (m) { b.disabled = false; b.textContent = "Sign in"; $("#er").textContent = typeof m === "string" ? m : "Couldn\u2019t reach Cable. Try again."; });
+  };
+}
+function check() {
+  if (!S.tok) return gate("signin");
+  fetch(ACC + "/owner/me", { headers: { Authorization: "Bearer " + S.tok }, cache: "no-store" }).then(function (r) {
+    if (r.status === 401) { S.tok = ""; try { localStorage.removeItem(TK); } catch (e) {} return gate("signin"); }
+    return r.json().then(function (j) {
+      S.me = j; if (!j.owner) return gate("private");
+      try { localStorage.setItem(TK, S.tok); } catch (e) {}
+      shell();
+    });
+  }).catch(function () { gate("signin", "Couldn\u2019t reach Cable. Check your connection."); });
+}
+var CUR = "", TIMER = 0;
+function shell() {
+  document.body.className = "";
+  var tabs = APP.tabs.map(function (t) { return '<button data-t="' + t[0] + '">' + esc(t[1]) + "</button>"; }).join("");
+  document.body.innerHTML = '<header class="top"><div class="bar"><img class="ic" src="' + APP.icon + '" alt=""><h1>' + esc(APP.title) + '<small id="sub">' + esc(APP.sub) + '</small></h1><span class="sp"></span>'
+    + '<div class="who hide-sm">' + esc(S.me.email) + '<br><button id="so">Sign out</button></div><div class="who" style="display:none" id="who2"><button id="so2">Sign out</button></div></div><div class="tabs">' + tabs + '</div></header><main id="main"></main>';
+  $("#so").onclick = $("#so2").onclick = function () { signOut(); };
+  if (matchMedia("(max-width:640px)").matches) $("#who2").style.display = "";
+  document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { go(b.getAttribute("data-t")); }; });
+  var h = (location.hash || "").replace("#", "").split("/")[0];
+  go(APP.tabs.some(function (t) { return t[0] === h; }) ? h : APP.tabs[0][0], true);
+}
+function go(t, keepHash, arg) {
+  CUR = t; clearInterval(TIMER); TIMER = 0;
+  document.querySelectorAll(".tabs button").forEach(function (b) { b.className = b.getAttribute("data-t") === t ? "on" : ""; });
+  if (!keepHash) try { history.replaceState(null, "", "#" + t); } catch (e) {}
+  var m = $("#main"); m.innerHTML = '<div class="empty"><span class="spin"></span></div>';
+  APP.views[t](m, arg);
+}
+function labelTables(root) { // phones: each stat cell carries its column name, tables become stacked rows (core.css .rt)
+  root.querySelectorAll("table").forEach(function (t) {
+    var hs = Array.prototype.map.call(t.querySelectorAll("thead th"), function (th) { return th.textContent; }); if (!hs.length || t.__lab === t.tBodies[0]) return;
+    t.__lab = t.tBodies[0]; t.className = "rt" + (t.querySelector("td.rk") ? "" : " nr");
+    Array.prototype.forEach.call(t.querySelectorAll("tbody tr"), function (tr) { Array.prototype.forEach.call(tr.children, function (td, i) { if (hs[i] && !td.classList.contains("l")) td.setAttribute("data-l", hs[i]); }); });
+  });
+}
+new MutationObserver(function () { var m = document.getElementById("main"); if (m) labelTables(m); }).observe(document.documentElement, { childList: true, subtree: true });
+function every(ms, fn) { clearInterval(TIMER); TIMER = setInterval(function () { if (!document.hidden) fn(); }, ms); }
+document.addEventListener("visibilitychange", function () { if (!document.hidden && APP.onShow && S.me && S.me.owner) APP.onShow(CUR); });
+function fail(m, e) { if (e === "private" || e === "signin") return; m.innerHTML = '<div class="card empty">Couldn\u2019t load this (' + esc(e) + '). <button class="btn sm" id="rt">Retry</button></div>'; $("#rt").onclick = function () { go(CUR, true); }; }
+function spark(vals, w, h, col) {
+  w = w || 120; h = h || 28; var mx = Math.max.apply(null, vals.concat([1])), n = vals.length, bw = w / Math.max(n, 1);
+  return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' + vals.map(function (v, i) {
+    var bh = v ? Math.max(1.5, v / mx * (h - 2)) : 0; return '<rect x="' + (i * bw + .5).toFixed(1) + '" y="' + (h - bh).toFixed(1) + '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="1" fill="' + (col || "var(--ac)") + '"/>';
+  }).join("") + "</svg>";
+}
+
+/* Cable Live Ratings (owner only). Views: On air now, Final ratings, Top shows, Records, Report. */
+var L = { day: etDay(), minLen: 5, q: "", topDays: 7, topSort: "avg", rep: null, recs: null };
+function chip(r) { return '<span class="net">' + esc((r.num ? r.num + " " : "") + (r.network || r.ch)) + "</span>"; }
+function thinNote(d) {
+  if (!d) return "";
+  var full = d.day === etDay() ? Math.round((Date.now() - Date.parse(d.day + "T05:00:00Z")) / 60000) : 1440;
+  if (d.minutes_logged >= Math.min(full, 1440) * 0.93) return "";
+  return '<div class="note">Measured ' + fmt(d.minutes_logged) + " of " + fmt(Math.min(full, 1440)) + " minutes " + (d.day === etDay() ? "so far today" : "this day")
+    + ". Gaps are times the counter was down (Dec 20\u201323 it hit the free-plan limit), so totals here are lower than what really aired.</div>";
+}
+var APP = {
+  title: "Cable Live Ratings", sub: "Owner only \u00b7 live TV audience", icon: "icon-192.png",
+  tabs: [["onair", "On air now"], ["finals", "Final ratings"], ["top", "Top shows"], ["records", "Records"], ["report", "Report"]],
+  onShow: function (t) { if (t === "onair") go("onair", true); },
+  views: {
+    onair: function (m) {
+      function draw(j) {
+        if (CUR !== "onair") return;
+        var on = j.programs.filter(function (r) { return r.screens > 0; }), off = j.programs.length - on.length;
+        var h = '<div class="kpis"><div class="kpi"><span><i class="live" style="display:inline-block"></i>Watching live</span><b>' + fmt(j.total) + '</b><i>screens right now</i></div>'
+          + '<div class="kpi"><span>Programs on air</span><b>' + fmt(on.length) + '</b><i>with at least 1 screen</i></div>'
+          + '<div class="kpi"><span>On Demand</span><b>' + fmt(j.on_demand_screens) + '</b><i>screens (not in live totals)</i></div>'
+          + '<div class="kpi"><span>Updated</span><b style="font-size:1.1rem">' + esc(tET(j.updated || j.now)) + '</b><i>refreshes every 30 s</i></div></div>';
+        h += '<div class="card"><h2>On air now <span class="sub">running audience of each program since it started (ET)</span></h2>';
+        if (!on.length) h += '<div class="empty">Nobody is watching live right now.</div>';
+        else h += '<div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Program</th><th>Now</th><th>Running avg</th><th>Peak so far</th><th>Reach so far</th><th class="hide-sm">Minutes</th></tr></thead><tbody>'
+          + on.map(function (r, i) {
+            return '<tr><td class="l rk">' + (i + 1) + '</td><td class="l">' + chip(r) + '<div class="t">' + esc(r.program) + '</div><div class="m">' + (r.started_et ? "Since " + esc(r.started_et) + " \u00b7 " + fmt(r.on_air_min) + " min on air" : "Just started") + '</div></td>'
+              + '<td><b>' + fmt(r.screens) + '</b></td><td>' + fmt(r.running_avg, 1) + '</td><td>' + fmt(r.peak) + '<div class="m">' + esc(r.peak_at_et) + '</div></td><td>' + fmt(r.reach) + '</td><td class="hide-sm">' + fmt(r.minutes) + '</td></tr>';
+          }).join("") + "</tbody></table></div>";
+        if (off) h += '<p class="muted">' + off + " more program" + (off > 1 ? "s" : "") + " had viewers in the last 10 minutes and none now.</p>";
+        h += '<p class="muted">Running avg = screen-minutes so far \u00f7 minutes measured on air. Reach = different devices that tuned in to this airing. Numbers become final in <a href="#finals">Final ratings</a> once the program ends.</p></div>';
+        m.innerHTML = h;
+      }
+      var load = function () { api("/live/onair").then(draw).catch(function (e) { fail(m, e); }); };
+      load(); every(30000, load);
+    },
+    finals: function (m) {
+      function load() {
+        api("/live/daily?from=" + L.day + "&to=" + L.day).then(function (j) {
+          if (CUR !== "finals") return; var d = j.days[0], all = (d.airings || []).filter(function (a) { return a.final; });
+          var rows = all.filter(function (a) { return a.measured_min >= L.minLen || L.minLen === 0; });
+          if (L.q) { var q = L.q.toLowerCase(); rows = rows.filter(function (a) { return (a.program + " " + a.network + " " + a.num).toLowerCase().indexOf(q) >= 0; }); }
+          var T = d.total, today = L.day === etDay();
+          var h = '<div class="row"><button class="btn sm" id="pv">\u2039</button><input type="date" id="dy" value="' + L.day + '" max="' + etDay() + '"><button class="btn sm" id="nx"' + (today ? " disabled" : "") + '>\u203a</button>'
+            + '<select id="ml"><option value="5">Airings 5+ min</option><option value="15">15+ min</option><option value="1">All airings</option></select><input type="search" id="q" placeholder="Search show or channel" value="' + esc(L.q) + '"></div>';
+          h += thinNote(d);
+          h += '<div class="kpis"><div class="kpi"><span>Avg audience</span><b>' + fmt(T.ama, 1) + '</b><i>screens per minute, all live TV</i></div><div class="kpi"><span>Peak</span><b>' + fmt(T.peak) + '</b><i>at ' + esc(T.peak_at_et || "–") + '</i></div>'
+            + '<div class="kpi"><span>Reach</span><b>' + fmt(T.reach) + '</b><i>unique screens that day</i></div><div class="kpi"><span>Minutes watched</span><b>' + fmt(T.minutes) + '</b><i>' + hm(T.minutes) + ' of viewing</i></div></div>';
+          h += '<div class="card"><h2>Final ratings \u00b7 ' + esc(dayLabel(L.day)) + ' <span class="sub">' + fmt(rows.length) + " airings" + (today ? " that have ended" : "") + ', ranked by average audience</span> <button class="btn sm" id="dr" style="margin-left:auto">Day report</button></h2>';
+          if (!rows.length) h += '<div class="empty">No finished airings with viewers' + (L.q ? " match" : "") + ' for this day.</div>';
+          else h += '<div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Program</th><th>Avg</th><th>Peak</th><th>Reach</th><th>Minutes</th></tr></thead><tbody>'
+            + rows.slice(0, 300).map(function (a, i) {
+              return '<tr class="click" data-i="' + all.indexOf(a) + '"><td class="l rk">' + (i + 1) + '</td><td class="l">' + chip(a) + '<div class="t">' + esc(a.program) + '</div><div class="m">' + esc(a.air_start_et.replace(" ET", "")) + "\u2013" + esc(a.end_et) + " \u00b7 " + fmt(a.aired_min) + ' min</div></td>'
+                + '<td><b>' + fmt(a.ama, 1) + '</b></td><td>' + fmt(a.peak) + '<div class="m">' + esc(a.peak_at_et) + '</div></td><td>' + fmt(a.reach) + (a.reach_kind === "airing" ? "" : '<div class="m" title="Before per-airing reach (Dec 23) this is the day or peak figure">' + (a.reach_kind === "day" ? "day" : "\u2265 peak") + "</div>") + '</td><td>' + fmt(a.minutes) + "</td></tr>";
+            }).join("") + "</tbody></table></div>" + (rows.length > 300 ? '<p class="muted">Showing the top 300.</p>' : "");
+          h += '<p class="muted">Avg = screen-minutes \u00f7 minutes measured on air. Reach = different devices that watched this airing. Tap a row for a shareable report.</p></div>';
+          h += '<div class="card"><h2>Networks \u00b7 ' + esc(dayLabel(L.day)) + '</h2><div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Network</th><th>Avg</th><th>Peak</th><th>Reach</th><th class="hide-sm">Share</th></tr></thead><tbody>'
+            + d.networks.slice(0, 25).map(function (n) { return '<tr><td class="l rk">' + n.rank + '</td><td class="l">' + chip(n) + '</td><td>' + fmt(n.ama, 1) + '</td><td>' + fmt(n.peak) + '</td><td>' + fmt(n.reach) + '</td><td class="hide-sm">' + fmt(n.share, 1) + '%</td></tr>'; }).join("") + "</tbody></table></div></div>";
+          m.innerHTML = h;
+          $("#ml").value = String(L.minLen === 0 ? 1 : L.minLen);
+          $("#dy").onchange = function () { if (this.value) { L.day = this.value > etDay() ? etDay() : this.value; load(); } };
+          $("#pv").onclick = function () { L.day = dayAdd(L.day, -1); load(); };
+          $("#nx").onclick = function () { if (!today) { L.day = dayAdd(L.day, 1); load(); } };
+          $("#ml").onchange = function () { L.minLen = +this.value; load(); };
+          $("#q").oninput = function () { L.q = this.value; clearTimeout(L.qt); L.qt = setTimeout(load, 350); };
+          $("#dr").onclick = function () { L.rep = { kind: "day", day: L.day, d: d }; go("report"); };
+          m.querySelectorAll("tr.click").forEach(function (tr) { tr.onclick = function () { L.rep = { kind: "prog", day: L.day, a: all[+tr.getAttribute("data-i")] }; go("report"); }; });
+          if (L.q) { var qi = $("#q"); qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
+        }).catch(function (e) { fail(m, e); });
+      }
+      load(); every(300000, function () { if (L.day === etDay() && !document.activeElement.matches("input")) load(); });
+    },
+    top: function (m) {
+      function load() {
+        var to = etDay(), from = dayAdd(to, -(L.topDays - 1));
+        api("/live/top?from=" + from + "&to=" + to).then(function (j) {
+          if (CUR !== "top") return;
+          var key = L.topSort === "reach" ? "reach" : L.topSort === "min" ? "minutes" : L.topSort === "peak" ? "peak" : "avg";
+          var rows = j.shows.filter(function (x) { return x.aired_min >= 15; }).sort(function (a, b) { return b[key] - a[key]; }).slice(0, 100);
+          var h = '<div class="row"><select id="rg"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>'
+            + '<select id="so"><option value="avg">Rank by average audience</option><option value="reach">Rank by reach</option><option value="min">Rank by minutes watched</option><option value="peak">Rank by peak</option></select></div>';
+          h += '<div class="card"><h2>Top shows <span class="sub">' + esc(dayLabel(j.from)) + (j.from !== j.to ? " \u2013 " + esc(dayLabel(j.to)) : "") + ' \u00b7 shows with 15+ minutes on air</span></h2>';
+          if (!rows.length) h += '<div class="empty">No data yet for this range.</div>';
+          else h += '<div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Show</th><th>Avg</th><th>Reach</th><th>Peak</th><th>Minutes</th><th class="hide-sm">Airings</th></tr></thead><tbody>'
+            + rows.map(function (x, i) {
+              return '<tr><td class="l rk">' + (i + 1) + '</td><td class="l"><div class="t">' + esc(x.show) + '</div><div class="m">' + x.networks.map(esc).join(", ") + " \u00b7 " + hm(x.aired_min) + ' on air</div></td><td><b>' + fmt(x.avg, 1) + '</b></td><td>' + fmt(x.reach)
+                + '</td><td>' + fmt(x.peak) + '<div class="m">' + esc(x.peak_at_et) + '</div></td><td>' + fmt(x.minutes) + '</td><td class="hide-sm">' + fmt(x.airings) + "</td></tr>";
+            }).join("") + "</tbody></table></div>";
+          h += '<p class="muted">Episodes are grouped under their show name. Avg = screen-minutes \u00f7 minutes on air across all airings. Reach adds up each airing\u2019s devices, so one device watching two airings counts twice.</p></div>';
+          m.innerHTML = h; $("#rg").value = String(L.topDays); $("#so").value = L.topSort;
+          $("#rg").onchange = function () { L.topDays = +this.value; load(); }; $("#so").onchange = function () { L.topSort = this.value; load(); };
+        }).catch(function (e) { fail(m, e); });
+      }
+      load();
+    },
+    records: function (m) {
+      api("/live/records").then(function (r) {
+        if (CUR !== "records") return; L.recs = r;
+        function tile(lbl, v, sub) { return '<div class="kpi"><span>' + esc(lbl) + '</span><b>' + v + '</b><i>' + sub + '</i></div>'; }
+        var pt = r.peak_total, pc = r.peak_channel, rd = r.reach_day, rp = r.reach_program, ap = r.ama_program;
+        var h = '<div class="kpis">'
+          + tile("Most screens at once", pt ? fmt(pt.v) : "–", pt ? esc(pt.at_et) : "")
+          + tile("Biggest day reach", rd ? fmt(rd.v) : "–", rd ? esc(dayLabel(rd.day)) : "")
+          + tile("Biggest program reach", rp ? fmt(rp.reach) : "–", rp ? esc(rp.program) + " \u00b7 " + esc(rp.network) + ", " + esc(dayLabel(rp.day)) : "")
+          + tile("Highest channel peak", pc ? fmt(pc.v) : "–", pc ? esc(pc.network) + " \u00b7 " + esc(pc.program || "") + ", " + esc(pc.at_et) : "")
+          + tile("Best average (15+ min)", ap ? fmt(ap.ama, 1) : "–", ap ? esc(ap.program) + " \u00b7 " + esc(ap.network) + ", " + esc(dayLabel(ap.day)) : "")
+          + tile("Best day average", r.ama_day ? fmt(r.ama_day.v, 1) : "–", r.ama_day ? esc(dayLabel(r.ama_day.day)) : "") + "</div>";
+        h += '<div class="note">Records cover what Cable has measured since ' + esc(r.first_day ? dayLabel(r.first_day) : "tracking began") + '. Counter outages Dec 20\u201323 mean those days are undercounted. Today is included live.</div>';
+        function list(title, arr, key, lbl) {
+          return '<div class="card"><h2>' + title + '</h2><div class="scroll"><table><thead><tr><th class="l">#</th><th class="l">Program</th><th>' + lbl + '</th><th>Avg</th><th>Peak</th></tr></thead><tbody>'
+            + arr.map(function (a, i) { return '<tr><td class="l rk">' + (i + 1) + '</td><td class="l">' + chip(a) + '<div class="t">' + esc(a.program) + '</div><div class="m">' + esc(dayLabel(a.day)) + ", " + esc(a.air_start_et) + '</div></td><td><b>' + fmt(a[key], key === "ama" ? 1 : 0) + '</b></td><td>' + fmt(a.ama, 1) + '</td><td>' + fmt(a.peak) + "</td></tr>"; }).join("")
+            + "</tbody></table></div></div>";
+        }
+        h += list("Top programs all-time \u00b7 reach", r.top_reach.slice(0, 15), "reach", "Reach");
+        h += list("Top programs all-time \u00b7 average audience (15+ min)", r.top_avg.slice(0, 15), "ama", "Avg");
+        h += '<div class="card"><h2>Milestones <span class="sub">newest first</span></h2>' + (r.milestones.length ? '<div class="scroll"><table><tbody>' + r.milestones.map(function (x) {
+          return '<tr><td class="l"><div class="t">' + esc(x.label) + '</div><div class="m">' + esc(x.at_et || dayLabel(x.day)) + (x.network ? " \u00b7 " + esc(x.network) : "") + (x.program ? " \u00b7 " + esc(x.program) : "") + '</div></td><td><b>' + fmt(x.value) + "</b></td></tr>";
+        }).join("") + "</tbody></table></div>" : '<div class="empty">No milestones yet.</div>') + "</div>";
+        h += '<div class="card"><h2>Overload moments <span class="sub">one channel at 3\u00d7+ its normal level (and 15+ screens)</span></h2>' + (r.overloads.length ? '<div class="scroll"><table><thead><tr><th class="l">When</th><th class="l">Channel \u00b7 program</th><th>Screens</th><th>Normal</th><th>\u00d7</th></tr></thead><tbody>' + r.overloads.slice(0, 50).map(function (o) {
+          return '<tr><td class="l">' + esc(o.at_et) + '</td><td class="l">' + chip(o) + '<div class="m">' + esc(o.program) + '</div></td><td><b>' + fmt(o.screens) + '</b></td><td>' + fmt(o.baseline, 1) + '</td><td>' + fmt(o.x, 1) + "</td></tr>";
+        }).join("") + "</tbody></table></div>" : '<div class="empty">No overloads yet.</div>') + "</div>";
+        m.innerHTML = h;
+      }).catch(function (e) { fail(m, e); });
+    },
+    report: function (m) {
+      var R = L.rep;
+      if (!R) {
+        m.innerHTML = '<div class="card"><h2>Report</h2><p class="muted">Pick a day, or open <a href="#finals" id="gf">Final ratings</a> and tap a program, to make a clean report you can screenshot or share with a partner.</p><div class="row"><input type="date" id="rd" value="' + dayAdd(etDay(), -1) + '" max="' + etDay() + '"><button class="btn pri" id="rg">Day report</button></div></div>';
+        $("#gf").onclick = function (e) { e.preventDefault(); go("finals"); };
+        $("#rg").onclick = function () { var d = $("#rd").value || etDay(); api("/live/daily?from=" + d + "&to=" + d).then(function (j) { L.rep = { kind: "day", day: d, d: j.days[0] }; go("report"); }).catch(function (e) { fail(m, e); }); };
+        return;
+      }
+      var stats, title, sub, extra = "";
+      if (R.kind === "prog") {
+        var a = R.a; title = a.program; sub = (a.num ? "Channel " + a.num + " \u00b7 " : "") + a.network + " \u00b7 " + dayLabel(R.day) + " \u00b7 " + a.air_start_et.replace(" ET", "") + "\u2013" + a.end_et;
+        stats = [["Average audience", fmt(a.ama, 1), "screens per minute"], ["Peak audience", fmt(a.peak), "at " + a.peak_at_et], ["Total reach", fmt(a.reach), a.reach_kind === "airing" ? "unique screens" : "unique screens (at least)"], ["Minutes watched", fmt(a.minutes), hm(a.minutes)]];
+        extra = fmt(a.share, 1) + "% share of live Cable viewing during the airing";
+      } else {
+        var T = R.d.total, n1 = R.d.number_one; title = "Cable \u00b7 " + dayLabel(R.day); sub = "All live channels \u00b7 full day, Eastern Time";
+        stats = [["Average audience", fmt(T.ama, 1), "screens per minute"], ["Peak audience", fmt(T.peak), "at " + (T.peak_at_et || "–")], ["Total reach", fmt(T.reach), "unique screens"], ["Minutes watched", fmt(T.minutes), hm(T.minutes)]];
+        extra = n1 ? "#1 program: " + n1.program + " (" + n1.network + "), " + fmt(n1.ama, 1) + " avg" : "";
+      }
+      var txt = title + "\n" + sub + "\n" + stats.map(function (s) { return s[0] + ": " + s[1] + " (" + s[2] + ")"; }).join("\n") + (extra ? "\n" + extra : "") + "\nMeasured by Cable \u00b7 watch.cable-tv.workers.dev";
+      m.innerHTML = '<div class="row"><button class="btn sm" id="bk">\u2039 Back</button><span class="sp" style="flex:1"></span><button class="btn sm" id="cp">Copy text</button>' + (navigator.share ? '<button class="btn sm pri" id="sh">Share</button>' : "") + '</div>'
+        + '<div class="rep" id="rep"><div class="rh"><img src="/cable-logo.png" alt="Cable" class="lg"><span>Ratings Report</span></div><h3>' + esc(title) + '</h3><p class="rs">' + esc(sub) + '</p><div class="rg">'
+        + stats.map(function (s) { return '<div><span>' + esc(s[0]) + '</span><b>' + esc(s[1]) + '</b><i>' + esc(s[2]) + "</i></div>"; }).join("") + '</div>' + (extra ? '<p class="rx">' + esc(extra) + "</p>" : "")
+        + '<p class="rf">Measured by Cable from live viewer heartbeats. A screen is one device watching; reach counts each device once.' + (R.kind === "day" && R.d.minutes_logged < 1380 ? " " + fmt(R.d.minutes_logged) + " of 1,440 minutes were measured this day." : "") + '</p></div>';
+      $("#bk").onclick = function () { L.rep = null; go(R.kind === "prog" ? "finals" : "report"); };
+      $("#cp").onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { $("#cp").textContent = "Copied"; }, function () { prompt("Copy:", txt); }); };
+      if ($("#sh")) $("#sh").onclick = function () { navigator.share({ title: title, text: txt }).catch(function () {}); };
+    }
+  }
+};
+
+/* start (after the app's APP definition) */
+window.addEventListener("hashchange", function () { var h = (location.hash || "").replace("#", ""); if (S.me && S.me.owner && h !== CUR && APP.tabs.some(function (t) { return t[0] === h; })) go(h, true); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function () {});
+S.tok = tokLoad(); check();
+</script>
+</body></html>

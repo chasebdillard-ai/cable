@@ -1,0 +1,32 @@
+name: On Demand viewership totals
+
+# 2026-12-21 (Chase): odviews.js posts On Demand views / minutes to a private ntfy.sh topic (kept ~12 h there).
+# Every hour this adds the new ones to od-stats.json, which odstats.html (private dashboard) reads.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: od-stats
+  cancel-in-progress: false
+
+jobs:
+  totals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull new views and add them up
+        run: python3 scripts/od_stats.py
+      - name: Commit od-stats.json
+        run: |
+          git config user.name "cable-bot"
+          git config user.email "cable-bot@users.noreply.github.com"
+          git add od-stats.json
+          git diff --cached --quiet && exit 0
+          git commit -m "On Demand viewership: hourly totals"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

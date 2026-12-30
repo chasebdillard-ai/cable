@@ -1,0 +1,311 @@
+// "watch" Worker script (2026-12-28, Chase). The site is static assets (wrangler.jsonc "assets"); assets are served first and
+// this script only runs for paths no file matches. Its one job: /fb/<videoId>(.mp4) -> 302 to the CURRENT progressive MP4 of a
+// public Facebook video, so Roku can play Facebook Watch On Demand rows (Ball in the Family) with its normal mp4 player.
+//  - reads Facebook's public, signed-out embed page (plugins/video.php), no login, no cookies sent or kept
+//  - redirect only: no video bytes are stored or proxied
+//  - resolved URL kept in memory at most CACHE_MS (fbcdn links are signed and expire)
+//  - 404 when it can't be resolved; every other path falls through to the static assets (unchanged 404s)
+//  - HD when Facebook's HD file is H.264 (its tag says so), else the SD file (H.264); VP9/AV1 files are never used
+// Web/app keep Facebook's official embedded player (app.js cbFbPlay); only Roku data points here (scripts/build_roku.py fbRoku).
+const CACHE_MS = 4 * 60 * 1000;
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const memo = new Map(); // id -> {u, q, at}
+
+function unesc(s) {
+  try { return JSON.parse('"' + s + '"'); } catch (e) { return ""; }
+}
+
+// Roku needs H.264: Facebook's HD file is sometimes VP9 or AV1 ("compressed_source", "av1_..."); its tag says h264 when it is.
+function tagOf(u) {
+  try {
+    const q = new URL(u).searchParams;
+    let t = q.get("tag") || "";
+    try { t += " " + (JSON.parse(atob((q.get("efg") || "").replace(/-/g, "+").replace(/_/g, "/"))).vencode_tag || ""); } catch (e) {}
+    return t.toLowerCase();
+  } catch (e) { return ""; }
+}
+function h264ok(u, q) {
+  const t = tagOf(u);
+  if (/vp9|vp09|av1|hevc|h265/.test(t)) return false;
+  return q === "hd" ? /h264/.test(t) : !/compressed_source/.test(t);
+}
+
+function pick(html, id) {
+  // the player's own videoData block for this id first, then anywhere on the page
+  let at = html.indexOf('"video_id":"' + id + '","is_live_stream"');
+  const zones = at >= 0 ? [html.slice(at, at + 20000), html] : [html];
+  for (const z of zones) {
+    for (const [k, q] of [["hd_src", "hd"], ["browser_native_hd_url", "hd"], ["sd_src", "sd"], ["browser_native_sd_url", "sd"]]) {
+      const m = z.match(new RegExp('"' + k + '":"(https:[^"]+)"'));
+      if (m) {
+        const u = unesc(m[1]);
+        if (/^https:\/\/[^/]+\.fbcdn\.net\//.test(u) && !/\.mpd(\?|$)/.test(u) && h264ok(u, q)) return { u, q };
+      }
+    }
+  }
+  return null;
+}
+
+async function resolve(id) {
+  const hit = memo.get(id);
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit;
+  const tries = [
+    "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent("https://www.facebook.com/video.php?v=" + id) + "&show_text=false&width=1280",
+    "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent("https://www.facebook.com/watch/?v=" + id) + "&show_text=false&width=1280",
+  ];
+  for (const url of tries) {
+    try {
+      const r = await fetch(url, {
+        headers: { "User-Agent": UA, "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9", "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Dest": "iframe" },
+        redirect: "manual",
+      });
+      if (r.status !== 200) continue;
+      const p = pick(await r.text(), id);
+      if (p) {
+        const v = { u: p.u, q: p.q, at: Date.now() };
+        memo.set(id, v);
+        if (memo.size > 500) memo.delete(memo.keys().next().value);
+        return v;
+      }
+    } catch (e) {}
+  }
+  memo.delete(id);
+  return null;
+}
+
+// /ads/* (unlisted commercials played by <video> on iPhone/Safari, TVs and Roku): static assets ignore Range and answer 200,
+// but iOS Safari only plays media from servers that answer byte ranges (206). wrangler.jsonc run_worker_first ["/ads/*"]
+// sends these paths here first; the file still comes from the static assets, sliced to the requested range.
+async function adsRange(request, env) {
+  const rg = request.headers.get("Range");
+  const plain = new Request(request.url, { method: request.method === "HEAD" ? "HEAD" : "GET" });
+  const r = await env.ASSETS.fetch(plain);
+  if (r.status !== 200) return r;
+  const h = new Headers(r.headers);
+  h.set("Accept-Ranges", "bytes");
+  h.set("Access-Control-Allow-Origin", "*");
+  const m = rg && /^bytes=(\d*)-(\d*)$/.exec(rg.trim());
+  if (!m || request.method === "HEAD") return new Response(r.body, { status: 200, headers: h });
+  const buf = await r.arrayBuffer();
+  const n = buf.byteLength;
+  let a, b;
+  if (m[1] === "") { const k = parseInt(m[2] || "0", 10); a = Math.max(0, n - k); b = n - 1; }
+  else { a = parseInt(m[1], 10); b = m[2] === "" ? n - 1 : Math.min(parseInt(m[2], 10), n - 1); }
+  if (!(a <= b) || a >= n) { h.set("Content-Range", "bytes */" + n); h.delete("Content-Length"); return new Response(null, { status: 416, headers: h }); }
+  h.set("Content-Range", "bytes " + a + "-" + b + "/" + n);
+  h.set("Content-Length", String(b - a + 1));
+  return new Response(buf.slice(a, b + 1), { status: 206, headers: h });
+}
+
+
+// /od/<slug>/<name>.ts (2026-12-30): long On Demand titles too big for static assets (25 MiB/file) and git keep their HLS
+// playlist here as a static file (od/<slug>/index.m3u8, relative segment names) and their .ts segments on the GitHub
+// release "od-media-<slug>" (made by .github/workflows/od-media-release.yml). A segment path that matches no static file
+// lands here: fetched from the release with CORS (web hls.js) and kept in the edge cache, so Roku/web read one fast host.
+// 2026-12-30 hardening (Roku On Demand dropped back to the menu mid-movie and on resume): a GitHub hiccup used to become
+// a 404, which Roku's HLS player skips and then reports as the end of the title ("finished" -> back to On Demand).
+// Now: each origin fetch is retried (3 tries, 8 s for headers), a failure answers 503 + Retry-After (retried, never "end
+// of stream"), byte ranges work on a miss too, and every request keeps the next 3 segments warm in this edge's cache
+// (read-ahead, 2 since 2026-12-30 evening), so a slow or failed origin fetch is retried long before the player needs it.
+// Read-ahead bodies stream into the cache; the one segment a player is waiting on is read whole and length-checked first.
+const OD_CV = "v3"; // cache-key version: bump to drop every cached segment at every edge
+const OD_AHEAD = 2; // segments kept warm ahead of the one being played
+function odHdr(len) {
+  const h = new Headers();
+  h.set("Content-Type", "video/mp2t");
+  h.set("Cache-Control", "public, max-age=31536000, immutable");
+  h.set("Access-Control-Allow-Origin", "*");
+  h.set("Accept-Ranges", "bytes");
+  h.set("Content-Length", String(len));
+  return h;
+}
+function odKey(origin, slug, name, cv) { return new Request(origin + "/od/" + slug + "/" + name + "?cv=" + (cv || OD_CV), { method: "GET" }); }
+let odLastErr = "";
+async function odOrigin(slug, name) { // the release's 200 response (body not read yet), or null after 3 tries
+  const u = "https://github.com/chasebdillard-ai/cable/releases/download/od-media-" + slug + "/" + name;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), 8000); // headers within 8 s
+      const r = await fetch(u, { redirect: "follow", signal: ac.signal, headers: { "User-Agent": "cable-watch-worker" } });
+      clearTimeout(t);
+      if (r.status === 200 && r.body && +(r.headers.get("Content-Length") || 0) > 0) return r;
+      odLastErr = "status " + r.status;
+      try { await r.body?.cancel(); } catch (e) {}
+      if (r.status === 404) return null; // not on the release: no point retrying
+    } catch (e) { odLastErr = "exc " + String(e && e.message || e).slice(0, 120); }
+    await new Promise((res) => setTimeout(res, 300 * (i + 1)));
+  }
+  return null;
+}
+// a segment from the release, streamed (no buffering: many viewers on one isolate must not run it out of memory);
+// the cache copy is a tee of the same stream, and the cache drops it if the body arrives short of its Content-Length
+async function odFill(ctx, origin, slug, name, wantBody, cv) {
+  const cache = caches.default, key = odKey(origin, slug, name, cv);
+  const hit = await cache.match(key);
+  if (hit) { if (!wantBody) { try { await hit.body?.cancel(); } catch (e) {} } return hit; }
+  if (!wantBody) {
+    const r = await odOrigin(slug, name);
+    if (!r) return null;
+    const len = +r.headers.get("Content-Length");
+    await cache.put(key, new Response(r.body, { status: 200, headers: odHdr(len) })); // cache drops a short body
+    return true;
+  }
+  // the segment a player is waiting for (one ~4-8 MB file): read it whole and check its length BEFORE answering, so a GitHub
+  // body cut mid-way is retried here instead of reaching the Roku as a short 200 (2026-12-30 evening; one viewer = one
+  // segment in memory at a time, the read-ahead above stays streamed)
+  for (let i = 0; i < 3; i++) {
+    const r = await odOrigin(slug, name);
+    if (!r) return null;
+    const len = +r.headers.get("Content-Length");
+    try {
+      const buf = await r.arrayBuffer();
+      if (buf.byteLength === len) {
+        ctx.waitUntil(cache.put(key, new Response(buf.slice(0), { status: 200, headers: odHdr(len) })).catch(() => {}));
+        return new Response(buf, { status: 200, headers: odHdr(len) });
+      }
+      odLastErr = "short body " + buf.byteLength + "/" + len;
+    } catch (e) { odLastErr = "body " + String(e && e.message || e).slice(0, 100); }
+  }
+  return null;
+}
+function odNext(name, k) { // cf007.ts -> cf008.ts (same digit width)
+  const m = name.match(/^(.*?)(\d+)\.ts$/);
+  if (!m) return null;
+  const n = String(+m[2] + k);
+  return m[1] + (n.length < m[2].length ? "0".repeat(m[2].length - n.length) + n : n) + ".ts";
+}
+async function odAhead(ctx, origin, slug, name, cv) {
+  for (let k = 1; k <= OD_AHEAD; k++) {
+    const nx = odNext(name, k);
+    if (!nx) return;
+    try { const r = await odFill(ctx, origin, slug, nx, false, cv); if (!r) return; } catch (e) { return; }
+  }
+}
+function odRange(buf, range, h) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range || "");
+  const n = buf.byteLength;
+  if (!m || (m[1] === "" && m[2] === "")) return null;
+  let a, b;
+  if (m[1] === "") { a = Math.max(0, n - +m[2]); b = n - 1; } else { a = +m[1]; b = m[2] === "" ? n - 1 : Math.min(+m[2], n - 1); }
+  if (a > b || a >= n) { h.set("Content-Range", "bytes */" + n); h.delete("Content-Length"); return new Response(null, { status: 416, headers: h }); }
+  h.set("Content-Range", "bytes " + a + "-" + b + "/" + n);
+  h.set("Content-Length", String(b - a + 1));
+  return new Response(buf.slice(a, b + 1), { status: 206, headers: h });
+}
+async function odSeg(request, ctx, slug, name) {
+  const u = new URL(request.url), origin = u.origin;
+  // ?cold=<tag> (tests only): a separate cache key, to exercise the cold GitHub path at any edge without touching viewers' copies
+  const ct = u.searchParams.get("cold"), cv = ct && /^[a-z0-9]{1,16}$/.test(ct) ? OD_CV + "-t" + ct : OD_CV;
+  const cache = caches.default, key = odKey(origin, slug, name, cv);
+  ctx.waitUntil(odAhead(ctx, origin, slug, name, cv).catch(() => {}));
+  const range = request.headers.get("Range");
+  let hit = await cache.match(key);
+  if (hit && range) {
+    const ranged = await cache.match(new Request(key.url, { headers: { Range: range } }));
+    if (ranged && ranged.status === 206) return ranged;
+  }
+  if (!hit) {
+    hit = await odFill(ctx, origin, slug, name, true, cv);
+    if (!hit) return new Response("segment temporarily unavailable", { status: 503, headers: { "X-OD-Err": odLastErr, "Retry-After": "1", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
+  }
+  if (request.method === "HEAD") return new Response(null, { status: 200, headers: hit.headers });
+  if (range) {
+    const buf = await hit.arrayBuffer();
+    const r = odRange(buf, range, new Headers(hit.headers));
+    if (r) return r;
+    return new Response(buf, { status: 200, headers: odHdr(buf.byteLength) });
+  }
+  return hit;
+}
+
+
+// 2026-12-30 debug (temporary): every /od/ request (playlist + segments) is logged with UA, range, status, bytes actually
+// delivered (or "abort" when the player hung up early), ms and colo, kept in the OdLog Durable Object (last 3000 lines),
+// readable at /od-dbg/f74a00ccec1b. Remove when On Demand is settled.
+let odEnv = null;
+function odLog(ctx, line) { // one line to the OdLog Durable Object (global, so the Roku's colo doesn't matter)
+  try {
+    if (!odEnv || !odEnv.ODLOG) return;
+    const st = odEnv.ODLOG.get(odEnv.ODLOG.idFromName("od"));
+    ctx.waitUntil(st.fetch("https://odlog/add", { method: "POST", body: line }).catch(() => {}));
+  } catch (e) {}
+}
+export class OdLog {
+  constructor(state) { this.state = state; this.lines = null; }
+  async fetch(req) {
+    if (!this.lines) this.lines = (await this.state.storage.get("l")) || [];
+    if (req.method === "POST") {
+      this.lines.push(await req.text());
+      if (this.lines.length > 3000) this.lines.splice(0, this.lines.length - 3000);
+      this.state.storage.put("l", this.lines); // write-coalesced
+      return new Response("ok");
+    }
+    return new Response(this.lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+}
+function odTrack(ctx, request, resp, t0, tag) {
+  const cf = request.cf || {}, u = new URL(request.url);
+  const ua = (request.headers.get("User-Agent") || "").slice(0, 60), rg = request.headers.get("Range") || "-";
+  const ip = (request.headers.get("CF-Connecting-IP") || "").replace(/[.:][^.:]*$/, ".x");
+  const head = new Date().toISOString().slice(11, 23) + " " + (cf.colo || "?") + " " + ip + " " + u.pathname.replace(/^\/od\//, "") +
+    " " + request.method + " rg=" + rg + " st=" + resp.status + " cl=" + (resp.headers.get("Content-Length") || "-") + " hdr=" + (Date.now() - t0) + "ms" + (tag ? " " + tag : "");
+  if (!resp.body || request.method === "HEAD") { odLog(ctx, head + " ua=" + ua); return resp; }
+  // the copy keeps the exact Content-Length on the wire (FixedLengthStream): a plain ReadableStream made the reply chunked
+  // with no length (seen 2026-12-30 evening), so the Roku could not tell a cut segment from a whole one
+  const cl = +(resp.headers.get("Content-Length") || 0);
+  const ts = cl > 0 ? new FixedLengthStream(cl) : new TransformStream();
+  const rd = resp.body.getReader(), wr = ts.writable.getWriter();
+  let n = 0;
+  const pump = (async () => {
+    try {
+      for (;;) {
+        const x = await rd.read();
+        if (x.done) break;
+        try { await wr.write(x.value); } catch (e) { odLog(ctx, head + " ABORT sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua); try { await rd.cancel(); } catch (e2) {} return; }
+        n += x.value.byteLength;
+      }
+      await wr.close();
+      odLog(ctx, head + " sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua);
+    } catch (e) {
+      odLog(ctx, head + " ERR=" + String(e && e.message || e).slice(0, 80) + " sent=" + n + " ua=" + ua);
+      try { await wr.abort(e); } catch (e2) {}
+    }
+  })();
+  ctx.waitUntil(pump);
+  return new Response(ts.readable, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    odEnv = env;
+    const url = new URL(request.url);
+    if (url.pathname === "/od-dbg/f74a00ccec1b") return env.ODLOG.get(env.ODLOG.idFromName("od")).fetch("https://odlog/read");
+    const os = url.pathname.match(/^\/od\/([a-z0-9-]{2,40})\/([a-z0-9_-]{1,40}\.ts)$/);
+    if (os && (request.method === "GET" || request.method === "HEAD")) {
+      const t0 = Date.now();
+      const a = await env.ASSETS.fetch(request);
+      if (a.status !== 404) return odTrack(ctx, request, a, t0, "asset");
+      let r;
+      try { r = await odSeg(request, ctx, os[1], os[2]); } catch (e) { odLog(ctx, "EXC " + url.pathname + " " + String(e && e.message || e).slice(0, 120)); throw e; }
+      return odTrack(ctx, request, r, t0, "");
+    }
+    if (url.pathname.startsWith("/roku/v2/od3/i/")) { // which item chunk the Roku read (temporary, with the On Demand log)
+      const t0 = Date.now();
+      return odTrack(ctx, request, await env.ASSETS.fetch(request), t0, "item");
+    }
+    if (url.pathname.startsWith("/od/") && url.pathname.endsWith(".m3u8")) {
+      const t0 = Date.now();
+      return odTrack(ctx, request, await env.ASSETS.fetch(request), t0, "pl");
+    }
+    if (url.pathname.startsWith("/ads/") && (request.method === "GET" || request.method === "HEAD")) return adsRange(request, env);
+    const m = url.pathname.match(/^\/fb\/(\d{5,25})(?:\.mp4)?\/?$/);
+    if (!m) return env.ASSETS.fetch(request);
+    if (request.method !== "GET" && request.method !== "HEAD") return new Response("method not allowed", { status: 405 });
+    const v = await resolve(m[1]);
+    const h = { "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" };
+    if (!v) return new Response("not found", { status: 404, headers: { ...h, "Content-Type": "text/plain" } });
+    if (url.searchParams.get("info") === "1") return Response.json({ id: m[1], q: v.q, age: Math.round((Date.now() - v.at) / 1000) }, { headers: h });
+    return new Response(null, { status: 302, headers: { ...h, Location: v.u, "X-Cable-Q": v.q } });
+  },
+};

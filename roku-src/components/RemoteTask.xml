@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Cable Remote (2026-11-21): listens for the phone remote on ntfy.sh (plain-HTTP stream over roStreamSocket; no polling) and
+     turns commands into Roku key presses through the local ECP port (same mechanism the YouTube hand-off already uses). -->
+<component name="RemoteTask" extends="Task">
+  <interface>
+    <field id="key" type="string" />
+    <field id="code" type="string" />
+    <field id="info" type="string" />
+    <field id="paired" type="string" alwaysNotify="true" />
+    <field id="status" type="string" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/RemoteTask.brs" />
+</component>

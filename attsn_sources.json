@@ -1,0 +1,780 @@
+{
+ "project": "AT&T SportsNet - free embeddable YouTube sources",
+ "generated": "2026-12-12 ~00:40 ET",
+ "method": "Channel IDs via innertube navigation/resolve_url; live/upcoming and runtimes via innertube browse (streams/videos tabs, playlists) and innertube search with context timeZone America/New_York; every video checked with oEmbed (200 = exists and embeddable).",
+ "live_channels": [
+  {
+   "name": "NorCal SportsTV",
+   "handle": "@NorCalSportsTV",
+   "channel_url": "https://www.youtube.com/channel/UC8UTsvNHj8ZTl72Emcq1arA",
+   "channel_id": "UC8UTsvNHj8ZTl72Emcq1arA",
+   "sport_level": "JUCO (CCCAA) men's/women's basketball, NAIA, Northern California HS tournaments",
+   "stream_frequency": "Daily in season; ~18 streams/week, posts upcoming games 1-2 days ahead",
+   "streams_last_7_days_on_first_page": 18,
+   "embed_check": {
+    "sample_video": "epKffymnUeo",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "SummitCitySports",
+   "handle": "@SummitCitySports",
+   "channel_url": "https://www.youtube.com/channel/UCAedp6pamFje1YsCuO3YQ2g",
+   "channel_id": "UCAedp6pamFje1YsCuO3YQ2g",
+   "sport_level": "Indiana HS (Fort Wayne area) boys/girls basketball, football",
+   "stream_frequency": "~25 streams/week in season (several games per night Tue/Fri/Sat)",
+   "streams_last_7_days_on_first_page": 25,
+   "embed_check": {
+    "sample_video": "xozFx4p-0v4",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Total Media Sports",
+   "handle": "@tmsportsoh",
+   "channel_url": "https://www.youtube.com/channel/UCZGEZpXXKgbND7KYcWkxx5g",
+   "channel_id": "UCZGEZpXXKgbND7KYcWkxx5g",
+   "sport_level": "Southern Ohio HS basketball/football (Total Media radio group)",
+   "stream_frequency": "~25+ streams/week in season, multiple games nightly",
+   "streams_last_7_days_on_first_page": 27,
+   "embed_check": {
+    "sample_video": "2ql3MSzEYm0",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Georgia Alabama Sports Live",
+   "handle": "@gaalsports",
+   "channel_url": "https://www.youtube.com/channel/UCLTylgXsfEY4lSGi8hrqRhg",
+   "channel_id": "UCLTylgXsfEY4lSGi8hrqRhg",
+   "sport_level": "West-central Georgia / east Alabama HS + local college, all sports",
+   "stream_frequency": "~15-20 streams/week in season",
+   "streams_last_7_days_on_first_page": 19,
+   "embed_check": {
+    "sample_video": "Sm58Y7tHhhk",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Cape-Atlantic LIVE",
+   "handle": "@CapeAtlantic_LIVE",
+   "channel_url": "https://www.youtube.com/channel/UCQ0FaAtdOoRV9kovI6QryCg",
+   "channel_id": "UCQ0FaAtdOoRV9kovI6QryCg",
+   "sport_level": "South Jersey HS (Cape-Atlantic League) football, basketball, wrestling, state playoffs",
+   "stream_frequency": "Weekly in football season; basketball streams resume in season (2 in last 7 days were preview shows)",
+   "streams_last_7_days_on_first_page": 2,
+   "embed_check": {
+    "sample_video": "3AEBTHNrkCA",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Pac-12",
+   "handle": "youtube.com/pac12",
+   "channel_url": "https://www.youtube.com/channel/UCtxdtF8iCxZw593FSUIPrxg",
+   "channel_id": "UCtxdtF8iCxZw593FSUIPrxg",
+   "sport_level": "D1 Pac-12: women's basketball, select men's basketball, volleyball, soccer (non-national-TV home games)",
+   "stream_frequency": "~18 streams/week in basketball season; schedules games 1-2 days ahead",
+   "streams_last_7_days_on_first_page": 18,
+   "embed_check": {
+    "sample_video": "UIiSYxlJ_8Y",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Blue Hawk Sports Network",
+   "handle": "@bluehawksportsnetwork",
+   "channel_url": "https://www.youtube.com/channel/UCYlBD-gsWcp9eYmqXvLlimg",
+   "channel_id": "UCYlBD-gsWcp9eYmqXvLlimg",
+   "sport_level": "NAIA - Dickinson State (ND) men's/women's basketball, football, JV",
+   "stream_frequency": "Every home game; ~2-4/week in season",
+   "streams_last_7_days_on_first_page": 2,
+   "embed_check": {
+    "sample_video": "KspowX34Dhs",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Southeast Sports Network",
+   "handle": "@SESNsports",
+   "channel_url": "https://www.youtube.com/channel/UC7GzqIYZ4xUCBVTwkaZtzVw",
+   "channel_id": "UC7GzqIYZ4xUCBVTwkaZtzVw",
+   "sport_level": "NAIA (Appalachian Athletic Conf., Columbia College SC) + Georgia HS basketball; also UPSL soccer (exclude)",
+   "stream_frequency": "~9 streams/week; posts NAIA games weeks ahead",
+   "streams_last_7_days_on_first_page": 9,
+   "embed_check": {
+    "sample_video": "MSgGGEB30x8",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "National Sports Broadcast Network",
+   "handle": "@NSBNsports",
+   "channel_url": "https://www.youtube.com/channel/UCtC0FrX31ado0ZSM0H5T5lA",
+   "channel_id": "UCtC0FrX31ado0ZSM0H5T5lA",
+   "sport_level": "Simulcast hub of SESN/MWSN: NAIA, Michigan HS, plus non-school soccer/shows",
+   "stream_frequency": "~7+/week (mixed content; filter to school games)",
+   "streams_last_7_days_on_first_page": 7,
+   "embed_check": {
+    "sample_video": "hSmBbAvsMQ8",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Midwest Sports Network",
+   "handle": "@MWSNsports",
+   "channel_url": "https://www.youtube.com/channel/UCLlhFXOkIgGwDbMxwC_8KQA",
+   "channel_id": "UCLlhFXOkIgGwDbMxwC_8KQA",
+   "sport_level": "Michigan HS (Stockbridge area) basketball/football; NAIA AAC partner",
+   "stream_frequency": "~1-3/week",
+   "streams_last_7_days_on_first_page": 3,
+   "embed_check": {
+    "sample_video": "5tPH73e8n_M",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "State Champs! Sports Network",
+   "handle": "@statechampsnet",
+   "channel_url": "https://www.youtube.com/channel/UCl-3A9kemBE67BNX91TIu2A",
+   "channel_id": "UCl-3A9kemBE67BNX91TIu2A",
+   "sport_level": "Michigan HS Game of the Week (football, basketball, hockey)",
+   "stream_frequency": "~1-2 live games/week, scheduled several days ahead",
+   "streams_last_7_days_on_first_page": 1,
+   "embed_check": {
+    "sample_video": "U9qw50kUwZQ",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "YDL Sports Network",
+   "handle": "@YDLSportsNetwork",
+   "channel_url": "https://www.youtube.com/channel/UCd68jeMYYJU-PmG4xpSa9sA",
+   "channel_id": "UCd68jeMYYJU-PmG4xpSa9sA",
+   "sport_level": "Western Pennsylvania HS (District 9/10) basketball, wrestling, football",
+   "stream_frequency": "~8 streams/week in season",
+   "streams_last_7_days_on_first_page": 8,
+   "embed_check": {
+    "sample_video": "Pv1oh-PgE_0",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "SC4 Athletics",
+   "handle": "@SC4Athletics",
+   "channel_url": "https://www.youtube.com/channel/UCmY8-bnnUtSSRJS_VM4OCcg",
+   "channel_id": "UCmY8-bnnUtSSRJS_VM4OCcg",
+   "sport_level": "NJCAA - St. Clair County CC (MI) basketball, hockey, baseball, softball",
+   "stream_frequency": "Every home game; schedules the whole season in advance",
+   "streams_last_7_days_on_first_page": 1,
+   "embed_check": {
+    "sample_video": "4VXmjuSL_tI",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Sports Michiana",
+   "handle": "@SportsMichiana",
+   "channel_url": "https://www.youtube.com/channel/UCF38AdKk3TPoT0F-6YWHlhQ",
+   "channel_id": "UCF38AdKk3TPoT0F-6YWHlhQ",
+   "sport_level": "Northern Indiana HS Game of the Week (basketball, football)",
+   "stream_frequency": "1-2 games/week",
+   "streams_last_7_days_on_first_page": 3,
+   "embed_check": {
+    "sample_video": "ftQJOXttcDg",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Clinton County Sports - Live Stream",
+   "handle": "@CCSports-LiveStream",
+   "channel_url": "https://www.youtube.com/channel/UCx9w1r3Sigvs5TqnWg3hQeg",
+   "channel_id": "UCx9w1r3Sigvs5TqnWg3hQeg",
+   "sport_level": "Central Pennsylvania HS (Central Mountain) basketball, wrestling, football",
+   "stream_frequency": "~5-7 streams/week in season",
+   "streams_last_7_days_on_first_page": 7,
+   "embed_check": {
+    "sample_video": "hRC3Vwv3_oY",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Astound TV Network",
+   "handle": "@AstoundTVNetwork",
+   "channel_url": "https://www.youtube.com/channel/UC-aQX4_-387M8tguBdawcTw",
+   "channel_id": "UC-aQX4_-387M8tguBdawcTw",
+   "sport_level": "Lehigh Valley / NE Pennsylvania HS basketball and football (cable access)",
+   "stream_frequency": "1-2 games/week (Tue/Fri), stream posted a few days ahead",
+   "streams_last_7_days_on_first_page": 0,
+   "embed_check": {
+    "sample_video": "CFIF2Y_C21E",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Antler Sports Network",
+   "handle": "@antlersn",
+   "channel_url": "https://www.youtube.com/channel/UCvLvO9NArdMAngVjINe0imA",
+   "channel_id": "UCvLvO9NArdMAngVjINe0imA",
+   "sport_level": "Texas HS (Arlington/Fort Worth) football + some college",
+   "stream_frequency": "Weekly in football season; occasional basketball",
+   "streams_last_7_days_on_first_page": 2,
+   "embed_check": {
+    "sample_video": "0TVRhVhjcLY",
+    "oembed_status": 200
+   }
+  },
+  {
+   "name": "Wylie Bulldog Productions",
+   "handle": "@wyliebulldogproductions",
+   "channel_url": "https://www.youtube.com/channel/UCuG_iZEr3BTmr8H7Ou5Lrjw",
+   "channel_id": "UCuG_iZEr3BTmr8H7Ou5Lrjw",
+   "sport_level": "Texas HS - Wylie (Abilene) football, basketball, volleyball, baseball, softball",
+   "stream_frequency": "Every home varsity game; football weekly in fall, basketball in winter",
+   "streams_last_7_days_on_first_page": 0,
+   "embed_check": {
+    "sample_video": "6YS5HSz2eEI",
+    "oembed_status": 200
+   }
+  }
+ ],
+ "archive_channels": [
+  {
+   "name": "IHSAA",
+   "handle": "@IHSAAtv",
+   "channel_id": "UCMqNeMU8nKg_t2aPw1upLzg",
+   "channel_url": "https://www.youtube.com/channel/UCMqNeMU8nKg_t2aPw1upLzg",
+   "sport_level": "Indiana HS classic state championship basketball (1970s-80s uploads) + features",
+   "stream_frequency": "Archive uploads, not a regular livestreamer"
+  },
+  {
+   "name": "IHSA Archives",
+   "handle": "@IHSAArchives",
+   "channel_id": "UCeL1j829IDhnGdgRP2PoqQw",
+   "channel_url": "https://www.youtube.com/channel/UCeL1j829IDhnGdgRP2PoqQw",
+   "sport_level": "Illinois HS state final archive, 1,500+ full recordings, 1950s-2000s",
+   "stream_frequency": "Archive; new classic uploads regularly"
+  },
+  {
+   "name": "MHSAASPORTS",
+   "handle": "@MHSAASPORTS",
+   "channel_id": "UClEIM_huEmIrWY_yHzeYmKA",
+   "channel_url": "https://www.youtube.com/channel/UClEIM_huEmIrWY_yHzeYmKA",
+   "sport_level": "Michigan HS boys basketball finals/semifinals archive 1949-2008",
+   "stream_frequency": "Archive"
+  },
+  {
+   "name": "KHSAA (Official)",
+   "handle": "@khsaatv",
+   "channel_id": "UCPnOGApwhmNALyqFXX-iB_g",
+   "channel_url": "https://www.youtube.com/channel/UCPnOGApwhmNALyqFXX-iB_g",
+   "sport_level": "Kentucky HS past state championships",
+   "stream_frequency": "Archive"
+  },
+  {
+   "name": "NCAA Championships",
+   "handle": "@NCAAChampionships",
+   "channel_id": "UCYbbpwosQ0a2d3ygPpruJ1w",
+   "channel_url": "https://www.youtube.com/channel/UCYbbpwosQ0a2d3ygPpruJ1w",
+   "sport_level": "Full replays of D1 non-revenue, D2 and D3 NCAA championships (playlist PL9WSsnpWNE8NY0EC1wA2ikp9aOrod_644, 1,388 videos)",
+   "stream_frequency": "Replays posted within days of each championship round; few livestreams"
+  }
+ ],
+ "upcoming_lives": {
+  "window": "2026-12-12 to 2026-12-18 ET",
+  "count": 25,
+  "games": [
+   {
+    "video_id": "M-zuExgQE3c",
+    "title": "Carmel at Snider | 2026-27 Girls Basketball | SummitCitySports",
+    "start_time_et": "2026-12-12 13:30:00 ET",
+    "channel": "summit",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "Ma2zNIx3fJQ",
+    "title": "Chabot vs Lemoore College Men's Basketball LIVE 12/12/26 - Coach Carr Classic",
+    "start_time_et": "2026-12-12 14:00:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "gsLHIAmXP8c",
+    "title": "WOMEN'S BASKETBALL: Utah State vs. Weber State | December 12, 2026",
+    "start_time_et": "2026-12-12 14:00:00 ET",
+    "channel": "pac12",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "kerfHBUt9WI",
+    "title": "Anderson at Northrop | 2026-27 Girls Basketball | SummitCitySports",
+    "start_time_et": "2026-12-12 14:00:00 ET",
+    "channel": "summit",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "W5Ec4hc5vnU",
+    "title": "Sequoias vs San Jose City College Men's Basketball LIVE 12/12/26 - Coach Carr Classic",
+    "start_time_et": "2026-12-12 16:00:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "DdMVQWPFqyw",
+    "title": "TBD - Gridley Invitational Saturday 7th Place Game LIVE 12/12/26",
+    "start_time_et": "2026-12-12 17:00:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "y5sMZ-KlK7U",
+    "title": "Feather River vs Chabot College Women's Basketball LIVE 12/12/26",
+    "start_time_et": "2026-12-12 17:00:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "De8ZFUHJAEA",
+    "title": "2026 CRS Eisenhower Tip-Off Tournament (Consolation & Championship)",
+    "start_time_et": "2026-12-12 17:45:00 ET",
+    "channel": "ydl",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "_HvbhjuWDKU",
+    "title": "Folsom Lake vs De Anza College Men's Basketball LIVE 12/12/26",
+    "start_time_et": "2026-12-12 17:55:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "NSvVQeY4SB4",
+    "title": "Monterey Peninsula vs Siskiyous College Men's Basketball LIVE 12/12/26 - Coach Carr Classic",
+    "start_time_et": "2026-12-12 18:00:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "_mBIB4bmmIA",
+    "title": "TBD - Gridley Invitational Saturday 5th Place Game LIVE 12/12/26",
+    "start_time_et": "2026-12-12 18:30:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "Y1pUcflc6Q8",
+    "title": "WBB: Dickinson State vs. Carroll",
+    "start_time_et": "2026-12-12 19:00:00 ET",
+    "channel": "bluehawk",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "ZzrGo9n_cdM",
+    "title": "Hs BKB (B): Washington @ Jackson",
+    "start_time_et": "2026-12-12 19:00:00 ET",
+    "channel": "tms",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "ld_iH7hHtkc",
+    "title": "HS BKB (G): Eastern @ Alexander",
+    "start_time_et": "2026-12-12 19:15:00 ET",
+    "channel": "tms",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "oLzcw9BLniM",
+    "title": "HS BKB (B): Glenwood @ Eastern",
+    "start_time_et": "2026-12-12 19:15:00 ET",
+    "channel": "tms",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "K3rZeRpcR8k",
+    "title": "Norwell at Concordia | 2026-27 Boys Basketball | SummitCitySports",
+    "start_time_et": "2026-12-12 19:30:00 ET",
+    "channel": "summit",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "NImBk6K3VIw",
+    "title": "TBD - Gridley Invitational Saturday 3rd Place Game LIVE 12/12/26",
+    "start_time_et": "2026-12-12 19:55:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "zgO0NRNgYUE",
+    "title": "Hartnell vs Allan Hancock College Men's Basketball LIVE 12/12/26 - Coach Carr Classic",
+    "start_time_et": "2026-12-12 20:00:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "r4Cl90-GQqk",
+    "title": "MBB: Dickinson State vs. Carroll",
+    "start_time_et": "2026-12-12 21:00:00 ET",
+    "channel": "bluehawk",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "hxg5mm7SMYI",
+    "title": "TBD - Gridley Invitational Saturday Championship Game LIVE 12/12/26",
+    "start_time_et": "2026-12-12 21:30:00 ET",
+    "channel": "norcal",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "Z7eMZWqyjx8",
+    "title": "WOMEN'S BASKETBALL: Texas State vs. Prairie View A&M | December 13, 2026",
+    "start_time_et": "2026-12-13 15:00:00 ET",
+    "channel": "pac12",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "0oCZZKg8opM",
+    "title": "WOMEN'S BASKETBALL: Boise State vs. Santa Clara | December 13, 2026",
+    "start_time_et": "2026-12-13 16:00:00 ET",
+    "channel": "pac12",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "uN88gvF1cRY",
+    "title": "WOMEN'S BASKETBALL: Fresno State vs. Grambling State | December 13, 2026",
+    "start_time_et": "2026-12-13 17:00:00 ET",
+    "channel": "pac12",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "CFIF2Y_C21E",
+    "title": "ATVN Sports Presents High School Basketball. Parkland vs. Whitehall.",
+    "start_time_et": "2026-12-14 18:57:00 ET",
+    "channel": "astound",
+    "oembed_status": 200
+   },
+   {
+    "video_id": "GAPeQVC0Ldc",
+    "title": "Macomb Dakota vs. Auburn Hills Avondale LIVE | Michigan High School Boys Basketball | STATE CHAMPS!",
+    "start_time_et": "2026-12-15 18:30:00 ET",
+    "channel": "statechamps",
+    "oembed_status": 200
+   }
+  ],
+  "gap_note": "Only 2 games past Sunday (Mon 12/14, Tue 12/15) were scheduled yet; most HS/JUCO channels create the stream the day before or day of. Re-scan streams tabs daily (NorCal, SummitCity, Total Media, GAAL, Pac-12, YDL) to fill Wed-Fri."
+ },
+ "replays": [
+  {
+   "video_id": "A-RJK_Zuk-w",
+   "title": "WOMEN'S BASKETBALL: Boise State vs. Sacramento State | December 11, 2026",
+   "runtime": "1:56:44",
+   "channel": "Pac-12",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "Zx9BRrmK4qc",
+   "title": "WOMEN'S BASKETBALL: Gonzaga vs. LMU | December 10, 2026",
+   "runtime": "2:04:06",
+   "channel": "Pac-12",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "4n4csPhg2So",
+   "title": "Cortland vs. Amherst: 2026 NCAA DIII men's soccer championship | FULL REPLAY",
+   "runtime": "2:16:47",
+   "channel": "NCAA Championships",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "mY6fpPtJSSo",
+   "title": "Kutztown vs. East Stroudsburg: 2026 NCAA DII field hockey championship | FULL REPLAY",
+   "runtime": "2:23:40",
+   "channel": "NCAA Championships",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "lbqXWekj6Ik",
+   "title": "CSUSB vs. Fort Hays State: 2026 NCAA DII men's soccer championship | FULL REPLAY",
+   "runtime": "2:04:39",
+   "channel": "NCAA Championships",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "r3Z1Vn3RcWI",
+   "title": "WashU vs. Calvin: 2026 DIII women's soccer championship | FULL REPLAY",
+   "runtime": "2:13:37",
+   "channel": "NCAA Championships",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "BuL-l9lu_QY",
+   "title": "Christopher Newport vs. Middlebury: 2026 DIII field hockey championship | FULL REPLAY",
+   "runtime": "1:39:51",
+   "channel": "NCAA Championships",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "LAFHq0y4V70",
+   "title": "Wisconsin–River Falls vs. North Central: 2025 DIII football Stagg Bowl | FULL REPLAY",
+   "runtime": "2:08:53",
+   "channel": "NCAA Championships",
+   "category": "recent",
+   "oembed_status": 200,
+   "note": "2025 season Stagg Bowl, played Jan 2026"
+  },
+  {
+   "video_id": "Fo_2E-5VCCo",
+   "title": "Ferris State vs. Harding: 2025 DII football championship | FULL REPLAY",
+   "runtime": "2:12:30",
+   "channel": "NCAA Championships",
+   "category": "recent",
+   "oembed_status": 200,
+   "note": "2025 season title game, played Dec 2025"
+  },
+  {
+   "video_id": "wEiTykYZaek",
+   "title": "Texas vs. TCU: 2026 NCAA women’s volleyball second round | FULL REPLAY",
+   "runtime": "1:57:04",
+   "channel": "NCAA Championships",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "-l05X_22_Ik",
+   "title": "FOOTBALL: CEDAR CREEK at MAINLAND",
+   "runtime": "2:43:36",
+   "channel": "Cape-Atlantic LIVE",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "lb6ajYZJEX0",
+   "title": "CAL TOURNAMENT FINALS: OCEAN CITY vs. ATLANTIC CITY (B); WILDWOOD CATHOLIC vs. MIDDLE TOWNSHIP (G)",
+   "runtime": "4:00:07",
+   "channel": "Cape-Atlantic LIVE",
+   "category": "recent",
+   "oembed_status": 200,
+   "note": "doubleheader (boys + girls finals) in one stream"
+  },
+  {
+   "video_id": "U9qw50kUwZQ",
+   "title": "Catholic Central vs. Orchard Lake St. Mary's LIVE | Michigan High School Hockey | STATE CHAMPS!",
+   "runtime": "2:20:06",
+   "channel": "State Champs! Sports Network",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "xozFx4p-0v4",
+   "title": "South Side at North Side | 2026-27 Boys Basketball | SummitCitySports",
+   "runtime": "1:44:46",
+   "channel": "SummitCitySports",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "ekJjK9VzQ-s",
+   "title": "Allan Hancock vs Sequoias College Men's Basketball LIVE 12/11/26 - Coach Carr Classic",
+   "runtime": "1:55:42",
+   "channel": "NorCal SportsTV",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "KspowX34Dhs",
+   "title": "MBB: Dickinson State vs. Rocky Mountain",
+   "runtime": "2:29:15",
+   "channel": "Blue Hawk Sports Network",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "ToxKxeIXh6g",
+   "title": "Truett McConnell vs. Columbia College | Regular Season Men's College Basketball 12-9-26",
+   "runtime": "1:50:34",
+   "channel": "Southeast Sports Network",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "6YS5HSz2eEI",
+   "title": "Wylie Football vs Argyle (November 20, 2026)",
+   "runtime": "3:51:55",
+   "channel": "Wylie Bulldog Productions",
+   "category": "recent",
+   "oembed_status": 200,
+   "note": "includes pregame"
+  },
+  {
+   "video_id": "hSmBbAvsMQ8",
+   "title": "Maple Valley High vs. Stockbridge High | MHSAA High School Basketball 12-11-26",
+   "runtime": "2:12:24",
+   "channel": "National Sports Broadcast Network",
+   "category": "recent",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "nKu7ZN1yZLk",
+   "title": "1977 IHSAA State Championship: Carmel 53, East Chicago Washington 52",
+   "runtime": "1:23:59",
+   "channel": "IHSAA",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "r67SYSUeUpo",
+   "title": "1978 IHSAA State Championship: Muncie Central 65, Terre Haute South 64 (OT)",
+   "runtime": "1:40:59",
+   "channel": "IHSAA",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "C1u5nAxeULY",
+   "title": "1979 IHSAA State Championship: Muncie Central 64, Anderson 60",
+   "runtime": "1:26:01",
+   "channel": "IHSAA",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "0XatNauCOvA",
+   "title": "1980 IHSAA State Championship: Indianapolis Broad Ripple 73, New Albany 66",
+   "runtime": "1:40:38",
+   "channel": "IHSAA",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "wEMK1qcYNNM",
+   "title": "1986 IHSAA State Championship: Marion 75, Anderson 56",
+   "runtime": "1:46:52",
+   "channel": "IHSAA",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "lngvIlFxAnk",
+   "title": "1981 IHSA Boys Basketball Class AA Championship Game: Quincy (Sr.) vs. Maywood (Proviso East)",
+   "runtime": "1:45:01",
+   "channel": "IHSA Archives",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "Q5_4ieX-Tpw",
+   "title": "1989 IHSA Boys Basketball Class AA Championship Game: East St. Louis (Lincoln) vs. Peoria (H.S.)",
+   "runtime": "1:42:29",
+   "channel": "IHSA Archives",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "k3HRPv3HL-s",
+   "title": "1991 IHSA Boys Basketball Class AA Championship Game: Maywood (Proviso East) vs. Peoria (Manual)",
+   "runtime": "1:44:15",
+   "channel": "IHSA Archives",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "H5UN96fbhJk",
+   "title": "1992 IHSA Boys Basketball Class AA Championship Game: Maywood (Proviso East) vs. Peoria (Richwoods)",
+   "runtime": "1:38:45",
+   "channel": "IHSA Archives",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "u-DQeVJvKTE",
+   "title": "1995 IHSA Boys Basketball Class AA Championship Game: Peoria (Manual) vs. Harvey (Thornton)",
+   "runtime": "1:50:29",
+   "channel": "IHSA Archives",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "dhOjX78ELPc",
+   "title": "2002 Class A Final - Pontiac Northern v. Detroit Redford",
+   "runtime": "1:34:32",
+   "channel": "MHSAASPORTS",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "C-EV1g6FA0M",
+   "title": "2006 Class A Final - Arthur Hill v. Okemos",
+   "runtime": "2:05:16",
+   "channel": "MHSAASPORTS",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "JN8eRsJU1ZQ",
+   "title": "2009 Class A Final - Detroit Pershing v. Kalamazoo Central",
+   "runtime": "2:05:01",
+   "channel": "MHSAASPORTS",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "l3LV_NUpokU",
+   "title": "1998 KHSAA Sweet 16 Championship | Scott County vs Paintsville",
+   "runtime": "1:24:46",
+   "channel": "Hoops State",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "DlG7oSYL3Os",
+   "title": "1979 National Championship game: Michigan State vs Indiana State (Full game)",
+   "runtime": "1:22:34",
+   "channel": "March Madness",
+   "category": "classic",
+   "oembed_status": 200
+  },
+  {
+   "video_id": "Xt1Lzz9vurU",
+   "title": "1996 Stagg Bowl | Mount Union Wins Second NCAA Championship (Full Game)",
+   "runtime": "2:42:06",
+   "channel": "universitymountunion",
+   "category": "classic",
+   "oembed_status": 200
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Indiana SRN",
+   "channel_id": "UCaaYFfKOBTd-ubT5vimfiEg",
+   "reason": "Streams HS + D3 HCAC free, but embedding disabled (oEmbed 401) on every video tested"
+  },
+  {
+   "name": "Berkshire Sports Network",
+   "channel_id": "UCX5p-H8Mr6JqajO6tRxRLtQ",
+   "reason": "New MA HS channel; oEmbed 401 (embedding disabled)"
+  },
+  {
+   "name": "Zaleski Sports",
+   "channel_id": "UCJAJv3Hc8LxkwQ5TPcJ8hqQ",
+   "reason": "WI HS streamer but no game streams on channel in 2026 (only weather streams); not usable now"
+  },
+  {
+   "name": "UPSL/APSL soccer and youth (11u) streams on SESN/NSBN/NorCal",
+   "reason": "Not high school or college"
+  },
+  {
+   "name": "Fan re-uploads (e.g. 2014 Stagg Bowl by 'LL', 2011 KHSAA final by RCHS1966)",
+   "reason": "Unofficial uploaders; left out for takedown risk"
+  },
+  {
+   "name": "FloSports Channel on YouTube",
+   "reason": "Flo-owned; excluded per brief"
+  }
+ ]
+}

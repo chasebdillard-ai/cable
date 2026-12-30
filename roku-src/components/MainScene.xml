@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Cable for Roku 3.0.1 (2026-12-16): a SceneGraph copy of the Cable web app's TV experience (Fire TV / Google TV / phone).
+     Layers, back to front: theme background, the one picture (Video, placed into the active screen's preview slot or full
+     screen), screens (built in code), TV overlays, modals, toasts. -->
+<component name="MainScene" extends="Scene">
+  <interface>
+    <field id="exitApp" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/Util.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Guard.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Util3.brs" />
+  <script type="text/brightscript" uri="pkg:/components/UI.brs" />
+  <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Store.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Data.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Modal.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Intro.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Nav.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Home.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Guide.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Live.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Vod.brs" />
+  <script type="text/brightscript" uri="pkg:/components/OnDemand.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Odx.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Search.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Mine.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Settings.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Perks.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Acct.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Points.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Features.brs" />
+  <script type="text/brightscript" uri="pkg:/components/CwSync.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Remote.brs" />
+  <script type="text/brightscript" uri="pkg:/components/GuideCh.brs" />
+  <script type="text/brightscript" uri="pkg:/components/NewsCh.brs" />
+  <children>
+    <Poster id="bg" width="1920" height="1080" loadDisplayMode="scaleToFill" />
+    <Group id="vlayer">
+      <Rectangle id="vblack" width="1920" height="1080" color="0x000000FF" visible="false" />
+      <Video id="video" width="1920" height="1080" enableUI="false" visible="false" />
+      <Group id="vover" />
+    </Group>
+    <Group id="screens" />
+    <Group id="overlays" />
+    <Group id="modals" />
+    <Group id="toasts" />
+  </children>
+</component>

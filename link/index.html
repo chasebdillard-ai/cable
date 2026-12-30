@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* Cable moved to Cloudflare (2026-12-21): github.io forwards browsers to watch.cable-tv.workers.dev and carries this device's saved data (profiles, Perks/After Dark unlocks, favorites, settings) in the hop. ES5. */(function(){try{var L=location,h=L.hostname;if(h==="chasebdillard-ai.github.io"&&!/[?&]nomove=1/.test(L.search)){var d={},i,k;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);var v=localStorage.getItem(k);if(v!==null&&v.length<200000){d[k]=v}}}catch(e){}var p=L.pathname.replace(/^\/cable/,"")||"/",j=JSON.stringify(d),q="";if(j.length>2&&j.length<1500000){q="#lsmig="+encodeURIComponent(j)}else if(L.hash){q=L.hash}L.replace("https://watch.cable-tv.workers.dev"+p+L.search+q);return}if(/^#lsmig=/.test(L.hash)){var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o){if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k])}}localStorage.setItem("cable_moved","1");history.replaceState(null,"",L.pathname+L.search)}}catch(e){}})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sign in your TV</title>
-<meta name="description" content="Sign in to Cable or WrestleWorld+ on your Fire TV or Google TV from your phone.">
+<meta name="description" content="Sign in to Cable or WrestleWorld+ on your Roku, Fire TV or Google TV from your phone or computer.">
 <meta name="theme-color" content="#0b0e17">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="../icon-180.png">
+<link rel="icon" href="../wiz/favicon-32.png?v=wz1" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="../wiz/icon-180.png?v=wz1">
 <style>
 @font-face{font-family:Jost;src:url(../remote/jost.woff2) format("woff2");font-weight:400 800}
 *{box-sizing:border-box}
@@ -30,15 +32,18 @@ button.go:disabled{opacity:.55}
 .tabs button.on{background:#fff;color:#0a1a4a}
 .found{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:#7dff4a;font-weight:700}
 .done{text-align:center}.done .big{font-size:64px;line-height:1;color:#7dff4a}
+.who{font-size:18px;line-height:1.35;margin:4px 0 2px}.who small{display:block;color:#c9d6ff;font-size:14px;word-break:break-all}
+.alt{display:block;width:100%;margin-top:12px;background:none;border:0;color:#9fd8ff;font:600 16px Jost,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .fine{margin-top:16px;text-align:center;font-size:13px;color:#ffffff99}
 [hidden]{display:none!important}
 </style>
+<script src="../holiday.js"></script>
 </head>
 <body>
 <main>
-  <div class="brand" id="brand"><img src="../cable-logo-w.svg" alt="Cable"></div>
+  <div class="brand" id="brand"><img src="../cable-logo.png" alt="Cable"></div>
   <h1>Sign in your TV</h1>
-  <p class="sub" id="sub">No typing with the remote. Open Sign In on your TV, choose Sign in with your phone, and enter the code it shows.</p>
+  <p class="sub" id="sub">No typing with the remote. Enter the code your TV shows (on Roku: Settings &gt; Cable account, or the Cable+ screen; on Fire TV and Google TV: Sign In &gt; Sign in with your phone).</p>
 
   <form class="card" id="s1" autocomplete="off" novalidate>
     <label for="code">Code on your TV</label>
@@ -60,65 +65,177 @@ button.go:disabled{opacity:.55}
     <div class="fine">Same free account as Cable, WrestleWorld+, WWE Unlimited, TNA Stream and Blockbuster+. Your password goes only to the account server, never to the TV.</div>
   </form>
 
+  <div class="card" id="s2r" hidden>
+    <div class="found">&#10003; <span id="tvn2">Found your Roku</span></div>
+    <div class="who">Signed in on this device as <b id="whoN"></b><small id="whoE"></small></div>
+    <button class="go" type="button" id="goR">Sign in my Roku</button>
+    <button class="alt" type="button" id="other">Use a different account</button>
+    <div class="err" id="e2r" role="alert"></div>
+  </div>
+
   <div class="card done" id="s3" hidden>
     <div class="big">&#10003;</div>
     <h1 id="dn">Your TV is signed in</h1>
-    <p class="sub" style="margin:6px 0 0">You can put your phone away. Enjoy the show!</p>
+    <p class="sub" style="margin:6px 0 0" id="dsub">You can put your phone away. Enjoy the show!</p>
   </div>
 </main>
 <script>
 (function () {
   "use strict";
-  var SB = "https://cubbuiahnhgfpdeubldu.supabase.co", SBK = "sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi", PHONE_DOMAIN = "phone.blockbuster-plus.app", NTFY = window.__TVL_NTFY || "https://ntfy.sh/";
+  var ACC = "https://cable-accounts.cable-tv.workers.dev", PHONE_DOMAIN = "phone.blockbuster-plus.app";
+  var BROKERS = window.__TVL_BROKERS || ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
   var APP = /[?&]app=ww\b/.test(location.search) ? "ww" : "cable", $ = function (s) { return document.getElementById(s); };
   if (APP === "ww") { document.body.className = "ww"; $("brand").innerHTML = '<img src="../../wrestleworld-plus/logo.svg" alt="WrestleWorld+">'; document.title = "Sign in your TV - WrestleWorld+"; }
   else document.title = "Sign in your TV - Cable";
-  var T = { topic: "", es: null, n: "", tvpk: "", waits: {} }, mode = "in";
+  var T = { topic: "", relay: null, n: "", tvpk: "", waits: {} }, mode = "in";
   function b64u(buf) { var s = "", b = new Uint8Array(buf), i; for (i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function ub64(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; var r = atob(s), b = new Uint8Array(r.length), i; for (i = 0; i < r.length; i++) b[i] = r.charCodeAt(i); return b; }
   function hex(buf) { var b = new Uint8Array(buf), s = "", i; for (i = 0; i < b.length; i++) s += (b[i] < 16 ? "0" : "") + b[i].toString(16); return s; }
   function rnd() { var r = new Uint8Array(12); crypto.getRandomValues(r); return b64u(r); }
-  function post(obj) { return fetch(NTFY + T.topic + "?cache=no", { method: "POST", body: JSON.stringify(obj), mode: "cors", credentials: "omit" }); }
+  function post(obj) { return T.relay ? T.relay.publish(obj) : 0; }
   function wait(t, ms) { return new Promise(function (ok, no) { T.waits[t] = ok; setTimeout(function () { if (T.waits[t] === ok) { delete T.waits[t]; no(new Error("timeout")); } }, ms); }); }
+  function mqttRelay(topic, onMsg) {
+    var dead = false, clients = [], readyOnce = false, enc = new TextEncoder(), dec = new TextDecoder(), readyResolve, readyReject;
+    var ready = new Promise(function (ok, no) { readyResolve = ok; readyReject = no; });
+    var tmr = setTimeout(function () { if (!readyOnce) readyReject(new Error("net")); }, 10000);
+    function cat(list) { var n = 0, i; for (i = 0; i < list.length; i++) n += list[i].length; var o = new Uint8Array(n), p = 0; for (i = 0; i < list.length; i++) { o.set(list[i], p); p += list[i].length; } return o; }
+    function eStr(s) { var b = enc.encode(s), o = new Uint8Array(2 + b.length); o[0] = b.length >> 8; o[1] = b.length & 255; o.set(b, 2); return o; }
+    function eLen(n) { var o = []; do { var d = n & 127; n >>= 7; if (n) d |= 128; o.push(d); } while (n); return new Uint8Array(o); }
+    function pkt(t, p) { return cat([new Uint8Array([t]), eLen(p.length), p]); }
+    function pubPkt(tp, s) { return pkt(0x30, cat([eStr(tp), enc.encode(s)])); }
+    function parsePub(d) {
+      var i = 1, m = 1, x; do { x = d[i++]; m *= 128; } while (x & 128);
+      var tl = (d[i] << 8) | d[i + 1]; i += 2 + tl; if (d[0] & 6) i += 2;
+      return dec.decode(d.subarray(i));
+    }
+    var fails = 0;
+    function openOne(url) {
+      var c = { ws: null, ok: false, ping: 0, buf: new Uint8Array(0), failed: false };
+      function fail() { if (!c.failed) { c.failed = true; fails++; if (!readyOnce && fails >= BROKERS.length) { clearTimeout(tmr); readyReject(new Error("net")); } } }
+      try {
+        var ws = new WebSocket(url, ["mqtt"]); ws.binaryType = "arraybuffer"; c.ws = ws;
+        ws.onopen = function () {
+          if (dead) return;
+          ws.send(pkt(0x10, cat([eStr("MQTT"), new Uint8Array([4, 2, 0, 30]), eStr("cblph-" + Math.random().toString(36).slice(2, 12))])));
+          c.ping = setInterval(function () { if (ws.readyState === 1) try { ws.send(new Uint8Array([0xC0, 0x00])); } catch (e) {} }, 20000);
+        };
+        ws.onmessage = function (ev) {
+          if (dead) return;
+          c.buf = cat([c.buf, new Uint8Array(ev.data)]);
+          while (c.buf.length >= 2) {
+            var idx = 1, mult = 1, len = 0, b;
+            do { if (idx >= c.buf.length) return; b = c.buf[idx++]; len += (b & 127) * mult; mult *= 128; } while (b & 128);
+            if (c.buf.length < idx + len) return;
+            var frame = c.buf.subarray(0, idx + len); c.buf = c.buf.subarray(idx + len);
+            var ft = frame[0] & 0xF0;
+            if (ft === 0x20) { if (frame[3] === 0) ws.send(pkt(0x82, cat([new Uint8Array([0, 1]), eStr(topic), new Uint8Array([0])]))); else fail(); }
+            else if (ft === 0x90) { c.ok = true; if (!readyOnce) { readyOnce = true; clearTimeout(tmr); readyResolve(); } }
+            else if (ft === 0x30) { onMsg(parsePub(frame)); }
+          }
+        };
+        ws.onerror = fail;
+        ws.onclose = function () { clearInterval(c.ping); c.ok = false; fail(); };
+      } catch (e) { fail(); }
+      return c;
+    }
+    BROKERS.forEach(function (u) { clients.push(openOne(u)); });
+    return {
+      ready: ready,
+      publish: function (obj) {
+        var data = pubPkt(topic, JSON.stringify(obj)), n = 0;
+        clients.forEach(function (c) { if (c.ok && c.ws && c.ws.readyState === 1) { try { c.ws.send(data); n++; } catch (e) {} } });
+        return n;
+      },
+      close: function () { dead = true; clearTimeout(tmr); clients.forEach(function (c) { clearInterval(c.ping); try { if (c.ws) c.ws.close(); } catch (e) {} }); }
+    };
+  }
   function open(topic) {
-    return new Promise(function (ok, no) {
-      if (T.es) try { T.es.close(); } catch (e) {}
-      var es = new EventSource(NTFY + topic + "/sse"), done = false; T.es = es; T.topic = topic;
-      function up() { if (!done) { done = true; ok(); } }
-      es.addEventListener("open", up); es.addEventListener("keepalive", up);
-      es.onmessage = function (ev) { var j, m; try { j = JSON.parse(ev.data); } catch (e) { return; } if (j.event === "open") return up(); if (j.event !== "message") return;
-        try { m = JSON.parse(j.message || ""); } catch (e) { return; } if (!m || m.n !== T.n) return; var w = T.waits[m.t]; if (w) { delete T.waits[m.t]; w(m); } };
-      es.onerror = function () { if (!done) { done = true; no(new Error("net")); } };
-      setTimeout(function () { if (!done) { done = true; no(new Error("net")); } }, 10000);
+    if (T.relay) try { T.relay.close(); } catch (e) {}
+    T.topic = topic;
+    T.relay = mqttRelay(topic, function (raw) {
+      var m; try { m = JSON.parse(raw); } catch (e) { return; }
+      if (!m || m.n !== T.n) return;
+      var w = T.waits[m.t]; if (w) { delete T.waits[m.t]; w(m); }
     });
+    return T.relay.ready;
   }
   // step 1: find the TV by its code
   var ci = $("code");
   ci.addEventListener("input", function () { var v = ci.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); ci.value = v.length > 3 ? v.slice(0, 3) + "-" + v.slice(3) : v; });
-  $("s1").addEventListener("submit", function (ev) {
-    ev.preventDefault(); var code = ci.value.toUpperCase().replace(/[^A-Z0-9]/g, ""), e1 = $("e1"), b = this.querySelector("button");
-    if (code.length !== 6) { e1.textContent = "Enter the 6-character code on your TV."; return; }
-    if (!window.crypto || !crypto.subtle || !window.EventSource) { e1.textContent = "This browser is too old. Try Safari or Chrome."; return; }
+  // Roku (Cable for Roku 4.1.0): the Roku's code lives on cable-accounts (/tv/check, /tv/approve); Fire TV / Google TV codes go
+  // over the MQTT relay as before. The page asks cable-accounts first and falls back to the relay.
+  function stored() { try { var j = JSON.parse(localStorage.getItem("hvplus_session") || "null"); return j && /^cas_/.test(j.access_token || "") ? j : null; } catch (e) { return null; } }
+  function get(path, tok) { return fetch(ACC + path, { headers: tok ? { Authorization: "Bearer " + tok } : {} }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.__st = r.status; return j; }); }); }
+  function rokuFound(code, dev) {
+    T.roku = code; T.dev = dev || "Roku";
+    $("s1").hidden = true; $("tvn").textContent = $("tvn2").textContent = "Found your " + T.dev;
+    var ss = stored();
+    function form() { $("s2r").hidden = true; $("s2").hidden = false; $("sub").textContent = "Sign in here and your " + T.dev + " signs in by itself."; setTimeout(function () { $("id").focus(); }, 50); }
+    if (!ss) return form();
+    get("/session", ss.access_token).then(function (j) {
+      if (j.__st !== 200 || !j.user) return form();
+      var md = j.user.user_metadata || {}; T.ss = ss;
+      $("whoN").textContent = md.display_name || String(j.user.email || "").split("@")[0]; $("whoE").textContent = /@phone\.blockbuster-plus\.app$/.test(j.user.email || "") ? (md.phone || "") : (j.user.email || "");
+      $("s2r").hidden = false; $("sub").textContent = "One tap and your " + T.dev + " is signed in to the same account.";
+      setTimeout(function () { $("goR").focus(); }, 50);
+    }, form);
+  }
+  function approve(tok) {
+    return fetch(ACC + "/tv/approve", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok }, body: JSON.stringify({ code: T.roku }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var er = new Error(j.msg || ("Error " + r.status)); er.code = j.error_code; throw er; } return j; }); });
+  }
+  function rokuDone(m) {
+    ["s1", "s2", "s2r"].forEach(function (id) { $(id).hidden = true; }); $("s3").hidden = false; $("sub").hidden = true;
+    $("dn").textContent = "Your " + (T.dev || "Roku") + " is signed in" + (m && m.name ? " as " + m.name : "");
+    $("dsub").innerHTML = "It picks up your account and Cable+ in a few seconds. You can put your phone away.<br><a href=\"../join\" style=\"color:#ffd200\">Get Cable+</a> if you don\u2019t have it yet.";
+  }
+  $("goR").addEventListener("click", function () {
+    var b = this, e = $("e2r"); e.textContent = ""; b.disabled = true; b.textContent = "Signing in your " + T.dev + "\u2026";
+    approve(T.ss.access_token).then(rokuDone, function (er) { e.textContent = friendly(er); b.disabled = false; b.textContent = "Sign in my Roku"; });
+  });
+  $("other").addEventListener("click", function () { $("s2r").hidden = true; $("s2").hidden = false; setTimeout(function () { $("id").focus(); }, 50); });
+  function findTv(code, e1, b) {
     e1.textContent = ""; b.disabled = true; b.textContent = "Looking for your TV\u2026";
-    crypto.subtle.digest("SHA-256", new TextEncoder().encode("tvlogin:" + code)).then(function (h) { return open("cbl-tvl-" + hex(h).slice(0, 32)); })
-      .then(function () { T.n = rnd(); var p = wait("pk", 9000); post({ t: "hi", n: T.n }); return p; })
+    return get("/tv/check?code=" + code).then(function (j) { return j.__st === 200 && j.ok ? j : null; }, function () { return null; }).then(function (j) {
+      if (j) { rokuFound(code, j.dev); b.disabled = false; b.textContent = "Continue"; return; }
+      if (!window.crypto || !crypto.subtle || !window.WebSocket) { e1.textContent = "No TV found with that code. Check the code on your TV."; b.disabled = false; b.textContent = "Continue"; return; }
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode("tvlogin:" + code)).then(function (h) { return open("cable-tvl/" + hex(h).slice(0, 32)); })
+      .then(function () {
+        T.n = rnd();
+        var p = wait("pk", 9000);
+        post({ t: "hi", n: T.n });
+        var rt = setTimeout(function () { if (T.waits.pk) post({ t: "hi", n: T.n }); }, 2000);
+        return p.then(function (m) { clearTimeout(rt); return m; }, function (e) { clearTimeout(rt); throw e; });
+      })
       .then(function (m) {
         T.tvpk = m.pk; $("tvn").textContent = "Found your " + (m.dev || "TV");
         $("s1").hidden = true; $("s2").hidden = false; $("sub").textContent = "Sign in here and your TV signs in by itself."; setTimeout(function () { $("id").focus(); }, 50);
       }, function (e) { e1.textContent = e.message === "net" ? "Can't connect right now. Check your internet and try again." : "No TV found with that code. Check the code on your TV (it changes every 10 minutes)."; })
       .then(function () { b.disabled = false; b.textContent = "Continue"; });
+    });
+  }
+  $("s1").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var code = ci.value.toUpperCase().replace(/[^A-Z0-9]/g, ""), e1 = $("e1"), b = this.querySelector("button");
+    if (code.length !== 6) { e1.textContent = "Enter the 6-character code on your TV."; return; }
+    findTv(code, e1, b);
   });
+  // the Roku's QR opens link/?c=CODE: fill it in and look it up
+  (function () { var m = /[?&]c=([A-Za-z0-9-]{6,7})\b/.exec(location.search); if (m) { ci.value = m[1].toUpperCase().replace(/[^A-Z0-9]/g, ""); ci.dispatchEvent(new Event("input")); findTv(ci.value.replace(/-/g, ""), $("e1"), $("s1").querySelector("button")); } })();
   // step 2: sign in (or create an account), then send the session to the TV
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (t) {
     t.addEventListener("click", function () { mode = t.getAttribute("data-m"); Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (x) { x.classList.toggle("on", x === t); });
       $("nmw").hidden = mode !== "up"; $("pw").setAttribute("autocomplete", mode === "up" ? "new-password" : "current-password"); $("go2").textContent = mode === "up" ? "Create account & sign in my TV" : "Sign in my TV"; $("e2").textContent = ""; });
   });
   function toEmail(id) { id = String(id || "").trim(); if (id.indexOf("@") > 0) return { email: id.toLowerCase(), phone: "" }; var dg = id.replace(/\D/g, ""); if (dg.length === 10) dg = "1" + dg; if (dg.length < 11) return null; return { email: "p" + dg + "@" + PHONE_DOMAIN, phone: "+" + dg }; }
-  function sb(path, body) { return fetch(SB + path, { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.text().then(function (t) { var j = {}; try { j = t ? JSON.parse(t) : {}; } catch (e) {} if (!r.ok) { var er = new Error(j.msg || j.error_description || j.message || ("Error " + r.status)); er.code = j.error_code || j.code; throw er; } return j; }); }); }
+  // Cable accounts Worker (moved off Supabase Auth 2026-12-23): POST /signup or /login returns {access_token, refresh_token, expires_at, user}
+  function sb(path, body) { return fetch(ACC + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.text().then(function (t) { var j = {}; try { j = t ? JSON.parse(t) : {}; } catch (e) {} if (!r.ok) { var er = new Error(j.msg || j.error_description || j.message || ("Error " + r.status)); er.code = j.error_code || j.code; throw er; } return j; }); }); }
   function friendly(e) { var m = String(e && e.message || ""), c = String(e && e.code || "");
+    if (/over_request_rate_limit/.test(c)) return m;
     if (/invalid_credentials|Invalid login/i.test(c + m)) return "That email/phone and password don't match.";
     if (/already|exists|registered/i.test(c + m)) return "That email or phone already has an account. Tap Sign in instead.";
     if (/weak|least 6|password/i.test(c + m)) return "Password needs at least 6 characters.";
+    if (/^not_found$/.test(c)) return "That code has expired. Your TV shows a new one \u2014 enter that.";
+    if (/session_not_found/.test(c)) return "Your sign-in here has expired. Tap \u201cUse a different account\u201d and sign in.";
     if (/timeout/.test(m)) return "Your TV didn't answer. Keep the code screen open on your TV and try again.";
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Can't reach the server. Check your connection.";
     return m || "Something went wrong. Try again."; }
@@ -128,9 +245,17 @@ button.go:disabled{opacity:.55}
     if (pw.length < 6) { e2.textContent = "Password needs at least 6 characters."; return; }
     e2.textContent = ""; b.disabled = true; b.textContent = "Signing in\u2026";
     var p = mode === "up"
-      ? sb("/auth/v1/signup", { email: who.email, password: pw, data: { display_name: ($("nm").value || "").trim() || (who.phone ? "Member" : who.email.split("@")[0]), phone: who.phone, signup_site: APP === "ww" ? "wrestleworld" : "cable" } })
-          .then(function (j) { var s = j && j.session && j.session.access_token ? j.session : j; return s && s.access_token ? s : sb("/auth/v1/token?grant_type=password", { email: who.email, password: pw }); })
-      : sb("/auth/v1/token?grant_type=password", { email: who.email, password: pw });
+      ? sb("/signup", { email: who.email, password: pw, data: { display_name: ($("nm").value || "").trim() || (who.phone ? "Member" : who.email.split("@")[0]), phone: who.phone, signup_site: APP === "ww" ? "wrestleworld" : "cable" } })
+          .then(function (j) { var s = j && j.session && j.session.access_token ? j.session : j; return s && s.access_token ? s : sb("/login", { email: who.email, password: pw }); })
+      : sb("/login", { email: who.email, password: pw });
+    if (T.roku) { // Roku: approve its code with this sign-in, then drop the phone's one-off session (the Roku gets its own)
+      p.then(function (s) {
+        if (!s || !s.access_token) throw new Error("Couldn't sign in.");
+        b.textContent = "Signing in your " + (T.dev || "Roku") + "\u2026";
+        return approve(s.access_token).then(function (m) { fetch(ACC + "/logout", { method: "POST", headers: { Authorization: "Bearer " + s.access_token } }).catch(function () {}); return m; });
+      }).then(rokuDone, function (e) { e2.textContent = friendly(e); b.disabled = false; b.textContent = label; });
+      return;
+    }
     p.then(function (s) {
       if (!s || !s.access_token) throw new Error("Couldn't sign in.");
       var u = s.user || {}, md = u.user_metadata || {};
@@ -145,7 +270,7 @@ button.go:disabled{opacity:.55}
       });
     }).then(function (m) {
       $("s2").hidden = true; $("s3").hidden = false; $("sub").hidden = true; $("dn").textContent = "Your TV is signed in" + (m && m.name ? " as " + m.name : "");
-      try { T.es.close(); } catch (e) {}
+      try { if (T.relay) T.relay.close(); } catch (e) {}
     }, function (e) { e2.textContent = friendly(e); b.disabled = false; b.textContent = label; });
   });
 })();

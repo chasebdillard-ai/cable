@@ -1,0 +1,28 @@
+name: Cable+ Christmas sale end (2026-12-26 midnight ET)
+
+# 2026-12-25 (Chase): one-day Cable+ sale, Monthly $5.50 for the first month, then $10/mo (perks.json card.promo).
+# The site already switches back by itself at 2026-12-26T05:00:00Z (perks.js / join.html / promo-cableplus.js compare the
+# clock to card.promo.ends). scripts/perks_square.py (perks-square.yml, dispatched every 5 min by cable-cron) deletes the
+# sale's Square payment link and removes card.promo once it has ended. This workflow is a backstop that runs that sync
+# right at/after midnight ET. It does nothing in any other year.
+on:
+  schedule:
+    - cron: '1 5 26 12 *'
+    - cron: '20 5 26 12 *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  end-sale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Run the Square sync (cleans up the ended sale)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(date -u +%Y)" != "2026" ]; then echo "not 2026, nothing to do"; exit 0; fi
+          gh workflow run perks-square.yml -R "$GITHUB_REPOSITORY"

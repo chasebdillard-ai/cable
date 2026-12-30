@@ -1,0 +1,81 @@
+name: Cable+ card subscriptions (Square sync)
+
+# 2026-12-23 (Chase): card subscriptions moved from Stripe to Square (Stripe closed Cable's account). Replaces
+# perks-stripe.yml, which was removed in the same commit (scripts/perks_stripe.py is kept only for reference).
+# Every 5 minutes this searches the active Square subscriptions on the 3 Cable+ plan variations in perks.json "card",
+# reads each subscriber's email and phone, and writes the member-code hashes of paid-up subscriptions into perks.json
+# (subs + codes/codes90/codes365), so web, the TV app and Roku unlock on their own; cancelled ones drop out.
+# card.ok is stamped only after Square answered. See scripts/perks_square.py.
+# The first step also syncs Roku Beta Project payments to the cable-beta Worker (POST /square-sync); its answer lists the
+# hashes of the paid spots' Roku Cable+ codes, which scripts/rokubeta_codes.py keeps in perks.json codes90 until each
+# code's end date (2026-12-24, Chase).
+# Needs the repo secret SQUARE_ACCESS_TOKEN (Square production access token, app "Cable+"). Without it this does nothing
+# and card checkout hides itself 48 h after the last good sync.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # 2026-12-30: last step dispatches wrestleworld-square.yml
+
+concurrency:
+  group: perks-square
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SQUARE_LOCATION_ID: LS259Q4EWA3ER
+    steps:
+      - uses: actions/checkout@v4
+      # 2026-12-24 (Chase): Roku Beta Project ($10 one-time spots). The cable-beta Worker reads the Roku Beta payments from
+      # Square with this token for the length of the request (never stored), matches them to spot holds, tops up the pool of
+      # per-hold checkout links and deletes links of paid/expired holds. See workers/cable-beta/worker.js.
+      - name: Roku Beta payments -> cable-beta
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$SQUARE_ACCESS_TOKEN" ]; then echo "::warning::SQUARE_ACCESS_TOKEN not set; Roku Beta payments are not syncing."; exit 0; fi
+          code=$(curl -s -o /tmp/beta.json -w '%{http_code}' --max-time 90 -X POST https://cable-beta.cable-tv.workers.dev/square-sync \
+            -H "X-Square-Token: $SQUARE_ACCESS_TOKEN" -H 'User-Agent: cable-perks-square-action')
+          python3 -c "import json;j=json.load(open('/tmp/beta.json'));print({k:j.get(k) for k in ('new','paid','holds','left','pool','made','deleted','beta_payments','full','general','auto_refund','errors','error','outcomes')})" || cat /tmp/beta.json
+          [ "$code" = "200" ] || { echo "::warning::cable-beta /square-sync returned $code"; exit 1; }
+      - name: Sync Square subscriptions -> perks.json, commit when changed
+        env:
+          SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_REPLY_TO: ${{ secrets.MAIL_REPLY_TO }}
+        run: |
+          python3 scripts/test_perks_square.py && python3 scripts/test_rokubeta_codes.py
+          if [ -z "$SQUARE_ACCESS_TOKEN" ]; then echo "::warning::SQUARE_ACCESS_TOKEN secret is not set; card subscriptions are not syncing."; exit 0; fi
+          git config user.name "cable-bot"
+          git config user.email "cable-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/perks_square.py
+            python3 scripts/rokubeta_codes.py /tmp/beta.json || true
+            git add perks.json
+            git diff --cached --quiet && { echo "no change"; exit 0; }
+            git commit -q -m "Cable+: card subscriptions sync (Square)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1
+
+      # 2026-12-30 (Chase: WrestleWorld DLC packs on sale BEFORE launch, buyers redeem codes on their account right away): GitHub was running
+      # wrestleworld-square.yml's own 15-min schedule only about every 6 h, so this reliable 5-min run starts it too (mode sync, paid-only).
+      # Never fails this job; Cable+ steps above are unchanged.
+      - name: Start the WrestleWorld DLC sync
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run wrestleworld-square.yml -R "$GITHUB_REPOSITORY" -f mode=sync || echo "::warning::could not start wrestleworld-square.yml"

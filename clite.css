@@ -1,0 +1,10 @@
+/* Cable Lite (Dec 18 2026): html.clite, switched in Settings > Cable Lite (clite.js). Off by default.
+   Animations and transitions jump straight to their end state (so anything that animates in still shows up),
+   no blur, no drop shadows except on the highlighted / selected item (TV remotes rely on that ring).
+   The BottomLine ticker crawl keeps moving (it is the content, not decoration). */
+html.clite *:not(.tk-rail),html.clite *:not(.tk-rail)::before,html.clite *:not(.tk-rail)::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+html.clite *,html.clite *::before,html.clite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.clite *:not(.focus):not(.sel):not(:focus):not(.cx-on):not(.on):not(.cur):not(.active):not(.kb-on),html.clite *:not(.focus):not(.sel):not(:focus):not(.cx-on):not(.on):not(.cur):not(.active):not(.kb-on)::before,html.clite *:not(.focus):not(.sel):not(:focus):not(.cx-on):not(.on):not(.cur):not(.active):not(.kb-on)::after{box-shadow:none!important}
+html.clite #cbump .cbp-gl,html.clite #cable-ambi{display:none!important}
+html.clite #ps28 *,html.clite #ssm *,html.clite #cpop,html.clite #cpop *{filter:none!important}
+html.clite *{will-change:auto!important}

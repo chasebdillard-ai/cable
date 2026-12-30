@@ -1,0 +1,12 @@
+{
+ "v": 1,
+ "note": "WrestleWorld DLC unlock-code hashes (One More Run WWOMR + paid packs, e.g. Passport WWPSP): sha256('ww-omr-code-v1|' + code)[:24]. Paid, unrefunded only.",
+ "item": "omr",
+ "items": [
+  "omr",
+  "passport"
+ ],
+ "salt": "ww-omr-code-v1|",
+ "hashes": [],
+ "ok": "2026-12-30T20:17:11Z"
+}

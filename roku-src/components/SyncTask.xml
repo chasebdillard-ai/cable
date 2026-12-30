@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- "Import from phone": pulls the web app's encrypted profile sync payload (sync.js / pfsync.js) for a 6-character code. -->
+<component name="SyncTask" extends="Task">
+  <interface>
+    <field id="code" type="string" />
+    <field id="profiles" type="array" />
+    <field id="error" type="string" />
+    <field id="done" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/SyncTask.brs" />
+</component>

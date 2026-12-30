@@ -1,0 +1,89 @@
+name: Roku v2 data (guide, loops, overrides, On Demand)
+
+# Rebuilds roku/v2/** with scripts/build_roku.py so the Roku channel's override
+# window (now .. +10 days, weekly blocks included) never runs dry. Runs nightly after
+# the dead-source check, and whenever the lineup/catalog/perks change on main.
+on:
+  schedule:
+    - cron: "30 9 * * *" # 09:30 UTC = 4:30 AM EST, after dead-check (09:00 UTC)
+  push:
+    branches: [main]
+    paths:
+      - live.json
+      - catalog.json
+      - adds.json
+      - scripts/apply_adds.py
+      - epg.json
+      - perks.json
+      - dead.json
+      - mirrors.json
+      - scripts/check_parity.py
+      - scripts/fb_roku.py
+      - scripts/build_roku.py
+      - scripts/build_roku_v3.py
+      - scripts/build_roku_v4.py
+      - scripts/build_odx.py
+      - search/odx.json
+      - scripts/cache/**
+      - scripts/build_data.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roku-v2
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild web startup data (data/, scripts/DATA.md) and stamp index.html hashes
+        run: |
+          python3 scripts/apply_adds.py
+          python3 scripts/build_data.py
+          python3 scripts/sync_lineup.py || echo "::warning::sync_lineup.py validation failed (see above); data/ was still rebuilt"
+
+      - name: Build roku/v2
+        run: python3 scripts/build_roku.py
+
+      - name: Web vs Roku schedule parity (every channel, next 8 days)
+        id: parity
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium >/dev/null
+          python3 scripts/check_parity.py --days 8 --step 10
+
+      - name: Commit roku/v2 if it changed
+        run: |
+          git add -A roku/v2 data search index.html cable.m3u catalog.json live.json
+          if git diff --cached --quiet; then
+            echo "roku/v2 and data/ unchanged"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Roku v2 + web data/: rebuild guide, loops, overrides and On Demand"
+          # builders also touch tracked files outside the commit (scripts/__pycache__); drop them so pull --rebase can run
+          git checkout -- .
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Fail if web and Roku schedules differ
+        if: steps.parity.outcome == 'failure'
+        run: |
+          echo "::error::Web and Roku schedules differ (see the parity step). roku/v2 was still published so Roku data never runs dry."
+          exit 1

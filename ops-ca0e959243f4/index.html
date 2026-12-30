@@ -1,0 +1,365 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="Viewership"><meta name="theme-color" content="#050a1f"><title>Cable Viewership</title>
+<style>
+:root{--bg:#070a14;--card:#0f1424;--card2:#141a2e;--line:#1e2640;--tx:#eef2ff;--mu:#8a94b4;--mu2:#5d6684;--ac:#5b8cff;--ok:#2fd67b;--warn:#ffb340;--bad:#ff4d5e;--part:#ff8a3d;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}input{font:inherit}
+.hide{display:none!important}
+/* lock */
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(900px 500px at 50% -10%,#1b2a5c 0,transparent 60%),var(--bg)}
+.lk{width:100%;max-width:360px;text-align:center}.lk img{height:42px;margin-bottom:14px}.lk h1{font-size:22px;margin:0 0 4px}.lk p{color:var(--mu);margin:0 0 22px;font-size:14px}
+.lk input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);margin-bottom:10px;outline:none;transition:border .2s}.lk input:focus{border-color:var(--ac)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:14px;background:var(--ac);color:#fff;font-weight:650;width:100%;transition:transform .15s,opacity .2s}.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.5}
+.lnk{color:var(--ac);font-size:14px;margin-top:14px;display:inline-block}.lkmsg{min-height:20px;font-size:13px;margin:10px 0 0;color:var(--bad)}.lkmsg.ok{color:var(--ok)}
+/* shell */
+#app{min-height:100vh;padding:max(14px,env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;margin:2px 2px 14px}.top img{height:28px}.top h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.2px}
+.live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--mu);background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:99px}.live i{width:8px;height:8px;border-radius:50%;background:var(--mu2)}.live.on i{background:var(--ok);box-shadow:0 0 0 0 rgba(47,214,123,.6);animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(47,214,123,.55)}70%{box-shadow:0 0 0 8px rgba(47,214,123,0)}100%{box-shadow:0 0 0 0 rgba(47,214,123,0)}}
+.ib{width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}.ib svg{width:17px;height:17px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(9,12,24,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--mu2);padding:4px 0;position:relative;transition:color .2s}nav button svg{width:23px;height:23px}nav button.on{color:var(--tx)}
+nav .dot{position:absolute;top:0;left:calc(50% + 7px);min-width:16px;height:16px;border-radius:8px;background:var(--bad);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.pg{display:none;animation:fi .28s ease}.pg.on{display:block}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.ct{font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 0 12px;display:flex;align-items:center;gap:8px}.ct .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500}
+.hero{background:linear-gradient(145deg,#16244f 0,#0e1430 60%);border-color:#24356d;position:relative;overflow:hidden}
+.hero .big{font-size:68px;font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums}.hero .sub{color:#a9b6e0;margin-top:6px}
+.spark{position:absolute;right:0;bottom:0;left:0;height:70px;opacity:.9;pointer-events:none}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
+.tile b{display:block;font-size:24px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.5px}.tile span{color:var(--mu);font-size:12.5px}.tile small{display:block;color:var(--mu2);font-size:11.5px;margin-top:2px}
+.tile.alert b{color:var(--bad)}
+.devs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.dv{text-align:center;padding:10px 4px;border-radius:14px;background:var(--card2)}.dv svg{width:26px;height:26px;color:var(--ac)}.dv b{display:block;font-size:20px;margin-top:4px}.dv span{font-size:11.5px;color:var(--mu)}
+.bars .br{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13.5px}.bars .br .l{width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bars .br .t{flex:1;height:8px;background:var(--card2);border-radius:5px;overflow:hidden}.bars .br .t i{display:block;height:100%;background:linear-gradient(90deg,#3d6bff,#7aa2ff);border-radius:5px;transition:width .6s}.bars .br b{min-width:26px;text-align:right}
+.row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:15px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;transition:background .3s,transform .15s;width:100%;text-align:left}.row:active{transform:scale(.99)}
+.row.flash{animation:fl 1.2s}@keyframes fl{0%{background:#22408f}100%{background:var(--card)}}
+.lg{width:52px;height:34px;flex:none;display:flex;align-items:center;justify-content:center;background:#0a0e1c;border-radius:9px}.lg img{max-width:46px;max-height:28px}
+.mid{flex:1;min-width:0}.nm{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm .n{color:var(--ac);margin-right:6px;font-weight:700}.sm{color:var(--mu);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.dic{display:flex;gap:3px;margin-top:4px}.dic svg{width:15px;height:15px;color:var(--mu)}
+.cnt{font-size:22px;font-weight:800;min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.bdg{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.b-ok{background:rgba(47,214,123,.13);color:var(--ok)}.b-warn{background:rgba(255,179,64,.14);color:var(--warn)}.b-down{background:rgba(255,77,94,.16);color:var(--bad)}.b-partial{background:rgba(255,138,61,.15);color:var(--part)}.b-mu{background:var(--card2);color:var(--mu)}
+.st-playing{color:var(--ok)}.st-buffering,.st-tuning{color:var(--warn)}.st-snow,.st-error{color:var(--bad)}.st-paused,.st-locked,.st-slate,.st-intermission,.st-on-demand{color:var(--mu)}
+.al{border-radius:16px;padding:14px;margin-bottom:10px;border:1px solid var(--line);background:var(--card)}.al.down{border-color:rgba(255,77,94,.5);background:linear-gradient(135deg,rgba(255,77,94,.13),var(--card) 60%)}.al.partial{border-color:rgba(255,138,61,.45);background:linear-gradient(135deg,rgba(255,138,61,.11),var(--card) 60%)}
+.al h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}.al p{margin:6px 0 0;color:var(--mu);font-size:13px}.al .pl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:4px 9px;border-radius:99px;background:var(--card2);color:#c7d0ee;border:1px solid var(--line)}
+.empty{color:var(--mu2);text-align:center;padding:26px 10px;font-size:14px}
+.feed .it{display:flex;gap:10px;padding:9px 2px;border-bottom:1px solid #141a2c;font-size:13.5px}.feed .it:last-child{border:0}.feed .ic{width:26px;height:26px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px}
+.feed .tm{margin-left:auto;color:var(--mu2);font-size:12px;white-space:nowrap;padding-left:8px}
+.i-join{background:rgba(47,214,123,.14);color:var(--ok)}.i-leave{background:var(--card2);color:var(--mu)}.i-switch{background:rgba(91,140,255,.15);color:var(--ac)}.i-err{background:rgba(255,77,94,.15);color:var(--bad)}.i-rec{background:rgba(47,214,123,.14);color:var(--ok)}.i-alert{background:rgba(255,77,94,.25);color:#fff}.i-info{background:var(--card2);color:var(--mu)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:12px}.seg button{flex:1;padding:8px;border-radius:9px;font-size:13px;color:var(--mu)}.seg button.on{background:var(--card2);color:var(--tx)}
+.prog{height:6px;border-radius:4px;background:var(--card2);overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.btn2{padding:10px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:600;font-size:14px}
+/* sheet */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}#scrim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:88vh;overflow:auto;background:#0c1122;border-top-left-radius:24px;border-top-right-radius:24px;border:1px solid var(--line);padding:10px 16px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);-webkit-overflow-scrolling:touch}
+#sheet.on{transform:none}#sheet .grab{width:40px;height:5px;border-radius:3px;background:#2a3352;margin:0 auto 12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}.kv dt{color:var(--mu)}.kv dd{margin:0;text-align:right;word-break:break-word}
+.shh{display:flex;align-items:center;gap:12px;margin-bottom:14px}.shh .lg{width:64px;height:42px}.shh h2{margin:0;font-size:20px}.shh .x{margin-left:auto}
+.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}.mu-t{color:var(--mu)}
+@media(min-width:900px){
+ #app{padding:22px 28px 30px 112px;max-width:1500px}
+ nav{top:0;right:auto;width:88px;flex-direction:column;justify-content:flex-start;gap:10px;padding:90px 8px 20px;border-top:0;border-right:1px solid var(--line)}nav button{flex:none;padding:10px 0}
+ .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:start}.tiles{grid-template-columns:repeat(3,1fr)}
+ #sheet{left:auto;right:20px;bottom:20px;top:20px;width:440px;max-height:none;border-radius:22px;transform:translateX(110%)}#sheet.on{transform:none}#sheet .grab{display:none}
+ .rows2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+}
+</style><style id="porcelain">
+/* 2026-12-15: matches the new Cable logo (Cable Porcelain): deep navy, porcelain white, violet to electric blue, Nunito */
+@font-face{font-family:Nunito;src:url(../fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Nunito;src:url(../fonts/nunito-latin-ext.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1EFF,U+20A0-20AB,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#050a1f;--card:rgba(17,26,66,.78);--card2:rgba(28,40,96,.7);--line:rgba(170,190,255,.14);--tx:#f4f6fb;--mu:#9aa5c8;--mu2:#6a76a0;--ac:#5f8dff}
+html,body{font-family:Nunito,-apple-system,BlinkMacSystemFont,system-ui,Segoe UI,Roboto,sans-serif}
+body{background:radial-gradient(80% 50% at 10% -5%,rgba(107,77,255,.32),rgba(107,77,255,0) 60%),radial-gradient(80% 50% at 100% 105%,rgba(47,123,255,.22),rgba(47,123,255,0) 60%),linear-gradient(180deg,#0b1336,#050a1f 60%) fixed #050a1f}
+.card,.tile,.row{background:linear-gradient(180deg,rgba(26,36,86,.8),rgba(12,18,50,.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 18px rgba(0,0,20,.35)}
+.hero{background:linear-gradient(145deg,#3a2a9e 0,#1a2a7a 45%,#0c1440 100%);border-color:rgba(143,160,255,.35)}
+.btn{background:linear-gradient(135deg,#6b4dff,#2f7bff);box-shadow:0 6px 18px rgba(80,90,255,.35)}
+input:focus{border-color:#4f9bff;box-shadow:0 0 0 3px rgba(79,155,255,.25)}
+nav{background:rgba(6,10,32,.86)}
+nav button.on,nav button.o{color:#fff}
+.seg button.on{background:linear-gradient(135deg,rgba(107,77,255,.55),rgba(47,123,255,.55));color:#fff}
+.lg{background:#081033}
+.nm .n{color:#8fb4ff}
+.top img{height:30px}.lk img{height:52px}
+</style></head><body>
+
+<div id="lock" class="hide"><div class="lk">
+  <img src="../cable-logo.png" alt="Cable"><h1>Cable Viewership</h1><p id="lkp">Private. Sign in to continue.</p>
+  <form id="lkf" autocomplete="on">
+    <input id="lke" type="email" placeholder="Email" autocomplete="username" autocapitalize="off" required>
+    <input id="lkw" type="password" placeholder="Password" autocomplete="current-password" required minlength="8">
+    <input id="lkw2" class="hide" type="password" placeholder="Confirm password" autocomplete="new-password" minlength="8">
+    <button class="btn" id="lkb" type="submit">Sign in</button>
+  </form>
+  <div class="lkmsg" id="lkm"></div>
+  <button class="lnk" id="lkt" type="button">First time? Create account</button><br>
+  <button class="lnk" id="lkr" type="button" style="color:var(--mu)">Forgot password</button>
+</div></div>
+
+<div id="app" class="hide">
+  <div class="top"><img src="../cable-logo.png" alt=""><h1>Viewership</h1><div class="live" id="live"><i></i><span>Connecting…</span></div>
+    <button class="ib" id="out" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg></button></div>
+
+  <section class="pg on" id="p-ov"></section>
+  <section class="pg" id="p-ch"></section>
+  <section class="pg" id="p-he"></section>
+  <section class="pg" id="p-dv"></section>
+  <section class="pg" id="p-ac"></section>
+</div>
+<nav id="nav" class="hide">
+  <button data-p="ov" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</button>
+  <button data-p="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M8 21h8M9 2l3 3 3-3"/></svg>Channels</button>
+  <button data-p="he"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Health<span class="dot hide" id="hdot"></span></button>
+  <button data-p="dv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Devices</button>
+  <button data-p="ac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Activity</button>
+</nav>
+<div id="scrim"></div><div id="sheet"><div class="grab"></div><div id="shc"></div></div>
+
+<script src="../supabase.min.js?v=1"></script>
+<script src="engine.js?v=98b9844c"></script>
+<script>
+(function(){
+"use strict";
+/* Cable Viewership (2026-12-14). Private: Supabase Auth email+password, only ALLOWED_EMAIL gets in. Nothing loads and no Realtime
+   channel is joined until signed in. This page never tracks presence, so it is never counted as a viewer. */
+var ALLOWED_EMAIL="officialcable@protonmail.com";
+var SB="https://cubbuiahnhgfpdeubldu.supabase.co",SBK="sb_publishable_Sj8SNl5Zi0AwjxsIrNGNtQ_B--yHhYi";
+var $=function(i){return document.getElementById(i)},LS=window.localStorage;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
+function SJ(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
+var cli=supabase.createClient(SB,SBK,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"cable-viewership-auth",detectSessionInUrl:true}});
+
+/* ---------------- lock ---------------- */
+var mode="in",booted=false,REC=/type=recovery/.test(location.hash);
+function okEmail(s){return s&&String(s.user&&s.user.email||"").toLowerCase()===ALLOWED_EMAIL}
+function lockMsg(t,ok){$("lkm").textContent=t||"";$("lkm").className="lkmsg"+(ok?" ok":"")}
+function setMode(m){mode=m;var up=m==="up",rs=m==="reset";$("lkw2").classList.toggle("hide",!(up||rs));$("lkw2").required=up||rs;$("lke").classList.toggle("hide",rs);
+ $("lkb").textContent=up?"Create account":rs?"Set new password":"Sign in";$("lkt").textContent=up?"Have an account? Sign in":"First time? Create account";$("lkt").classList.toggle("hide",rs||LS.getItem("cvops_acct")==="1"&&!up);
+ $("lkp").textContent=up?"Create the dashboard account.":rs?"Choose a new password.":"Private. Sign in to continue.";$("lkw").autocomplete=up||rs?"new-password":"current-password";lockMsg("")}
+function showLock(msg){$("lock").classList.remove("hide");$("app").classList.add("hide");$("nav").classList.add("hide");setMode(mode==="reset"?"reset":"in");if(msg)lockMsg(msg)}
+$("lkt").onclick=function(){setMode(mode==="up"?"in":"up")};
+$("lkr").onclick=function(){var e=$("lke").value.trim().toLowerCase();if(e!==ALLOWED_EMAIL){lockMsg("Enter the dashboard's email first.");return}
+ cli.auth.resetPasswordForEmail(e,{redirectTo:location.href.split("#")[0]}).then(function(r){lockMsg(r.error?r.error.message:"If that account exists, a reset link is on its way to that inbox.",!r.error)})};
+$("lkf").onsubmit=function(ev){ev.preventDefault();var e=$("lke").value.trim().toLowerCase(),w=$("lkw").value,b=$("lkb");
+ if(mode==="reset"){if(w!==$("lkw2").value)return lockMsg("Passwords don't match.");b.disabled=true;cli.auth.updateUser({password:w}).then(function(r){b.disabled=false;if(r.error)return lockMsg(r.error.message);mode="in";REC=false;try{history.replaceState(null,"",location.pathname)}catch(e){}check()});return}
+ if(e!==ALLOWED_EMAIL){lockMsg("This dashboard is private.");return}
+ b.disabled=true;
+ if(mode==="up"){if(w!==$("lkw2").value){b.disabled=false;return lockMsg("Passwords don't match.")}
+  cli.auth.signUp({email:e,password:w}).then(function(r){b.disabled=false;if(r.error)return lockMsg(/registered|exists/i.test(r.error.message)?"That account already exists. Sign in instead.":r.error.message);
+   LS.setItem("cvops_acct","1");if(r.data&&r.data.session)check();else{setMode("in");lockMsg("Account created. Confirm it from the email sent to that inbox, then sign in.",true)}});return}
+ cli.auth.signInWithPassword({email:e,password:w}).then(function(r){b.disabled=false;if(r.error)return lockMsg(/invalid/i.test(r.error.message)?"Wrong email or password.":r.error.message);LS.setItem("cvops_acct","1");check()})};
+function check(){cli.auth.getSession().then(function(r){var s=r.data&&r.data.session;
+ if(REC){mode="reset";showLock();return}
+ if(!s)return showLock();
+ if(!okEmail(s)){cli.auth.signOut().then(function(){showLock("This account doesn't have access.")});return}
+ $("lock").classList.add("hide");$("app").classList.remove("hide");$("nav").classList.remove("hide");if(!booted){booted=true;boot()}})}
+cli.auth.onAuthStateChange(function(ev,s){if(ev==="PASSWORD_RECOVERY"){REC=true;mode="reset";showLock();setMode("reset")}else if(ev==="SIGNED_OUT"&&booted){location.reload()}});
+$("out").onclick=function(){try{if(rt)cli.removeChannel(rt)}catch(e){}cli.auth.signOut().then(function(){location.reload()})};
+
+/* ---------------- dashboard ---------------- */
+var rt=null,CH={},CHL=[],V={},prevV=null,errs=J("cvops_errs",[]),feed=J("cvops_feed",[]),alerts=J("cvops_alerts",[]),probe=J("cvops_probe",{}),S0,eng=new CVEngine.Engine(),health={},page="ov",sheet=null,dirty=1,connected=false;
+var IC={tv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="4.5" width="19" height="13" rx="2.5"/><path d="M8 21h8"/></svg>',phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',tablet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',computer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+var DCL={tv:"TVs",phone:"Phones",tablet:"Tablets",computer:"Computers"};
+var STN={playing:"Playing",buffering:"Buffering",tuning:"Tuning",snow:"Technical difficulties",error:"Error",paused:"Paused",locked:"Locked (Cable+)",slate:"Countdown slate",intermission:"Intermission","on-demand":"On Demand"};
+function day(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function loadStats(){var s=J("cvops_stats",null);if(!s||s.day!==day()){var y=s;s={day:day(),peak:0,peakAt:0,sess:{},devs:{},vmin:{},hours:[],spark:[]};if(y)SJ("cvops_yday",{day:y.day,peak:y.peak,sessions:Object.keys(y.sess||{}).length,vmin:y.vmin})}return s}
+S0=loadStats();
+function saveAll(){SJ("cvops_stats",S0);SJ("cvops_errs",errs.slice(0,250));SJ("cvops_feed",feed.slice(0,400));SJ("cvops_alerts",alerts.slice(0,150));SJ("cvops_probe",probe)}
+function tm(t){return t?new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):""}
+function tms(t){return t?new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit",second:"2-digit"}):""}
+function dur(ms){ms=Math.max(0,ms||0);var m=Math.floor(ms/6e4),h=Math.floor(m/60);if(ms<6e4)return Math.floor(ms/1e3)+"s";return h?h+"h "+(m%60)+"m":m+"m"}
+function ago(t){return t?dur(Date.now()-t)+" ago":""}
+function chn(c){var x=CH[c];return x?x.name:c||"?"}
+function logo(c){return c?'<div class="lg"><img loading="lazy" src="../logos/'+esc(c)+'.png" onerror="this.remove()"></div>':'<div class="lg">'+IC.tv+'</div>'}
+function devName(m){return (m.p||"Older app")+(m.md?" · "+m.md:"")}
+function addFeed(k,txt,extra){feed.unshift(Object.assign({k:k,t:Date.now(),x:txt},extra||{}));if(feed.length>400)feed.length=400;dirty=1}
+
+function boot(){
+ fetch("../live.json?t="+Math.floor(Date.now()/6e4)).then(function(r){return r.json()}).then(function(d){CHL=Array.isArray(d.ch)?d.ch:Object.values(d.ch);CHL.forEach(function(c){CH[c.id]=c});dirty=1}).catch(function(){});
+ Object.keys(probe).length||(probe={});
+ connect();
+ setInterval(minuteWork,15000);
+ setInterval(function(){runEngine();if(dirty||sheet)render()},2000);
+ document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){go(b.getAttribute("data-p"))}});
+ $("scrim").onclick=closeSheet;
+ window.addEventListener("hashchange",function(){if(!location.hash)closeSheet()});
+ render();
+}
+function go(p){page=p;document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-p")===p)});document.querySelectorAll(".pg").forEach(function(s){s.classList.toggle("on",s.id==="p-"+p)});window.scrollTo(0,0);dirty=1;render()}
+function setLive(on,t){$("live").className="live"+(on?" on":"");$("live").lastChild.textContent=t;connected=on}
+function connect(){
+ rt=cli.channel("cable-viewers",{config:{broadcast:{self:false}}});
+ rt.on("broadcast",{event:"cv"},function(x){onEvent(x.payload||{})})
+  .on("broadcast",{event:"hb"},function(x){var m=x.payload||{};if(m.sid){HB[m.sid]={m:m,t:Date.now()};onSync()}})
+  .on("broadcast",{event:"bye"},function(x){var m=x.payload||{};if(m.sid&&HB[m.sid]){delete HB[m.sid];onSync()}})
+  .subscribe(function(s){if(s==="SUBSCRIBED")setLive(1,"Live");else if(s==="CLOSED"||s==="CHANNEL_ERROR"||s==="TIMED_OUT"){setLive(0,"Reconnecting…");try{cli.removeChannel(rt)}catch(e){}rt=null;prevV=null;setTimeout(function(){if(!rt)connect()},4000)}});
+ // never calls track(), so this page is not counted as a viewer
+}
+var HB={};setInterval(function(){var now=Date.now(),ch=0;Object.keys(HB).forEach(function(k){if(now-HB[k].t>330000){delete HB[k];ch=1}});if(ch)onSync()},15000);
+// 2026-12-16: screens report by HTTP heartbeat (every 5 min + on change) instead of presence; first counts fill in over ~5 min after this page opens
+function onSync(){
+ var st={},n={},now=Date.now();Object.keys(HB).forEach(function(k){st[k]=[HB[k].m]});
+ Object.keys(st).forEach(function(k){if(/^ops-/.test(k))return;var m=st[k]&&st[k][0];if(!m||!m.c&&!m.od)return;n[k]=m});
+ if(prevV){
+  Object.keys(n).forEach(function(k){var m=n[k],o=prevV[k];
+   if(!o)addFeed("join",(m.od?"On Demand: "+m.od:chn(m.c)),{c:m.c,d:m.d,p:m.p,sid:k});
+   else if(o.c!==m.c||o.od!==m.od)addFeed("switch",(o.od?"On Demand":chn(o.c))+" → "+(m.od?"On Demand":chn(m.c)),{c:m.c,d:m.d,p:m.p,sid:k});});
+  Object.keys(prevV).forEach(function(k){if(!n[k]){var o=prevV[k];addFeed("leave",(o.od?"On Demand":chn(o.c))+(o.cs?" after "+dur(now-o.cs):""),{c:o.c,d:o.d,p:o.p,sid:k})}});
+ }
+ prevV=n;V=n;
+ Object.keys(n).forEach(function(k){var m=n[k];S0.sess[k]=1;if(m.dv)S0.devs[m.dv]=m.p||"Older app";
+  if(m.c&&m.s==="playing")eng.addPlay({c:m.c,dv:m.dv||k,t:now});
+  if(m.c&&(m.s==="snow"||m.s==="error")&&!recentErr(m.c,m.dv||k,now))eng.addError({c:m.c,dv:m.dv||k,p:m.p,d:m.d,ty:m.e||m.s,t:now});});
+ var tot=Object.keys(n).length;if(tot>S0.peak){S0.peak=tot;S0.peakAt=now}
+ dirty=1;
+}
+function recentErr(c,dv,now){return (eng.errs[c]||[]).some(function(e){return e.dv===dv&&now-e.t<6e4})} // a device stuck on an error screen counts again once a minute
+function onEvent(e){
+ var now=Date.now(),who=(e.p||"Device")+(e.b?" · "+e.b:"");e.rt=now;
+ if(e.k==="err"){errs.unshift(e);if(errs.length>250)errs.length=250;eng.addError({c:e.c,dv:e.dv||e.sid,p:e.p,d:e.d,ty:e.ty,t:now});addFeed("err",chn(e.c)+": "+label(e.ty),{c:e.c,d:e.d,p:e.p,sid:e.sid,det:e.det})}
+ else if(e.k==="rec"){eng.addPlay({c:e.c,dv:e.dv||e.sid,t:now});addFeed("rec",chn(e.c)+" playing again after "+dur(e.dn),{c:e.c,d:e.d,p:e.p,sid:e.sid})}
+ else if(e.k==="play"){eng.addPlay({c:e.c,dv:e.dv||e.sid,t:now})}
+ else if(e.k==="leave-bad"){addFeed("err",who+" gave up on "+chn(e.c)+" after "+dur(e.dn)+" of problems",{c:e.c,d:e.d,p:e.p,sid:e.sid})}
+ runEngine();
+}
+function label(t){t=String(t||"error");var L={snow:"Technical difficulties (all sources failed)",stall:"Stalled (buffering 20 s+)",timeout:"No picture after 45 s","hls-manifest":"Stream playlist failed","hls-segment":"Video segments failed","hls-decode":"Decode/codec error","hls-error":"Stream error","video-network":"Network error","video-decode":"Decode error","video-unsupported":"Format unsupported or CORS blocked","bad-no-picture":"No picture","bad-timeout":"Load timed out","user-report":"Viewer report (Cable Geeks)"};
+ if(L[t])return L[t];var m=t.match(/^youtube-(\d+)/);if(m)return "YouTube error "+m[1]+({2:" (bad id)",5:" (player)",100:" (removed)",101:" (embed blocked)",150:" (embed blocked)"}[m[1]]||"");return t}
+function runEngine(){var r=eng.evaluate(Date.now());health=r.status;
+ r.changes.forEach(function(ch){var a=ch.alert,nm=chn(a.c);
+  if(ch.kind==="open"){alerts.unshift({id:a.id,c:a.c,start:a.start,level:a.level,peak:a.peak,platforms:a.platforms.slice(),devices:a.devices,errors:a.errors,end:0});addFeed("alert",nm+" is "+(a.level==="down"?"DOWN":"failing on some devices")+" · "+a.platforms.join(", "),{c:a.c});buzz()}
+  else{var h=alerts.filter(function(x){return x.id===a.id})[0];if(h){h.level=a.level;h.peak=a.peak;h.platforms=a.platforms.slice();h.devices=a.devices;h.errors=a.errors;if(ch.kind==="close"){h.end=a.end;h.how=a.how}}
+   if(ch.kind==="close")addFeed("rec",nm+(a.how==="recovered"?" recovered":" cleared (no new reports)")+" · down "+dur(a.end-a.start),{c:a.c});
+   else if(ch.kind==="worse")addFeed("alert",nm+" is now DOWN",{c:a.c})}
+  dirty=1});
+ if(r.changes.length)saveAll()}
+function buzz(){try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}}
+function minuteWork(){ // every 15 s: viewer-minutes, sparkline, hourly peaks, day rollover
+ if(S0.day!==day()){S0=loadStats();alerts=alerts.slice(0,150)}
+ var now=Date.now(),vs=Object.keys(V).map(function(k){return V[k]});
+ vs.forEach(function(m){var c=m.c||"_od";S0.vmin[c]=(S0.vmin[c]||0)+.25});
+ var h=new Date().getHours();S0.hours[h]=Math.max(S0.hours[h]||0,vs.length);
+ if(!S0.spark.length||now-S0.spark[S0.spark.length-1][0]>=6e4){S0.spark.push([now,vs.length]);S0.spark=S0.spark.filter(function(p){return now-p[0]<=3*36e5})}
+ else S0.spark[S0.spark.length-1][1]=Math.max(S0.spark[S0.spark.length-1][1],vs.length);
+ saveAll();dirty=1}
+
+/* ---------------- render ---------------- */
+function viewers(){return Object.keys(V).map(function(k){var m=Object.assign({k:k},V[k]);return m})}
+function byChannel(){var g={};viewers().forEach(function(m){var c=m.c||"_od";(g[c]=g[c]||[]).push(m)});return Object.keys(g).map(function(c){return{c:c,v:g[c]}}).sort(function(a,b){return b.v.length-a.v.length||(+(CH[a.c]||{}).n||9e9)-(+(CH[b.c]||{}).n||9e9)})}
+function sparkSvg(){var p=S0.spark;if(p.length<2)return"";var mx=Math.max.apply(null,p.map(function(x){return x[1]}).concat([1])),w=300,h=70,n=p.length;
+ var pts=p.map(function(x,i){return[(i/(n-1))*w,h-4-(x[1]/mx)*(h-14)]}),d="M"+pts.map(function(q){return q[0].toFixed(1)+","+q[1].toFixed(1)}).join(" L");
+ return '<svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5b8cff" stop-opacity=".45"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L300,70 L0,70Z" fill="url(#sg)"/><path d="'+d+'" fill="none" stroke="#7aa2ff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
+function stBadge(c){var h=health[c];if(!h||h.level==="ok")return"";return '<span class="bdg b-'+h.level+'">'+(h.level==="down"?"Down":h.level==="partial"?"Partial":"Warning")+'</span>'}
+function devIcons(v){return '<div class="dic">'+v.slice(0,8).map(function(m){return '<span title="'+esc(devName(m))+'">'+(IC[m.d]||IC.computer)+'</span>'}).join("")+(v.length>8?'<span class="sm">+'+(v.length-8)+'</span>':"")+'</div>'}
+function chRow(g){var c=CH[g.c]||{},od=g.c==="_od",pg=(g.v.filter(function(m){return m.pg})[0]||{}).pg||"",bad=g.v.filter(function(m){return m.s==="snow"||m.s==="error"||m.s==="buffering"}).length;
+ return '<button class="row" data-ch="'+esc(g.c)+'">'+(od?'<div class="lg">▶</div>':logo(g.c))+'<div class="mid"><div class="nm">'+(od?"On Demand":'<span class="n">'+esc(c.n||"")+'</span>'+esc(c.name||g.c))+' '+stBadge(g.c)+'</div><div class="sm">'+esc(od?g.v.map(function(m){return m.od}).join(" · "):pg||c.tag||"")+(bad?' · <span class="bad-t">'+bad+' having trouble</span>':"")+'</div>'+devIcons(g.v)+'</div><div class="cnt">'+g.v.length+'</div></button>'}
+function devCounts(vs){var d={tv:0,phone:0,tablet:0,computer:0},p={};vs.forEach(function(m){d[m.d||"computer"]=(d[m.d||"computer"]||0)+1;var k=m.p||"Older app";p[k]=(p[k]||0)+1});return{d:d,p:p}}
+function barsHtml(obj,lim){var ks=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a]}).slice(0,lim||8),mx=ks.length?obj[ks[0]]:1;if(!ks.length)return'<div class="empty">Nothing yet.</div>';return '<div class="bars">'+ks.map(function(k){return '<div class="br"><span class="l">'+esc(k)+'</span><span class="t"><i style="width:'+Math.max(4,obj[k]/mx*100)+'%"></i></span><b>'+(Math.round(obj[k]*10)/10)+'</b></div>'}).join("")+'</div>'}
+function activeAlerts(){return alerts.filter(function(a){return !a.end})}
+function alertCard(a){var c=CH[a.c]||{},open=!a.end,lvl=open?a.level:"ok";
+ return '<div class="al '+(open?a.level:"")+'" data-ch="'+esc(a.c)+'"><h3>'+logo(a.c)+'<span style="flex:1;min-width:0">'+esc(c.n?c.n+" ":"")+esc(c.name||a.c)+'</span><span class="bdg b-'+(open?a.level:"ok")+'">'+(open?(a.level==="down"?"Down":"Partial"):a.how==="recovered"?"Recovered":"Cleared")+'</span></h3>'
+  +'<p>'+(open?"Since "+tm(a.start)+" ("+dur(Date.now()-a.start)+")":"Down "+tm(a.start)+" – "+tm(a.end)+" ("+dur(a.end-a.start)+")"+(a.how==="quiet"?" · no recovery seen, reports stopped":""))+' · '+a.devices+' device'+(a.devices===1?"":"s")+', '+a.errors+' error'+(a.errors===1?"":"s")+'</p>'
+  +'<div class="pl">'+a.platforms.map(function(p){return'<span class="chip">'+esc(p)+'</span>'}).join("")+'</div></div>'}
+function feedHtml(list,lim){if(!list.length)return'<div class="empty">No activity yet. Events show up here live.</div>';var I={join:"＋",leave:"−",switch:"⇄",err:"!",rec:"✓",alert:"⚠",info:"i"};
+ return '<div class="feed">'+list.slice(0,lim||60).map(function(f){return '<div class="it"><div class="ic i-'+f.k+'">'+I[f.k]+'</div><div style="min-width:0"><div>'+esc(f.x)+'</div>'+(f.p?'<div class="sm">'+esc(f.p)+(f.det?" · "+esc(f.det):"")+'</div>':"")+'</div><div class="tm">'+tm(f.t)+'</div></div>'}).join("")+'</div>'}
+
+function rOverview(){var vs=viewers(),tot=vs.length,dc=devCounts(vs),groups=byChannel(),aa=activeAlerts(),vm=0;Object.keys(S0.vmin).forEach(function(k){vm+=S0.vmin[k]});var watching=vs.filter(function(m){return m.c}).length;
+ var h='<div class="grid"><div>';
+ if(aa.length)h+='<div class="card" style="border-color:rgba(255,77,94,.5);cursor:pointer" data-go="he"><div class="ct" style="color:var(--bad)">⚠ '+aa.length+' channel'+(aa.length>1?"s":"")+' with problems<span class="r">View</span></div>'+aa.slice(0,3).map(function(a){return '<div class="sm" style="font-size:14px;color:var(--tx)">'+esc(chn(a.c))+' · '+(a.level==="down"?"down":"partial")+' since '+tm(a.start)+' · '+esc(a.platforms.join(", "))+'</div>'}).join("")+'</div>';
+ h+='<div class="card hero">'+sparkSvg()+'<div style="position:relative"><div class="ct" style="color:#a9b6e0">Live now</div><div class="big">'+tot+'</div><div class="sub">'+(tot===1?"viewer":"viewers")+' · '+watching+' on channels'+(tot-watching?' · '+(tot-watching)+' On Demand':"")+' · '+groups.length+' channel'+(groups.length===1?"":"s")+'</div><div style="height:46px"></div></div></div>';
+ h+='<div class="tiles"><div class="tile"><span>Peak today</span><b>'+S0.peak+'</b><small>'+(S0.peakAt?"at "+tm(S0.peakAt):"—")+'</small></div><div class="tile"><span>Sessions today</span><b>'+Object.keys(S0.sess).length+'</b><small>'+Object.keys(S0.devs).length+' devices</small></div>'
+  +'<div class="tile"><span>Watch time today</span><b>'+(vm>=60?(vm/60).toFixed(1)+"h":Math.round(vm)+"m")+'</b><small>viewer-'+(vm>=60?"hours":"minutes")+'</small></div><div class="tile'+(aa.length?" alert":"")+'"><span>Channel alerts</span><b>'+aa.length+'</b><small>'+alerts.filter(function(a){return a.start>=new Date().setHours(0,0,0,0)}).length+' today</small></div>'
+  +'<div class="tile"><span>Having trouble</span><b>'+vs.filter(function(m){return m.s==="snow"||m.s==="error"||m.s==="buffering"}).length+'</b><small>devices right now</small></div><div class="tile"><span>Installed app</span><b>'+vs.filter(function(m){return m.pwa}).length+'</b><small>of '+tot+' watching</small></div></div>';
+ h+='</div><div><div class="card"><div class="ct">Devices</div><div class="devs">'+["tv","phone","tablet","computer"].map(function(d){return '<div class="dv">'+IC[d]+'<b>'+dc.d[d]+'</b><span>'+DCL[d]+'</span></div>'}).join("")+'</div><div style="margin-top:12px">'+barsHtml(dc.p,6)+'</div></div>';
+ h+='<div class="card"><div class="ct">Top channels<span class="r"><button class="lnk" style="margin:0" data-go="ch">All</button></span></div>'+(groups.length?groups.slice(0,5).map(chRow).join(""):'<div class="empty">Nobody is watching right now.</div>')+'</div>';
+ h+='<div class="card"><div class="ct">Latest</div>'+feedHtml(feed,6)+'</div></div></div>';
+ return h}
+function rChannels(){var g=byChannel(),h='<div class="card" style="padding:12px 16px"><div class="ct" style="margin:0">'+g.length+' channel'+(g.length===1?"":"s")+' with viewers<span class="r">sorted by viewers</span></div></div>';
+ h+=g.length?'<div class="rows2">'+g.map(chRow).join("")+'</div>':'<div class="empty">Nobody is watching a channel right now.</div>';
+ var vm=S0.vmin,ks=Object.keys(vm);if(ks.length){var o={};ks.forEach(function(k){o[k==="_od"?"On Demand":chn(k)]=vm[k]});h+='<div class="card" style="margin-top:14px"><div class="ct">Viewer-minutes today</div>'+barsHtml(o,15)+'</div>'}
+ return h}
+function rHealth(){var aa=activeAlerts(),past=alerts.filter(function(a){return a.end}),warn=Object.keys(health).filter(function(c){return health[c].level==="warn"});
+ var h='<div class="grid"><div><div class="card"><div class="ct">Channel status</div>';
+ h+=aa.length?aa.map(alertCard).join(""):'<div class="al" style="border-color:rgba(47,214,123,.35)"><h3><span class="bdg b-ok">All clear</span></h3><p>No channel is failing for viewers right now.</p></div>';
+ if(warn.length)h+='<div class="ct" style="margin-top:14px">Watching</div>'+warn.map(function(c){var s=health[c];return '<button class="row" data-ch="'+esc(c)+'">'+logo(c)+'<div class="mid"><div class="nm">'+esc(chn(c))+' <span class="bdg b-warn">1 device</span></div><div class="sm">'+s.errors+' error'+(s.errors>1?"s":"")+' since '+tm(s.first)+' · '+esc(s.platforms.join(", "))+'</div></div></button>'}).join("");
+ h+='<p class="sm" style="white-space:normal;margin-top:10px">Down = error reports from 2+ devices, or 3+ from one device, within 5 minutes, with no device playing it since. Partial = the same, but another device is playing it fine (device-specific). Recovered when a device plays it again.</p></div>';
+ h+='<div class="card"><div class="ct">Stream check<span class="r">'+(probe.at?"last run "+tm(probe.at):"")+'</span></div><p class="sm" style="white-space:normal;margin:0 0 10px">Tests every live stream link from this device (playlist fetch with CORS, 8 s timeout). YouTube and web channels are skipped.</p>'
+  +'<button class="btn" id="pbtn"'+(probing?" disabled":"")+'>'+(probing?"Checking… "+probing.done+"/"+probing.total:"Check all streams")+'</button>'+(probing?'<div class="prog"><i style="width:'+(probing.done/probing.total*100)+'%"></i></div>':"");
+ if(probe.res){var bad=Object.keys(probe.res).filter(function(c){return !probe.res[c].ok}),ok=Object.keys(probe.res).length-bad.length;
+  h+='<div class="tiles" style="margin-top:12px"><div class="tile"><span>Reachable</span><b class="ok-t">'+ok+'</b></div><div class="tile"><span>Unreachable</span><b class="'+(bad.length?"bad-t":"")+'">'+bad.length+'</b></div></div>';
+  h+=bad.sort(function(a,b){return(+(CH[a]||{}).n||0)-(+(CH[b]||{}).n||0)}).map(function(c){var r=probe.res[c];return '<button class="row" data-ch="'+esc(c)+'">'+logo(c)+'<div class="mid"><div class="nm"><span class="n">'+esc((CH[c]||{}).n||"")+'</span>'+esc(chn(c))+'</div><div class="sm bad-t">'+esc(r.why)+'</div></div></button>'}).join("")}
+ h+='</div></div><div><div class="card"><div class="ct">Recent errors</div>'+(errs.length?'<div class="feed">'+errs.slice(0,25).map(function(e){return '<div class="it"><div class="ic i-err">!</div><div style="min-width:0"><div>'+esc(chn(e.c))+' · '+esc(label(e.ty))+'</div><div class="sm">'+esc((e.p||"")+(e.b?" · "+e.b:"")+(e.det?" · "+e.det:""))+'</div></div><div class="tm">'+tm(e.rt||e.t)+'</div></div>'}).join("")+'</div>':'<div class="empty">No errors reported.</div>')+'</div>';
+ h+='<div class="card"><div class="ct">Alert history</div>'+(past.length?past.slice(0,30).map(alertCard).join(""):'<div class="empty">No past alerts.</div>')+'</div></div></div>';
+ return h}
+function rDevices(){var vs=viewers().sort(function(a,b){return(a.ss||0)-(b.ss||0)}),dc=devCounts(vs),seen={};Object.keys(S0.devs).forEach(function(k){var p=S0.devs[k];seen[p]=(seen[p]||0)+1});
+ var h='<div class="grid"><div><div class="card"><div class="ct">Watching now · '+vs.length+'</div>';
+ h+=vs.length?vs.map(function(m){return '<button class="row" data-dv="'+esc(m.k)+'"><div class="lg">'+(IC[m.d]||IC.computer)+'</div><div class="mid"><div class="nm">'+esc(devName(m))+'</div><div class="sm">'+(m.od?"On Demand · "+esc(m.od):esc((CH[m.c]||{}).n||"")+" "+esc(m.nm||chn(m.c)))+'</div><div class="sm"><span class="st-'+esc(m.s||"")+'">● '+esc(STN[m.s]||m.s||"Watching")+'</span>'+(m.cs?" · "+dur(Date.now()-m.cs)+" on channel":"")+(m.ec?' · <span class="bad-t">'+m.ec+" err</span>":"")+'</div></div></button>'}).join(""):'<div class="empty">No devices watching.</div>';
+ h+='</div></div><div><div class="card"><div class="ct">Now by platform</div>'+barsHtml(dc.p,10)+'</div><div class="card"><div class="ct">Browsers now</div>'+barsHtml(vs.reduce(function(o,m){var b=m.b||"?";o[b]=(o[b]||0)+1;return o},{}),8)+'</div><div class="card"><div class="ct">Devices seen today · '+Object.keys(S0.devs).length+'</div>'+barsHtml(seen,12)+'</div></div></div>';
+ return h}
+function rActivity(){return '<div class="seg" id="fseg">'+["all","err","join"].map(function(k){return '<button data-f="'+k+'"'+(ff===k?' class="on"':"")+'>'+({all:"Everything",err:"Problems",join:"Joins & leaves"}[k])+'</button>'}).join("")+'</div><div class="card">'+feedHtml(feed.filter(function(f){return ff==="all"||ff==="err"&&/err|rec|alert/.test(f.k)||ff==="join"&&/join|leave|switch/.test(f.k)}),150)+'</div>'}
+var ff="all";
+function render(){dirty=0;var aa=activeAlerts().length;$("hdot").textContent=aa;$("hdot").classList.toggle("hide",!aa);
+ var y=window.scrollY,el=$("p-"+page),html={ov:rOverview,ch:rChannels,he:rHealth,dv:rDevices,ac:rActivity}[page]();
+ if(el.__h!==html){el.innerHTML=html;el.__h=html;window.scrollTo(0,y)}
+ if(sheet)renderSheet()}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-ch],[data-dv],[data-go],#pbtn,[data-f],[data-probe1]");if(!t)return;
+ if(t.id==="pbtn")return probeAll();
+ if(t.hasAttribute("data-probe1"))return probeOne(t.getAttribute("data-probe1"));
+ if(t.hasAttribute("data-f")){ff=t.getAttribute("data-f");return render()}
+ if(t.hasAttribute("data-go"))return go(t.getAttribute("data-go"));
+ if(t.hasAttribute("data-dv"))return openSheet({dv:t.getAttribute("data-dv")});
+ if(t.closest("#sheet")&&t.hasAttribute("data-ch")&&sheet&&sheet.c===t.getAttribute("data-ch"))return;
+ openSheet({c:t.getAttribute("data-ch")})});
+
+/* ---------------- detail sheet ---------------- */
+function openSheet(s){sheet=s;renderSheet();$("scrim").classList.add("on");$("sheet").classList.add("on");$("sheet").scrollTop=0}
+function closeSheet(){sheet=null;$("scrim").classList.remove("on");$("sheet").classList.remove("on")}
+function renderSheet(){var h;if(sheet.dv){var m=V[sheet.dv];h=m?devSheet(m,sheet.dv):'<div class="shh"><h2>Device left</h2><button class="ib x" id="shx">'+IC.x+'</button></div><div class="empty">This device stopped watching.</div>'}else h=chSheet(sheet.c);
+ var el=$("shc");if(el.__h!==h){el.innerHTML=h;el.__h=h}var x=$("shx");if(x)x.onclick=closeSheet}
+function kv(rows){return '<dl class="kv">'+rows.filter(function(r){return r[1]!==""&&r[1]!=null}).map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd>'}).join("")+'</dl>'}
+function chSheet(c){var ch=CH[c]||{},vs=viewers().filter(function(m){return(m.c||"_od")===c}),st=health[c],pr=probe.res&&probe.res[c],ce=errs.filter(function(e){return e.c===c}).slice(0,15),al=alerts.filter(function(a){return a.c===c}).slice(0,6),pg=(vs.filter(function(m){return m.pg})[0]||{}).pg;
+ var h='<div class="shh">'+(c==="_od"?'<div class="lg">▶</div>':logo(c))+'<div style="min-width:0"><h2>'+esc(c==="_od"?"On Demand":(ch.n?ch.n+" · ":"")+(ch.name||c))+'</h2><div class="sm">'+esc(pg||ch.tag||"")+'</div></div><button class="ib x" id="shx">'+IC.x+'</button></div>';
+ h+='<div class="tiles"><div class="tile"><span>Watching</span><b>'+vs.length+'</b></div><div class="tile"><span>Status</span><b style="font-size:17px;margin-top:5px">'+(st&&st.level!=="ok"?stBadge(c):'<span class="bdg b-ok">OK</span>')+'</b></div><div class="tile"><span>Today</span><b>'+Math.round(S0.vmin[c]||0)+'</b><small>viewer-minutes</small></div><div class="tile"><span>Stream check</span><b style="font-size:15px;margin-top:5px" class="'+(pr?pr.ok?"ok-t":"bad-t":"mu-t")+'">'+(pr?esc(pr.ok?"Reachable":pr.why):ch.hls?"Not checked":"n/a")+'</b><small>'+(pr?tm(pr.t):"")+'</small></div></div>';
+ if(ch.hls)h+='<button class="btn2" data-probe1="'+esc(c)+'" style="width:100%;margin-bottom:12px">'+(p1===c?"Checking…":"Check this stream now")+'</button>';
+ h+='<div class="card"><div class="ct">Devices on this channel</div>'+(vs.length?vs.map(function(m){return '<button class="row" data-dv="'+esc(m.k)+'"><div class="lg">'+(IC[m.d]||IC.computer)+'</div><div class="mid"><div class="nm">'+esc(devName(m))+'</div><div class="sm"><span class="st-'+esc(m.s||"")+'">● '+esc(STN[m.s]||m.s||"Watching")+'</span>'+(m.sa?" for "+dur(Date.now()-m.sa):"")+(m.cs?" · watching "+dur(Date.now()-m.cs):"")+'</div></div></button>'}).join(""):'<div class="empty">Nobody on it right now.</div>')+'</div>';
+ h+='<div class="card"><div class="ct">Recent errors</div>'+(ce.length?'<div class="feed">'+ce.map(function(e){return '<div class="it"><div class="ic i-err">!</div><div style="min-width:0"><div>'+esc(label(e.ty))+'</div><div class="sm">'+esc((e.p||"")+(e.b?" · "+e.b:"")+(e.det?" · "+e.det:""))+'</div></div><div class="tm">'+tm(e.rt||e.t)+'</div></div>'}).join("")+'</div>':'<div class="empty">None.</div>')+'</div>';
+ if(al.length)h+='<div class="card"><div class="ct">Alerts</div>'+al.map(alertCard).join("")+'</div>';
+ if(ch.hls)h+='<div class="sm" style="white-space:normal;word-break:break-all">Source: '+esc(String(ch.hls[0]).slice(0,140))+'</div>';
+ return h}
+function devSheet(m,k){var de=errs.filter(function(e){return e.sid===k||m.dv&&e.dv===m.dv}).slice(0,15),now=Date.now();
+ var h='<div class="shh"><div class="lg">'+(IC[m.d]||IC.computer)+'</div><div><h2>'+esc(m.p||"Older app version")+'</h2><div class="sm">'+esc([m.md,m.b].filter(Boolean).join(" · "))+'</div></div><button class="ib x" id="shx">'+IC.x+'</button></div>';
+ h+='<div class="card">'+kv([["Channel",m.od?"On Demand":'<a data-ch="'+esc(m.c)+'" style="color:var(--ac)">'+esc((m.n||(CH[m.c]||{}).n||"")+" "+(m.nm||chn(m.c)))+'</a>'],["Now",esc(m.od||m.pg||"")],["State",'<span class="st-'+esc(m.s||"")+'">'+esc(STN[m.s]||m.s||"—")+'</span>'+(m.sa?" · "+dur(now-m.sa):"")],["Player",esc({hls:"HLS stream",yt:"YouTube",web:"Web embed",rumble:"Rumble",radio:"Radio"}[m.k]||"")],
+  ["On this channel",m.cs?dur(now-m.cs)+" (since "+tm(m.cs)+")":""],["Session",m.ss?dur(now-m.ss)+" (since "+tm(m.ss)+")":""],["Errors this channel",m.ec?'<span class="bad-t">'+m.ec+'</span>'+(m.e?" · last: "+esc(label(m.e))+" "+ago(m.et):""):"0"],
+  ["Device type",esc(DCL[m.d]?DCL[m.d].replace(/s$/,""):"")],["Browser",esc(m.b||"")],["Installed app",m.pwa?"Yes (home screen)":m.pv?"No (browser)":""],["Screen",esc(m.m||"")],["Time zone",esc(m.tz||"")],["App version",esc(m.v||"")+(m.sw?" · SW "+esc(m.sw):"")],["Device id",'<span class="mu-t">'+esc(m.dv||k)+'</span>']])+'</div>';
+ h+='<div class="card"><div class="ct">Recent errors on this device</div>'+(de.length?'<div class="feed">'+de.map(function(e){return '<div class="it"><div class="ic i-err">!</div><div style="min-width:0"><div>'+esc(chn(e.c))+' · '+esc(label(e.ty))+'</div><div class="sm">'+esc(e.det||"")+'</div></div><div class="tm">'+tm(e.rt||e.t)+'</div></div>'}).join("")+'</div>':'<div class="empty">None.</div>')+'</div>';
+ return h}
+
+/* ---------------- stream check ---------------- */
+var probing=null,p1=null;
+function probeUrls(c){return(c.hls||[]).filter(function(x){return /^https?:/.test(x)})}
+function probeUrl(c){return probeUrls(c)[0]||null}
+function isAudio(u){return !/\.m3u8|\.mp4/i.test(u)}
+/* audio/radio streams never end and often lack CORS; <audio> plays them without CORS, so only check reachability */
+function probeAudio(u){var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){ac&&ac.abort()},8000),t0=Date.now();
+ return fetch(u,{mode:"no-cors",cache:"no-store",signal:ac&&ac.signal,referrerPolicy:"no-referrer"}).then(function(r){clearTimeout(to);try{ac&&ac.abort()}catch(e){}if(r.type!=="opaque"&&!r.ok&&r.status!==429)return{ok:false,why:"HTTP "+r.status};return{ok:true,ms:Date.now()-t0}})
+ .catch(function(e){clearTimeout(to);return{ok:false,why:e&&e.name==="AbortError"?"Timed out (8 s)":"Unreachable (network)"}})}
+/* a channel is only down if every one of its stream links fails */
+function probeCh(c){var us=probeUrls(c),i=0,first=null;function nx(){if(i>=us.length)return Promise.resolve(first||{ok:false,why:"No link"});var u=us[i++];return(isAudio(u)?probeAudio(u):probeOneUrl(u)).then(function(r){if(r.ok){if(i>1)r.why="Backup link working";return r}first=first||r;return nx()})}return nx()}
+function probeOneUrl(u){var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){ac&&ac.abort()},8000),t0=Date.now();
+ return fetch(u,{mode:"cors",cache:"no-store",signal:ac&&ac.signal,referrerPolicy:"no-referrer"}).then(function(r){clearTimeout(to);
+  if(r.status===429)return{ok:true,why:"Rate limited (429), not counted as down",ms:Date.now()-t0};if(!r.ok)return{ok:false,why:"HTTP "+r.status};
+  if(/\.mp4(\?|#|$)/i.test(u)){try{ac&&ac.abort()}catch(e){}return{ok:true,ms:Date.now()-t0}}
+  return r.text().then(function(t){return /#EXTM3U/.test(t.slice(0,2000))?{ok:true,ms:Date.now()-t0}:{ok:false,why:"Not a playlist"}})})
+ .catch(function(e){clearTimeout(to);return{ok:false,why:e&&e.name==="AbortError"?"Timed out (8 s)":"Blocked or unreachable (CORS/network)"}})}
+function probeAll(){if(probing)return;var list=CHL.filter(function(c){return probeUrl(c)});if(!list.length)return;probing={done:0,total:list.length};probe={at:Date.now(),res:{}};dirty=1;render();
+ var i=0,LIM=6;function next(){if(i>=list.length)return Promise.resolve();var c=list[i++];return probeCh(c).then(function(r){r.t=Date.now();probe.res[c.id]=r;probing.done++;dirty=1}).then(next)}
+ var w=[];for(var k=0;k<LIM;k++)w.push(next());Promise.all(w).then(function(){var bad=Object.keys(probe.res).filter(function(c){return !probe.res[c].ok}).length;addFeed("info","Stream check: "+bad+" of "+list.length+" unreachable");probing=null;saveAll();dirty=1;render()})}
+function probeOne(id){var c=CH[id];if(!c||p1)return;p1=id;renderSheet();probeCh(c).then(function(r){r.t=Date.now();probe.res=probe.res||{};probe.res[id]=r;p1=null;saveAll();dirty=1;render()})}
+
+check();
+})();
+</script></body></html>
