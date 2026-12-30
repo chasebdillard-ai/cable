@@ -276,6 +276,36 @@ function odTrack(ctx, request, resp, t0, tag) {
   return new Response(ts.readable, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
 }
 
+// 2026-12-30: Tubi FAST channels send no CORS headers on their segments, so hls.js (Android/desktop/TV browsers) can't play them.
+// /tubi/<channel uuid>.m3u8 and /tubip?u=<url> pass Tubi playlists, AES keys and segments through with CORS, rewriting every URI.
+// Only https *.tubi.io / *.tubi.video targets are allowed. Roku and iPhone can keep using Tubi directly.
+const TUBI_HOST = /(^|\.)(tubi\.io|tubi\.video)$/;
+function tubiPx(origin, u) { return origin + "/tubip?u=" + encodeURIComponent(u); }
+function tubiRewrite(text, base, origin) {
+  return text.split("\n").map(function (line) {
+    const l = line.trim();
+    if (!l) return line;
+    if (l.charAt(0) === "#") return line.replace(/URI="([^"]+)"/g, function (m, u) { return 'URI="' + tubiPx(origin, new URL(u, base).href) + '"'; });
+    return tubiPx(origin, new URL(l, base).href);
+  }).join("\n");
+}
+async function tubiProxy(request, target, origin) {
+  const h = { "Access-Control-Allow-Origin": "*", "Access-Control-Expose-Headers": "Content-Length, Content-Type" };
+  let t;
+  try { t = new URL(target); } catch (e) { return new Response("bad url", { status: 400, headers: h }); }
+  if (t.protocol !== "https:" || !TUBI_HOST.test(t.hostname)) return new Response("forbidden", { status: 403, headers: h });
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("method not allowed", { status: 405, headers: h });
+  const r = await fetch(t.href, { headers: { "User-Agent": request.headers.get("User-Agent") || "Mozilla/5.0" }, redirect: "follow" });
+  const ct = r.headers.get("content-type") || "";
+  if (/mpegurl/i.test(ct) || /\.m3u8$/i.test(new URL(r.url).pathname)) {
+    const body = r.ok ? tubiRewrite(await r.text(), r.url, origin) : await r.text();
+    return new Response(body, { status: r.status, headers: { ...h, "Content-Type": "application/vnd.apple.mpegurl", "Cache-Control": "no-store" } });
+  }
+  const oh = { ...h, "Content-Type": ct || "video/mp2t", "Cache-Control": r.headers.get("cache-control") || "public, max-age=60" };
+  const cl = r.headers.get("content-length"); if (cl) oh["Content-Length"] = cl;
+  return new Response(request.method === "HEAD" ? null : r.body, { status: r.status, headers: oh });
+}
+
 export default {
   async fetch(request, env, ctx) {
     odEnv = env;
@@ -298,6 +328,9 @@ export default {
       const t0 = Date.now();
       return odTrack(ctx, request, await env.ASSETS.fetch(request), t0, "pl");
     }
+    const tb = url.pathname.match(/^\/tubi\/([0-9a-f-]{36})\.m3u8$/);
+    if (tb) return tubiProxy(request, "https://live-manifest.production-public.tubi.io/live/" + tb[1] + "/playlist.m3u8", url.origin);
+    if (url.pathname === "/tubip") return tubiProxy(request, url.searchParams.get("u") || "", url.origin);
     if (url.pathname.startsWith("/ads/") && (request.method === "GET" || request.method === "HEAD")) return adsRange(request, env);
     const m = url.pathname.match(/^\/fb\/(\d{5,25})(?:\.mp4)?\/?$/);
     if (!m) return env.ASSETS.fetch(request);
