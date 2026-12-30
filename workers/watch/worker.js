@@ -97,9 +97,47 @@ async function adsRange(request, env) {
   return new Response(buf.slice(a, b + 1), { status: 206, headers: h });
 }
 
+
+// /od/<slug>/<name>.ts (2026-12-30): long On Demand titles too big for static assets (25 MiB/file) and git keep their HLS
+// playlist here as a static file (od/<slug>/index.m3u8, relative segment names) and their .ts segments on the GitHub
+// release "od-media-<slug>" (made by .github/workflows/od-media-release.yml). A segment path that matches no static file
+// lands here: streamed from the release with CORS (web hls.js) and kept in the edge cache, so Roku/web read one fast host.
+async function odSeg(request, ctx, slug, name) {
+  const cache = caches.default;
+  const key = new Request(new URL(request.url).origin + "/od/" + slug + "/" + name, { method: "GET" });
+  let hit = await cache.match(key);
+  if (!hit) {
+    const r = await fetch("https://github.com/chasebdillard-ai/cable/releases/download/od-media-" + slug + "/" + name, { redirect: "follow" });
+    if (r.status !== 200) return new Response("not found", { status: 404, headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
+    const h = new Headers();
+    h.set("Content-Type", "video/mp2t");
+    h.set("Cache-Control", "public, max-age=31536000, immutable");
+    h.set("Access-Control-Allow-Origin", "*");
+    h.set("Accept-Ranges", "bytes");
+    const len = r.headers.get("Content-Length");
+    if (len) h.set("Content-Length", len);
+    const resp = new Response(r.body, { status: 200, headers: h });
+    ctx.waitUntil(cache.put(key, resp.clone()));
+    if (request.method === "HEAD") return new Response(null, { status: 200, headers: h });
+    return resp;
+  }
+  if (request.headers.get("Range")) {
+    const ranged = await cache.match(new Request(key.url, { headers: { Range: request.headers.get("Range") } }));
+    if (ranged) return ranged;
+  }
+  if (request.method === "HEAD") return new Response(null, { status: 200, headers: hit.headers });
+  return hit;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const os = url.pathname.match(/^\/od\/([a-z0-9-]{2,40})\/([a-z0-9_-]{1,40}\.ts)$/);
+    if (os && (request.method === "GET" || request.method === "HEAD")) {
+      const a = await env.ASSETS.fetch(request);
+      if (a.status !== 404) return a;
+      return odSeg(request, ctx, os[1], os[2]);
+    }
     if (url.pathname.startsWith("/ads/") && (request.method === "GET" || request.method === "HEAD")) return adsRange(request, env);
     const m = url.pathname.match(/^\/fb\/(\d{5,25})(?:\.mp4)?\/?$/);
     if (!m) return env.ASSETS.fetch(request);
