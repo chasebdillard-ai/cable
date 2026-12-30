@@ -120,6 +120,7 @@ function odHdr(len) {
   return h;
 }
 function odKey(origin, slug, name) { return new Request(origin + "/od/" + slug + "/" + name + "?cv=" + OD_CV, { method: "GET" }); }
+let odLastErr = "";
 async function odOrigin(slug, name) { // whole segment bytes from the release, or null after 3 tries
   const u = "https://github.com/chasebdillard-ai/cable/releases/download/od-media-" + slug + "/" + name;
   for (let i = 0; i < 3; i++) {
@@ -132,12 +133,14 @@ async function odOrigin(slug, name) { // whole segment bytes from the release, o
         const buf = await r.arrayBuffer();
         clearTimeout(t);
         if (buf.byteLength > 0 && (!want || buf.byteLength === want)) return buf;
+        odLastErr = "short " + buf.byteLength + "/" + want;
       } else {
         clearTimeout(t);
+        odLastErr = "status " + r.status;
         if (r.status === 404) return null; // not on the release: no point retrying
         try { await r.body?.cancel(); } catch (e) {}
       }
-    } catch (e) {}
+    } catch (e) { odLastErr = "exc " + String(e && e.message || e).slice(0, 120); }
     await new Promise((res) => setTimeout(res, 300 * (i + 1)));
   }
   return null;
@@ -187,7 +190,7 @@ async function odSeg(request, ctx, slug, name) {
   }
   if (!hit) {
     hit = await odFill(origin, slug, name);
-    if (!hit) return new Response("segment temporarily unavailable", { status: 503, headers: { "Retry-After": "1", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
+    if (!hit) return new Response("segment temporarily unavailable", { status: 503, headers: { "X-OD-Err": odLastErr, "Retry-After": "1", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
   }
   if (request.method === "HEAD") return new Response(null, { status: 200, headers: hit.headers });
   if (range) {
