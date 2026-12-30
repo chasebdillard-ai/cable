@@ -668,7 +668,7 @@ https://streams.kqed.org/kqedradio
 #EXTINF:-1 tvg-id="radiowbez" tvg-chno="1105" channel-number="1105" tvg-name="WBEZ 91.5 FM" tvg-logo="https://watch.cable-tv.workers.dev/logos/radiowbez.png" group-title="Radio",WBEZ 91.5 FM
 https://stream.wbez.org/wbez128.mp3
 #EXTINF:-1 tvg-id="radiokexp" tvg-chno="1106" channel-number="1106" tvg-name="KEXP 90.3 FM" tvg-logo="https://watch.cable-tv.workers.dev/logos/radiokexp.png" group-title="Radio",KEXP 90.3 FM
-https://kexp-mp3-128.streamguys1.com/kexp128.mp3
+https://kexp.streamguys1.com/kexp160.aac
 #EXTINF:-1 tvg-id="radiokcrw" tvg-chno="1107" channel-number="1107" tvg-name="KCRW 89.9 FM" tvg-logo="https://watch.cable-tv.workers.dev/logos/radiokcrw.png" group-title="Radio",KCRW 89.9 FM
 https://streams.kcrw.com/kcrw_mp3
 #EXTINF:-1 tvg-id="radiokcrwe24" tvg-chno="1108" channel-number="1108" tvg-name="KCRW Eclectic24" tvg-logo="https://watch.cable-tv.workers.dev/logos/radiokcrwe24.png" group-title="Radio",KCRW Eclectic24
