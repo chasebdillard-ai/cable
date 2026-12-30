@@ -1,4 +1,6 @@
 name: WrestleWorld One More Run DLC (Square)
+# 2026-12-30 (Chase): paid packs can be bought before release (pre-order) and unlock on release day. pack=passport makes/reads the
+# Passport Pack link; sync always covers One More Run + every paid pack with a link (store/wrestleworld.json "packs").
 
 # 2026-12-29 5:27 AM ET (Chase): WrestleWorld 2027 base game costs nothing; One More Run (DLC) is $2.25 one-time, card only, Square.
 # Same SQUARE_ACCESS_TOKEN secret and Game by Cable location as Silent Oath (silent-oath-square.yml, untouched).
@@ -14,6 +16,10 @@ on:
         description: "diagnose | create-link | create-location | delete-old-links | sync"
         required: true
         default: "diagnose"
+      pack:
+        description: "empty = One More Run | passport = Passport Pack (create-link / diagnose)"
+        required: false
+        default: ""
       confirm:
         description: "yes = allow replacing a link / creating the location / deleting replaced WrestleWorld links"
         required: false
@@ -38,6 +44,7 @@ jobs:
         env:
           MODE: ${{ github.event.inputs.mode || 'sync' }}
           CONFIRM: ${{ github.event.inputs.confirm || 'no' }}
+          PACK: ${{ github.event.inputs.pack || '' }}
         run: |
           pip install -q cryptography
           python3 scripts/test_wrestleworld_square.py

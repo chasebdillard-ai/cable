@@ -51,3 +51,33 @@ assert w.read_spots(dict(cfg, old_links=[])) == {cfg["location"]: cfg["sales_sin
 prot = w.protected_link_ids()
 assert "ZCZFL4PM2QVK3MKB" in prot and "NJA3FKAU7IN5PTHJ" not in prot, "Silent Oath links must be protected"
 print("wrestleworld_square multi-location + protected-link tests PASS")
+# Passport Pack (extra paid pack, pre-order; Chase 2026-12-30): its own item view, its own note/reference/name, WWPSP codes, paid-only,
+# never mixed up with One More Run (same $2.25 price), combined outputs, box carries the release date
+pv = w.item_view(cfg, "passport")
+assert pv["item_id"] == "passport" and pv["price_cents"] == 225 and pv["code_prefix"] == "WWPSP" and pv["location"] == cfg["location"]
+assert pv["item_name"] == "GAME by Cable \u007c WRESTLEWORLD \u2013 Passport Pack (DLC, unlocks Feb 14, 2027)"
+assert pv.get("link_id") != cfg["link_id"] and pv.get("old_links") != cfg.get("old_links") and pv.get("url") != cfg["url"], "OMR link fields leak into the pack view"
+assert pv["release"] == "2027-02-14T00:00:00-05:00" and pv["redirect_url"].endswith("pack=passport")
+ov = w.item_view(cfg); assert ov["item_id"] == "omr" and ov["link_id"] == cfg["link_id"]
+pp = dict(base, id="pay9", note="GbC WRESTLEWORLD PSP")
+items = [ov, dict(pv, link_id="TESTPSP")]
+assert w.match_item(pp, items, {}) is items[1] and w.match_item(base, items, {}) is items[0]
+assert w.match_item(dict(pp, note="", order_id="o2"), items, {"o2": {"reference_id": "GBC-WW-PSP"}}) is items[1]
+assert w.match_item(dict(pp, note="", order_id="o2"), items, {"o2": {"line_items": [{"name": pv["item_name"]}]}}) is items[1]
+assert w.match_item(dict(pp, note="GbC SILENT OATH"), items, {}) is None
+for bad in ("APPROVED", "PENDING", "FAILED", "CANCELED"): assert not so.paid(dict(pp, status=bad), pv, 225)
+pc = w.make_code(key, "pay9", "WWPSP", "passport")
+assert w.valid_code_shape(pc, "WWPSP") and pc.startswith("WWPSP-") and not w.valid_code_shape(pc)
+assert w.make_code(key, "pay1") == c, "One More Run codes must not change"
+try:
+    bp, hp, _ = w.build_outputs(pv, [pp], who, {}, key)
+    kp, bidp = w.derive("a@b.co", "AB12")
+    box = w.unseal(kp, bp[bidp]); assert box["item"] == "passport" and box["code"] == pc and box["preorder"] and box["release_label"] == "February 14, 2027"
+    assert hp == [w.code_hash(pc)]
+    bp2, hp2, _ = w.build_outputs(pv, [], who, bp, key); assert bp2 == {} and hp2 == []      # refunded / failed -> no code
+    bo, _, _ = w.build_outputs(ov, [base], who, {}, key); assert w.unseal(kp, bo[bidp])["item"] == "omr" and "preorder" not in w.unseal(kp, bo[bidp])
+except ImportError:
+    print("cryptography not installed; passport seal checks skipped")
+assert [v["item_id"] for v in w.all_items(dict(cfg, packs={"passport": dict(cfg["packs"]["passport"], link_id="X")}))] == ["omr", "passport"]
+assert [v["item_id"] for v in w.all_items(dict(cfg, packs={"passport": {k: x for k, x in cfg["packs"]["passport"].items() if k not in ("link_id", "old_links")}}))] == ["omr"]
+print("wrestleworld_square passport pre-order tests PASS")
