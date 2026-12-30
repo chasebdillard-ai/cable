@@ -104,12 +104,12 @@ async function adsRange(request, env) {
 // lands here: fetched from the release with CORS (web hls.js) and kept in the edge cache, so Roku/web read one fast host.
 // 2026-12-30 hardening (Roku On Demand dropped back to the menu mid-movie and on resume): a GitHub hiccup used to become
 // a 404, which Roku's HLS player skips and then reports as the end of the title ("finished" -> back to On Demand).
-// Now: each origin fetch is retried (3 tries, 8 s each), the body is read whole and its length checked before anything is
-// sent or cached (no short segment ever reaches the player or the cache), a failure answers 503 + Retry-After (retried,
-// never "end of stream"), byte ranges work on a miss too, and every request keeps the next segments warm in this edge's
-// cache (read-ahead), so a slow or failed origin fetch is retried long before the player needs that segment.
-const OD_CV = "v2"; // cache-key version: bump to drop every cached segment at every edge
-const OD_AHEAD = 4; // segments kept warm ahead of the one being played
+// Now: each origin fetch is retried (3 tries, 8 s for headers), a failure answers 503 + Retry-After (retried, never "end
+// of stream"), byte ranges work on a miss too, and every request keeps the next 3 segments warm in this edge's cache
+// (read-ahead), so a slow or failed origin fetch is retried long before the player needs that segment. Bodies stream
+// (a first try that buffered whole segments ran the isolate out of memory under load).
+const OD_CV = "v3"; // cache-key version: bump to drop every cached segment at every edge
+const OD_AHEAD = 3; // segments kept warm ahead of the one being played
 function odHdr(len) {
   const h = new Headers();
   h.set("Content-Type", "video/mp2t");
@@ -121,38 +121,36 @@ function odHdr(len) {
 }
 function odKey(origin, slug, name) { return new Request(origin + "/od/" + slug + "/" + name + "?cv=" + OD_CV, { method: "GET" }); }
 let odLastErr = "";
-async function odOrigin(slug, name) { // whole segment bytes from the release, or null after 3 tries
+async function odOrigin(slug, name) { // the release's 200 response (body not read yet), or null after 3 tries
   const u = "https://github.com/chasebdillard-ai/cable/releases/download/od-media-" + slug + "/" + name;
   for (let i = 0; i < 3; i++) {
     try {
       const ac = new AbortController();
-      const t = setTimeout(() => ac.abort(), 8000);
+      const t = setTimeout(() => ac.abort(), 8000); // headers within 8 s
       const r = await fetch(u, { redirect: "follow", signal: ac.signal, headers: { "User-Agent": "cable-watch-worker" } });
-      if (r.status === 200) {
-        const want = +(r.headers.get("Content-Length") || 0);
-        const buf = await r.arrayBuffer();
-        clearTimeout(t);
-        if (buf.byteLength > 0 && (!want || buf.byteLength === want)) return buf;
-        odLastErr = "short " + buf.byteLength + "/" + want;
-      } else {
-        clearTimeout(t);
-        odLastErr = "status " + r.status;
-        if (r.status === 404) return null; // not on the release: no point retrying
-        try { await r.body?.cancel(); } catch (e) {}
-      }
+      clearTimeout(t);
+      if (r.status === 200 && r.body && +(r.headers.get("Content-Length") || 0) > 0) return r;
+      odLastErr = "status " + r.status;
+      try { await r.body?.cancel(); } catch (e) {}
+      if (r.status === 404) return null; // not on the release: no point retrying
     } catch (e) { odLastErr = "exc " + String(e && e.message || e).slice(0, 120); }
     await new Promise((res) => setTimeout(res, 300 * (i + 1)));
   }
   return null;
 }
-async function odFill(origin, slug, name) { // cache a segment if this edge lacks it; returns the cached Response or null
+// a segment from the release, streamed (no buffering: many viewers on one isolate must not run it out of memory);
+// the cache copy is a tee of the same stream, and the cache drops it if the body arrives short of its Content-Length
+async function odFill(ctx, origin, slug, name, wantBody) {
   const cache = caches.default, key = odKey(origin, slug, name);
   const hit = await cache.match(key);
-  if (hit) return hit;
-  const buf = await odOrigin(slug, name);
-  if (!buf) return null;
-  await cache.put(key, new Response(buf, { status: 200, headers: odHdr(buf.byteLength) }));
-  return new Response(buf, { status: 200, headers: odHdr(buf.byteLength) });
+  if (hit) { if (!wantBody) { try { await hit.body?.cancel(); } catch (e) {} } return hit; }
+  const r = await odOrigin(slug, name);
+  if (!r) return null;
+  const len = +r.headers.get("Content-Length");
+  if (!wantBody) { await cache.put(key, new Response(r.body, { status: 200, headers: odHdr(len) })); return true; }
+  const [b1, b2] = r.body.tee();
+  ctx.waitUntil(cache.put(key, new Response(b2, { status: 200, headers: odHdr(len) })).catch(() => {}));
+  return new Response(b1, { status: 200, headers: odHdr(len) });
 }
 function odNext(name, k) { // cf007.ts -> cf008.ts (same digit width)
   const m = name.match(/^(.*?)(\d+)\.ts$/);
@@ -160,11 +158,11 @@ function odNext(name, k) { // cf007.ts -> cf008.ts (same digit width)
   const n = String(+m[2] + k);
   return m[1] + (n.length < m[2].length ? "0".repeat(m[2].length - n.length) + n : n) + ".ts";
 }
-async function odAhead(origin, slug, name) {
+async function odAhead(ctx, origin, slug, name) {
   for (let k = 1; k <= OD_AHEAD; k++) {
     const nx = odNext(name, k);
     if (!nx) return;
-    try { const r = await odFill(origin, slug, nx); if (!r && k > 1) return; } catch (e) { return; }
+    try { const r = await odFill(ctx, origin, slug, nx, false); if (!r) return; } catch (e) { return; }
   }
 }
 function odRange(buf, range, h) {
@@ -181,7 +179,7 @@ function odRange(buf, range, h) {
 async function odSeg(request, ctx, slug, name) {
   const origin = new URL(request.url).origin;
   const cache = caches.default, key = odKey(origin, slug, name);
-  ctx.waitUntil(odAhead(origin, slug, name).catch(() => {}));
+  ctx.waitUntil(odAhead(ctx, origin, slug, name).catch(() => {}));
   const range = request.headers.get("Range");
   let hit = await cache.match(key);
   if (hit && range) {
@@ -189,7 +187,7 @@ async function odSeg(request, ctx, slug, name) {
     if (ranged && ranged.status === 206) return ranged;
   }
   if (!hit) {
-    hit = await odFill(origin, slug, name);
+    hit = await odFill(ctx, origin, slug, name, true);
     if (!hit) return new Response("segment temporarily unavailable", { status: 503, headers: { "X-OD-Err": odLastErr, "Retry-After": "1", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } });
   }
   if (request.method === "HEAD") return new Response(null, { status: 200, headers: hit.headers });
