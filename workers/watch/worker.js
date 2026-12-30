@@ -121,15 +121,42 @@ function odHdr(len) {
 }
 function odKey(origin, slug, name, cv) { return new Request(origin + "/od/" + slug + "/" + name + "?cv=" + (cv || OD_CV), { method: "GET" }); }
 let odLastErr = "";
-async function odOrigin(slug, name) { // the release's 200 response (body not read yet), or null after 3 tries
-  const u = "https://github.com/chasebdillard-ai/cable/releases/download/od-media-" + slug + "/" + name;
+// Packed titles (2026-12-30, .github/workflows/od-hls-batch.yml): a title's segments are concatenated into 1-3 big .ts files
+// on a release (hundreds of tiny assets per title don't scale: 1000 assets per release + upload rate limits). The static
+// od/<slug>/idx.json says where each segment is: {t: release tag, f: [pack file names], s: [[pack, offset, length], ...]};
+// sNNNN.ts = s[NNNN]. The origin fetch is then a byte range of the pack (206, exact length), cached as that segment
+// like any other, so players still see ordinary one-file-per-segment HLS. Slugs with no idx.json are the old layout
+// (one asset per segment on release od-media-<slug>), unchanged.
+const odIdx = new Map(); // slug -> {v: idx or null, at}
+async function odIdxGet(env, origin, slug) {
+  const c = odIdx.get(slug);
+  if (c && (c.v || Date.now() - c.at < 60000)) return c.v;
+  let v = null;
+  try {
+    const r = await env.ASSETS.fetch(new Request(origin + "/od/" + slug + "/idx.json"));
+    if (r.status === 200) { const j = await r.json(); if (j && j.t && j.f && j.s) v = j; } else { try { await r.body?.cancel(); } catch (e) {} }
+  } catch (e) {}
+  odIdx.set(slug, { v, at: Date.now() });
+  return v;
+}
+async function odOrigin(slug, name) { // the release's 200 (or exact 206 for a packed title) response, body not read yet; null after 3 tries
+  let u = "https://github.com/chasebdillard-ai/cable/releases/download/od-media-" + slug + "/" + name, want = 0;
+  const hd = { "User-Agent": "cable-watch-worker" }, ix = (odIdx.get(slug) || {}).v;
+  if (ix) {
+    const m = name.match(/^s(\d{4,5})\.ts$/), e = m && ix.s[+m[1]];
+    if (!e) { odLastErr = "no such segment"; return null; }
+    u = "https://github.com/chasebdillard-ai/cable/releases/download/" + ix.t + "/" + ix.f[e[0]];
+    hd.Range = "bytes=" + e[1] + "-" + (e[1] + e[2] - 1);
+    want = e[2];
+  }
   for (let i = 0; i < 3; i++) {
     try {
       const ac = new AbortController();
       const t = setTimeout(() => ac.abort(), 8000); // headers within 8 s
-      const r = await fetch(u, { redirect: "follow", signal: ac.signal, headers: { "User-Agent": "cable-watch-worker" } });
+      const r = await fetch(u, { redirect: "follow", signal: ac.signal, headers: hd });
       clearTimeout(t);
-      if (r.status === 200 && r.body && +(r.headers.get("Content-Length") || 0) > 0) return r;
+      const cl = +(r.headers.get("Content-Length") || 0);
+      if (r.body && (want ? r.status === 206 && cl === want : r.status === 200 && cl > 0)) return r;
       odLastErr = "status " + r.status;
       try { await r.body?.cancel(); } catch (e) {}
       if (r.status === 404) return null; // not on the release: no point retrying
@@ -195,6 +222,7 @@ function odRange(buf, range, h) {
 }
 async function odSeg(request, ctx, slug, name) {
   const u = new URL(request.url), origin = u.origin;
+  if (odEnv) await odIdxGet(odEnv, origin, slug); // packed title? (cached per isolate)
   // ?cold=<tag> (tests only): a separate cache key, to exercise the cold GitHub path at any edge without touching viewers' copies
   const ct = u.searchParams.get("cold"), cv = ct && /^[a-z0-9]{1,16}$/.test(ct) ? OD_CV + "-t" + ct : OD_CV;
   const cache = caches.default, key = odKey(origin, slug, name, cv);
@@ -326,7 +354,11 @@ export default {
     }
     if (url.pathname.startsWith("/od/") && url.pathname.endsWith(".m3u8")) {
       const t0 = Date.now();
-      return odTrack(ctx, request, await env.ASSETS.fetch(request), t0, "pl");
+      // playlists get CORS too (2026-12-30): the segments always had it, but a page on another origin (TV app shells,
+      // test pages) running hls.js could not read the playlist itself
+      const a = await env.ASSETS.fetch(request), pr = new Response(a.body, a);
+      pr.headers.set("Access-Control-Allow-Origin", "*");
+      return odTrack(ctx, request, pr, t0, "pl");
     }
     const tb = url.pathname.match(/^\/tubi\/([0-9a-f-]{36})\.m3u8$/);
     if (tb) return tubiProxy(request, "https://live-manifest.production-public.tubi.io/live/" + tb[1] + "/playlist.m3u8", url.origin);

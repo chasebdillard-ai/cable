@@ -1,0 +1,114 @@
+name: On Demand media to HLS packs (batch)
+
+# 2026-12-30: titles on slow single-connection hosts or in codecs some players can't decode are made into HLS here
+# (scripts/od_hls.py: transcode H.264/AAC 6 s segments, or copy when the file is already light and safe), packed into
+# 1-3 big .ts files per title and attached to a release (prerelease, so "latest" never moves). The watch Worker serves
+# /od/<slug>/sNNNN.ts as byte ranges of those packs using od/<slug>/idx.json; idx.json + index.m3u8 + master.m3u8 are
+# also attached as <slug>.idx.json / <slug>.index.m3u8 / <slug>.master.m3u8 and committed to od/<slug>/ afterwards
+# in one batch commit (this workflow never commits, so it never redeploys watch on its own).
+# Input items: JSON list of {"s": slug, "u": source URL, "g": release tag, "m": auto|copy|transcode, "c": 1080|720|480},
+# or "@<name>.json" = that asset of the prerelease "od-hls-queue" (big batches: dispatch inputs are size-limited).
+# At most 256 items per run (GitHub matrix limit).
+on:
+  workflow_dispatch:
+    inputs:
+      items: { required: true, description: "JSON list of {s,u,g,m,c}" }
+      preset: { required: false, default: "veryfast" }
+      parallel: { required: false, default: "15" }
+
+permissions:
+  contents: write
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      items: ${{ steps.p.outputs.items }}
+    steps:
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ITEMS: ${{ inputs.items }}
+        run: |
+          case "$ITEMS" in
+            @*) gh release download od-hls-queue -R "${{ github.repository }}" -p "${ITEMS#@}" -O items.json ;;
+            *) printf '%s' "$ITEMS" > items.json ;;
+          esac
+          python3 - <<'E'
+          import json, os
+          it = json.load(open("items.json"))
+          tags = sorted({x["g"] for x in it})
+          open("tags.txt", "w").write("\n".join(tags) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("items=" + json.dumps(it, separators=(",", ":")) + "\n")
+          E
+          while read -r t; do
+            [ -z "$t" ] && continue
+            gh release view "$t" -R "${{ github.repository }}" >/dev/null 2>&1 || \
+              gh release create "$t" -R "${{ github.repository }}" --prerelease --latest=false \
+                --title "$t" --notes "On Demand HLS packs (od-hls-batch.yml). Served through watch /od/<slug>/." || \
+              gh release view "$t" -R "${{ github.repository }}" >/dev/null
+          done < tags.txt
+
+  enc:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.parallel) }}
+      matrix:
+        it: ${{ fromJSON(needs.prep.outputs.items) }}
+    name: ${{ matrix.it.s }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/od_hls.py
+          sparse-checkout-cone-mode: false
+      - name: Skip if already done
+        id: skip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${{ matrix.it.g }}" -R "${{ github.repository }}" --json assets -q '.assets[].name' | grep -qx "${{ matrix.it.s }}.idx.json"; then
+            echo "done=1" >> "$GITHUB_OUTPUT"; echo "already on the release"; else echo "done=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Tools + disk
+        if: steps.skip.outputs.done == '0'
+        run: |
+          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y aria2 ffmpeg >/dev/null
+          sudo mkdir -p /mnt/w && sudo chown "$USER" /mnt/w
+          df -h /mnt / | cat
+      - name: Download
+        if: steps.skip.outputs.done == '0'
+        env:
+          SRC: ${{ matrix.it.u }}
+        run: |
+          cd /mnt/w
+          for i in 1 2 3; do
+            aria2c -q -x 16 -s 16 -k 8M --max-tries=20 --retry-wait=5 --timeout=60 -U "Mozilla/5.0 (cable od-hls)" -o src.bin "$SRC" && break
+            rm -f src.bin src.bin.aria2; sleep 20
+          done
+          ls -l src.bin
+      - name: Encode + pack
+        if: steps.skip.outputs.done == '0'
+        env:
+          X264_PRESET: ${{ inputs.preset }}
+        run: |
+          cd /mnt/w
+          python3 "$GITHUB_WORKSPACE/scripts/od_hls.py" src.bin "${{ matrix.it.s }}" out --tag "${{ matrix.it.g }}" --mode "${{ matrix.it.m || 'auto' }}" --cap "${{ matrix.it.c || 1080 }}"
+          rm -f src.bin
+          ls -l out
+      - name: Upload
+        if: steps.skip.outputs.done == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /mnt/w/out
+          s="${{ matrix.it.s }}"
+          cp idx.json "$s.idx.json"; cp index.m3u8 "$s.index.m3u8"; cp master.m3u8 "$s.master.m3u8"; cp info.json "$s.info.json"
+          for p in "$s"-p*.ts "$s.index.m3u8" "$s.master.m3u8" "$s.info.json"; do
+            for i in 1 2 3 4; do gh release upload "${{ matrix.it.g }}" "$p" --clobber -R "${{ github.repository }}" && break; sleep $((15*i)); done
+          done
+          # idx last: its presence marks the title complete
+          for i in 1 2 3 4; do gh release upload "${{ matrix.it.g }}" "$s.idx.json" --clobber -R "${{ github.repository }}" && break; sleep $((15*i)); done
+          gh release view "${{ matrix.it.g }}" -R "${{ github.repository }}" --json assets -q '.assets[]|select(.name|startswith("'"$s"'"))|[.name,.size]|@tsv'
