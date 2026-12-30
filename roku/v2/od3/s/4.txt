@@ -1891,60 +1891,60 @@ unsolved mysteries may 4 & may 11 1994	67361
 unsolved mysteries october 13 1993	67362
 unsolved mysteries october 18 1989	67363
 unsolved mysteries october 3rd 1990	67364
-worlds most amazing videos s1 e1	67365
-worlds most amazing videos s1 e2	67366
-worlds most amazing videos s1 e3	67367
-worlds most amazing videos s1 e4	67368
-worlds most amazing videos s1 e5	67369
-worlds most amazing videos s1 e6	67370
-worlds most amazing videos s1 e7	67371
-worlds most amazing videos s1 e8	67372
-worlds most amazing videos s1 e9	67373
-worlds most amazing videos s1 e10	67374
-worlds most amazing videos s1 e11	67375
-worlds most amazing videos s1 e12	67376
-worlds most amazing videos s1 e13	67377
-worlds most amazing videos s2 e1	67378
-worlds most amazing videos s2 e2	67379
-worlds most amazing videos s2 e3	67380
-worlds most amazing videos s2 e4	67381
-worlds most amazing videos s2 e5	67382
-worlds most amazing videos s2 e6	67383
-worlds most amazing videos s2 e7	67384
-worlds most amazing videos s2 e8	67385
-worlds most amazing videos s2 e10	67386
-worlds most amazing videos s2 e11	67387
-worlds most amazing videos s2 e12	67388
-worlds most amazing videos s2 e13	67389
-worlds most amazing videos s3 e1	67390
-worlds most amazing videos s3 e2	67391
-worlds most amazing videos s3 e3	67392
-worlds most amazing videos s3 e5	67393
-worlds most amazing videos s3 e6	67394
-worlds most amazing videos s3 e7	67395
-worlds most amazing videos s3 e8	67396
-worlds most amazing videos s4 e1	67397
-worlds most amazing videos s4 e4	67398
-worlds most amazing videos s4 e6	67399
-worlds most amazing videos s4 e8	67400
-worlds most amazing videos s4 e9	67401
-worlds most amazing videos s4 e10	67402
-worlds most amazing videos s4 e11	67403
-worlds most amazing videos s4 e12	67404
-worlds most amazing videos s4 e13	67405
-worlds most amazing videos s4 e14	67406
-worlds most amazing videos s4 e16	67407
-worlds most amazing videos s4 e17	67408
-worlds most amazing videos s4 e18	67409
-worlds most amazing videos s5 e1	67410
-worlds most amazing videos s5 e3	67411
-worlds most amazing videos s5 e5	67412
-worlds most amazing videos s5 e6	67413
-worlds most amazing videos s5 e7	67414
-worlds most amazing videos s5 e8	67415
-worlds most amazing videos s5 e9	67416
-worlds most amazing videos s5 e11	67417
-worlds most amazing videos s5 e12	67418
+worlds most amazing videos s1 e1 worlds most amazing videos	67365
+worlds most amazing videos s1 e2 worlds most amazing videos	67366
+worlds most amazing videos s1 e3 worlds most amazing videos	67367
+worlds most amazing videos s1 e4 worlds most amazing videos	67368
+worlds most amazing videos s1 e5 worlds most amazing videos	67369
+worlds most amazing videos s1 e6 worlds most amazing videos	67370
+worlds most amazing videos s1 e7 worlds most amazing videos	67371
+worlds most amazing videos s1 e8 worlds most amazing videos	67372
+worlds most amazing videos s1 e9 worlds most amazing videos	67373
+worlds most amazing videos s1 e10 worlds most amazing videos	67374
+worlds most amazing videos s1 e11 worlds most amazing videos	67375
+worlds most amazing videos s1 e12 worlds most amazing videos	67376
+worlds most amazing videos s1 e13 worlds most amazing videos	67377
+worlds most amazing videos s2 e1 worlds most amazing videos	67378
+worlds most amazing videos s2 e2 worlds most amazing videos	67379
+worlds most amazing videos s2 e3 worlds most amazing videos	67380
+worlds most amazing videos s2 e4 worlds most amazing videos	67381
+worlds most amazing videos s2 e5 worlds most amazing videos	67382
+worlds most amazing videos s2 e6 worlds most amazing videos	67383
+worlds most amazing videos s2 e7 worlds most amazing videos	67384
+worlds most amazing videos s2 e8 worlds most amazing videos	67385
+worlds most amazing videos s2 e10 worlds most amazing videos	67386
+worlds most amazing videos s2 e11 worlds most amazing videos	67387
+worlds most amazing videos s2 e12 worlds most amazing videos	67388
+worlds most amazing videos s2 e13 worlds most amazing videos	67389
+worlds most amazing videos s3 e1 worlds most amazing videos	67390
+worlds most amazing videos s3 e2 worlds most amazing videos	67391
+worlds most amazing videos s3 e3 worlds most amazing videos	67392
+worlds most amazing videos s3 e5 worlds most amazing videos	67393
+worlds most amazing videos s3 e6 worlds most amazing videos	67394
+worlds most amazing videos s3 e7 worlds most amazing videos	67395
+worlds most amazing videos s3 e8 worlds most amazing videos	67396
+worlds most amazing videos s4 e1 worlds most amazing videos	67397
+worlds most amazing videos s4 e4 worlds most amazing videos	67398
+worlds most amazing videos s4 e6 worlds most amazing videos	67399
+worlds most amazing videos s4 e8 worlds most amazing videos	67400
+worlds most amazing videos s4 e9 worlds most amazing videos	67401
+worlds most amazing videos s4 e10 worlds most amazing videos	67402
+worlds most amazing videos s4 e11 worlds most amazing videos	67403
+worlds most amazing videos s4 e12 worlds most amazing videos	67404
+worlds most amazing videos s4 e13 worlds most amazing videos	67405
+worlds most amazing videos s4 e14 worlds most amazing videos	67406
+worlds most amazing videos s4 e16 worlds most amazing videos	67407
+worlds most amazing videos s4 e17 worlds most amazing videos	67408
+worlds most amazing videos s4 e18 worlds most amazing videos	67409
+worlds most amazing videos s5 e1 worlds most amazing videos	67410
+worlds most amazing videos s5 e3 worlds most amazing videos	67411
+worlds most amazing videos s5 e5 worlds most amazing videos	67412
+worlds most amazing videos s5 e6 worlds most amazing videos	67413
+worlds most amazing videos s5 e7 worlds most amazing videos	67414
+worlds most amazing videos s5 e8 worlds most amazing videos	67415
+worlds most amazing videos s5 e9 worlds most amazing videos	67416
+worlds most amazing videos s5 e11 worlds most amazing videos	67417
+worlds most amazing videos s5 e12 worlds most amazing videos	67418
 thunder in paradise e03	67419
 thunder in paradise e04	67420
 thunder in paradise e05	67421
@@ -3686,7 +3686,7 @@ american idol s1 e1 auditions	69243
 trading spaces austin wyoming valley drive	69244
 the simple life s1 e2 dairy farmin divas	69245
 the mole s1 e1 skydiving	69246
-dirty jobs discovery airing oct 22 2025 9 pm	69247
+dirty jobs discovery airing oct 22 2025 9 pm dirty jobs	69247
 extreme makeover home edition s1 e1 powers family	69248
 fear factor s1 e2	69249
 the apprentice s1 e1 meet the billionaire	69250
@@ -3713,7 +3713,7 @@ fear factor s1 e5	69270
 the mole s1 e3 bullfight	69271
 the simple life s1 e7 goodbye and good luck	69272
 american idol s1 e4 group 1 results	69273
-dirty jobs discovery airing oct 23 2025 1 am	69274
+dirty jobs discovery airing oct 23 2025 1 am dirty jobs	69274
 the simple life s2 e1 proper	69275
 fear factor s1 e6	69276
 supernanny s1 e5 the weston family	69277
@@ -3741,7 +3741,7 @@ the simple life s2 e6 proper	69299
 the apprentice s1 e4 ethics shmethics	69300
 supernanny s1 e8 the ririe family	69301
 extreme makeover home edition s1 e4 mendoza family	69302
-dirty jobs discovery airing dec 25 2025 6 pm	69303
+dirty jobs discovery airing dec 25 2025 6 pm dirty jobs	69303
 fear factor s2 e1	69304
 the mole s1 e6 penalty fortress test & horse drawn carriage ride	69305
 the simple life s2 e7 proper	69306
@@ -3771,7 +3771,7 @@ trading spaces home improv	69330
 the simple life s3 e3	69331
 fear factor s2 e5	69333
 hells kitchen s2 e2 day two	69334
-dirty jobs discovery airing dec 25 2025 8 pm	69335
+dirty jobs discovery airing dec 25 2025 8 pm dirty jobs	69335
 supernanny s1 e12 family update special	69336
 the simple life s3 e4	69337
 the apprentice s1 e6 tit for tat	69338
@@ -3801,7 +3801,7 @@ nanny 911 s1 e8 the sterneman family	69362
 fear factor s2 e9	69363
 supernanny s2 e3 the mcmillion family	69364
 the simple life s3 e9	69365
-dirty jobs discovery airing dec 25 2025 9 pm	69366
+dirty jobs discovery airing dec 25 2025 9 pm dirty jobs	69366
 murder in small town x e4	69367
 the mole s2 e2 clothesline game high roller game & blueberry game	69368
 hells kitchen s2 e6 day six	69369
@@ -3832,7 +3832,7 @@ fear factor s2 e14	69394
 american idol s1 e15 top 7 results	69395
 hells kitchen s2 e9 day nine	69396
 nanny 911 s1 e10 the cubbison family	69397
-dirty jobs discovery airing dec 25 2025 11 pm	69398
+dirty jobs discovery airing dec 25 2025 11 pm dirty jobs	69398
 the simple life s3 e15	69399
 supernanny s2 e7 the facente family	69400
 murder in small town x e5	69401
@@ -3861,7 +3861,7 @@ the simple life s4 e4	69424
 fear factor s2 e18 championship part 1	69425
 trading spaces maryland village green	69426
 supernanny s2 e10 the tsironis family	69427
-dirty jobs discovery airing dec 26 2025 12 am	69428
+dirty jobs discovery airing dec 26 2025 12 am dirty jobs	69428
 american idol s1 e18 top 5 finalists	69429
 nanny 911 s1 e12 the amico family	69430
 the simple life s4 e5	69431
@@ -3892,7 +3892,7 @@ fear factor s4 e4	69456
 the simple life s4 e10	69457
 hells kitchen s3 e5 7 chefs compete	69458
 the mole s2 e9 neutralizer wine stomp wine wager assembly line & all night ball	69459
-dirty jobs discovery airing dec 26 2025 1 am	69460
+dirty jobs discovery airing dec 26 2025 1 am dirty jobs	69460
 the simple life s5 e1 welcome to camp shawnee	69462
 extreme makeover home edition s1 e12 powell family	69463
 nanny 911 s1 e14 the king family	69464
@@ -3923,7 +3923,7 @@ american idol s1 e23 top 3 results	69488
 fear factor s4 e9	69489
 the apprentice s1 e14 down to the wire part 1	69491
 the simple life s5 e6 committed	69492
-dirty jobs discovery airing dec 26 2025 2 am	69493
+dirty jobs discovery airing dec 26 2025 2 am dirty jobs	69493
 supernanny s2 e17 the jackson family	69494
 hells kitchen s3 e9 3 chefs compete	69495
 fear factor s4 e10	69496
