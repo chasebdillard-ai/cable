@@ -251,21 +251,29 @@ function odTrack(ctx, request, resp, t0, tag) {
   const head = new Date().toISOString().slice(11, 23) + " " + (cf.colo || "?") + " " + ip + " " + u.pathname.replace(/^\/od\//, "") +
     " " + request.method + " rg=" + rg + " st=" + resp.status + " cl=" + (resp.headers.get("Content-Length") || "-") + " hdr=" + (Date.now() - t0) + "ms" + (tag ? " " + tag : "");
   if (!resp.body || request.method === "HEAD") { odLog(ctx, head + " ua=" + ua); return resp; }
-  const rd = resp.body.getReader(); let n = 0, done = false;
-  let fin;
-  const end = new Promise((r) => (fin = r));
-  const body = new ReadableStream({
-    async pull(c) {
-      try {
+  // the copy keeps the exact Content-Length on the wire (FixedLengthStream): a plain ReadableStream made the reply chunked
+  // with no length (seen 2026-12-30 evening), so the Roku could not tell a cut segment from a whole one
+  const cl = +(resp.headers.get("Content-Length") || 0);
+  const ts = cl > 0 ? new FixedLengthStream(cl) : new TransformStream();
+  const rd = resp.body.getReader(), wr = ts.writable.getWriter();
+  let n = 0;
+  const pump = (async () => {
+    try {
+      for (;;) {
         const x = await rd.read();
-        if (x.done) { done = true; c.close(); odLog(ctx, head + " sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua); fin(); return; }
-        n += x.value.byteLength; c.enqueue(x.value);
-      } catch (e) { c.error(e); odLog(ctx, head + " ERR=" + String(e && e.message || e).slice(0, 80) + " sent=" + n + " ua=" + ua); fin(); }
-    },
-    cancel(r) { odLog(ctx, head + " ABORT sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua); try { rd.cancel(r); } catch (e) {} fin(); },
-  });
-  ctx.waitUntil(end);
-  return new Response(body, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
+        if (x.done) break;
+        try { await wr.write(x.value); } catch (e) { odLog(ctx, head + " ABORT sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua); try { await rd.cancel(); } catch (e2) {} return; }
+        n += x.value.byteLength;
+      }
+      await wr.close();
+      odLog(ctx, head + " sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua);
+    } catch (e) {
+      odLog(ctx, head + " ERR=" + String(e && e.message || e).slice(0, 80) + " sent=" + n + " ua=" + ua);
+      try { await wr.abort(e); } catch (e2) {}
+    }
+  })();
+  ctx.waitUntil(pump);
+  return new Response(ts.readable, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
 }
 
 export default {
