@@ -1,5 +1,12 @@
 # Cable for Roku 4.2.0 (source)
 
+4.3.0 (2026-12-30, beta channel 906008): What's New pop-up (`WhatsNew.brs`). After the intro (and the Sorting, if it asks) and when
+no other dialog is open, the app reads whats_new.json at the site root (same file as the web's version.js pop-up; offline it uses
+the copy bundled at data/whats_new.json, refreshed by tools/build.sh) and shows its notes once per "version" with a "Got it"
+button; OK or Back saves the version in registry cable3/wnseen. A new version in whats_new.json shows again without an app update.
+This build never shows the guide.json "whatsnew" corner card (that is the Roku 4.2.x path from scripts/build_roku.py). Also packages
+b15e785 (Vod.brs On Demand resume) and cb5d7b9 (Live.brs/Guide.brs: no YouTube app hand-off). Zip: roku-app/cable-roku-4.3.0.zip.
+
 4.2.6 rebuild (2026-12-28, Chase: channel renumbering): typing an old channel number that now belongs to another channel still
 tunes the channel on that number, then shows a toast like "MTV moved to 850" (`chMovedMsg()` in Data.brs, after `tune()` in
 Live.brs `numCommitRun`). The map is guide.json `moved` (old number -> id) + `moved_until` (1801112399 = 2027-01-27 23:59:59 ET),

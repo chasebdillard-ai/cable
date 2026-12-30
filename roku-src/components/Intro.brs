@@ -399,6 +399,7 @@ sub introFinish(st as String)
         go(st)
     end if
     wizSortMaybe()
+    wnMaybe()
 end sub
 
 ' Data.brs: the lineup arrived (ok) or failed

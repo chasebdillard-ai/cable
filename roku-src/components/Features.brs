@@ -111,6 +111,8 @@ sub popupTick(now as Double)
     if m.popBoot = invalid then m.popBoot = now
     c = m.popup
     show = false
+    ' 4.3.0: the What's New corner card (guide.json popup id "whatsnew", for 4.2.x) is redundant here: this build has the full pop-up
+    if c <> invalid and cbStr(c.id) = "whatsnew" then c = invalid
     if c <> invalid and m.mode = "tv" and m.slot = "full" and m.vmode = "live"
         sk = 120
         if c.skip_load <> invalid then sk = cbNum(c.skip_load)
