@@ -201,17 +201,8 @@ async function odSeg(request, ctx, slug, name) {
 }
 
 
-// 2026-12-30 debug (temporary): every /od/ request (playlist + segments) is logged with UA, range, status, bytes actually
-// delivered (or "abort" when the player hung up early), ms and colo, kept in the OdLog Durable Object (last 3000 lines),
-// readable at /od-dbg/f74a00ccec1b. Remove when On Demand is settled.
-let odEnv = null;
-function odLog(ctx, line) { // one line to the OdLog Durable Object (global, so the Roku's colo doesn't matter)
-  try {
-    if (!odEnv || !odEnv.ODLOG) return;
-    const st = odEnv.ODLOG.get(odEnv.ODLOG.idFromName("od"));
-    ctx.waitUntil(st.fetch("https://odlog/add", { method: "POST", body: line }).catch(() => {}));
-  } catch (e) {}
-}
+// OdLog: the temporary On Demand request log (2026-12-30) is switched off; the class stays only because wrangler.jsonc
+// declares it (migration v1). Unused: nothing writes to it.
 export class OdLog {
   constructor(state) { this.state = state; this.lines = null; }
   async fetch(req) {
@@ -225,51 +216,15 @@ export class OdLog {
     return new Response(this.lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   }
 }
-function odTrack(ctx, request, resp, t0, tag) {
-  const cf = request.cf || {}, u = new URL(request.url);
-  const ua = (request.headers.get("User-Agent") || "").slice(0, 60), rg = request.headers.get("Range") || "-";
-  const ip = (request.headers.get("CF-Connecting-IP") || "").replace(/[.:][^.:]*$/, ".x");
-  const head = new Date().toISOString().slice(11, 23) + " " + (cf.colo || "?") + " " + ip + " " + u.pathname.replace(/^\/od\//, "") +
-    " " + request.method + " rg=" + rg + " st=" + resp.status + " cl=" + (resp.headers.get("Content-Length") || "-") + " hdr=" + (Date.now() - t0) + "ms" + (tag ? " " + tag : "");
-  if (!resp.body || request.method === "HEAD") { odLog(ctx, head + " ua=" + ua); return resp; }
-  const rd = resp.body.getReader(); let n = 0, done = false;
-  let fin;
-  const end = new Promise((r) => (fin = r));
-  const body = new ReadableStream({
-    async pull(c) {
-      try {
-        const x = await rd.read();
-        if (x.done) { done = true; c.close(); odLog(ctx, head + " sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua); fin(); return; }
-        n += x.value.byteLength; c.enqueue(x.value);
-      } catch (e) { c.error(e); odLog(ctx, head + " ERR=" + String(e && e.message || e).slice(0, 80) + " sent=" + n + " ua=" + ua); fin(); }
-    },
-    cancel(r) { odLog(ctx, head + " ABORT sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua); try { rd.cancel(r); } catch (e) {} fin(); },
-  });
-  ctx.waitUntil(end);
-  return new Response(body, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
-}
 
 export default {
   async fetch(request, env, ctx) {
-    odEnv = env;
     const url = new URL(request.url);
-    if (url.pathname === "/od-dbg/f74a00ccec1b") return env.ODLOG.get(env.ODLOG.idFromName("od")).fetch("https://odlog/read");
     const os = url.pathname.match(/^\/od\/([a-z0-9-]{2,40})\/([a-z0-9_-]{1,40}\.ts)$/);
     if (os && (request.method === "GET" || request.method === "HEAD")) {
-      const t0 = Date.now();
       const a = await env.ASSETS.fetch(request);
-      if (a.status !== 404) return odTrack(ctx, request, a, t0, "asset");
-      let r;
-      try { r = await odSeg(request, ctx, os[1], os[2]); } catch (e) { odLog(ctx, "EXC " + url.pathname + " " + String(e && e.message || e).slice(0, 120)); throw e; }
-      return odTrack(ctx, request, r, t0, "");
-    }
-    if (url.pathname.startsWith("/roku/v2/od3/i/")) { // which item chunk the Roku read (temporary, with the On Demand log)
-      const t0 = Date.now();
-      return odTrack(ctx, request, await env.ASSETS.fetch(request), t0, "item");
-    }
-    if (url.pathname.startsWith("/od/") && url.pathname.endsWith(".m3u8")) {
-      const t0 = Date.now();
-      return odTrack(ctx, request, await env.ASSETS.fetch(request), t0, "pl");
+      if (a.status !== 404) return a;
+      return odSeg(request, ctx, os[1], os[2]);
     }
     if (url.pathname.startsWith("/ads/") && (request.method === "GET" || request.method === "HEAD")) return adsRange(request, env);
     const m = url.pathname.match(/^\/fb\/(\d{5,25})(?:\.mp4)?\/?$/);
