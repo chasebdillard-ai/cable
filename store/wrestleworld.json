@@ -58,7 +58,14 @@
       "line_note": "Pre-order unlock code for the Passport Pack (playable from Feb 14, 2027)",
       "release": "2027-02-14T00:00:00-05:00",
       "release_label": "February 14, 2027",
-      "redirect_url": "https://game.cable-tv.workers.dev/wrestleworld/purchase/?paid=1&pack=passport"
+      "redirect_url": "https://game.cable-tv.workers.dev/wrestleworld/purchase/?paid=1&pack=passport",
+      "link_id": "BGIMBFGR5BPNO5XW",
+      "url": "https://square.link/u/jcXel9Yq",
+      "long_url": "https://checkout.square.site/merchant/ML2FN7N9JWGJW/order/8lGMOu29dDx5veHjSHcUFE6pbkJZY",
+      "order_template_id": "8lGMOu29dDx5veHjSHcUFE6pbkJZY",
+      "link_created_at": "2026-12-30T06:18:19Z",
+      "link_location": "L54J763CR93ER",
+      "link_verified_at": "2026-12-30T06:18:19Z"
     }
   }
 }
