@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # 2026-12-30: last step dispatches wrestleworld-square.yml
 
 concurrency:
   group: perks-square
@@ -67,3 +68,14 @@ jobs:
             sleep $((i * 7))
           done
           exit 1
+
+      # 2026-12-30 (Chase: WrestleWorld DLC packs on sale BEFORE launch, buyers redeem codes on their account right away): GitHub was running
+      # wrestleworld-square.yml's own 15-min schedule only about every 6 h, so this reliable 5-min run starts it too (mode sync, paid-only).
+      # Never fails this job; Cable+ steps above are unchanged.
+      - name: Start the WrestleWorld DLC sync
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run wrestleworld-square.yml -R "$GITHUB_REPOSITORY" -f mode=sync || echo "::warning::could not start wrestleworld-square.yml"

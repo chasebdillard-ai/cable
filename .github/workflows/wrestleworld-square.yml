@@ -10,12 +10,9 @@ name: WrestleWorld One More Run DLC (Square)
 on:
   schedule:
     - cron: '2,17,32,47 * * * *'
-  # 2026-12-30 (Chase: WrestleWorld DLC on sale BEFORE launch, buyers redeem on their account right away): GitHub delays/drops busy-repo
-  # schedules (this sync was only running about every 6 hours), so it ALSO runs after each Cable+ Square sync, which cable-cron dispatches
-  # every 5 minutes. Same job, same paid-only rules; the concurrency group below keeps one run at a time. No launch-date gate anywhere here.
-  workflow_run:
-    workflows: ["Cable+ card subscriptions (Square sync)"]
-    types: [completed]
+  # 2026-12-30 (Chase: WrestleWorld DLC on sale BEFORE launch): GitHub delays/drops busy-repo schedules (this sync was only running
+  # about every 6 hours), so perks-square.yml (dispatched every 5 min by cable-cron) also dispatches this workflow (mode sync) at its end.
+  # No launch-date gate anywhere here: sync reads paid payments since sales_since (2026-12-28).
   workflow_dispatch:
     inputs:
       mode:
