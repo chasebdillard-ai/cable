@@ -1,8 +1,0 @@
-.git
-.github
-node_modules
-wrangler.jsonc
-.assetsignore
-scripts/__pycache__
-workers
-studio/_src

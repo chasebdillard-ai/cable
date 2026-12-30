@@ -1,16 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>/* Cable moved to Cloudflare (2026-12-21): github.io forwards browsers to watch.cable-tv.workers.dev and carries this device's saved data (profiles, Perks/After Dark unlocks, favorites, settings) in the hop. ES5. */(function(){try{var L=location,h=L.hostname;if(h==="chasebdillard-ai.github.io"&&!/[?&]nomove=1/.test(L.search)){var d={},i,k;try{for(i=0;i<localStorage.length;i++){k=localStorage.key(i);var v=localStorage.getItem(k);if(v!==null&&v.length<200000){d[k]=v}}}catch(e){}var p=L.pathname.replace(/^\/cable/,"")||"/",j=JSON.stringify(d),q="";if(j.length>2&&j.length<1500000){q="#lsmig="+encodeURIComponent(j)}else if(L.hash){q=L.hash}L.replace("https://watch.cable-tv.workers.dev"+p+L.search+q);return}if(/^#lsmig=/.test(L.hash)){var o=JSON.parse(decodeURIComponent(L.hash.slice(7)));for(k in o){if(localStorage.getItem(k)===null){localStorage.setItem(k,o[k])}}localStorage.setItem("cable_moved","1");history.replaceState(null,"",L.pathname+L.search)}}catch(e){}})();</script>
-
-<script>/* Dec 15 2026 speed pass: on TVs, Fire TV, onn and low-memory devices, background tickers that ran 2 to 8 times a second now run once a second. Fast loops under 200 ms (button holds, animations) are untouched. */
-(function(){try{var u=navigator.userAgent||"",n=navigator,low=/CableApp|Large Screen|SMART-TV|SmartTV|Tizen|Web0S|webOS|AFT[A-Z]|CrKey|BRAVIA|Android TV|GoogleTV|HbbTV|NetCast|Roku|Silk\/.*TV|DTV/i.test(u)||(n.deviceMemory&&n.deviceMemory<=2)||(/Android/.test(u)&&n.hardwareConcurrency&&n.hardwareConcurrency<=4);if(/[?&]lite=0/.test(location.search))low=false;if(!low)return;var si=window.setInterval;window.setInterval=function(f,ms){ms=+ms||0;if(ms>=200&&ms<1000)ms=1000;var a=[].slice.call(arguments);a[1]=ms;return si.apply(window,a)}}catch(e){}})();</script>
-
 <meta charset="utf-8">
 <script>
-/* Cable Lite (clite.js / clite.css): set before the first paint */
-try { if (localStorage.getItem("cable_clite") === "1") { window.__clite = true; document.documentElement.classList.add("clite"); document.documentElement.classList.add("lite"); } } catch (e) {}
-try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker && navigator.serviceWorker.controller) document.documentElement.classList.add("wf"); var _ct = localStorage.getItem("cable_theme"); if (_ct && _ct !== "modern" && _ct !== "wizarding") document.documentElement.setAttribute("data-theme", _ct); } catch (e) {} /* fonts & theme ready from the first frame */
+try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker && navigator.serviceWorker.controller) document.documentElement.classList.add("wf"); } catch (e) {} /* fonts already in the service-worker cache: on from the first frame */
 /* Boot guard (2026-11-21, Fire TV blue-screen work): any script error / failed script or stylesheet load before Cable has
    started shows as readable text (with the device + WebView version) instead of an empty screen; a 30 s watchdog says so if the
    lineup never finishes loading. After a normal start it stays silent (add ?debug=1 to keep it on). Also: Cable app 1.0 for
@@ -58,65 +51,27 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
   W.__cableDiag = env; W.__cableReport = function (m) { E.push({ t: Date.now(), m: String(m) }); show(String(m).slice(0, 300)); };
 })();
 </script>
-<script src="xref.js?v=b1adf5b6"></script>
-<script src="gate.js?v=e1e000ba"></script>
+<script src="gate.js?v=7e1be65d"></script>
+<script src="donate.js?v=869e0517"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!--cable-data: written by scripts/build_data.py (sync_lineup.py runs it); edit live.json / catalog.json / epg.json, never these -->
-<meta name="cable-cat" content="data/cat-meta.json?v=4539d08d">
-<meta name="cable-catc" content="data/cat-0.json?v=93b87120">
-<meta name="cable-catc" content="data/cat-1.json?v=045e6595">
-<meta name="cable-catc" content="data/cat-2.json?v=1b3cfb84">
-<meta name="cable-catc" content="data/cat-3.json?v=91484c1b">
-<meta name="cable-catc" content="data/cat-4.json?v=b13d70dd">
-<meta name="cable-catc" content="data/cat-5.json?v=de78650a">
-<meta name="cable-catc" content="data/cat-6.json?v=ab8214ba">
-<meta name="cable-catc" content="data/cat-7.json?v=0359d441">
-<meta name="cable-catc" content="data/cat-8.json?v=79b6df8c">
-<meta name="cable-catc" content="data/cat-9.json?v=c4f60573">
-<meta name="cable-catc" content="data/cat-10.json?v=62a3d87c">
-<meta name="cable-catc" content="data/cat-11.json?v=df6bd514">
-<meta name="cable-catc" content="data/cat-12.json?v=6b6f776c">
-<meta name="cable-catc" content="data/cat-13.json?v=a6fe26f8">
-<meta name="cable-catc" content="data/cat-14.json?v=f45b46e8">
-<meta name="cable-live" content="data/live-core.json?v=d5936aea">
-<meta name="cable-livel" content="data/live-later.json?v=da811985">
-<meta name="cable-epg" content="data/epg-meta.json?v=4eabc5fa">
-<meta name="cable-od" data-u="data/cat-od.json?v=140bff50">
-<meta name="cable-od0" content="data/cat-od0.json?v=afdd828f">
-<link rel="preload" href="data/live-core.json?v=d5936aea" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-meta.json?v=4539d08d" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-0.json?v=93b87120" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-1.json?v=045e6595" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-2.json?v=1b3cfb84" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-3.json?v=91484c1b" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-4.json?v=b13d70dd" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-5.json?v=de78650a" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-6.json?v=ab8214ba" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-7.json?v=0359d441" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-8.json?v=79b6df8c" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-9.json?v=c4f60573" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-10.json?v=62a3d87c" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-11.json?v=df6bd514" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-12.json?v=6b6f776c" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-13.json?v=a6fe26f8" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-14.json?v=f45b46e8" as="fetch" crossorigin="anonymous">
-<!--/cable-data-->
+<meta name="cable-cat" content="catalog.json?v=16263af8"><meta name="cable-live" content="live.json?v=c43a5585"><!-- build.py stamps the hashes so catalog.json and live.json always come from the same build -->
+<link rel="preload" href="live.json?v=c43a5585" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="catalog.json?v=16263af8" as="fetch" crossorigin="anonymous">
 <link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://archive.org">
-<meta name="theme-color" content="#050a1f">
+<meta name="theme-color" content="#0b0e17">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cable">
 <meta name="application-name" content="Cable">
 <title>Cable · Free Live TV</title>
-<meta name="description" content="Cable: 630+ free live channels with a real program guide, plus thousands of free movies and shows On Demand. No subscription.">
+<meta name="description" content="Cable: 180+ free live channels with a real program guide, plus thousands of free movies and shows On Demand. No subscription.">
 <meta property="og:title" content="Cable · Free Live TV">
-<meta property="og:description" content="630+ free live channels, a real guide and On Demand - all free.">
+<meta property="og:description" content="180+ free live channels, a real guide and On Demand - all free.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://watch.cable-tv.workers.dev/og.png?v=m1">
-<link rel="icon" type="image/png" href="wiz/icon-192.png?v=wz1">
-<link rel="icon" href="wiz/favicon-32.png?v=wz1" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="wiz/icon-180.png?v=wz1">
+<meta property="og:image" content="https://chasebdillard-ai.github.io/cable/og.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-startup-image" href="splash/launch-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
@@ -129,20 +84,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="apple-touch-startup-image" href="splash/launch-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="splash/launch-1488x2266.png" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
-<script src="crash.js?v=1a565eeb"></script>
-<script>/* Fire TV / Android WebView preview fix (2026-12-21): rounded or shadowed video slots go black (sound only) on Fire TV Cube Gen 3 and similar, so flatten them. Plain ES5. */(function(){var u=navigator.userAgent||"";if(/AFT[A-Z]|[?&]app=android/.test(u+" "+location.search)||(/Android/.test(u)&&/; wv\)/.test(u))){document.documentElement.className+=" cx-flatvid"}})();</script>
-<script>/* Old-TV CSS fallbacks (2026-12-20): flag the CSS features this browser lacks so compat.css (generated by scripts/css_compat.py) fills them in. Plain ES5. */(function(){var d=document.documentElement,c=[];function sp(p,v){try{return!!(window.CSS&&CSS.supports&&CSS.supports(p,v))}catch(e){return false}}if(!sp("inset","0"))c.push("cx-noinset");if(!sp("aspect-ratio","1/1"))c.push("cx-noar");if(!sp("display","grid"))c.push("cx-nogrid");else if(!sp("gap","1px"))c.push("cx-nogg");try{var f=document.createElement("div");f.style.cssText="display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden";f.appendChild(document.createElement("div"));f.appendChild(document.createElement("div"));d.appendChild(f);if(f.scrollHeight!==1)c.push("cx-nofg");d.removeChild(f)}catch(e){}if(c.length)d.className+=(d.className?" ":"")+c.join(" ");window.__cxCompat=c})();</script>
-<script src="compat.js?v=3c657de5"></script>
-<link rel="stylesheet" href="app.css?v=6ee3da88">
-<link rel="stylesheet" href="themes.css?v=4e6b4270">
-<link rel="stylesheet" href="perks.css?v=d2dee36c">
-<link rel="stylesheet" href="features.css?v=048d6a75">
-<link rel="stylesheet" href="cx.css?v=ac6af4f7">
-<link rel="stylesheet" href="a11y.css?v=ee947bfc">
-<link rel="stylesheet" href="clite.css?v=b51fd02d">
-<link rel="stylesheet" href="compat.css?v=712c56cf">
-<script>/* Cable beta (2026-12-21, Chase): the redesign is ON for everyone since 2026-12-22 (Chase launched it). ?beta=0 switches a device back to classic Cable (kept in localStorage cable_beta=0), ?beta=1 turns the new look back on. ES5. */(function(){try{var q=location.search,k="cable_beta",ls=localStorage;if(/[?&]beta=1(&|$)/.test(q))ls.setItem(k,"1");else if(/[?&]beta=0(&|$)/.test(q))ls.setItem(k,"0");if(ls.getItem(k)==="0")return;var B=window.__cbeta={i:"beta/intro.js?v=d26879d1",c:"beta/beta.css?v=89d8cb08",j:"beta/beta.js?v=80c0bed1",od:"beta/od.js?v=dca4e870",search:"beta/search.js?v=7638f66b",x:"search/odx.json?v=52ee85e7"};document.documentElement.className+=" cbeta";document.write('<link rel="stylesheet" href="'+B.c+'">')}catch(e){}})();</script>
-<!--wiz--><script>/* Wizarding Week (2026-12-26, Chase). Until Sat 2027-01-02 11:59 PM ET (END) the redesign's default look is a moody wizarding night with the viewer's house colours (wiz/); from END on it is the "Wizarding Week" Cable+ member theme (themes.js id "wizarding": stored as cable_theme=wizarding with NO data-theme attribute, so the default-look CSS scoped to :not([data-theme]) applies; themes.js turns it on/off and checks Cable+). ?wiz=0 turns the week's takeover off on a device, ?wiz=1 previews it. window.__wizsrc always names the files so themes.js can load them later. ES5. */(function(){try{var END=1798952340000,q=location.search,ls=localStorage,R=document.documentElement;if(/[?&]wiz=0(&|$)/.test(q))ls.setItem("cable_wiz_off","1");else if(/[?&]wiz=1(&|$)/.test(q))ls.removeItem("cable_wiz_off");var S=window.__wizsrc={end:END,c:"wiz/wiz-all.css?v=43ec9438",j:"wiz/wiz.js?v=177dcee7"};if(!window.__cbeta)return;var pick=ls.getItem("cable_theme")==="wizarding",week=(Date.now()<END||/[?&]wiz=1(&|$)/.test(q))&&ls.getItem("cable_wiz_off")!=="1";if(!pick&&!week)return;var Z=window.__wiz={on:1,end:END,pick:pick?1:0,c:S.c,j:S.j},o={},a="p1";try{o=JSON.parse(ls.getItem("cable_wiz")||"{}")||{};a=(JSON.parse(ls.getItem("cable_profiles")||"null")||{}).act||"p1"}catch(e){}var h=o.h&&o.h[a];R.className+=" hpw"+(/^[gsrh]$/.test(h||"")?" wz-"+h:"")+(o.n&&o.n[a]?" wz-nox":"");document.write('<link id="wz-css" rel="stylesheet" href="'+Z.c+'">')}catch(e){}})();</script><!--/wiz-->
+<link rel="stylesheet" href="app.css?v=2dc1aedd">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -170,29 +112,18 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
  <symbol id="i-fs" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M10.6 4h2.8v6.6H20v2.8h-6.6V20h-2.8v-6.6H4v-2.8h6.6z"/></symbol>
  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5C6.5 5 3 12 3 12s3.5 7 9 7 9-7 9-7-3.5-7-9-7zm0 3.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z"/></symbol>
- <symbol id="i-airplay" viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 14.5 7.5 20.5h9z"/></symbol>
- <symbol id="i-cast" viewBox="0 0 24 24"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12a9 9 0 0 1 9 9M2 16a5 5 0 0 1 5 5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="3" cy="20" r="1.4"/></symbol>
- <symbol id="i-pip" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="11.5" y="11" width="7.5" height="5.5" rx="1.2"/></symbol>
- <symbol id="i-ticker" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M2.5 14.5h19" stroke="currentColor" stroke-width="2"/><path d="M6 17h4M13 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
- <symbol id="i-headphone" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="3" y="12.5" width="4" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="12.5" width="4" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
- <symbol id="i-ambi" viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
- <symbol id="i-mixer" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="9" r="2.3"/><circle cx="12" cy="15" r="2.3"/><circle cx="19" cy="8" r="2.3"/></symbol>
- <symbol id="i-game" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7.5 10v4M5.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="10.8" r="1.1"/><circle cx="17.5" cy="13.2" r="1.1"/></symbol>
- <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.5 18.5h11a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.6 8.8 4.2 4.2 0 0 0 6.5 18.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></symbol>
- <symbol id="i-zoom" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M7 11V8.5h2.5M17 13v2.5h-2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <div id="tv" data-mode="boot">
   <!-- the one picture: placed into the active screen's preview slot (Home hero, Guide, On Demand) or full screen -->
   <div id="screen" class="screen">
     <div id="ytwrap"><div class="ytp on" id="yp0"><div id="yt0"></div></div><div class="ytp" id="yp1"><div id="yt1"></div></div></div>
-    <video id="hls" playsinline webkit-playsinline x-webkit-airplay="allow" autopictureinpicture preload="auto" hidden></video>
-    <audio id="radio-audio" x-webkit-airplay="allow" preload="auto" hidden></audio>
-    <iframe id="web" hidden title="Live channel" allow="autoplay; geolocation; fullscreen; encrypted-media; gamepad" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <video id="hls" playsinline webkit-playsinline preload="auto" hidden></video>
+    <iframe id="web" hidden title="Live channel" allow="autoplay; geolocation; fullscreen; encrypted-media" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div id="ovslate" hidden><div class="sl-in"><img alt=""><div class="sl-p">PREMIERES IN</div><div class="sl-t"></div><div class="sl-lb"></div></div></div><div id="cover" hidden><div class="cv-in"><div class="cv-num"></div><div class="cv-logo"></div><div class="cv-txt">Tuning&hellip;</div></div></div>
     <div id="tunefx" hidden></div>
     <div id="snow" hidden><div class="snowtxt"><b>Technical difficulties</b><span>Please stand by</span></div></div>
     <div id="lockv" hidden><svg class="ic"><use href="#i-lock"/></svg><b>This channel is locked</b><span>Enter your 4-digit PIN to watch</span></div>
-    <div id="bug" aria-hidden="true"><img alt="" decoding="async"><span></span></div><div id="bugcap" aria-hidden="true" hidden></div><div id="spbug" aria-hidden="true"><img alt="" decoding="async"></div>
+    <div id="bug" aria-hidden="true"><img alt="" decoding="async"><span></span></div><div id="bugcap" aria-hidden="true" hidden></div>
     <div id="cctk" hidden aria-live="off"><img alt="Chained Carnage" decoding="async"><div class="tk-row"><span class="tk-lb"></span> <span class="tk-t"></span><span class="tk-live">● LIVE</span></div></div>
     <div id="ovcd" hidden aria-live="off"><img alt="" decoding="async"><div class="cd-tx"><div class="cd-hd"><span class="cd-p">LIVE IN</span> <span class="cd-t"></span></div><div class="cd-lb"></div></div></div>
     <div id="ovpr" hidden aria-live="off"><img alt="" decoding="async" width="96" height="96"><div class="pr-tx"><div class="pr-t"></div><div class="pr-u"></div></div></div>
@@ -200,30 +131,11 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <div id="lnr" aria-hidden="true" hidden><i></i><b>LATE-NIGHT REPLAY</b></div>
     <div id="tap" aria-hidden="true"></div>
     <button id="unmute" type="button" hidden>Tap for sound</button>
-    <button id="castpill" type="button" hidden aria-label="Cast or AirPlay"><svg><use href="#i-cast"/></svg><span>Cast</span></button>
-    <div id="castbar" hidden role="region" aria-label="Casting to TV">
-      <div class="cb-card">
-        <div class="cb-top"><svg class="cb-ic"><use href="#i-cast"/></svg><span class="cb-dev">Casting to TV</span></div>
-        <div class="cb-info">
-          <img class="cb-logo" alt="" hidden>
-          <div class="cb-tx"><div class="cb-ch"></div><div class="cb-ttl"></div></div>
-        </div>
-        <div class="cb-note" hidden>YouTube channel &mdash; pick any of Cable&rsquo;s 308 live HLS channels to cast directly, or use Chrome &rarr; Cast Tab.</div>
-        <div class="cb-btns">
-          <button type="button" data-cb="down">CH &#9660;</button>
-          <button type="button" data-cb="up">CH &#9650;</button>
-          <button type="button" data-cb="guide">Guide</button>
-          <button type="button" data-cb="mute">Mute</button>
-          <button type="button" data-cb="cc">CC</button>
-          <button type="button" data-cb="stop" class="stop">Disconnect</button>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- top / bottom navigation -->
   <nav id="nav" hidden aria-label="Cable">
-    <img class="nv-logo" src="cable-logo.png" alt="cable" width="139" height="57">
+    <img class="nv-logo" src="cable-logo-w.svg" alt="cable" width="120" height="52">
     <div class="nv-items">
       <button type="button" class="nv f" data-nav="home"><svg><use href="#i-home"/></svg><span>Home</span></button>
       <button type="button" class="nv f" data-nav="tv"><svg><use href="#i-live"/></svg><span>Live TV</span></button>
@@ -231,7 +143,6 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
       <button type="button" class="nv f" data-nav="od"><svg><use href="#i-od"/></svg><span>On Demand</span></button>
       <button type="button" class="nv f" data-nav="mine"><svg><use href="#i-mine"/></svg><span>My Stuff</span></button>
       <button type="button" class="nv f" data-nav="search"><svg><use href="#i-search"/></svg><span>Search</span></button>
-      <button type="button" class="nv f" data-nav="perks"><svg><use href="#i-mine"/></svg><span>Donors</span></button>
       <button type="button" class="nv f" data-nav="settings"><svg><use href="#i-set"/></svg><span>Settings</span></button>
     </div>
     <div class="nv-clock" aria-hidden="true"></div>
@@ -268,7 +179,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
       <div class="bn-bar"><i></i></div>
       <div class="bn-next"></div>
     </div>
-    <div class="bn-act"><button type="button" class="bbtn cast" data-cast="1" hidden aria-label="Cast or AirPlay"><svg><use href="#i-cast"/></svg><span>Cast</span></button><button type="button" class="bbtn" data-b="pip" aria-label="Picture in Picture"><svg><use href="#i-pip"/></svg><span>PiP</span></button><button type="button" class="bbtn rec" data-b="rec" aria-label="Record"><svg><use href="#i-rec"/></svg><span>Rec</span></button><button type="button" class="bbtn" data-b="cc" aria-label="Closed captions">CC</button></div>
+    <div class="bn-act"><button type="button" class="bbtn rec" data-b="rec" aria-label="Record"><svg><use href="#i-rec"/></svg><span>Rec</span></button><button type="button" class="bbtn" data-b="cc" aria-label="Closed captions">CC</button></div>
   </div>
   <div id="numentry" hidden></div>
   <div id="toast" hidden></div>
@@ -297,7 +208,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <div class="safe">
       <div class="g-top">
         <div class="g-info">
-          <div class="g-brand"><img class="brand" src="cable-logo.png" alt="cable"><span class="g-clock"></span></div>
+          <div class="g-brand"><img class="brand" src="cable-logo-w.svg" alt="cable"><span class="g-clock"></span></div>
           <div class="g-poster"></div>
           <div class="g-itxt">
             <div class="g-ititle"></div>
@@ -327,7 +238,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
         <div class="od-side" id="odside"><div class="od-prev pvslot" id="odprev"></div><div class="od-art"></div><div class="od-info"></div></div>
       </div>
       <div class="od-foot"><span>&#9650;&#9660; Select &nbsp; OK Choose &nbsp; R Record &nbsp; &#9664; Back &nbsp; GUIDE Listings</span>
-        <span class="od-fbtns"><a class="hkd-btn hkd-sm od-donate" href="https://cash.app/$cableOfficial" target="_blank" rel="noopener" aria-label="Donate: Cash App $cableOfficial or Venmo @OfficialCable"><span class="hkd-l"><span class="hkd-ic" aria-hidden="true">$</span>DONATE</span><span class="hkd-s">Cash App $cableOfficial &middot; Venmo @OfficialCable</span></a><button type="button" class="fbtn" data-o="back">&#9664; Back</button><button type="button" class="fbtn" data-o="live">Live TV</button><button type="button" class="fbtn" data-o="guide">Guide</button><button type="button" class="fbtn" data-o="dvr">My DVR</button></span></div>
+        <span class="od-fbtns"><a class="hkd-btn hkd-sm od-donate" href="https://cash.app/$WrestleWorldPlus" target="_blank" rel="noopener" aria-label="Donate: support us on Cash App, $WrestleWorldPlus"><span class="hkd-l"><span class="hkd-ic" aria-hidden="true">$</span>DONATE</span><span class="hkd-s">Support us on Cash App &middot; $WrestleWorldPlus</span></a><button type="button" class="fbtn" data-o="back">&#9664; Back</button><button type="button" class="fbtn" data-o="live">Live TV</button><button type="button" class="fbtn" data-o="guide">Guide</button><button type="button" class="fbtn" data-o="dvr">My DVR</button></span></div>
     </div>
   </div>
 
@@ -357,16 +268,6 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
     <button type="button" data-r="od"><svg><use href="#i-od"/></svg><span>On Demand</span></button>
     <button type="button" data-r="dvr"><svg><use href="#i-rec"/></svg><span>My DVR</span></button>
     <button type="button" data-r="cc" aria-label="Closed captions">CC</button>
-    <button type="button" data-r="pip" aria-label="Picture in Picture"><svg><use href="#i-pip"/></svg><span>PiP</span></button>
-    <button type="button" data-r="bgaudio" aria-label="Background audio mode for lock screen"><svg><use href="#i-headphone"/></svg><span>Bg Audio</span></button>
-    <button type="button" data-r="voice" aria-label="Voice Remote"><svg><use href="#i-mic"/></svg><span>Voice</span></button>
-    <button type="button" data-r="ambi" aria-label="Cinema Ambilight Glow"><svg><use href="#i-ambi"/></svg><span>Ambilight</span></button>
-    <button type="button" data-r="mixer" aria-label="TV + Radio Simulcast Mixer"><svg><use href="#i-mixer"/></svg><span>Mixer</span></button>
-    <button type="button" data-r="gaming" aria-label="Gaming &amp; Ambient Hub"><svg><use href="#i-game"/></svg><span>Gaming</span></button>
-    <button type="button" data-r="sleep" aria-label="Bedtime Sleep Timer"><svg><use href="#i-moon"/></svg><span>Sleep</span></button>
-    <button type="button" data-r="zoom" aria-label="Toggle Video Fit or Fill Zoom"><svg><use href="#i-zoom"/></svg><span>Zoom</span></button>
-    <button type="button" data-r="sync" aria-label="Cross-Device Profile Sync"><svg><use href="#i-cloud"/></svg><span>Sync</span></button>
-    <button type="button" data-r="ticker" aria-label="BottomLine Ticker"><svg><use href="#i-ticker"/></svg><span>Ticker</span></button>
     <button type="button" data-r="mv" class="rmv"><svg><use href="#i-mv"/></svg><span>Multiview</span></button>
     <button type="button" data-r="settings"><svg><use href="#i-set"/></svg><span>Settings</span></button>
     <button type="button" data-r="fs" aria-label="Full screen"><svg><use href="#i-fs"/></svg><span>Full screen</span></button>
@@ -380,56 +281,24 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
   <!-- power on / splash -->
   <div id="power">
     <div class="pw-box">
-      <div class="pw-logo"><img class="brand big" src="cable-logo.png" alt="cable"><div class="pw-sub">FREE LIVE TV &middot; ON DEMAND</div></div>
+      <div class="pw-logo"><img class="brand big" src="cable-logo-w.svg" alt="cable"><div class="pw-sub">FREE LIVE TV &middot; ON DEMAND</div></div>
       <div class="pw-load">Loading channel lineup&hellip;</div>
       <button type="button" id="pwbtn" class="btn pri big" disabled><svg><use href="#i-play"/></svg>Press OK to start</button>
-      <div class="pw-tips">&#9650;&#9660; / CH +/- change channels &middot; &#9664; channel list &middot; OK menu &middot; G guide &middot; H home &middot; V voice &middot; A ambilight &middot; X mixer &middot; Z zoom</div>
+      <div class="pw-tips">&#9650;&#9660; / CH +/- change channels &middot; &#9664; channel list &middot; OK menu &middot; G guide &middot; H home &middot; type a channel number</div>
       <a class="pw-app" href="tv.html">Get the App &middot; Watch on TV</a>
-      <div class="pw-donate"><a class="hkd-btn hkd-lg" id="pwdonate" href="https://cash.app/$cableOfficial" target="_blank" rel="noopener" aria-label="Donate: Cash App $cableOfficial or Venmo @OfficialCable"><span class="hkd-l"><span class="hkd-ic" aria-hidden="true">$</span>DONATE</span><span class="hkd-s">Cash App $cableOfficial &middot; Venmo @OfficialCable</span></a></div>
+      <div class="pw-donate"><a class="hkd-btn hkd-lg" id="pwdonate" href="https://cash.app/$WrestleWorldPlus" target="_blank" rel="noopener" aria-label="Donate: support us on Cash App, $WrestleWorldPlus"><span class="hkd-l"><span class="hkd-ic" aria-hidden="true">$</span>DONATE</span><span class="hkd-s">Support us on Cash App &middot; $WrestleWorldPlus</span></a></div>
     </div>
   </div>
 </div>
-<script src="perks.js?v=85664cf3"></script>
-<script src="ext.js?v=0f740381"></script>
-<script src="a11y.js?v=892bacbd"></script>
-<script src="clite.js?v=f43fe0fa"></script>
-<script src="version.js?v=2681739a"></script>
-<script>window.__cbeta&&document.write('<script src="'+window.__cbeta.i+'"><\/script>');</script>
-<script src="intro.js?v=2fcfd8d2"></script>
-<script src="profiles.js?v=c0316de0"></script>
-<script src="kids.js?v=34c1e0e5"></script>
-<script src="mybug.js?v=23d4b2f7"></script>
-<script src="cwsync.js?v=e4b5bd98"></script>
-<script src="pfsync.js?v=87ea91ab"></script>
-<!-- Dec 18 2026 faster start: only what the first picture needs loads up front (deferred, in order). -->
-<script src="watchlater.js?v=cd615651" defer></script>
-<script src="play.js?v=be4d691f" defer></script>
-<script src="cards.js?v=a2ac8eb1" defer></script>
-<script src="shoutouts.js?v=3c33cdc7" defer></script>
-<script src="fantasy.js?v=548b3cc4" defer></script>
-<script src="app.js?v=36f08d93" defer></script>
-<script>window.__cbeta&&document.write('<script defer src="'+window.__cbeta.j+'"><\/script>');</script>
-<script src="tvsearch.js?v=f933ffc2" defer></script>
-<script src="gamepad.js?v=b29169bc" defer></script>
-<!--wiz--><script>window.__wiz&&document.write('<script defer src="'+window.__wiz.j+'"><\/script>');</script><!--/wiz-->
-<script src="themes.js?v=babf3920" defer></script>
-<script src="timemachine.js?v=c4e20a04" defer></script>
-<script src="radio.js?v=76447d49" defer></script>
-<script src="bgplay.js?v=f5e8118b" defer></script>
-<script src="cablenews.js?v=4b864cdb" defer></script>
-<script src="cableguide.js?v=a018f2b6" defer></script>
-<script src="datasaver.js?v=66703362" defer></script>
-<script src="wbal-slate.js?v=d8e0576c" defer></script>
-<script src="heal.js?v=d5144942" defer></script><script src="viewers.js?v=ebab207d" defer></script>
-<script src="later.js?v=46d05d27" defer></script>
-<script src="offline.js?v=790aa4ce" defer></script>
-<script src="odviews.js?v=53d4e7ab" defer></script>
-<script src="downloads.js?v=86a08692" defer></script>
-<script src="railnav.js?v=0625d5e0" defer></script>
-<!-- loaded by later.js, in this order, once the first picture is up (or 3 s after Cable starts); ?later=0 loads them at once -->
-<div id="cable-later" hidden><script type="text/x-cable-later" data-src="push.js?v=9bac701d"></script><script type="text/x-cable-later" data-src="notify.js?v=db7af896"></script><script type="text/x-cable-later" data-src="donate.js?v=b7921773"></script><script type="text/x-cable-later" data-src="cast.js?v=e5b5d66a"></script><script type="text/x-cable-later" data-src="smartdial.js?v=87f4ff24"></script><script type="text/x-cable-later" data-src="pip.js?v=e3a447dd"></script><script type="text/x-cable-later" data-src="voice.js?v=0d704326"></script><script type="text/x-cable-later" data-src="ambilight.js?v=08823a92"></script><script type="text/x-cable-later" data-src="mixer.js?v=f99f7585"></script><script type="text/x-cable-later" data-src="plus.js?v=5fe4232a"></script><script type="text/x-cable-later" data-src="sync.js?v=235aaaac"></script><script type="text/x-cable-later" data-src="ticker.js?v=bbcab662"></script><script type="text/x-cable-later" data-src="rlink.js?v=dea8225e"></script><script type="text/x-cable-later" data-src="remote-tv.js?v=e884a8f2"></script><script type="text/x-cable-later" data-src="tvlogin.js?v=75f1b7e7"></script><script type="text/x-cable-later" data-src="timeshift.js?v=9344aacd"></script><script type="text/x-cable-later" data-src="catchup.js?v=30a5ce73"></script><script type="text/x-cable-later" data-src="party.js?v=eb2dcfa1"></script><script type="text/x-cable-later" data-src="wrapped.js?v=754ac4eb"></script><script type="text/x-cable-later" data-src="badges.js?v=5b4ae956"></script><script type="text/x-cable-later" data-src="lounge.js?v=aa2204cc"></script><script type="text/x-cable-later" data-src="geeks.js?v=82fd15c8"></script><script type="text/x-cable-later" data-src="guideplus.js?v=35ed22da"></script><script type="text/x-cable-later" data-src="popup.js?v=2c98c64b"></script><script type="text/x-cable-later" data-src="flip.js?v=644789df"></script><script type="text/x-cable-later" data-src="promo-ps28.js?v=8d4c398a"></script><script type="text/x-cable-later" data-src="promo-me.js?v=870bfb53"></script><script type="text/x-cable-later" data-src="promo-ssm.js?v=b1800ca6"></script><script type="text/x-cable-later" data-src="aaa-bug.js?v=a1107c8f"></script><script type="text/x-cable-later" data-src="nightwatch.js?v=05ce0708"></script><script type="text/x-cable-later" data-src="promo-cableplus.js?v=57b604db"></script></div>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=22032767").catch(function () {}); });</script>
-<script src="livesync.js?v=19178af9"></script>
-<script>/* "Cable has a new home" banner, through 2027-01-04. Shows once per device, tap to dismiss. ES5. */(function(){try{if(Date.now()>17991e8||localStorage.getItem("cable_home_seen"))return;var f=function(){var d=document.createElement("div");d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483000;background:#111;color:#fff;border:1px solid #f5c542;border-radius:10px;padding:10px 16px;font:600 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:92vw;text-align:center;cursor:pointer";d.innerHTML="&#128250; Cable has a new home: <b>watch.cable-tv.workers.dev</b> &middot; Bookmark it! Your settings and Cable+ came with you.";d.onclick=function(){d.parentNode&&d.parentNode.removeChild(d)};document.body.appendChild(d);localStorage.setItem("cable_home_seen","1");setTimeout(function(){d.parentNode&&d.parentNode.removeChild(d)},12000)};if(document.body)setTimeout(f,2500);else document.addEventListener("DOMContentLoaded",function(){setTimeout(f,2500)})}catch(e){}})();</script>
+<script src="app.js?v=986da4f3" defer></script>
+<script src="rlink.js?v=0dca2f68" defer></script>
+<script src="remote-tv.js?v=f8c49766" defer></script>
+<script src="tvlogin.js?v=a71b6150" defer></script>
+<script src="viewers.js?v=1d74c605" defer></script>
+<script src="promo-ps28.js?v=1" defer></script>
+<script src="promo-me.js?v=1" defer></script>
+<script src="promo-ssm.js?v=b1800ca6" defer></script>
+<script src="aaa-bug.js?v=f9b03baa" defer></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=5f34e7f7").catch(function () {}); });</script>
 </body>
 </html>

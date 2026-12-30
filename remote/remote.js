@@ -100,9 +100,7 @@
   $$("[data-c]").forEach(function (b) { bindPress(b, function () { send(b.dataset.c); }, !!b.dataset.rep); });
   // keypad: digits collect, then one "num:NN" command (1.6 s after the last digit, or ENTER)
   var kv = "", kT = 0;
-  function kshow() { $("#kval").innerHTML = kv ? esc(kv) + "<span style='opacity:.4'>_</span>" : "&nbsp;"; var c = kv && LIVE ? LIVE.ch.filter(function (x) { return String(x.n) === String(parseInt(kv, 10)); })[0] : null; if (!c && kv && LIVE && LIVE.renum && LIVE.renum[String(parseInt(kv, 10))]) { var rid = LIVE.renum[String(parseInt(kv, 10))]; c = LIVE.ch.filter(function (x) { return x.id === rid; })[0] || null; } var mh = kmoved(String(parseInt(kv, 10)), c); $("#kname").textContent = kv ? (c ? c.name : LIVE ? "No channel " + parseInt(kv, 10) : "") + mh : "Type a channel number"; }
-  // 30-day hint after the 2026-12-28 renumbering (live.json moved / moved_until): "MTV moved to 850"
-  function kmoved(k, c) { try { var u = LIVE && LIVE.moved, id = u && u[k]; if (!id || !(Date.now() / 1000 < (LIVE.moved_until || 0))) return ""; id = (LIVE.alias || {})[id] || id; var mc = LIVE.ch.filter(function (x) { return x.id === id; })[0]; return mc && String(mc.n) !== k && !mc.adult ? " \u00b7 " + (c && c.id === mc.id ? "now on " + mc.n : mc.name + " moved to " + mc.n) : ""; } catch (e) { return ""; } }
+  function kshow() { $("#kval").innerHTML = kv ? esc(kv) + "<span style='opacity:.4'>_</span>" : "&nbsp;"; var c = kv && LIVE ? LIVE.ch.filter(function (x) { return String(x.n) === String(parseInt(kv, 10)); })[0] : null; $("#kname").textContent = kv ? (c ? c.name : LIVE ? "No channel " + parseInt(kv, 10) : "") : "Type a channel number"; }
   function kgo() { clearTimeout(kT); if (!kv) return; send("num:" + parseInt(kv, 10)); toast("Channel " + parseInt(kv, 10)); kv = ""; setTimeout(kshow, 500); }
   $$("[data-k]").forEach(function (b) { bindPress(b, function () { var k = b.dataset.k; clearTimeout(kT);
     if (k === "del") kv = kv.slice(0, -1); else if (k === "go") return kgo(); else kv = (kv + k).slice(-4);
@@ -117,7 +115,7 @@
   // ---------- channel list ----------
   function loadLive() {
     if (LIVE || loadLive.busy) return; loadLive.busy = 1;
-    fetch("../data/live-core.json?h=" + Math.floor(Date.now() / 3600000), { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) { LIVE = j; renderList(); kshow(); }).catch(function () { loadLive.busy = 0; });
+    fetch("../live.json?h=" + Math.floor(Date.now() / 3600000)).then(function (r) { return r.json(); }).then(function (j) { LIVE = j; renderList(); kshow(); }).catch(function () { loadLive.busy = 0; });
     setTimeout(function () { if (!lineup) loadEpg(); }, 3500);
   }
   function loadEpg() { if (EPG || loadEpg.busy) return; loadEpg.busy = 1; fetch("../epg.json?t=" + Math.floor(Date.now() / 600000)).then(function (r) { return r.json(); }).then(function (j) { EPG = j; renderList(); }).catch(function () { loadEpg.busy = 0; }); }
