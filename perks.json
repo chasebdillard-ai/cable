@@ -244,9 +244,11 @@
     "19885fe79f9318",
     "2ceace7b91769",
     "55b816f974ce7",
+    "1c9a9da96cf6e7",
+    "109ffe0b1d0947",
+    "123f3aedd506f1",
     "1c5790dae03b60",
-    "3c6641690eef7",
-    "1c9a9da96cf6e7"
+    "3c6641690eef7"
   ],
   "codes365": [
     "ac7b239f2ba10",
@@ -398,7 +400,7 @@
         "variation": "LUWQ2NY3LMEKSGROJWHFAPCW"
       }
     ],
-    "ok": "2026-12-30T18:46:21Z",
+    "ok": "2026-12-30T20:16:37Z",
     "by": "Square",
     "location": "LS259Q4EWA3ER",
     "plan": "AHMA5H45MNRSLRCAOHVMCDFP",
@@ -447,6 +449,8 @@
     ]
   },
   "subs": {
+    "109ffe0b1d0947": 1805889600000,
+    "123f3aedd506f1": 1805889600000,
     "14c5f6a2655ed5": 1801188856000,
     "16d7dbd030310": 1800792000000,
     "17d94602a2e3": 1830081600000,
