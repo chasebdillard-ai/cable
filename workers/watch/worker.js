@@ -263,6 +263,10 @@ export default {
       try { r = await odSeg(request, ctx, os[1], os[2]); } catch (e) { odLog(ctx, "EXC " + url.pathname + " " + String(e && e.message || e).slice(0, 120)); throw e; }
       return odTrack(ctx, request, r, t0, "");
     }
+    if (url.pathname.startsWith("/roku/v2/od3/i/")) { // which item chunk the Roku read (temporary, with the On Demand log)
+      const t0 = Date.now();
+      return odTrack(ctx, request, await env.ASSETS.fetch(request), t0, "item");
+    }
     if (url.pathname.startsWith("/od/") && url.pathname.endsWith(".m3u8")) {
       const t0 = Date.now();
       return odTrack(ctx, request, await env.ASSETS.fetch(request), t0, "pl");

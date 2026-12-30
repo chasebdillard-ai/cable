@@ -8,5 +8,5 @@
   // 2026-12-30: temporary On Demand request log (worker.js OdLog)
   "durable_objects": { "bindings": [{ "name": "ODLOG", "class_name": "OdLog" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OdLog"] }],
-  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/ads/*", "/od/*"] }
+  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/ads/*", "/od/*", "/roku/v2/od3/i/*"] }
 }
