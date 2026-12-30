@@ -84,6 +84,8 @@ sub vodGo(rpos as Double)
     m.vmode = "vod"
     m.vodPaused = false
     m.vodRetries = 0
+    m.vodEarly = 0
+    m.vodLastPos = 0
     m.vodSaveN = 0
     if m.stallT = invalid
         m.playCh = invalid
@@ -137,6 +139,7 @@ sub vodSave()
 end sub
 
 sub vodPos()
+    if m.video.position > 0 then m.vodLastPos = m.video.position
     m.vodSaveN = m.vodSaveN + 1
     if m.vodSaveN mod 15 = 0 then vodSave()
     if m.vodG <> invalid and m.vodG.visible then vodOsdDraw()
@@ -225,6 +228,20 @@ end sub
 
 sub vodFinished()
     it = m.vodItem
+    ' 2026-12-30: the HLS player can report "finished" long before the end when a segment read fails (Corey Feldman vs. The
+    ' World dropped to On Demand at 6:31 of 97 min). Not near the end -> pick up where it stopped (3 times per title), keep resume.
+    if it <> invalid
+        d = cbNum(it.dur)
+        if d <= 0 then d = m.video.duration
+        p = m.vodLastPos
+        if m.vodEarly = invalid then m.vodEarly = 0
+        if d > 0 and p > 5 and p < d - 90 and m.vodEarly < 3
+            m.vodEarly = m.vodEarly + 1
+            toast("Reconnecting" + Chr(8230))
+            playUrl(it.src, it.kind, p - 2, false, it.t)
+            return
+        end if
+    end if
     if it <> invalid and it.ci <> invalid and m.pd.cw[Int(it.ci).toStr()] <> invalid then cwDel(Int(it.ci).toStr())
     pdSave()
     if it <> invalid and type(it.ctx) = "roArray"
