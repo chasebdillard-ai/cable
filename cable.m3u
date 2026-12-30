@@ -76,7 +76,7 @@ https://d9069ugodwkju.cloudfront.net/Merit_Street.m3u8
 #EXTINF:-1 tvg-id="thegrio" tvg-chno="120" channel-number="120" tvg-name="TheGrio TV" tvg-logo="https://watch.cable-tv.workers.dev/logos/thegrio.png" group-title="News",TheGrio TV
 https://blacknewschannel-xumo-us.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="todayallday" tvg-chno="121" channel-number="121" tvg-name="TODAY All Day" tvg-logo="https://watch.cable-tv.workers.dev/logos/todayallday.png" group-title="News",TODAY All Day
-https://d37kx062o4ii0p.cloudfront.net/master.m3u8
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-jwlwe20h6r3xr.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=USBB32000251N
 #EXTINF:-1 tvg-id="investigatetv" tvg-chno="122" channel-number="122" tvg-name="InvestigateTV+" tvg-logo="https://watch.cable-tv.workers.dev/logos/investigatetv.png" group-title="News",InvestigateTV+
 https://live-streaming-mcdn.api.graylive.quickplay.com/wvue-xos1-input-4/wvue-xos1-input-4.isml/index.m3u8
 #EXTINF:-1 tvg-id="cheddar" tvg-chno="123" channel-number="123" tvg-name="Cheddar News" tvg-logo="https://watch.cable-tv.workers.dev/logos/cheddar.png" group-title="News",Cheddar News
@@ -84,7 +84,7 @@ https://hls.livecdn.io/cheddar.com/cheddar/playlist.m3u8
 #EXTINF:-1 tvg-id="yahoofinance" tvg-chno="124" channel-number="124" tvg-name="Yahoo Finance" tvg-logo="https://watch.cable-tv.workers.dev/logos/yahoofinance.png" group-title="News",Yahoo Finance
 https://yahoo-samsung.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="weatherchannel" tvg-chno="125" channel-number="125" tvg-name="The Weather Channel" tvg-logo="https://watch.cable-tv.workers.dev/logos/weatherchannel.png" group-title="Weather",The Weather Channel
-https://watch.cable-tv.workers.dev/twc.m3u8
+https://a-cdn.klowdtv.com/live2/theweatherchannel_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="foxweather" tvg-chno="126" channel-number="126" tvg-name="FOX Weather" tvg-logo="https://watch.cable-tv.workers.dev/logos/foxweather.png" group-title="News",FOX Weather
 https://aka-live1050.delivery.roku.com/2ff50939-341e-4fa8-becf-718769322f14/t2-origin/out/v1/live.m3u8
 #EXTINF:-1 tvg-id="foxsoul" tvg-chno="162" channel-number="162" tvg-name="FOX SOUL" tvg-logo="https://watch.cable-tv.workers.dev/logos/foxsoul.png" group-title="Talk Show",FOX SOUL
@@ -145,8 +145,6 @@ https://na.linear.zype.com/e0bd0e23-a958-4e43-8164-4f2fef8876a8/fd3614bd-90bf-45
 https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8
 #EXTINF:-1 tvg-id="gameplus" tvg-chno="220" channel-number="220" tvg-name="Game+" tvg-logo="https://watch.cable-tv.workers.dev/logos/gameplus.png" group-title="Sports",Game+
 https://a-cdn.klowdtv.com/live2/fntsy_720p/playlist.m3u8
-#EXTINF:-1 tvg-id="overtime" tvg-chno="221" channel-number="221" tvg-name="Overtime" tvg-logo="https://watch.cable-tv.workers.dev/logos/overtime.png" group-title="Sports",Overtime
-https://wurlrainbowmedia.global.transmit.live/hls/68c49d5a192b2a4e99da1da4/v1/amc_overtime_1/lg_us/latest/main/hls/playlist.m3u8
 #EXTINF:-1 tvg-id="nflchannel" tvg-chno="222" channel-number="222" tvg-name="NFL Channel" tvg-logo="https://watch.cable-tv.workers.dev/logos/nflchannel.png" group-title="Sports",NFL Channel
 https://pb-we3ltka9xobj6.akamaized.net/master.m3u8
 #EXTINF:-1 tvg-id="nbachannel" tvg-chno="223" channel-number="223" tvg-name="The NBA Channel" tvg-logo="https://watch.cable-tv.workers.dev/logos/nbachannel.png" group-title="Sports",The NBA Channel
@@ -191,8 +189,6 @@ https://raycom-accdn-firetv.amagi.tv/playlist.m3u8
 https://d1rqk90j7lor6l.cloudfront.net/bbb/swacbbb/swacbbb.m3u8
 #EXTINF:-1 tvg-id="hbcugo" tvg-chno="248" channel-number="248" tvg-name="HBCU GO" tvg-logo="https://watch.cable-tv.workers.dev/logos/hbcugo.png" group-title="Sports",HBCU GO
 https://a-cdn.klowdtv.com/live3/hbcugo_720p/playlist.m3u8
-#EXTINF:-1 tvg-id="beksports" tvg-chno="249" channel-number="249" tvg-name="BEK Sports West" tvg-logo="https://watch.cable-tv.workers.dev/logos/beksports.png" group-title="Sports",BEK Sports West
-https://cdn3.wowza.com/5/ZWQ1K2NYTmpFbGsr/BEK-WOWZA-1/smil:BEKPRIMEW.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="xiistudios" tvg-chno="250" channel-number="250" tvg-name="XII Studios" tvg-logo="https://watch.cable-tv.workers.dev/logos/xiistudios.png" group-title="Sports",XII Studios
 https://amg01258-raycom-amg01258c7-vizio-us-5676.playouts.now.amagi.tv/playlist/amg01258-raycomsportsfast-big12network-vizious/playlist.m3u8
 #EXTINF:-1 tvg-id="watchaew" tvg-chno="257" channel-number="257" tvg-name="WatchAEW" tvg-logo="https://watch.cable-tv.workers.dev/logos/watchaew.png" group-title="Sports",WatchAEW
@@ -536,7 +532,7 @@ https://amg00353-lionsgatestudios-amg00353c2-vizio-us-801.playouts.now.amagi.tv/
 #EXTINF:-1 tvg-id="atthemovies" tvg-chno="719" channel-number="719" tvg-name="At The Movies by WBTV" tvg-logo="https://watch.cable-tv.workers.dev/logos/atthemovies.png" group-title="Movie",At The Movies by WBTV
 https://amg00136-amg00136c3-amgplt0022.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00136-amg00136c3-amgplt0022/playlist.m3u8
 #EXTINF:-1 tvg-id="classiccinema" tvg-chno="720" channel-number="720" tvg-name="Classic Cinema by WBTV" tvg-logo="https://watch.cable-tv.workers.dev/logos/classiccinema.png" group-title="Movie",Classic Cinema by WBTV
-https://live-manifest.production-public.tubi.io/live/c9a11be6-98bc-4a1b-a8f0-6236bffa7286/playlist.m3u8
+https://watch.cable-tv.workers.dev/tubi/c9a11be6-98bc-4a1b-a8f0-6236bffa7286.m3u8
 #EXTINF:-1 tvg-id="nost" tvg-chno="721" channel-number="721" tvg-name="NOST" tvg-logo="https://watch.cable-tv.workers.dev/logos/nost.png" group-title="Classic",NOST
 https://a-cdn.klowdtv.com/live2/nost_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="cinevault80s" tvg-chno="722" channel-number="722" tvg-name="Cinevault '80s" tvg-logo="https://watch.cable-tv.workers.dev/logos/cinevault80s.png" group-title="Movie",Cinevault '80s
@@ -652,7 +648,7 @@ https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-6ae281bf2db2
 #EXTINF:-1 tvg-id="noseyescandalos" tvg-chno="1008" channel-number="1008" tvg-name="Nosey Escándalos" tvg-logo="https://watch.cable-tv.workers.dev/logos/noseyescandalos.png" group-title="Spanish",Nosey Escándalos
 https://jmp2.uk/plex-697140a85d851f5e69414688-6154a863e3e4d9577f96b31a.m3u8
 #EXTINF:-1 tvg-id="tlmddeportes" tvg-chno="1009" channel-number="1009" tvg-name="Telemundo Deportes Ahora" tvg-logo="https://watch.cable-tv.workers.dev/logos/tlmddeportes.png" group-title="Sports",Telemundo Deportes Ahora
-https://d4whmvwm0rdvi.cloudfront.net/10007/99951459/hls/master.m3u8?ads.xumo_channelId=99951459
+https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-1wdn7yzgvwfau.m3u8?ads.device_did=%7BPSID%7D&ads.device_dnt=%7BTARGETOPT%7D&ads.us_privacy=%7BUS_PRIVACY%7D&ads.app_domain=%7BAPP_DOMAIN%7D&ads.app_name=%7BAPP_NAME%7D&ads.ssai_vendor=SSSLIVE&ads.afsdk_params=%7BAFSDK_VALUE%7D&ads.privacy_values=%7BPRIVACY_VALUES%7D&ads.service_id=US800015QA
 #EXTINF:-1 tvg-id="zonatudn" tvg-chno="1010" channel-number="1010" tvg-name="Zona TUDN" tvg-logo="https://watch.cable-tv.workers.dev/logos/zonatudn.png" group-title="Sports",Zona TUDN
 https://dbrb49pjoymg4.cloudfront.net/10001/99951563/hls/playlist.m3u8?ads.xumo_channelId=99951563
 #EXTINF:-1 tvg-id="fifaespanol" tvg-chno="1011" channel-number="1011" tvg-name="FIFA+ en Español" tvg-logo="https://watch.cable-tv.workers.dev/logos/fifaespanol.png" group-title="Sports",FIFA+ en Español
