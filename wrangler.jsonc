@@ -5,5 +5,5 @@
   // 2026-12-28: tiny Worker script for /fb/<videoId> (Roku plays Facebook Watch rows via a 302 to Facebook's current MP4).
   // Assets are still served first; the script only runs when no file matches (other misses fall through to ASSETS = same 404).
   "main": "workers/watch/worker.js",
-  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/ads/*"] }
+  "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/ads/*", "/od/*"] }
 }

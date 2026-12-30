@@ -200,14 +200,59 @@ async function odSeg(request, ctx, slug, name) {
   return hit;
 }
 
+
+// 2026-12-30 debug (temporary): every /od/ request (playlist + segments) is logged with UA, range, status, bytes actually
+// delivered (or "abort" when the player hung up early), ms and colo, batched to a private ntfy topic so the Roku's own
+// requests can be read from anywhere: https://ntfy.sh/<OD_LOG_TOPIC>/json?poll=1&since=30m. Remove when On Demand is settled.
+const OD_LOG_TOPIC = "cable-od-f74a00ccec1b";
+let odLogBuf = [], odLogAt = 0;
+function odLog(ctx, line) {
+  odLogBuf.push(line);
+  const now = Date.now();
+  if (odLogBuf.length >= 25 || now - odLogAt > 3000 || /ABORT|ERR|EXC|st=(?!20)| pl /.test(line)) {
+    const body = odLogBuf.join("\n"); odLogBuf = []; odLogAt = now;
+    ctx.waitUntil(fetch("https://ntfy.sh/" + OD_LOG_TOPIC, { method: "POST", body }).catch(() => {}));
+  }
+}
+function odTrack(ctx, request, resp, t0, tag) {
+  const cf = request.cf || {}, u = new URL(request.url);
+  const ua = (request.headers.get("User-Agent") || "").slice(0, 60), rg = request.headers.get("Range") || "-";
+  const ip = (request.headers.get("CF-Connecting-IP") || "").replace(/[.:][^.:]*$/, ".x");
+  const head = new Date().toISOString().slice(11, 23) + " " + (cf.colo || "?") + " " + ip + " " + u.pathname.replace(/^\/od\//, "") +
+    " " + request.method + " rg=" + rg + " st=" + resp.status + " cl=" + (resp.headers.get("Content-Length") || "-") + " hdr=" + (Date.now() - t0) + "ms" + (tag ? " " + tag : "");
+  if (!resp.body || request.method === "HEAD") { odLog(ctx, head + " ua=" + ua); return resp; }
+  const rd = resp.body.getReader(); let n = 0, done = false;
+  let fin;
+  const end = new Promise((r) => (fin = r));
+  const body = new ReadableStream({
+    async pull(c) {
+      try {
+        const x = await rd.read();
+        if (x.done) { done = true; c.close(); odLog(ctx, head + " sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua); fin(); return; }
+        n += x.value.byteLength; c.enqueue(x.value);
+      } catch (e) { c.error(e); odLog(ctx, head + " ERR=" + String(e && e.message || e).slice(0, 80) + " sent=" + n + " ua=" + ua); fin(); }
+    },
+    cancel(r) { odLog(ctx, head + " ABORT sent=" + n + " tot=" + (Date.now() - t0) + "ms ua=" + ua); try { rd.cancel(r); } catch (e) {} fin(); },
+  });
+  ctx.waitUntil(end);
+  return new Response(body, { status: resp.status, statusText: resp.statusText, headers: resp.headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const os = url.pathname.match(/^\/od\/([a-z0-9-]{2,40})\/([a-z0-9_-]{1,40}\.ts)$/);
     if (os && (request.method === "GET" || request.method === "HEAD")) {
+      const t0 = Date.now();
       const a = await env.ASSETS.fetch(request);
-      if (a.status !== 404) return a;
-      return odSeg(request, ctx, os[1], os[2]);
+      if (a.status !== 404) return odTrack(ctx, request, a, t0, "asset");
+      let r;
+      try { r = await odSeg(request, ctx, os[1], os[2]); } catch (e) { odLog(ctx, "EXC " + url.pathname + " " + String(e && e.message || e).slice(0, 120)); throw e; }
+      return odTrack(ctx, request, r, t0, "");
+    }
+    if (url.pathname.startsWith("/od/") && url.pathname.endsWith(".m3u8")) {
+      const t0 = Date.now();
+      return odTrack(ctx, request, await env.ASSETS.fetch(request), t0, "pl");
     }
     if (url.pathname.startsWith("/ads/") && (request.method === "GET" || request.method === "HEAD")) return adsRange(request, env);
     const m = url.pathname.match(/^\/fb\/(\d{5,25})(?:\.mp4)?\/?$/);
