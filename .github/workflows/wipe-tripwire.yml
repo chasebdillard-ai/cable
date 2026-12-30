@@ -1,0 +1,35 @@
+# Wipe tripwire (added 2026-12-30 after d44effc replaced the repo with an old partial folder).
+# On every push to main: if the push deletes > 500 files or removes a critical path
+# (wrangler.jsonc, workers/watch/worker.js, version.js, livesync.js, index.html,
+# data/live-core.json, roku/v2/guide.json), push a revert commit as Hark and open an issue.
+# Limit: GitHub runs this from the pushed commit, so a push that deletes this file skips it.
+# Hark's external watchdog covers that case. Opt out on purpose with [allow-mass-delete] in the message.
+name: Wipe tripwire
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: wipe-tripwire
+  cancel-in-progress: false
+jobs:
+  tripwire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: scripts/wipe_guard.py
+          sparse-checkout-cone-mode: false
+      - name: Check push and revert a wipe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 scripts/wipe_guard.py push "${{ github.event.before }}" "${{ github.sha }}"
+          rc=$?
+          if [ "$rc" = "0" ] || [ "$rc" = "10" ]; then exit 0; fi
+          exit "$rc"

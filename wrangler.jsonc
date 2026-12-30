@@ -5,6 +5,9 @@
   // 2026-12-28: tiny Worker script for /fb/<videoId> (Roku plays Facebook Watch rows via a 302 to Facebook's current MP4).
   // Assets are still served first; the script only runs when no file matches (other misses fall through to ASSETS = same 404).
   "main": "workers/watch/worker.js",
+  // 2026-12-30: deploy guard. wrangler runs this before every deploy (Workers Builds too); it fails the
+  // build if critical files are missing or the tree is gutted, so the last good version stays live.
+  "build": { "command": "sh scripts/deploy_guard.sh" },
   // 2026-12-30: temporary On Demand request log (worker.js OdLog)
   "durable_objects": { "bindings": [{ "name": "ODLOG", "class_name": "OdLog" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OdLog"] }],
