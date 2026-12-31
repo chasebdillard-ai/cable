@@ -1,0 +1,74 @@
+name: On Demand HLS queue (collect finished titles + dispatch more)
+
+# 2026-12-30: drives the slow-host / codec-fix queue (queue.json on the prerelease "od-hls-queue") through
+# od-hls-batch.yml. Every 4 hours: checks every finished title (scripts/od_collect.py), writes od/<slug>/ and points its
+# catalog/loop rows at https://watch.cable-tv.workers.dev/od/<slug>/index.m3u8, rebuilds data/ + roku/v2 exactly like
+# roku-v2.yml, and pushes ONE commit (each deploy can interrupt Roku viewers, so finished titles wait for the next slot);
+# then dispatches the next titles when the encoder runs are nearly empty. Titles that fail a check are left out.
+on:
+  schedule:
+    - cron: "40 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      dispatch_only: { required: false, default: "0", description: "1 = only feed the encoder, no commit" }
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: od-hls-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Feed the encoder only
+        if: inputs.dispatch_only == '1'
+        run: python3 scripts/od_collect.py dispatch
+      - name: Collect, rebuild, commit, push
+        if: inputs.dispatch_only != '1'
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          build() {
+            python3 scripts/apply_adds.py
+            python3 scripts/build_data.py
+            python3 scripts/sync_lineup.py || echo "::warning::sync_lineup.py validation failed (see above)"
+            python3 -m pip install --quiet pillow >/dev/null 2>&1 || true
+            python3 scripts/build_roku.py
+          }
+          python3 scripts/od_collect.py collect > collect.log; cat collect.log
+          if git status --porcelain od catalog.json live.json adds.json lite.json | grep -q .; then
+            build
+            git add -A od roku/v2 roku/whatsnew data search index.html cable.m3u catalog.json live.json adds.json lite.json
+            n=$(grep -c '^OK' collect.log || true)
+            git commit -q -m "On Demand HLS: $n more titles from slow hosts / unplayable codecs -> watch /od/<slug>/ HLS packs (od-hls-collect)"
+            git checkout -- . ; git clean -fdq scripts/__pycache__ || true
+            for i in 1 2 3 4; do
+              if git pull -q --rebase origin main; then git push -q origin HEAD:main && break; fi
+              git rebase --abort || true
+              # catalog.json is one line: redo the swap on top of the new main (od_collect is idempotent for done titles)
+              git fetch -q origin main && git reset -q --hard origin/main
+              python3 scripts/od_collect.py collect > /dev/null
+              build
+              git add -A od roku/v2 roku/whatsnew data search index.html cable.m3u catalog.json live.json adds.json lite.json
+              git diff --cached --quiet && break
+              git commit -q -m "On Demand HLS: $n more titles -> watch /od/<slug>/ HLS packs (od-hls-collect, rebuilt on newer main)"
+              git checkout -- . ; git clean -fdq scripts/__pycache__ || true
+              sleep 5
+              [ "$i" = 4 ] && exit 1
+            done
+          else
+            echo "nothing new to commit"
+          fi
+          python3 scripts/od_collect.py dispatch
