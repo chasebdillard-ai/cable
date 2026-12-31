@@ -263,6 +263,17 @@ export class OdLog {
   constructor(state) { this.state = state; this.lines = null; }
   async fetch(req) {
     if (!this.lines) this.lines = (await this.state.storage.get("l")) || [];
+    if (req.method === "POST" && req.headers.get("X-Clear") === "1") {
+      this.lines = [];
+      this.state.storage.put("l", this.lines);
+      return new Response("cleared", { headers: { "Cache-Control": "no-store" } });
+    }
+    if (req.method === "POST" && req.headers.get("X-Batch") === "1") {
+      for (const l of (await req.text()).split("\n")) this.lines.push(l);
+      if (this.lines.length > 3000) this.lines.splice(0, this.lines.length - 3000);
+      this.state.storage.put("l", this.lines);
+      return new Response("ok");
+    }
     if (req.method === "POST") {
       this.lines.push(await req.text());
       if (this.lines.length > 3000) this.lines.splice(0, this.lines.length - 3000);
@@ -515,6 +526,22 @@ export default {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/mx/archive.org/download/")) return mxServe(request, ctx, url);
     if (url.pathname === "/od-dbg/f74a00ccec1b") return env.ODLOG.get(env.ODLOG.idFromName("od")).fetch("https://odlog/read");
+    // 2026-12-31 Roku 5.0.2 device diagnostics (roku-src/components/Dbg.brs): the sideloaded channel POSTs batches of
+    // text lines (keys, real focus chain, OK targets, errors); GET reads the last 3000 lines, ?clear=1 empties it.
+    // Same OdLog Durable Object class as /od-dbg, its own instance ("rk"); no new binding or migration.
+    if (url.pathname === "/rk-dbg/1ddf4e8e7f7a") {
+      const st = env.ODLOG.get(env.ODLOG.idFromName("rk"));
+      if (request.method === "POST") {
+        const body = (await request.text()).slice(0, 32000);
+        const ip = (request.headers.get("CF-Connecting-IP") || "").replace(/[.:][^.:]*$/, ".x");
+        const lines = body.split("
+").filter((l) => l.trim()).map((l) => l.slice(0, 400));
+        if (lines.length) await st.fetch("https://odlog/add", { method: "POST", headers: { "X-Batch": "1" }, body: lines.join("\n") });
+        return new Response("ok " + lines.length + " " + ip, { headers: { "Cache-Control": "no-store" } });
+      }
+      if (url.searchParams.get("clear") === "1") return st.fetch("https://odlog/clear", { method: "POST", headers: { "X-Clear": "1" } });
+      return st.fetch("https://odlog/read");
+    }
     const os = url.pathname.match(/^\/od\/([a-z0-9-]{2,40})\/([a-z0-9_-]{1,40}\.ts)$/);
     if (os && (request.method === "GET" || request.method === "HEAD")) {
       const t0 = Date.now();
