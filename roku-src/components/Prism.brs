@@ -930,6 +930,8 @@ sub p5FocusSync()
     ' 5.0.1 fix: a RowList / MarkupGrid passes the key focus to an inner node, so list.hasFocus() is false while it holds
     ' it. 5.0.0 checked hasFocus() and never took the focus back: the list kept eating Left / Right / Down while the
     ' billboard or the top bar looked focused. Everything that is not the list's zone is handled by the scene itself.
+    ' a Roku keyboard dialog (Search) owns the focus while it is open
+    if m.top.dialog <> invalid then return
     if not m.top.hasFocus() then m.top.setFocus(true)
 end sub
 

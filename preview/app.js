@@ -1101,7 +1101,8 @@
     var cur = pfCur();
     setView('<div class="page"><div class="page-h"><div><h1>' + esc(cur.name) + '</h1><p>' + (cur.kids ? "Kids profile · " : "") + PF.list.length + " of " + PF_MAX + ' profiles on this device. My List and Continue Watching are kept per profile.</p></div></div>' +
       '<div class="btns" style="padding:0 var(--pad) 24px"><button class="btn pri" id="me-sw">Switch Profile</button><button class="btn sec" id="me-ed">Edit Profile</button><a class="btn sec" href="../">Open current Cable</a><button class="btn sec" id="devopen">Preview look</button></div>' +
-      listRail() + cwRail() + "</div>", "me");
+      listRail() + cwRail() +
+      '<section class="about" aria-label="About Cable" style="padding:28px var(--pad) 40px;text-align:center"><div class="logo" style="margin:0 auto;height:34px;width:calc(34px * var(--logo-ar));background-position:center"></div><p style="margin:12px 0 4px;font-weight:600;letter-spacing:.06em;color:#CFC8DE">Cable is Able</p><p style="margin:0;opacity:.6;font-size:13px">Free TV, the way it used to be.</p></section>' + "</div>", "me");
     $("#me-sw").onclick = function () { openPicker({}); };
     $("#me-ed").onclick = function () { editGuard(pfCur()); };
   }
