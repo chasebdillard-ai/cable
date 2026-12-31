@@ -1,0 +1,40 @@
+{
+  "_help": "Cable v5 On Demand taxonomy. Raw catalog genres (roku/v2/odx/idx.json 'g') are mapped onto these clean genres at runtime. A title joins a genre when it has ANY of 'any', NONE of 'none', passes 'kids' (1 = kids-safe only, 0 = grown-up only) and the year range. 'nets' also pulls in whole networks. Order = the order rails and genre chips appear. Edit here, never in data/.",
+  "tv": [
+    {"id": "comedy",   "t": "Comedy",              "any": ["Comedy"], "none": ["Animation", "Talk & Variety", "Anime", "Wrestling"], "kids": 0},
+    {"id": "drama",    "t": "Drama",               "any": ["Drama"], "none": ["Wrestling"], "kids": 0},
+    {"id": "crime",    "t": "Crime & Mystery",     "any": ["Crime", "Mystery", "True Crime"], "kids": 0},
+    {"id": "action",   "t": "Action & Adventure",  "any": ["Action", "Adventure", "War"], "none": ["Animation", "Anime", "Wrestling", "Sports"], "kids": 0},
+    {"id": "scifi",    "t": "Sci-Fi & Fantasy",    "any": ["Sci-Fi", "Fantasy"], "none": ["Animation", "Anime"], "kids": 0},
+    {"id": "reality",  "t": "Reality",             "any": ["Reality", "Game Shows", "Lifestyle", "Travel"], "none": ["Wrestling", "Sports"]},
+    {"id": "kids",     "t": "Kids & Family",       "kids": 1},
+    {"id": "animation","t": "Adult Animation",     "any": ["Animation"], "kids": 0},
+    {"id": "anime",    "t": "Anime",               "any": ["Anime"]},
+    {"id": "horror",   "t": "Horror & Thriller",   "any": ["Horror", "Thriller"], "kids": 0},
+    {"id": "docs",     "t": "Docs & True Stories", "any": ["Documentary", "History", "Nature", "Science", "True Crime", "Tech & Gaming"], "none": ["Wrestling"]},
+    {"id": "wrestling","t": "Wrestling",           "any": ["Wrestling"], "nets": ["Cable Wrestling", "WCW", "ECW", "AEW Hub", "NXT Hub", "NWA Hub", "Wrestling", "WWE TV", "TNA Wrestling", "Ring of Honor", "CZW Network", "WWF Attitude Era Network", "WWE EVOLVE", "Tough Enough", "Total Divas & Bellas"]},
+    {"id": "sports",   "t": "Sports & Fight",      "any": ["Sports", "Combat Sports"], "none": ["Wrestling"], "notNets": ["Cable Wrestling", "WCW", "ECW", "AEW Hub", "NXT Hub", "NWA Hub", "Wrestling", "WWE TV", "TNA Wrestling", "Ring of Honor", "CZW Network"]},
+    {"id": "talk",     "t": "Talk, Variety & Music","any": ["Talk & Variety", "Music"]},
+    {"id": "news",     "t": "News",                "any": ["News"]},
+    {"id": "classics", "t": "Classic TV",          "ymax": 1979, "ymin": 1900}
+  ],
+  "movies": [
+    {"id": "action",   "t": "Action",              "any": ["Action"], "none": ["Animation"], "kids": 0},
+    {"id": "comedy",   "t": "Comedy",              "any": ["Comedy"], "none": ["Animation"], "kids": 0},
+    {"id": "drama",    "t": "Drama",               "any": ["Drama"], "kids": 0},
+    {"id": "thriller", "t": "Thrillers",           "any": ["Thriller", "Mystery"], "none": ["Horror"], "kids": 0},
+    {"id": "horror",   "t": "Horror",              "any": ["Horror"], "kids": 0},
+    {"id": "scifi",    "t": "Sci-Fi & Fantasy",    "any": ["Sci-Fi", "Fantasy"], "none": ["Animation"], "kids": 0},
+    {"id": "crime",    "t": "Crime",               "any": ["Crime", "True Crime"], "kids": 0},
+    {"id": "romance",  "t": "Romance",             "any": ["Romance"], "none": ["Horror"], "kids": 0},
+    {"id": "kids",     "t": "Kids & Family",       "kids": 1},
+    {"id": "animation","t": "Animated Movies",     "any": ["Animation", "Anime"]},
+    {"id": "holiday",  "t": "Holiday",             "any": ["Holiday"]},
+    {"id": "sports",   "t": "Sports & Fight",      "any": ["Sports", "Combat Sports", "Wrestling"]},
+    {"id": "docs",     "t": "Documentaries",       "any": ["Documentary", "History", "Tech & Gaming"]},
+    {"id": "music",    "t": "Music & Musicals",    "any": ["Music"]},
+    {"id": "war",      "t": "War & Western",       "any": ["War", "Western"]},
+    {"id": "classics", "t": "Classic Movies",      "ymax": 1969, "ymin": 1900}
+  ],
+  "decades": [1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020]
+}
