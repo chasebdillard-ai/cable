@@ -15251,6 +15251,7 @@ monstervision in the mouth of madness	m	1532	0	MonsterVision: In the Mouth of Ma
 turbo a power rangers movie	m	1533	1	Turbo: A Power Rangers Movie	1997
 power rangers	m	1534	1	Power Rangers	2017
 mighty morphin power rangers once and always	m	1535	1	Mighty Morphin Power Rangers: Once & Always	2023
+wwe wrestlemania xx	m	1536	0	WWE WrestleMania XX	2004
 action	g	0	0	Action	698
 adventure	g	1	0	Adventure	369
 animation	g	2	1	Animation	336
@@ -15275,7 +15276,7 @@ kids	g	20	1	Kids	441
 news	g	21	0	News	32
 true crime	g	22	0	True Crime	19
 game shows	g	23	0	Game Shows	25
-wrestling	g	24	0	Wrestling	88
+wrestling	g	24	0	Wrestling	89
 combat sports	g	25	0	Combat Sports	83
 nature	g	26	0	Nature	18
 travel	g	27	0	Travel	1
