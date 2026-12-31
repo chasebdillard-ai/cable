@@ -534,8 +534,7 @@ export default {
       if (request.method === "POST") {
         const body = (await request.text()).slice(0, 32000);
         const ip = (request.headers.get("CF-Connecting-IP") || "").replace(/[.:][^.:]*$/, ".x");
-        const lines = body.split("
-").filter((l) => l.trim()).map((l) => l.slice(0, 400));
+        const lines = body.split("\n").filter((l) => l.trim()).map((l) => l.slice(0, 400));
         if (lines.length) await st.fetch("https://odlog/add", { method: "POST", headers: { "X-Batch": "1" }, body: lines.join("\n") });
         return new Response("ok " + lines.length + " " + ip, { headers: { "Cache-Control": "no-store" } });
       }
