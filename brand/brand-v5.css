@@ -1,0 +1,397 @@
+/* ============================================================================
+   CABLE PRISM (brand v5) for the outward pages: Cable+ join, Roku Beta, sign-in / TV link, password reset,
+   type-on-TV, "Will Cable work on this TV?", Get the App, phone remote, and the Cable+ / Donors / Donate / sign-in
+   overlays inside the current app.
+   Loaded ONLY by brand/brand.js when the Prism look is switched on (html.brand-v5). Everything here is scoped to
+   html.brand-v5, so with the switch off nothing on any page changes.
+   Presentation only: no element is added, removed or renamed; pages keep their own IDs, classes, forms and flows.
+   Palette = preview/brand/brand.css (Prism, chosen 2026-12-31).
+   ========================================================================== */
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/inter-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20CF, U+2C60-2C7F, U+A720-A7FF; }
+
+html.brand-v5 {
+  --v5-bg: #0B0912; --v5-bg2: #110E19; --v5-card: #17131F; --v5-card2: #201A2B;
+  --v5-text: #F7F5FA; --v5-muted: #B4ADC4; --v5-faint: #8C85A0;
+  --v5-mag: #FF2E7E; --v5-ember: #FF8A3D; --v5-violet: #7B4DFF;
+  --v5-link: #FF6FA3;
+  --v5-grad: linear-gradient(110deg, #FF8A3D 0%, #FF2E7E 45%, #7B4DFF 100%);
+  --v5-line: rgba(196, 180, 255, .12); --v5-line2: rgba(196, 180, 255, .22);
+  --v5-glass: rgba(23, 19, 31, .78);
+  --v5-ring: 0 0 0 3px #FF2E7E, -8px 10px 28px -6px rgba(255, 138, 61, .55), 8px -8px 30px -6px rgba(123, 77, 255, .6);
+  --v5-ring-thin: 0 0 0 2px #FF2E7E, 0 0 18px -4px rgba(255, 46, 126, .55);
+  --v5-ok: #3DDC97; --v5-warn: #FFC56B; --v5-err: #FF6B8E;
+  --v5-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --v5-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------------------------------------------------------------------------
+   1. Shared shell for every standalone page (html.v5-page)
+   ------------------------------------------------------------------------- */
+html.v5-page { background: #0B0912 !important; color-scheme: dark; }
+html.v5-page body {
+  background: #0B0912 !important;
+  background-image: radial-gradient(70% 45% at 8% -5%, rgba(255, 138, 61, .16), transparent 70%),
+                    radial-gradient(70% 50% at 100% 0%, rgba(123, 77, 255, .20), transparent 70%),
+                    radial-gradient(60% 40% at 50% 110%, rgba(255, 46, 126, .10), transparent 70%) !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+  color: var(--v5-text) !important;
+  font-family: var(--v5-font) !important;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+html.v5-page h1, html.v5-page h2, html.v5-page h3 { font-family: var(--v5-font) !important; color: var(--v5-text); letter-spacing: -.02em; }
+html.v5-page h1 { font-weight: 800; }
+html.v5-page a { color: var(--v5-link); }
+html.v5-page ::selection { background: rgba(255, 46, 126, .4); color: #fff; }
+/* glass card */
+html.v5-page .card {
+  background: var(--v5-glass) !important;
+  border: 1px solid var(--v5-line2) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .05) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  color: var(--v5-text);
+}
+/* "Cable is Able" designed lockup as the page sign-off (an image, never typed text) */
+html.v5-page main::after {
+  content: ""; display: block; width: 200px; max-width: 60%; height: 58px; margin: 28px auto 0;
+  background: url("cable-is-able.png") center / contain no-repeat; opacity: .92;
+}
+/* logos brand.js swapped to Prism win over the seasonal logo (holiday.js draws it with content:url) */
+html.brand-v5 body img[data-v5] { content: normal !important; }
+/* spinners */
+html.v5-page .spin { border-color: var(--v5-muted) !important; border-top-color: transparent !important; }
+
+/* ---------------------------------------------------------------------------
+   2. Cable+ sign-up & payment (join.html)
+   ------------------------------------------------------------------------- */
+html[data-bp="join"].brand-v5 main { max-width: 600px; }
+html[data-bp="join"].brand-v5 .logo { width: 240px; max-width: 70vw; margin: 10px auto 22px; }
+html[data-bp="join"].brand-v5 .card { padding: 26px 22px !important; }
+html[data-bp="join"].brand-v5 h1 { font-size: 1.7rem; line-height: 1.15; }
+html[data-bp="join"].brand-v5 p { color: var(--v5-muted); }
+html[data-bp="join"].brand-v5 p b, html[data-bp="join"].brand-v5 .note b { color: var(--v5-text); }
+html[data-bp="join"].brand-v5 .note { color: var(--v5-faint); }
+html[data-bp="join"].brand-v5 .plans { gap: 14px; margin: 18px 0; }
+/* plan cards */
+html[data-bp="join"].brand-v5 .pc {
+  position: relative; background: var(--v5-card2); border: 1px solid var(--v5-line2); border-radius: 20px; padding: 16px 16px 14px;
+}
+html[data-bp="join"].brand-v5 .pc .ph { color: var(--v5-text); font-weight: 700; font-size: 1.08rem; }
+html[data-bp="join"].brand-v5 .pc .ph small { color: var(--v5-muted); font-weight: 500; }
+html[data-bp="join"].brand-v5 .pc .ph b { font-size: 1.65rem; font-weight: 800; letter-spacing: -.02em; color: var(--v5-text); }
+html[data-bp="join"].brand-v5 .pc .ph b s, html[data-bp="join"].brand-v5 .plan b s { color: var(--v5-faint); }
+html[data-bp="join"].brand-v5 .pc.v5-best {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--v5-card2), var(--v5-card2)) padding-box, var(--v5-grad) border-box;
+  box-shadow: 0 18px 40px -18px rgba(255, 46, 126, .55);
+}
+html[data-bp="join"].brand-v5 .pc.v5-best::before, html[data-bp="join"].brand-v5 .tvp .v5-best::after {
+  content: "Best value"; position: absolute; top: -11px; right: 16px; padding: 4px 10px; border-radius: 999px;
+  background: var(--v5-grad); color: #fff; font: 800 .7rem/1.2 var(--v5-font); letter-spacing: .08em; text-transform: uppercase;
+  text-shadow: 0 1px 2px rgba(40, 0, 30, .45); box-shadow: 0 6px 16px -6px rgba(255, 46, 126, .7);
+}
+html[data-bp="join"].brand-v5 .pc.on-sale { border-color: var(--v5-ember); }
+html[data-bp="join"].brand-v5 .plan { background: var(--v5-card2); color: var(--v5-text); border-color: var(--v5-line2); }
+/* pay buttons: card = gradient primary, PayPal keeps PayPal's own gold */
+html[data-bp="join"].brand-v5 .pay { min-height: 52px; border-radius: 999px; font-family: var(--v5-font); font-weight: 700; transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+html[data-bp="join"].brand-v5 .pay.sq { background: var(--v5-grad); color: #fff; text-shadow: 0 1px 2px rgba(40, 0, 30, .45); box-shadow: 0 10px 26px -12px rgba(255, 46, 126, .8); }
+html[data-bp="join"].brand-v5 .pay.sq.sec { background: rgba(255, 255, 255, .06); color: var(--v5-text); border: 1px solid var(--v5-line2); text-shadow: none; box-shadow: none; }
+html[data-bp="join"].brand-v5 .pay.pp.sec { background: #FFF6DA; color: #111; border-color: #F2B600; }
+html[data-bp="join"].brand-v5 .pay:hover { transform: translateY(-1px); }
+html[data-bp="join"].brand-v5 .pay:focus-visible, html[data-bp="join"].brand-v5 .pay:focus { outline: none; box-shadow: var(--v5-ring); }
+html[data-bp="join"].brand-v5 .btn {
+  background: var(--v5-grad); color: #fff; font-family: var(--v5-font); font-weight: 700; padding: 14px 22px;
+  text-shadow: 0 1px 2px rgba(40, 0, 30, .45); box-shadow: 0 10px 26px -12px rgba(255, 46, 126, .8);
+}
+html[data-bp="join"].brand-v5 .btn.alt { background: rgba(255, 255, 255, .07); color: var(--v5-text); border: 1px solid var(--v5-line2); text-shadow: none; box-shadow: none; }
+html[data-bp="join"].brand-v5 .btn:focus, html[data-bp="join"].brand-v5 .btn:focus-visible { outline: none; box-shadow: var(--v5-ring); }
+html[data-bp="join"].brand-v5 .btn:disabled { opacity: .6; }
+html[data-bp="join"].brand-v5 .sale {
+  background: linear-gradient(110deg, rgba(255, 138, 61, .22), rgba(255, 46, 126, .22)); color: var(--v5-text);
+  border: 1px solid rgba(255, 138, 61, .45); border-radius: 14px;
+}
+html[data-bp="join"].brand-v5 .intl {
+  background: linear-gradient(110deg, rgba(123, 77, 255, .25), rgba(255, 46, 126, .14)); color: var(--v5-text);
+  border: 1px solid rgba(123, 77, 255, .45); border-radius: 14px;
+}
+html[data-bp="join"].brand-v5 .intl small { color: var(--v5-muted); opacity: 1; }
+html[data-bp="join"].brand-v5 .st { background: var(--v5-card2); color: var(--v5-text); border: 1px solid var(--v5-line2); }
+html[data-bp="join"].brand-v5 .st.on { background: rgba(61, 220, 151, .16); color: var(--v5-ok); border-color: rgba(61, 220, 151, .45); }
+html[data-bp="join"].brand-v5 .st.warn { background: rgba(255, 197, 107, .14); color: var(--v5-warn); border-color: rgba(255, 197, 107, .4); }
+html[data-bp="join"].brand-v5 .code {
+  background: var(--v5-bg); color: var(--v5-text); border: 1px solid transparent;
+  background: linear-gradient(var(--v5-bg), var(--v5-bg)) padding-box, var(--v5-grad) border-box; border-radius: 12px;
+}
+html[data-bp="join"].brand-v5 input {
+  background: var(--v5-bg2); color: var(--v5-text); border: 1px solid var(--v5-line2); font-family: var(--v5-font); border-radius: 14px;
+}
+html[data-bp="join"].brand-v5 input::placeholder { color: var(--v5-faint); }
+html[data-bp="join"].brand-v5 input:focus { border-color: var(--v5-mag); box-shadow: var(--v5-ring-thin); }
+html[data-bp="join"].brand-v5 .err { color: var(--v5-err); }
+html[data-bp="join"].brand-v5 hr { border-top-color: var(--v5-line2); }
+html[data-bp="join"].brand-v5 .qr { background: #fff; }
+html[data-bp="join"].brand-v5 .tvp div { position: relative; background: var(--v5-card2); border: 1px solid var(--v5-line2); color: var(--v5-text); border-radius: 14px; padding: 12px 16px; }
+html[data-bp="join"].brand-v5 .tvp .v5-best { border: 2px solid transparent; background: linear-gradient(var(--v5-card2), var(--v5-card2)) padding-box, var(--v5-grad) border-box; }
+html[data-bp="join"].brand-v5 #ppbox { background: #fff; border-radius: 18px; padding: 14px 14px 4px; }
+html[data-bp="join"].brand-v5 #ppbox p { color: #3c3f45; }
+
+/* ---------------------------------------------------------------------------
+   3. Roku Beta Project (roku-beta/index.html)
+   ------------------------------------------------------------------------- */
+html[data-bp="rokubeta"].brand-v5 .logo { width: 180px; margin: 10px auto 22px; }
+html[data-bp="rokubeta"].brand-v5 .card { padding: 26px 22px !important; }
+html[data-bp="rokubeta"].brand-v5 h1, html[data-bp="rokubeta"].brand-v5 h2,
+html[data-bp="rokubeta"].brand-v5 .spots b, html[data-bp="rokubeta"].brand-v5 .price b,
+html[data-bp="rokubeta"].brand-v5 .ok .big, html[data-bp="rokubeta"].brand-v5 .wait .big { font-family: var(--v5-font) !important; }
+html[data-bp="rokubeta"].brand-v5 p, html[data-bp="rokubeta"].brand-v5 ul.perks li,
+html[data-bp="rokubeta"].brand-v5 .steps ol, html[data-bp="rokubeta"].brand-v5 .price span { color: var(--v5-muted); }
+html[data-bp="rokubeta"].brand-v5 p b, html[data-bp="rokubeta"].brand-v5 li b { color: var(--v5-text); }
+html[data-bp="rokubeta"].brand-v5 .tag { background: rgba(255, 46, 126, .12); color: #FF8FB7; border: 1px solid rgba(255, 46, 126, .35); font-family: var(--v5-font); }
+html[data-bp="rokubeta"].brand-v5 .spots { background: var(--v5-card2); border: 1px solid var(--v5-line2); color: var(--v5-text); border-radius: 18px; }
+html[data-bp="rokubeta"].brand-v5 .spots b { background: var(--v5-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+html[data-bp="rokubeta"].brand-v5 .spots small { color: var(--v5-muted); }
+html[data-bp="rokubeta"].brand-v5 .bar { background: rgba(255, 255, 255, .08); }
+html[data-bp="rokubeta"].brand-v5 .bar i { background: var(--v5-grad); }
+html[data-bp="rokubeta"].brand-v5 ul.perks li:before { background: var(--v5-grad); }
+html[data-bp="rokubeta"].brand-v5 .price b { color: var(--v5-text); font-weight: 800; }
+html[data-bp="rokubeta"].brand-v5 label.l { color: var(--v5-text); }
+html[data-bp="rokubeta"].brand-v5 label.l em, html[data-bp="rokubeta"].brand-v5 .hint, html[data-bp="rokubeta"].brand-v5 .cnt,
+html[data-bp="rokubeta"].brand-v5 .fine, html[data-bp="rokubeta"].brand-v5 .foot { color: var(--v5-faint); }
+html[data-bp="rokubeta"].brand-v5 input[type=text], html[data-bp="rokubeta"].brand-v5 input[type=email],
+html[data-bp="rokubeta"].brand-v5 select, html[data-bp="rokubeta"].brand-v5 textarea {
+  background-color: var(--v5-bg2); color: var(--v5-text); border: 1px solid var(--v5-line2); border-radius: 14px; font-family: var(--v5-font);
+}
+html[data-bp="rokubeta"].brand-v5 select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B4ADC4' stroke-width='2'/%3E%3C/svg%3E");
+}
+html[data-bp="rokubeta"].brand-v5 select option { background: var(--v5-card); color: var(--v5-text); }
+html[data-bp="rokubeta"].brand-v5 input::placeholder, html[data-bp="rokubeta"].brand-v5 textarea::placeholder { color: var(--v5-faint); }
+html[data-bp="rokubeta"].brand-v5 input:focus, html[data-bp="rokubeta"].brand-v5 select:focus, html[data-bp="rokubeta"].brand-v5 textarea:focus { border-color: var(--v5-mag); box-shadow: var(--v5-ring-thin); }
+html[data-bp="rokubeta"].brand-v5 .bad { border-color: var(--v5-err) !important; }
+html[data-bp="rokubeta"].brand-v5 .chk { background: rgba(255, 255, 255, .05); border: 1px solid var(--v5-line); color: var(--v5-muted); }
+html[data-bp="rokubeta"].brand-v5 .chk input { accent-color: #FF2E7E; }
+html[data-bp="rokubeta"].brand-v5 .btn {
+  background: var(--v5-grad); color: #fff; font-family: var(--v5-font); text-shadow: 0 1px 2px rgba(40, 0, 30, .45);
+  box-shadow: 0 12px 28px -12px rgba(255, 46, 126, .8);
+}
+html[data-bp="rokubeta"].brand-v5 .btn.alt { background: rgba(255, 255, 255, .07); color: var(--v5-text); border: 1px solid var(--v5-line2); text-shadow: none; box-shadow: none; }
+html[data-bp="rokubeta"].brand-v5 .btn:focus-visible, html[data-bp="rokubeta"].brand-v5 .btn:focus { outline: none; box-shadow: var(--v5-ring); }
+html[data-bp="rokubeta"].brand-v5 .btn .spin { border-color: #fff !important; border-top-color: transparent !important; }
+html[data-bp="rokubeta"].brand-v5 .err { color: var(--v5-err); }
+html[data-bp="rokubeta"].brand-v5 .ok .big, html[data-bp="rokubeta"].brand-v5 .wait .big {
+  background: var(--v5-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+html[data-bp="rokubeta"].brand-v5 .ok .em { background: var(--v5-card2); color: var(--v5-text); }
+html[data-bp="rokubeta"].brand-v5 .steps, html[data-bp="rokubeta"].brand-v5 .gc, html[data-bp="rokubeta"].brand-v5 .priv {
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--v5-line); color: var(--v5-muted);
+}
+html[data-bp="rokubeta"].brand-v5 .inst { background: rgba(123, 77, 255, .14); border: 1px solid rgba(123, 77, 255, .4); color: var(--v5-text); }
+html[data-bp="rokubeta"].brand-v5 .full .ic { background: rgba(255, 46, 126, .14); color: #FF8FB7; }
+html[data-bp="rokubeta"].brand-v5 .foot a, html[data-bp="rokubeta"].brand-v5 .lk summary { color: var(--v5-link); }
+html[data-bp="rokubeta"].brand-v5 .cardonly { background: rgba(123, 77, 255, .12); border-color: rgba(123, 77, 255, .4); color: var(--v5-muted); }
+html[data-bp="rokubeta"].brand-v5 .cardonly b { color: var(--v5-text); }
+html[data-bp="rokubeta"].brand-v5 .lk { border-top-color: var(--v5-line2); }
+html[data-bp="rokubeta"].brand-v5 .code { background: var(--v5-bg); border: 1px solid var(--v5-line2); }
+html[data-bp="rokubeta"].brand-v5 .code .btn { background: var(--v5-grad); }
+html[data-bp="rokubeta"].brand-v5 .warn { background: rgba(255, 197, 107, .12); border-color: rgba(255, 197, 107, .4); color: var(--v5-warn); }
+
+/* ---------------------------------------------------------------------------
+   4. Account pages: TV sign-in / create account (link/), type on TV (link/type.html), password reset (reset.html)
+   ------------------------------------------------------------------------- */
+html[data-bp="link"].brand-v5 .brand, html[data-bp="type"].brand-v5 .brand, html[data-bp="reset"].brand-v5 .brand { height: 72px; margin-bottom: 14px; }
+html[data-bp="link"].brand-v5 .brand img, html[data-bp="type"].brand-v5 .brand img, html[data-bp="reset"].brand-v5 .brand img { max-height: 48px; max-width: 200px; }
+html[data-bp="link"].brand-v5 .sub, html[data-bp="type"].brand-v5 .sub, html[data-bp="reset"].brand-v5 .sub { color: var(--v5-muted) !important; }
+html[data-bp="link"].brand-v5 .card, html[data-bp="type"].brand-v5 .card, html[data-bp="reset"].brand-v5 .card { padding: 22px !important; }
+html[data-bp="link"].brand-v5 label, html[data-bp="type"].brand-v5 label, html[data-bp="reset"].brand-v5 label { color: var(--v5-muted); font-family: var(--v5-font); letter-spacing: .06em; }
+html[data-bp="link"].brand-v5 input, html[data-bp="type"].brand-v5 input, html[data-bp="reset"].brand-v5 input {
+  background: var(--v5-bg2); border: 1px solid var(--v5-line2); border-radius: 14px; color: var(--v5-text); font-family: var(--v5-font);
+}
+html[data-bp="link"].brand-v5 #code, html[data-bp="type"].brand-v5 #code { font-family: var(--v5-mono); }
+html[data-bp="link"].brand-v5 input:focus, html[data-bp="type"].brand-v5 input:focus, html[data-bp="reset"].brand-v5 input:focus { border-color: var(--v5-mag); box-shadow: var(--v5-ring-thin); }
+html[data-bp="link"].brand-v5 input::placeholder, html[data-bp="type"].brand-v5 input::placeholder, html[data-bp="reset"].brand-v5 input::placeholder { color: var(--v5-faint); }
+html[data-bp="link"].brand-v5 button.go, html[data-bp="type"].brand-v5 button, html[data-bp="reset"].brand-v5 button, html[data-bp="reset"].brand-v5 .btn {
+  background: var(--v5-grad); color: #fff; border-radius: 999px; font-family: var(--v5-font); font-weight: 700;
+  text-shadow: 0 1px 2px rgba(40, 0, 30, .45); box-shadow: 0 12px 28px -12px rgba(255, 46, 126, .8);
+}
+html[data-bp="reset"].brand-v5 .btn.alt { background: rgba(255, 255, 255, .07); color: var(--v5-text); border: 1px solid var(--v5-line2); text-shadow: none; box-shadow: none; }
+html[data-bp="link"].brand-v5 button.go:focus, html[data-bp="type"].brand-v5 button:focus, html[data-bp="reset"].brand-v5 button:focus,
+html[data-bp="reset"].brand-v5 .btn:focus, html[data-bp="link"].brand-v5 .tabs button:focus, html[data-bp="link"].brand-v5 .alt:focus { outline: none; box-shadow: var(--v5-ring); transform: none; }
+html[data-bp="link"].brand-v5 .tabs { background: rgba(255, 255, 255, .05); border: 1px solid var(--v5-line); border-radius: 14px; padding: 4px; gap: 4px; }
+html[data-bp="link"].brand-v5 .tabs button { border: 0; border-radius: 10px; color: var(--v5-muted); font-family: var(--v5-font); background: transparent; }
+html[data-bp="link"].brand-v5 .tabs button.on { background: var(--v5-card2); color: var(--v5-text); box-shadow: inset 0 -2px 0 #FF2E7E; }
+html[data-bp="link"].brand-v5 .found { color: var(--v5-ok); }
+html[data-bp="link"].brand-v5 .done .big { background: var(--v5-grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+html[data-bp="link"].brand-v5 .who small { color: var(--v5-muted); }
+html[data-bp="link"].brand-v5 .alt { color: var(--v5-link); font-family: var(--v5-font); }
+html[data-bp="link"].brand-v5 .fine { color: var(--v5-faint); }
+html[data-bp="link"].brand-v5 .err, html[data-bp="type"].brand-v5 .msg, html[data-bp="reset"].brand-v5 .msg { color: var(--v5-warn); }
+html[data-bp="type"].brand-v5 .msg.ok, html[data-bp="reset"].brand-v5 .msg.ok { color: var(--v5-ok); }
+
+/* ---------------------------------------------------------------------------
+   5. "Will Cable work on this TV?" (check.html): opened on TV browsers, so big focus rings for the remote
+   ------------------------------------------------------------------------- */
+html[data-bp="check"].brand-v5 .w::before {
+  content: ""; display: block; width: 150px; height: 47px; margin: 4px 0 14px; background: url("cable-prism.svg") left center / contain no-repeat;
+}
+html[data-bp="check"].brand-v5 h1 { font-size: 30px; }
+html[data-bp="check"].brand-v5 h2 { color: var(--v5-text); font-size: 18px; }
+html[data-bp="check"].brand-v5 .sub { color: var(--v5-muted); }
+html[data-bp="check"].brand-v5 #verdict { background: var(--v5-glass); border: 1px solid var(--v5-line2); border-radius: 20px; color: var(--v5-text); }
+html[data-bp="check"].brand-v5 #verdict.ok { border-color: rgba(61, 220, 151, .55); background: rgba(61, 220, 151, .10); }
+html[data-bp="check"].brand-v5 #verdict.warn { border-color: rgba(255, 197, 107, .55); background: rgba(255, 197, 107, .10); }
+html[data-bp="check"].brand-v5 #verdict.bad { border-color: rgba(255, 107, 142, .6); background: rgba(255, 107, 142, .10); }
+html[data-bp="check"].brand-v5 #verdict small { color: var(--v5-muted); }
+html[data-bp="check"].brand-v5 table { background: var(--v5-glass); border-radius: 16px; overflow: hidden; }
+html[data-bp="check"].brand-v5 td { border-bottom-color: var(--v5-line); color: var(--v5-text); }
+html[data-bp="check"].brand-v5 .ok td.r { color: var(--v5-ok); } html[data-bp="check"].brand-v5 .warn td.r { color: var(--v5-warn); }
+html[data-bp="check"].brand-v5 .bad td.r { color: var(--v5-err); } html[data-bp="check"].brand-v5 .info td.r { color: #B59CFF; }
+html[data-bp="check"].brand-v5 .btn { background: var(--v5-grad); color: #fff; font-family: var(--v5-font); text-shadow: 0 1px 2px rgba(40, 0, 30, .45); }
+html[data-bp="check"].brand-v5 .btn + .btn { background: rgba(255, 255, 255, .08); border: 1px solid var(--v5-line2); text-shadow: none; }
+html[data-bp="check"].brand-v5 .btn:focus, html[data-bp="check"].brand-v5 .btn:hover { outline: none; box-shadow: var(--v5-ring); }
+html[data-bp="check"].brand-v5 textarea { background: var(--v5-bg2); color: var(--v5-text); border-color: var(--v5-line2); }
+html[data-bp="check"].brand-v5 #sent { color: var(--v5-ok); }
+html[data-bp="check"].brand-v5 main::after, html[data-bp="check"].brand-v5 .w::after {
+  content: ""; display: block; width: 200px; height: 58px; margin: 28px auto 0; background: url("cable-is-able.png") center / contain no-repeat; opacity: .92;
+}
+
+/* ---------------------------------------------------------------------------
+   6. Get the App (tv.html): keeps its layout and its remote navigation (.f = focused by the remote)
+   ------------------------------------------------------------------------- */
+html[data-bp="tv"].brand-v5 body { font-size: 14px; }
+html[data-bp="tv"].brand-v5 .wrap { background: transparent; box-shadow: none; max-width: 1040px; }
+html[data-bp="tv"].brand-v5 a { color: var(--v5-link); }
+html[data-bp="tv"].brand-v5 .top { background: transparent; border-bottom: 1px solid var(--v5-line); padding: 18px 22px; }
+html[data-bp="tv"].brand-v5 .top img { height: 40px; }
+html[data-bp="tv"].brand-v5 .top .r { color: var(--v5-muted); }
+html[data-bp="tv"].brand-v5 .top .r b { color: var(--v5-text); }
+html[data-bp="tv"].brand-v5 .nav { background: rgba(23, 19, 31, .7); border: 1px solid var(--v5-line); border-radius: 16px; margin: 14px 18px 0; padding: 6px; gap: 4px; }
+html[data-bp="tv"].brand-v5 .nav a { color: var(--v5-muted); border: 0; border-radius: 10px; font-weight: 600; padding: 8px 12px; }
+html[data-bp="tv"].brand-v5 .nav a:hover, html[data-bp="tv"].brand-v5 .nav a:focus, html[data-bp="tv"].brand-v5 .nav a.f { background: var(--v5-grad); color: #fff; box-shadow: var(--v5-ring-thin); }
+html[data-bp="tv"].brand-v5 .hero { background: linear-gradient(var(--v5-card), var(--v5-card)) padding-box, var(--v5-grad) border-box; border: 1px solid transparent; border-radius: 24px; margin: 18px; }
+html[data-bp="tv"].brand-v5 .hero h1 { font-weight: 800; }
+html[data-bp="tv"].brand-v5 .hero h1 b { color: transparent; background: var(--v5-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+html[data-bp="tv"].brand-v5 .hero p { color: var(--v5-muted); }
+html[data-bp="tv"].brand-v5 .codebox { background: var(--v5-bg); color: var(--v5-text); border: 2px solid var(--v5-mag); border-radius: 18px; }
+html[data-bp="tv"].brand-v5 .codebox small, html[data-bp="tv"].brand-v5 .codebox .alt { color: var(--v5-muted); }
+html[data-bp="tv"].brand-v5 .codebox .code { color: var(--v5-text); font-family: var(--v5-mono); }
+html[data-bp="tv"].brand-v5 .tile { background: var(--v5-card2); border: 1px solid var(--v5-line2); color: var(--v5-text); border-radius: 14px; }
+html[data-bp="tv"].brand-v5 .tile span { color: var(--v5-muted); }
+html[data-bp="tv"].brand-v5 .tile:hover, html[data-bp="tv"].brand-v5 .tile:focus, html[data-bp="tv"].brand-v5 .tile.f { background: var(--v5-card2); border-color: transparent; box-shadow: var(--v5-ring); color: var(--v5-text); }
+html[data-bp="tv"].brand-v5 .box { background: var(--v5-glass); border: 1px solid var(--v5-line2); border-radius: 18px; }
+html[data-bp="tv"].brand-v5 .box h2 { background: transparent; border-bottom: 1px solid var(--v5-line); color: var(--v5-text); padding: 12px 16px; font-size: 16px; }
+html[data-bp="tv"].brand-v5 .box h2 small { color: var(--v5-muted); }
+html[data-bp="tv"].brand-v5 .box .in { color: var(--v5-muted); padding: 12px 16px; }
+html[data-bp="tv"].brand-v5 .box .in b, html[data-bp="tv"].brand-v5 .box .in strong { color: var(--v5-text); }
+html[data-bp="tv"].brand-v5 .pill { background: var(--v5-mag); }
+html[data-bp="tv"].brand-v5 .ok { color: var(--v5-ok); } html[data-bp="tv"].brand-v5 .no { color: var(--v5-err); }
+html[data-bp="tv"].brand-v5 .btn { background: var(--v5-grad); border: 0; color: #fff; border-radius: 999px; padding: 7px 18px; text-shadow: 0 1px 2px rgba(40, 0, 30, .45); }
+html[data-bp="tv"].brand-v5 .btn:hover, html[data-bp="tv"].brand-v5 .btn:focus, html[data-bp="tv"].brand-v5 .btn.f { background: var(--v5-grad); color: #fff; box-shadow: var(--v5-ring); outline: none; }
+html[data-bp="tv"].brand-v5 code { background: var(--v5-bg2); border-color: var(--v5-line2); color: var(--v5-text); }
+html[data-bp="tv"].brand-v5 th, html[data-bp="tv"].brand-v5 td { border-color: var(--v5-line2); color: var(--v5-muted); }
+html[data-bp="tv"].brand-v5 th { background: var(--v5-card2); color: var(--v5-text); }
+html[data-bp="tv"].brand-v5 .note { color: var(--v5-faint); }
+html[data-bp="tv"].brand-v5 .foot { background: transparent; border-top: 1px solid var(--v5-line); color: var(--v5-faint); }
+html[data-bp="tv"].brand-v5 .wrap::after { content: ""; display: block; width: 200px; height: 58px; margin: 6px auto 28px; background: url("cable-is-able.png") center / contain no-repeat; opacity: .92; }
+
+/* ---------------------------------------------------------------------------
+   7. Phone remote (remote/): palette swap only, the layout stays
+   ------------------------------------------------------------------------- */
+html[data-bp="remote"].brand-v5 main::after { display: none; }
+html[data-bp="remote"].brand-v5 body { background-image: none !important; }
+html[data-bp="remote"].brand-v5 #app { background: radial-gradient(120% 55% at 50% 0%, rgba(123, 77, 255, .28) 0%, rgba(255, 46, 126, .08) 38%, #0B0912 70%); }
+html[data-bp="remote"].brand-v5 button { font-family: var(--v5-font); }
+html[data-bp="remote"].brand-v5 #hd .brand { height: 24px; }
+html[data-bp="remote"].brand-v5 #hd .hd-r { color: var(--v5-muted); }
+html[data-bp="remote"].brand-v5 .steps { color: var(--v5-muted); }
+html[data-bp="remote"].brand-v5 #code { background: var(--v5-bg2); color: var(--v5-text); border: 2px solid var(--v5-mag); font-family: var(--v5-mono); }
+html[data-bp="remote"].brand-v5 #code::placeholder { color: var(--v5-faint); }
+html[data-bp="remote"].brand-v5 .big, html[data-bp="remote"].brand-v5 .kpad .go { background: var(--v5-grad); box-shadow: 0 10px 24px -12px rgba(255, 46, 126, .8); text-shadow: 0 1px 2px rgba(40, 0, 30, .45); }
+html[data-bp="remote"].brand-v5 .msg { color: var(--v5-muted); } html[data-bp="remote"].brand-v5 .msg.err { color: var(--v5-err); } html[data-bp="remote"].brand-v5 .msg.ok { color: var(--v5-ok); }
+html[data-bp="remote"].brand-v5 .fine { color: var(--v5-faint); }
+html[data-bp="remote"].brand-v5 #now { background: var(--v5-glass); border-color: var(--v5-line2); }
+html[data-bp="remote"].brand-v5 .nw-top, html[data-bp="remote"].brand-v5 .chr .n, html[data-bp="remote"].brand-v5 #kval, html[data-bp="remote"].brand-v5 .tvr.cur .nm { color: #FF8FB7; }
+html[data-bp="remote"].brand-v5 .nw-tag, html[data-bp="remote"].brand-v5 .nw-sub, html[data-bp="remote"].brand-v5 #kname, html[data-bp="remote"].brand-v5 .chr .nm, html[data-bp="remote"].brand-v5 .chr .ps { color: var(--v5-muted); }
+html[data-bp="remote"].brand-v5 .nw-bar i { background: var(--v5-grad); }
+html[data-bp="remote"].brand-v5 .pill, html[data-bp="remote"].brand-v5 .rocker, html[data-bp="remote"].brand-v5 .kpad button {
+  background: linear-gradient(#251E33, #1A1524); border-color: var(--v5-line2); box-shadow: 0 2px 0 #07060B, inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+html[data-bp="remote"].brand-v5 .pill.on { background: var(--v5-grad); color: #fff; }
+html[data-bp="remote"].brand-v5 .pill .ic, html[data-bp="remote"].brand-v5 .dp svg { fill: var(--v5-text); }
+html[data-bp="remote"].brand-v5 .rocker span { color: var(--v5-muted); }
+html[data-bp="remote"].brand-v5 .dpad { background: radial-gradient(circle at 50% 35%, #2A2238, #15111E 70%); border-color: var(--v5-line2); }
+html[data-bp="remote"].brand-v5 .dp.ok { background: var(--v5-grad); box-shadow: 0 3px 0 #3a0a22, 0 0 0 4px rgba(11, 9, 18, .7); }
+html[data-bp="remote"].brand-v5 .kpad .fn { color: var(--v5-muted); }
+html[data-bp="remote"].brand-v5 .kpad .go { background: var(--v5-grad); }
+html[data-bp="remote"].brand-v5 .chsearch { background: linear-gradient(#0B0912, rgba(11, 9, 18, .95)); }
+html[data-bp="remote"].brand-v5 #q { background: var(--v5-bg2); border-color: var(--v5-line2); font-family: var(--v5-font); }
+html[data-bp="remote"].brand-v5 .chr { border-bottom-color: var(--v5-line); }
+html[data-bp="remote"].brand-v5 .chr.cur { background: rgba(255, 46, 126, .12); box-shadow: inset 3px 0 0 #FF2E7E; }
+html[data-bp="remote"].brand-v5 .chr .lv { background: var(--v5-mag); }
+html[data-bp="remote"].brand-v5 #tabs { background: rgba(11, 9, 18, .94); border-top-color: var(--v5-line2); }
+html[data-bp="remote"].brand-v5 #tabs button { color: var(--v5-faint); }
+html[data-bp="remote"].brand-v5 #tabs button.on { color: #FF8FB7; }
+html[data-bp="remote"].brand-v5 .sh-box { background: var(--v5-card); border-top-color: var(--v5-line2); }
+html[data-bp="remote"].brand-v5 .tvr { border-bottom-color: var(--v5-line); }
+html[data-bp="remote"].brand-v5 .tvr .nm small { color: var(--v5-muted); }
+html[data-bp="remote"].brand-v5 #warn { background: rgba(255, 197, 107, .1); border-color: rgba(255, 197, 107, .4); color: var(--v5-warn); }
+html[data-bp="remote"].brand-v5 #tvbtn { background: rgba(255, 255, 255, .06); border-color: var(--v5-line2); }
+
+/* ---------------------------------------------------------------------------
+   8. Inside the current app (index.html): Cable+ / Donors overlay (perks.js), Donate box (donate.js) and the
+      sign-in / create-account form (.od-form). Only these overlays change; the rest of the app keeps its theme.
+   ------------------------------------------------------------------------- */
+html[data-bp="app"].brand-v5 #cable-perks {
+  --bg2: #17131F; --s1: #110E19; --s2: #201A2B; --tx: #F7F5FA; --tx2: #B4ADC4; --tx3: #8C85A0;
+  --ln: rgba(196, 180, 255, .12); --ln2: rgba(196, 180, 255, .22); --ok: #3DDC97; --r: 14px; --r2: 24px;
+  --ui: var(--v5-font); --disp: var(--v5-font);
+  background: rgba(6, 5, 10, .78); font-family: var(--v5-font);
+}
+html[data-bp="app"].brand-v5 #cable-perks .pk-box {
+  background: rgba(23, 19, 31, .92); border: 1px solid rgba(196, 180, 255, .22); border-radius: 24px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+  -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+}
+html[data-bp="app"].brand-v5 #cable-perks h2, html[data-bp="app"].brand-v5 #cable-perks h3 { font-family: var(--v5-font); font-weight: 800; letter-spacing: -.02em; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-b { font-family: var(--v5-font); border-radius: 999px; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-b.pri, html[data-bp="app"].brand-v5 #cable-perks .pk-plans .pk-b:first-child {
+  background: var(--v5-grad); color: #fff; border-color: transparent; text-shadow: 0 1px 2px rgba(40, 0, 30, .45);
+}
+html[data-bp="app"].brand-v5 #cable-perks .pk-b:focus, html[data-bp="app"].brand-v5 #cable-perks .pk-b.on,
+html[data-bp="app"].brand-v5 #cable-perks .pk-b:focus-visible { outline: none; box-shadow: var(--v5-ring); }
+html[data-bp="app"].brand-v5 #cable-perks .pk-plans .pk-b.v5-best { position: relative; border: 2px solid transparent; background: linear-gradient(#201A2B, #201A2B) padding-box, var(--v5-grad) border-box; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-plans .pk-b.v5-best::after {
+  content: "Best value"; position: absolute; top: -10px; right: 12px; padding: 3px 8px; border-radius: 999px; background: var(--v5-grad);
+  color: #fff; font: 800 .62rem/1.2 var(--v5-font); letter-spacing: .08em; text-transform: uppercase;
+}
+html[data-bp="app"].brand-v5 #cable-perks .pk-status { background: #201A2B; border: 1px solid rgba(196, 180, 255, .22); }
+html[data-bp="app"].brand-v5 #cable-perks .pk-status.on { background: rgba(61, 220, 151, .16); color: #3DDC97; border-color: rgba(61, 220, 151, .45); }
+html[data-bp="app"].brand-v5 #cable-perks .pk-donor { background: #201A2B; border: 1px solid rgba(196, 180, 255, .12); border-radius: 14px; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-donor.me { border-color: #FF2E7E; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-brand img { max-width: 260px; height: auto; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-new { background: var(--v5-grad); color: #fff; }
+/* donate box */
+html.brand-v5 .hkd-box { background: rgba(23, 19, 31, .95) !important; color: #F7F5FA !important; border: 1px solid rgba(196, 180, 255, .22) !important; border-radius: 24px !important; font-family: var(--v5-font) !important; }
+html.brand-v5 .hkd-box h2 { font-family: var(--v5-font) !important; font-weight: 800 !important; letter-spacing: -.01em; color: #F7F5FA !important; }
+html.brand-v5 .hkd-box p { color: #B4ADC4 !important; }
+html.brand-v5 .hkd-c { background: #201A2B !important; border-color: rgba(196, 180, 255, .18) !important; border-radius: 18px !important; }
+html.brand-v5 .hkd-open { border-radius: 999px !important; font-family: var(--v5-font) !important; }
+html.brand-v5 .hkd-x { background: rgba(255, 255, 255, .08) !important; color: #F7F5FA !important; border: 1px solid rgba(196, 180, 255, .22) !important; border-radius: 999px !important; }
+html.brand-v5 .hkd-open:focus, html.brand-v5 .hkd-x:focus { outline: none !important; box-shadow: var(--v5-ring) !important; }
+html.brand-v5 .hkd-btn { background: var(--v5-grad) !important; color: #fff !important; border: 0 !important; font-family: var(--v5-font) !important; }
+/* sign in / create account form */
+html[data-bp="app"].brand-v5 .od-form input { background: #110E19; box-shadow: inset 0 0 0 1px rgba(196, 180, 255, .22); border-radius: 14px; font-family: var(--v5-font); }
+html[data-bp="app"].brand-v5 .od-form input:focus { box-shadow: 0 0 0 2px #FF2E7E, 0 0 18px -4px rgba(255, 46, 126, .55); outline: none; }
+html[data-bp="app"].brand-v5 .od-form .msg { color: #FFC56B; }
+html[data-bp="app"].brand-v5 .od-form button { font-family: var(--v5-font); }
+
+/* ---------------------------------------------------------------------------
+   9. Big screens (TV browsers: Tizen / webOS / Fire): a little larger, and no blur (cheap on weak TV GPUs)
+   ------------------------------------------------------------------------- */
+@media (min-width: 1700px) {
+  html.v5-page .card { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(23, 19, 31, .94) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.brand-v5 .pay, html.brand-v5 .btn { transition: none !important; }
+}
