@@ -44,7 +44,7 @@
   /* 2026-12-31 extension API: feature modules (x/*.js, loaded after this file) register routes, Settings sections and
      player hooks here and get the app's helpers. Events on window: p5:play {kind:"live"|"vod", chId, ci, title}, p5:prog
      {chId, title, s, e} (live program change), p5:close, p5:ready. */
-  var X = W.P5 = { routes: {}, settings: [], meButtons: [], keepCh: [], addCh: [], gates: [], chSrc: {}, chTag: null, chLock: null, skipCh: null, ready: false, emit: function (n, d) { try { W.dispatchEvent(new CustomEvent(n, { detail: d || {} })); } catch (e) {} } };
+  var X = W.P5 = { routes: {}, settings: [], meButtons: [], guideCats: [], keepCh: [], addCh: [], gates: [], chSrc: {}, chTag: null, chLock: null, skipCh: null, ready: false, emit: function (n, d) { try { W.dispatchEvent(new CustomEvent(n, { detail: d || {} })); } catch (e) {} } };
   X.S = S; X.J = J; X.U5 = U5; X.base = P5B; X.$ = $; X.$$ = $$; X.esc = esc; X.toast = toast; X.LS = LS; X.now = now; X.jget = jget; X.jset = jset; X.IS_TV = IS_TV;
   X.setView = setView; X.layer = layer; X.pinPad = pinPad; X.focusFirst = focusFirst; X.pfCur = pfCur; X.player = function () { return P; };
   /* 2026-12-31 player features (x/player.js, x/timeshift.js, x/dvr.js, x/multiview.js ...): schedule + player internals.
@@ -1160,12 +1160,13 @@
     var times = '<button class="chip now' + (at ? "" : " on") + '" data-at="0">Now</button>';
     for (var i = 1; i <= 8; i++) { var ts = slot + i * 1800; times += '<button class="chip' + (at === ts ? " on" : "") + '" data-at="' + ts + '">' + clock(ts).replace(":00", "") + "</button>"; }
     var html = '<div class="page" style="padding-bottom:0"><div class="page-h"><h1>Live TV</h1></div>' +
-      '<div class="guide-top"><div class="chips">' + (favChannels().length ? [GCAT[0], ["fav", "★ Favorites"]].concat(GCAT.slice(1)) : GCAT).map(function (c) { return '<button class="chip' + (c[0] === cat ? " on" : "") + '" data-cat="' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="guide-top"><div class="chips">' + (favChannels().length ? [GCAT[0], ["fav", "★ Favorites"]].concat(GCAT.slice(1)) : GCAT).concat(X.guideCats.map(function (g) { return [g.id, g.label]; })).map(function (c) { return '<button class="chip' + (c[0] === cat ? " on" : "") + '" data-cat="' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" +
       '<div class="timebar"><span class="gclock" id="gclock">' + clock(t0) + "</span>" + times + "</div></div>" +
       '<div class="grows" id="grows">' + new Array(10).join('<div class="grow"><div class="gch"><span class="sk" style="width:50px;height:22px;border-radius:6px"></span></div><div class="gnow"><div class="sk" style="height:18px;width:60%;border-radius:6px"></div></div><div class="gnext"></div></div>') + "</div></div>";
     setView(html, "live");
     var fv = favChannels();
-    var list = cat === "fav" ? fv.map(function (id) { return S.chById[id]; }) : S.ch.filter(function (c) { return cat === "all" || (c.cat || []).indexOf(cat) >= 0; });
+    var xc = X.guideCats.filter(function (g) { return g.id === cat; })[0];   /* module chips (x/smartdial.js "My Locals") */
+    var list = xc ? xc.ids().map(function (id) { return S.chById[id]; }).filter(Boolean) : cat === "fav" ? fv.map(function (id) { return S.chById[id]; }) : S.ch.filter(function (c) { return cat === "all" || (c.cat || []).indexOf(cat) >= 0; });
     var T = at || t0;
     guideData(T).then(function () { drawGuide(list, T, !at); });
     clearInterval(guideTimer);
@@ -1907,7 +1908,8 @@
     devPicker(false);
     var api = { $: $, $$: $$, esc: esc, J: J, U5: U5, base: P5B, now: now, clock: clock, hm: hm, toast: toast, jget: jget, jset: jset, LS: LS, IS_TV: IS_TV, S: S,
       setView: setView, layer: layer, pinPad: pinPad, focusFirst: focusFirst, pfCur: pfCur, pf: function () { return PF; }, sfx: function () { return pfSfx ? pfSfx() : ""; },
-      player: function () { return P; }, playChannel: X.playChannel, chJson: chJson, whatsOn: whatsOn, mx: mx, hlsLib: hlsLib, act: function (a) { if (P) act(a); }, route: route, ICON: ICON };
+      player: function () { return P; }, playChannel: X.playChannel, chJson: chJson, whatsOn: whatsOn, mx: mx, hlsLib: hlsLib, act: function (a) { if (P) act(a); }, route: route, ICON: ICON,
+      guideData: guideData, progAt: progAt, progAfter: progAfter, goBack: function () { goBack(); } };
     for (var ak in api) X[ak] = api[ak];
     return hydrate().then(function () { X.ready = true; X.emit("p5:ready", {}); route(); pfLaunch(); migrateOld(); });
   })["catch"](function (e) {
