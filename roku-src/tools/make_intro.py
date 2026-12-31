@@ -20,24 +20,45 @@ INTER = {w: os.path.join(R, "fonts", "inter-%d.ttf" % w) for w in (400, 600, 700
 TAGLINE = "Cable is Able"
 
 # lockup geometry (svg units), from the Prism logo
+import re
 WHITE = open(os.path.join(R, "..", "preview", "brand", "logos", "3", "logo.svg")).read()
 import re
 paths = re.findall(r'<path d="([^"]+)"', WHITE)
 D_WHITE, D_A = paths[0], paths[1]
-X0, Y0, X1, Y1 = 6.8, -142.8, 719.0, 2.8          # content bbox of the whole lockup
+X0, Y0, X1, Y1 = 6.8, -142.8, 719.0, 2.8
+# B, L, E only (the white path's sub-paths that start right of the A), for the second ABLE
+D_BLE = "".join(sp + "Z" for sp in D_WHITE.split("Z") if sp.strip() and float(re.match(r"\s*M([\d.]+)", sp).group(1)) > 300)          # content bbox of the whole lockup
 CW = X1 - X0
 CH = Y1 - Y0
 # letter columns (svg x ranges; the letters never overlap horizontally)
 COLS = {"C": (0, 150), "B": (316, 462), "L": (474, 592), "E": (600, 725)}
 A_BOX = (144.8, -140.0, 307.6, 0.0)
 
-LOCK_W = 900.0                         # lockup width in the ident (FHD px)
-S = LOCK_W / CW
+# "CABLE is ABLE" lockup (Chase's design, cable-social/build2.py tagline_clean): CABLE + gradient "is" (Inter 600 at 0.80
+# cap height, sitting on the baseline) + ABLE made of the logo's own A-B-L-E + a prism underline under that ABLE.
+CAP_U = 140.0                           # cap height in svg units (the A, B, L, E are 140 tall)
+_f = ImageFont.truetype(os.path.join(R, "fonts", "inter-600.ttf"), 800)
+_bb = ImageDraw.Draw(Image.new("L", (1, 1))).textbbox((0, 0), "is", font=_f)
+IS_WU = (_bb[2] - _bb[0] + 4) / 1000.0 * CAP_U
+GAP_U = 0.34 * CAP_U
+ABLE_X0_U = 144.8                       # the A's left edge
+ABLE_WU = X1 - ABLE_X0_U
+TOTAL_U = CW + GAP_U + IS_WU + GAP_U + ABLE_WU
+FINAL_W = 1500.0                        # the whole lockup on screen (FHD px)
+S = FINAL_W / TOTAL_U
+LOCK_W = CW * S                         # CABLE alone
 LOCK_H = CH * S
-LOCK_X = (1920 - LOCK_W) / 2           # where the lockup ends (= splash layout)
-TAG_GAP = 44
-TAG_SIZE = 46
-LOCK_Y = round((1080 - (LOCK_H + TAG_GAP + TAG_SIZE * 1.3)) / 2)
+BASE_Y = (0 - Y0) * S                   # baseline inside the lockup
+IS_X = LOCK_W + GAP_U * S
+ABLE2_X = IS_X + IS_WU * S + GAP_U * S  # left of the second ABLE (its A)
+ABLE1_X = (ABLE_X0_U - X0) * S          # left of CABLE's own A
+UL_Y = BASE_Y + 0.14 * CAP_U * S
+UL_H = max(3, round(0.06 * CAP_U * S))
+UL_W = ABLE_WU * S
+CONTENT_H = UL_Y + UL_H
+LOCK_X = (1920 - FINAL_W) / 2           # where the lockup ends (= splash layout)
+LOCK_Y = round((1080 - CONTENT_H) / 2)
+LOCK_XC = (1920 - LOCK_W) / 2           # CABLE alone, centred (the first beats)
 PICK = (768.0, 218.0, 384.0)           # the Who's watching? logo: x, y, width (Intro.brs introLogoBox)
 GRAD = [(0, "#FF8A3D"), (0.45, "#FF2E7E"), (1, "#7B4DFF")]
 
@@ -73,20 +94,59 @@ def crop_cols(im, x0, x1, pad=0):
     return c, (a + bb[0] - pad, bb[1] - pad)
 
 
-def tagline_img(size=TAG_SIZE, col=(207, 200, 222)):
-    f = ImageFont.truetype(INTER[600], size * 2)
-    track = int(size * 2 * 0.06)
-    ws = [f.getlength(ch) for ch in TAGLINE]
-    w = int(sum(ws) + track * (len(TAGLINE) - 1)) + 8
-    h = int(size * 2 * 1.3)
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    x = 4
-    for ch, cw in zip(TAGLINE, ws):
-        d.text((x, int(size * 0.12)), ch, font=f, fill=col + (255,))
-        x += cw + track
-    im = im.crop(im.getbbox())
-    return im.resize((im.size[0] // 2, im.size[1] // 2), Image.LANCZOS)
+def hgrad_img(w, h):
+    """ember -> magenta (45%) -> violet, left to right"""
+    im = Image.new("RGBA", (w, h))
+    px = im.load()
+    stops = [(0, (255, 138, 61)), (0.45, (255, 46, 126)), (1, (123, 77, 255))]
+    for x in range(w):
+        t = x / max(1, w - 1)
+        c = stops[-1][1]
+        for i in range(len(stops) - 1):
+            if t <= stops[i + 1][0]:
+                u = (t - stops[i][0]) / (stops[i + 1][0] - stops[i][0])
+                c = tuple(int(stops[i][1][j] + (stops[i + 1][1][j] - stops[i][1][j]) * u) for j in range(3))
+                break
+        for y in range(h):
+            px[x, y] = c + (255,)
+    return im
+
+
+def is_img(scale):
+    """the gradient "is" at a lockup scale; returns (image, top y inside the lockup)"""
+    ss = 3
+    size = int(0.80 * CAP_U * scale * ss)
+    f = ImageFont.truetype(INTER[600], size)
+    bb = ImageDraw.Draw(Image.new("L", (1, 1))).textbbox((0, 0), "is", font=f)
+    m = Image.new("L", (bb[2] - bb[0] + 4 * ss, bb[3] - bb[1] + 4 * ss), 0)
+    ImageDraw.Draw(m).text((-bb[0] + 2 * ss, -bb[1] + 2 * ss), "is", font=f, fill=255)
+    m = m.crop(m.getbbox())
+    th = 0.62 * CAP_U * scale          # "is" stands 0.62 of the cap height (i-dot to baseline), as in the lockup
+    m = m.resize((max(1, round(m.size[0] * th / m.size[1])), max(1, round(th))), Image.LANCZOS)
+    im = hgrad_img(*m.size)
+    im.putalpha(m)
+    return im, (0 - Y0) * scale - im.size[1]
+
+
+def lockup_img(scale):
+    """the complete CABLE is ABLE lockup at a scale (svg units -> px), tight-cropped, transparent"""
+    white = svg(D_WHITE, None, scale=scale)
+    agrad = svg(None, D_A, scale=scale)
+    cable = Image.alpha_composite(white, agrad)
+    k = scale / S
+    W = int(math.ceil(TOTAL_U * scale)) + 8
+    H = int(math.ceil(CONTENT_H * k)) + 8
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.alpha_composite(cable, (0, 0))
+    isim, isy = is_img(scale)
+    out.alpha_composite(isim, (int(round(IS_X * k)), int(round(isy))))
+    able = Image.alpha_composite(svg(D_BLE, None, scale=scale), agrad)
+    a0 = int(round(ABLE1_X * k))
+    able = able.crop((a0, 0, able.size[0], able.size[1]))
+    out.alpha_composite(able, (int(round(ABLE2_X * k)), 0))
+    ul = hgrad_img(max(1, int(round(UL_W * k))), max(2, int(round(UL_H * k))))
+    out.alpha_composite(ul, (int(round(ABLE2_X * k)), int(round(UL_Y * k))))
+    return out.crop(out.getbbox())
 
 
 def save(im, name):
@@ -146,10 +206,26 @@ def build_layers():
     swi.putalpha(sw)
     L["sweep"] = {"f": "sweep.png", "w": 600, "h": 1080}
     save(swi, "sweep.png")
-    # tagline
-    t = tagline_img()
-    L["tag"] = {"f": "tagline.png", "w": t.size[0], "h": t.size[1]}
-    save(t, "tagline.png")
+    # "is" (gradient), the second ABLE (CABLE's own letters), the prism underline
+    isim, isy = is_img(S)
+    L["is"] = {"f": "l_is.png", "x": round(IS_X, 1), "y": round(isy, 1), "w": isim.size[0], "h": isim.size[1]}
+    save(isim, "l_is.png")
+    cable = Image.alpha_composite(svg(D_BLE, None), agrad)
+    a0 = int(round(ABLE1_X))
+    able = cable.crop((a0, 0, cable.size[0], cable.size[1]))
+    bb = able.getbbox()
+    able = able.crop(bb)
+    L["able2"] = {"f": "l_able2.png", "x": round(ABLE2_X + bb[0], 1), "y": bb[1], "w": able.size[0], "h": able.size[1], "x1": round(a0 + bb[0], 1)}
+    save(able, "l_able2.png")
+    ul = hgrad_img(int(round(UL_W)), UL_H)
+    L["ul"] = {"f": "l_ul.png", "x": round(ABLE2_X, 1), "y": round(UL_Y, 1), "w": ul.size[0], "h": ul.size[1]}
+    save(ul, "l_ul.png")
+    # the ABLE glow sits behind the second ABLE
+    L["ABg2"] = dict(L["ABg"])
+    L["ABg2"]["x"] = round(L["ABg"]["x"] - ABLE1_X + ABLE2_X, 1)
+    old = os.path.join(OUT, "tagline.png")
+    if os.path.exists(old):
+        os.remove(old)
     return L, white, agrad
 
 
@@ -167,18 +243,19 @@ def build_logos(white, agrad):
 
 
 def splash(full):
-    """splash = the ident's final frame (lockup + tagline on night ink), so launch -> intro -> picker never jumps"""
-    tag = Image.open(os.path.join(OUT, "tagline.png"))
+    """splash = the ident's final frame (the CABLE is ABLE lockup on night ink), so launch -> intro -> picker never jumps.
+    Also writes the lockup PNGs used on What's New (Roku) and the web About block."""
     for name, W, H in (("splash_fhd.jpg", 1920, 1080), ("splash_hd.jpg", 1280, 720)):
         k = W / 1920
         im = Image.new("RGB", (W, H), BG)
-        lw = round(LOCK_W * k)
-        lk = svg(D_WHITE, D_A, scale=lw / CW)
-        lk = lk.crop(lk.getbbox())
+        lk = lockup_img(S * k)
         im.paste(lk, (round(LOCK_X * k), round(LOCK_Y * k)), lk)
-        t = tag.resize((round(tag.size[0] * k), round(tag.size[1] * k)), Image.LANCZOS)
-        im.paste(t, (round((W - t.size[0]) / 2), round((LOCK_Y + LOCK_H + TAG_GAP) * k)), t)
         im.save(os.path.join(R, "images", name), quality=92)
+    lg = os.path.join(R, "images", "logo")
+    for w, path in ((720, os.path.join(lg, "cable-is-able.png")), (1200, os.path.join(R, "..", "preview", "brand", "cable-is-able.png"))):
+        big = lockup_img(S * 2 * w / FINAL_W)
+        h = round(big.size[1] * w / big.size[0])
+        big.resize((w, h), Image.LANCZOS).save(path, optimize=True)
 
 
 # ---------------- timeline (seconds). Each track: node, field, start, duration, keys 0..1, values ----------------
@@ -210,42 +287,46 @@ def keys(node, field, t0, dur, ks, vs):
 
 def timeline(L):
     T = []
-    aw, ah = L["A"]["w"], L["A"]["h"]
+    aw = L["A"]["w"]
     acx = L["A"]["x"] + aw / 2
-    # A group starts centred on the screen, then slides into the lockup
-    dx = round(960 - LOCK_X - acx, 1)
+    # the A starts centred on the screen; CABLE is centred until "is ABLE" joins it
+    dx = round(960 - LOCK_XC - acx, 1)
     # 0. the splash (same picture as the ident's end) dims away to night ink
-    T.append(track("iSplash", "opacity", 0.0, 0.32, 1.0, 0.0, "inout"))
+    T.append(track("iSplash", "opacity", 0.0, 0.28, 1.0, 0.0, "inout"))
     # 1. a soft light sweep crosses the screen
-    T.append(track("iSweep", "translation", 0.12, 0.85, [-640.0, 0.0], [1960.0, 0.0], "inout", 8))
-    T.append(keys("iSweep", "opacity", 0.12, 0.85, [0, 0.3, 0.7, 1], [0.0, 1.0, 1.0, 0.0]))
-    # 2. the Prism A draws in behind the sweep (fade + rise + scale) with its glow
-    T.append(track("iAG", "opacity", 0.38, 0.5, 0.0, 1.0))
-    T.append(track("iAG", "scale", 0.38, 0.6, [0.82, 0.82], [1.0, 1.0]))
-    T.append(track("iAglow", "opacity", 0.45, 0.55, 0.0, 1.0))
-    # 3. the A slides into place while C and B-L-E slide out from behind it
-    T.append(track("iAG", "translation", 1.0, 0.5, [dx, 0.0], [0.0, 0.0], "inout", 8))
-    T.append(track("iC", "opacity", 1.08, 0.38, 0.0, 1.0))
-    T.append(track("iC", "translation", 1.08, 0.42, [L["C"]["x"] + 60, L["C"]["y"]], [L["C"]["x"], L["C"]["y"]]))
+    T.append(track("iSweep", "translation", 0.08, 0.72, [-640.0, 0.0], [1960.0, 0.0], "inout", 8))
+    T.append(keys("iSweep", "opacity", 0.08, 0.72, [0, 0.3, 0.7, 1], [0.0, 1.0, 1.0, 0.0]))
+    # 2. the Prism A draws in behind the sweep (fade + scale) with its glow
+    T.append(track("iAG", "opacity", 0.25, 0.45, 0.0, 1.0))
+    T.append(track("iAG", "scale", 0.25, 0.5, [0.82, 0.82], [1.0, 1.0]))
+    T.append(keys("iAglow", "opacity", 0.3, 1.5, [0, 0.3, 0.8, 1], [0.0, 1.0, 1.0, 0.4]))
+    # 3. the A slides into CABLE while C and B-L-E slide out from behind it
+    T.append(track("iAG", "translation", 0.72, 0.42, [dx, 0.0], [0.0, 0.0], "inout", 8))
+    T.append(track("iC", "opacity", 0.78, 0.32, 0.0, 1.0))
+    T.append(track("iC", "translation", 0.78, 0.38, [L["C"]["x"] + 60, L["C"]["y"]], [L["C"]["x"], L["C"]["y"]]))
     for i, k in enumerate("BLE"):
-        t0 = 1.1 + 0.06 * i
-        T.append(track("i" + k, "opacity", t0, 0.36, 0.0, 1.0))
-        T.append(track("i" + k, "translation", t0, 0.42, [L[k]["x"] - 70 - 20 * i, L[k]["y"]], [L[k]["x"], L[k]["y"]]))
-    # 4. a glint runs across the wordmark (a moving clip window over a white copy that stays still)
+        t0 = 0.8 + 0.05 * i
+        T.append(track("i" + k, "opacity", t0, 0.32, 0.0, 1.0))
+        T.append(track("i" + k, "translation", t0, 0.38, [L[k]["x"] - 70 - 20 * i, L[k]["y"]], [L[k]["x"], L[k]["y"]]))
+    # 4. a glint runs across CABLE (a moving clip window over a white copy that stays still)
     gl0, gl1 = -160.0, LOCK_W + 60
     for nm, w in (("W", 150), ("N", 54)):
-        T.append(track("iClip" + nm, "translation", 1.6, 0.42, [gl0, 0.0], [gl1, 0.0], "lin", 1))
-        T.append(track("iHi" + nm, "translation", 1.6, 0.42, [L["hi"]["x"] - gl0, L["hi"]["y"]], [L["hi"]["x"] - gl1, L["hi"]["y"]], "lin", 1))
-    # 5. ABLE catches a glow, the A's glow settles, "Cable is Able" fades in beneath
-    T.append(keys("iABg", "opacity", 1.86, 0.5, [0, 0.45, 1], [0.0, 1.0, 0.6]))
-    T.append(track("iAglow", "opacity", 1.86, 0.5, 1.0, 0.45))
-    T.append(track("iTag", "opacity", 1.98, 0.36, 0.0, 1.0))
-    T.append(track("iTag", "translation", 1.98, 0.42, [(1920 - L["tag"]["w"]) / 2, LOCK_Y + LOCK_H + TAG_GAP + 14], [(1920 - L["tag"]["w"]) / 2, LOCK_Y + LOCK_H + TAG_GAP]))
+        T.append(track("iClip" + nm, "translation", 1.14, 0.36, [gl0, 0.0], [gl1, 0.0], "lin", 1))
+        T.append(track("iHi" + nm, "translation", 1.14, 0.36, [L["hi"]["x"] - gl0, L["hi"]["y"]], [L["hi"]["x"] - gl1, L["hi"]["y"]], "lin", 1))
+    # 5. CABLE settles to the left, "is" fades in in the gradient, ABLE (CABLE's own letters) slides out to the right,
+    #    then the prism underline draws left to right under it
+    T.append(track("iLock", "translation", 1.42, 0.42, [LOCK_XC, LOCK_Y], [LOCK_X, LOCK_Y], "inout", 8))
+    T.append(track("iIs", "opacity", 1.56, 0.3, 0.0, 1.0))
+    T.append(track("iIs", "translation", 1.56, 0.34, [L["is"]["x"], L["is"]["y"] + 14], [L["is"]["x"], L["is"]["y"]]))
+    T.append(keys("iAble2", "opacity", 1.74, 0.42, [0, 0.35, 1], [0.0, 0.55, 1.0]))
+    T.append(track("iAble2", "translation", 1.74, 0.44, [L["able2"]["x1"], L["able2"]["y"]], [L["able2"]["x"], L["able2"]["y"]], "out", 8))
+    T.append(keys("iABg2", "opacity", 2.0, 0.5, [0, 0.4, 1], [0.0, 0.8, 0.45]))
+    T.append(track("iUl", "scale", 2.1, 0.36, [0.0, 1.0], [1.0, 1.0], "out", 8))
     return T
 
 
-HOLD_END = 2.42         # the ident is complete here; the hand-off to the picker follows
-HANDOFF = 0.42           # lockup glides to the picker's logo, glows + tagline fade
+HOLD_END = 2.6         # the ident is complete here; the hand-off to the picker follows
+HANDOFF = 0.38           # lockup glides to the picker's logo, glows + tagline fade
 
 
 def handoff(L):
@@ -253,9 +334,11 @@ def handoff(L):
     return [
         track("iLock", "translation", 0.0, HANDOFF, [LOCK_X, LOCK_Y], [PICK[0], PICK[1]], "inout", 8),
         track("iLock", "scale", 0.0, HANDOFF, [1.0, 1.0], [k, k], "inout", 8),
-        track("iTag", "opacity", 0.0, 0.22, 1.0, 0.0, "lin", 1),
-        track("iABg", "opacity", 0.0, 0.3, 0.6, 0.0, "lin", 1),
-        track("iAglow", "opacity", 0.0, 0.3, 0.45, 0.0, "lin", 1),
+        track("iIs", "opacity", 0.0, 0.18, 1.0, 0.0, "lin", 1),
+        track("iAble2", "opacity", 0.0, 0.18, 1.0, 0.0, "lin", 1),
+        track("iUl", "opacity", 0.0, 0.18, 1.0, 0.0, "lin", 1),
+        track("iABg2", "opacity", 0.0, 0.2, 0.45, 0.0, "lin", 1),
+        track("iAglow", "opacity", 0.0, 0.25, 0.4, 0.0, "lin", 1),
     ]
 
 
@@ -281,7 +364,7 @@ def write_brs(L, T, H):
     out.append("function identLayers() as Object")
     out.append("    return {")
     rows = []
-    for nid, key in (("iABg", "ABg"), ("iAglow", "Ag"), ("iA", "A"), ("iC", "C"), ("iB", "B"), ("iL", "L"), ("iE", "E"), ("iHiW", "hi"), ("iHiN", "hi")):
+    for nid, key in (("iABg2", "ABg2"), ("iAglow", "Ag"), ("iA", "A"), ("iC", "C"), ("iB", "B"), ("iL", "L"), ("iE", "E"), ("iHiW", "hi"), ("iHiN", "hi"), ("iIs", "is"), ("iAble2", "able2"), ("iUl", "ul")):
         l = L[key]
         rows.append('        %s: ["pkg:/images/intro5/%s", %s, %s, %s, %s]' % (nid, l["f"], brs(float(l["x"])), brs(float(l["y"])), brs(float(l["w"])), brs(float(l["h"]))))
     out.append("\n".join(rows))
@@ -291,10 +374,9 @@ def write_brs(L, T, H):
     out.append("function identGeo() as Object")
     acx = L["A"]["x"] + L["A"]["w"] / 2
     acy = L["A"]["y"] + L["A"]["h"] / 2
-    out.append("    return {lockX: %s, lockY: %s, lockW: %s, lockH: %s, aCx: %s, aCy: %s, tagW: %s, tagH: %s, tagY: %s, sweepW: 600.0, holdEnd: %s, handoff: %s, pickX: %s, pickY: %s, pickW: %s, pickH: %s}" % (
-        brs(float(LOCK_X)), brs(float(LOCK_Y)), brs(float(LOCK_W)), brs(round(LOCK_H, 2)), brs(round(acx, 2)), brs(round(acy, 2)),
-        brs(float(L["tag"]["w"])), brs(float(L["tag"]["h"])), brs(round(LOCK_Y + LOCK_H + TAG_GAP, 2)), brs(HOLD_END), brs(HANDOFF),
-        brs(PICK[0]), brs(PICK[1]), brs(PICK[2]), brs(round(PICK[2] * LOCK_H / LOCK_W, 2))))
+    out.append("    return {lockX: %s, lockXC: %s, lockY: %s, lockW: %s, lockH: %s, aCx: %s, aCy: %s, sweepW: 600.0, holdEnd: %s, handoff: %s, pickX: %s, pickY: %s, pickW: %s, pickH: %s}" % (
+        brs(round(LOCK_X, 2)), brs(round(LOCK_XC, 2)), brs(float(LOCK_Y)), brs(round(LOCK_W, 2)), brs(round(LOCK_H, 2)), brs(round(acx, 2)), brs(round(acy, 2)),
+        brs(HOLD_END), brs(HANDOFF), brs(PICK[0]), brs(PICK[1]), brs(PICK[2]), brs(round(PICK[2] * LOCK_H / LOCK_W, 2))))
     out.append("end function")
     out.append("")
     for name, tracks in (("identTracks", T), ("identHandoff", H)):
@@ -325,13 +407,14 @@ def sample(tr, t):
 def render(L, T, H, path, fps=30, W=1280):
     k = W / 1920
     Hh = int(1080 * k)
-    img = {n: Image.open(os.path.join(OUT, L[n]["f"])).convert("RGBA") for n in ("A", "Ag", "ABg", "C", "B", "L", "E", "hi", "sweep", "tag")}
+    img = {n: Image.open(os.path.join(OUT, L[n]["f"])).convert("RGBA") for n in ("A", "Ag", "ABg2", "C", "B", "L", "E", "hi", "sweep", "is", "able2", "ul")}
     spl = Image.open(os.path.join(R, "images", "splash_fhd.jpg")).convert("RGBA")
     # initial state (what IntroIdent sets before starting the animations)
     st = {"iSplash.opacity": 1.0, "iSweep.opacity": 0.0, "iSweep.translation": [-640.0, 0.0], "iAG.opacity": 0.0, "iAG.scale": [0.82, 0.82],
-          "iAG.translation": [960 - LOCK_X - (L["A"]["x"] + L["A"]["w"] / 2), 0.0], "iAglow.opacity": 0.0, "iABg.opacity": 0.0,
-          "iTag.opacity": 0.0, "iTag.translation": [(1920 - L["tag"]["w"]) / 2, LOCK_Y + LOCK_H + TAG_GAP],
-          "iLock.translation": [LOCK_X, LOCK_Y], "iLock.scale": [1.0, 1.0], "iClipW.translation": [-160.0, 0.0], "iClipN.translation": [-160.0, 0.0]}
+          "iAG.translation": [960 - LOCK_XC - (L["A"]["x"] + L["A"]["w"] / 2), 0.0], "iAglow.opacity": 0.0, "iABg2.opacity": 0.0,
+          "iIs.opacity": 0.0, "iIs.translation": [L["is"]["x"], L["is"]["y"]], "iAble2.opacity": 0.0,
+          "iAble2.translation": [L["able2"]["x1"], L["able2"]["y"]], "iUl.scale": [0.0, 1.0], "iUl.opacity": 1.0,
+          "iLock.translation": [LOCK_XC, LOCK_Y], "iLock.scale": [1.0, 1.0], "iClipW.translation": [-160.0, 0.0], "iClipN.translation": [-160.0, 0.0]}
     for c in "CBLE":
         st["i%s.opacity" % c] = 0.0
         st["i%s.translation" % c] = [L[c]["x"], L[c]["y"]]
@@ -353,7 +436,7 @@ def render(L, T, H, path, fps=30, W=1280):
         fr = Image.new("RGBA", (1920, 1080), BG + (255,))
         # lockup group drawn on its own canvas then placed with its translation / scale
         pad = 200
-        lock = Image.new("RGBA", (int(LOCK_W) + 2 * pad, int(LOCK_H) + 2 * pad), (0, 0, 0, 0))
+        lock = Image.new("RGBA", (int(FINAL_W) + 2 * pad, int(CONTENT_H) + 2 * pad), (0, 0, 0, 0))
 
         def put(dst, im, x, y, op):
             if op <= 0.001:
@@ -362,7 +445,13 @@ def render(L, T, H, path, fps=30, W=1280):
                 im = im.copy()
                 im.putalpha(im.split()[3].point(lambda v: int(v * op)))
             dst.alpha_composite(im, (int(round(x)) + pad, int(round(y)) + pad))
-        put(lock, img["ABg"], L["ABg"]["x"], L["ABg"]["y"], s["iABg.opacity"])
+        put(lock, img["ABg2"], L["ABg2"]["x"], L["ABg2"]["y"], s["iABg2.opacity"])
+        put(lock, img["is"], s["iIs.translation"][0], s["iIs.translation"][1], s["iIs.opacity"])
+        x, y = s["iAble2.translation"]
+        put(lock, img["able2"], x, y, s["iAble2.opacity"])
+        uw = int(L["ul"]["w"] * s["iUl.scale"][0])
+        if uw > 0:
+            put(lock, img["ul"].resize((uw, L["ul"]["h"])), L["ul"]["x"], L["ul"]["y"], s["iUl.opacity"])
         for c in "CBLE":
             x, y = s["i%s.translation" % c]
             put(lock, img[c], x, y, s["i%s.opacity" % c])
@@ -409,11 +498,6 @@ def render(L, T, H, path, fps=30, W=1280):
             layer = Image.new("RGBA", fr.size, (0, 0, 0, 0))
             layer.paste(sw, (x, 0), sw)
             fr = Image.alpha_composite(fr, layer)
-        to = s["iTag.opacity"]
-        if to > 0:
-            tg = img["tag"].copy()
-            tg.putalpha(tg.split()[3].point(lambda v: int(v * to)))
-            fr.alpha_composite(tg, tuple(int(round(v)) for v in s["iTag.translation"]))
         so = s["iSplash.opacity"]
         if so > 0:
             fr = Image.blend(fr, spl, so)

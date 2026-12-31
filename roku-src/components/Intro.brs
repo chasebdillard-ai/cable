@@ -27,15 +27,28 @@ sub identPlay()
     st = m.introG.createChild("Group")
     st.id = "introStage"
     m.introStage = st
-    ' the splash (same picture as the end of the ident) dims away to night ink first
+    ' the splash (CABLE is ABLE, the same picture as the end of the ident) dims away to night ink first
     sp = mkPoster(st, "pkg:/images/splash_fhd.jpg", 0, 0, 1920, 1080, "scaleToFill")
     sp.loadWidth = 1280
     sp.loadHeight = 720
     sp.id = "iSplash"
     lk = st.createChild("Group")
     lk.id = "iLock"
-    lk.translation = [gm.lockX, gm.lockY]
-    for each nid in ["iABg", "iC", "iB", "iL", "iE"]
+    lk.translation = [gm.lockXC, gm.lockY]
+    ' "is ABLE" layers (behind CABLE's letters, so the ABLE copy peels off CABLE's own ABLE)
+    for each nid in ["iABg2", "iIs", "iAble2", "iUl"]
+        l = lay[nid]
+        p = mkPoster(lk, l[0], l[1], l[2], l[3], l[4], "scaleToFill")
+        p.id = nid
+        if nid = "iUl"
+            ' the prism underline draws left to right (scale x from its left end)
+            p.scaleRotateCenter = [0, l[4] / 2]
+            p.scale = [0, 1]
+        else
+            p.opacity = 0
+        end if
+    end for
+    for each nid in ["iC", "iB", "iL", "iE"]
         l = lay[nid]
         p = mkPoster(lk, l[0], l[1], l[2], l[3], l[4], "scaleToFill")
         p.id = nid
@@ -45,7 +58,7 @@ sub identPlay()
     ag = lk.createChild("Group")
     ag.id = "iAG"
     ag.scaleRotateCenter = [gm.aCx, gm.aCy]
-    ag.translation = [960 - gm.lockX - gm.aCx, 0]
+    ag.translation = [960 - gm.lockXC - gm.aCx, 0]
     ag.scale = [0.82, 0.82]
     ag.opacity = 0
     for each nid in ["iAglow", "iA"]
@@ -70,9 +83,6 @@ sub identPlay()
     sw.loadHeight = 540
     sw.id = "iSweep"
     sw.opacity = 0
-    tg = mkPoster(st, "pkg:/images/intro5/tagline.png", (1920 - gm.tagW) / 2, gm.tagY, gm.tagW, gm.tagH, "scaleToFill")
-    tg.id = "iTag"
-    tg.opacity = 0
     identRun(st, identTracks())
     introTimer(gm.holdEnd, "introIdentHandoff")
 end sub

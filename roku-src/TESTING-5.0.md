@@ -62,7 +62,8 @@ If something breaks, a toast reads "Something went wrong (File.function line N: 
 
 # 5.0.1 (Chase's first device test of 5.0.0)
 Sideload `roku-app/cable-roku-5.0.1.zip` (5.0.0 and 4.3.0 zips are kept).
-- [ ] Launch: the splash (CABLE with the gradient A, "Cable is Able") dims, a light sweep crosses, the A draws in and slides into the word as C and B-L-E slide out, a glint runs across, ABLE glows and "Cable is Able" fades in, then the word glides up into Who's watching? (about 2.8 s). Any key skips straight to the picker.
+- [ ] Launch: the splash (CABLE is ABLE: gradient A, gradient "is", the second ABLE underlined in the prism gradient) dims, a light sweep crosses, the A draws in and slides into CABLE as C and B-L-E slide out, a glint runs across, CABLE settles left, "is" fades in, ABLE peels off CABLE's own letters to the right and the underline draws left to right; then CABLE glides up into Who's watching? (about 3 s). Any key skips straight to the picker.
+- [ ] Settings > About and the What's New card show the CABLE is ABLE lockup (never typed text). Donors / Get Cable+ show the Prism Cable+ logo.
 - [ ] The top bar shows the Prism wordmark (gradient A), never plain text.
 - [ ] Home, billboard: Up goes to the top bar. In the bar Left/Right move a magenta pill across Home / Live TV / Guide / Movies / TV Shows / Hubs / My Stuff / Search / Donors / Settings and nothing else moves; OK opens; Down comes back to Play / More Info.
 - [ ] Down from the billboard: it dims, the focused card's title shows at the top, 2 to 3 rails are on screen. Every Down/Up moves the whole list one rail; the focused rail always sits in the same place.

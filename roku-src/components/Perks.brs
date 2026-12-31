@@ -316,7 +316,12 @@ sub perksDraw(md as Object)
         by = by + 66
     end for
     ' program
-    mkLbl(g, "Cable+", 938, 214, 600, 34, "b", 700, 26, tc("txt"))
+    ' 5.0.1: the Prism Cable+ logo (CABLE + the gradient plus tile) instead of typed text
+    if m.T.id = "prism"
+        mkPoster(g, "pkg:/images/logo/cableplus-prism.png", 938, 206, 268, 44)
+    else
+        mkLbl(g, "Cable+", 938, 214, 600, 34, "b", 700, 26, tc("txt"))
+    end if
     price = "$8"
     if m.perksCfg <> invalid and m.perksCfg.price <> invalid then price = cbStr(m.perksCfg.price)
     pl = "$8 for 31 days " + Chr(183) + " $20 for 3 months " + Chr(183) + " $55 for a year"

@@ -249,7 +249,7 @@ sub settingsOpen(k as String)
     else if k = "clrrec"
         modalChoose("Clear recent channels?", "", ["Cancel", "Clear"], "clrrec")
     else if k = "about"
-        modalInfo("About Cable", "Cable is Able" + Chr(10) + Chr(10) + "Free TV, the way it used to be. " + setItems()[setItems().count() - 1].v + "." + Chr(10) + Chr(10) + "watch.cable-tv.workers.dev" + Chr(10) + "Contact: OfficialCable@protonmail.com")
+        aboutOpen()
     end if
 end sub
 
@@ -354,3 +354,31 @@ sub wizSortDone(choice as Integer, value as Dynamic)
     restyle()
     toast(wizHouseLabel() + "!")
 end sub
+
+
+' ---------- About (5.0.1): the CABLE is ABLE lockup (pre-rendered from the logo's own letterforms), then the facts ----------
+sub aboutOpen()
+    modalCustom("about", aboutDraw, aboutKey, {})
+end sub
+
+sub aboutDraw(md as Object)
+    g = md.body
+    w = 1000
+    x = Int((1920 - w) / 2)
+    y = 300
+    mkSurf(g, "panel", x, y, w, 480)
+    if m.T.id = "prism"
+        mkPoster(g, "pkg:/images/logo/cable-is-able.png", x + 140, y + 60, 720, 84)
+    else
+        mkPoster(g, logoUri(), x + 308, y + 40, 384, 126)
+    end if
+    msg = "Free TV, the way it used to be. " + setItems()[setItems().count() - 1].v + "." + Chr(10) + Chr(10) + "watch.cable-tv.workers.dev" + Chr(10) + "Contact: OfficialCable@protonmail.com"
+    mkPara(g, msg, x + 80, y + 190, w - 160, 0, "b", 400, 24, tc("txt2"), 6)
+    bw = btnW("OK", "", 24)
+    mkBtn(g, "OK", Int((1920 - bw) / 2), y + 480 - 40 - 64, 64, true, true, "", 24)
+end sub
+
+function aboutKey(md as Object, k as String) as Boolean
+    if k = "ok" or k = "back" then modalDone(0, invalid)
+    return true
+end function
