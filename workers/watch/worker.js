@@ -349,6 +349,8 @@ async function tubiProxy(request, target, origin) {
 const MX_CS = 1 << 20, MX_W = 6, MX_TTL = 10 * 60 * 1000, MX_CV = "m1";
 const MX_HOST = /^([a-z0-9-]+\.)*archive\.org$/;
 const mxMemo = new Map(); // rest -> {u, n, ct, at}
+const mxLog = []; // last 200 failures in this isolate (?mxlog=1 on any /mx/ URL)
+function mxNote(s) { mxLog.push(new Date().toISOString().slice(11, 19) + " " + s); if (mxLog.length > 200) mxLog.shift(); }
 function mxOk(u) { try { const x = new URL(u); return x.protocol === "https:" && MX_HOST.test(x.hostname); } catch (e) { return false; } }
 function mxCors(h) {
   h.set("Access-Control-Allow-Origin", "*");
@@ -427,7 +429,7 @@ function mxPiece(ctx, st, rest, origin, a, b, ac) {
         last = "short " + p.got + "/" + (b - a + 1);
       } catch (e) { last = String(e && e.message || e).slice(0, 80); }
     }
-    p.err = last || "aborted"; wake();
+    p.err = last || "aborted"; if (!ac.signal.aborted) mxNote("piece fail " + a + "-" + b + " " + p.err + " " + rest.slice(0, 60)); wake();
   })();
   return p;
 }
@@ -440,12 +442,14 @@ async function mxServe(request, ctx, url) {
   let st;
   try { st = await mxResolve(rest, false); }
   catch (e) {
+    mxNote("resolve " + (e && (e.m || e.message) || e) + " " + rest.slice(0, 60));
     // anything we can't resolve goes straight to archive.org (the player follows the redirect: as before the proxy)
     if (e && e.st >= 500 || !(e && e.st)) return new Response(null, { status: 302, headers: mxCors(new Headers({ Location: "https://archive.org/download/" + rest + url.search, "Cache-Control": "no-store" })) });
     return new Response("not found", { status: e.st, headers: h0 });
   }
   const n = st.n, h = mxCors(new Headers());
   h.set("Content-Type", st.ct); h.set("Accept-Ranges", "bytes"); h.set("Cache-Control", "public, max-age=3600, no-transform");
+  if (url.searchParams.get("mxlog") === "1") return Response.json({ log: mxLog, memo: mxMemo.size }, { headers: h0 });
   if (url.searchParams.get("mxinfo") === "1") return Response.json({ node: new URL(st.u).hostname, n, ct: st.ct, age: Math.round((Date.now() - st.at) / 1000) }, { headers: h0 });
   const rg = (request.headers.get("Range") || "").trim(), m = /^bytes=(\d*)-(\d*)$/.exec(rg);
   let A = 0, B = n - 1, part = false;
@@ -459,7 +463,9 @@ async function mxServe(request, ctx, url) {
   const status = part ? 206 : 200;
   if (request.method === "HEAD") return new Response(null, { status, headers: h });
   const W = Math.min(16, Math.max(1, +(url.searchParams.get("mxw") || MX_W))), origin = url.origin;
-  const ac = new AbortController(), ts = new TransformStream(), wr = ts.writable.getWriter();
+  // FixedLengthStream (not TransformStream): Cloudflare keeps our Content-Length on the reply (Roku and Safari want it); a body cut short
+  // by a failed piece is an error for the player, which re-requests from where it stopped
+  const ac = new AbortController(), ts = new FixedLengthStream(B - A + 1), wr = ts.writable.getWriter();
   // piece edges: to the next MX_CS boundary first, then whole aligned pieces (cacheable), then the tail
   const edges = [];
   for (let a = A; a <= B;) { const e = Math.min(B, (Math.floor(a / MX_CS) + 1) * MX_CS - 1); edges.push([a, e]); a = e + 1; }
@@ -482,6 +488,7 @@ async function mxServe(request, ctx, url) {
       }
       await wr.close();
     } catch (e) {
+      if (!/disconnect|cancel|abort|closed/i.test(String(e && e.message || e))) mxNote("pump " + String(e && e.message || e).slice(0, 120));
       ac.abort();
       try { await wr.abort(e); } catch (e2) {}
     }
