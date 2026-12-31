@@ -1,0 +1,2840 @@
+{
+ "_help": "Cable profile avatar packs (\"choose your icon\"), built by scripts/build_avatars.py - do not hand edit. packs[] in display order; each: pack id, title, hub (preview/config/hubs.json id or null), show (preview title key \"s:\"+norm(name) or null), in_catalog, kids (true = suitable for Kids profiles; only kids packs should show on a Kids profile), items[]: {id, name, src, src_small, webp, webp_small}. Paths are relative to /preview/ (web: new URL(src, location)); src = 320x320 PNG, src_small = 128x128 PNG (Roku HD / lists), webp/webp_small = same images as WebP for the web. ids are stable (\"<pack>.<slug>\") - store the id on the profile, never the path. Square icons with the Prism rim baked in; the app rounds the corners. Default icon for a new profile: the first item of the 'originals' pack (kids: the 'kids' pack). Image credits (TVmaze / Wikimedia Commons author + licence): avatars/credits.json.",
+ "v": "20261231",
+ "base": "https://watch.cable-tv.workers.dev/preview/",
+ "default": "originals.retro-tv",
+ "default_kids": "kids.spongebob-squarepants",
+ "count": 315,
+ "packs": [
+  {
+   "pack": "originals",
+   "title": "Cable Originals",
+   "hub": null,
+   "show": null,
+   "in_catalog": null,
+   "kids": false,
+   "items": [
+    {
+     "id": "originals.retro-tv",
+     "name": "Retro TV",
+     "src": "avatars/originals/retro-tv.png",
+     "src_small": "avatars/originals/retro-tv_sm.png",
+     "webp": "avatars/originals/retro-tv.webp",
+     "webp_small": "avatars/originals/retro-tv_sm.webp"
+    },
+    {
+     "id": "originals.remote",
+     "name": "Remote",
+     "src": "avatars/originals/remote.png",
+     "src_small": "avatars/originals/remote_sm.png",
+     "webp": "avatars/originals/remote.webp",
+     "webp_small": "avatars/originals/remote_sm.webp"
+    },
+    {
+     "id": "originals.star",
+     "name": "Star",
+     "src": "avatars/originals/star.png",
+     "src_small": "avatars/originals/star_sm.png",
+     "webp": "avatars/originals/star.webp",
+     "webp_small": "avatars/originals/star_sm.webp"
+    },
+    {
+     "id": "originals.bolt",
+     "name": "Bolt",
+     "src": "avatars/originals/bolt.png",
+     "src_small": "avatars/originals/bolt_sm.png",
+     "webp": "avatars/originals/bolt.webp",
+     "webp_small": "avatars/originals/bolt_sm.webp"
+    },
+    {
+     "id": "originals.heart",
+     "name": "Heart",
+     "src": "avatars/originals/heart.png",
+     "src_small": "avatars/originals/heart_sm.png",
+     "webp": "avatars/originals/heart.webp",
+     "webp_small": "avatars/originals/heart_sm.webp"
+    },
+    {
+     "id": "originals.moon",
+     "name": "Moon",
+     "src": "avatars/originals/moon.png",
+     "src_small": "avatars/originals/moon_sm.png",
+     "webp": "avatars/originals/moon.webp",
+     "webp_small": "avatars/originals/moon_sm.webp"
+    },
+    {
+     "id": "originals.play",
+     "name": "Play",
+     "src": "avatars/originals/play.png",
+     "src_small": "avatars/originals/play_sm.png",
+     "webp": "avatars/originals/play.webp",
+     "webp_small": "avatars/originals/play_sm.webp"
+    },
+    {
+     "id": "originals.on-air",
+     "name": "On Air",
+     "src": "avatars/originals/on-air.png",
+     "src_small": "avatars/originals/on-air_sm.png",
+     "webp": "avatars/originals/on-air.webp",
+     "webp_small": "avatars/originals/on-air_sm.webp"
+    },
+    {
+     "id": "originals.ghost",
+     "name": "Ghost",
+     "src": "avatars/originals/ghost.png",
+     "src_small": "avatars/originals/ghost_sm.png",
+     "webp": "avatars/originals/ghost.webp",
+     "webp_small": "avatars/originals/ghost_sm.webp"
+    },
+    {
+     "id": "originals.crown",
+     "name": "Crown",
+     "src": "avatars/originals/crown.png",
+     "src_small": "avatars/originals/crown_sm.png",
+     "webp": "avatars/originals/crown.webp",
+     "webp_small": "avatars/originals/crown_sm.webp"
+    },
+    {
+     "id": "originals.planet",
+     "name": "Planet",
+     "src": "avatars/originals/planet.png",
+     "src_small": "avatars/originals/planet_sm.png",
+     "webp": "avatars/originals/planet.webp",
+     "webp_small": "avatars/originals/planet_sm.webp"
+    },
+    {
+     "id": "originals.popcorn",
+     "name": "Popcorn",
+     "src": "avatars/originals/popcorn.png",
+     "src_small": "avatars/originals/popcorn_sm.png",
+     "webp": "avatars/originals/popcorn.webp",
+     "webp_small": "avatars/originals/popcorn_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "kids",
+   "title": "Kids",
+   "hub": null,
+   "show": null,
+   "in_catalog": null,
+   "kids": true,
+   "items": [
+    {
+     "id": "kids.spongebob-squarepants",
+     "name": "SpongeBob SquarePants",
+     "src": "avatars/kids/spongebob-squarepants.png",
+     "src_small": "avatars/kids/spongebob-squarepants_sm.png",
+     "webp": "avatars/kids/spongebob-squarepants.webp",
+     "webp_small": "avatars/kids/spongebob-squarepants_sm.webp"
+    },
+    {
+     "id": "kids.patrick-star",
+     "name": "Patrick Star",
+     "src": "avatars/kids/patrick-star.png",
+     "src_small": "avatars/kids/patrick-star_sm.png",
+     "webp": "avatars/kids/patrick-star.webp",
+     "webp_small": "avatars/kids/patrick-star_sm.webp"
+    },
+    {
+     "id": "kids.tommy-pickles",
+     "name": "Tommy Pickles",
+     "src": "avatars/kids/tommy-pickles.png",
+     "src_small": "avatars/kids/tommy-pickles_sm.png",
+     "webp": "avatars/kids/tommy-pickles.webp",
+     "webp_small": "avatars/kids/tommy-pickles_sm.webp"
+    },
+    {
+     "id": "kids.chuckie-finster",
+     "name": "Chuckie Finster",
+     "src": "avatars/kids/chuckie-finster.png",
+     "src_small": "avatars/kids/chuckie-finster_sm.png",
+     "webp": "avatars/kids/chuckie-finster.webp",
+     "webp_small": "avatars/kids/chuckie-finster_sm.webp"
+    },
+    {
+     "id": "kids.yakko-warner",
+     "name": "Yakko Warner",
+     "src": "avatars/kids/yakko-warner.png",
+     "src_small": "avatars/kids/yakko-warner_sm.png",
+     "webp": "avatars/kids/yakko-warner.webp",
+     "webp_small": "avatars/kids/yakko-warner_sm.webp"
+    },
+    {
+     "id": "kids.dot-warner",
+     "name": "Dot Warner",
+     "src": "avatars/kids/dot-warner.png",
+     "src_small": "avatars/kids/dot-warner_sm.png",
+     "webp": "avatars/kids/dot-warner.webp",
+     "webp_small": "avatars/kids/dot-warner_sm.webp"
+    },
+    {
+     "id": "kids.buster-bunny",
+     "name": "Buster Bunny",
+     "src": "avatars/kids/buster-bunny.png",
+     "src_small": "avatars/kids/buster-bunny_sm.png",
+     "webp": "avatars/kids/buster-bunny.webp",
+     "webp_small": "avatars/kids/buster-bunny_sm.webp"
+    },
+    {
+     "id": "kids.timmy-turner",
+     "name": "Timmy Turner",
+     "src": "avatars/kids/timmy-turner.png",
+     "src_small": "avatars/kids/timmy-turner_sm.png",
+     "webp": "avatars/kids/timmy-turner.webp",
+     "webp_small": "avatars/kids/timmy-turner_sm.webp"
+    },
+    {
+     "id": "kids.kim-possible",
+     "name": "Kim Possible",
+     "src": "avatars/kids/kim-possible.png",
+     "src_small": "avatars/kids/kim-possible_sm.png",
+     "webp": "avatars/kids/kim-possible.webp",
+     "webp_small": "avatars/kids/kim-possible_sm.webp"
+    },
+    {
+     "id": "kids.pikachu",
+     "name": "Pikachu",
+     "src": "avatars/kids/pikachu.png",
+     "src_small": "avatars/kids/pikachu_sm.png",
+     "webp": "avatars/kids/pikachu.webp",
+     "webp_small": "avatars/kids/pikachu_sm.webp"
+    },
+    {
+     "id": "kids.aang",
+     "name": "Aang",
+     "src": "avatars/kids/aang.png",
+     "src_small": "avatars/kids/aang_sm.png",
+     "webp": "avatars/kids/aang.webp",
+     "webp_small": "avatars/kids/aang_sm.webp"
+    },
+    {
+     "id": "kids.michelangelo",
+     "name": "Michelangelo",
+     "src": "avatars/kids/michelangelo.png",
+     "src_small": "avatars/kids/michelangelo_sm.png",
+     "webp": "avatars/kids/michelangelo.webp",
+     "webp_small": "avatars/kids/michelangelo_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "sopranos",
+   "title": "The Sopranos",
+   "hub": "hbo",
+   "show": "s:sopranos",
+   "in_catalog": false,
+   "kids": false,
+   "items": [
+    {
+     "id": "sopranos.tony-soprano",
+     "name": "Tony Soprano",
+     "src": "avatars/sopranos/tony-soprano.png",
+     "src_small": "avatars/sopranos/tony-soprano_sm.png",
+     "webp": "avatars/sopranos/tony-soprano.webp",
+     "webp_small": "avatars/sopranos/tony-soprano_sm.webp"
+    },
+    {
+     "id": "sopranos.carmela-soprano",
+     "name": "Carmela Soprano",
+     "src": "avatars/sopranos/carmela-soprano.png",
+     "src_small": "avatars/sopranos/carmela-soprano_sm.png",
+     "webp": "avatars/sopranos/carmela-soprano.webp",
+     "webp_small": "avatars/sopranos/carmela-soprano_sm.webp"
+    },
+    {
+     "id": "sopranos.christopher-moltisanti",
+     "name": "Christopher Moltisanti",
+     "src": "avatars/sopranos/christopher-moltisanti.png",
+     "src_small": "avatars/sopranos/christopher-moltisanti_sm.png",
+     "webp": "avatars/sopranos/christopher-moltisanti.webp",
+     "webp_small": "avatars/sopranos/christopher-moltisanti_sm.webp"
+    },
+    {
+     "id": "sopranos.paulie-walnuts",
+     "name": "Paulie Walnuts",
+     "src": "avatars/sopranos/paulie-walnuts.png",
+     "src_small": "avatars/sopranos/paulie-walnuts_sm.png",
+     "webp": "avatars/sopranos/paulie-walnuts.webp",
+     "webp_small": "avatars/sopranos/paulie-walnuts_sm.webp"
+    },
+    {
+     "id": "sopranos.silvio-dante",
+     "name": "Silvio Dante",
+     "src": "avatars/sopranos/silvio-dante.png",
+     "src_small": "avatars/sopranos/silvio-dante_sm.png",
+     "webp": "avatars/sopranos/silvio-dante.webp",
+     "webp_small": "avatars/sopranos/silvio-dante_sm.webp"
+    },
+    {
+     "id": "sopranos.uncle-junior",
+     "name": "Uncle Junior",
+     "src": "avatars/sopranos/uncle-junior.png",
+     "src_small": "avatars/sopranos/uncle-junior_sm.png",
+     "webp": "avatars/sopranos/uncle-junior.webp",
+     "webp_small": "avatars/sopranos/uncle-junior_sm.webp"
+    },
+    {
+     "id": "sopranos.dr-jennifer-melfi",
+     "name": "Dr. Jennifer Melfi",
+     "src": "avatars/sopranos/dr-jennifer-melfi.png",
+     "src_small": "avatars/sopranos/dr-jennifer-melfi_sm.png",
+     "webp": "avatars/sopranos/dr-jennifer-melfi.webp",
+     "webp_small": "avatars/sopranos/dr-jennifer-melfi_sm.webp"
+    },
+    {
+     "id": "sopranos.meadow-soprano",
+     "name": "Meadow Soprano",
+     "src": "avatars/sopranos/meadow-soprano.png",
+     "src_small": "avatars/sopranos/meadow-soprano_sm.png",
+     "webp": "avatars/sopranos/meadow-soprano.webp",
+     "webp_small": "avatars/sopranos/meadow-soprano_sm.webp"
+    },
+    {
+     "id": "sopranos.a-j-soprano",
+     "name": "A.J. Soprano",
+     "src": "avatars/sopranos/a-j-soprano.png",
+     "src_small": "avatars/sopranos/a-j-soprano_sm.png",
+     "webp": "avatars/sopranos/a-j-soprano.webp",
+     "webp_small": "avatars/sopranos/a-j-soprano_sm.webp"
+    },
+    {
+     "id": "sopranos.big-pussy",
+     "name": "Big Pussy",
+     "src": "avatars/sopranos/big-pussy.png",
+     "src_small": "avatars/sopranos/big-pussy_sm.png",
+     "webp": "avatars/sopranos/big-pussy.webp",
+     "webp_small": "avatars/sopranos/big-pussy_sm.webp"
+    },
+    {
+     "id": "sopranos.adriana-la-cerva",
+     "name": "Adriana La Cerva",
+     "src": "avatars/sopranos/adriana-la-cerva.png",
+     "src_small": "avatars/sopranos/adriana-la-cerva_sm.png",
+     "webp": "avatars/sopranos/adriana-la-cerva.webp",
+     "webp_small": "avatars/sopranos/adriana-la-cerva_sm.webp"
+    },
+    {
+     "id": "sopranos.bobby-bacala",
+     "name": "Bobby Bacala",
+     "src": "avatars/sopranos/bobby-bacala.png",
+     "src_small": "avatars/sopranos/bobby-bacala_sm.png",
+     "webp": "avatars/sopranos/bobby-bacala.webp",
+     "webp_small": "avatars/sopranos/bobby-bacala_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "wwf",
+   "title": "WWF Attitude Era",
+   "hub": "wrestling",
+   "show": "s:wwfsuperstars",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "wwf.stone-cold-steve-austin",
+     "name": "Stone Cold Steve Austin",
+     "src": "avatars/wwf/stone-cold-steve-austin.png",
+     "src_small": "avatars/wwf/stone-cold-steve-austin_sm.png",
+     "webp": "avatars/wwf/stone-cold-steve-austin.webp",
+     "webp_small": "avatars/wwf/stone-cold-steve-austin_sm.webp"
+    },
+    {
+     "id": "wwf.the-rock",
+     "name": "The Rock",
+     "src": "avatars/wwf/the-rock.png",
+     "src_small": "avatars/wwf/the-rock_sm.png",
+     "webp": "avatars/wwf/the-rock.webp",
+     "webp_small": "avatars/wwf/the-rock_sm.webp"
+    },
+    {
+     "id": "wwf.the-undertaker",
+     "name": "The Undertaker",
+     "src": "avatars/wwf/the-undertaker.png",
+     "src_small": "avatars/wwf/the-undertaker_sm.png",
+     "webp": "avatars/wwf/the-undertaker.webp",
+     "webp_small": "avatars/wwf/the-undertaker_sm.webp"
+    },
+    {
+     "id": "wwf.mick-foley",
+     "name": "Mick Foley",
+     "src": "avatars/wwf/mick-foley.png",
+     "src_small": "avatars/wwf/mick-foley_sm.png",
+     "webp": "avatars/wwf/mick-foley.webp",
+     "webp_small": "avatars/wwf/mick-foley_sm.webp"
+    },
+    {
+     "id": "wwf.triple-h",
+     "name": "Triple H",
+     "src": "avatars/wwf/triple-h.png",
+     "src_small": "avatars/wwf/triple-h_sm.png",
+     "webp": "avatars/wwf/triple-h.webp",
+     "webp_small": "avatars/wwf/triple-h_sm.webp"
+    },
+    {
+     "id": "wwf.shawn-michaels",
+     "name": "Shawn Michaels",
+     "src": "avatars/wwf/shawn-michaels.png",
+     "src_small": "avatars/wwf/shawn-michaels_sm.png",
+     "webp": "avatars/wwf/shawn-michaels.webp",
+     "webp_small": "avatars/wwf/shawn-michaels_sm.webp"
+    },
+    {
+     "id": "wwf.kane",
+     "name": "Kane",
+     "src": "avatars/wwf/kane.png",
+     "src_small": "avatars/wwf/kane_sm.png",
+     "webp": "avatars/wwf/kane.webp",
+     "webp_small": "avatars/wwf/kane_sm.webp"
+    },
+    {
+     "id": "wwf.chyna",
+     "name": "Chyna",
+     "src": "avatars/wwf/chyna.png",
+     "src_small": "avatars/wwf/chyna_sm.png",
+     "webp": "avatars/wwf/chyna.webp",
+     "webp_small": "avatars/wwf/chyna_sm.webp"
+    },
+    {
+     "id": "wwf.x-pac",
+     "name": "X-Pac",
+     "src": "avatars/wwf/x-pac.png",
+     "src_small": "avatars/wwf/x-pac_sm.png",
+     "webp": "avatars/wwf/x-pac.webp",
+     "webp_small": "avatars/wwf/x-pac_sm.webp"
+    },
+    {
+     "id": "wwf.chris-jericho",
+     "name": "Chris Jericho",
+     "src": "avatars/wwf/chris-jericho.png",
+     "src_small": "avatars/wwf/chris-jericho_sm.png",
+     "webp": "avatars/wwf/chris-jericho.webp",
+     "webp_small": "avatars/wwf/chris-jericho_sm.webp"
+    },
+    {
+     "id": "wwf.kurt-angle",
+     "name": "Kurt Angle",
+     "src": "avatars/wwf/kurt-angle.png",
+     "src_small": "avatars/wwf/kurt-angle_sm.png",
+     "webp": "avatars/wwf/kurt-angle.webp",
+     "webp_small": "avatars/wwf/kurt-angle_sm.webp"
+    },
+    {
+     "id": "wwf.lita",
+     "name": "Lita",
+     "src": "avatars/wwf/lita.png",
+     "src_small": "avatars/wwf/lita_sm.png",
+     "webp": "avatars/wwf/lita.webp",
+     "webp_small": "avatars/wwf/lita_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "friends",
+   "title": "Friends",
+   "hub": "nbc",
+   "show": "s:friends",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "friends.rachel-green",
+     "name": "Rachel Green",
+     "src": "avatars/friends/rachel-green.png",
+     "src_small": "avatars/friends/rachel-green_sm.png",
+     "webp": "avatars/friends/rachel-green.webp",
+     "webp_small": "avatars/friends/rachel-green_sm.webp"
+    },
+    {
+     "id": "friends.monica-geller",
+     "name": "Monica Geller",
+     "src": "avatars/friends/monica-geller.png",
+     "src_small": "avatars/friends/monica-geller_sm.png",
+     "webp": "avatars/friends/monica-geller.webp",
+     "webp_small": "avatars/friends/monica-geller_sm.webp"
+    },
+    {
+     "id": "friends.phoebe-buffay",
+     "name": "Phoebe Buffay",
+     "src": "avatars/friends/phoebe-buffay.png",
+     "src_small": "avatars/friends/phoebe-buffay_sm.png",
+     "webp": "avatars/friends/phoebe-buffay.webp",
+     "webp_small": "avatars/friends/phoebe-buffay_sm.webp"
+    },
+    {
+     "id": "friends.joey-tribbiani",
+     "name": "Joey Tribbiani",
+     "src": "avatars/friends/joey-tribbiani.png",
+     "src_small": "avatars/friends/joey-tribbiani_sm.png",
+     "webp": "avatars/friends/joey-tribbiani.webp",
+     "webp_small": "avatars/friends/joey-tribbiani_sm.webp"
+    },
+    {
+     "id": "friends.chandler-bing",
+     "name": "Chandler Bing",
+     "src": "avatars/friends/chandler-bing.png",
+     "src_small": "avatars/friends/chandler-bing_sm.png",
+     "webp": "avatars/friends/chandler-bing.webp",
+     "webp_small": "avatars/friends/chandler-bing_sm.webp"
+    },
+    {
+     "id": "friends.ross-geller",
+     "name": "Ross Geller",
+     "src": "avatars/friends/ross-geller.png",
+     "src_small": "avatars/friends/ross-geller_sm.png",
+     "webp": "avatars/friends/ross-geller.webp",
+     "webp_small": "avatars/friends/ross-geller_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "buffy",
+   "title": "Buffy the Vampire Slayer",
+   "hub": "upn",
+   "show": "s:buffythevampireslayer",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "buffy.buffy-summers",
+     "name": "Buffy Summers",
+     "src": "avatars/buffy/buffy-summers.png",
+     "src_small": "avatars/buffy/buffy-summers_sm.png",
+     "webp": "avatars/buffy/buffy-summers.webp",
+     "webp_small": "avatars/buffy/buffy-summers_sm.webp"
+    },
+    {
+     "id": "buffy.willow-rosenberg",
+     "name": "Willow Rosenberg",
+     "src": "avatars/buffy/willow-rosenberg.png",
+     "src_small": "avatars/buffy/willow-rosenberg_sm.png",
+     "webp": "avatars/buffy/willow-rosenberg.webp",
+     "webp_small": "avatars/buffy/willow-rosenberg_sm.webp"
+    },
+    {
+     "id": "buffy.xander-harris",
+     "name": "Xander Harris",
+     "src": "avatars/buffy/xander-harris.png",
+     "src_small": "avatars/buffy/xander-harris_sm.png",
+     "webp": "avatars/buffy/xander-harris.webp",
+     "webp_small": "avatars/buffy/xander-harris_sm.webp"
+    },
+    {
+     "id": "buffy.rupert-giles",
+     "name": "Rupert Giles",
+     "src": "avatars/buffy/rupert-giles.png",
+     "src_small": "avatars/buffy/rupert-giles_sm.png",
+     "webp": "avatars/buffy/rupert-giles.webp",
+     "webp_small": "avatars/buffy/rupert-giles_sm.webp"
+    },
+    {
+     "id": "buffy.spike",
+     "name": "Spike",
+     "src": "avatars/buffy/spike.png",
+     "src_small": "avatars/buffy/spike_sm.png",
+     "webp": "avatars/buffy/spike.webp",
+     "webp_small": "avatars/buffy/spike_sm.webp"
+    },
+    {
+     "id": "buffy.anya-jenkins",
+     "name": "Anya Jenkins",
+     "src": "avatars/buffy/anya-jenkins.png",
+     "src_small": "avatars/buffy/anya-jenkins_sm.png",
+     "webp": "avatars/buffy/anya-jenkins.webp",
+     "webp_small": "avatars/buffy/anya-jenkins_sm.webp"
+    },
+    {
+     "id": "buffy.dawn-summers",
+     "name": "Dawn Summers",
+     "src": "avatars/buffy/dawn-summers.png",
+     "src_small": "avatars/buffy/dawn-summers_sm.png",
+     "webp": "avatars/buffy/dawn-summers.webp",
+     "webp_small": "avatars/buffy/dawn-summers_sm.webp"
+    },
+    {
+     "id": "buffy.angel",
+     "name": "Angel",
+     "src": "avatars/buffy/angel.png",
+     "src_small": "avatars/buffy/angel_sm.png",
+     "webp": "avatars/buffy/angel.webp",
+     "webp_small": "avatars/buffy/angel_sm.webp"
+    },
+    {
+     "id": "buffy.cordelia-chase",
+     "name": "Cordelia Chase",
+     "src": "avatars/buffy/cordelia-chase.png",
+     "src_small": "avatars/buffy/cordelia-chase_sm.png",
+     "webp": "avatars/buffy/cordelia-chase.webp",
+     "webp_small": "avatars/buffy/cordelia-chase_sm.webp"
+    },
+    {
+     "id": "buffy.tara-maclay",
+     "name": "Tara Maclay",
+     "src": "avatars/buffy/tara-maclay.png",
+     "src_small": "avatars/buffy/tara-maclay_sm.png",
+     "webp": "avatars/buffy/tara-maclay.webp",
+     "webp_small": "avatars/buffy/tara-maclay_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "hardcorepawn",
+   "title": "Hardcore Pawn & Pawn Stars",
+   "hub": "ae",
+   "show": "s:hardcorepawn",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "hardcorepawn.les-gold",
+     "name": "Les Gold",
+     "src": "avatars/hardcorepawn/les-gold.png",
+     "src_small": "avatars/hardcorepawn/les-gold_sm.png",
+     "webp": "avatars/hardcorepawn/les-gold.webp",
+     "webp_small": "avatars/hardcorepawn/les-gold_sm.webp"
+    },
+    {
+     "id": "hardcorepawn.ashley-broad",
+     "name": "Ashley Broad",
+     "src": "avatars/hardcorepawn/ashley-broad.png",
+     "src_small": "avatars/hardcorepawn/ashley-broad_sm.png",
+     "webp": "avatars/hardcorepawn/ashley-broad.webp",
+     "webp_small": "avatars/hardcorepawn/ashley-broad_sm.webp"
+    },
+    {
+     "id": "hardcorepawn.seth-gold",
+     "name": "Seth Gold",
+     "src": "avatars/hardcorepawn/seth-gold.png",
+     "src_small": "avatars/hardcorepawn/seth-gold_sm.png",
+     "webp": "avatars/hardcorepawn/seth-gold.webp",
+     "webp_small": "avatars/hardcorepawn/seth-gold_sm.webp"
+    },
+    {
+     "id": "hardcorepawn.rick-harrison",
+     "name": "Rick Harrison",
+     "src": "avatars/hardcorepawn/rick-harrison.png",
+     "src_small": "avatars/hardcorepawn/rick-harrison_sm.png",
+     "webp": "avatars/hardcorepawn/rick-harrison.webp",
+     "webp_small": "avatars/hardcorepawn/rick-harrison_sm.webp"
+    },
+    {
+     "id": "hardcorepawn.chumlee-russell",
+     "name": "Chumlee Russell",
+     "src": "avatars/hardcorepawn/chumlee-russell.png",
+     "src_small": "avatars/hardcorepawn/chumlee-russell_sm.png",
+     "webp": "avatars/hardcorepawn/chumlee-russell.webp",
+     "webp_small": "avatars/hardcorepawn/chumlee-russell_sm.webp"
+    },
+    {
+     "id": "hardcorepawn.corey-harrison",
+     "name": "Corey Harrison",
+     "src": "avatars/hardcorepawn/corey-harrison.png",
+     "src_small": "avatars/hardcorepawn/corey-harrison_sm.png",
+     "webp": "avatars/hardcorepawn/corey-harrison.webp",
+     "webp_small": "avatars/hardcorepawn/corey-harrison_sm.webp"
+    },
+    {
+     "id": "hardcorepawn.richard-harrison",
+     "name": "Richard Harrison",
+     "src": "avatars/hardcorepawn/richard-harrison.png",
+     "src_small": "avatars/hardcorepawn/richard-harrison_sm.png",
+     "webp": "avatars/hardcorepawn/richard-harrison.webp",
+     "webp_small": "avatars/hardcorepawn/richard-harrison_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "office",
+   "title": "The Office",
+   "hub": "nbc",
+   "show": "s:officeus",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "office.dwight-schrute",
+     "name": "Dwight Schrute",
+     "src": "avatars/office/dwight-schrute.png",
+     "src_small": "avatars/office/dwight-schrute_sm.png",
+     "webp": "avatars/office/dwight-schrute.webp",
+     "webp_small": "avatars/office/dwight-schrute_sm.webp"
+    },
+    {
+     "id": "office.jim-halpert",
+     "name": "Jim Halpert",
+     "src": "avatars/office/jim-halpert.png",
+     "src_small": "avatars/office/jim-halpert_sm.png",
+     "webp": "avatars/office/jim-halpert.webp",
+     "webp_small": "avatars/office/jim-halpert_sm.webp"
+    },
+    {
+     "id": "office.stanley-hudson",
+     "name": "Stanley Hudson",
+     "src": "avatars/office/stanley-hudson.png",
+     "src_small": "avatars/office/stanley-hudson_sm.png",
+     "webp": "avatars/office/stanley-hudson.webp",
+     "webp_small": "avatars/office/stanley-hudson_sm.webp"
+    },
+    {
+     "id": "office.phyllis-lapin-vance",
+     "name": "Phyllis Lapin-Vance",
+     "src": "avatars/office/phyllis-lapin-vance.png",
+     "src_small": "avatars/office/phyllis-lapin-vance_sm.png",
+     "webp": "avatars/office/phyllis-lapin-vance.webp",
+     "webp_small": "avatars/office/phyllis-lapin-vance_sm.webp"
+    },
+    {
+     "id": "office.pam-beesly",
+     "name": "Pam Beesly",
+     "src": "avatars/office/pam-beesly.png",
+     "src_small": "avatars/office/pam-beesly_sm.png",
+     "webp": "avatars/office/pam-beesly.webp",
+     "webp_small": "avatars/office/pam-beesly_sm.webp"
+    },
+    {
+     "id": "office.kevin-malone",
+     "name": "Kevin Malone",
+     "src": "avatars/office/kevin-malone.png",
+     "src_small": "avatars/office/kevin-malone_sm.png",
+     "webp": "avatars/office/kevin-malone.webp",
+     "webp_small": "avatars/office/kevin-malone_sm.webp"
+    },
+    {
+     "id": "office.angela-martin",
+     "name": "Angela Martin",
+     "src": "avatars/office/angela-martin.png",
+     "src_small": "avatars/office/angela-martin_sm.png",
+     "webp": "avatars/office/angela-martin.webp",
+     "webp_small": "avatars/office/angela-martin_sm.webp"
+    },
+    {
+     "id": "office.oscar-martinez",
+     "name": "Oscar Martinez",
+     "src": "avatars/office/oscar-martinez.png",
+     "src_small": "avatars/office/oscar-martinez_sm.png",
+     "webp": "avatars/office/oscar-martinez.webp",
+     "webp_small": "avatars/office/oscar-martinez_sm.webp"
+    },
+    {
+     "id": "office.meredith-palmer",
+     "name": "Meredith Palmer",
+     "src": "avatars/office/meredith-palmer.png",
+     "src_small": "avatars/office/meredith-palmer_sm.png",
+     "webp": "avatars/office/meredith-palmer.webp",
+     "webp_small": "avatars/office/meredith-palmer_sm.webp"
+    },
+    {
+     "id": "office.creed-bratton",
+     "name": "Creed Bratton",
+     "src": "avatars/office/creed-bratton.png",
+     "src_small": "avatars/office/creed-bratton_sm.png",
+     "webp": "avatars/office/creed-bratton.webp",
+     "webp_small": "avatars/office/creed-bratton_sm.webp"
+    },
+    {
+     "id": "office.andy-bernard",
+     "name": "Andy Bernard",
+     "src": "avatars/office/andy-bernard.png",
+     "src_small": "avatars/office/andy-bernard_sm.png",
+     "webp": "avatars/office/andy-bernard.webp",
+     "webp_small": "avatars/office/andy-bernard_sm.webp"
+    },
+    {
+     "id": "office.kelly-kapoor",
+     "name": "Kelly Kapoor",
+     "src": "avatars/office/kelly-kapoor.png",
+     "src_small": "avatars/office/kelly-kapoor_sm.png",
+     "webp": "avatars/office/kelly-kapoor.webp",
+     "webp_small": "avatars/office/kelly-kapoor_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "goldengirls",
+   "title": "The Golden Girls",
+   "hub": "nbc",
+   "show": "s:goldengirls",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "goldengirls.dorothy-zbornak",
+     "name": "Dorothy Zbornak",
+     "src": "avatars/goldengirls/dorothy-zbornak.png",
+     "src_small": "avatars/goldengirls/dorothy-zbornak_sm.png",
+     "webp": "avatars/goldengirls/dorothy-zbornak.webp",
+     "webp_small": "avatars/goldengirls/dorothy-zbornak_sm.webp"
+    },
+    {
+     "id": "goldengirls.rose-nylund",
+     "name": "Rose Nylund",
+     "src": "avatars/goldengirls/rose-nylund.png",
+     "src_small": "avatars/goldengirls/rose-nylund_sm.png",
+     "webp": "avatars/goldengirls/rose-nylund.webp",
+     "webp_small": "avatars/goldengirls/rose-nylund_sm.webp"
+    },
+    {
+     "id": "goldengirls.blanche-devereaux",
+     "name": "Blanche Devereaux",
+     "src": "avatars/goldengirls/blanche-devereaux.png",
+     "src_small": "avatars/goldengirls/blanche-devereaux_sm.png",
+     "webp": "avatars/goldengirls/blanche-devereaux.webp",
+     "webp_small": "avatars/goldengirls/blanche-devereaux_sm.webp"
+    },
+    {
+     "id": "goldengirls.sophia-petrillo",
+     "name": "Sophia Petrillo",
+     "src": "avatars/goldengirls/sophia-petrillo.png",
+     "src_small": "avatars/goldengirls/sophia-petrillo_sm.png",
+     "webp": "avatars/goldengirls/sophia-petrillo.webp",
+     "webp_small": "avatars/goldengirls/sophia-petrillo_sm.webp"
+    },
+    {
+     "id": "goldengirls.roland-wilson",
+     "name": "Roland Wilson",
+     "src": "avatars/goldengirls/roland-wilson.png",
+     "src_small": "avatars/goldengirls/roland-wilson_sm.png",
+     "webp": "avatars/goldengirls/roland-wilson.webp",
+     "webp_small": "avatars/goldengirls/roland-wilson_sm.webp"
+    },
+    {
+     "id": "goldengirls.chuy-castillos",
+     "name": "Chuy Castillos",
+     "src": "avatars/goldengirls/chuy-castillos.png",
+     "src_small": "avatars/goldengirls/chuy-castillos_sm.png",
+     "webp": "avatars/goldengirls/chuy-castillos.webp",
+     "webp_small": "avatars/goldengirls/chuy-castillos_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "dallas",
+   "title": "Dallas",
+   "hub": "cbs",
+   "show": "s:dallas",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "dallas.j-r-ewing",
+     "name": "J.R. Ewing",
+     "src": "avatars/dallas/j-r-ewing.png",
+     "src_small": "avatars/dallas/j-r-ewing_sm.png",
+     "webp": "avatars/dallas/j-r-ewing.webp",
+     "webp_small": "avatars/dallas/j-r-ewing_sm.webp"
+    },
+    {
+     "id": "dallas.cliff-barnes",
+     "name": "Cliff Barnes",
+     "src": "avatars/dallas/cliff-barnes.png",
+     "src_small": "avatars/dallas/cliff-barnes_sm.png",
+     "webp": "avatars/dallas/cliff-barnes.webp",
+     "webp_small": "avatars/dallas/cliff-barnes_sm.webp"
+    },
+    {
+     "id": "dallas.bobby-ewing",
+     "name": "Bobby Ewing",
+     "src": "avatars/dallas/bobby-ewing.png",
+     "src_small": "avatars/dallas/bobby-ewing_sm.png",
+     "webp": "avatars/dallas/bobby-ewing.webp",
+     "webp_small": "avatars/dallas/bobby-ewing_sm.webp"
+    },
+    {
+     "id": "dallas.miss-ellie-ewing",
+     "name": "Miss Ellie Ewing",
+     "src": "avatars/dallas/miss-ellie-ewing.png",
+     "src_small": "avatars/dallas/miss-ellie-ewing_sm.png",
+     "webp": "avatars/dallas/miss-ellie-ewing.webp",
+     "webp_small": "avatars/dallas/miss-ellie-ewing_sm.webp"
+    },
+    {
+     "id": "dallas.sue-ellen-ewing",
+     "name": "Sue Ellen Ewing",
+     "src": "avatars/dallas/sue-ellen-ewing.png",
+     "src_small": "avatars/dallas/sue-ellen-ewing_sm.png",
+     "webp": "avatars/dallas/sue-ellen-ewing.webp",
+     "webp_small": "avatars/dallas/sue-ellen-ewing_sm.webp"
+    },
+    {
+     "id": "dallas.ray-krebbs",
+     "name": "Ray Krebbs",
+     "src": "avatars/dallas/ray-krebbs.png",
+     "src_small": "avatars/dallas/ray-krebbs_sm.png",
+     "webp": "avatars/dallas/ray-krebbs.webp",
+     "webp_small": "avatars/dallas/ray-krebbs_sm.webp"
+    },
+    {
+     "id": "dallas.clayton-farlow",
+     "name": "Clayton Farlow",
+     "src": "avatars/dallas/clayton-farlow.png",
+     "src_small": "avatars/dallas/clayton-farlow_sm.png",
+     "webp": "avatars/dallas/clayton-farlow.webp",
+     "webp_small": "avatars/dallas/clayton-farlow_sm.webp"
+    },
+    {
+     "id": "dallas.pam-ewing",
+     "name": "Pam Ewing",
+     "src": "avatars/dallas/pam-ewing.png",
+     "src_small": "avatars/dallas/pam-ewing_sm.png",
+     "webp": "avatars/dallas/pam-ewing.webp",
+     "webp_small": "avatars/dallas/pam-ewing_sm.webp"
+    },
+    {
+     "id": "dallas.lucy-ewing",
+     "name": "Lucy Ewing",
+     "src": "avatars/dallas/lucy-ewing.png",
+     "src_small": "avatars/dallas/lucy-ewing_sm.png",
+     "webp": "avatars/dallas/lucy-ewing.webp",
+     "webp_small": "avatars/dallas/lucy-ewing_sm.webp"
+    },
+    {
+     "id": "dallas.donna-culver",
+     "name": "Donna Culver",
+     "src": "avatars/dallas/donna-culver.png",
+     "src_small": "avatars/dallas/donna-culver_sm.png",
+     "webp": "avatars/dallas/donna-culver.webp",
+     "webp_small": "avatars/dallas/donna-culver_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "powerrangers",
+   "title": "Mighty Morphin Power Rangers",
+   "hub": "powerrangers",
+   "show": "s:mightymorphinpowerrangers",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "powerrangers.jason-lee-scott",
+     "name": "Jason Lee Scott",
+     "src": "avatars/powerrangers/jason-lee-scott.png",
+     "src_small": "avatars/powerrangers/jason-lee-scott_sm.png",
+     "webp": "avatars/powerrangers/jason-lee-scott.webp",
+     "webp_small": "avatars/powerrangers/jason-lee-scott_sm.webp"
+    },
+    {
+     "id": "powerrangers.kimberly-hart",
+     "name": "Kimberly Hart",
+     "src": "avatars/powerrangers/kimberly-hart.png",
+     "src_small": "avatars/powerrangers/kimberly-hart_sm.png",
+     "webp": "avatars/powerrangers/kimberly-hart.webp",
+     "webp_small": "avatars/powerrangers/kimberly-hart_sm.webp"
+    },
+    {
+     "id": "powerrangers.zack-taylor",
+     "name": "Zack Taylor",
+     "src": "avatars/powerrangers/zack-taylor.png",
+     "src_small": "avatars/powerrangers/zack-taylor_sm.png",
+     "webp": "avatars/powerrangers/zack-taylor.webp",
+     "webp_small": "avatars/powerrangers/zack-taylor_sm.webp"
+    },
+    {
+     "id": "powerrangers.trini-kwan",
+     "name": "Trini Kwan",
+     "src": "avatars/powerrangers/trini-kwan.png",
+     "src_small": "avatars/powerrangers/trini-kwan_sm.png",
+     "webp": "avatars/powerrangers/trini-kwan.webp",
+     "webp_small": "avatars/powerrangers/trini-kwan_sm.webp"
+    },
+    {
+     "id": "powerrangers.billy-cranston",
+     "name": "Billy Cranston",
+     "src": "avatars/powerrangers/billy-cranston.png",
+     "src_small": "avatars/powerrangers/billy-cranston_sm.png",
+     "webp": "avatars/powerrangers/billy-cranston.webp",
+     "webp_small": "avatars/powerrangers/billy-cranston_sm.webp"
+    },
+    {
+     "id": "powerrangers.tommy-oliver",
+     "name": "Tommy Oliver",
+     "src": "avatars/powerrangers/tommy-oliver.png",
+     "src_small": "avatars/powerrangers/tommy-oliver_sm.png",
+     "webp": "avatars/powerrangers/tommy-oliver.webp",
+     "webp_small": "avatars/powerrangers/tommy-oliver_sm.webp"
+    },
+    {
+     "id": "powerrangers.bulk",
+     "name": "Bulk",
+     "src": "avatars/powerrangers/bulk.png",
+     "src_small": "avatars/powerrangers/bulk_sm.png",
+     "webp": "avatars/powerrangers/bulk.webp",
+     "webp_small": "avatars/powerrangers/bulk_sm.webp"
+    },
+    {
+     "id": "powerrangers.rocky-desantos",
+     "name": "Rocky DeSantos",
+     "src": "avatars/powerrangers/rocky-desantos.png",
+     "src_small": "avatars/powerrangers/rocky-desantos_sm.png",
+     "webp": "avatars/powerrangers/rocky-desantos.webp",
+     "webp_small": "avatars/powerrangers/rocky-desantos_sm.webp"
+    },
+    {
+     "id": "powerrangers.adam-park",
+     "name": "Adam Park",
+     "src": "avatars/powerrangers/adam-park.png",
+     "src_small": "avatars/powerrangers/adam-park_sm.png",
+     "webp": "avatars/powerrangers/adam-park.webp",
+     "webp_small": "avatars/powerrangers/adam-park_sm.webp"
+    },
+    {
+     "id": "powerrangers.aisha-campbell",
+     "name": "Aisha Campbell",
+     "src": "avatars/powerrangers/aisha-campbell.png",
+     "src_small": "avatars/powerrangers/aisha-campbell_sm.png",
+     "webp": "avatars/powerrangers/aisha-campbell.webp",
+     "webp_small": "avatars/powerrangers/aisha-campbell_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "savedbythebell",
+   "title": "Saved by the Bell",
+   "hub": "nbc",
+   "show": "s:savedbythebell",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "savedbythebell.zack-morris",
+     "name": "Zack Morris",
+     "src": "avatars/savedbythebell/zack-morris.png",
+     "src_small": "avatars/savedbythebell/zack-morris_sm.png",
+     "webp": "avatars/savedbythebell/zack-morris.webp",
+     "webp_small": "avatars/savedbythebell/zack-morris_sm.webp"
+    },
+    {
+     "id": "savedbythebell.a-c-slater",
+     "name": "A.C. Slater",
+     "src": "avatars/savedbythebell/a-c-slater.png",
+     "src_small": "avatars/savedbythebell/a-c-slater_sm.png",
+     "webp": "avatars/savedbythebell/a-c-slater.webp",
+     "webp_small": "avatars/savedbythebell/a-c-slater_sm.webp"
+    },
+    {
+     "id": "savedbythebell.screech-powers",
+     "name": "Screech Powers",
+     "src": "avatars/savedbythebell/screech-powers.png",
+     "src_small": "avatars/savedbythebell/screech-powers_sm.png",
+     "webp": "avatars/savedbythebell/screech-powers.webp",
+     "webp_small": "avatars/savedbythebell/screech-powers_sm.webp"
+    },
+    {
+     "id": "savedbythebell.lisa-turtle",
+     "name": "Lisa Turtle",
+     "src": "avatars/savedbythebell/lisa-turtle.png",
+     "src_small": "avatars/savedbythebell/lisa-turtle_sm.png",
+     "webp": "avatars/savedbythebell/lisa-turtle.webp",
+     "webp_small": "avatars/savedbythebell/lisa-turtle_sm.webp"
+    },
+    {
+     "id": "savedbythebell.kelly-kapowski",
+     "name": "Kelly Kapowski",
+     "src": "avatars/savedbythebell/kelly-kapowski.png",
+     "src_small": "avatars/savedbythebell/kelly-kapowski_sm.png",
+     "webp": "avatars/savedbythebell/kelly-kapowski.webp",
+     "webp_small": "avatars/savedbythebell/kelly-kapowski_sm.webp"
+    },
+    {
+     "id": "savedbythebell.jessie-spano",
+     "name": "Jessie Spano",
+     "src": "avatars/savedbythebell/jessie-spano.png",
+     "src_small": "avatars/savedbythebell/jessie-spano_sm.png",
+     "webp": "avatars/savedbythebell/jessie-spano.webp",
+     "webp_small": "avatars/savedbythebell/jessie-spano_sm.webp"
+    },
+    {
+     "id": "savedbythebell.mr-belding",
+     "name": "Mr. Belding",
+     "src": "avatars/savedbythebell/mr-belding.png",
+     "src_small": "avatars/savedbythebell/mr-belding_sm.png",
+     "webp": "avatars/savedbythebell/mr-belding.webp",
+     "webp_small": "avatars/savedbythebell/mr-belding_sm.webp"
+    },
+    {
+     "id": "savedbythebell.max",
+     "name": "Max",
+     "src": "avatars/savedbythebell/max.png",
+     "src_small": "avatars/savedbythebell/max_sm.png",
+     "webp": "avatars/savedbythebell/max.webp",
+     "webp_small": "avatars/savedbythebell/max_sm.webp"
+    },
+    {
+     "id": "savedbythebell.tori-scott",
+     "name": "Tori Scott",
+     "src": "avatars/savedbythebell/tori-scott.png",
+     "src_small": "avatars/savedbythebell/tori-scott_sm.png",
+     "webp": "avatars/savedbythebell/tori-scott.webp",
+     "webp_small": "avatars/savedbythebell/tori-scott_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "marriedwithchildren",
+   "title": "Married... with Children",
+   "hub": null,
+   "show": "s:marriedwithchildren",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "marriedwithchildren.al-bundy",
+     "name": "Al Bundy",
+     "src": "avatars/marriedwithchildren/al-bundy.png",
+     "src_small": "avatars/marriedwithchildren/al-bundy_sm.png",
+     "webp": "avatars/marriedwithchildren/al-bundy.webp",
+     "webp_small": "avatars/marriedwithchildren/al-bundy_sm.webp"
+    },
+    {
+     "id": "marriedwithchildren.bud-bundy",
+     "name": "Bud Bundy",
+     "src": "avatars/marriedwithchildren/bud-bundy.png",
+     "src_small": "avatars/marriedwithchildren/bud-bundy_sm.png",
+     "webp": "avatars/marriedwithchildren/bud-bundy.webp",
+     "webp_small": "avatars/marriedwithchildren/bud-bundy_sm.webp"
+    },
+    {
+     "id": "marriedwithchildren.kelly-bundy",
+     "name": "Kelly Bundy",
+     "src": "avatars/marriedwithchildren/kelly-bundy.png",
+     "src_small": "avatars/marriedwithchildren/kelly-bundy_sm.png",
+     "webp": "avatars/marriedwithchildren/kelly-bundy.webp",
+     "webp_small": "avatars/marriedwithchildren/kelly-bundy_sm.webp"
+    },
+    {
+     "id": "marriedwithchildren.peg-bundy",
+     "name": "Peg Bundy",
+     "src": "avatars/marriedwithchildren/peg-bundy.png",
+     "src_small": "avatars/marriedwithchildren/peg-bundy_sm.png",
+     "webp": "avatars/marriedwithchildren/peg-bundy.webp",
+     "webp_small": "avatars/marriedwithchildren/peg-bundy_sm.webp"
+    },
+    {
+     "id": "marriedwithchildren.marcy-darcy",
+     "name": "Marcy D'Arcy",
+     "src": "avatars/marriedwithchildren/marcy-darcy.png",
+     "src_small": "avatars/marriedwithchildren/marcy-darcy_sm.png",
+     "webp": "avatars/marriedwithchildren/marcy-darcy.webp",
+     "webp_small": "avatars/marriedwithchildren/marcy-darcy_sm.webp"
+    },
+    {
+     "id": "marriedwithchildren.jefferson-darcy",
+     "name": "Jefferson D'Arcy",
+     "src": "avatars/marriedwithchildren/jefferson-darcy.png",
+     "src_small": "avatars/marriedwithchildren/jefferson-darcy_sm.png",
+     "webp": "avatars/marriedwithchildren/jefferson-darcy.webp",
+     "webp_small": "avatars/marriedwithchildren/jefferson-darcy_sm.webp"
+    },
+    {
+     "id": "marriedwithchildren.steve-rhoades",
+     "name": "Steve Rhoades",
+     "src": "avatars/marriedwithchildren/steve-rhoades.png",
+     "src_small": "avatars/marriedwithchildren/steve-rhoades_sm.png",
+     "webp": "avatars/marriedwithchildren/steve-rhoades.webp",
+     "webp_small": "avatars/marriedwithchildren/steve-rhoades_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "cheers",
+   "title": "Cheers",
+   "hub": "nbc",
+   "show": "s:cheers",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "cheers.sam-malone",
+     "name": "Sam Malone",
+     "src": "avatars/cheers/sam-malone.png",
+     "src_small": "avatars/cheers/sam-malone_sm.png",
+     "webp": "avatars/cheers/sam-malone.webp",
+     "webp_small": "avatars/cheers/sam-malone_sm.webp"
+    },
+    {
+     "id": "cheers.carla-tortelli",
+     "name": "Carla Tortelli",
+     "src": "avatars/cheers/carla-tortelli.png",
+     "src_small": "avatars/cheers/carla-tortelli_sm.png",
+     "webp": "avatars/cheers/carla-tortelli.webp",
+     "webp_small": "avatars/cheers/carla-tortelli_sm.webp"
+    },
+    {
+     "id": "cheers.norm-peterson",
+     "name": "Norm Peterson",
+     "src": "avatars/cheers/norm-peterson.png",
+     "src_small": "avatars/cheers/norm-peterson_sm.png",
+     "webp": "avatars/cheers/norm-peterson.webp",
+     "webp_small": "avatars/cheers/norm-peterson_sm.webp"
+    },
+    {
+     "id": "cheers.cliff-clavin",
+     "name": "Cliff Clavin",
+     "src": "avatars/cheers/cliff-clavin.png",
+     "src_small": "avatars/cheers/cliff-clavin_sm.png",
+     "webp": "avatars/cheers/cliff-clavin.webp",
+     "webp_small": "avatars/cheers/cliff-clavin_sm.webp"
+    },
+    {
+     "id": "cheers.frasier-crane",
+     "name": "Frasier Crane",
+     "src": "avatars/cheers/frasier-crane.png",
+     "src_small": "avatars/cheers/frasier-crane_sm.png",
+     "webp": "avatars/cheers/frasier-crane.webp",
+     "webp_small": "avatars/cheers/frasier-crane_sm.webp"
+    },
+    {
+     "id": "cheers.woody-boyd",
+     "name": "Woody Boyd",
+     "src": "avatars/cheers/woody-boyd.png",
+     "src_small": "avatars/cheers/woody-boyd_sm.png",
+     "webp": "avatars/cheers/woody-boyd.webp",
+     "webp_small": "avatars/cheers/woody-boyd_sm.webp"
+    },
+    {
+     "id": "cheers.rebecca-howe",
+     "name": "Rebecca Howe",
+     "src": "avatars/cheers/rebecca-howe.png",
+     "src_small": "avatars/cheers/rebecca-howe_sm.png",
+     "webp": "avatars/cheers/rebecca-howe.webp",
+     "webp_small": "avatars/cheers/rebecca-howe_sm.webp"
+    },
+    {
+     "id": "cheers.diane-chambers",
+     "name": "Diane Chambers",
+     "src": "avatars/cheers/diane-chambers.png",
+     "src_small": "avatars/cheers/diane-chambers_sm.png",
+     "webp": "avatars/cheers/diane-chambers.webp",
+     "webp_small": "avatars/cheers/diane-chambers_sm.webp"
+    },
+    {
+     "id": "cheers.lilith-sternin",
+     "name": "Lilith Sternin",
+     "src": "avatars/cheers/lilith-sternin.png",
+     "src_small": "avatars/cheers/lilith-sternin_sm.png",
+     "webp": "avatars/cheers/lilith-sternin.webp",
+     "webp_small": "avatars/cheers/lilith-sternin_sm.webp"
+    },
+    {
+     "id": "cheers.coach",
+     "name": "Coach",
+     "src": "avatars/cheers/coach.png",
+     "src_small": "avatars/cheers/coach_sm.png",
+     "webp": "avatars/cheers/coach.webp",
+     "webp_small": "avatars/cheers/coach_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "charmed",
+   "title": "Charmed",
+   "hub": "thewb",
+   "show": "s:charmed",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "charmed.piper-halliwell",
+     "name": "Piper Halliwell",
+     "src": "avatars/charmed/piper-halliwell.png",
+     "src_small": "avatars/charmed/piper-halliwell_sm.png",
+     "webp": "avatars/charmed/piper-halliwell.webp",
+     "webp_small": "avatars/charmed/piper-halliwell_sm.webp"
+    },
+    {
+     "id": "charmed.phoebe-halliwell",
+     "name": "Phoebe Halliwell",
+     "src": "avatars/charmed/phoebe-halliwell.png",
+     "src_small": "avatars/charmed/phoebe-halliwell_sm.png",
+     "webp": "avatars/charmed/phoebe-halliwell.webp",
+     "webp_small": "avatars/charmed/phoebe-halliwell_sm.webp"
+    },
+    {
+     "id": "charmed.leo-wyatt",
+     "name": "Leo Wyatt",
+     "src": "avatars/charmed/leo-wyatt.png",
+     "src_small": "avatars/charmed/leo-wyatt_sm.png",
+     "webp": "avatars/charmed/leo-wyatt.webp",
+     "webp_small": "avatars/charmed/leo-wyatt_sm.webp"
+    },
+    {
+     "id": "charmed.paige-matthews",
+     "name": "Paige Matthews",
+     "src": "avatars/charmed/paige-matthews.png",
+     "src_small": "avatars/charmed/paige-matthews_sm.png",
+     "webp": "avatars/charmed/paige-matthews.webp",
+     "webp_small": "avatars/charmed/paige-matthews_sm.webp"
+    },
+    {
+     "id": "charmed.darryl-morris",
+     "name": "Darryl Morris",
+     "src": "avatars/charmed/darryl-morris.png",
+     "src_small": "avatars/charmed/darryl-morris_sm.png",
+     "webp": "avatars/charmed/darryl-morris.webp",
+     "webp_small": "avatars/charmed/darryl-morris_sm.webp"
+    },
+    {
+     "id": "charmed.prue-halliwell",
+     "name": "Prue Halliwell",
+     "src": "avatars/charmed/prue-halliwell.png",
+     "src_small": "avatars/charmed/prue-halliwell_sm.png",
+     "webp": "avatars/charmed/prue-halliwell.webp",
+     "webp_small": "avatars/charmed/prue-halliwell_sm.webp"
+    },
+    {
+     "id": "charmed.cole-turner",
+     "name": "Cole Turner",
+     "src": "avatars/charmed/cole-turner.png",
+     "src_small": "avatars/charmed/cole-turner_sm.png",
+     "webp": "avatars/charmed/cole-turner.webp",
+     "webp_small": "avatars/charmed/cole-turner_sm.webp"
+    },
+    {
+     "id": "charmed.chris-perry",
+     "name": "Chris Perry",
+     "src": "avatars/charmed/chris-perry.png",
+     "src_small": "avatars/charmed/chris-perry_sm.png",
+     "webp": "avatars/charmed/chris-perry.webp",
+     "webp_small": "avatars/charmed/chris-perry_sm.webp"
+    },
+    {
+     "id": "charmed.billie-jenkins",
+     "name": "Billie Jenkins",
+     "src": "avatars/charmed/billie-jenkins.png",
+     "src_small": "avatars/charmed/billie-jenkins_sm.png",
+     "webp": "avatars/charmed/billie-jenkins.webp",
+     "webp_small": "avatars/charmed/billie-jenkins_sm.webp"
+    },
+    {
+     "id": "charmed.andy-trudeau",
+     "name": "Andy Trudeau",
+     "src": "avatars/charmed/andy-trudeau.png",
+     "src_small": "avatars/charmed/andy-trudeau_sm.png",
+     "webp": "avatars/charmed/andy-trudeau.webp",
+     "webp_small": "avatars/charmed/andy-trudeau_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "dawsonscreek",
+   "title": "Dawson's Creek",
+   "hub": "thewb",
+   "show": "s:dawsonscreek",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "dawsonscreek.dawson-leery",
+     "name": "Dawson Leery",
+     "src": "avatars/dawsonscreek/dawson-leery.png",
+     "src_small": "avatars/dawsonscreek/dawson-leery_sm.png",
+     "webp": "avatars/dawsonscreek/dawson-leery.webp",
+     "webp_small": "avatars/dawsonscreek/dawson-leery_sm.webp"
+    },
+    {
+     "id": "dawsonscreek.joey-potter",
+     "name": "Joey Potter",
+     "src": "avatars/dawsonscreek/joey-potter.png",
+     "src_small": "avatars/dawsonscreek/joey-potter_sm.png",
+     "webp": "avatars/dawsonscreek/joey-potter.webp",
+     "webp_small": "avatars/dawsonscreek/joey-potter_sm.webp"
+    },
+    {
+     "id": "dawsonscreek.pacey-witter",
+     "name": "Pacey Witter",
+     "src": "avatars/dawsonscreek/pacey-witter.png",
+     "src_small": "avatars/dawsonscreek/pacey-witter_sm.png",
+     "webp": "avatars/dawsonscreek/pacey-witter.webp",
+     "webp_small": "avatars/dawsonscreek/pacey-witter_sm.webp"
+    },
+    {
+     "id": "dawsonscreek.grams",
+     "name": "Grams",
+     "src": "avatars/dawsonscreek/grams.png",
+     "src_small": "avatars/dawsonscreek/grams_sm.png",
+     "webp": "avatars/dawsonscreek/grams.webp",
+     "webp_small": "avatars/dawsonscreek/grams_sm.webp"
+    },
+    {
+     "id": "dawsonscreek.jen-lindley",
+     "name": "Jen Lindley",
+     "src": "avatars/dawsonscreek/jen-lindley.png",
+     "src_small": "avatars/dawsonscreek/jen-lindley_sm.png",
+     "webp": "avatars/dawsonscreek/jen-lindley.webp",
+     "webp_small": "avatars/dawsonscreek/jen-lindley_sm.webp"
+    },
+    {
+     "id": "dawsonscreek.jack-mcphee",
+     "name": "Jack McPhee",
+     "src": "avatars/dawsonscreek/jack-mcphee.png",
+     "src_small": "avatars/dawsonscreek/jack-mcphee_sm.png",
+     "webp": "avatars/dawsonscreek/jack-mcphee.webp",
+     "webp_small": "avatars/dawsonscreek/jack-mcphee_sm.webp"
+    },
+    {
+     "id": "dawsonscreek.gale-leery",
+     "name": "Gale Leery",
+     "src": "avatars/dawsonscreek/gale-leery.png",
+     "src_small": "avatars/dawsonscreek/gale-leery_sm.png",
+     "webp": "avatars/dawsonscreek/gale-leery.webp",
+     "webp_small": "avatars/dawsonscreek/gale-leery_sm.webp"
+    },
+    {
+     "id": "dawsonscreek.bessie-potter",
+     "name": "Bessie Potter",
+     "src": "avatars/dawsonscreek/bessie-potter.png",
+     "src_small": "avatars/dawsonscreek/bessie-potter_sm.png",
+     "webp": "avatars/dawsonscreek/bessie-potter.webp",
+     "webp_small": "avatars/dawsonscreek/bessie-potter_sm.webp"
+    },
+    {
+     "id": "dawsonscreek.mitch-leery",
+     "name": "Mitch Leery",
+     "src": "avatars/dawsonscreek/mitch-leery.png",
+     "src_small": "avatars/dawsonscreek/mitch-leery_sm.png",
+     "webp": "avatars/dawsonscreek/mitch-leery.webp",
+     "webp_small": "avatars/dawsonscreek/mitch-leery_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "boymeetsworld",
+   "title": "Boy Meets World",
+   "hub": "abc",
+   "show": "s:boymeetsworld",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "boymeetsworld.cory-matthews",
+     "name": "Cory Matthews",
+     "src": "avatars/boymeetsworld/cory-matthews.png",
+     "src_small": "avatars/boymeetsworld/cory-matthews_sm.png",
+     "webp": "avatars/boymeetsworld/cory-matthews.webp",
+     "webp_small": "avatars/boymeetsworld/cory-matthews_sm.webp"
+    },
+    {
+     "id": "boymeetsworld.shawn-hunter",
+     "name": "Shawn Hunter",
+     "src": "avatars/boymeetsworld/shawn-hunter.png",
+     "src_small": "avatars/boymeetsworld/shawn-hunter_sm.png",
+     "webp": "avatars/boymeetsworld/shawn-hunter.webp",
+     "webp_small": "avatars/boymeetsworld/shawn-hunter_sm.webp"
+    },
+    {
+     "id": "boymeetsworld.eric-matthews",
+     "name": "Eric Matthews",
+     "src": "avatars/boymeetsworld/eric-matthews.png",
+     "src_small": "avatars/boymeetsworld/eric-matthews_sm.png",
+     "webp": "avatars/boymeetsworld/eric-matthews.webp",
+     "webp_small": "avatars/boymeetsworld/eric-matthews_sm.webp"
+    },
+    {
+     "id": "boymeetsworld.george-feeny",
+     "name": "George Feeny",
+     "src": "avatars/boymeetsworld/george-feeny.png",
+     "src_small": "avatars/boymeetsworld/george-feeny_sm.png",
+     "webp": "avatars/boymeetsworld/george-feeny.webp",
+     "webp_small": "avatars/boymeetsworld/george-feeny_sm.webp"
+    },
+    {
+     "id": "boymeetsworld.amy-matthews",
+     "name": "Amy Matthews",
+     "src": "avatars/boymeetsworld/amy-matthews.png",
+     "src_small": "avatars/boymeetsworld/amy-matthews_sm.png",
+     "webp": "avatars/boymeetsworld/amy-matthews.webp",
+     "webp_small": "avatars/boymeetsworld/amy-matthews_sm.webp"
+    },
+    {
+     "id": "boymeetsworld.topanga-lawrence",
+     "name": "Topanga Lawrence",
+     "src": "avatars/boymeetsworld/topanga-lawrence.png",
+     "src_small": "avatars/boymeetsworld/topanga-lawrence_sm.png",
+     "webp": "avatars/boymeetsworld/topanga-lawrence.webp",
+     "webp_small": "avatars/boymeetsworld/topanga-lawrence_sm.webp"
+    },
+    {
+     "id": "boymeetsworld.alan-matthews",
+     "name": "Alan Matthews",
+     "src": "avatars/boymeetsworld/alan-matthews.png",
+     "src_small": "avatars/boymeetsworld/alan-matthews_sm.png",
+     "webp": "avatars/boymeetsworld/alan-matthews.webp",
+     "webp_small": "avatars/boymeetsworld/alan-matthews_sm.webp"
+    },
+    {
+     "id": "boymeetsworld.jack-hunter",
+     "name": "Jack Hunter",
+     "src": "avatars/boymeetsworld/jack-hunter.png",
+     "src_small": "avatars/boymeetsworld/jack-hunter_sm.png",
+     "webp": "avatars/boymeetsworld/jack-hunter.webp",
+     "webp_small": "avatars/boymeetsworld/jack-hunter_sm.webp"
+    },
+    {
+     "id": "boymeetsworld.angela-moore",
+     "name": "Angela Moore",
+     "src": "avatars/boymeetsworld/angela-moore.png",
+     "src_small": "avatars/boymeetsworld/angela-moore_sm.png",
+     "webp": "avatars/boymeetsworld/angela-moore.webp",
+     "webp_small": "avatars/boymeetsworld/angela-moore_sm.webp"
+    },
+    {
+     "id": "boymeetsworld.jonathan-turner",
+     "name": "Jonathan Turner",
+     "src": "avatars/boymeetsworld/jonathan-turner.png",
+     "src_small": "avatars/boymeetsworld/jonathan-turner_sm.png",
+     "webp": "avatars/boymeetsworld/jonathan-turner.webp",
+     "webp_small": "avatars/boymeetsworld/jonathan-turner_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "breakingbad",
+   "title": "Breaking Bad",
+   "hub": null,
+   "show": "s:breakingbad",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "breakingbad.walter-white",
+     "name": "Walter White",
+     "src": "avatars/breakingbad/walter-white.png",
+     "src_small": "avatars/breakingbad/walter-white_sm.png",
+     "webp": "avatars/breakingbad/walter-white.webp",
+     "webp_small": "avatars/breakingbad/walter-white_sm.webp"
+    },
+    {
+     "id": "breakingbad.jesse-pinkman",
+     "name": "Jesse Pinkman",
+     "src": "avatars/breakingbad/jesse-pinkman.png",
+     "src_small": "avatars/breakingbad/jesse-pinkman_sm.png",
+     "webp": "avatars/breakingbad/jesse-pinkman.webp",
+     "webp_small": "avatars/breakingbad/jesse-pinkman_sm.webp"
+    },
+    {
+     "id": "breakingbad.skyler-white",
+     "name": "Skyler White",
+     "src": "avatars/breakingbad/skyler-white.png",
+     "src_small": "avatars/breakingbad/skyler-white_sm.png",
+     "webp": "avatars/breakingbad/skyler-white.webp",
+     "webp_small": "avatars/breakingbad/skyler-white_sm.webp"
+    },
+    {
+     "id": "breakingbad.walter-white-jr",
+     "name": "Walter White Jr.",
+     "src": "avatars/breakingbad/walter-white-jr.png",
+     "src_small": "avatars/breakingbad/walter-white-jr_sm.png",
+     "webp": "avatars/breakingbad/walter-white-jr.webp",
+     "webp_small": "avatars/breakingbad/walter-white-jr_sm.webp"
+    },
+    {
+     "id": "breakingbad.hank-schrader",
+     "name": "Hank Schrader",
+     "src": "avatars/breakingbad/hank-schrader.png",
+     "src_small": "avatars/breakingbad/hank-schrader_sm.png",
+     "webp": "avatars/breakingbad/hank-schrader.webp",
+     "webp_small": "avatars/breakingbad/hank-schrader_sm.webp"
+    },
+    {
+     "id": "breakingbad.marie-schrader",
+     "name": "Marie Schrader",
+     "src": "avatars/breakingbad/marie-schrader.png",
+     "src_small": "avatars/breakingbad/marie-schrader_sm.png",
+     "webp": "avatars/breakingbad/marie-schrader.webp",
+     "webp_small": "avatars/breakingbad/marie-schrader_sm.webp"
+    },
+    {
+     "id": "breakingbad.saul-goodman",
+     "name": "Saul Goodman",
+     "src": "avatars/breakingbad/saul-goodman.png",
+     "src_small": "avatars/breakingbad/saul-goodman_sm.png",
+     "webp": "avatars/breakingbad/saul-goodman.webp",
+     "webp_small": "avatars/breakingbad/saul-goodman_sm.webp"
+    },
+    {
+     "id": "breakingbad.mike-ehrmantraut",
+     "name": "Mike Ehrmantraut",
+     "src": "avatars/breakingbad/mike-ehrmantraut.png",
+     "src_small": "avatars/breakingbad/mike-ehrmantraut_sm.png",
+     "webp": "avatars/breakingbad/mike-ehrmantraut.webp",
+     "webp_small": "avatars/breakingbad/mike-ehrmantraut_sm.webp"
+    },
+    {
+     "id": "breakingbad.gus-fring",
+     "name": "Gus Fring",
+     "src": "avatars/breakingbad/gus-fring.png",
+     "src_small": "avatars/breakingbad/gus-fring_sm.png",
+     "webp": "avatars/breakingbad/gus-fring.webp",
+     "webp_small": "avatars/breakingbad/gus-fring_sm.webp"
+    },
+    {
+     "id": "breakingbad.todd-alquist",
+     "name": "Todd Alquist",
+     "src": "avatars/breakingbad/todd-alquist.png",
+     "src_small": "avatars/breakingbad/todd-alquist_sm.png",
+     "webp": "avatars/breakingbad/todd-alquist.webp",
+     "webp_small": "avatars/breakingbad/todd-alquist_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "familymatters",
+   "title": "Family Matters",
+   "hub": "abc",
+   "show": "s:familymatters",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "familymatters.richie-crawford",
+     "name": "Richie Crawford",
+     "src": "avatars/familymatters/richie-crawford.png",
+     "src_small": "avatars/familymatters/richie-crawford_sm.png",
+     "webp": "avatars/familymatters/richie-crawford.webp",
+     "webp_small": "avatars/familymatters/richie-crawford_sm.webp"
+    },
+    {
+     "id": "familymatters.carl-winslow",
+     "name": "Carl Winslow",
+     "src": "avatars/familymatters/carl-winslow.png",
+     "src_small": "avatars/familymatters/carl-winslow_sm.png",
+     "webp": "avatars/familymatters/carl-winslow.webp",
+     "webp_small": "avatars/familymatters/carl-winslow_sm.webp"
+    },
+    {
+     "id": "familymatters.harriette-winslow",
+     "name": "Harriette Winslow",
+     "src": "avatars/familymatters/harriette-winslow.png",
+     "src_small": "avatars/familymatters/harriette-winslow_sm.png",
+     "webp": "avatars/familymatters/harriette-winslow.webp",
+     "webp_small": "avatars/familymatters/harriette-winslow_sm.webp"
+    },
+    {
+     "id": "familymatters.laura-winslow",
+     "name": "Laura Winslow",
+     "src": "avatars/familymatters/laura-winslow.png",
+     "src_small": "avatars/familymatters/laura-winslow_sm.png",
+     "webp": "avatars/familymatters/laura-winslow.webp",
+     "webp_small": "avatars/familymatters/laura-winslow_sm.webp"
+    },
+    {
+     "id": "familymatters.eddie-winslow",
+     "name": "Eddie Winslow",
+     "src": "avatars/familymatters/eddie-winslow.png",
+     "src_small": "avatars/familymatters/eddie-winslow_sm.png",
+     "webp": "avatars/familymatters/eddie-winslow.webp",
+     "webp_small": "avatars/familymatters/eddie-winslow_sm.webp"
+    },
+    {
+     "id": "familymatters.rachel-crawford",
+     "name": "Rachel Crawford",
+     "src": "avatars/familymatters/rachel-crawford.png",
+     "src_small": "avatars/familymatters/rachel-crawford_sm.png",
+     "webp": "avatars/familymatters/rachel-crawford.webp",
+     "webp_small": "avatars/familymatters/rachel-crawford_sm.webp"
+    },
+    {
+     "id": "familymatters.judy-winslow",
+     "name": "Judy Winslow",
+     "src": "avatars/familymatters/judy-winslow.png",
+     "src_small": "avatars/familymatters/judy-winslow_sm.png",
+     "webp": "avatars/familymatters/judy-winslow.webp",
+     "webp_small": "avatars/familymatters/judy-winslow_sm.webp"
+    },
+    {
+     "id": "familymatters.steve-urkel",
+     "name": "Steve Urkel",
+     "src": "avatars/familymatters/steve-urkel.png",
+     "src_small": "avatars/familymatters/steve-urkel_sm.png",
+     "webp": "avatars/familymatters/steve-urkel.webp",
+     "webp_small": "avatars/familymatters/steve-urkel_sm.webp"
+    },
+    {
+     "id": "familymatters.estelle-winslow",
+     "name": "Estelle Winslow",
+     "src": "avatars/familymatters/estelle-winslow.png",
+     "src_small": "avatars/familymatters/estelle-winslow_sm.png",
+     "webp": "avatars/familymatters/estelle-winslow.webp",
+     "webp_small": "avatars/familymatters/estelle-winslow_sm.webp"
+    },
+    {
+     "id": "familymatters.waldo-faldo",
+     "name": "Waldo Faldo",
+     "src": "avatars/familymatters/waldo-faldo.png",
+     "src_small": "avatars/familymatters/waldo-faldo_sm.png",
+     "webp": "avatars/familymatters/waldo-faldo.webp",
+     "webp_small": "avatars/familymatters/waldo-faldo_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "mash",
+   "title": "M*A*S*H",
+   "hub": "cbs",
+   "show": "s:mash",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "mash.hawkeye-pierce",
+     "name": "Hawkeye Pierce",
+     "src": "avatars/mash/hawkeye-pierce.png",
+     "src_small": "avatars/mash/hawkeye-pierce_sm.png",
+     "webp": "avatars/mash/hawkeye-pierce.webp",
+     "webp_small": "avatars/mash/hawkeye-pierce_sm.webp"
+    },
+    {
+     "id": "mash.hot-lips-houlihan",
+     "name": "Hot Lips Houlihan",
+     "src": "avatars/mash/hot-lips-houlihan.png",
+     "src_small": "avatars/mash/hot-lips-houlihan_sm.png",
+     "webp": "avatars/mash/hot-lips-houlihan.webp",
+     "webp_small": "avatars/mash/hot-lips-houlihan_sm.webp"
+    },
+    {
+     "id": "mash.father-mulcahy",
+     "name": "Father Mulcahy",
+     "src": "avatars/mash/father-mulcahy.png",
+     "src_small": "avatars/mash/father-mulcahy_sm.png",
+     "webp": "avatars/mash/father-mulcahy.webp",
+     "webp_small": "avatars/mash/father-mulcahy_sm.webp"
+    },
+    {
+     "id": "mash.max-klinger",
+     "name": "Max Klinger",
+     "src": "avatars/mash/max-klinger.png",
+     "src_small": "avatars/mash/max-klinger_sm.png",
+     "webp": "avatars/mash/max-klinger.webp",
+     "webp_small": "avatars/mash/max-klinger_sm.webp"
+    },
+    {
+     "id": "mash.radar-oreilly",
+     "name": "Radar O'Reilly",
+     "src": "avatars/mash/radar-oreilly.png",
+     "src_small": "avatars/mash/radar-oreilly_sm.png",
+     "webp": "avatars/mash/radar-oreilly.webp",
+     "webp_small": "avatars/mash/radar-oreilly_sm.webp"
+    },
+    {
+     "id": "mash.b-j-hunnicutt",
+     "name": "B.J. Hunnicutt",
+     "src": "avatars/mash/b-j-hunnicutt.png",
+     "src_small": "avatars/mash/b-j-hunnicutt_sm.png",
+     "webp": "avatars/mash/b-j-hunnicutt.webp",
+     "webp_small": "avatars/mash/b-j-hunnicutt_sm.webp"
+    },
+    {
+     "id": "mash.colonel-potter",
+     "name": "Colonel Potter",
+     "src": "avatars/mash/colonel-potter.png",
+     "src_small": "avatars/mash/colonel-potter_sm.png",
+     "webp": "avatars/mash/colonel-potter.webp",
+     "webp_small": "avatars/mash/colonel-potter_sm.webp"
+    },
+    {
+     "id": "mash.charles-winchester",
+     "name": "Charles Winchester",
+     "src": "avatars/mash/charles-winchester.png",
+     "src_small": "avatars/mash/charles-winchester_sm.png",
+     "webp": "avatars/mash/charles-winchester.webp",
+     "webp_small": "avatars/mash/charles-winchester_sm.webp"
+    },
+    {
+     "id": "mash.frank-burns",
+     "name": "Frank Burns",
+     "src": "avatars/mash/frank-burns.png",
+     "src_small": "avatars/mash/frank-burns_sm.png",
+     "webp": "avatars/mash/frank-burns.webp",
+     "webp_small": "avatars/mash/frank-burns_sm.webp"
+    },
+    {
+     "id": "mash.trapper-john",
+     "name": "Trapper John",
+     "src": "avatars/mash/trapper-john.png",
+     "src_small": "avatars/mash/trapper-john_sm.png",
+     "webp": "avatars/mash/trapper-john.webp",
+     "webp_small": "avatars/mash/trapper-john_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "smallville",
+   "title": "Smallville",
+   "hub": "thewb",
+   "show": "s:smallville",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "smallville.clark-kent",
+     "name": "Clark Kent",
+     "src": "avatars/smallville/clark-kent.png",
+     "src_small": "avatars/smallville/clark-kent_sm.png",
+     "webp": "avatars/smallville/clark-kent.webp",
+     "webp_small": "avatars/smallville/clark-kent_sm.webp"
+    },
+    {
+     "id": "smallville.chloe-sullivan",
+     "name": "Chloe Sullivan",
+     "src": "avatars/smallville/chloe-sullivan.png",
+     "src_small": "avatars/smallville/chloe-sullivan_sm.png",
+     "webp": "avatars/smallville/chloe-sullivan.webp",
+     "webp_small": "avatars/smallville/chloe-sullivan_sm.webp"
+    },
+    {
+     "id": "smallville.lex-luthor",
+     "name": "Lex Luthor",
+     "src": "avatars/smallville/lex-luthor.png",
+     "src_small": "avatars/smallville/lex-luthor_sm.png",
+     "webp": "avatars/smallville/lex-luthor.webp",
+     "webp_small": "avatars/smallville/lex-luthor_sm.webp"
+    },
+    {
+     "id": "smallville.lana-lang",
+     "name": "Lana Lang",
+     "src": "avatars/smallville/lana-lang.png",
+     "src_small": "avatars/smallville/lana-lang_sm.png",
+     "webp": "avatars/smallville/lana-lang.webp",
+     "webp_small": "avatars/smallville/lana-lang_sm.webp"
+    },
+    {
+     "id": "smallville.martha-kent",
+     "name": "Martha Kent",
+     "src": "avatars/smallville/martha-kent.png",
+     "src_small": "avatars/smallville/martha-kent_sm.png",
+     "webp": "avatars/smallville/martha-kent.webp",
+     "webp_small": "avatars/smallville/martha-kent_sm.webp"
+    },
+    {
+     "id": "smallville.lois-lane",
+     "name": "Lois Lane",
+     "src": "avatars/smallville/lois-lane.png",
+     "src_small": "avatars/smallville/lois-lane_sm.png",
+     "webp": "avatars/smallville/lois-lane.webp",
+     "webp_small": "avatars/smallville/lois-lane_sm.webp"
+    },
+    {
+     "id": "smallville.jonathan-kent",
+     "name": "Jonathan Kent",
+     "src": "avatars/smallville/jonathan-kent.png",
+     "src_small": "avatars/smallville/jonathan-kent_sm.png",
+     "webp": "avatars/smallville/jonathan-kent.webp",
+     "webp_small": "avatars/smallville/jonathan-kent_sm.webp"
+    },
+    {
+     "id": "smallville.lionel-luthor",
+     "name": "Lionel Luthor",
+     "src": "avatars/smallville/lionel-luthor.png",
+     "src_small": "avatars/smallville/lionel-luthor_sm.png",
+     "webp": "avatars/smallville/lionel-luthor.webp",
+     "webp_small": "avatars/smallville/lionel-luthor_sm.webp"
+    },
+    {
+     "id": "smallville.pete-ross",
+     "name": "Pete Ross",
+     "src": "avatars/smallville/pete-ross.png",
+     "src_small": "avatars/smallville/pete-ross_sm.png",
+     "webp": "avatars/smallville/pete-ross.webp",
+     "webp_small": "avatars/smallville/pete-ross_sm.webp"
+    },
+    {
+     "id": "smallville.oliver-queen",
+     "name": "Oliver Queen",
+     "src": "avatars/smallville/oliver-queen.png",
+     "src_small": "avatars/smallville/oliver-queen_sm.png",
+     "webp": "avatars/smallville/oliver-queen.webp",
+     "webp_small": "avatars/smallville/oliver-queen_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "rugrats",
+   "title": "Rugrats",
+   "hub": "nick",
+   "show": "s:rugrats",
+   "in_catalog": true,
+   "kids": true,
+   "items": [
+    {
+     "id": "rugrats.tommy-pickles",
+     "name": "Tommy Pickles",
+     "src": "avatars/rugrats/tommy-pickles.png",
+     "src_small": "avatars/rugrats/tommy-pickles_sm.png",
+     "webp": "avatars/rugrats/tommy-pickles.webp",
+     "webp_small": "avatars/rugrats/tommy-pickles_sm.webp"
+    },
+    {
+     "id": "rugrats.phil-deville",
+     "name": "Phil DeVille",
+     "src": "avatars/rugrats/phil-deville.png",
+     "src_small": "avatars/rugrats/phil-deville_sm.png",
+     "webp": "avatars/rugrats/phil-deville.webp",
+     "webp_small": "avatars/rugrats/phil-deville_sm.webp"
+    },
+    {
+     "id": "rugrats.angelica-pickles",
+     "name": "Angelica Pickles",
+     "src": "avatars/rugrats/angelica-pickles.png",
+     "src_small": "avatars/rugrats/angelica-pickles_sm.png",
+     "webp": "avatars/rugrats/angelica-pickles.webp",
+     "webp_small": "avatars/rugrats/angelica-pickles_sm.webp"
+    },
+    {
+     "id": "rugrats.grandpa-lou",
+     "name": "Grandpa Lou",
+     "src": "avatars/rugrats/grandpa-lou.png",
+     "src_small": "avatars/rugrats/grandpa-lou_sm.png",
+     "webp": "avatars/rugrats/grandpa-lou.webp",
+     "webp_small": "avatars/rugrats/grandpa-lou_sm.webp"
+    },
+    {
+     "id": "rugrats.drew-pickles",
+     "name": "Drew Pickles",
+     "src": "avatars/rugrats/drew-pickles.png",
+     "src_small": "avatars/rugrats/drew-pickles_sm.png",
+     "webp": "avatars/rugrats/drew-pickles.webp",
+     "webp_small": "avatars/rugrats/drew-pickles_sm.webp"
+    },
+    {
+     "id": "rugrats.didi-pickles",
+     "name": "Didi Pickles",
+     "src": "avatars/rugrats/didi-pickles.png",
+     "src_small": "avatars/rugrats/didi-pickles_sm.png",
+     "webp": "avatars/rugrats/didi-pickles.webp",
+     "webp_small": "avatars/rugrats/didi-pickles_sm.webp"
+    },
+    {
+     "id": "rugrats.stu-pickles",
+     "name": "Stu Pickles",
+     "src": "avatars/rugrats/stu-pickles.png",
+     "src_small": "avatars/rugrats/stu-pickles_sm.png",
+     "webp": "avatars/rugrats/stu-pickles.webp",
+     "webp_small": "avatars/rugrats/stu-pickles_sm.webp"
+    },
+    {
+     "id": "rugrats.lil-deville",
+     "name": "Lil DeVille",
+     "src": "avatars/rugrats/lil-deville.png",
+     "src_small": "avatars/rugrats/lil-deville_sm.png",
+     "webp": "avatars/rugrats/lil-deville.webp",
+     "webp_small": "avatars/rugrats/lil-deville_sm.webp"
+    },
+    {
+     "id": "rugrats.chuckie-finster",
+     "name": "Chuckie Finster",
+     "src": "avatars/rugrats/chuckie-finster.png",
+     "src_small": "avatars/rugrats/chuckie-finster_sm.png",
+     "webp": "avatars/rugrats/chuckie-finster.webp",
+     "webp_small": "avatars/rugrats/chuckie-finster_sm.webp"
+    },
+    {
+     "id": "rugrats.dil-pickles",
+     "name": "Dil Pickles",
+     "src": "avatars/rugrats/dil-pickles.png",
+     "src_small": "avatars/rugrats/dil-pickles_sm.png",
+     "webp": "avatars/rugrats/dil-pickles.webp",
+     "webp_small": "avatars/rugrats/dil-pickles_sm.webp"
+    },
+    {
+     "id": "rugrats.kimi-watanabe-finster",
+     "name": "Kimi Watanabe-Finster",
+     "src": "avatars/rugrats/kimi-watanabe-finster.png",
+     "src_small": "avatars/rugrats/kimi-watanabe-finster_sm.png",
+     "webp": "avatars/rugrats/kimi-watanabe-finster.webp",
+     "webp_small": "avatars/rugrats/kimi-watanabe-finster_sm.webp"
+    },
+    {
+     "id": "rugrats.chas-finster",
+     "name": "Chas Finster",
+     "src": "avatars/rugrats/chas-finster.png",
+     "src_small": "avatars/rugrats/chas-finster_sm.png",
+     "webp": "avatars/rugrats/chas-finster.webp",
+     "webp_small": "avatars/rugrats/chas-finster_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "spongebob",
+   "title": "SpongeBob SquarePants",
+   "hub": "nick",
+   "show": "s:spongebobsquarepants",
+   "in_catalog": false,
+   "kids": true,
+   "items": [
+    {
+     "id": "spongebob.spongebob-squarepants",
+     "name": "SpongeBob SquarePants",
+     "src": "avatars/spongebob/spongebob-squarepants.png",
+     "src_small": "avatars/spongebob/spongebob-squarepants_sm.png",
+     "webp": "avatars/spongebob/spongebob-squarepants.webp",
+     "webp_small": "avatars/spongebob/spongebob-squarepants_sm.webp"
+    },
+    {
+     "id": "spongebob.squidward-tentacles",
+     "name": "Squidward Tentacles",
+     "src": "avatars/spongebob/squidward-tentacles.png",
+     "src_small": "avatars/spongebob/squidward-tentacles_sm.png",
+     "webp": "avatars/spongebob/squidward-tentacles.webp",
+     "webp_small": "avatars/spongebob/squidward-tentacles_sm.webp"
+    },
+    {
+     "id": "spongebob.patrick-star",
+     "name": "Patrick Star",
+     "src": "avatars/spongebob/patrick-star.png",
+     "src_small": "avatars/spongebob/patrick-star_sm.png",
+     "webp": "avatars/spongebob/patrick-star.webp",
+     "webp_small": "avatars/spongebob/patrick-star_sm.webp"
+    },
+    {
+     "id": "spongebob.mr-krabs",
+     "name": "Mr. Krabs",
+     "src": "avatars/spongebob/mr-krabs.png",
+     "src_small": "avatars/spongebob/mr-krabs_sm.png",
+     "webp": "avatars/spongebob/mr-krabs.webp",
+     "webp_small": "avatars/spongebob/mr-krabs_sm.webp"
+    },
+    {
+     "id": "spongebob.gary",
+     "name": "Gary",
+     "src": "avatars/spongebob/gary.png",
+     "src_small": "avatars/spongebob/gary_sm.png",
+     "webp": "avatars/spongebob/gary.webp",
+     "webp_small": "avatars/spongebob/gary_sm.webp"
+    },
+    {
+     "id": "spongebob.sandy-cheeks",
+     "name": "Sandy Cheeks",
+     "src": "avatars/spongebob/sandy-cheeks.png",
+     "src_small": "avatars/spongebob/sandy-cheeks_sm.png",
+     "webp": "avatars/spongebob/sandy-cheeks.webp",
+     "webp_small": "avatars/spongebob/sandy-cheeks_sm.webp"
+    },
+    {
+     "id": "spongebob.plankton",
+     "name": "Plankton",
+     "src": "avatars/spongebob/plankton.png",
+     "src_small": "avatars/spongebob/plankton_sm.png",
+     "webp": "avatars/spongebob/plankton.webp",
+     "webp_small": "avatars/spongebob/plankton_sm.webp"
+    },
+    {
+     "id": "spongebob.mrs-puff",
+     "name": "Mrs. Puff",
+     "src": "avatars/spongebob/mrs-puff.png",
+     "src_small": "avatars/spongebob/mrs-puff_sm.png",
+     "webp": "avatars/spongebob/mrs-puff.webp",
+     "webp_small": "avatars/spongebob/mrs-puff_sm.webp"
+    },
+    {
+     "id": "spongebob.mermaid-man",
+     "name": "Mermaid Man",
+     "src": "avatars/spongebob/mermaid-man.png",
+     "src_small": "avatars/spongebob/mermaid-man_sm.png",
+     "webp": "avatars/spongebob/mermaid-man.webp",
+     "webp_small": "avatars/spongebob/mermaid-man_sm.webp"
+    },
+    {
+     "id": "spongebob.barnacle-boy",
+     "name": "Barnacle Boy",
+     "src": "avatars/spongebob/barnacle-boy.png",
+     "src_small": "avatars/spongebob/barnacle-boy_sm.png",
+     "webp": "avatars/spongebob/barnacle-boy.webp",
+     "webp_small": "avatars/spongebob/barnacle-boy_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "edneddy",
+   "title": "Ed, Edd n Eddy",
+   "hub": "cartoon",
+   "show": "s:ededdneddy",
+   "in_catalog": true,
+   "kids": true,
+   "items": [
+    {
+     "id": "edneddy.ed",
+     "name": "Ed",
+     "src": "avatars/edneddy/ed.png",
+     "src_small": "avatars/edneddy/ed_sm.png",
+     "webp": "avatars/edneddy/ed.webp",
+     "webp_small": "avatars/edneddy/ed_sm.webp"
+    },
+    {
+     "id": "edneddy.edd",
+     "name": "Edd",
+     "src": "avatars/edneddy/edd.png",
+     "src_small": "avatars/edneddy/edd_sm.png",
+     "webp": "avatars/edneddy/edd.webp",
+     "webp_small": "avatars/edneddy/edd_sm.webp"
+    },
+    {
+     "id": "edneddy.eddy",
+     "name": "Eddy",
+     "src": "avatars/edneddy/eddy.png",
+     "src_small": "avatars/edneddy/eddy_sm.png",
+     "webp": "avatars/edneddy/eddy.webp",
+     "webp_small": "avatars/edneddy/eddy_sm.webp"
+    },
+    {
+     "id": "edneddy.lee",
+     "name": "Lee",
+     "src": "avatars/edneddy/lee.png",
+     "src_small": "avatars/edneddy/lee_sm.png",
+     "webp": "avatars/edneddy/lee.webp",
+     "webp_small": "avatars/edneddy/lee_sm.webp"
+    },
+    {
+     "id": "edneddy.marie",
+     "name": "Marie",
+     "src": "avatars/edneddy/marie.png",
+     "src_small": "avatars/edneddy/marie_sm.png",
+     "webp": "avatars/edneddy/marie.webp",
+     "webp_small": "avatars/edneddy/marie_sm.webp"
+    },
+    {
+     "id": "edneddy.may",
+     "name": "May",
+     "src": "avatars/edneddy/may.png",
+     "src_small": "avatars/edneddy/may_sm.png",
+     "webp": "avatars/edneddy/may.webp",
+     "webp_small": "avatars/edneddy/may_sm.webp"
+    },
+    {
+     "id": "edneddy.sarah",
+     "name": "Sarah",
+     "src": "avatars/edneddy/sarah.png",
+     "src_small": "avatars/edneddy/sarah_sm.png",
+     "webp": "avatars/edneddy/sarah.webp",
+     "webp_small": "avatars/edneddy/sarah_sm.webp"
+    },
+    {
+     "id": "edneddy.jimmy",
+     "name": "Jimmy",
+     "src": "avatars/edneddy/jimmy.png",
+     "src_small": "avatars/edneddy/jimmy_sm.png",
+     "webp": "avatars/edneddy/jimmy.webp",
+     "webp_small": "avatars/edneddy/jimmy_sm.webp"
+    },
+    {
+     "id": "edneddy.rolf",
+     "name": "Rolf",
+     "src": "avatars/edneddy/rolf.png",
+     "src_small": "avatars/edneddy/rolf_sm.png",
+     "webp": "avatars/edneddy/rolf.webp",
+     "webp_small": "avatars/edneddy/rolf_sm.webp"
+    },
+    {
+     "id": "edneddy.kevin",
+     "name": "Kevin",
+     "src": "avatars/edneddy/kevin.png",
+     "src_small": "avatars/edneddy/kevin_sm.png",
+     "webp": "avatars/edneddy/kevin.webp",
+     "webp_small": "avatars/edneddy/kevin_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "batmantas",
+   "title": "Batman: The Animated Series",
+   "hub": "dc",
+   "show": "s:batmantheanimatedseries",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "batmantas.batman",
+     "name": "Batman",
+     "src": "avatars/batmantas/batman.png",
+     "src_small": "avatars/batmantas/batman_sm.png",
+     "webp": "avatars/batmantas/batman.webp",
+     "webp_small": "avatars/batmantas/batman_sm.webp"
+    },
+    {
+     "id": "batmantas.alfred",
+     "name": "Alfred",
+     "src": "avatars/batmantas/alfred.png",
+     "src_small": "avatars/batmantas/alfred_sm.png",
+     "webp": "avatars/batmantas/alfred.webp",
+     "webp_small": "avatars/batmantas/alfred_sm.webp"
+    },
+    {
+     "id": "batmantas.commissioner-gordon",
+     "name": "Commissioner Gordon",
+     "src": "avatars/batmantas/commissioner-gordon.png",
+     "src_small": "avatars/batmantas/commissioner-gordon_sm.png",
+     "webp": "avatars/batmantas/commissioner-gordon.webp",
+     "webp_small": "avatars/batmantas/commissioner-gordon_sm.webp"
+    },
+    {
+     "id": "batmantas.robin",
+     "name": "Robin",
+     "src": "avatars/batmantas/robin.png",
+     "src_small": "avatars/batmantas/robin_sm.png",
+     "webp": "avatars/batmantas/robin.webp",
+     "webp_small": "avatars/batmantas/robin_sm.webp"
+    },
+    {
+     "id": "batmantas.summer-gleeson",
+     "name": "Summer Gleeson",
+     "src": "avatars/batmantas/summer-gleeson.png",
+     "src_small": "avatars/batmantas/summer-gleeson_sm.png",
+     "webp": "avatars/batmantas/summer-gleeson.webp",
+     "webp_small": "avatars/batmantas/summer-gleeson_sm.webp"
+    },
+    {
+     "id": "batmantas.detective-bullock",
+     "name": "Detective Bullock",
+     "src": "avatars/batmantas/detective-bullock.png",
+     "src_small": "avatars/batmantas/detective-bullock_sm.png",
+     "webp": "avatars/batmantas/detective-bullock.webp",
+     "webp_small": "avatars/batmantas/detective-bullock_sm.webp"
+    },
+    {
+     "id": "batmantas.the-joker",
+     "name": "The Joker",
+     "src": "avatars/batmantas/the-joker.png",
+     "src_small": "avatars/batmantas/the-joker_sm.png",
+     "webp": "avatars/batmantas/the-joker.webp",
+     "webp_small": "avatars/batmantas/the-joker_sm.webp"
+    },
+    {
+     "id": "batmantas.renee-montoya",
+     "name": "Renee Montoya",
+     "src": "avatars/batmantas/renee-montoya.png",
+     "src_small": "avatars/batmantas/renee-montoya_sm.png",
+     "webp": "avatars/batmantas/renee-montoya.webp",
+     "webp_small": "avatars/batmantas/renee-montoya_sm.webp"
+    },
+    {
+     "id": "batmantas.twoface",
+     "name": "Twoface",
+     "src": "avatars/batmantas/twoface.png",
+     "src_small": "avatars/batmantas/twoface_sm.png",
+     "webp": "avatars/batmantas/twoface.webp",
+     "webp_small": "avatars/batmantas/twoface_sm.webp"
+    },
+    {
+     "id": "batmantas.mayor-hill",
+     "name": "Mayor Hill",
+     "src": "avatars/batmantas/mayor-hill.png",
+     "src_small": "avatars/batmantas/mayor-hill_sm.png",
+     "webp": "avatars/batmantas/mayor-hill.webp",
+     "webp_small": "avatars/batmantas/mayor-hill_sm.webp"
+    },
+    {
+     "id": "batmantas.rupert-thorne",
+     "name": "Rupert Thorne",
+     "src": "avatars/batmantas/rupert-thorne.png",
+     "src_small": "avatars/batmantas/rupert-thorne_sm.png",
+     "webp": "avatars/batmantas/rupert-thorne.webp",
+     "webp_small": "avatars/batmantas/rupert-thorne_sm.webp"
+    },
+    {
+     "id": "batmantas.harley-quinn",
+     "name": "Harley Quinn",
+     "src": "avatars/batmantas/harley-quinn.png",
+     "src_small": "avatars/batmantas/harley-quinn_sm.png",
+     "webp": "avatars/batmantas/harley-quinn.webp",
+     "webp_small": "avatars/batmantas/harley-quinn_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "xmen",
+   "title": "X-Men '92",
+   "hub": "marvel",
+   "show": "s:xmen",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "xmen.wolverine",
+     "name": "Wolverine",
+     "src": "avatars/xmen/wolverine.png",
+     "src_small": "avatars/xmen/wolverine_sm.png",
+     "webp": "avatars/xmen/wolverine.webp",
+     "webp_small": "avatars/xmen/wolverine_sm.webp"
+    },
+    {
+     "id": "xmen.professor-x",
+     "name": "Professor X",
+     "src": "avatars/xmen/professor-x.png",
+     "src_small": "avatars/xmen/professor-x_sm.png",
+     "webp": "avatars/xmen/professor-x.webp",
+     "webp_small": "avatars/xmen/professor-x_sm.webp"
+    },
+    {
+     "id": "xmen.cyclops",
+     "name": "Cyclops",
+     "src": "avatars/xmen/cyclops.png",
+     "src_small": "avatars/xmen/cyclops_sm.png",
+     "webp": "avatars/xmen/cyclops.webp",
+     "webp_small": "avatars/xmen/cyclops_sm.webp"
+    },
+    {
+     "id": "xmen.jubilee",
+     "name": "Jubilee",
+     "src": "avatars/xmen/jubilee.png",
+     "src_small": "avatars/xmen/jubilee_sm.png",
+     "webp": "avatars/xmen/jubilee.webp",
+     "webp_small": "avatars/xmen/jubilee_sm.webp"
+    },
+    {
+     "id": "xmen.storm",
+     "name": "Storm",
+     "src": "avatars/xmen/storm.png",
+     "src_small": "avatars/xmen/storm_sm.png",
+     "webp": "avatars/xmen/storm.webp",
+     "webp_small": "avatars/xmen/storm_sm.webp"
+    },
+    {
+     "id": "xmen.rogue",
+     "name": "Rogue",
+     "src": "avatars/xmen/rogue.png",
+     "src_small": "avatars/xmen/rogue_sm.png",
+     "webp": "avatars/xmen/rogue.webp",
+     "webp_small": "avatars/xmen/rogue_sm.webp"
+    },
+    {
+     "id": "xmen.the-beast",
+     "name": "The Beast",
+     "src": "avatars/xmen/the-beast.png",
+     "src_small": "avatars/xmen/the-beast_sm.png",
+     "webp": "avatars/xmen/the-beast.webp",
+     "webp_small": "avatars/xmen/the-beast_sm.webp"
+    },
+    {
+     "id": "xmen.gambit",
+     "name": "Gambit",
+     "src": "avatars/xmen/gambit.png",
+     "src_small": "avatars/xmen/gambit_sm.png",
+     "webp": "avatars/xmen/gambit.webp",
+     "webp_small": "avatars/xmen/gambit_sm.webp"
+    },
+    {
+     "id": "xmen.jean-grey",
+     "name": "Jean Grey",
+     "src": "avatars/xmen/jean-grey.png",
+     "src_small": "avatars/xmen/jean-grey_sm.png",
+     "webp": "avatars/xmen/jean-grey.webp",
+     "webp_small": "avatars/xmen/jean-grey_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "southpark",
+   "title": "South Park",
+   "hub": "comedycentral",
+   "show": "s:southpark",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "southpark.eric-cartman",
+     "name": "Eric Cartman",
+     "src": "avatars/southpark/eric-cartman.png",
+     "src_small": "avatars/southpark/eric-cartman_sm.png",
+     "webp": "avatars/southpark/eric-cartman.webp",
+     "webp_small": "avatars/southpark/eric-cartman_sm.webp"
+    },
+    {
+     "id": "southpark.stan-marsh",
+     "name": "Stan Marsh",
+     "src": "avatars/southpark/stan-marsh.png",
+     "src_small": "avatars/southpark/stan-marsh_sm.png",
+     "webp": "avatars/southpark/stan-marsh.webp",
+     "webp_small": "avatars/southpark/stan-marsh_sm.webp"
+    },
+    {
+     "id": "southpark.kyle-broflovski",
+     "name": "Kyle Broflovski",
+     "src": "avatars/southpark/kyle-broflovski.png",
+     "src_small": "avatars/southpark/kyle-broflovski_sm.png",
+     "webp": "avatars/southpark/kyle-broflovski.webp",
+     "webp_small": "avatars/southpark/kyle-broflovski_sm.webp"
+    },
+    {
+     "id": "southpark.kenny-mckormick",
+     "name": "Kenny McKormick",
+     "src": "avatars/southpark/kenny-mckormick.png",
+     "src_small": "avatars/southpark/kenny-mckormick_sm.png",
+     "webp": "avatars/southpark/kenny-mckormick.webp",
+     "webp_small": "avatars/southpark/kenny-mckormick_sm.webp"
+    },
+    {
+     "id": "southpark.butters-stotch",
+     "name": "Butters Stotch",
+     "src": "avatars/southpark/butters-stotch.png",
+     "src_small": "avatars/southpark/butters-stotch_sm.png",
+     "webp": "avatars/southpark/butters-stotch.webp",
+     "webp_small": "avatars/southpark/butters-stotch_sm.webp"
+    },
+    {
+     "id": "southpark.randy-marsh",
+     "name": "Randy Marsh",
+     "src": "avatars/southpark/randy-marsh.png",
+     "src_small": "avatars/southpark/randy-marsh_sm.png",
+     "webp": "avatars/southpark/randy-marsh.webp",
+     "webp_small": "avatars/southpark/randy-marsh_sm.webp"
+    },
+    {
+     "id": "southpark.mr-garrison",
+     "name": "Mr. Garrison",
+     "src": "avatars/southpark/mr-garrison.png",
+     "src_small": "avatars/southpark/mr-garrison_sm.png",
+     "webp": "avatars/southpark/mr-garrison.webp",
+     "webp_small": "avatars/southpark/mr-garrison_sm.webp"
+    },
+    {
+     "id": "southpark.sharon-marsh",
+     "name": "Sharon Marsh",
+     "src": "avatars/southpark/sharon-marsh.png",
+     "src_small": "avatars/southpark/sharon-marsh_sm.png",
+     "webp": "avatars/southpark/sharon-marsh.webp",
+     "webp_small": "avatars/southpark/sharon-marsh_sm.webp"
+    },
+    {
+     "id": "southpark.mr-mackey",
+     "name": "Mr. Mackey",
+     "src": "avatars/southpark/mr-mackey.png",
+     "src_small": "avatars/southpark/mr-mackey_sm.png",
+     "webp": "avatars/southpark/mr-mackey.webp",
+     "webp_small": "avatars/southpark/mr-mackey_sm.webp"
+    },
+    {
+     "id": "southpark.gerald-broflovski",
+     "name": "Gerald Broflovski",
+     "src": "avatars/southpark/gerald-broflovski.png",
+     "src_small": "avatars/southpark/gerald-broflovski_sm.png",
+     "webp": "avatars/southpark/gerald-broflovski.webp",
+     "webp_small": "avatars/southpark/gerald-broflovski_sm.webp"
+    },
+    {
+     "id": "southpark.sheila-broflovski",
+     "name": "Sheila Broflovski",
+     "src": "avatars/southpark/sheila-broflovski.png",
+     "src_small": "avatars/southpark/sheila-broflovski_sm.png",
+     "webp": "avatars/southpark/sheila-broflovski.webp",
+     "webp_small": "avatars/southpark/sheila-broflovski_sm.webp"
+    },
+    {
+     "id": "southpark.liane-cartman",
+     "name": "Liane Cartman",
+     "src": "avatars/southpark/liane-cartman.png",
+     "src_small": "avatars/southpark/liane-cartman_sm.png",
+     "webp": "avatars/southpark/liane-cartman.webp",
+     "webp_small": "avatars/southpark/liane-cartman_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "kingofthehill",
+   "title": "King of the Hill",
+   "hub": null,
+   "show": "s:kingofthehill",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "kingofthehill.hank-hill",
+     "name": "Hank Hill",
+     "src": "avatars/kingofthehill/hank-hill.png",
+     "src_small": "avatars/kingofthehill/hank-hill_sm.png",
+     "webp": "avatars/kingofthehill/hank-hill.webp",
+     "webp_small": "avatars/kingofthehill/hank-hill_sm.webp"
+    },
+    {
+     "id": "kingofthehill.dale-gribble",
+     "name": "Dale Gribble",
+     "src": "avatars/kingofthehill/dale-gribble.png",
+     "src_small": "avatars/kingofthehill/dale-gribble_sm.png",
+     "webp": "avatars/kingofthehill/dale-gribble.webp",
+     "webp_small": "avatars/kingofthehill/dale-gribble_sm.webp"
+    },
+    {
+     "id": "kingofthehill.peggy-hill",
+     "name": "Peggy Hill",
+     "src": "avatars/kingofthehill/peggy-hill.png",
+     "src_small": "avatars/kingofthehill/peggy-hill_sm.png",
+     "webp": "avatars/kingofthehill/peggy-hill.webp",
+     "webp_small": "avatars/kingofthehill/peggy-hill_sm.webp"
+    },
+    {
+     "id": "kingofthehill.bobby-hill",
+     "name": "Bobby Hill",
+     "src": "avatars/kingofthehill/bobby-hill.png",
+     "src_small": "avatars/kingofthehill/bobby-hill_sm.png",
+     "webp": "avatars/kingofthehill/bobby-hill.webp",
+     "webp_small": "avatars/kingofthehill/bobby-hill_sm.webp"
+    },
+    {
+     "id": "kingofthehill.bill-dauterive",
+     "name": "Bill Dauterive",
+     "src": "avatars/kingofthehill/bill-dauterive.png",
+     "src_small": "avatars/kingofthehill/bill-dauterive_sm.png",
+     "webp": "avatars/kingofthehill/bill-dauterive.webp",
+     "webp_small": "avatars/kingofthehill/bill-dauterive_sm.webp"
+    },
+    {
+     "id": "kingofthehill.luanne-platter",
+     "name": "Luanne Platter",
+     "src": "avatars/kingofthehill/luanne-platter.png",
+     "src_small": "avatars/kingofthehill/luanne-platter_sm.png",
+     "webp": "avatars/kingofthehill/luanne-platter.webp",
+     "webp_small": "avatars/kingofthehill/luanne-platter_sm.webp"
+    },
+    {
+     "id": "kingofthehill.boomhauer",
+     "name": "Boomhauer",
+     "src": "avatars/kingofthehill/boomhauer.png",
+     "src_small": "avatars/kingofthehill/boomhauer_sm.png",
+     "webp": "avatars/kingofthehill/boomhauer.webp",
+     "webp_small": "avatars/kingofthehill/boomhauer_sm.webp"
+    },
+    {
+     "id": "kingofthehill.joseph-gribble",
+     "name": "Joseph Gribble",
+     "src": "avatars/kingofthehill/joseph-gribble.png",
+     "src_small": "avatars/kingofthehill/joseph-gribble_sm.png",
+     "webp": "avatars/kingofthehill/joseph-gribble.webp",
+     "webp_small": "avatars/kingofthehill/joseph-gribble_sm.webp"
+    },
+    {
+     "id": "kingofthehill.kahn",
+     "name": "Kahn",
+     "src": "avatars/kingofthehill/kahn.png",
+     "src_small": "avatars/kingofthehill/kahn_sm.png",
+     "webp": "avatars/kingofthehill/kahn.webp",
+     "webp_small": "avatars/kingofthehill/kahn_sm.webp"
+    },
+    {
+     "id": "kingofthehill.connie-souphanousinphone",
+     "name": "Connie Souphanousinphone",
+     "src": "avatars/kingofthehill/connie-souphanousinphone.png",
+     "src_small": "avatars/kingofthehill/connie-souphanousinphone_sm.png",
+     "webp": "avatars/kingofthehill/connie-souphanousinphone.webp",
+     "webp_small": "avatars/kingofthehill/connie-souphanousinphone_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "ecw",
+   "title": "ECW",
+   "hub": "wrestling",
+   "show": "s:ecwhardcoretv",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "ecw.sabu",
+     "name": "Sabu",
+     "src": "avatars/ecw/sabu.png",
+     "src_small": "avatars/ecw/sabu_sm.png",
+     "webp": "avatars/ecw/sabu.webp",
+     "webp_small": "avatars/ecw/sabu_sm.webp"
+    },
+    {
+     "id": "ecw.rob-van-dam",
+     "name": "Rob Van Dam",
+     "src": "avatars/ecw/rob-van-dam.png",
+     "src_small": "avatars/ecw/rob-van-dam_sm.png",
+     "webp": "avatars/ecw/rob-van-dam.webp",
+     "webp_small": "avatars/ecw/rob-van-dam_sm.webp"
+    },
+    {
+     "id": "ecw.tommy-dreamer",
+     "name": "Tommy Dreamer",
+     "src": "avatars/ecw/tommy-dreamer.png",
+     "src_small": "avatars/ecw/tommy-dreamer_sm.png",
+     "webp": "avatars/ecw/tommy-dreamer.webp",
+     "webp_small": "avatars/ecw/tommy-dreamer_sm.webp"
+    },
+    {
+     "id": "ecw.the-sandman",
+     "name": "The Sandman",
+     "src": "avatars/ecw/the-sandman.png",
+     "src_small": "avatars/ecw/the-sandman_sm.png",
+     "webp": "avatars/ecw/the-sandman.webp",
+     "webp_small": "avatars/ecw/the-sandman_sm.webp"
+    },
+    {
+     "id": "ecw.taz",
+     "name": "Taz",
+     "src": "avatars/ecw/taz.png",
+     "src_small": "avatars/ecw/taz_sm.png",
+     "webp": "avatars/ecw/taz.webp",
+     "webp_small": "avatars/ecw/taz_sm.webp"
+    },
+    {
+     "id": "ecw.raven",
+     "name": "Raven",
+     "src": "avatars/ecw/raven.png",
+     "src_small": "avatars/ecw/raven_sm.png",
+     "webp": "avatars/ecw/raven.webp",
+     "webp_small": "avatars/ecw/raven_sm.webp"
+    },
+    {
+     "id": "ecw.buh-buh-ray-dudley",
+     "name": "Buh Buh Ray Dudley",
+     "src": "avatars/ecw/buh-buh-ray-dudley.png",
+     "src_small": "avatars/ecw/buh-buh-ray-dudley_sm.png",
+     "webp": "avatars/ecw/buh-buh-ray-dudley.webp",
+     "webp_small": "avatars/ecw/buh-buh-ray-dudley_sm.webp"
+    },
+    {
+     "id": "ecw.d-von-dudley",
+     "name": "D-Von Dudley",
+     "src": "avatars/ecw/d-von-dudley.png",
+     "src_small": "avatars/ecw/d-von-dudley_sm.png",
+     "webp": "avatars/ecw/d-von-dudley.webp",
+     "webp_small": "avatars/ecw/d-von-dudley_sm.webp"
+    },
+    {
+     "id": "ecw.shane-douglas",
+     "name": "Shane Douglas",
+     "src": "avatars/ecw/shane-douglas.png",
+     "src_small": "avatars/ecw/shane-douglas_sm.png",
+     "webp": "avatars/ecw/shane-douglas.webp",
+     "webp_small": "avatars/ecw/shane-douglas_sm.webp"
+    },
+    {
+     "id": "ecw.terry-funk",
+     "name": "Terry Funk",
+     "src": "avatars/ecw/terry-funk.png",
+     "src_small": "avatars/ecw/terry-funk_sm.png",
+     "webp": "avatars/ecw/terry-funk.webp",
+     "webp_small": "avatars/ecw/terry-funk_sm.webp"
+    },
+    {
+     "id": "ecw.francine",
+     "name": "Francine",
+     "src": "avatars/ecw/francine.png",
+     "src_small": "avatars/ecw/francine_sm.png",
+     "webp": "avatars/ecw/francine.webp",
+     "webp_small": "avatars/ecw/francine_sm.webp"
+    },
+    {
+     "id": "ecw.paul-heyman",
+     "name": "Paul Heyman",
+     "src": "avatars/ecw/paul-heyman.png",
+     "src_small": "avatars/ecw/paul-heyman_sm.png",
+     "webp": "avatars/ecw/paul-heyman.webp",
+     "webp_small": "avatars/ecw/paul-heyman_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "wcw",
+   "title": "WCW & the nWo",
+   "hub": "wrestling",
+   "show": "s:wcwmondaynitro",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "wcw.hulk-hogan",
+     "name": "Hulk Hogan",
+     "src": "avatars/wcw/hulk-hogan.png",
+     "src_small": "avatars/wcw/hulk-hogan_sm.png",
+     "webp": "avatars/wcw/hulk-hogan.webp",
+     "webp_small": "avatars/wcw/hulk-hogan_sm.webp"
+    },
+    {
+     "id": "wcw.kevin-nash",
+     "name": "Kevin Nash",
+     "src": "avatars/wcw/kevin-nash.png",
+     "src_small": "avatars/wcw/kevin-nash_sm.png",
+     "webp": "avatars/wcw/kevin-nash.webp",
+     "webp_small": "avatars/wcw/kevin-nash_sm.webp"
+    },
+    {
+     "id": "wcw.scott-hall",
+     "name": "Scott Hall",
+     "src": "avatars/wcw/scott-hall.png",
+     "src_small": "avatars/wcw/scott-hall_sm.png",
+     "webp": "avatars/wcw/scott-hall.webp",
+     "webp_small": "avatars/wcw/scott-hall_sm.webp"
+    },
+    {
+     "id": "wcw.sting",
+     "name": "Sting",
+     "src": "avatars/wcw/sting.png",
+     "src_small": "avatars/wcw/sting_sm.png",
+     "webp": "avatars/wcw/sting.webp",
+     "webp_small": "avatars/wcw/sting_sm.webp"
+    },
+    {
+     "id": "wcw.goldberg",
+     "name": "Goldberg",
+     "src": "avatars/wcw/goldberg.png",
+     "src_small": "avatars/wcw/goldberg_sm.png",
+     "webp": "avatars/wcw/goldberg.webp",
+     "webp_small": "avatars/wcw/goldberg_sm.webp"
+    },
+    {
+     "id": "wcw.diamond-dallas-page",
+     "name": "Diamond Dallas Page",
+     "src": "avatars/wcw/diamond-dallas-page.png",
+     "src_small": "avatars/wcw/diamond-dallas-page_sm.png",
+     "webp": "avatars/wcw/diamond-dallas-page.webp",
+     "webp_small": "avatars/wcw/diamond-dallas-page_sm.webp"
+    },
+    {
+     "id": "wcw.bret-hart",
+     "name": "Bret Hart",
+     "src": "avatars/wcw/bret-hart.png",
+     "src_small": "avatars/wcw/bret-hart_sm.png",
+     "webp": "avatars/wcw/bret-hart.webp",
+     "webp_small": "avatars/wcw/bret-hart_sm.webp"
+    },
+    {
+     "id": "wcw.rey-mysterio-jr",
+     "name": "Rey Mysterio Jr.",
+     "src": "avatars/wcw/rey-mysterio-jr.png",
+     "src_small": "avatars/wcw/rey-mysterio-jr_sm.png",
+     "webp": "avatars/wcw/rey-mysterio-jr.webp",
+     "webp_small": "avatars/wcw/rey-mysterio-jr_sm.webp"
+    },
+    {
+     "id": "wcw.booker-t",
+     "name": "Booker T",
+     "src": "avatars/wcw/booker-t.png",
+     "src_small": "avatars/wcw/booker-t_sm.png",
+     "webp": "avatars/wcw/booker-t.webp",
+     "webp_small": "avatars/wcw/booker-t_sm.webp"
+    },
+    {
+     "id": "wcw.lex-luger",
+     "name": "Lex Luger",
+     "src": "avatars/wcw/lex-luger.png",
+     "src_small": "avatars/wcw/lex-luger_sm.png",
+     "webp": "avatars/wcw/lex-luger.webp",
+     "webp_small": "avatars/wcw/lex-luger_sm.webp"
+    },
+    {
+     "id": "wcw.ric-flair",
+     "name": "Ric Flair",
+     "src": "avatars/wcw/ric-flair.png",
+     "src_small": "avatars/wcw/ric-flair_sm.png",
+     "webp": "avatars/wcw/ric-flair.webp",
+     "webp_small": "avatars/wcw/ric-flair_sm.webp"
+    },
+    {
+     "id": "wcw.randy-savage",
+     "name": "Randy Savage",
+     "src": "avatars/wcw/randy-savage.png",
+     "src_small": "avatars/wcw/randy-savage_sm.png",
+     "webp": "avatars/wcw/randy-savage.webp",
+     "webp_small": "avatars/wcw/randy-savage_sm.webp"
+    }
+   ]
+  },
+  {
+   "pack": "tna",
+   "title": "TNA",
+   "hub": "wrestling",
+   "show": "s:tnaimpact",
+   "in_catalog": true,
+   "kids": false,
+   "items": [
+    {
+     "id": "tna.aj-styles",
+     "name": "AJ Styles",
+     "src": "avatars/tna/aj-styles.png",
+     "src_small": "avatars/tna/aj-styles_sm.png",
+     "webp": "avatars/tna/aj-styles.webp",
+     "webp_small": "avatars/tna/aj-styles_sm.webp"
+    },
+    {
+     "id": "tna.samoa-joe",
+     "name": "Samoa Joe",
+     "src": "avatars/tna/samoa-joe.png",
+     "src_small": "avatars/tna/samoa-joe_sm.png",
+     "webp": "avatars/tna/samoa-joe.webp",
+     "webp_small": "avatars/tna/samoa-joe_sm.webp"
+    },
+    {
+     "id": "tna.christopher-daniels",
+     "name": "Christopher Daniels",
+     "src": "avatars/tna/christopher-daniels.png",
+     "src_small": "avatars/tna/christopher-daniels_sm.png",
+     "webp": "avatars/tna/christopher-daniels.webp",
+     "webp_small": "avatars/tna/christopher-daniels_sm.webp"
+    },
+    {
+     "id": "tna.jeff-jarrett",
+     "name": "Jeff Jarrett",
+     "src": "avatars/tna/jeff-jarrett.png",
+     "src_small": "avatars/tna/jeff-jarrett_sm.png",
+     "webp": "avatars/tna/jeff-jarrett.webp",
+     "webp_small": "avatars/tna/jeff-jarrett_sm.webp"
+    },
+    {
+     "id": "tna.abyss",
+     "name": "Abyss",
+     "src": "avatars/tna/abyss.png",
+     "src_small": "avatars/tna/abyss_sm.png",
+     "webp": "avatars/tna/abyss.webp",
+     "webp_small": "avatars/tna/abyss_sm.webp"
+    },
+    {
+     "id": "tna.robert-roode",
+     "name": "Robert Roode",
+     "src": "avatars/tna/robert-roode.png",
+     "src_small": "avatars/tna/robert-roode_sm.png",
+     "webp": "avatars/tna/robert-roode.webp",
+     "webp_small": "avatars/tna/robert-roode_sm.webp"
+    },
+    {
+     "id": "tna.james-storm",
+     "name": "James Storm",
+     "src": "avatars/tna/james-storm.png",
+     "src_small": "avatars/tna/james-storm_sm.png",
+     "webp": "avatars/tna/james-storm.webp",
+     "webp_small": "avatars/tna/james-storm_sm.webp"
+    },
+    {
+     "id": "tna.gail-kim",
+     "name": "Gail Kim",
+     "src": "avatars/tna/gail-kim.png",
+     "src_small": "avatars/tna/gail-kim_sm.png",
+     "webp": "avatars/tna/gail-kim.webp",
+     "webp_small": "avatars/tna/gail-kim_sm.webp"
+    },
+    {
+     "id": "tna.awesome-kong",
+     "name": "Awesome Kong",
+     "src": "avatars/tna/awesome-kong.png",
+     "src_small": "avatars/tna/awesome-kong_sm.png",
+     "webp": "avatars/tna/awesome-kong.webp",
+     "webp_small": "avatars/tna/awesome-kong_sm.webp"
+    },
+    {
+     "id": "tna.jay-lethal",
+     "name": "Jay Lethal",
+     "src": "avatars/tna/jay-lethal.png",
+     "src_small": "avatars/tna/jay-lethal_sm.png",
+     "webp": "avatars/tna/jay-lethal.webp",
+     "webp_small": "avatars/tna/jay-lethal_sm.webp"
+    },
+    {
+     "id": "tna.alex-shelley",
+     "name": "Alex Shelley",
+     "src": "avatars/tna/alex-shelley.png",
+     "src_small": "avatars/tna/alex-shelley_sm.png",
+     "webp": "avatars/tna/alex-shelley.webp",
+     "webp_small": "avatars/tna/alex-shelley_sm.webp"
+    },
+    {
+     "id": "tna.chris-sabin",
+     "name": "Chris Sabin",
+     "src": "avatars/tna/chris-sabin.png",
+     "src_small": "avatars/tna/chris-sabin_sm.png",
+     "webp": "avatars/tna/chris-sabin.webp",
+     "webp_small": "avatars/tna/chris-sabin_sm.webp"
+    }
+   ]
+  }
+ ]
+}

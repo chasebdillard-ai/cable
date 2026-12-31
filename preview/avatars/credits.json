@@ -1,0 +1,4163 @@
+{
+"batmantas.alfred": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Clive Revill",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/298/745549.jpg",
+"key": "757:Alfred",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 103,
+"score": 0.83,
+"side": 298
+}
+},
+"batmantas.batman": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Kevin Conroy",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/298/745544.jpg",
+"key": "757:Batman",
+"crop": {
+"face": false,
+"side": 414
+}
+},
+"batmantas.commissioner-gordon": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Bob Hastings",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/298/745545.jpg",
+"key": "757:Commissioner Gordon",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 137,
+"score": 0.89,
+"side": 384
+}
+},
+"batmantas.detective-bullock": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Robert Costanzo",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/298/745548.jpg",
+"key": "757:Detective Bullock",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 115,
+"score": 0.91,
+"side": 273
+}
+},
+"batmantas.harley-quinn": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Arleen Sorkin",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/310/775794.jpg",
+"key": "757:Harley Quinn",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 78,
+"score": 0.8,
+"side": 184
+}
+},
+"batmantas.mayor-hill": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Lloyd Bochner",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/298/745547.jpg",
+"key": "757:Mayor Hill",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 123,
+"score": 0.87,
+"side": 348
+}
+},
+"batmantas.renee-montoya": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Ingrid Oliu",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/298/746205.jpg",
+"key": "757:Officer Renee Montoya",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 172,
+"score": 0.83,
+"side": 447
+}
+},
+"batmantas.robin": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Loren Lester",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/298/745557.jpg",
+"key": "757:Robin",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 91,
+"score": 0.87,
+"side": 254
+}
+},
+"batmantas.rupert-thorne": {
+"source": "TVmaze",
+"show": 757,
+"actor": "John Vernon",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/299/749486.jpg",
+"key": "757:Rupert Thorne",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 143,
+"score": 0.84,
+"side": 325
+}
+},
+"batmantas.summer-gleeson": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Mari Devon",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/298/745556.jpg",
+"key": "757:Summer Gleeson",
+"crop": {
+"face": false,
+"side": 414
+}
+},
+"batmantas.the-joker": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Mark Hamill",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/298/745555.jpg",
+"key": "757:The Joker",
+"crop": {
+"face": false,
+"side": 414
+}
+},
+"batmantas.twoface": {
+"source": "TVmaze",
+"show": 757,
+"actor": "Richard Moll",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/299/749481.jpg",
+"key": "757:Twoface",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 96,
+"score": 0.88,
+"side": 324
+}
+},
+"boymeetsworld.alan-matthews": {
+"source": "TVmaze",
+"show": 683,
+"actor": "William Russ",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14868.jpg",
+"key": "683:Alan Matthews",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 144,
+"score": 0.94,
+"side": 300
+}
+},
+"boymeetsworld.amy-matthews": {
+"source": "TVmaze",
+"show": 683,
+"actor": "Betsy Randle",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14873.jpg",
+"key": "683:Amy Matthews",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 114,
+"score": 0.93,
+"side": 300
+}
+},
+"boymeetsworld.angela-moore": {
+"source": "TVmaze",
+"show": 683,
+"actor": "Trina McGee",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/130/325893.jpg",
+"key": "683:Angela Moore",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 97,
+"score": 0.93,
+"side": 270
+}
+},
+"boymeetsworld.cory-matthews": {
+"source": "TVmaze",
+"show": 683,
+"actor": "Ben Savage",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14864.jpg",
+"key": "683:Cory Matthews",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 177,
+"score": 0.95,
+"side": 300
+}
+},
+"boymeetsworld.eric-matthews": {
+"source": "TVmaze",
+"show": 683,
+"actor": "Will Friedle",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14867.jpg",
+"key": "683:Eric Matthews",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 133,
+"score": 0.93,
+"side": 300
+}
+},
+"boymeetsworld.george-feeny": {
+"source": "TVmaze",
+"show": 683,
+"actor": "William Daniels",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14865.jpg",
+"key": "683:George Feeny",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 182,
+"score": 0.93,
+"side": 300
+}
+},
+"boymeetsworld.jack-hunter": {
+"source": "TVmaze",
+"show": 683,
+"actor": "Matthew Lawrence",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14866.jpg",
+"key": "683:Jack Hunter",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 155,
+"score": 0.94,
+"side": 300
+}
+},
+"boymeetsworld.jonathan-turner": {
+"source": "TVmaze",
+"show": 683,
+"actor": "Anthony Tyler Quinn",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14874.jpg",
+"key": "683:Jonathan Turner",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 137,
+"score": 0.94,
+"side": 300
+}
+},
+"boymeetsworld.shawn-hunter": {
+"source": "TVmaze",
+"show": 683,
+"actor": "Rider Strong",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14870.jpg",
+"key": "683:Shawn Hunter",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 204,
+"score": 0.94,
+"side": 300
+}
+},
+"boymeetsworld.topanga-lawrence": {
+"source": "TVmaze",
+"show": 683,
+"actor": "Danielle Fishel",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14875.jpg",
+"key": "683:Topanga Lawrence Matthews",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 113,
+"score": 0.93,
+"side": 284
+}
+},
+"breakingbad.gus-fring": {
+"source": "TVmaze",
+"show": 169,
+"actor": "Giancarlo Esposito",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2402.jpg",
+"key": "169:Gustavo 'Gus' Fring",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 159,
+"score": 0.94,
+"side": 300
+}
+},
+"breakingbad.hank-schrader": {
+"source": "TVmaze",
+"show": 169,
+"actor": "Dean Norris",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2407.jpg",
+"key": "169:Hank Schrader",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 171,
+"score": 0.94,
+"side": 300
+}
+},
+"breakingbad.jesse-pinkman": {
+"source": "TVmaze",
+"show": 169,
+"actor": "Aaron Paul",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2408.jpg",
+"key": "169:Jesse Pinkman",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 156,
+"score": 0.94,
+"side": 300
+}
+},
+"breakingbad.marie-schrader": {
+"source": "TVmaze",
+"show": 169,
+"actor": "Betsy Brandt",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2406.jpg",
+"key": "169:Marie Schrader",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 149,
+"score": 0.94,
+"side": 300
+}
+},
+"breakingbad.mike-ehrmantraut": {
+"source": "TVmaze",
+"show": 169,
+"actor": "Jonathan Banks",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2401.jpg",
+"key": "169:Michael 'Mike' Ehrmantraut",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 173,
+"score": 0.93,
+"side": 300
+}
+},
+"breakingbad.saul-goodman": {
+"source": "TVmaze",
+"show": 169,
+"actor": "Bob Odenkirk",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2403.jpg",
+"key": "169:Saul Goodman",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 164,
+"score": 0.93,
+"side": 300
+}
+},
+"breakingbad.skyler-white": {
+"source": "TVmaze",
+"show": 169,
+"actor": "Anna Gunn",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2409.jpg",
+"key": "169:Skyler White",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 145,
+"score": 0.94,
+"side": 300
+}
+},
+"breakingbad.todd-alquist": {
+"source": "TVmaze",
+"show": 169,
+"actor": "Jesse Plemons",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2411.jpg",
+"key": "169:Todd Alquist",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 169,
+"score": 0.93,
+"side": 300
+}
+},
+"breakingbad.walter-white": {
+"source": "TVmaze",
+"show": 169,
+"actor": "Bryan Cranston",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2404.jpg",
+"key": "169:Walter White",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 186,
+"score": 0.92,
+"side": 300
+}
+},
+"breakingbad.walter-white-jr": {
+"source": "TVmaze",
+"show": 169,
+"actor": "RJ Mitte",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/2405.jpg",
+"key": "169:Walter White Jr.",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 165,
+"score": 0.94,
+"side": 300
+}
+},
+"buffy.angel": {
+"source": "TVmaze",
+"show": 427,
+"actor": "David Boreanaz",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/594/1485790.jpg",
+"key": "427:Angel",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 181,
+"score": 0.94,
+"side": 464
+}
+},
+"buffy.anya-jenkins": {
+"source": "TVmaze",
+"show": 427,
+"actor": "Emma Caulfield",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/2/7494.jpg",
+"key": "427:Anya Jenkins",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 127,
+"score": 0.94,
+"side": 300
+}
+},
+"buffy.buffy-summers": {
+"source": "TVmaze",
+"show": 427,
+"actor": "Sarah Michelle Gellar",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/567/1418508.jpg",
+"key": "427:Buffy Summers",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 205,
+"score": 0.96,
+"side": 554
+}
+},
+"buffy.cordelia-chase": {
+"source": "TVmaze",
+"show": 427,
+"actor": "Charisma Carpenter",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/568/1420089.jpg",
+"key": "427:Cordelia Chase",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 279,
+"score": 0.93,
+"side": 740
+}
+},
+"buffy.dawn-summers": {
+"source": "TVmaze",
+"show": 427,
+"actor": "Michelle Trachtenberg",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/82/207410.jpg",
+"key": "427:Dawn Summers",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 141,
+"score": 0.94,
+"side": 373
+}
+},
+"buffy.rupert-giles": {
+"source": "TVmaze",
+"show": 427,
+"actor": "Anthony Head",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/594/1485773.jpg",
+"key": "427:Rupert Giles",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 234,
+"score": 0.92,
+"side": 559
+}
+},
+"buffy.spike": {
+"source": "TVmaze",
+"show": 427,
+"actor": "James Marsters",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/570/1425362.jpg",
+"key": "427:Spike",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 160,
+"score": 0.93,
+"side": 432
+}
+},
+"buffy.tara-maclay": {
+"source": "TVmaze",
+"show": 427,
+"actor": "Amber Benson",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/577/1442880.jpg",
+"key": "427:Tara Maclay",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 177,
+"score": 0.94,
+"side": 457
+}
+},
+"buffy.willow-rosenberg": {
+"source": "TVmaze",
+"show": 427,
+"actor": "Alyson Hannigan",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/2/7493.jpg",
+"key": "427:Willow Rosenberg",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 110,
+"score": 0.94,
+"side": 269
+}
+},
+"buffy.xander-harris": {
+"source": "TVmaze",
+"show": 427,
+"actor": "Nicholas Brendon",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/2/7492.jpg",
+"key": "427:Xander Harris",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 179,
+"score": 0.94,
+"side": 300
+}
+},
+"charmed.andy-trudeau": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Ted King",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10865.jpg",
+"key": "506:Andy Trudeau",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 100,
+"score": 0.94,
+"side": 270
+}
+},
+"charmed.billie-jenkins": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Kaley Cuoco",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/567/1419395.jpg",
+"key": "506:Billie Jenkins",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 148,
+"score": 0.94,
+"side": 403
+}
+},
+"charmed.chris-perry": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Drew Fuller",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10862.jpg",
+"key": "506:Chris Perry",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 85,
+"score": 0.92,
+"side": 236
+}
+},
+"charmed.cole-turner": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Julian McMahon",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10859.jpg",
+"key": "506:Cole Turner",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 110,
+"score": 0.93,
+"side": 300
+}
+},
+"charmed.darryl-morris": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Dorian Gregory",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10863.jpg",
+"key": "506:Darryl Morris",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 92,
+"score": 0.94,
+"side": 265
+}
+},
+"charmed.leo-wyatt": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Brian Krause",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10860.jpg",
+"key": "506:Leo Wyatt",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 87,
+"score": 0.93,
+"side": 231
+}
+},
+"charmed.paige-matthews": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Rose McGowan",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10857.jpg",
+"key": "506:Paige Matthews",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 82,
+"score": 0.92,
+"side": 227
+}
+},
+"charmed.phoebe-halliwell": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Lori Rom",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10855.jpg",
+"key": "506:Phoebe Halliwell",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 86,
+"score": 0.92,
+"side": 244
+}
+},
+"charmed.piper-halliwell": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Holly Marie Combs",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10856.jpg",
+"key": "506:Piper Halliwell",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 125,
+"score": 0.9,
+"side": 294
+}
+},
+"charmed.prue-halliwell": {
+"source": "TVmaze",
+"show": 506,
+"actor": "Shannen Doherty",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10858.jpg",
+"key": "506:Prue Halliwell",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 112,
+"score": 0.91,
+"side": 295
+}
+},
+"cheers.carla-tortelli": {
+"source": "TVmaze",
+"show": 553,
+"actor": "Rhea Perlman",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11603.jpg",
+"key": "553:Carla Lozupone Tortelli LeBec",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 86,
+"score": 0.92,
+"side": 250
+}
+},
+"cheers.cliff-clavin": {
+"source": "TVmaze",
+"show": 553,
+"actor": "John Ratzenberger",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11607.jpg",
+"key": "553:Cliff Clavin",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 183,
+"score": 0.94,
+"side": 300
+}
+},
+"cheers.coach": {
+"source": "TVmaze",
+"show": 553,
+"actor": "Nicholas Colasanto",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11608.jpg",
+"key": "553:Ernie \"Coach\" Pantusso",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 88,
+"score": 0.93,
+"side": 255
+}
+},
+"cheers.diane-chambers": {
+"source": "TVmaze",
+"show": 553,
+"actor": "Shelley Long",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11605.jpg",
+"key": "553:Diane Chambers",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 65,
+"score": 0.94,
+"side": 156
+}
+},
+"cheers.frasier-crane": {
+"source": "TVmaze",
+"show": 553,
+"actor": "Kelsey Grammer",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11609.jpg",
+"key": "553:Dr. Frasier W. Crane",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 81,
+"score": 0.93,
+"side": 207
+}
+},
+"cheers.lilith-sternin": {
+"source": "TVmaze",
+"show": 553,
+"actor": "Bebe Neuwirth",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/241432.jpg",
+"key": "553:Dr. Lilith Sternin-Crane",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 129,
+"score": 0.95,
+"side": 352
+}
+},
+"cheers.norm-peterson": {
+"source": "TVmaze",
+"show": 553,
+"actor": "George Wendt",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11601.jpg",
+"key": "553:Norm Peterson",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 101,
+"score": 0.94,
+"side": 261
+}
+},
+"cheers.rebecca-howe": {
+"source": "TVmaze",
+"show": 553,
+"actor": "Kirstie Alley",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11606.jpg",
+"key": "553:Rebecca Howe",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 67,
+"score": 0.92,
+"side": 179
+}
+},
+"cheers.sam-malone": {
+"source": "TVmaze",
+"show": 553,
+"actor": "Ted Danson",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11600.jpg",
+"key": "553:Sam \"Mayday\" Malone",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 73,
+"score": 0.95,
+"side": 179
+}
+},
+"cheers.woody-boyd": {
+"source": "TVmaze",
+"show": 553,
+"actor": "Woody Harrelson",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11602.jpg",
+"key": "553:Woody Boyd",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 74,
+"score": 0.93,
+"side": 198
+}
+},
+"dallas.bobby-ewing": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Patrick Duffy",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/44/110192.jpg",
+"key": "863:Bobby Ewing",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 150,
+"score": 0.94,
+"side": 387
+}
+},
+"dallas.clayton-farlow": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Howard Keel",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/130/326261.jpg",
+"key": "863:Clayton Farlow",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 140,
+"score": 0.91,
+"side": 300
+}
+},
+"dallas.cliff-barnes": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Ken Kercheval",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/22/55589.jpg",
+"key": "863:Cliff Barnes",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 214,
+"score": 0.94,
+"side": 425
+}
+},
+"dallas.donna-culver": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Susan Howard",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/130/326263.jpg",
+"key": "863:Donna Culver",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 133,
+"score": 0.94,
+"side": 300
+}
+},
+"dallas.j-r-ewing": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Larry Hagman",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/22/55574.jpg",
+"key": "863:J.R. Ewing",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 80,
+"score": 0.92,
+"side": 188
+}
+},
+"dallas.lucy-ewing": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Charlene Tilton",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/44/110193.jpg",
+"key": "863:Lucy Ewing",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 206,
+"score": 0.95,
+"side": 585
+}
+},
+"dallas.miss-ellie-ewing": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Barbara Bel Geddes",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/130/326254.jpg",
+"key": "863:Miss Ellie Ewing",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 152,
+"score": 0.94,
+"side": 300
+}
+},
+"dallas.pam-ewing": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Victoria Principal",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/130/326264.jpg",
+"key": "863:Pam Ewing",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 130,
+"score": 0.93,
+"side": 300
+}
+},
+"dallas.ray-krebbs": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Steve Kanaly",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/130/326262.jpg",
+"key": "863:Ray Krebbs",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 144,
+"score": 0.94,
+"side": 300
+}
+},
+"dallas.sue-ellen-ewing": {
+"source": "TVmaze",
+"show": 863,
+"actor": "Linda Gray",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/156/390101.jpg",
+"key": "863:Sue Ellen Ewing",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 148,
+"score": 0.95,
+"side": 375
+}
+},
+"dawsonscreek.bessie-potter": {
+"source": "TVmaze",
+"show": 845,
+"actor": "Nina Repeta",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/81/204406.jpg",
+"key": "845:Bessie Potter",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 116,
+"score": 0.94,
+"side": 300
+}
+},
+"dawsonscreek.dawson-leery": {
+"source": "TVmaze",
+"show": 845,
+"actor": "James Van Der Beek",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/81/204382.jpg",
+"key": "845:Dawson Leery",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 160,
+"score": 0.94,
+"side": 300
+}
+},
+"dawsonscreek.gale-leery": {
+"source": "TVmaze",
+"show": 845,
+"actor": "Mary-Margaret Humes",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/81/204405.jpg",
+"key": "845:Gale Leery",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 147,
+"score": 0.94,
+"side": 300
+}
+},
+"dawsonscreek.grams": {
+"source": "TVmaze",
+"show": 845,
+"actor": "Mary Beth Peil",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/81/204396.jpg",
+"key": "845:Evelyn \"Grams\" Ryan",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 139,
+"score": 0.94,
+"side": 300
+}
+},
+"dawsonscreek.jack-mcphee": {
+"source": "TVmaze",
+"show": 845,
+"actor": "Kerr Smith",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/81/204398.jpg",
+"key": "845:Jack McPhee",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 157,
+"score": 0.94,
+"side": 300
+}
+},
+"dawsonscreek.jen-lindley": {
+"source": "TVmaze",
+"show": 845,
+"actor": "Michelle Williams",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/81/204381.jpg",
+"key": "845:Jennifer \"Jen\" Lindley",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 162,
+"score": 0.95,
+"side": 300
+}
+},
+"dawsonscreek.joey-potter": {
+"source": "TVmaze",
+"show": 845,
+"actor": "Katie Holmes",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/81/204388.jpg",
+"key": "845:Josephine \"Joey\" Potter",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 151,
+"score": 0.94,
+"side": 300
+}
+},
+"dawsonscreek.mitch-leery": {
+"source": "TVmaze",
+"show": 845,
+"actor": "John Wesley Shipp",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/81/204408.jpg",
+"key": "845:Mitch Leery",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 122,
+"score": 0.94,
+"side": 300
+}
+},
+"dawsonscreek.pacey-witter": {
+"source": "TVmaze",
+"show": 845,
+"actor": "Joshua Jackson",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/81/204383.jpg",
+"key": "845:Pacey Witter",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 153,
+"score": 0.94,
+"side": 300
+}
+},
+"ecw.buh-buh-ray-dudley": {
+"source": "Wikimedia Commons",
+"file": "File:Bubbaray0901.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Bubbaray0901.jpg",
+"author": "Mshake3 at English Wikipedia",
+"license": "CC BY 2.5",
+"year": 2007,
+"key": "Buh Buh Ray Dudley",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 50,
+"score": 0.86,
+"side": 135
+}
+},
+"ecw.d-von-dudley": {
+"source": "Wikimedia Commons",
+"file": "File:D-Von Dudley WrestleMania 32 Axxess.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:D-Von_Dudley_WrestleMania_32_Axxess.jpg",
+"author": "Miguel Discart",
+"license": "CC BY-SA 2.0",
+"year": 2016,
+"key": "D-Von Dudley",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 271,
+"score": 0.94,
+"side": 763
+}
+},
+"ecw.francine": {
+"source": "Wikimedia Commons",
+"file": "File:Francine Fournier.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Francine_Fournier.jpg",
+"author": "B Joshua from Hudson, MA, USA",
+"license": "CC BY-SA 2.0",
+"year": 2006,
+"key": "Francine",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 82,
+"score": 0.92,
+"side": 298
+}
+},
+"ecw.paul-heyman": {
+"source": "Wikimedia Commons",
+"file": "File:Paul Heyman.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Paul_Heyman.jpg",
+"author": "paddynapper",
+"license": "CC BY-SA 2.0",
+"year": 2008,
+"key": "Paul Heyman",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 323,
+"score": 0.94,
+"side": 826
+}
+},
+"ecw.raven": {
+"source": "Wikimedia Commons",
+"file": "File:Raven20041212.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Raven20041212.jpg",
+"author": "Yagobo79 at English Wikipedia",
+"license": "Public domain",
+"year": 2007,
+"key": "Raven",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 77,
+"score": 0.93,
+"side": 210
+}
+},
+"ecw.rob-van-dam": {
+"source": "Wikimedia Commons",
+"file": "File:RobVanDam.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:RobVanDam.jpg",
+"author": "Mshake3 at English Wikipedia",
+"license": "Public domain",
+"year": 2007,
+"key": "Rob Van Dam",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 80,
+"score": 0.94,
+"side": 210
+}
+},
+"ecw.sabu": {
+"source": "Wikimedia Commons",
+"file": "File:Sabu 2008.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Sabu_2008.jpg",
+"author": "Mike Kalasnik",
+"license": "CC BY-SA 2.0",
+"year": 2008,
+"key": "Sabu",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 106,
+"score": 0.92,
+"side": 289
+}
+},
+"ecw.shane-douglas": {
+"source": "Wikimedia Commons",
+"file": "File:The Franchise Shane Douglas.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_Franchise_Shane_Douglas.jpg",
+"author": "shstrng",
+"license": "CC BY 2.0",
+"year": 2011,
+"key": "Shane Douglas",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 81,
+"score": 0.93,
+"side": 212
+}
+},
+"ecw.taz": {
+"source": "Wikimedia Commons",
+"file": "File:Tazz 2.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Tazz_2.jpg",
+"author": "David Seto",
+"license": "CC BY 2.0",
+"year": 2008,
+"key": "Taz",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 83,
+"score": 0.9,
+"side": 217
+}
+},
+"ecw.terry-funk": {
+"source": "Wikimedia Commons",
+"file": "File:Terry Funk September 2013 (cropped).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Terry_Funk_September_2013_(cropped).jpg",
+"author": "Mike Kalasnik",
+"license": "CC BY-SA 2.0",
+"year": 2013,
+"key": "Terry Funk",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 561,
+"score": 0.89,
+"side": 960
+}
+},
+"ecw.the-sandman": {
+"source": "Wikimedia Commons",
+"file": "File:Sandman ECW.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Sandman_ECW.jpg",
+"author": "The Doppelganger at en.wikipedia",
+"license": "CC BY-SA 3.0",
+"year": 2007,
+"key": "The Sandman",
+"crop": {
+"face": true,
+"faces": 2,
+"fw": 218,
+"score": 0.93,
+"side": 654
+}
+},
+"ecw.tommy-dreamer": {
+"source": "Wikimedia Commons",
+"file": "File:Tommy Dreamer Oshkosh WI 030808.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Tommy_Dreamer_Oshkosh_WI_030808.jpg",
+"author": "Mshake3",
+"license": "CC BY-SA 4.0",
+"year": 2008,
+"key": "Tommy Dreamer",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 197,
+"score": 0.93,
+"side": 548
+}
+},
+"edneddy.ed": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Matt Hill",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405650.jpg",
+"key": "6428:Ed",
+"crop": {
+"face": false,
+"side": 189
+}
+},
+"edneddy.edd": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Sam Vincent",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405652.jpg",
+"key": "6428:Edd",
+"crop": {
+"face": false,
+"side": 174
+}
+},
+"edneddy.eddy": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Tony Sampson",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405654.jpg",
+"key": "6428:Eddy",
+"crop": {
+"face": false,
+"side": 1479
+}
+},
+"edneddy.jimmy": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Keenan Christensen",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405657.jpg",
+"key": "6428:Jimmy",
+"crop": {
+"face": false,
+"side": 1110
+}
+},
+"edneddy.kevin": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Kathleen Barr",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405659.jpg",
+"key": "6428:Kevin",
+"crop": {
+"face": false,
+"side": 181
+}
+},
+"edneddy.lee": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Janyse Jaud",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405662.jpg",
+"key": "6428:Lee",
+"crop": {
+"face": false,
+"side": 139
+}
+},
+"edneddy.marie": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Kathleen Barr",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405663.jpg",
+"key": "6428:Marie",
+"crop": {
+"face": false,
+"side": 1007
+}
+},
+"edneddy.may": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Erin Fitzgerald",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405664.jpg",
+"key": "6428:May",
+"crop": {
+"face": false,
+"side": 1200
+}
+},
+"edneddy.rolf": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Peter Kelamis",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405658.jpg",
+"key": "6428:Rolf",
+"crop": {
+"face": false,
+"side": 1136
+}
+},
+"edneddy.sarah": {
+"source": "TVmaze",
+"show": 6428,
+"actor": "Janyse Jaud",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405656.jpg",
+"key": "6428:Sarah",
+"crop": {
+"face": false,
+"side": 427
+}
+},
+"familymatters.carl-winslow": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Reginald VelJohnson",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/89/224792.jpg",
+"key": "1250:Carl Otis Winslow",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 108,
+"score": 0.95,
+"side": 294
+}
+},
+"familymatters.eddie-winslow": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Darius McCrary",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/89/224793.jpg",
+"key": "1250:Edward \"Eddie\" Winslow",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 104,
+"score": 0.94,
+"side": 251
+}
+},
+"familymatters.estelle-winslow": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Rosetta LeNoire",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17920.jpg",
+"key": "1250:Estelle Winslow",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 171,
+"score": 0.92,
+"side": 300
+}
+},
+"familymatters.harriette-winslow": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Judyann Elder",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17922.jpg",
+"key": "1250:Harriette Winslow",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 135,
+"score": 0.94,
+"side": 300
+}
+},
+"familymatters.judy-winslow": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Valerie Jones",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/89/224791.jpg",
+"key": "1250:Judy Winslow",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 163,
+"score": 0.94,
+"side": 408
+}
+},
+"familymatters.laura-winslow": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Kellie Shanygne Williams",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/89/224789.jpg",
+"key": "1250:Laura Lee Winslow",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 79,
+"score": 0.93,
+"side": 180
+}
+},
+"familymatters.rachel-crawford": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Telma Hopkins",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17925.jpg",
+"key": "1250:Rachel Crawford",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 154,
+"score": 0.94,
+"side": 300
+}
+},
+"familymatters.richie-crawford": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Bryton James",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/89/224806.jpg",
+"key": "1250:Richard \"Richie\" Crawford",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 128,
+"score": 0.94,
+"side": 335
+}
+},
+"familymatters.steve-urkel": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Jaleel White",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/89/224794.jpg",
+"key": "1250:Steve Urkel",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 193,
+"score": 0.94,
+"side": 568
+}
+},
+"familymatters.waldo-faldo": {
+"source": "TVmaze",
+"show": 1250,
+"actor": "Shawn Harrison",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17927.jpg",
+"key": "1250:Waldo Geraldo Faldo",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 153,
+"score": 0.94,
+"side": 300
+}
+},
+"friends.chandler-bing": {
+"source": "TVmaze",
+"show": 431,
+"actor": "Matthew Perry",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/7878.jpg",
+"key": "431:Chandler Bing",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 99,
+"score": 0.94,
+"side": 273
+}
+},
+"friends.joey-tribbiani": {
+"source": "TVmaze",
+"show": 431,
+"actor": "Matt LeBlanc",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/7877.jpg",
+"key": "431:Joey Tribbiani",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 154,
+"score": 0.94,
+"side": 300
+}
+},
+"friends.monica-geller": {
+"source": "TVmaze",
+"show": 431,
+"actor": "Courteney Cox",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/7879.jpg",
+"key": "431:Monica Geller",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 90,
+"score": 0.93,
+"side": 239
+}
+},
+"friends.phoebe-buffay": {
+"source": "TVmaze",
+"show": 431,
+"actor": "Lisa Kudrow",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/7876.jpg",
+"key": "431:Phoebe Buffay",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 92,
+"score": 0.93,
+"side": 257
+}
+},
+"friends.rachel-green": {
+"source": "TVmaze",
+"show": 431,
+"actor": "Jennifer Aniston",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/7875.jpg",
+"key": "431:Rachel Green",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 93,
+"score": 0.93,
+"side": 268
+}
+},
+"friends.ross-geller": {
+"source": "TVmaze",
+"show": 431,
+"actor": "David Schwimmer",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/7880.jpg",
+"key": "431:Ross Geller",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 100,
+"score": 0.94,
+"side": 274
+}
+},
+"goldengirls.blanche-devereaux": {
+"source": "TVmaze",
+"show": 722,
+"actor": "Rue McClanahan",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/182/456654.jpg",
+"key": "722:Blanche Devereaux",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 483,
+"score": 0.94,
+"side": 1221
+}
+},
+"goldengirls.chuy-castillos": {
+"source": "TVmaze",
+"show": 7775,
+"actor": "Cheech Marin",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/35/88761.jpg",
+"key": "7775:Chuy Castillos",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 104,
+"score": 0.9,
+"side": 278
+}
+},
+"goldengirls.dorothy-zbornak": {
+"source": "TVmaze",
+"show": 722,
+"actor": "Bea Arthur",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/182/456653.jpg",
+"key": "722:Dorothy Zbornak",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 150,
+"score": 0.93,
+"side": 398
+}
+},
+"goldengirls.roland-wilson": {
+"source": "TVmaze",
+"show": 7775,
+"actor": "Don Cheadle",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/35/88737.jpg",
+"key": "7775:Roland Wilson",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 98,
+"score": 0.89,
+"side": 266
+}
+},
+"goldengirls.rose-nylund": {
+"source": "TVmaze",
+"show": 722,
+"actor": "Betty White",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/182/456652.jpg",
+"key": "722:Rose Nylund",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 430,
+"score": 0.94,
+"side": 1130
+}
+},
+"goldengirls.sophia-petrillo": {
+"source": "TVmaze",
+"show": 722,
+"actor": "Estelle Getty",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/397/993616.jpg",
+"key": "722:Sophia Petrillo",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 157,
+"score": 0.93,
+"side": 415
+}
+},
+"hardcorepawn.ashley-broad": {
+"source": "TVmaze",
+"show": 859,
+"actor": "Ashley Broad",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/38/95136.jpg",
+"key": "859:Ashley Broad",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 103,
+"score": 0.95,
+"side": 265
+}
+},
+"hardcorepawn.chumlee-russell": {
+"source": "TVmaze",
+"show": 534,
+"actor": "Chumlee Russell",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/134/336781.jpg",
+"key": "534:Chumlee Russell",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 128,
+"score": 0.94,
+"side": 357
+}
+},
+"hardcorepawn.corey-harrison": {
+"source": "TVmaze",
+"show": 534,
+"actor": "Corey Harrison",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/134/336782.jpg",
+"key": "534:Corey Harrison",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 158,
+"score": 0.94,
+"side": 377
+}
+},
+"hardcorepawn.les-gold": {
+"source": "TVmaze",
+"show": 859,
+"actor": "Les Gold",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/38/95135.jpg",
+"key": "859:Les Gold",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 79,
+"score": 0.92,
+"side": 218
+}
+},
+"hardcorepawn.richard-harrison": {
+"source": "TVmaze",
+"show": 534,
+"actor": "Richard Harrison",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/134/336783.jpg",
+"key": "534:Richard Harrison",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 137,
+"score": 0.93,
+"side": 351
+}
+},
+"hardcorepawn.rick-harrison": {
+"source": "TVmaze",
+"show": 534,
+"actor": "Rick Harrison",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/134/336780.jpg",
+"key": "534:Rick Harrison",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 142,
+"score": 0.95,
+"side": 389
+}
+},
+"hardcorepawn.seth-gold": {
+"source": "TVmaze",
+"show": 859,
+"actor": "Seth Gold",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/38/95137.jpg",
+"key": "859:Seth Gold",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 192,
+"score": 0.93,
+"side": 545
+}
+},
+"kids.aang": {
+"source": "TVmaze",
+"show": 555,
+"actor": "Zach Tyler",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/541/1354308.jpg",
+"key": "555:Aang",
+"crop": {
+"face": false,
+"side": 300
+}
+},
+"kids.buster-bunny": {
+"source": "TVmaze",
+"show": 4484,
+"actor": "John Kassir",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/209/524458.jpg",
+"key": "4484:Buster Bunny",
+"crop": {
+"face": false,
+"side": 300
+}
+},
+"kids.chuckie-finster": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Christine Cavanaugh",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181306.jpg",
+"key": "421:Charles \"Chuckie\" Finster",
+"crop": {
+"face": false,
+"side": 332
+}
+},
+"kids.dot-warner": {
+"source": "TVmaze",
+"show": 6806,
+"actor": "Tress MacNeille",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/100/252304.jpg",
+"key": "6806:Dot Warner",
+"crop": {
+"face": false,
+"side": 210
+}
+},
+"kids.kim-possible": {
+"source": "TVmaze",
+"show": 2557,
+"actor": "Christy Carlson Romano",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/52/131059.jpg",
+"key": "2557:Kim Possible",
+"crop": {
+"face": false,
+"side": 261
+}
+},
+"kids.michelangelo": {
+"source": "TVmaze",
+"show": 4159,
+"actor": "Townsend Coleman",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/576/1440486.jpg",
+"key": "4159:Michelangelo",
+"crop": {
+"face": false,
+"side": 1840
+}
+},
+"kids.patrick-star": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Bill Fagerbakke",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/240249.jpg",
+"key": "713:Patrick Star",
+"crop": {
+"face": false,
+"side": 299
+}
+},
+"kids.pikachu": {
+"source": "TVmaze",
+"show": 590,
+"actor": "Ikue Otani",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/562/1405010.jpg",
+"key": "590:Pikachu",
+"crop": {
+"face": false,
+"side": 883
+}
+},
+"kids.spongebob-squarepants": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Tom Kenny",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/485/1212605.jpg",
+"key": "713:SpongeBob SquarePants",
+"crop": {
+"face": false,
+"side": 403
+}
+},
+"kids.timmy-turner": {
+"source": "TVmaze",
+"show": 2565,
+"actor": "Tara Strong",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/241904.jpg",
+"key": "2565:Timmy Turner",
+"crop": {
+"face": false,
+"side": 236
+}
+},
+"kids.tommy-pickles": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Elizabeth Daily",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181305.jpg",
+"key": "421:Thomas \"Tommy\" Pickles",
+"crop": {
+"face": false,
+"side": 188
+}
+},
+"kids.yakko-warner": {
+"source": "TVmaze",
+"show": 6806,
+"actor": "Rob Paulsen",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/100/252306.jpg",
+"key": "6806:Yakko Warner",
+"crop": {
+"face": false,
+"side": 210
+}
+},
+"kingofthehill.bill-dauterive": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Stephen Root",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/85/214176.jpg",
+"key": "115:Bill Dauterive",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 57,
+"score": 0.9,
+"side": 167
+}
+},
+"kingofthehill.bobby-hill": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Pamela Adlon",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/41/104725.jpg",
+"key": "115:Bobby Hill",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 128,
+"score": 0.92,
+"side": 314
+}
+},
+"kingofthehill.boomhauer": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Mike Judge",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/85/214174.jpg",
+"key": "115:Boomhauer",
+"crop": {
+"face": false,
+"side": 331
+}
+},
+"kingofthehill.connie-souphanousinphone": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Lauren Tom",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/328/820315.jpg",
+"key": "115:Kahn 'Connie' Souphanousinphone, Jr.",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 151,
+"score": 0.88,
+"side": 360
+}
+},
+"kingofthehill.dale-gribble": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Johnny Hardwick",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/41/104724.jpg",
+"key": "115:Dale Gribble",
+"crop": {
+"face": false,
+"side": 994
+}
+},
+"kingofthehill.hank-hill": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Mike Judge",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/45/113647.jpg",
+"key": "115:Hank Hill",
+"crop": {
+"face": false,
+"side": 900
+}
+},
+"kingofthehill.joseph-gribble": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Breckin Meyer",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/85/214180.jpg",
+"key": "115:Joseph Gribble",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 113,
+"score": 0.89,
+"side": 201
+}
+},
+"kingofthehill.kahn": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Toby Huss",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/85/214178.jpg",
+"key": "115:Kahn Souphanousinphone",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 75,
+"score": 0.88,
+"side": 194
+}
+},
+"kingofthehill.luanne-platter": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Brittany Murphy",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/85/214177.jpg",
+"key": "115:Luanne Platter",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 150,
+"score": 0.84,
+"side": 363
+}
+},
+"kingofthehill.peggy-hill": {
+"source": "TVmaze",
+"show": 115,
+"actor": "Kathy Najimy",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/85/214175.jpg",
+"key": "115:Peggy Hill",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 169,
+"score": 0.83,
+"side": 418
+}
+},
+"marriedwithchildren.al-bundy": {
+"source": "TVmaze",
+"show": 499,
+"actor": "Ed O'Neill",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10312.jpg",
+"key": "499:Al Bundy",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 115,
+"score": 0.95,
+"side": 300
+}
+},
+"marriedwithchildren.bud-bundy": {
+"source": "TVmaze",
+"show": 499,
+"actor": "David Faustino",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10317.jpg",
+"key": "499:Bud Bundy",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 99,
+"score": 0.94,
+"side": 268
+}
+},
+"marriedwithchildren.jefferson-darcy": {
+"source": "TVmaze",
+"show": 499,
+"actor": "Ted McGinley",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10318.jpg",
+"key": "499:Jefferson D'Arcy",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 98,
+"score": 0.94,
+"side": 274
+}
+},
+"marriedwithchildren.kelly-bundy": {
+"source": "TVmaze",
+"show": 499,
+"actor": "Christina Applegate",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10314.jpg",
+"key": "499:Kelly Bundy",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 99,
+"score": 0.91,
+"side": 259
+}
+},
+"marriedwithchildren.marcy-darcy": {
+"source": "TVmaze",
+"show": 499,
+"actor": "Amanda Bearse",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10315.jpg",
+"key": "499:Marcy Rhoades D'Arcy",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 97,
+"score": 0.94,
+"side": 230
+}
+},
+"marriedwithchildren.peg-bundy": {
+"source": "TVmaze",
+"show": 499,
+"actor": "Katey Sagal",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10313.jpg",
+"key": "499:Peg Bundy",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 107,
+"score": 0.92,
+"side": 251
+}
+},
+"marriedwithchildren.steve-rhoades": {
+"source": "TVmaze",
+"show": 499,
+"actor": "David Garrison",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/10316.jpg",
+"key": "499:Steve Rhoades",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 192,
+"score": 0.95,
+"side": 300
+}
+},
+"mash.b-j-hunnicutt": {
+"source": "TVmaze",
+"show": 665,
+"actor": "Mike Farrell",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14731.jpg",
+"key": "665:Captain B. J. Hunnicutt",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 143,
+"score": 0.92,
+"side": 300
+}
+},
+"mash.charles-winchester": {
+"source": "TVmaze",
+"show": 665,
+"actor": "David Ogden Stiers",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14739.jpg",
+"key": "665:Major Charles Emerson Winchester III",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 195,
+"score": 0.94,
+"side": 300
+}
+},
+"mash.colonel-potter": {
+"source": "TVmaze",
+"show": 665,
+"actor": "Harry Morgan",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14735.jpg",
+"key": "665:Colonel Sherman T. Potter",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 112,
+"score": 0.94,
+"side": 283
+}
+},
+"mash.father-mulcahy": {
+"source": "TVmaze",
+"show": 665,
+"actor": "William Christopher",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14737.jpg",
+"key": "665:Father John Patrick Francis Mulcahy",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 129,
+"score": 0.92,
+"side": 300
+}
+},
+"mash.frank-burns": {
+"source": "TVmaze",
+"show": 665,
+"actor": "Larry Linville",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/20/51519.jpg",
+"key": "665:Major Franklin Delano Marion Burns",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 76,
+"score": 0.94,
+"side": 189
+}
+},
+"mash.hawkeye-pierce": {
+"source": "TVmaze",
+"show": 665,
+"actor": "Alan Alda",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14729.jpg",
+"key": "665:Captain Benjamin Franklin \"Hawkeye\" Pierce",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 113,
+"score": 0.95,
+"side": 294
+}
+},
+"mash.hot-lips-houlihan": {
+"source": "TVmaze",
+"show": 665,
+"actor": "Loretta Swit",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14734.jpg",
+"key": "665:Major Margaret J. \"Hot Lips\" Houlihan",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 85,
+"score": 0.92,
+"side": 206
+}
+},
+"mash.max-klinger": {
+"source": "TVmaze",
+"show": 665,
+"actor": "Jamie Farr",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/20/51518.jpg",
+"key": "665:Corporal / Sergeant Maxwell Q. Klinger",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 110,
+"score": 0.93,
+"side": 240
+}
+},
+"mash.radar-oreilly": {
+"source": "TVmaze",
+"show": 665,
+"actor": "Gary Burghoff",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/5/14732.jpg",
+"key": "665:Corporal Walter Eugene \"Radar\" O'Reilly",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 82,
+"score": 0.94,
+"side": 192
+}
+},
+"mash.trapper-john": {
+"source": "TVmaze",
+"show": 665,
+"actor": "Wayne Rogers",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/20/51520.jpg",
+"key": "665:Captain John Francis Xavier \"Trapper\" McIntyre",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 75,
+"score": 0.94,
+"side": 191
+}
+},
+"office.andy-bernard": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Ed Helms",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11334.jpg",
+"key": "526:Andy Bernard",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 72,
+"score": 0.93,
+"side": 204
+}
+},
+"office.angela-martin": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Angela Kinsey",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11336.jpg",
+"key": "526:Angela Martin",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 103,
+"score": 0.95,
+"side": 298
+}
+},
+"office.creed-bratton": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Creed Bratton",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/496/1240157.jpg",
+"key": "526:Creed Bratton",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 122,
+"score": 0.94,
+"side": 238
+}
+},
+"office.dwight-schrute": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Rainn Wilson",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11326.jpg",
+"key": "526:Dwight Kurt Schrute",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 49,
+"score": 0.92,
+"side": 140
+}
+},
+"office.jim-halpert": {
+"source": "TVmaze",
+"show": 526,
+"actor": "John Krasinski",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11324.jpg",
+"key": "526:Jim Halpert",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 65,
+"score": 0.94,
+"side": 166
+}
+},
+"office.kelly-kapoor": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Mindy Kaling",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11332.jpg",
+"key": "526:Kelly Kapoor",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 74,
+"score": 0.94,
+"side": 175
+}
+},
+"office.kevin-malone": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Brian Baumgartner",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11339.jpg",
+"key": "526:Kevin Malone",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 61,
+"score": 0.93,
+"side": 159
+}
+},
+"office.meredith-palmer": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Kate Flannery",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11333.jpg",
+"key": "526:Meredith Palmer",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 74,
+"score": 0.93,
+"side": 203
+}
+},
+"office.oscar-martinez": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Oscar Nuñez",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11338.jpg",
+"key": "526:Oscar Martinez",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 84,
+"score": 0.93,
+"side": 247
+}
+},
+"office.pam-beesly": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Jenna Fischer",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11325.jpg",
+"key": "526:Pam Beesly",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 70,
+"score": 0.93,
+"side": 197
+}
+},
+"office.phyllis-lapin-vance": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Phyllis Smith",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11335.jpg",
+"key": "526:Phyllis Lapin-Vance",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 72,
+"score": 0.93,
+"side": 177
+}
+},
+"office.stanley-hudson": {
+"source": "TVmaze",
+"show": 526,
+"actor": "Leslie David Baker",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11340.jpg",
+"key": "526:Stanley Hudson",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 108,
+"score": 0.9,
+"side": 258
+}
+},
+"powerrangers.adam-park": {
+"source": "TVmaze",
+"show": 794,
+"actor": "Johnny Yong Bosch",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15549.jpg",
+"key": "794:Adam Park",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 119,
+"score": 0.94,
+"side": 300
+}
+},
+"powerrangers.aisha-campbell": {
+"source": "TVmaze",
+"show": 794,
+"actor": "Karan Ashley",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15553.jpg",
+"key": "794:Aisha Campbell",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 70,
+"score": 0.93,
+"side": 175
+}
+},
+"powerrangers.billy-cranston": {
+"source": "TVmaze",
+"show": 794,
+"actor": "David Yost",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15526.jpg",
+"key": "794:Billy Cranston",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 129,
+"score": 0.95,
+"side": 300
+}
+},
+"powerrangers.bulk": {
+"source": "TVmaze",
+"show": 794,
+"actor": "Paul Schrier",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15546.jpg",
+"key": "794:Farkas 'Bulk' Bulkmeier",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 135,
+"score": 0.92,
+"side": 300
+}
+},
+"powerrangers.jason-lee-scott": {
+"source": "TVmaze",
+"show": 794,
+"actor": "Austin St. John",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15535.jpg",
+"key": "794:Jason Lee Scott",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 85,
+"score": 0.93,
+"side": 221
+}
+},
+"powerrangers.kimberly-hart": {
+"source": "TVmaze",
+"show": 794,
+"actor": "Amy Jo Johnson",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15530.jpg",
+"key": "794:Kimberly Hart",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 89,
+"score": 0.92,
+"side": 225
+}
+},
+"powerrangers.rocky-desantos": {
+"source": "TVmaze",
+"show": 794,
+"actor": "Steve Cardenas",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15552.jpg",
+"key": "794:Rocky DeSantos",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 63,
+"score": 0.93,
+"side": 157
+}
+},
+"powerrangers.tommy-oliver": {
+"source": "TVmaze",
+"show": 794,
+"actor": "Jason David Frank",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15525.jpg",
+"key": "794:Tommy Oliver",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 101,
+"score": 0.94,
+"side": 277
+}
+},
+"powerrangers.trini-kwan": {
+"source": "TVmaze",
+"show": 794,
+"actor": "Thuy Trang",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15527.jpg",
+"key": "794:Trini Kwan",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 175,
+"score": 0.94,
+"side": 300
+}
+},
+"powerrangers.zack-taylor": {
+"source": "TVmaze",
+"show": 794,
+"actor": "Walter Jones",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/6/15532.jpg",
+"key": "794:Zack Taylor",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 84,
+"score": 0.92,
+"side": 198
+}
+},
+"rugrats.angelica-pickles": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Cheryl Chase",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181297.jpg",
+"key": "421:Angelica Pickles",
+"crop": {
+"face": false,
+"side": 332
+}
+},
+"rugrats.chas-finster": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Michael Bell",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181304.jpg",
+"key": "421:Charles \"Chas\" Finster",
+"crop": {
+"face": false,
+"side": 160
+}
+},
+"rugrats.chuckie-finster": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Christine Cavanaugh",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181306.jpg",
+"key": "421:Charles \"Chuckie\" Finster",
+"crop": {
+"face": false,
+"side": 332
+}
+},
+"rugrats.didi-pickles": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Melanie Chartoff",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181298.jpg",
+"key": "421:Diane \"Didi\" Pickles",
+"crop": {
+"face": false,
+"side": 330
+}
+},
+"rugrats.dil-pickles": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Tara Strong",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181313.jpg",
+"key": "421:Dylan \"Dil\" Pickles",
+"crop": {
+"face": false,
+"side": 135
+}
+},
+"rugrats.drew-pickles": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Michael Bell",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181302.jpg",
+"key": "421:Andrew \"Drew\" Pickles",
+"crop": {
+"face": false,
+"side": 250
+}
+},
+"rugrats.grandpa-lou": {
+"source": "TVmaze",
+"show": 421,
+"actor": "David Doyle",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181311.jpg",
+"key": "421:Louis \"Lou\" Pickles aka \"Grandpa\"",
+"crop": {
+"face": false,
+"side": 331
+}
+},
+"rugrats.kimi-watanabe-finster": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Dionne Quan",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181308.jpg",
+"key": "421:Kimberly \"Kimi\" Watanabe-Finster",
+"crop": {
+"face": false,
+"side": 332
+}
+},
+"rugrats.lil-deville": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Kath Soucie",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181319.jpg",
+"key": "421:Lillian Marie Jill \"Lil\" DeVille",
+"crop": {
+"face": false,
+"side": 150
+}
+},
+"rugrats.phil-deville": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Kath Soucie",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181315.jpg",
+"key": "421:Phillip \"Phil\" DeVille",
+"crop": {
+"face": false,
+"side": 309
+}
+},
+"rugrats.stu-pickles": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Jack Riley",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181301.jpg",
+"key": "421:Stuart \"Stu\" Pickles",
+"crop": {
+"face": false,
+"side": 640
+}
+},
+"rugrats.tommy-pickles": {
+"source": "TVmaze",
+"show": 421,
+"actor": "Elizabeth Daily",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/72/181305.jpg",
+"key": "421:Thomas \"Tommy\" Pickles",
+"crop": {
+"face": false,
+"side": 188
+}
+},
+"savedbythebell.a-c-slater": {
+"source": "TVmaze",
+"show": 1252,
+"actor": "Mario Lopez",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/142/355515.jpg",
+"key": "1252:A.C. Slater",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 89,
+"score": 0.93,
+"side": 233
+}
+},
+"savedbythebell.jessie-spano": {
+"source": "TVmaze",
+"show": 1252,
+"actor": "Elizabeth Berkley",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17949.jpg",
+"key": "1252:Jessie Spano",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 184,
+"score": 0.94,
+"side": 300
+}
+},
+"savedbythebell.kelly-kapowski": {
+"source": "TVmaze",
+"show": 1252,
+"actor": "Tiffani Thiessen",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17945.jpg",
+"key": "1252:Kelly Kapowski",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 107,
+"score": 0.95,
+"side": 258
+}
+},
+"savedbythebell.lisa-turtle": {
+"source": "TVmaze",
+"show": 1252,
+"actor": "Lark Voorhies",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17947.jpg",
+"key": "1252:Lisa Turtle",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 81,
+"score": 0.93,
+"side": 202
+}
+},
+"savedbythebell.max": {
+"source": "TVmaze",
+"show": 1252,
+"actor": "Ed Alonzo",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17946.jpg",
+"key": "1252:Max",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 140,
+"score": 0.92,
+"side": 300
+}
+},
+"savedbythebell.mr-belding": {
+"source": "TVmaze",
+"show": 1252,
+"actor": "Dennis Haskins",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17950.jpg",
+"key": "1252:Principal Richard Belding",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 95,
+"score": 0.94,
+"side": 256
+}
+},
+"savedbythebell.screech-powers": {
+"source": "TVmaze",
+"show": 1252,
+"actor": "Dustin Diamond",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17948.jpg",
+"key": "1252:Screech Powers",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 79,
+"score": 0.93,
+"side": 215
+}
+},
+"savedbythebell.tori-scott": {
+"source": "TVmaze",
+"show": 1252,
+"actor": "Leanna Creel",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/252/630143.jpg",
+"key": "1252:Tori Scott",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 340,
+"score": 0.94,
+"side": 855
+}
+},
+"savedbythebell.zack-morris": {
+"source": "TVmaze",
+"show": 1252,
+"actor": "Mark-Paul Gosselaar",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/7/17944.jpg",
+"key": "1252:Zack Morris",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 65,
+"score": 0.92,
+"side": 157
+}
+},
+"smallville.chloe-sullivan": {
+"source": "TVmaze",
+"show": 435,
+"actor": "Allison Mack",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/8999.jpg",
+"key": "435:Chloe Sullivan",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 88,
+"score": 0.92,
+"side": 224
+}
+},
+"smallville.clark-kent": {
+"source": "TVmaze",
+"show": 435,
+"actor": "Tom Welling",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/8997.jpg",
+"key": "435:Clark Kent",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 86,
+"score": 0.93,
+"side": 225
+}
+},
+"smallville.jonathan-kent": {
+"source": "TVmaze",
+"show": 435,
+"actor": "John Schneider",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/9009.jpg",
+"key": "435:Jonathan Kent",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 91,
+"score": 0.93,
+"side": 249
+}
+},
+"smallville.lana-lang": {
+"source": "TVmaze",
+"show": 435,
+"actor": "Kristin Kreuk",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/9011.jpg",
+"key": "435:Lana Lang",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 80,
+"score": 0.9,
+"side": 205
+}
+},
+"smallville.lex-luthor": {
+"source": "TVmaze",
+"show": 435,
+"actor": "Michael Rosenbaum",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/9008.jpg",
+"key": "435:Lex Luthor",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 84,
+"score": 0.92,
+"side": 259
+}
+},
+"smallville.lionel-luthor": {
+"source": "TVmaze",
+"show": 435,
+"actor": "John Glover",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/9006.jpg",
+"key": "435:Lionel Luthor",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 87,
+"score": 0.92,
+"side": 235
+}
+},
+"smallville.lois-lane": {
+"source": "TVmaze",
+"show": 435,
+"actor": "Erica Durance",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/8998.jpg",
+"key": "435:Lois Lane",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 73,
+"score": 0.94,
+"side": 190
+}
+},
+"smallville.martha-kent": {
+"source": "TVmaze",
+"show": 435,
+"actor": "Annette O'Toole",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/9012.jpg",
+"key": "435:Martha Kent",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 93,
+"score": 0.93,
+"side": 246
+}
+},
+"smallville.oliver-queen": {
+"source": "TVmaze",
+"show": 435,
+"actor": "Justin Hartley",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/9001.jpg",
+"key": "435:Oliver Queen / Green Arrow",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 103,
+"score": 0.94,
+"side": 283
+}
+},
+"smallville.pete-ross": {
+"source": "TVmaze",
+"show": 435,
+"actor": "Sam Jones III",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/3/9010.jpg",
+"key": "435:Pete Ross",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 92,
+"score": 0.94,
+"side": 242
+}
+},
+"sopranos.a-j-soprano": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Robert Iler",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11355.jpg",
+"key": "527:Anthony Soprano",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 159,
+"score": 0.95,
+"side": 300
+}
+},
+"sopranos.adriana-la-cerva": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Drea de Matteo",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11353.jpg",
+"key": "527:Adriana La Cerva",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 140,
+"score": 0.93,
+"side": 300
+}
+},
+"sopranos.big-pussy": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Vincent Pastore",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11358.jpg",
+"key": "527:Salvatore \"Big Pussy\" Bonpensiero",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 98,
+"score": 0.94,
+"side": 254
+}
+},
+"sopranos.bobby-bacala": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Steven R. Schirripa",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11359.jpg",
+"key": "527:Bobby \"Bacala\" Baccalieri",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 59,
+"score": 0.91,
+"side": 149
+}
+},
+"sopranos.carmela-soprano": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Edie Falco",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11343.jpg",
+"key": "527:Carmela Soprano",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 175,
+"score": 0.93,
+"side": 300
+}
+},
+"sopranos.christopher-moltisanti": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Michael Imperioli",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11346.jpg",
+"key": "527:Christopher Moltisanti",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 129,
+"score": 0.94,
+"side": 300
+}
+},
+"sopranos.dr-jennifer-melfi": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Lorraine Bracco",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11349.jpg",
+"key": "527:Dr. Jennifer Melfi",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 142,
+"score": 0.95,
+"side": 300
+}
+},
+"sopranos.meadow-soprano": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Jamie-Lynn Sigler",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11356.jpg",
+"key": "527:Meadow Soprano",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 172,
+"score": 0.95,
+"side": 300
+}
+},
+"sopranos.paulie-walnuts": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Tony Sirico",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11354.jpg",
+"key": "527:Paulie 'Walnuts' Gualtieri",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 73,
+"score": 0.94,
+"side": 207
+}
+},
+"sopranos.silvio-dante": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Steven Van Zandt",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11351.jpg",
+"key": "527:Silvio Dante",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 201,
+"score": 0.94,
+"side": 300
+}
+},
+"sopranos.tony-soprano": {
+"source": "TVmaze",
+"show": 527,
+"actor": "James Gandolfini",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11342.jpg",
+"key": "527:Tony Soprano",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 177,
+"score": 0.93,
+"side": 300
+}
+},
+"sopranos.uncle-junior": {
+"source": "TVmaze",
+"show": 527,
+"actor": "Dominic Chianese",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/4/11344.jpg",
+"key": "527:Corrado \"Junior\" Soprano",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 122,
+"score": 0.9,
+"side": 300
+}
+},
+"southpark.butters-stotch": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Matt Stone",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/90/227355.jpg",
+"key": "112:Butters Stotch",
+"crop": {
+"face": false,
+"side": 350
+}
+},
+"southpark.eric-cartman": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Trey Parker",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/21/54631.jpg",
+"key": "112:Eric Theodore Cartman",
+"crop": {
+"face": false,
+"side": 253
+}
+},
+"southpark.gerald-broflovski": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Matt Stone",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/402/1006704.jpg",
+"key": "112:Gerald Broflovski",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 270,
+"score": 0.87,
+"side": 412
+}
+},
+"southpark.kenny-mckormick": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Matt Stone",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/1061.jpg",
+"key": "112:Kenny McKormick",
+"crop": {
+"face": false,
+"side": 1500
+}
+},
+"southpark.kyle-broflovski": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Matt Stone",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/0/1060.jpg",
+"key": "112:Kyle Broflovski",
+"crop": {
+"face": false,
+"side": 844
+}
+},
+"southpark.liane-cartman": {
+"source": "TVmaze",
+"show": 112,
+"actor": "April Stewart",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/402/1006709.jpg",
+"key": "112:Liane Cartman",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 225,
+"score": 0.88,
+"side": 354
+}
+},
+"southpark.mr-garrison": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Trey Parker",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/402/1006706.jpg",
+"key": "112:Mr. Garrison",
+"crop": {
+"face": false,
+"side": 459
+}
+},
+"southpark.mr-mackey": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Trey Parker",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/90/227348.jpg",
+"key": "112:Mr. Mackey",
+"crop": {
+"face": false,
+"side": 296
+}
+},
+"southpark.randy-marsh": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Trey Parker",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/402/1006705.jpg",
+"key": "112:Randy Marsh",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 253,
+"score": 0.82,
+"side": 428
+}
+},
+"southpark.sharon-marsh": {
+"source": "TVmaze",
+"show": 112,
+"actor": "April Stewart",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/402/1006703.jpg",
+"key": "112:Sharon Marsh",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 234,
+"score": 0.82,
+"side": 439
+}
+},
+"southpark.sheila-broflovski": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Mary Kay Bergman",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/402/1006707.jpg",
+"key": "112:Sheila Broflovski",
+"crop": {
+"face": false,
+"side": 643
+}
+},
+"southpark.stan-marsh": {
+"source": "TVmaze",
+"show": 112,
+"actor": "Trey Parker",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/402/1006725.jpg",
+"key": "112:Stan Marsh",
+"crop": {
+"face": false,
+"side": 664
+}
+},
+"spongebob.barnacle-boy": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Tim Conway",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/240246.jpg",
+"key": "713:Barnacle Boy",
+"crop": {
+"face": false,
+"side": 128
+}
+},
+"spongebob.gary": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Tom Kenny",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/240248.jpg",
+"key": "713:Gary",
+"crop": {
+"face": false,
+"side": 236
+}
+},
+"spongebob.mermaid-man": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Ernest Borgnine",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/240251.jpg",
+"key": "713:Mermaid Man",
+"crop": {
+"face": false,
+"side": 282
+}
+},
+"spongebob.mr-krabs": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Clancy Brown",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/240253.jpg",
+"key": "713:Mr. Eugene H. Krabs",
+"crop": {
+"face": false,
+"side": 180
+}
+},
+"spongebob.mrs-puff": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Mary Jo Catlett",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/240244.jpg",
+"key": "713:Mrs. Puff",
+"crop": {
+"face": false,
+"side": 558
+}
+},
+"spongebob.patrick-star": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Bill Fagerbakke",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/240249.jpg",
+"key": "713:Patrick Star",
+"crop": {
+"face": false,
+"side": 299
+}
+},
+"spongebob.plankton": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Mr. Lawrence",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/583/1458007.jpg",
+"key": "713:Plankton",
+"crop": {
+"face": false,
+"side": 460
+}
+},
+"spongebob.sandy-cheeks": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Carolyn Lawrence",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/240252.jpg",
+"key": "713:Sandy Cheeks",
+"crop": {
+"face": false,
+"side": 200
+}
+},
+"spongebob.spongebob-squarepants": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Tom Kenny",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/485/1212605.jpg",
+"key": "713:SpongeBob SquarePants",
+"crop": {
+"face": false,
+"side": 403
+}
+},
+"spongebob.squidward-tentacles": {
+"source": "TVmaze",
+"show": 713,
+"actor": "Rodger Bumpass",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/96/240250.jpg",
+"key": "713:Squidward Tentacles",
+"crop": {
+"face": false,
+"side": 256
+}
+},
+"tna.abyss": {
+"source": "Wikimedia Commons",
+"file": "File:Abyss posing at Alpha1.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Abyss_posing_at_Alpha1.jpg",
+"author": "Tabercil",
+"license": "CC BY-SA 3.0",
+"year": 2018,
+"key": "Abyss",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 237,
+"score": 0.84,
+"side": 657
+}
+},
+"tna.aj-styles": {
+"source": "Wikimedia Commons",
+"file": "File:A.J. Styles03 tna 2010.JPG",
+"page": "https://commons.wikimedia.org/wiki/File:A.J._Styles03_tna_2010.JPG",
+"author": "Chatsam",
+"license": "CC BY-SA 3.0",
+"year": 2010,
+"key": "AJ Styles",
+"crop": {
+"face": true,
+"faces": 2,
+"fw": 82,
+"score": 0.93,
+"side": 193
+}
+},
+"tna.alex-shelley": {
+"source": "Wikimedia Commons",
+"file": "File:Alex Shelley October 2010 (cropped).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Alex_Shelley_October_2010_(cropped).jpg",
+"author": "daysofthundr46",
+"license": "CC BY-SA 2.0",
+"year": 2010,
+"key": "Alex Shelley",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 129,
+"score": 0.93,
+"side": 340
+}
+},
+"tna.awesome-kong": {
+"source": "Wikimedia Commons",
+"file": "File:Kong and Saeed Chicago, IL 121208.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Kong_and_Saeed_Chicago,_IL_121208.jpg",
+"author": "Mshake3",
+"license": "CC BY-SA 3.0",
+"year": 2008,
+"key": "Awesome Kong",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 67,
+"score": 0.85,
+"side": 232
+}
+},
+"tna.chris-sabin": {
+"source": "Wikimedia Commons",
+"file": "File:Chris Sabin.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Chris_Sabin.jpg",
+"author": "Alex Shelley and Chris Sabin.jpg: Tabercil derivative work: TheHellraiser",
+"license": "CC BY-SA 2.0",
+"year": 2008,
+"key": "Chris Sabin",
+"crop": {
+"face": true,
+"faces": 2,
+"fw": 139,
+"score": 0.92,
+"side": 403
+}
+},
+"tna.christopher-daniels": {
+"source": "Wikimedia Commons",
+"file": "File:Daniels.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Daniels.jpg",
+"author": "S.P. Sullivan",
+"license": "CC BY 2.0",
+"year": 2009,
+"key": "Christopher Daniels",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 51,
+"score": 0.91,
+"side": 129
+}
+},
+"tna.gail-kim": {
+"source": "Wikimedia Commons",
+"file": "File:Gail Kim 2011.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Gail_Kim_2011.jpg",
+"author": "Mike Kalasnik",
+"license": "CC BY-SA 2.0",
+"year": 2011,
+"key": "Gail Kim",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 276,
+"score": 0.93,
+"side": 640
+}
+},
+"tna.james-storm": {
+"source": "Wikimedia Commons",
+"file": "File:James Storm Nov 2015 (cropped).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:James_Storm_Nov_2015_(cropped).jpg",
+"author": "Tabercil",
+"license": "CC BY-SA 3.0",
+"year": 2015,
+"key": "James Storm",
+"crop": {
+"face": true,
+"faces": 3,
+"fw": 325,
+"score": 0.91,
+"side": 853
+}
+},
+"tna.jay-lethal": {
+"source": "Wikimedia Commons",
+"file": "File:Jay Lethal July 2010 (cropped).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Jay_Lethal_July_2010_(cropped).jpg",
+"author": "daysofthundr46",
+"license": "CC BY-SA 2.0",
+"year": 2010,
+"key": "Jay Lethal",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 194,
+"score": 0.93,
+"side": 584
+}
+},
+"tna.jeff-jarrett": {
+"source": "Wikimedia Commons",
+"file": "File:Jeff Jarrett.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Jeff_Jarrett.jpg",
+"author": "Mshake3 at English Wikipedia",
+"license": "Public domain",
+"year": 2007,
+"key": "Jeff Jarrett",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 278,
+"score": 0.93,
+"side": 769
+}
+},
+"tna.robert-roode": {
+"source": "Wikimedia Commons",
+"file": "File:Bobby Roode BFG 2015.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Bobby_Roode_BFG_2015.jpg",
+"author": "Mike Kalasnik",
+"license": "CC BY-SA 2.0",
+"year": 2015,
+"key": "Robert Roode",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 67,
+"score": 0.94,
+"side": 171
+}
+},
+"tna.samoa-joe": {
+"source": "Wikimedia Commons",
+"file": "File:Samoa Joe TNA Champion Sep 2008.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Samoa_Joe_TNA_Champion_Sep_2008.jpg",
+"author": "daysofthundr46",
+"license": "CC BY-SA 2.0",
+"year": 2008,
+"key": "Samoa Joe",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 57,
+"score": 0.93,
+"side": 163
+}
+},
+"wcw.booker-t": {
+"source": "Wikimedia Commons",
+"file": "File:Booker T.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Booker_T.jpg",
+"author": "shstrng",
+"license": "CC BY 2.0",
+"year": 2008,
+"key": "Booker T",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 235,
+"score": 0.92,
+"side": 723
+}
+},
+"wcw.bret-hart": {
+"source": "Wikimedia Commons",
+"file": "File:Bret Hart in 1994 b.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Bret_Hart_in_1994_b.jpg",
+"author": "File:Bret Hart in 1994.jpg: GaryColemanFan (talk) derivative work: Georgfotoart",
+"license": "CC BY-SA 3.0",
+"year": 2008,
+"key": "Bret Hart",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 97,
+"score": 0.88,
+"side": 251
+}
+},
+"wcw.diamond-dallas-page": {
+"source": "Wikimedia Commons",
+"file": "File:Diamond Dallas Page 2008 (cropped).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Diamond_Dallas_Page_2008_(cropped).jpg",
+"author": "Spc. George Welcome",
+"license": "Public domain",
+"year": 2008,
+"key": "Diamond Dallas Page",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 134,
+"score": 0.94,
+"side": 322
+}
+},
+"wcw.goldberg": {
+"source": "Wikimedia Commons",
+"file": "File:Goldberg WWE HOF 2018 crop.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Goldberg_WWE_HOF_2018_crop.jpg",
+"author": "Shared Account",
+"license": "CC BY-SA 2.0",
+"year": 2018,
+"key": "Goldberg",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 122,
+"score": 0.93,
+"side": 307
+}
+},
+"wcw.hulk-hogan": {
+"source": "Wikimedia Commons",
+"file": "File:Hulk Hogan.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Hulk_Hogan.jpg",
+"author": "Petty Officer 1st Class Kristin Fitzsimmons, USN",
+"license": "Public domain",
+"year": 2005,
+"key": "Hulk Hogan",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 241,
+"score": 0.93,
+"side": 638
+}
+},
+"wcw.kevin-nash": {
+"source": "Wikimedia Commons",
+"file": "File:The TNA Legends Kevin Nash.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:The_TNA_Legends_Kevin_Nash.jpg",
+"author": "Ming",
+"license": "CC BY-SA 2.0",
+"year": 2009,
+"key": "Kevin Nash",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 73,
+"score": 0.91,
+"side": 188
+}
+},
+"wcw.lex-luger": {
+"source": "Wikimedia Commons",
+"file": "File:Lex Luger 1998.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Lex_Luger_1998.jpg",
+"author": "Dr Darin Davis",
+"license": "CC BY 2.0",
+"year": 2012,
+"key": "Lex Luger",
+"crop": {
+"face": true,
+"faces": 2,
+"fw": 168,
+"score": 0.91,
+"side": 394
+}
+},
+"wcw.randy-savage": {
+"source": "Wikimedia Commons",
+"file": "File:Randy Savage 1986.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Randy_Savage_1986.jpg",
+"author": "Rob DiCaterino from Jersey City, NJ, USA",
+"license": "CC BY 2.0",
+"year": 1986,
+"key": "Randy Savage",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 256,
+"score": 0.92,
+"side": 664
+}
+},
+"wcw.rey-mysterio-jr": {
+"source": "Wikimedia Commons",
+"file": "File:MysterioTagChamp4.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:MysterioTagChamp4.jpg",
+"author": "static",
+"license": "CC BY-SA 2.0",
+"year": 2005,
+"key": "Rey Mysterio Jr.",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 76,
+"score": 0.87,
+"side": 181
+}
+},
+"wcw.ric-flair": {
+"source": "Wikimedia Commons",
+"file": "File:Rick Flair 1996.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Rick_Flair_1996.jpg",
+"author": "John Mathew Smith &amp; www.celebrity-photos.com from Laurel Maryland, USA",
+"license": "CC BY-SA 2.0",
+"year": 1997,
+"key": "Ric Flair",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 374,
+"score": 0.9,
+"side": 897
+}
+},
+"wcw.scott-hall": {
+"source": "Wikimedia Commons",
+"file": "File:Scott Hall with Paul.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Scott_Hall_with_Paul.jpg",
+"author": "Paul Billets",
+"license": "CC BY-SA 4.0",
+"year": 2022,
+"key": "Scott Hall",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 394,
+"score": 0.92,
+"side": 773
+}
+},
+"wcw.sting": {
+"source": "Wikimedia Commons",
+"file": "File:Stingtna.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Stingtna.jpg",
+"author": "Mshake3 at English Wikipedia",
+"license": "CC BY 3.0",
+"year": 2007,
+"key": "Sting",
+"crop": {
+"face": true,
+"faces": 2,
+"fw": 47,
+"score": 0.87,
+"side": 123
+}
+},
+"wwf.chris-jericho": {
+"source": "Wikimedia Commons",
+"file": "File:Chris Jericho .jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Chris_Jericho_.jpg",
+"author": "jorgebueno",
+"license": "CC BY-SA 2.0",
+"year": 2009,
+"key": "Chris Jericho",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 160,
+"score": 0.9,
+"side": 431
+}
+},
+"wwf.chyna": {
+"source": "Wikimedia Commons",
+"file": "File:Chyna.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Chyna.jpg",
+"author": "Aaron Evans, ae! at Flickr",
+"license": "CC BY-SA 3.0",
+"year": 1997,
+"key": "Chyna",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 83,
+"score": 0.91,
+"side": 207
+}
+},
+"wwf.kane": {
+"source": "Wikimedia Commons",
+"file": "File:Kane-Undertaker.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Kane-Undertaker.jpg",
+"author": "Islam90",
+"license": "CC BY-SA 4.0",
+"year": 2021,
+"key": "Kane",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 105,
+"score": 0.89,
+"side": 294
+}
+},
+"wwf.kurt-angle": {
+"source": "Wikimedia Commons",
+"file": "File:WON Wrestler of the Year Winners.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:WON_Wrestler_of_the_Year_Winners.jpg",
+"author": "TheHellraiser",
+"license": "Public domain",
+"year": null,
+"key": "Kurt Angle",
+"crop": {
+"face": true,
+"faces": 2,
+"fw": 43,
+"score": 0.92,
+"side": 115
+}
+},
+"wwf.lita": {
+"source": "Wikimedia Commons",
+"file": "File:Amy \"Lita\" Dumas.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Amy_%22Lita%22_Dumas.jpg",
+"author": "ae! from arlington, USA",
+"license": "CC BY-SA 2.0",
+"year": 2007,
+"key": "Lita",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 156,
+"score": 0.94,
+"side": 406
+}
+},
+"wwf.mick-foley": {
+"source": "Wikimedia Commons",
+"file": "File:Mick Foley Photo Op GalaxyCon Oklahoma City 2024.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Mick_Foley_Photo_Op_GalaxyCon_Oklahoma_City_2024.jpg",
+"author": "Super Festivals from Ft. Lauderdale, USA",
+"license": "CC BY 2.0",
+"year": 2024,
+"key": "Mick Foley",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 331,
+"score": 0.93,
+"side": 822
+}
+},
+"wwf.shawn-michaels": {
+"source": "Wikimedia Commons",
+"file": "File:Shawn Michaels (30045287538).jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Shawn_Michaels_(30045287538).jpg",
+"author": "Super Festivals from Ft. Lauderdale, USA",
+"license": "CC BY 2.0",
+"year": 2018,
+"key": "Shawn Michaels",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 261,
+"score": 0.94,
+"side": 658
+}
+},
+"wwf.stone-cold-steve-austin": {
+"source": "Wikimedia Commons",
+"file": "File:Austinentrance.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Austinentrance.jpg",
+"author": "The original uploader was Mshake3 at English Wikipedia.",
+"license": "CC BY-SA 2.5",
+"year": 2007,
+"key": "Stone Cold Steve Austin",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 94,
+"score": 0.92,
+"side": 229
+}
+},
+"wwf.the-rock": {
+"source": "Wikimedia Commons",
+"file": "File:Intercontinental Champion THE ROCK b.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Intercontinental_Champion_THE_ROCK_b.jpg",
+"author": "File:Intercontinental Champion THE ROCK.jpg: Mandy Coombes derivative work: Georgfotoart",
+"license": "CC BY-SA 2.0",
+"year": 1998,
+"key": "The Rock",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 203,
+"score": 0.92,
+"side": 585
+}
+},
+"wwf.the-undertaker": {
+"source": "Wikimedia Commons",
+"file": "File:*The Undertaker au Chili.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:*The_Undertaker_au_Chili.jpg",
+"author": "Felipe Bascuñan",
+"license": "CC BY-SA 2.0",
+"year": 2008,
+"key": "The Undertaker",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 106,
+"score": 0.91,
+"side": 334
+}
+},
+"wwf.triple-h": {
+"source": "Wikimedia Commons",
+"file": "File:Triple H Relaxed Melbourne 10.11.2007.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:Triple_H_Relaxed_Melbourne_10.11.2007.jpg",
+"author": "Jjron",
+"license": "CC BY-SA 3.0",
+"year": 2007,
+"key": "Triple H",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 74,
+"score": 0.87,
+"side": 213
+}
+},
+"wwf.x-pac": {
+"source": "Wikimedia Commons",
+"file": "File:X-Pac 111007.jpg",
+"page": "https://commons.wikimedia.org/wiki/File:X-Pac_111007.jpg",
+"author": "Mshake3. Taken, rotated, cropped, and uploaded by me.",
+"license": "CC BY 3.0",
+"year": 2007,
+"key": "X-Pac",
+"crop": {
+"face": true,
+"faces": 3,
+"fw": 200,
+"score": 0.92,
+"side": 559
+}
+},
+"xmen.cyclops": {
+"source": "TVmaze",
+"show": 472,
+"actor": "Norm Spencer",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/287/718722.jpg",
+"key": "472:Cyclops",
+"crop": {
+"face": false,
+"side": 439
+}
+},
+"xmen.gambit": {
+"source": "TVmaze",
+"show": 472,
+"actor": "Chris Potter",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/287/718714.jpg",
+"key": "472:Gambit",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 134,
+"score": 0.89,
+"side": 380
+}
+},
+"xmen.jean-grey": {
+"source": "TVmaze",
+"show": 472,
+"actor": "Catherine Disher",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/287/718718.jpg",
+"key": "472:Jean Grey",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 86,
+"score": 0.92,
+"side": 254
+}
+},
+"xmen.jubilee": {
+"source": "TVmaze",
+"show": 472,
+"actor": "Alyson Court",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/287/718716.jpg",
+"key": "472:Jubilee",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 148,
+"score": 0.9,
+"side": 348
+}
+},
+"xmen.professor-x": {
+"source": "TVmaze",
+"show": 472,
+"actor": "Cedric Smith",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/287/718719.jpg",
+"key": "472:Professor X",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 105,
+"score": 0.9,
+"side": 261
+}
+},
+"xmen.rogue": {
+"source": "TVmaze",
+"show": 472,
+"actor": "Lenore Zann",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/287/718721.jpg",
+"key": "472:Rogue",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 77,
+"score": 0.91,
+"side": 213
+}
+},
+"xmen.storm": {
+"source": "TVmaze",
+"show": 472,
+"actor": "Alison Sealy-Smith",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/287/718715.jpg",
+"key": "472:Storm",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 99,
+"score": 0.84,
+"side": 233
+}
+},
+"xmen.the-beast": {
+"source": "TVmaze",
+"show": 472,
+"actor": "George Buza",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/287/718720.jpg",
+"key": "472:The Beast",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 123,
+"score": 0.89,
+"side": 311
+}
+},
+"xmen.wolverine": {
+"source": "TVmaze",
+"show": 472,
+"actor": "Cal Dodd",
+"image": "https://static.tvmaze.com/uploads/images/original_untouched/287/718717.jpg",
+"key": "472:Wolverine",
+"crop": {
+"face": true,
+"faces": 1,
+"fw": 70,
+"score": 0.9,
+"side": 201
+}
+}
+}
