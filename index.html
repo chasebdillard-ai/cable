@@ -82,7 +82,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="ext.js?v=0f740381" defer></script>
 <script src="preview/app.js?v=32770fcd" defer></script>
 <script src="preview/x/tvback.js?v=bc44e7a5" defer></script>
-<script src="preview/x/tvresume.js?v=aa5edf6e" defer></script>
+<script src="preview/x/tvresume.js?v=f54b1e90" defer></script>
 <script src="preview/x/settings.js?v=642d6c26" defer></script>
 <script src="preview/x/themes.js?v=1dc42976" defer></script>
 <script src="preview/x/account.js?v=78bba374" defer></script>
@@ -128,11 +128,13 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="preview/x/guidex.js?v=f3131920" defer></script>
 <script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=90429250").catch(function () {}); });</script>
 <script>/* Prism at the root (2026-12-31): a screen left open (TV apps, home-screen app) picks up a new build: every 15 min while visible it
-   compares the ?v= files the page names; when they changed and nothing is playing or open on top, it reloads. ES5. */
+   compares the ?v= files the page names; when they changed and nothing is playing or open on top, it reloads. ES5.
+   A "Who's watching?" picker nobody touched for 10 min counts as idle (2026-12-31 launch fix, so TVs left on it update too). */
 (function(){var W=window,D=document,HAVE={},RE=/(?:src|href|content)="([\w.\/-]+\?v=[0-9a-f]{6,})"/g,last=0;
 function refs(t){var m,o=[];RE.lastIndex=0;while((m=RE.exec(t)))if(!/^sw\.js/.test(m[1]))o.push(m[1]);return o;}
 refs(D.documentElement.outerHTML).forEach(function(u){HAVE[u]=1;});
-function idle(){var P=W.P5;return !(P&&P.player&&P.player())&&!D.querySelector(".pfl:not(.out)")&&!(D.activeElement&&/^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName));}
+var lastIn=Date.now();["keydown","pointerdown","touchstart"].forEach(function(e){D.addEventListener(e,function(){lastIn=Date.now();},true);});
+function idle(){var P=W.P5;return !(P&&P.player&&P.player())&&!(D.querySelector(".pfl:not(.out)")&&Date.now()-lastIn<6e5)&&!(D.activeElement&&/^(INPUT|TEXTAREA)$/.test(D.activeElement.tagName));}
 function chk(){if(D.hidden||Date.now()-last<6e5)return;last=Date.now();try{fetch("./?u="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){if(!t||!/name="cable-app" content="prism"/.test(t))return;var n=refs(t).filter(function(u){return !HAVE[u];});if(n.length){var go=function(){if(idle())location.reload();else setTimeout(go,6e4);};go();}})["catch"](function(){});}catch(e){}}
 setInterval(chk,15*6e4);D.addEventListener("visibilitychange",function(){if(!D.hidden)chk();});})();</script>
 </body>

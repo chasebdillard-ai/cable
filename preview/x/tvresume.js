@@ -18,6 +18,16 @@
   var HB = "cable_hb", WIN = 180000, Q = location.search;
   function get(k) { try { return LS.getItem(k); } catch (e) { return null; } }
   var hbAtBoot = +get(HB) || 0;
+  /* Launch-morning recovery (one time per screen, until Jan 1 2027 6 AM ET): before this file existed, TVs that livesync
+     reloaded into Prism at a program boundary landed on Home / "Who's watching?" and stopped playing; the old app's last
+     cable_hb is still there. When such a screen is reloaded by an auto-update (navigation type "reload", never a launch by
+     the viewer) within 90 min of that last heartbeat, it goes back to the channel it was on, once. */
+  var REC = "cable_v5_tvrec", recover = false;
+  try {
+    var nv = W.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+    var isReload = nv ? nv.type === "reload" : !!(W.performance && performance.navigation && performance.navigation.type === 1);
+    recover = isReload && !get(REC) && hbAtBoot > 0 && Date.now() - hbAtBoot < 5400000 && Date.now() < 1798801200000; /* 2027-01-01 06:00 ET */
+  } catch (e) {}
   function liveId() { try { var P = X.player && X.player(); return P && P.live && P.chId ? P.chId : ""; } catch (e) { return ""; } }
   function beat() {
     if (!X.ready || D.hidden) return;
@@ -30,7 +40,7 @@
       var h = String(location.hash || "").replace(/^#\/?/, "");
       var forced = /[?&]start=tv\b/.test(Q);
       if (h && !forced) return;
-      if (!forced && !(Date.now() - hbAtBoot < WIN)) return;
+      if (!forced && !(Date.now() - hbAtBoot < WIN) && !recover) return;
       var S = X.S || {}, id = get("cable_chid"), al = S.alias || {};
       id = id && (al[id] || id);
       var c = id && ((S.chById || {})[id] || (S.chAll || {})[id]);
@@ -45,6 +55,7 @@
       if (W.history && history.replaceState) history.replaceState(history.state, "", location.pathname + location.search + "#/play/ch/" + c.id);
       else location.hash = "#/play/ch/" + c.id;
       X.tvResumed = c.id;
+      if (recover) try { LS.setItem(REC, "1"); } catch (e) {}
     } catch (e) {}
   });
 })();
