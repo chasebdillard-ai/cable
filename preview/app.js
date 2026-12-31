@@ -1215,6 +1215,16 @@
     });
     return o.filter(function (u, i) { return o.indexOf(u) === i; });
   }
+  /* 2026-12-31 Android TV fix: play .m3u8 natively only where the browser really does HLS (Apple, or no MSE), the old app's
+     cbNatHls rule. Android WebView / Chrome answer "maybe" for HLS, and their native path (Android MediaPlayer) gave Fire TV and
+     Google TV sound with a black picture on live channels; hls.js over MSE is what the old app always used there.
+     ?nathls=1 forces the native path (testing only). */
+  function natHls(v) {
+    if (/[?&]nathls=1/.test(location.search)) return true;
+    var a = navigator.userAgent || "", ap = /iPhone|iPad|iPod/.test(a) || /^((?!chrome|chromium|crios|android|edg).)*safari/i.test(a);
+    try { return !!v.canPlayType("application/vnd.apple.mpegurl") && (ap || !(W.MediaSource || W.ManagedMediaSource)); } catch (e) { return false; }
+  }
+  X.natHls = natHls;
   function hlsLib() {
     if (W.Hls) return Promise.resolve(W.Hls);
     if (hlsLib.p) return hlsLib.p;
@@ -1292,7 +1302,7 @@
     var v = st.v, at = Math.max(0, st.pos()), isH = /\.m3u8(\?|$)/i.test(u);
     msg("spin");
     var xo = X.hlsOpts ? X.hlsOpts(u) : null;   /* e.g. My DVR live recordings: hls.js with a loader that reads this device's copy */
-    if (isH && (xo || !v.canPlayType("application/vnd.apple.mpegurl"))) {
+    if (isH && (xo || !natHls(v))) {
       hlsLib().then(function (Hls) {
         if (P !== st) return;
         if (!Hls.isSupported()) { v.src = u; return; }
@@ -1920,7 +1930,7 @@
     build(r[0], r[1], r[2], r[3], r[4]);
     W.__cable5 = { S: S, whatsOn: whatsOn, P: function () { return P && { srcs: P.srcs, si: P.si, pos: P.pos && P.pos(), t: P.v.currentTime, rs: P.v.readyState, err: P.v.error && P.v.error.code, slate: P.slate }; } };
     devPicker(false);
-    var api = { $: $, $$: $$, esc: esc, J: J, U5: U5, base: P5B, now: now, clock: clock, hm: hm, toast: toast, jget: jget, jset: jset, LS: LS, IS_TV: IS_TV, S: S,
+    var api = { $: $, $$: $$, esc: esc, J: J, U5: U5, base: P5B, now: now, clock: clock, hm: hm, toast: toast, jget: jget, jset: jset, LS: LS, IS_TV: IS_TV, natHls: natHls, S: S,
       setView: setView, layer: layer, pinPad: pinPad, focusFirst: focusFirst, pfCur: pfCur, pf: function () { return PF; }, sfx: function () { return pfSfx ? pfSfx() : ""; },
       player: function () { return P; }, playChannel: X.playChannel, chJson: chJson, whatsOn: whatsOn, mx: mx, hlsLib: hlsLib, act: function (a) { if (P) act(a); }, route: route, ICON: ICON,
       guideData: guideData, progAt: progAt, progAfter: progAfter, goBack: function () { goBack(); } };

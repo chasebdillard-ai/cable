@@ -20,6 +20,7 @@
   }
   function sample(v) {
     if (!v || v.paused || v.readyState < 2 || !v.videoWidth || !ctx) return null;
+    if (H.classList.contains("p5-flatvid")) return null;   /* Android TV hardware video: reading frames back is black at best; use the channel colors */
     var k = v.currentSrc || v.src || "mse"; if (tainted === k) return null;
     try {
       ctx.drawImage(v, 0, 0, 16, 9); var d = ctx.getImageData(0, 0, 16, 9).data, z = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];

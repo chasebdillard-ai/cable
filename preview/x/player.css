@@ -202,3 +202,19 @@ html.tm5-light .tm5-l.roll .tm5-track { animation: none; }
   .p-xb { gap: 0; }
   .p-xb .px-q[data-pxq="pip"] { display: none; }
 }
+
+/* ==========================================================================
+   Fire TV / Google TV / Android TV picture fix (2026-12-31). These WebViews put the decoded video on a hardware layer
+   under the page and punch a hole for it; anything that makes the browser composite the video itself (a transform or a
+   filled transform animation, opacity < 1, filter, backdrop-filter, rounded corners or box-shadow on the video or a parent,
+   mask / clip-path, mix-blend-mode) left a black picture with the sound playing. html.p5-flatvid (index.html, same devices
+   as the old app's cx-flatvid) keeps the player flat there. Looks the same apart from no blur / rounding on these TVs.
+   ========================================================================== */
+html.p5-flatvid .player { animation: none !important; transform: none !important; opacity: 1 !important; filter: none !important; will-change: auto !important; }
+html.p5-flatvid .player video, html.p5-flatvid .pip5 video, html.p5-flatvid .mv5-t video { transform: none !important; filter: none !important; border-radius: 0 !important; box-shadow: none !important; opacity: 1 !important; -webkit-mask: none !important; mask: none !important; clip-path: none !important; will-change: auto !important; transition: none !important; }
+html.p5-flatvid .player *, html.p5-flatvid .pip5, html.p5-flatvid .pip5 *, html.p5-flatvid .mv5-layer *, html.p5-flatvid .pfl, html.p5-flatvid .pfl * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.p5-flatvid .tm5-scan { mix-blend-mode: normal !important; }
+html.p5-flatvid .ambi5 { filter: none !important; }
+html.p5-flatvid.ambi5-on .player > video { border-radius: 0 !important; box-shadow: none !important; background: #000 !important; transition: none !important; }
+html.p5-flatvid .pip5, html.p5-flatvid .mv5-t { border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; }
+html.p5-flatvid .mv5-t.on { box-shadow: none !important; outline: 3px solid var(--accent); outline-offset: -3px; }

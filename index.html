@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://watch.cable-tv.workers.dev/brand/icons/og.png?v=p1">
 <!-- launch 2026-12-31: open tabs of the old app (livesync.js) see this as a new build and reload into Prism at a safe moment -->
-<meta name="cable-live" content="preview/app.js?v=32770fcd">
+<meta name="cable-live" content="preview/app.js?v=ef92e411">
 <meta name="cable-app" content="prism">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="brand/icons/icon.svg?v=p1">
@@ -37,6 +37,7 @@
 d.setAttribute("data-palette","5");d.setAttribute("data-logo","3");/* site root: Prism palette + the Prism logo, always (the ?palette / ?logo preview picker is /preview/-only) */
 var ua=navigator.userAgent;if(/CableApp|SMART-TV|SmartTV|Tizen|Web0S|webOS|AFT[A-Z]|CrKey|BRAVIA|Android TV|GoogleTV|Google TV|AppleTV|HbbTV|NetCast|Silk\/.*TV|Large Screen|Xbox|PlayStation/i.test(ua)||/[?&]tv=1/.test(q))d.classList.add("tv");
 /* theme before first paint (x/themes.js re-checks Cable+ against perks.json right after) */var th=g("cable_v5_theme");if(th&&th!=="prism"&&/^[a-z0-9]+$/.test(th)){var mem=/^(productred|cableflix|cableubi|citysix|ps2|gbc|hogwarts|timemachine|custom|wizarding)$/.test(th),pk=null;try{pk=JSON.parse(g("cable_perks")||"null")}catch(e){}if(!mem||(pk&&pk.h&&pk.until>Date.now()))d.setAttribute("data-theme",th);}
+/* 2026-12-31 Fire TV / Google TV black picture fix: Android TV WebViews draw the video on a hardware layer under the page, so the picture goes black (sound only) when the video or anything around it is transformed, rounded, shadowed, filtered, blurred behind or blended. html.p5-flatvid flattens the player there (preview/x/player.css); same devices as the old app's cx-flatvid plus Google TV / Android TV. ?flatvid=0 / ?flatvid=1 force it off / on (testing). */var fv=/AFT[A-Z]|CableApp|Android ?TV|Google ?TV|Chromecast|BRAVIA|SHIELD|Silk\/.*TV|[?&]app=android/i.test(ua+" "+q)||(/Android/.test(ua)&&/; wv\)/.test(ua))||!!window.CableNative;if(/[?&]flatvid=1/.test(q))fv=true;if(/[?&]flatvid=0/.test(q))fv=false;if(fv)d.classList.add("p5-flatvid");
 if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_dev","0");})();
 </script>
 <link rel="stylesheet" href="preview/brand/brand.css?v=9e02d873">
@@ -46,7 +47,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <link rel="stylesheet" href="perks.css?v=d2dee36c">
 <link rel="stylesheet" href="cx.css?v=ac6af4f7">
 <link rel="stylesheet" href="preview/x/plus.css?v=7af591b0">
-<link rel="stylesheet" href="preview/x/player.css?v=7efef884">
+<link rel="stylesheet" href="preview/x/player.css?v=83ab4a94">
 <link rel="stylesheet" href="preview/x/devices.css?v=5b0fc8e1">
 <link rel="stylesheet" href="preview/x/services.css?v=99bed782">
 <link rel="stylesheet" href="preview/x/guide.css?v=9712c895">
@@ -80,7 +81,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="preview/x/base.js?v=e9f2ab53" defer></script>
 <script src="perks.js?v=81a7a08e" defer></script>
 <script src="ext.js?v=0f740381" defer></script>
-<script src="preview/app.js?v=32770fcd" defer></script>
+<script src="preview/app.js?v=ef92e411" defer></script>
 <script src="preview/x/tvback.js?v=bc44e7a5" defer></script>
 <script src="preview/x/tvresume.js?v=f54b1e90" defer></script>
 <script src="preview/x/settings.js?v=642d6c26" defer></script>
@@ -91,10 +92,10 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="preview/x/player.js?v=f81d8c84" defer></script>
 <script src="preview/x/timeshift.js?v=57257cb6" defer></script>
 <script src="preview/x/dvr.js?v=0f609520" defer></script>
-<script src="preview/x/multiview.js?v=7625553a" defer></script>
+<script src="preview/x/multiview.js?v=3c694076" defer></script>
 <script src="preview/x/pip.js?v=a4740f2d" defer></script>
-<script src="preview/x/mixer.js?v=4d2cd1b6" defer></script>
-<script src="preview/x/ambilight.js?v=b6247a99" defer></script>
+<script src="preview/x/mixer.js?v=ae6c7151" defer></script>
+<script src="preview/x/ambilight.js?v=afb1d03b" defer></script>
 <script src="preview/x/timemachine.js?v=be681439" defer></script>
 <!-- shared Cable+ modules (badges, Lounge, Cable Play / Points Shop, shoutouts, fantasy, tips) on the x/plus.js runtime -->
 <script src="badges.js?v=5b4ae956" defer></script>
@@ -126,7 +127,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <!-- launch gaps (2026-12-31): Members-First Premieres, guide program details (Record / Catch Up / Remind me) -->
 <script src="preview/x/mfp.js?v=046886a4" defer></script>
 <script src="preview/x/guidex.js?v=f3131920" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=90429250").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=c26915c2").catch(function () {}); });</script>
 <script>/* Prism at the root (2026-12-31): a screen left open (TV apps, home-screen app) picks up a new build: every 15 min while visible it
    compares the ?v= files the page names; when they changed and nothing is playing or open on top, it reloads. ES5.
    A "Who's watching?" picker nobody touched for 10 min counts as idle (2026-12-31 launch fix, so TVs left on it update too). */

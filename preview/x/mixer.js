@@ -17,7 +17,7 @@
     X.chJson(c.id).then(function (j) {
       var u = (j.hls || [])[0]; if (!u) return X.toast("This station isn't on the air right now");
       kill(); on = c; var a = el(); a.volume = radVol; a.muted = false;
-      if (/\.m3u8(\?|$)/i.test(u) && !a.canPlayType("application/vnd.apple.mpegurl")) {
+      if (/\.m3u8(\?|$)/i.test(u) && !(X.natHls ? X.natHls(a) : a.canPlayType("application/vnd.apple.mpegurl"))) {
         X.hlsLib().then(function (Hls) { if (on !== c) return; if (!Hls.isSupported()) { a.src = u; a.play()["catch"](function () {}); return; } hls = new Hls({ enableWorker: true }); hls.loadSource(u); hls.attachMedia(a); hls.on(Hls.Events.MANIFEST_PARSED, function () { a.play()["catch"](function () {}); }); });
       } else { a.src = u; a.play()["catch"](function () {}); }
       tv(); ui(); X.toast("Simulcast ON: " + c.name + " playing underneath TV");

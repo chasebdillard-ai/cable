@@ -31,7 +31,7 @@
           go(); info(w.title || c.name, false);
         } else if (w.mode === "live" && w.srcs && w.srcs.length) {
           var u = w.srcs[0];
-          if (/\.m3u8(\?|$)/i.test(u) && !v.canPlayType("application/vnd.apple.mpegurl")) {
+          if (/\.m3u8(\?|$)/i.test(u) && !(X.natHls ? X.natHls(v) : v.canPlayType("application/vnd.apple.mpegurl"))) {
             X.hlsLib().then(function (Hls) {
               if (h.dead) return;
               if (!Hls.isSupported()) { v.src = u; v.play()["catch"](function () {}); return; }
