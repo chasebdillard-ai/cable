@@ -179,10 +179,11 @@ def build_layers():
     L["Ag"] = {"f": "l_Aglow.png", "x": gb[0] - P, "y": gb[1] - P, "w": gim.size[0], "h": gim.size[1]}
     save(gim, "l_Aglow.png")
     # ABLE glow: A + B + L + E in the prism gradient (left->right), blurred, sits behind the letters
-    d_able = D_WHITE  # the white path holds C B L E; C is cut away below
-    ab = svg(d_able, D_A, white="url(#g2)", a_fill="url(#g2)", pad=P)
+    # 2026-12-31: B L E only (no C). The C's right tip reaches x=144, right at the A's left edge (144.8), so the old
+    # "white path then cut" left a blurred sliver of the C next to the second ABLE. The copy is clipped at the A's left edge.
+    ab = svg(D_BLE, D_A, white="url(#g2)", a_fill="url(#g2)", pad=P)
     cut = int((316 - X0) * S + P) - 160  # keep from just left of the A
-    cut = int((144.8 - X0) * S + P) - 30
+    cut = int((ABLE_X0_U - X0) * S + P) - 30   # leaves room for the blur; nothing but A B L E is drawn there
     ab = ab.crop((cut, 0, ab.size[0], ab.size[1]))
     abg = ab.filter(ImageFilter.GaussianBlur(22))
     abg = Image.alpha_composite(abg, ab.filter(ImageFilter.GaussianBlur(8)))
