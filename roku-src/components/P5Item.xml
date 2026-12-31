@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Cable 5.0 (Prism) card for the native RowList / MarkupGrid. Every child is created once in init() and reused as the
-     list recycles cards, so scrolling never creates nodes. The focus ring + glow is one pre-rendered 9-patch shown
-     while the card has focus (no per-frame code). kinds: poster | top10 | wide | hub | tile | live | cw | more -->
+     list recycles cards, so scrolling never creates nodes. 5.0.2 focus look: a solid 6 px magenta border (4 Rectangles: no image
+     that can fail to load), the pre-rendered glow 9-patch on top, x1.10 lift and full brightness; unfocused cards are dimmed. kinds: poster | top10 | wide | hub | tile | live | cw | more -->
 <component name="P5Item" extends="Group">
   <interface>
     <field id="itemContent" type="node" onChange="onContent" />
     <field id="width" type="float" onChange="onLayout" />
     <field id="height" type="float" onChange="onLayout" />
-    <field id="focusPercent" type="float" onChange="onFocus" />
+    <field id="focusPercent" type="float" />
     <field id="rowListHasFocus" type="boolean" value="true" onChange="onFocus" />
     <field id="gridHasFocus" type="boolean" value="true" onChange="onFocus" />
+    <field id="itemHasFocus" type="boolean" onChange="onFocus" />
+    <field id="rowHasFocus" type="boolean" value="true" onChange="onFocus" />
   </interface>
+  <script type="text/brightscript" uri="pkg:/components/P5Look.brs" />
   <script type="text/brightscript" uri="pkg:/components/P5Item.brs" />
 </component>

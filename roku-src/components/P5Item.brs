@@ -36,6 +36,15 @@ sub init()
     m.ring = m.top.createChild("Poster")
     m.ring.uri = "pkg:/images/p5/ring.9.png"
     m.ring.visible = false
+    ' 5.0.2: the border that cannot fail to draw (plain Rectangles), on top of everything in the card
+    m.bd = []
+    for i = 0 to 3
+        r = m.top.createChild("Rectangle")
+        r.color = "0xFF2E7EFF"
+        r.visible = false
+        m.bd.push(r)
+    end for
+    m.on = false
     m.f1 = CreateObject("roSGNode", "Font")
     m.f1.uri = "pkg:/fonts/inter-700.ttf"
     m.f1.size = 26
@@ -55,10 +64,15 @@ end sub
 sub onContent()
     c = m.top.itemContent
     if c = invalid then return
-    if m.c <> invalid and not m.c.isSameNode(c) then m.c.unobserveFieldScoped("rev")
+    if m.c <> invalid and not m.c.isSameNode(c)
+        m.c.unobserveFieldScoped("rev")
+        m.c.unobserveFieldScoped("foc")
+    end if
     m.c = c
     ' live cards refresh in place when the app bumps rev (program change, progress)
     if c.kind = "live" then c.observeFieldScoped("rev", "onRev")
+    ' the app marks the focused card on its content node (Prism.brs p5Mark)
+    c.observeFieldScoped("foc", "onFocus")
     draw()
 end sub
 
@@ -179,6 +193,19 @@ sub draw()
     m.ring.translation = [x0 - 22, -22]
     m.ring.width = cw + 44
     m.ring.height = h + 44
+    t = 6
+    m.bd[0].translation = [x0 - t, -t]
+    m.bd[0].width = cw + 2 * t
+    m.bd[0].height = t
+    m.bd[1].translation = [x0 - t, h]
+    m.bd[1].width = cw + 2 * t
+    m.bd[1].height = t
+    m.bd[2].translation = [x0 - t, 0]
+    m.bd[2].width = t
+    m.bd[2].height = h
+    m.bd[3].translation = [x0 + cw, 0]
+    m.bd[3].width = t
+    m.bd[3].height = h
     ' the lift scales the card about its own centre
     m.top.scaleRotateCenter = [x0 + cw / 2, h / 2]
     onFocus()
@@ -211,14 +238,23 @@ sub onImg()
 end sub
 
 sub onFocus()
-    ' 5.0.1: the ring fades in and the card lifts (x1.08) as the list's own focus animation runs (focusPercent 0..1),
-    ' so focus glides from card to card with no app code per frame beyond two field writes
-    f = m.top.focusPercent
-    if not (m.top.rowListHasFocus and m.top.gridHasFocus) then f = 0
-    if f < 0 then f = 0
-    if f > 1 then f = 1
-    m.ring.visible = (f > 0.02)
-    m.ring.opacity = f
-    sc = 1 + 0.08 * f
+    ' 5.0.2: on/off, no fade: the app's mark (c.foc) or the list's own itemHasFocus while the list has the focus.
+    ' (5.0.1 faded a ring with focusPercent x rowListHasFocus; on the device it never showed.)
+    cf = false
+    if m.c <> invalid then cf = (m.c.foc = true)
+    lf = (m.top.rowListHasFocus and m.top.gridHasFocus and m.top.rowHasFocus)
+    lk = p5Look(cf, m.top.itemHasFocus = true, lf)
+    ' wide cards lift less so the border never runs under the next card (40 px gaps)
+    sc = lk.scale
+    if m.top.width > 300 then sc = 1 + (sc - 1) * 0.5
+    m.on = lk.on
+    m.ring.visible = lk.on
+    m.ring.opacity = 1.0
+    for each r in m.bd
+        r.visible = lk.on
+    end for
     m.top.scale = [sc, sc]
+    m.img.blendColor = lk.blend
+    m.fb.blendColor = lk.blend
+    m.logo.blendColor = lk.blend
 end sub

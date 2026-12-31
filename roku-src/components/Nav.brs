@@ -117,6 +117,7 @@ sub navKey(k as String)
         if k = "back" and m.mode <> "home" then goBack()
     else if k = "ok"
         it = items[m.navSel]
+        dbg("OK nav " + it.k)
         m.navF = false
         if it.k = "tv"
             tuneStart()

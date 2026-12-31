@@ -11,5 +11,7 @@
     <field id="prog" type="float" value="-1" />
     <field id="rev" type="integer" />
     <field id="act" type="assocarray" />
+    <!-- 5.0.2: true on the one card that has the remote (set by the app, Prism.brs p5Mark); P5Item draws the ring from it -->
+    <field id="foc" type="boolean" />
   </interface>
 </component>

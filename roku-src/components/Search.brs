@@ -489,5 +489,6 @@ sub onSearchVoiceRun()
     end if
     d.close = true
     m.sDlg = invalid
+    m.top.dialog = invalid
     if m.mode = "search" then searchRender()
 end sub

@@ -28,7 +28,8 @@ getparent isscreenclosed show createscene setsendtoaddress connect close sethost
 getcountrcvbuf receivestr sendstr totalseconds mark match getmessageport cdbl cint
 sortby append insertchild removechild boundingrect hasfield setfields getmessage fromiso8601string getdayofweek getmonth
 doesexist getchannelclientid getdayofmonth getyear getmodeldisplayname getvideomode getrandomuuid gettostring getconnectioninfo setfocus asyncgettofile getfield
-setmodecasesensitive hasfocus isinfocuschain getchildren appendchildren signalbeacon""".split())
+setmodecasesensitive hasfocus isinfocuschain getchildren appendchildren signalbeacon
+isdev getmodel getosversion getseconds subtype""".split())
 
 def strip_comment(line):
     out, q = [], False

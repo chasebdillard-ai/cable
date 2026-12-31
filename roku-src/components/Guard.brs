@@ -9,6 +9,7 @@ sub cbCrash(e as Dynamic, where as String)
     msg = cbErrText(e, where)
     print "CABLE ERROR: "; msg
     m.lastCrash = msg
+    dbg("CRASH " + msg)
     m.crashN = cbNum(m.crashN) + 1
     if cbTrue(m.inRecover) then return
     m.inRecover = true
@@ -614,5 +615,31 @@ sub onP5HeroAdvance()
         onP5HeroAdvanceRun()
     catch e
         cbCrash(e, "onP5HeroAdvance")
+    end try
+end sub
+
+' 5.0.2 device diagnostics (Dbg.brs)
+sub onDbgFlush()
+    try
+        onDbgFlushRun()
+    catch e
+        print "dbg flush: "; e.message
+    end try
+end sub
+
+sub onDbgSent()
+    try
+        onDbgSentRun()
+    catch e
+        print "dbg sent: "; e.message
+    end try
+end sub
+
+' Roku's launch-time beacon, once (older OS without it: ignored)
+sub p5Beacon()
+    try
+        m.top.signalBeacon("AppLaunchComplete")
+    catch e
+        print "beacon: "; e.message
     end try
 end sub

@@ -28,6 +28,7 @@ sub init()
     m.prevModes = []
     m.navF = false
     m.modals = []
+    dbgInit()
 
     uiInit()
     storeInit()
@@ -308,6 +309,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     ' 4.0.2: a runtime error inside any screen's key handling shows a toast and recovers instead of halting
     r = true
     try
+        dbgKey(key)
         r = onKeyRun(key)
     catch e
         cbCrash(e, "key " + key)
@@ -315,6 +317,7 @@ function onKeyEvent(key as String, press as Boolean) as Boolean
     ' 5.0: hand the key focus to the Prism list or back to the scene after whatever the key did
     try
         p5FocusSync()
+        dbgOv()
     catch e2
         cbCrash(e2, "focus")
     end try

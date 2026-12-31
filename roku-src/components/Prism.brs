@@ -218,11 +218,7 @@ sub p5BuildRails(pg as Object)
     ' Roku's launch-time beacon, once, when the first Prism page is on screen (older OS without it: ignored)
     if not cbTrue(m.p5Beacon)
         m.p5Beacon = true
-        try
-            m.top.signalBeacon("AppLaunchComplete")
-        catch e
-            print "beacon: "; e.message
-        end try
+        p5Beacon()
     end if
 end sub
 
@@ -438,6 +434,26 @@ function p5CwRow() as Dynamic
                 hr = h.ref
             end if
         end if
+        ' 5.0.2: movies get their poster too (5.0.1 only looked up show art, so a movie card was a bare title), also when
+        ' the watch history no longer lists it: by the On Demand item id
+        if m.ox <> invalid and img = ""
+            j = -1
+            isM = (type(hk) = "String" or type(hk) = "roString")
+            if isM then isM = (hk = "m")
+            if isM then j = hr
+            if j < 0
+                jj = m.ox.mvByCi[e.ci.toStr()]
+                if jj <> invalid then j = Int(jj)
+            end if
+            if j >= 0 and j < m.ox.mv.count()
+                mr = m.ox.mv[j]
+                if mr.count() > 5 then img = oxArt(mr[5])
+                if hk = invalid
+                    hk = "m"
+                    hr = j
+                end if
+            end if
+        end if
         p = -1.0
         if e.dur > 0 then p = e.pos / e.dur
         n = CreateObject("roSGNode", "P5Content")
@@ -617,12 +633,17 @@ sub p5HeroBuild(pg as Object)
     h.left = mkLbl(c, "", 660, 0, 800, 30, "b", 600, 22, "0xD9D3E6FF")
     h.left.font = p5Font(600, 22)
     h.btn = []
+    ' 5.0.2: both looks are made (and loaded) once, so a focus change only flips visibility: never a blank or unstyled
+    ' button while an image loads (the hub page showed bare labels in 5.0.1). Focused = the filled Prism gradient with a
+    ' white ring (btn_pri_f), unfocused = dim glass (btn_sec), whatever the button.
     for i = 0 to 1
         bg = c.createChild("Group")
-        bp = mkPoster(bg, "", 0, 0, 280, 72, "scaleToFill")
+        bp = mkPoster(bg, "pkg:/images/p5/btn_sec.png", 0, 0, 280, 72, "scaleToFill")
+        bf = mkPoster(bg, "pkg:/images/p5/btn_pri_f.png", -18, -18, 316, 108, "scaleToFill")
+        bf.visible = false
         bl = mkLbl(bg, "", 0, 0, 280, 72, "b", 700, 26, "0xFFFFFFFF", "center", "center")
         bl.font = p5Font(700, 26)
-        h.btn.push({g: bg, p: bp, l: bl})
+        h.btn.push({g: bg, p: bp, f: bf, l: bl})
     end for
     h.dots = []
     for i = 0 to 5
@@ -762,26 +783,22 @@ sub p5HeroBtns(pg as Object)
         b = h.btn[i]
         if i < pg.btns.count()
             d = pg.btns[i]
-            foc = (pg.zone = "hero" and pg.btn = i and not m.navF)
+            foc = (pg.zone = "hero" and pg.btn = i and not m.navF and m.modals.count() = 0)
             b.g.visible = true
             b.g.translation = [x, h.btnY]
-            u = "pkg:/images/p5/btn_sec"
-            if d.pri then u = "pkg:/images/p5/btn_pri"
-            col = "0xFFFFFFFF"
+            b.f.visible = foc
+            b.p.visible = not foc
             if foc
-                b.p.uri = u + "_f.png"
-                b.p.translation = [-18, -18]
-                b.p.width = 316
-                b.p.height = 108
-                if not d.pri then col = "0x0B0912FF"
+                b.p.opacity = 1.0
+                b.l.color = "0xFFFFFFFF"
+                b.g.scale = [1.04, 1.04]
             else
-                b.p.uri = u + ".png"
-                b.p.translation = [0, 0]
-                b.p.width = 280
-                b.p.height = 72
+                b.p.opacity = 0.75
+                b.l.color = "0xD9D3E6FF"
+                b.g.scale = [1.0, 1.0]
             end if
-            b.l.text = d.l
-            b.l.color = col
+            b.g.scaleRotateCenter = [140, 36]
+            if b.l.text <> d.l then b.l.text = d.l
             x = x + 304
         else
             b.g.visible = false
@@ -916,25 +933,88 @@ sub p5Zone(pg as Object, z as String)
     p5FocusSync()
 end sub
 
-' the list holds the key focus only in the rails zone with nothing on top of it
+' ---------- focus ownership (5.0.2) ----------
+' Exactly one thing owns the remote: the active RowList / MarkupGrid (rails zone, nothing on top of it) or the scene
+' (billboard buttons, the top bar, modals, overlays, every other screen). p5WantList() decides; p5FocusSync() makes the
+' real SceneGraph focus match it after every key, every list event and every screen change.
+' 5.0.1 bug (Corey Feldman vs. The World): handing focus back to the scene was skipped when m.top.hasFocus() said true,
+' but on the device that check does not prove the list let go. The RowList kept the real focus while the billboard and
+' the top bar only LOOKED focused: Down / OK went to the list, so OK on "Play" or on "Live TV" opened the list's current
+' card (the first Continue Watching card), and the billboard never collapsed because the scene never saw Down.
+' Now: the scene takes the focus unconditionally whenever the list must not have it (setFocus is cheap), the invariant is
+' checked with isInFocusChain() (true for the list or any node inside it), and a failure is logged (Dbg.brs).
+function p5WantList(pg as Dynamic) as Boolean
+    if m.mode <> "p5" or m.navF or m.modals.count() > 0 then return false
+    if pg = invalid or pg.list = invalid or pg.zone <> "rails" then return false
+    if m.sleepOv <> invalid and m.sleepOv.visible then return false
+    return true
+end function
+
+' a Roku keyboard dialog (Search) is really open: it owns the focus (m.sDlg is cleared when it closes; m.top.dialog alone
+' can stay set after close on some firmware)
+function p5DialogOpen() as Boolean
+    return (m.sDlg <> invalid and m.top.dialog <> invalid)
+end function
+
 sub p5FocusSync()
     if m.p5 = invalid then return
     pg = p5Top()
-    want = invalid
-    if m.mode = "p5" and not m.navF and m.modals.count() = 0 and pg <> invalid and pg.list <> invalid and pg.zone = "rails"
-        if m.sleepOv = invalid or not m.sleepOv.visible then want = pg.list
-    end if
-    if want <> invalid
-        if not want.isInFocusChain() then want.setFocus(true)
+    lst = invalid
+    if pg <> invalid then lst = pg.list
+    if p5WantList(pg)
+        if not lst.isInFocusChain()
+            lst.setFocus(true)
+            dbgFocus("list")
+        end if
+        p5Mark(pg)
         return
     end if
-    ' 5.0.1 fix: a RowList / MarkupGrid passes the key focus to an inner node, so list.hasFocus() is false while it holds
-    ' it. 5.0.0 checked hasFocus() and never took the focus back: the list kept eating Left / Right / Down while the
-    ' billboard or the top bar looked focused. Everything that is not the list's zone is handled by the scene itself.
-    ' a Roku keyboard dialog (Search) owns the focus while it is open
-    if m.top.dialog <> invalid then return
-    if not m.top.hasFocus() then m.top.setFocus(true)
+    if p5DialogOpen() then return
+    ' every Prism page's list (also hidden pages under the top one) must let go
+    held = false
+    for each p in m.p5.stack
+        if p.list <> invalid and p.list.isInFocusChain() then held = true
+    end for
+    m.top.setFocus(true)
+    if held
+        dbgFocus("scene (taken from list)")
+        for each p in m.p5.stack
+            if p.list <> invalid and p.list.isInFocusChain()
+                ' should never happen; logged so the device test shows it
+                dbg("ERR list still in focus chain after scene.setFocus")
+                p.list.setFocus(false)
+                m.top.setFocus(true)
+            end if
+        end for
+    end if
+    if pg <> invalid then p5Mark(pg)
 end sub
+
+' the card that shows the focus ring: set by the app on the content node itself (P5Content.foc), only while the list
+' really holds the focus, so the ring can never show on a list that does not have the remote (and never fail to show on
+' one that does, whatever the firmware's itemHasFocus / rowListHasFocus do)
+sub p5Mark(pg as Object)
+    n = invalid
+    if p5WantList(pg) and pg.list.isInFocusChain() then n = p5NodeAt(pg)
+    old = pg.markN
+    if old <> invalid and n <> invalid and old.isSameNode(n) then return
+    if old <> invalid then old.foc = false
+    if n <> invalid then n.foc = true
+    pg.markN = n
+end sub
+
+' the content node at the list's focus (rows: pg.foc [row, col]; grid: pg.gfoc)
+function p5NodeAt(pg as Object) as Dynamic
+    if pg.list = invalid or pg.list.content = invalid then return invalid
+    if pg.kind = "grid"
+        if pg.gfoc = invalid then return invalid
+        return pg.list.content.getChild(pg.gfoc)
+    end if
+    if pg.foc = invalid then return invalid
+    row = pg.list.content.getChild(pg.foc[0])
+    if row = invalid then return invalid
+    return row.getChild(pg.foc[1])
+end function
 
 ' ---------- keys (keys the list did not use reach the scene, then here) ----------
 sub p5Key(k as String)
@@ -1031,6 +1111,7 @@ sub p5HeroKey(pg as Object, k as String)
 end sub
 
 sub p5HeroDo(pg as Object, a as String)
+    dbg("OK hero " + a + " slide=" + cbStr(pg.hi))
     if a = "live" and pg.ev <> invalid
         c = chById(pg.ev.ch)
         if c <> invalid then tune(c)
@@ -1056,23 +1137,39 @@ sub p5HeroDo(pg as Object, a as String)
 end sub
 
 ' ---------- selection ----------
+' rowItemSelected / itemSelected: open exactly the card at the index the list reports. 5.0.2: only when the list is
+' really the focus owner. If a list event arrives while the billboard or the top bar is the focus owner (the 5.0.1 bug),
+' the OK goes where the viewer sees the focus, never to the list's card.
 sub onP5SelectRun(ev as Object)
     pg = p5Top()
     if pg = invalid or pg.list = invalid then return
-    a = invalid
-    if pg.kind = "grid"
-        i = ev.getData()
-        n = pg.list.content.getChild(i)
-        if n <> invalid then a = n.act
-    else
-        rc = ev.getData()
-        if type(rc) <> "roArray" or rc.count() < 2 then return
-        row = pg.list.content.getChild(rc[0])
-        if row = invalid then return
-        n = row.getChild(rc[1])
-        if n <> invalid then a = n.act
+    d = ev.getData()
+    if not p5WantList(pg)
+        dbg("STRAY select " + dbgVal(d) + " zone=" + cbStr(pg.zone) + " navF=" + b2i(m.navF).toStr() + " -> rerouted")
+        if m.modals.count() > 0 then return
+        if m.navF
+            navKey("ok")
+        else if pg.zone = "hero"
+            p5HeroKey(pg, "ok")
+        end if
+        p5FocusSync()
+        return
     end if
-    if a <> invalid then p5Act(a, false)
+    n = invalid
+    if pg.kind = "grid"
+        if type(d) = "roInt" or type(d) = "roInteger" or type(d) = "Integer"
+            n = pg.list.content.getChild(d)
+            pg.gfoc = d
+        end if
+    else
+        if type(d) <> "roArray" or d.count() < 2 then return
+        row = pg.list.content.getChild(d[0])
+        if row <> invalid then n = row.getChild(d[1])
+        pg.foc = [d[0], d[1]]
+    end if
+    if n = invalid then return
+    dbg("OK card " + dbgVal(d) + " " + cbStr(n.title))
+    p5Act(n.act, false)
 end sub
 
 sub onP5FocusRun(ev as Object)
@@ -1083,9 +1180,23 @@ sub onP5FocusRun(ev as Object)
         pg.gfoc = d
     else if type(d) = "roArray" and d.count() >= 2
         pg.foc = d
-        ' two label texts, no images, no node work: safe on every key repeat
-        if pg.zone = "rails" then p5Info(pg)
+    else
+        return
     end if
+    ' the visible focus follows the real one: if the list moved while it was not supposed to own the remote (it can only
+    ' move when it has the focus), switch the page to the rails zone instead of showing a stale billboard / bar focus
+    if pg.list <> invalid and pg.list.isInFocusChain() and not p5WantList(pg) and m.mode = "p5" and m.modals.count() = 0
+        dbg("MIRROR list moved while zone=" + cbStr(pg.zone) + " navF=" + b2i(m.navF).toStr())
+        if m.navF
+            m.navF = false
+            navPaint()
+        end if
+        if pg.zone = "hero" then p5Zone(pg, "rails") else pg.zone = "rails"
+    end if
+    ' two label texts + two boolean fields, no images, no node work: safe on every key repeat
+    if pg.zone = "rails" and pg.kind = "rails" then p5Info(pg)
+    p5Mark(pg)
+    dbgOv()
 end sub
 
 function p5FocusedAct(pg as Object) as Dynamic
