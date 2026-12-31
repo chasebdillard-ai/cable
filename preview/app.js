@@ -54,6 +54,10 @@
   X.whatsOn = whatsOn; X.chJson = chJson; X.progAt = progAt; X.guideData = guideData; X.clock = clock; X.hm = hm; X.mx = mx; X.hlsLib = hlsLib; X.ctitle = ctitle; X.icon = function () { return ICON; }; X.S = S;
   X.playChannel = function (id) { var h = "#/play/ch/" + id; if (location.hash === h) playChannel(id); else location.hash = h; }; X.tune = function (reload) { tuneProgram(!!reload); }; X.closePlayer = closePlayer; X.goBack = goBack; X.playVod = playVod; X.itemRow = itemRow;
   X.wake = wake; X.msg = msg; X.setPP = setPP; X.move2 = move2; X.visible = visible; X.pfSfx = pfSfx; X.acct = acct; X.pkeys = [];
+  /* 2026-12-31 (services modules): X.pkey("rem") = the old app's per-account/profile key "cable_rem_<acct><~profile>"; X.gate(kind "ch"|"vod", obj, st, go)
+     runs once the player is open (parental lock screen, Kids lineup PIN, web channel) and returns true when it took over. */
+  X.rail = rail; X.hourFile = hourFile; X.needParent = needParent; X.pf = function () { return PF; };
+  X.pkey = function (n) { return "cable_" + n + "_" + acct() + pfSfx(); };
   function seeded(arr, seed) { var a = arr.slice(), s = seed || 1; for (var i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; var j = Math.floor(s / 233280 * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   var DAY = Math.floor((now() - 5 * 3600) / 86400);
   var ICON = {
@@ -165,10 +169,11 @@
       S.gen[ty].forEach(function (g) { g.items.forEach(function (it) { it.gen.push(g); }); });
     });
     // channels
-    S.ch = (guide && guide.ch || []).filter(function (c) { return (!c.lock && c.k !== "web") || X.keepCh.some(function (f) { try { return f(c); } catch (e) { return false; } }); });
+    /* radio channels (k web + radio, played from ch/<id>.json like any live feed) and web channels (c.web, x/radio.js) are in the lineup too */
+    S.ch = (guide && guide.ch || []).filter(function (c) { return (!c.lock && (c.k !== "web" || c.radio || c.web)) || X.keepCh.some(function (f) { try { return f(c); } catch (e) { return false; } }); });
     /* 2026-12-31 extension hooks: keepCh (lineup channels a module shows, e.g. locked After Dark), addCh (a module edits the list: My Channels, Pick Your Lineup) */
     X.addCh.forEach(function (f) { try { f(S.ch); } catch (e) {} });
-    S.ch.forEach(function (c) { S.chById[c.id] = c; });
+    S.chAll = {}; S.ch.forEach(function (c) { S.chById[c.id] = c; S.chAll[c.id] = c; });
     S.alias = (guide && guide.alias) || {};
     // hubs
     S.hubs = hubs.hubs.map(function (h) {
@@ -837,6 +842,7 @@
     W.scrollTo(0, 0);
     heroStart();
     revealRails();
+    X.emit("p5:view", { cls: cls || "x" });
     if (IS_TV && !NAV.back) setTimeout(function () { if (LAYERS.length) return; var f = $(".view .btn, .view .chip, .view .card, .view .grow, .view .hub, .view .set5-r, .view .th5-t, .view [data-tvf]"); if (f) focusEl(f, true); }, 60);
   }
   /* staggered rail entrance (first ~8 cards of each rail), driven by IntersectionObserver */
@@ -1152,7 +1158,7 @@
   }
   function progAt(id, t) { var l = GLOADED[id]; if (!l) return null; for (var i = 0; i < l.length; i++) if (l[i].s <= t && t < l[i].e) return l[i]; return null; }
   function progAfter(id, t) { var l = GLOADED[id]; if (!l) return null; for (var i = 0; i < l.length; i++) if (l[i].s >= t) return l[i]; return null; }
-  var GCAT = [["all", "All"], ["news", "News"], ["sports", "Sports"], ["movies", "Movies"], ["comedy", "Comedy"], ["kids", "Kids"], ["reality", "Reality"], ["crime", "Crime"], ["classic", "Classic TV"], ["docs", "Docs"], ["wrestling", "Wrestling"], ["music", "Music"], ["spanish", "Español"]];
+  var GCAT = [["all", "All"], ["news", "News"], ["sports", "Sports"], ["movies", "Movies"], ["comedy", "Comedy"], ["kids", "Kids"], ["reality", "Reality"], ["crime", "Crime"], ["classic", "Classic TV"], ["docs", "Docs"], ["wrestling", "Wrestling"], ["music", "Music"], ["radio", "Radio"], ["spanish", "Español"]];
   var guideTimer = 0;
   function viewLive() {
     var q = location.hash.split("?")[1] || "", cat = (q.match(/cat=(\w+)/) || [])[1] || "all", at = +((q.match(/at=(\d+)/) || [])[1] || 0);
@@ -1310,7 +1316,7 @@
   }
   /* 1 s stall watchdog (mirrors the live web player, 67bdcf1) */
   function watchdog(st) {
-    if (P !== st || st.user || st.slate) return;
+    if (P !== st || st.user || st.slate || st.ext) return;
     var v = st.v, t = v.currentTime;
     if (v.paused && !st.live) return;
     if (t > st.last + 0.05 && !v.paused) { st.last = t; st.stall = 0; return; }
@@ -1331,6 +1337,7 @@
   /* --- VOD --- */
   function playVod(ci, opts) {
     opts = opts || {};
+    if (X.gate && X.gate("vod", { ci: ci, opts: opts }, null, function () { playVod(ci, opts); })) return;
     var st = P && !P.live ? P : (closePlayer(), playerShell(false));
     st.onTime = null; st.onEnded = null; st.nextEp = null; st.user = false; st.slate = false; st.fails = 0;
     hideEoe(st); st.eoeOff = false;
@@ -1339,7 +1346,6 @@
       if (P !== st) return;
       if (!r || !/^https?:/.test(r[0]) || r[14] === 1) { msg("This title isn’t available right now."); return; }
       if (!opts.src) RX.c2u[ci] = r[0];
-      X.emit("p5:play", { kind: "vod", ci: ci, title: opts.ti || r[1], src: r[0] });
       return Promise.resolve(X.vodSrc ? X.vodSrc(r[0]) : null)["catch"](function () { return null; }).then(function (loc) { if (P === st) vodGo(r, loc); });
     })["catch"](function () { msg("Couldn’t reach On Demand. Retrying…"); setTimeout(function () { if (P === st) playVod(ci, opts); }, 3000); });
     function vodGo(r, loc) {
@@ -1348,6 +1354,7 @@
       st.pos = function () { return start; };
       var title = opts.ti || r[1], sub = opts.su || "";
       $("#pt", st.el).textContent = title; $("#ps", st.el).textContent = sub;
+      X.emit("p5:play", { kind: "vod", ci: ci, title: title, su: sub, k: opts.k || "m", ref: opts.ref == null ? ci : opts.ref, dur: st.dur || 0, src: r[0], local: !!loc });  /* one On Demand p5:play (src: x/dvr.js, su/k/ref/dur: services) */
       var lastSave = 0;
       st.onTime = function (force) {
         var v = st.v, d = v.duration || st.dur, t = v.currentTime;
@@ -1513,20 +1520,21 @@
     return res;
   }
   function playChannel(id) {
-    var c = S.chById[id]; if (!c) return toast("Channel not found");
+    var c = S.chById[id] || (S.chAll || {})[id]; if (!c) return toast("Channel not found");
     /* gates (x/plus.js: After Dark, My Channels, First Look): a gate that returns true has taken over (lock screen / unlock) */
     for (var gi = 0; gi < X.gates.length; gi++) { var gr = false; try { gr = X.gates[gi](c); } catch (e) {} if (gr) { if (!P) goBack(); return; } }
     var st = P && P.live ? P : (closePlayer(), playerShell(true));
-    st.chId = id; st.user = false; st.fails = 0;
+    st.chId = id; st.user = false; st.fails = 0; st.ext = false;
     X.emit("p5:play", { kind: "live", chId: id, title: c.name, n: c.n });
     LS.setItem("cable_chid", id);
     var lg = $("#plogo", st.el); if (c.logo) { lg.src = c.logo; lg.hidden = false; } else lg.hidden = true;
     $("#pt", st.el).textContent = c.name; $("#ps", st.el).textContent = "Channel " + c.n;
     $("#pnow", st.el).textContent = ""; $("#pnext", st.el).textContent = "";
+    if (X.gate && X.gate("ch", c, st, function () { if (P === st && st.chId === id) { st.ext = false; st.slate = false; tuneProgram(true); } })) { st.ext = true; st.timers.forEach(clearTimeout); st.timers = []; teardown(); st.srcs = []; msg(""); return; }
     tuneProgram(false);
   }
   function tuneProgram(reload) {
-    var st = P; if (!st || !st.live) return;
+    var st = P; if (!st || !st.live || st.ext) return;
     var id = st.chId;
     chJson(id).then(function (j) {
       if (P !== st || st.chId !== id) return;
