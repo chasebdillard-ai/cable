@@ -47,6 +47,13 @@
   var X = W.P5 = { routes: {}, settings: [], meButtons: [], keepCh: [], addCh: [], gates: [], chSrc: {}, chTag: null, chLock: null, skipCh: null, ready: false, emit: function (n, d) { try { W.dispatchEvent(new CustomEvent(n, { detail: d || {} })); } catch (e) {} } };
   X.S = S; X.J = J; X.U5 = U5; X.base = P5B; X.$ = $; X.$$ = $$; X.esc = esc; X.toast = toast; X.LS = LS; X.now = now; X.jget = jget; X.jset = jset; X.IS_TV = IS_TV;
   X.setView = setView; X.layer = layer; X.pinPad = pinPad; X.focusFirst = focusFirst; X.pfCur = pfCur; X.player = function () { return P; };
+  /* 2026-12-31 player features (x/player.js, x/timeshift.js, x/dvr.js, x/multiview.js ...): schedule + player internals.
+     P.shift = seconds behind live (Pause & Rewind / Start Over / Catch Up replay what aired then, schedule-locked);
+     X.livePause(P) may take over Pause on live; X.pkeys = [fn(k, e) -> true when handled]; X.srcHook(u, st) -> u;
+     X.vodSrc(url) -> (promise of) a local copy to try first (Downloads); playVod opts.src plays a URL that is not in On Demand. */
+  X.whatsOn = whatsOn; X.chJson = chJson; X.progAt = progAt; X.guideData = guideData; X.clock = clock; X.hm = hm; X.mx = mx; X.hlsLib = hlsLib; X.ctitle = ctitle; X.icon = function () { return ICON; }; X.S = S;
+  X.playChannel = function (id) { var h = "#/play/ch/" + id; if (location.hash === h) playChannel(id); else location.hash = h; }; X.tune = function (reload) { tuneProgram(!!reload); }; X.closePlayer = closePlayer; X.goBack = goBack; X.playVod = playVod; X.itemRow = itemRow;
+  X.wake = wake; X.msg = msg; X.setPP = setPP; X.move2 = move2; X.visible = visible; X.pfSfx = pfSfx; X.acct = acct; X.pkeys = [];
   function seeded(arr, seed) { var a = arr.slice(), s = seed || 1; for (var i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; var j = Math.floor(s / 233280 * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   var DAY = Math.floor((now() - 5 * 3600) / 86400);
   var ICON = {
@@ -1209,7 +1216,7 @@
   function playerShell(live) {
     var root = $("#player-root");
     root.innerHTML = '<div class="player" id="pl"><video playsinline webkit-playsinline preload="auto"></video><div class="slate" id="pslate" hidden></div><div class="p-msg" id="pmsg"><div class="spin"></div></div>' +
-      '<div class="p-ui"><div class="p-top"><button class="iconbtn" data-pa="back" aria-label="Back">' + ICON.back + '</button><img class="chlogo" id="plogo" alt="" hidden><div class="t"><b id="pt"></b><small id="ps"></small></div><div class="sp" style="flex:1"></div>' +
+      '<div class="p-ui"><div class="p-top"><button class="iconbtn" data-pa="back" aria-label="Back">' + ICON.back + '</button><img class="chlogo" id="plogo" alt="" hidden><div class="t"><b id="pt"></b><small id="ps"></small></div><div class="sp" style="flex:1"></div><div class="p-xb" id="pxb"></div>' +
       (live ? '<button class="iconbtn" data-pa="guide" aria-label="Guide">' + ICON.guide + "</button>" : "") + "</div>" +
       '<div class="p-mid">' + (live ? '<button class="iconbtn" data-pa="chdn" aria-label="Channel down">' + ICON.down + "</button>" : '<button class="iconbtn" data-pa="rw" aria-label="Back 10 seconds">' + ICON.rw + "</button>") +
       '<button class="iconbtn big" data-pa="pp" aria-label="Play or pause" id="ppb">' + ICON.pause + "</button>" +
@@ -1244,7 +1251,7 @@
   function wake() { if (!P) return; P.el.classList.remove("idle"); clearTimeout(P.idle); P.idle = setTimeout(function () { if (P && !P.v.paused) P.el.classList.add("idle"); }, IS_TV ? 4000 : 3200); }
   function msg(m) { var e = P && $("#pmsg", P.el); if (!e) return; if (!m) { e.innerHTML = ""; return; } e.innerHTML = m === "spin" ? '<div class="spin"></div>' : esc(m); }
   function setPP() { var b = P && $("#ppb", P.el); if (b) b.innerHTML = P.v.paused ? ICON.play : ICON.pause; }
-  function togglePause() { if (!P) return; P.user = !P.v.paused; if (P.v.paused) { if (P.live) { tuneProgram(true); } else P.v.play(); } else P.v.pause(); setPP(); }
+  function togglePause() { if (!P) return; if (P.live && X.livePause && X.livePause(P)) { setPP(); return; } P.user = !P.v.paused; if (P.v.paused) { if (P.live) { tuneProgram(true); } else P.v.play(); } else P.v.pause(); setPP(); }
   function seekTo(t) { if (!P || P.live) return; var d = P.v.duration || P.dur || 0; P.v.currentTime = Math.max(0, Math.min(d ? d - 2 : t, t)); wake(); }
   function act(a) {
     if (a === "back") return goBack();
@@ -1272,16 +1279,19 @@
   function loadSrc(st) {
     teardown(); if (P !== st) return;
     var u = st.srcs[st.si]; if (!u) return allFailed(st);
+    if (X.srcHook) { try { u = X.srcHook(u, st) || u; } catch (e) {} }
     st.last = -1; st.stall = 0; st.bufEnd = 0;
     var v = st.v, at = Math.max(0, st.pos()), isH = /\.m3u8(\?|$)/i.test(u);
     msg("spin");
-    if (isH && !v.canPlayType("application/vnd.apple.mpegurl")) {
+    var xo = X.hlsOpts ? X.hlsOpts(u) : null;   /* e.g. My DVR live recordings: hls.js with a loader that reads this device's copy */
+    if (isH && (xo || !v.canPlayType("application/vnd.apple.mpegurl"))) {
       hlsLib().then(function (Hls) {
         if (P !== st) return;
         if (!Hls.isSupported()) { v.src = u; return; }
-        var h = st.hls = new Hls({ startPosition: at > 1 ? Math.max(0, st.pos()) : -1, maxBufferLength: 30, enableWorker: true, lowLatencyMode: false });
+        var hc = { startPosition: at > 1 ? Math.max(0, st.pos()) : -1, maxBufferLength: 30, enableWorker: true, lowLatencyMode: false }; if (xo) for (var xk in xo) hc[xk] = xo[xk];
+        var h = st.hls = new Hls(hc);
         h.on(Hls.Events.ERROR, function (_, d) { if (d && d.fatal && P === st) { if (d.type === "mediaError") { try { h.recoverMediaError(); return; } catch (e) {} } nextSrc("hls fatal"); } });
-        h.loadSource(u); h.attachMedia(v);
+        h.loadSource(u); h.attachMedia(v); X.emit("p5:hls", { h: h, live: st.live });
         h.on(Hls.Events.MANIFEST_PARSED, function () { v.play()["catch"](function () {}); });
       })["catch"](function () { nextSrc("hls.js"); });
     } else {
@@ -1324,12 +1334,16 @@
     st.onTime = null; st.onEnded = null; st.nextEp = null; st.user = false; st.slate = false; st.fails = 0;
     hideEoe(st); st.eoeOff = false;
     $("#pt", st.el).textContent = opts.ti || "Loading…"; $("#ps", st.el).textContent = opts.su || "";
-    itemRow(ci).then(function (r) {
+    (opts.src ? Promise.resolve([opts.src, opts.ti, opts.dur || 0]) : itemRow(ci)).then(function (r) {
       if (P !== st) return;
       if (!r || !/^https?:/.test(r[0]) || r[14] === 1) { msg("This title isn’t available right now."); return; }
-      RX.c2u[ci] = r[0];
+      if (!opts.src) RX.c2u[ci] = r[0];
+      X.emit("p5:play", { kind: "vod", ci: ci, title: opts.ti || r[1], src: r[0] });
+      return Promise.resolve(X.vodSrc ? X.vodSrc(r[0]) : null)["catch"](function () { return null; }).then(function (loc) { if (P === st) vodGo(r, loc); });
+    })["catch"](function () { msg("Couldn’t reach On Demand. Retrying…"); setTimeout(function () { if (P === st) playVod(ci, opts); }, 3000); });
+    function vodGo(r, loc) {
       var res = resumes()[ci], start = opts.from != null ? opts.from : (res ? res.p : 0);
-      st.srcs = mx([r[0]]); st.si = 0; st.dur = r[2] || 0;
+      st.srcs = (loc ? [loc] : []).concat(mx([r[0]])); st.si = 0; st.dur = r[2] || 0;
       st.pos = function () { return start; };
       var title = opts.ti || r[1], sub = opts.su || "";
       $("#pt", st.el).textContent = title; $("#ps", st.el).textContent = sub;
@@ -1339,7 +1353,7 @@
         var pl = $("#ppl", st.el), kn = $("#pkn", st.el), bf = $("#pbf", st.el);
         if (pl && d) { var pc = t / d * 100; pl.style.width = pc + "%"; kn.style.left = pc + "%"; try { bf.style.width = (v.buffered.length ? v.buffered.end(v.buffered.length - 1) / d * 100 : 0) + "%"; } catch (e) {} }
         var c = $("#pcur", st.el); if (c) c.textContent = hm(t); var dd = $("#pdur", st.el); if (dd) dd.textContent = "-" + hm(Math.max(0, d - t));
-        if (t > 1 && (force === true || now() - lastSave > 10)) { lastSave = now(); saveResume(ci, t, d, { u: r[0], k: opts.k || "m", ref: opts.ref == null ? ci : opts.ref, ti: title, su: sub }); }
+        if (t > 1 && !opts.src && (force === true || now() - lastSave > 10)) { lastSave = now(); saveResume(ci, t, d, { u: r[0], k: opts.k || "m", ref: opts.ref == null ? ci : opts.ref, ti: title, su: sub }); }
         var ne = $("#pnextep", st.el); if (ne) ne.hidden = !!st.eoe || !(st.nextEp && d && d - t < 120);
         if (d > 240 && t > 0) { if (!st.eoe && !st.eoeOff && d - t <= EOE_AT) showEoe(st, ci, opts, title); else if (st.eoe && !st.eoe.ended && d - t > EOE_AT + 5) hideEoe(st); }
       };
@@ -1351,7 +1365,7 @@
         if (st.nextEp) st.nextEp(); else goBack();
       };
       loadSrc(st);
-    })["catch"](function () { msg("Couldn’t reach On Demand. Retrying…"); setTimeout(function () { if (P === st) playVod(ci, opts); }, 3000); });
+    }
   }
   /* ---------- end of an episode / film ----------
      From the last 30 s (EOE_AT; no credit markers in the catalog, so a fixed point) an end card slides in:
@@ -1515,7 +1529,7 @@
     var id = st.chId;
     chJson(id).then(function (j) {
       if (P !== st || st.chId !== id) return;
-      var t = now(), w = whatsOn(j, t), c = S.chById[id];
+      var t = now() - (st.shift || 0), w = whatsOn(j, t), c = S.chById[id];
       st.timers.forEach(clearTimeout); st.timers = [];
       var slate = $("#pslate", st.el);
       st.slate = false; slate.hidden = true;
@@ -1691,7 +1705,7 @@
   W.addEventListener("hashchange", route);
 
   /* ---------- D-pad / arrow-key spatial navigation (TV + desktop keyboard) ---------- */
-  var FSEL = ".view a[href], .view button:not(.hnav), .view [data-f], #top [data-f], #top .nav a, .view input";
+  var FSEL = ".view a[href], .view button:not(.hnav), .view [data-f], #top [data-f], #top .nav a, .view input, .xf:not([hidden]) button";   /* .xf = floating feature boxes (corner PiP, Mixer pill) */
   function visible(el) { if (!el.offsetParent && el.tagName !== "BODY") return false; var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
   function focusEl(el, quiet) {
     try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
@@ -1726,6 +1740,7 @@
     if (inInput && (k === "left" || k === "right" || k === "space" || (k === "back" && e.keyCode === 8))) return;
     if (P) {
       if (P.eoe && eoeKey(k, e)) return;
+      for (var xi = 0; xi < X.pkeys.length; xi++) { try { if (X.pkeys[xi](k, e)) { e.preventDefault(); wake(); return; } } catch (er) {} }
       wake();
       if (k === "back") { e.preventDefault(); return goBack(); }
       if (k === "pp" || k === "space") { e.preventDefault(); return togglePause(); }
@@ -1892,7 +1907,7 @@
     devPicker(false);
     var api = { $: $, $$: $$, esc: esc, J: J, U5: U5, base: P5B, now: now, clock: clock, hm: hm, toast: toast, jget: jget, jset: jset, LS: LS, IS_TV: IS_TV, S: S,
       setView: setView, layer: layer, pinPad: pinPad, focusFirst: focusFirst, pfCur: pfCur, pf: function () { return PF; }, sfx: function () { return pfSfx ? pfSfx() : ""; },
-      player: function () { return P; }, playChannel: function (id) { location.hash = "#/play/ch/" + id; }, chJson: chJson, whatsOn: whatsOn, mx: mx, hlsLib: hlsLib, act: function (a) { if (P) act(a); }, route: route, ICON: ICON };
+      player: function () { return P; }, playChannel: X.playChannel, chJson: chJson, whatsOn: whatsOn, mx: mx, hlsLib: hlsLib, act: function (a) { if (P) act(a); }, route: route, ICON: ICON };
     for (var ak in api) X[ak] = api[ak];
     return hydrate().then(function () { X.ready = true; X.emit("p5:ready", {}); route(); pfLaunch(); migrateOld(); });
   })["catch"](function (e) {
