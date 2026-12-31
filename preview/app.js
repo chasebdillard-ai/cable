@@ -139,6 +139,7 @@
     // channels
     S.ch = (guide && guide.ch || []).filter(function (c) { return !c.lock && c.k !== "web"; });
     S.ch.forEach(function (c) { S.chById[c.id] = c; });
+    S.alias = (guide && guide.alias) || {};
     // hubs
     S.hubs = hubs.hubs.map(function (h) {
       var gl = h.genres || [];
@@ -151,6 +152,7 @@
       var c = h.ch && S.chById[h.ch];
       return { id: h.id, t: h.t, tag: h.tag || "", c: h.c || ["#222", "#444"], ch: c ? h.ch : "", logo: h.logo || (c && c.logo) || "", mono: HUBLOGO[h.id] ? "brand/hubs/" + h.id + ".png" : "", lh: HUBLOGO[h.id] ? Math.min(44, 50 / Math.sqrt(HUBLOGO[h.id])).toFixed(1) : 0, items: items, nets: h.nets };
     }).filter(function (h) { return h.items.length >= (hubs.min || 8); });
+    if (KIDS) kidsOnly();
     S.ready = true;
   }
   function byPop(a, b) { return (b.pop || 0) - (a.pop || 0); }
@@ -165,18 +167,421 @@
   var SER = {};
   function series(k) { if (!SER[k]) SER[k] = J(RV + "odx/s/" + k + ".json")["catch"](function (e) { delete SER[k]; throw e; }); return SER[k]; }
 
-  /* resume + my list (preview keeps its own keys; rollout maps these onto cable_resume_<acct><profile> + cwsync) */
-  function resumes() { return jget("cable_v5_resume", {}); }
-  function saveResume(ci, pos, d, meta) {
-    var r = resumes();
-    if (pos < 30 || (d && d - pos < 60)) delete r[ci];
-    else r[ci] = { p: Math.round(pos), d: Math.round(d || 0), t: Math.round(now()), k: meta.k, ref: meta.ref, ti: meta.ti, su: meta.su || "" };
-    var keys = Object.keys(r).sort(function (a, b) { return r[b].t - r[a].t; });
-    keys.slice(40).forEach(function (k) { delete r[k]; });
-    jset("cable_v5_resume", r);
+  /* ---------- profiles + per-profile data: the SAME storage the current app uses ----------
+     cable_profiles = { list: [{ id, name, av, col, kids, img, ax, c, avi, lock }], act, pin, n }   (profiles.js, pfsync.js)
+       av = emoji (web) or 0-19 index (Roku); pin = Kids parent PIN (FNV "cable-kpin:", ext.js hpin, same on Roku).
+       New, ignored by the current app: avi = avatar id from config/avatars.json; lock = per-profile 4-digit PIN as
+       SHA-256 hex of "cable-pin:" + profileId + ":" + pin (same scheme as Roku 5.0). Never stored plain.
+     Per-profile keys = the current app's: suffix "" for p1, "~p2"...; account part = hvplus_session user id or "guest".
+       Continue Watching  cable_resume_<acct><sfx>   { programUrl: [pos, dur, unixSec] }   (cwsync.js relay reads this)
+       My List            cable_wl<sfx>              { v:1, e: { "s:<show>" | "m:<url>": [ms, title, removed] } }
+       Favorites          cable_fav_<acct><sfx>      { ch: [...], sh: [...] }  (read: Live TV "Favorites")
+       Last channel       cable_chid, swapped per profile on a switch (cable_pf_snap_<id>), like the current app.
+     URL <-> title: cable_v5_rmeta<sfx> (what this app played) + rx/<hash byte>.json (tools/build_rx.py) for items the
+     current app saved. Up to 8 profiles here (the current app shows the first 6 free / 10 with Cable+). */
+  var PF_MAX = 8;
+  var PF_AV = ["\ud83d\ude00", "\ud83d\ude0e", "\ud83e\udd20", "\ud83e\uddb8", "\ud83e\uddd9", "\ud83d\udc7d", "\ud83e\udd16", "\ud83d\udc36", "\ud83d\udc31", "\ud83e\udd8a", "\ud83d\udc3c", "\ud83e\udd81", "\ud83d\udc38", "\ud83e\udd84", "\ud83d\udc19", "\u26bd", "\ud83c\udfae", "\ud83c\udfb8", "\ud83c\udf55", "\u2b50"];
+  var PF_COL = ["#e8173f", "#f5b841", "#3ddc97", "#7cc4ff", "#a66bff", "#ff7ac6", "#ff8a3d", "#2a3149"];
+  var PF_PK = ["cable_set", "cable_theme", "cable_theme_custom", "cable_cc", "cable_chid", "cable_ticker_mode", "cable_ambi", "cable_bgaudio", "cable_pip_pos", "cable_a11y", "cable_guidef"];
+  function pfLoad() {
+    var s = jget("cable_profiles", null);
+    if (!s || !s.list || !s.list.length) { var nm = jget("cable_perks_name", "") || "Main"; s = { list: [{ id: "p1", name: String(nm).slice(0, 20), av: PF_AV[0], col: PF_COL[0] }], act: "p1", pin: "", n: 1 }; }
+    if (!s.list.some(function (p) { return p.id === s.act; })) s.act = s.list[0].id;
+    return s;
   }
-  function myList() { return jget("cable_v5_list", []); }
-  function toggleList(id) { var l = myList(), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else l.unshift(id); jset("cable_v5_list", l); return i < 0; }
+  var PF = pfLoad();
+  var KIDS = !!(pfGet(PF.act) || {}).kids;
+  function pfSave() { jset("cable_profiles", PF); }
+  function pfGet(id) { for (var i = 0; i < PF.list.length; i++) if (PF.list[i].id === id) return PF.list[i]; return null; }
+  function pfCur() { return pfGet(PF.act) || PF.list[0]; }
+  function pfSfx() { return PF.act === "p1" ? "" : "~" + PF.act; }
+  function acct() { var s = jget("hvplus_session", null); return s && s.user && s.user.id ? String(s.user.id) : "guest"; }
+  function kpin(p) { return hash("cable-kpin:" + p).toString(36); }   /* = ext.js hpin (Kids parent PIN) */
+  function lockHash(id, p) { return sha256("cable-pin:" + id + ":" + p); }
+
+  /* SHA-256 (hex) of a string's UTF-8 bytes. Plain ES5 so older TV browsers work without crypto.subtle. */
+  function sha256(str) {
+    var K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+    var u = unescape(encodeURIComponent(str)), b = [], i, j;
+    for (i = 0; i < u.length; i++) b.push(u.charCodeAt(i));
+    var l = b.length * 8; b.push(0x80); while (b.length % 64 !== 56) b.push(0);
+    for (i = 7; i >= 0; i--) b.push(i > 3 ? 0 : (l >>> (i * 8)) & 255);
+    var h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19], w = new Array(64);
+    function r(x, n) { return (x >>> n) | (x << (32 - n)); }
+    for (i = 0; i < b.length; i += 64) {
+      for (j = 0; j < 16; j++) w[j] = (b[i + j * 4] << 24) | (b[i + j * 4 + 1] << 16) | (b[i + j * 4 + 2] << 8) | b[i + j * 4 + 3];
+      for (j = 16; j < 64; j++) { var s0 = r(w[j - 15], 7) ^ r(w[j - 15], 18) ^ (w[j - 15] >>> 3), s1 = r(w[j - 2], 17) ^ r(w[j - 2], 19) ^ (w[j - 2] >>> 10); w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0; }
+      var a = h[0], c = h[1], d = h[2], e = h[3], f = h[4], g = h[5], k = h[6], m = h[7];
+      for (j = 0; j < 64; j++) {
+        var t1 = (m + (r(f, 6) ^ r(f, 11) ^ r(f, 25)) + ((f & g) ^ (~f & k)) + K[j] + w[j]) | 0, t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & c) ^ (a & d) ^ (c & d))) | 0;
+        m = k; k = g; g = f; f = (e + t1) | 0; e = d; d = c; c = a; a = (t1 + t2) | 0;
+      }
+      h[0] = (h[0] + a) | 0; h[1] = (h[1] + c) | 0; h[2] = (h[2] + d) | 0; h[3] = (h[3] + e) | 0; h[4] = (h[4] + f) | 0; h[5] = (h[5] + g) | 0; h[6] = (h[6] + k) | 0; h[7] = (h[7] + m) | 0;
+    }
+    return h.map(function (x) { return ("0000000" + (x >>> 0).toString(16)).slice(-8); }).join("");
+  }
+
+  /* resume + my list on the current app's keys */
+  var RX = { u2c: {}, c2u: {} };   /* program URL -> [ci, series k or -1, "S1 E2: title"]; ci -> URL */
+  function rkey() { return "cable_resume_" + acct() + pfSfx(); }
+  function mkey() { return "cable_v5_rmeta" + pfSfx(); }
+  function wlKey() { return "cable_wl" + pfSfx(); }
+  function liveRes() { var r = jget(rkey(), {}); return r && typeof r === "object" ? r : {}; }
+  function u2c(u) { return RX.u2c[u] || null; }
+  function resumes() {
+    var L = liveRes(), M = jget(mkey(), {}), out = {};
+    Object.keys(L).forEach(function (u) {
+      var v = L[u]; if (!v || !(v[0] >= 0)) return;
+      var m = M[u], e = u2c(u), ci = m ? m.ci : e ? e[0] : null; if (ci == null) return;
+      var k = m ? m.k : e[1] >= 0 ? "s" : "m", ref = m ? m.ref : e[1] >= 0 ? e[1] : ci;
+      var it = k === "s" ? S.all["s" + ref] : S.all["m" + ci]; if (!it) return;   /* Kids profiles only see Kids-safe titles */
+      out[ci] = { p: v[0], d: v[1] || 0, t: v[2] || 0, k: k, ref: ref, ti: (m && m.ti) || it.n, su: m ? m.su || "" : e ? e[2] : "", u: u };
+      RX.c2u[ci] = u;
+    });
+    return out;
+  }
+  function saveResume(ci, pos, d, meta) {
+    var u = (meta && meta.u) || RX.c2u[ci]; if (!u) return;
+    var L = liveRes(), M = jget(mkey(), {});
+    if (pos < 30 || (d && (pos > 0.95 * d || d - pos < 60))) delete L[u];
+    else { L[u] = [Math.round(pos), Math.round(d || 0), Math.round(now())]; if (meta && meta.k) M[u] = { ci: ci, k: meta.k, ref: meta.ref, ti: meta.ti, su: meta.su || "" }; }
+    Object.keys(L).sort(function (a, b) { return (L[b][2] || 0) - (L[a][2] || 0); }).slice(40).forEach(function (k) { delete L[k]; });
+    var mk = Object.keys(M); if (mk.length > 400) mk.slice(0, mk.length - 400).forEach(function (k) { if (!L[k]) delete M[k]; });
+    jset(rkey(), L); jset(mkey(), M); RX.c2u[ci] = u; RX.u2c[u] = [ci, M[u] && M[u].k === "s" ? M[u].ref : -1, M[u] ? M[u].su : ""];
+  }
+  function wlDoc() { var d = jget(wlKey(), null); if (!d || typeof d !== "object" || !d.e || typeof d.e !== "object") d = { v: 1, e: {} }; return d; }
+  var BYNAME = null;
+  function showByName(n) {
+    if (!BYNAME) { BYNAME = {}; S.shows.forEach(function (it) { BYNAME[it.n] = it; var k = "~" + norm(it.n); if (!BYNAME[k]) BYNAME[k] = it; }); }
+    return BYNAME[n] || BYNAME["~" + norm(n)] || null;
+  }
+  function myList() {
+    var d = wlDoc(), M = jget(mkey(), {}), seen = {};
+    return Object.keys(d.e).filter(function (k) { return d.e[k] && !d.e[k][2]; }).sort(function (a, b) { return d.e[b][0] - d.e[a][0]; }).map(function (k) {
+      if (k.indexOf("s:") === 0) { var it = showByName(k.slice(2)); return it ? it.id : null; }
+      var u = k.slice(2), m = M[u], e = u2c(u), ci = m ? m.ci : e && e[1] < 0 ? e[0] : null;
+      return ci != null && S.all["m" + ci] ? "m" + ci : null;
+    }).filter(function (id) { if (!id || seen[id]) return false; seen[id] = 1; return true; });
+  }
+  function toggleList(id) {
+    var it = S.all[id]; if (!it) return false;
+    var on = myList().indexOf(id) < 0;
+    function put(key) { var d = wlDoc(); d.e[key] = [Date.now(), String(it.n).slice(0, 160), on ? 0 : 1]; jset(wlKey(), d); }
+    if (it.t === "s") put("s:" + it.n);
+    else if (RX.c2u[it.ci]) put("m:" + RX.c2u[it.ci]);
+    else itemRow(it.ci).then(function (r) {
+      if (!r || !/^https?:/.test(r[0])) return;
+      var M = jget(mkey(), {}); M[r[0]] = { ci: it.ci, k: "m", ref: it.ci, ti: it.n, su: "" }; jset(mkey(), M);
+      RX.c2u[it.ci] = r[0]; RX.u2c[r[0]] = [it.ci, -1, ""]; put("m:" + r[0]);
+    });
+    return on;
+  }
+  /* resolve program URLs the current app saved (Continue Watching, Watch Later movies) to titles; boot waits <= 2.5 s */
+  function hydrate() {
+    var M = jget(mkey(), {}), need = {}, L = liveRes(), d = wlDoc();
+    Object.keys(M).forEach(function (u) { var m = M[u]; if (m && m.ci != null) { RX.u2c[u] = [m.ci, m.k === "s" ? m.ref : -1, m.su || ""]; RX.c2u[m.ci] = u; } });
+    Object.keys(L).forEach(function (u) { if (!RX.u2c[u] && /^https?:/.test(u)) need[u] = 1; });
+    Object.keys(d.e).forEach(function (k) { var u = k.slice(2); if (k.indexOf("m:") === 0 && !RX.u2c[u] && /^https?:/.test(u)) need[u] = 1; });
+    var sh = {};
+    Object.keys(need).forEach(function (u) { var h = hash(u), b = ("0" + (h & 255).toString(16)).slice(-2); (sh[b] = sh[b] || []).push([u, h.toString(36)]); });
+    var all = Promise.all(Object.keys(sh).map(function (b) {
+      return J("rx/" + b + ".json").then(function (m) { sh[b].forEach(function (x) { var e = m[x[1]]; if (e) { RX.u2c[x[0]] = e; RX.c2u[e[0]] = x[0]; } }); })["catch"](function () {});
+    }));
+    return Promise.race([all, new Promise(function (r) { setTimeout(r, 2500); })]);
+  }
+  /* the preview's own lists from before profiles (cable_v5_list / cable_v5_resume) move into the active profile once */
+  function migrateOld() {
+    if (LS.getItem("cable_v5_mig")) return; LS.setItem("cable_v5_mig", "1");
+    var ol = jget("cable_v5_list", []), have = myList();
+    (ol || []).slice().reverse().forEach(function (id) { if (S.all[id] && have.indexOf(id) < 0) toggleList(id); });
+    var orr = jget("cable_v5_resume", {}) || {};
+    Object.keys(orr).forEach(function (ci) { var e = orr[ci]; itemRow(+ci).then(function (r) { if (r && /^https?:/.test(r[0]) && !liveRes()[r[0]]) saveResume(+ci, e.p, e.d, { u: r[0], k: e.k, ref: e.ref, ti: e.ti, su: e.su }); }); });
+  }
+  function favChannels() {
+    var f = jget("cable_fav_" + acct() + pfSfx(), null), al = S.alias || {}, out = [];
+    ((f && f.ch) || []).forEach(function (id) { id = al[id] || id; if (S.chById[id] && out.indexOf(id) < 0) out.push(id); });
+    return out;
+  }
+  /* Kids profile: only Kids & Family titles (taxonomy allow-list), kid-friendly hubs and channels (kids.js channel rule) */
+  function kidsCh(c) {
+    if (c.kids === 1) return true; if (c.kids === 0) return false;
+    var g = c.g || []; function has(l) { for (var i = 0; i < l.length; i++) if (g.indexOf(l[i]) >= 0) return true; return false; }
+    if (has(["Horror", "True Crime", "Crime", "MMA", "Combat", "Wrestling", "Boxing", "PPV", "Cult", "Adult"])) return false;
+    if (has(["Kids", "Children", "Cartoons", "Cartoon"])) return true;
+    return g.indexOf("Family") >= 0 && !has(["Reality", "Comedy", "Drama", "Talk Show", "Talk"]);
+  }
+  function kidsOnly() {
+    function ok(it) { return it.kidt; }
+    S.shows = S.shows.filter(ok); S.movies = S.movies.filter(ok);
+    S.all = {}; S.shows.concat(S.movies).forEach(function (it) { S.all[it.id] = it; it.gen = []; });
+    ["tv", "movies"].forEach(function (ty) {
+      S.gen[ty] = S.gen[ty].map(function (g) { return { id: g.id, t: g.t, ty: g.ty, items: g.items.filter(ok) }; }).filter(function (g) { return g.items.length >= 4; });
+      S.gen[ty].forEach(function (g) { g.items.forEach(function (it) { it.gen.push(g); }); });
+    });
+    S.ch = S.ch.filter(kidsCh); S.chById = {}; S.ch.forEach(function (c) { S.chById[c.id] = c; });
+    S.hubs = S.hubs.map(function (h) { h.items = h.items.filter(ok); if (h.ch && !S.chById[h.ch]) h.ch = ""; return h; }).filter(function (h) { return h.items.length >= 4; });
+  }
+
+  /* ---------- avatars (config/avatars.json: [{pack, title, items: [{id, name, src, src_small}]}]) ---------- */
+  var AVA = { packs: [], map: {} };
+  function loadAvatars() {
+    return J("config/avatars.json").then(function (a) {
+      AVA.packs = (Array.isArray(a) ? a : (a && a.packs) || []).filter(function (p) { return p && p.items && p.items.length; });
+      AVA.packs.forEach(function (p) { p.items.forEach(function (x) { if (x && x.id && x.src) AVA.map[x.id] = x; }); });
+    })["catch"](function () { AVA.packs = []; });
+  }
+  function initials(n) { var w = String(n || "?").trim().split(/\s+/); return ((w[0] || "?").charAt(0) + (w[1] ? w[1].charAt(0) : "")).toUpperCase(); }
+  function pfFace(p, big) {
+    if (p.img && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(p.img) && p.img.length < 40000) return '<img alt="" src="' + p.img + '">';
+    if (p.avi) { var a = AVA.map[p.avi]; return a ? '<img alt="" src="' + esc(big ? a.src : a.src_small || a.src) + '">' : '<span class="pf-ini">' + esc(initials(p.name)) + "</span>"; }
+    var av = typeof p.av === "number" ? PF_AV[p.av] : p.av;
+    return av ? '<span class="pf-emo">' + esc(av) + "</span>" : '<span class="pf-ini">' + esc(initials(p.name)) + "</span>";
+  }
+  var PFI = {
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
+    del: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 8 8 14m0-6 6 6"/><path d="M8 4h12a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8l-6-8z"/></svg>'
+  };
+  function avHtml(p, cls, big) {
+    return '<span class="pf-av ' + (cls || "") + '" style="--c:' + esc(/^#[0-9a-fA-F]{3,8}$/.test(p.col || "") ? p.col : PF_COL[0]) + '">' + pfFace(p, big) +
+      (p.lock ? '<i class="pf-lk" aria-label="PIN locked">' + PFI.lock + "</i>" : "") + (p.kids ? '<b class="pf-kid">KIDS</b>' : "") + "</span>";
+  }
+
+  /* ---------- overlay layers (picker / editor / PIN pad / menu): touch, mouse, keyboard and TV remote ---------- */
+  var LAYERS = [];
+  function layer(cls, html, opts) {
+    opts = opts || {};
+    var el = D.createElement("div"); el.className = "pfl " + cls; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    el.innerHTML = html; D.body.appendChild(el); D.body.classList.add("noscroll");
+    var L = { el: el, back: opts.back, keys: opts.keys, close: function () { var i = LAYERS.indexOf(L); if (i >= 0) LAYERS.splice(i, 1); el.classList.add("out"); setTimeout(function () { el.remove(); }, 200); if (!LAYERS.length && !P) D.body.classList.remove("noscroll"); var t = LAYERS[LAYERS.length - 1]; if (t) focusFirst(t.el); else if (IS_TV) { var f = $(".view .btn, .view .card, .view .grow"); if (f) focusEl(f, true); } } };
+    LAYERS.push(L); requestAnimationFrame(function () { el.classList.add("in"); });
+    return L;
+  }
+  function focusFirst(el, sel) { var f = (sel && $(sel, el)) || $("[data-first]", el) || $("button, input", el); if (f) try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+  D.addEventListener("keydown", function (e) {
+    var L = LAYERS[LAYERS.length - 1]; if (!L) return;
+    var k = KEYS[e.keyCode], inInput = D.activeElement && D.activeElement.tagName === "INPUT";
+    if (L.keys && L.keys(e)) { e.preventDefault(); e.stopPropagation(); return; }
+    if (k === "back" && !(inInput && e.keyCode === 8)) { e.preventDefault(); e.stopPropagation(); if (L.back) L.back(); return; }
+    if (/^(left|right|up|down)$/.test(k || "")) {
+      if (inInput && (k === "left" || k === "right")) return;
+      e.preventDefault(); e.stopPropagation();
+      var all = $$("button:not([disabled]), input", L.el).filter(visible);
+      if (all.indexOf(D.activeElement) < 0) { if (all[0]) all[0].focus(); return; }
+      move2(all, k); var a = D.activeElement, row = a && a.closest(".pf-arow"); if (row) { var rr = row.getBoundingClientRect(), ar = a.getBoundingClientRect(); if (ar.left < rr.left || ar.right > rr.right) row.scrollBy({ left: ar.left - rr.left - rr.width / 3, behavior: IS_TV ? "auto" : "smooth" }); }
+      a.scrollIntoView && a.closest(".pf-scroll") && a.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if (k === "ok" && !inInput && D.activeElement && L.el.contains(D.activeElement)) { e.preventDefault(); e.stopPropagation(); D.activeElement.click(); }
+    else e.stopPropagation();
+  }, true);
+
+  /* PIN pad: 4 digits by touch, mouse, number keys or the remote's arrows + OK. mode "set" asks twice. */
+  function pinPad(o) {
+    var val = "", first = null;
+    var L = layer("pf-pin", '<div class="pf-pbox"><h2>' + esc(o.title) + '</h2><p class="pf-psub">' + esc(o.sub || "") + '</p><div class="pf-dots" aria-live="polite"><i></i><i></i><i></i><i></i></div><p class="pf-perr" aria-live="assertive"></p>' +
+      '<div class="pf-keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return '<button type="button" data-k="' + n + '"' + (n === 5 ? " data-first" : "") + ">" + n + "</button>"; }).join("") +
+      '<button type="button" data-k="x" class="pf-kc" aria-label="Cancel">Cancel</button><button type="button" data-k="0">0</button><button type="button" data-k="b" class="pf-kc" aria-label="Delete">' + PFI.del + "</button></div></div>",
+      { back: function () { L.close(); if (o.cancel) o.cancel(); }, keys: function (e) { var c = e.keyCode; if (c >= 48 && c <= 57) { press(String(c - 48)); return true; } if (c >= 96 && c <= 105) { press(String(c - 96)); return true; } if (c === 8 || c === 46) { press("b"); return true; } return false; } });
+    function draw(err) { $$(".pf-dots i", L.el).forEach(function (d, i) { d.classList.toggle("on", i < val.length); }); $(".pf-perr", L.el).textContent = err || ""; }
+    function press(k) {
+      if (k === "x") { L.close(); if (o.cancel) o.cancel(); return; }
+      if (k === "b") { val = val.slice(0, -1); return draw(); }
+      if (val.length >= 4) return;
+      val += k; draw();
+      if (val.length < 4) return;
+      setTimeout(function () {
+        if (o.set) {
+          if (first == null) { first = val; val = ""; $("h2", L.el).textContent = "Confirm PIN"; $(".pf-psub", L.el).textContent = "Enter the same 4 digits again."; return draw(); }
+          if (first !== val) { first = null; val = ""; $("h2", L.el).textContent = o.title; $(".pf-psub", L.el).textContent = o.sub || ""; L.el.classList.add("shake"); setTimeout(function () { L.el.classList.remove("shake"); }, 400); return draw("PINs didn’t match. Try again."); }
+          L.close(); return o.done(val);
+        }
+        if (o.check(val)) { L.close(); return o.done(val); }
+        val = ""; L.el.classList.add("shake"); setTimeout(function () { L.el.classList.remove("shake"); }, 400); draw("Wrong PIN. Try again.");
+      }, 120);
+    }
+    L.el.addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) press(b.getAttribute("data-k")); });
+    focusFirst(L.el);
+    return L;
+  }
+  function needParent(why, fn, cancel) {
+    if (!PF.pin) return fn();
+    pinPad({ title: "Parent PIN", sub: why, check: function (p) { return kpin(p) === PF.pin; }, done: fn, cancel: cancel });
+  }
+  function needLock(p, fn, cancel) {
+    if (!p.lock) return fn();
+    pinPad({ title: "Enter " + p.name + "’s PIN", sub: "This profile is locked.", check: function (v) { return lockHash(p.id, v) === p.lock; }, done: fn, cancel: cancel });
+  }
+
+  /* "Who's watching?" */
+  var PICK = null;
+  function pickerHtml(manage) {
+    var list = PF.list.map(function (p) {
+      return '<button type="button" class="pf-tile' + (p.id === PF.act ? " cur" : "") + '" data-pf="' + esc(p.id) + '"' + (p.id === PF.act ? " data-first" : "") + ' aria-label="' + esc(p.name) + (p.kids ? ", Kids" : "") + (p.lock ? ", locked" : "") + (manage ? ", edit" : "") + '">' +
+        avHtml(p, "", true).replace("</span>", (manage ? '<span class="pf-edit">' + PFI.pen + "</span>" : "") + "</span>") + '<span class="pf-nm">' + esc(p.name) + "</span></button>";
+    }).join("");
+    if (PF.list.length < PF_MAX) list += '<button type="button" class="pf-tile add" data-pfadd aria-label="Add profile"><span class="pf-av pf-addav">' + ICON.plus + '</span><span class="pf-nm">Add Profile</span></button>';
+    return '<div class="pf-scr' + (manage ? " manage" : "") + '"><div class="pf-brand logo" aria-hidden="true"></div><h1>' + (manage ? "Manage Profiles" : "Who’s watching?") + '</h1><div class="pf-grid">' + list + "</div>" +
+      '<div class="pf-foot"><button type="button" class="pf-man" data-pfman>' + (manage ? "Done" : PFI.pen + "Manage Profiles") + "</button>" + (PICK && !PICK.must && !manage ? '<button type="button" class="pf-man ghost" data-pfclose>Close</button>' : "") + "</div>" +
+      '<p class="pf-note">' + PF.list.length + " of " + PF_MAX + " profiles</p></div>";
+  }
+  function openPicker(opts) {
+    opts = opts || {};
+    if (PICK) { PICK.layer.close(); PICK = null; }
+    PICK = { must: !!opts.must, manage: !!opts.manage };
+    var L = layer("pf-pick", "", { back: function () { if (PICK.manage && !opts.manage) { PICK.manage = false; draw(); } else if (!PICK.must) { L.close(); PICK = null; } } });
+    PICK.layer = L;
+    function draw(sel) { L.el.innerHTML = pickerHtml(PICK.manage); focusFirst(L.el, sel); }
+    PICK.draw = draw;
+    L.el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pf], [data-pfadd], [data-pfman], [data-pfclose]"); if (!b) return;
+      if (b.hasAttribute("data-pfclose")) { L.close(); PICK = null; return; }
+      if (b.hasAttribute("data-pfman")) { if (!PICK.manage && pfCur().kids) return needParent("Managing profiles needs the parent PIN.", function () { PICK.manage = true; draw(); }); PICK.manage = !PICK.manage; return draw(); }
+      if (b.hasAttribute("data-pfadd")) { var go = function () { editor(null); }; return pfCur().kids ? needParent("Adding a profile needs the parent PIN.", go) : go(); }
+      var p = pfGet(b.getAttribute("data-pf")); if (!p) return;
+      if (PICK.manage) return editGuard(p);
+      choose(p);
+    });
+    draw();
+  }
+  function choose(p) {
+    var cur = pfCur(), go = function () { needLock(p, function () { pfSwitch(p.id); }); };
+    if (p.id !== cur.id && cur.kids && !p.kids) return needParent("Leaving a Kids profile needs the parent PIN.", go);
+    go();
+  }
+  function editGuard(p) {
+    var go = function () { needLock(p, function () { editor(p); }); };
+    if (pfCur().kids) return needParent("Editing profiles needs the parent PIN.", go);
+    go();
+  }
+  function pfSwitch(id) {
+    try { W.sessionStorage.setItem("cable_pf_ok", "1"); } catch (e) {}
+    LS.setItem("cable_v5_pf_seen", "1");
+    if (id === PF.act) { if (PICK) { PICK.layer.close(); PICK = null; } return; }
+    var o = {}; PF_PK.forEach(function (k) { o[k] = LS.getItem(k); }); jset("cable_pf_snap_" + PF.act, o);
+    var n = jget("cable_pf_snap_" + id, null) || {}; PF_PK.forEach(function (k) { if (n[k] == null) LS.removeItem(k); else LS.setItem(k, n[k]); });
+    PF.act = id; pfSave();
+    D.body.classList.add("pf-switching");
+    setTimeout(function () { location.replace(location.pathname + location.search); }, 220);
+  }
+
+  /* add / edit: name, avatar packs (rows), classic emoji, color, Kids, PIN lock, delete */
+  function editor(p) {
+    var isNew = !p, d = p ? JSON.parse(JSON.stringify(p)) : { id: "", name: "", av: PF_AV[(PF.list.length * 3) % PF_AV.length], col: PF_COL[PF.list.length % PF_COL.length], kids: false };
+    var pinOp = null;   /* {set: hash} | {clear: true}, applied on Save */
+    var L = layer("pf-editor", "", { back: function () { L.close(); } });
+    function lockState() { return pinOp ? (pinOp.clear ? "" : pinOp.set) : d.lock || ""; }
+    function packs() {
+      var h = AVA.packs.filter(function (pk) { return !d.kids || pk.kids !== false; }).map(function (pk) {
+        return '<section class="pf-pack"><h3>' + esc(pk.title || pk.pack) + '</h3><div class="pf-arow">' + pk.items.filter(function (x) { return x && x.id && x.src; }).map(function (x) {
+          return '<button type="button" class="pf-ao' + (d.avi === x.id ? " sel" : "") + '" data-avi="' + esc(x.id) + '" aria-label="' + esc(x.name || x.id) + '"><img loading="lazy" alt="" src="' + esc(x.src_small || x.src) + '"></button>';
+        }).join("") + "</div></section>";
+      }).join("");
+      h += '<section class="pf-pack"><h3>Classic</h3><div class="pf-arow">' + PF_AV.map(function (a, i) { return '<button type="button" class="pf-ao emo' + (!d.avi && !d.img && (d.av === a || d.av === i) ? " sel" : "") + '" data-emo="' + i + '" aria-label="Emoji avatar ' + (i + 1) + '">' + a + "</button>"; }).join("") +
+        '<button type="button" class="pf-ao ini' + (!d.avi && !d.img && !d.av ? " sel" : "") + '" data-ini aria-label="Initials">' + esc(initials(d.name || "?")) + "</button></div></section>";
+      h += '<section class="pf-pack"><h3>Color</h3><div class="pf-arow">' + PF_COL.map(function (c) { return '<button type="button" class="pf-ao col' + (d.col === c ? " sel" : "") + '" data-col="' + c + '" style="background:' + c + '" aria-label="Color ' + c + '"></button>'; }).join("") + "</div></section>";
+      return h;
+    }
+    function draw(sel) {
+      var lk = lockState();
+      L.el.innerHTML = '<div class="pf-escr pf-scroll"><div class="pf-ehead"><button type="button" class="backbtn pf-eback" data-e="cancel" aria-label="Back">' + ICON.back + "</button><h1>" + (isNew ? "Add Profile" : "Edit Profile") + "</h1></div>" +
+        '<div class="pf-etop">' + avHtml(d, "big", true) + '<div class="pf-ef"><label class="pf-lbl" for="pf-name">Name</label><input id="pf-name" maxlength="20" autocomplete="off" placeholder="Name" value="' + esc(d.name) + '"' + (isNew ? " data-first" : "") + ">" +
+        '<div class="pf-opts"><button type="button" class="pf-sw' + (d.kids ? " on" : "") + '" data-e="kids" role="switch" aria-checked="' + (d.kids ? "true" : "false") + '"><i></i><span><b>Kids profile</b><small>Only Kids &amp; Family titles and channels</small></span></button>' +
+        '<div class="pf-lockrow"><span class="pf-lki">' + PFI.lock + "</span><span><b>Profile lock</b><small>" + (lk ? "4-digit PIN to open this profile" : "Off") + "</small></span>" +
+        (lk ? '<button type="button" class="pf-mini" data-e="pinchg">Change PIN</button><button type="button" class="pf-mini" data-e="pinrm">Remove</button>' : '<button type="button" class="pf-mini" data-e="pinset">Set PIN</button>') + "</div></div></div></div>" +
+        '<h2 class="pf-ch">Choose an avatar</h2>' + (AVA.packs.length ? "" : '<p class="pf-note left">More avatar packs are on the way.</p>') + packs() +
+        '<div class="pf-ebtn"><button type="button" class="btn pri" data-e="save"' + (isNew ? "" : " data-first") + '>Save</button><button type="button" class="btn sec" data-e="cancel">Cancel</button>' +
+        (!isNew && d.id !== "p1" ? '<button type="button" class="btn sec warn" data-e="del">Delete Profile</button>' : "") + "</div>" +
+        (!isNew && d.id === "p1" ? '<p class="pf-note left">This is the main profile. It holds this device’s original favorites and history, so it can’t be deleted.</p>' : "") + "</div>";
+      focusFirst(L.el, sel);
+    }
+    function keepName() { var i = $("#pf-name", L.el); if (i) d.name = i.value; }
+    function re(sel) { keepName(); var y = $(".pf-escr", L.el), st = y ? y.scrollTop : 0, rows = $$(".pf-arow", L.el).map(function (r) { return r.scrollLeft; }); draw(sel); y = $(".pf-escr", L.el); if (y) y.scrollTop = st; $$(".pf-arow", L.el).forEach(function (r, i) { r.scrollLeft = rows[i] || 0; }); }
+    L.el.addEventListener("input", function (e) { if (e.target.id === "pf-name") { d.name = e.target.value; if (!d.avi && !d.img && !d.av) { var a = $(".pf-etop .pf-ini", L.el); if (a) a.textContent = initials(d.name); } } });
+    L.el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-avi], [data-emo], [data-ini], [data-col], [data-e]"); if (!b) return;
+      if (b.hasAttribute("data-avi")) { d.avi = b.getAttribute("data-avi"); d.img = ""; d.ax = ""; return re('[data-avi="' + d.avi + '"]'); }
+      if (b.hasAttribute("data-emo")) { d.av = PF_AV[+b.getAttribute("data-emo")]; d.avi = ""; d.img = ""; d.ax = ""; return re('[data-emo="' + b.getAttribute("data-emo") + '"]'); }
+      if (b.hasAttribute("data-ini")) { d.av = ""; d.avi = ""; d.img = ""; d.ax = ""; return re("[data-ini]"); }
+      if (b.hasAttribute("data-col")) { d.col = b.getAttribute("data-col"); return re('[data-col="' + d.col + '"]'); }
+      var a = b.getAttribute("data-e"); keepName();
+      if (a === "cancel") return L.close();
+      if (a === "kids") {
+        var flip = function () { d.kids = !d.kids; re('[data-e="kids"]'); };
+        if (!PF.pin) return pinPad({ title: "Choose a parent PIN", sub: "4 digits. Needed to leave a Kids profile or manage profiles from it.", set: true, done: function (v) { PF.pin = kpin(v); pfSave(); toast("Parent PIN set"); flip(); } });
+        return needParent(d.kids ? "Turning off Kids needs the parent PIN." : "Making a Kids profile needs the parent PIN.", flip);
+      }
+      if (a === "pinset" || a === "pinchg") {
+        var setNew = function () { pinPad({ title: "Choose a PIN for " + (d.name || "this profile"), sub: "4 digits. Asked whenever someone opens this profile.", set: true, done: function (v) { pinOp = { pending: v }; pinOp.set = "pending"; pinOp.pin = v; re('[data-e="pinchg"]'); } }); };
+        return a === "pinchg" && d.lock && !(pinOp && pinOp.pin) ? needLock(d, setNew) : setNew();
+      }
+      if (a === "pinrm") { var rm = function () { pinOp = { clear: true }; re('[data-e="pinset"]'); }; return d.lock && !(pinOp && pinOp.pin) ? needLock(d, rm) : rm(); }
+      if (a === "save") {
+        d.name = String(d.name || "").replace(/[<>]/g, "").trim().slice(0, 20);
+        if (!d.name) { toast("Give the profile a name."); return focusFirst(L.el, "#pf-name"); }
+        if (isNew) { if (PF.list.length >= PF_MAX) { toast("Up to " + PF_MAX + " profiles"); return; } PF.n = Math.max(PF.n || 1, PF.list.reduce(function (m, q) { return Math.max(m, +String(q.id).slice(1) || 1); }, 1)) + 1; d.id = "p" + PF.n; }
+        if (pinOp && pinOp.pin) d.lock = lockHash(d.id, pinOp.pin); else if (pinOp && pinOp.clear) delete d.lock;
+        if (!d.avi) delete d.avi;
+        if (isNew) PF.list.push(d); else { var o = pfGet(d.id); for (var k in d) o[k] = d[k]; if (!d.lock) delete o.lock; if (!d.avi) delete o.avi; }
+        pfSave(); L.close(); toast(isNew ? "Profile added: " + d.name : "Saved");
+        if (!isNew && d.id === PF.act && !!d.kids !== KIDS) { pfSwitchReload(); return; }
+        topAvatar(); if (PICK) PICK.draw('[data-pf="' + d.id + '"]'); if (MENU) closeMenu();
+        return;
+      }
+      if (a === "del") {
+        var C = layer("pf-pin pf-conf", '<div class="pf-pbox"><h2>Delete ' + esc(d.name) + '?</h2><p class="pf-psub">Their My List, Continue Watching, favorites and settings on this device are removed. This can’t be undone.</p><div class="pf-ebtn center"><button type="button" class="btn sec warn" data-y="1">Delete</button><button type="button" class="btn sec" data-y="0" data-first>Keep</button></div></div>', { back: function () { C.close(); } });
+        C.el.addEventListener("click", function (ev) { var y = ev.target.closest("[data-y]"); if (!y) return; C.close(); if (y.getAttribute("data-y") === "1") { L.close(); pfRemove(d.id); } });
+        focusFirst(C.el);
+      }
+    });
+    draw();
+  }
+  function pfSwitchReload() { setTimeout(function () { location.replace(location.pathname + location.search); }, 200); }
+  function pfRemove(id) {
+    if (id === "p1") return;
+    var end = "~" + id, kill = [];
+    try { var ls = W.localStorage; for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (k && k.indexOf("cable") === 0 && (k.slice(-end.length) === end || k === "cable_pf_snap_" + id || k === "cable_wr_" + id)) kill.push(k); } } catch (e) {}
+    kill.forEach(function (k) { LS.removeItem(k); });
+    var was = PF.act === id;
+    PF.list = PF.list.filter(function (p) { return p.id !== id; });
+    if (was) { PF.act = "p1"; var n = jget("cable_pf_snap_p1", null) || {}; PF_PK.forEach(function (k) { if (n[k] == null) LS.removeItem(k); else LS.setItem(k, n[k]); }); pfSave(); toast("Profile deleted"); return pfSwitchReload(); }
+    pfSave(); toast("Profile deleted"); if (PICK) PICK.draw();
+  }
+
+  /* top-right avatar: profile menu (switch, edit, manage) */
+  var MENU = null;
+  function topAvatar() {
+    var a = $("#avatar"); if (!a) return; var p = pfCur();
+    a.innerHTML = pfFace(p, false); a.style.background = /^#[0-9a-fA-F]{3,8}$/.test(p.col || "") ? p.col : ""; a.classList.add("pfa");
+    a.setAttribute("aria-label", "Profile: " + p.name + ". Switch profile"); a.setAttribute("aria-haspopup", "dialog");
+  }
+  function closeMenu() { if (MENU) { MENU.close(); MENU = null; } }
+  function openMenu() {
+    if (MENU) return closeMenu();
+    var cur = pfCur(), others = PF.list.filter(function (p) { return p.id !== cur.id; });
+    MENU = layer("pf-menu", '<div class="pf-mbox"><div class="pf-mcur">' + avHtml(cur, "sm") + '<div><b>' + esc(cur.name) + "</b><small>" + (cur.kids ? "Kids profile" : "Watching now") + '</small></div><button type="button" class="pf-mini" data-m="edit" data-first>' + PFI.pen + "Edit</button></div>" +
+      (others.length ? '<div class="pf-mlist">' + others.map(function (p) { return '<button type="button" class="pf-mi" data-m="sw" data-id="' + esc(p.id) + '">' + avHtml(p, "sm") + "<span>" + esc(p.name) + "</span>" + (p.lock ? '<i class="pf-mlk">' + PFI.lock + "</i>" : "") + "</button>"; }).join("") + "</div>" : "") +
+      '<div class="pf-mact">' + (PF.list.length < PF_MAX ? '<button type="button" class="pf-mi" data-m="add"><span class="pf-av sm pf-addav">' + ICON.plus + "</span><span>Add Profile</span></button>" : "") +
+      '<button type="button" class="pf-mi" data-m="manage"><span class="pf-av sm pf-addav">' + PFI.pen + "</span><span>Manage Profiles</span></button></div></div>",
+      { back: closeMenu });
+    MENU.el.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-m]"); if (!b) { if (!e.target.closest(".pf-mbox")) closeMenu(); return; }
+      var m = b.getAttribute("data-m"); closeMenu();
+      if (m === "edit") editGuard(cur);
+      else if (m === "sw") choose(pfGet(b.getAttribute("data-id")));
+      else if (m === "add") { var go = function () { editor(null); }; return cur.kids ? needParent("Adding a profile needs the parent PIN.", go) : go(); }
+      else if (m === "manage") { if (cur.kids) return needParent("Managing profiles needs the parent PIN.", function () { openPicker({ manage: true }); }); openPicker({ manage: true }); }
+    });
+    focusFirst(MENU.el);
+  }
+  D.addEventListener("click", function (e) { var a = e.target.closest("#avatar"); if (!a) return; e.preventDefault(); openMenu(); });
+  /* launch: "Who's watching?" when there is more than one profile, the profile is locked, or the first time here */
+  function pfLaunch() {
+    topAvatar();
+    var ok = false; try { ok = W.sessionStorage.getItem("cable_pf_ok") === "1"; } catch (e) {}
+    if (/[?&]nopf=1/.test(location.search)) return;
+    if (!ok && (PF.list.length > 1 || pfCur().lock || !LS.getItem("cable_v5_pf_seen"))) openPicker({ must: true });
+  }
 
   /* ---------- cards ---------- */
   var TCG = [["#2b1d4e", "#120c24"], ["#13324a", "#0a1622"], ["#3d1a28", "#1a0b11"], ["#1d3a2c", "#0b1812"], ["#3b2a12", "#191006"], ["#232a40", "#0d1019"], ["#3a1d3d", "#170b18"], ["#18343a", "#0a1619"]];
@@ -402,7 +807,7 @@
     W.scrollTo(0, 0);
     heroStart();
     revealRails();
-    if (IS_TV && !NAV.back) setTimeout(function () { var f = $(".view .btn, .view .chip, .view .card, .view .grow, .view .hub"); if (f) focusEl(f, true); }, 60);
+    if (IS_TV && !NAV.back) setTimeout(function () { if (LAYERS.length) return; var f = $(".view .btn, .view .chip, .view .card, .view .grow, .view .hub"); if (f) focusEl(f, true); }, 60);
   }
   /* staggered rail entrance (first ~8 cards of each rail), driven by IntersectionObserver */
   var RIO = null;
@@ -449,7 +854,7 @@
     return '<div class="chips">' + S.gen[ty].map(function (g) { return '<a class="chip" href="#/genre/' + ty + "/" + g.id + '">' + esc(g.t) + "</a>"; }).join("") + "</div>";
   }
   function heroPick(list, n, seed) {
-    var c = list.filter(function (it) { return it.bg && (it.t !== "s" || it.ft || it.r >= 7.4) && !it.kidt; }).slice(0, 30);
+    var c = list.filter(function (it) { return it.bg && (it.t !== "s" || it.ft || it.r >= 7.4) && (KIDS || !it.kidt); }).slice(0, 30);
     if (c.length < (n || 5)) c = c.concat(list.filter(function (it) { return it.bg && c.indexOf(it) < 0; })).slice(0, 30);
     var pick = seeded(c, seed || DAY).slice(0, n || 5);
     return pick.length ? pick : withPosters(list).slice(0, n || 5);
@@ -508,7 +913,7 @@
   }
   function featPick() {
     var hi = {}; $$("#hero [data-sum]").forEach(function (e) { hi[e.getAttribute("data-sum")] = 1; });
-    var l = S.shows.filter(function (it) { return it.bg && !it.kidt && !hi[it.id] && (it.ft || it.r >= 7.6); }).sort(byPop).slice(0, 40);
+    var l = S.shows.filter(function (it) { return it.bg && (KIDS || !it.kidt) && !hi[it.id] && (it.ft || it.r >= 7.6); }).sort(byPop).slice(0, 40);
     return seeded(l, DAY + 3).slice(0, 12);
   }
   function viewType(ty) {
@@ -681,13 +1086,14 @@
     if (!IS_TV && !NAV.back) setTimeout(function () { q.focus({ preventScroll: true }); }, 50);
   }
   function viewMe() {
-    var pf = jget("cable_profiles", null), names = [];
-    try { (pf && (pf.list || pf.p || pf) || []).forEach(function (p) { if (p && p.name) names.push(p.name); }); } catch (e) {}
-    setView('<div class="page"><div class="page-h"><div><h1>Your Cable</h1><p>Profiles, Cable+ and Points carry over from the current app when this design goes live.</p></div></div>' +
-      '<div class="chips">' + (names.length ? names.map(function (n) { return '<span class="chip on">' + esc(n) + "</span>"; }).join("") : '<span class="chip">Profiles from this device appear here</span>') + "</div>" +
-      listRail() + cwRail() +
-      '<div class="btns" style="padding:0 var(--pad)"><a class="btn sec" href="../">Open current Cable</a><a class="btn sec" href="../join.html">Cable+</a><button class="btn sec" id="devopen">Preview look &amp; logo</button></div></div>', "me");
+    var cur = pfCur();
+    setView('<div class="page"><div class="page-h"><div><h1>' + esc(cur.name) + '</h1><p>' + (cur.kids ? "Kids profile · " : "") + PF.list.length + " of " + PF_MAX + ' profiles on this device. My List and Continue Watching are kept per profile.</p></div></div>' +
+      '<div class="btns" style="padding:0 var(--pad) 24px"><button class="btn pri" id="me-sw">Switch Profile</button><button class="btn sec" id="me-ed">Edit Profile</button><a class="btn sec" href="../">Open current Cable</a><button class="btn sec" id="devopen">Preview look</button></div>' +
+      listRail() + cwRail() + "</div>", "me");
+    $("#me-sw").onclick = function () { openPicker({}); };
+    $("#me-ed").onclick = function () { editGuard(pfCur()); };
   }
+
 
   /* ---------- live guide ---------- */
   var GD = { soon: {}, epg: {} };
@@ -723,11 +1129,12 @@
     var times = '<button class="chip now' + (at ? "" : " on") + '" data-at="0">Now</button>';
     for (var i = 1; i <= 8; i++) { var ts = slot + i * 1800; times += '<button class="chip' + (at === ts ? " on" : "") + '" data-at="' + ts + '">' + clock(ts).replace(":00", "") + "</button>"; }
     var html = '<div class="page" style="padding-bottom:0"><div class="page-h"><h1>Live TV</h1></div>' +
-      '<div class="guide-top"><div class="chips">' + GCAT.map(function (c) { return '<button class="chip' + (c[0] === cat ? " on" : "") + '" data-cat="' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" +
+      '<div class="guide-top"><div class="chips">' + (favChannels().length ? [GCAT[0], ["fav", "★ Favorites"]].concat(GCAT.slice(1)) : GCAT).map(function (c) { return '<button class="chip' + (c[0] === cat ? " on" : "") + '" data-cat="' + c[0] + '">' + c[1] + "</button>"; }).join("") + "</div>" +
       '<div class="timebar"><span class="gclock" id="gclock">' + clock(t0) + "</span>" + times + "</div></div>" +
       '<div class="grows" id="grows">' + new Array(10).join('<div class="grow"><div class="gch"><span class="sk" style="width:50px;height:22px;border-radius:6px"></span></div><div class="gnow"><div class="sk" style="height:18px;width:60%;border-radius:6px"></div></div><div class="gnext"></div></div>') + "</div></div>";
     setView(html, "live");
-    var list = S.ch.filter(function (c) { return cat === "all" || (c.cat || []).indexOf(cat) >= 0; });
+    var fv = favChannels();
+    var list = cat === "fav" ? fv.map(function (id) { return S.chById[id]; }) : S.ch.filter(function (c) { return cat === "all" || (c.cat || []).indexOf(cat) >= 0; });
     var T = at || t0;
     guideData(T).then(function () { drawGuide(list, T, !at); });
     clearInterval(guideTimer);
@@ -889,10 +1296,12 @@
     opts = opts || {};
     var st = P && !P.live ? P : (closePlayer(), playerShell(false));
     st.onTime = null; st.onEnded = null; st.nextEp = null; st.user = false; st.slate = false; st.fails = 0;
+    hideEoe(st); st.eoeOff = false;
     $("#pt", st.el).textContent = opts.ti || "Loading…"; $("#ps", st.el).textContent = opts.su || "";
     itemRow(ci).then(function (r) {
       if (P !== st) return;
       if (!r || !/^https?:/.test(r[0]) || r[14] === 1) { msg("This title isn’t available right now."); return; }
+      RX.c2u[ci] = r[0];
       var res = resumes()[ci], start = opts.from != null ? opts.from : (res ? res.p : 0);
       st.srcs = mx([r[0]]); st.si = 0; st.dur = r[2] || 0;
       st.pos = function () { return start; };
@@ -904,13 +1313,104 @@
         var pl = $("#ppl", st.el), kn = $("#pkn", st.el), bf = $("#pbf", st.el);
         if (pl && d) { var pc = t / d * 100; pl.style.width = pc + "%"; kn.style.left = pc + "%"; try { bf.style.width = (v.buffered.length ? v.buffered.end(v.buffered.length - 1) / d * 100 : 0) + "%"; } catch (e) {} }
         var c = $("#pcur", st.el); if (c) c.textContent = hm(t); var dd = $("#pdur", st.el); if (dd) dd.textContent = "-" + hm(Math.max(0, d - t));
-        if (t > 1 && (force === true || now() - lastSave > 10)) { lastSave = now(); saveResume(ci, t, d, { k: opts.k || "m", ref: opts.ref, ti: title, su: sub }); }
-        var ne = $("#pnextep", st.el); if (ne) ne.hidden = !(st.nextEp && d && d - t < 120);
+        if (t > 1 && (force === true || now() - lastSave > 10)) { lastSave = now(); saveResume(ci, t, d, { u: r[0], k: opts.k || "m", ref: opts.ref == null ? ci : opts.ref, ti: title, su: sub }); }
+        var ne = $("#pnextep", st.el); if (ne) ne.hidden = !!st.eoe || !(st.nextEp && d && d - t < 120);
+        if (d > 240 && t > 0) { if (!st.eoe && !st.eoeOff && d - t <= EOE_AT) showEoe(st, ci, opts, title); else if (st.eoe && !st.eoe.ended && d - t > EOE_AT + 5) hideEoe(st); }
       };
       if (opts.next) { st.nextEp = function () { saveResume(ci, st.dur, st.dur, {}); opts.next(); }; }
-      st.onEnded = function () { saveResume(ci, 0, 0, {}); if (st.nextEp) st.nextEp(); else history.back(); };
+      st.onEnded = function () {
+        saveResume(ci, 0, 0, {});
+        if (st.eoe) { st.eoe.ended = true; return; }                 /* the end card keeps counting / waiting */
+        if ((st.dur || 0) > 240 && !st.eoeOff) { showEoe(st, ci, opts, title); if (st.eoe) st.eoe.ended = true; return; }
+        if (st.nextEp) st.nextEp(); else goBack();
+      };
       loadSrc(st);
     })["catch"](function () { msg("Couldn’t reach On Demand. Retrying…"); setTimeout(function () { if (P === st) playVod(ci, opts); }, 3000); });
+  }
+  /* ---------- end of an episode / film ----------
+     From the last 30 s (EOE_AT; no credit markers in the catalog, so a fixed point) an end card slides in:
+     - Episode with a next one (crosses seasons): "Next Episode" card with a 30 s countdown ring that plays it at 0;
+       Play Now / Cancel. Last episode of the series: no autoplay.
+     - Film: recommendations only, UNLESS config/franchises.json links it to the next film of the same continuity
+       (exact title + year chains) - then the same 30 s countdown into that film.
+     - "You might also like": one similar title (same normalized genre / hub, not started, Kids-safe in Kids profiles).
+     Cancel or Back stops autoplay and returns to the title page. Seeking back out of the last 30 s hides the card. */
+  var EOE_AT = 30, EOE_N = +((location.search.match(/[?&]eoecd=(\d{1,2})/) || [])[1]) || 30, FR = null;   /* ?eoecd= QA only */
+  function franchises() { if (!FR) FR = J("config/franchises.json")["catch"](function () { return {}; }); return FR; }
+  function similar(it) {
+    if (!it) return null;
+    var res = resumes(), seen = {}; Object.keys(res).forEach(function (ci) { var e = res[ci]; seen[e.k === "s" ? "s" + e.ref : "m" + ci] = 1; });
+    var pool = [], add = function (x) { if (x && x !== it && !seen[x.id] && (x.bg || x.poster) && pool.indexOf(x) < 0) pool.push(x); };
+    (it.gen || []).slice(0, 2).forEach(function (g) { g.items.slice(0, 40).forEach(add); });
+    S.hubs.forEach(function (h) { if (h.items.indexOf(it) >= 0) h.items.slice(0, 30).forEach(add); });
+    var same = pool.filter(function (x) { return x.t === it.t; }), list = same.length ? same : pool;
+    if (!list.length) return null;
+    return list[hash(it.id + DAY) % Math.min(6, list.length)];
+  }
+  function ring(n) { var c = 2 * Math.PI * 26; return '<svg class="eoe-ring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" class="tr"/><circle cx="30" cy="30" r="26" class="pr" style="stroke-dasharray:' + c.toFixed(1) + ';stroke-dashoffset:0"/></svg><b class="eoe-n">' + n + "</b>"; }
+  function showEoe(st, ci, opts, title) {
+    var it = opts.k === "s" ? S.all["s" + opts.ref] : S.all["m" + ci];
+    var E = st.eoe = { left: EOE_N, timer: 0, next: null, ended: false };
+    function draw(next) {
+      E.next = next;
+      var rec = similar(it), box = D.createElement("div"); box.className = "eoe"; box.id = "eoe";
+      var art = next && (next.img || (it && (it.bg || it.poster))) || "";
+      box.innerHTML = (next ? '<div class="eoe-card eoe-next"><div class="eoe-k">' + esc(next.label) + '</div><div class="eoe-art" style="background-image:url(\'' + esc(art) + '\')"><span class="eoe-cd">' + ring(E.left) + "</span></div>" +
+          '<div class="eoe-t"><b>' + esc(next.ti) + "</b>" + (next.su ? "<small>" + esc(next.su) + "</small>" : "") + "</div>" +
+          '<div class="eoe-b"><button type="button" class="btn pri sm" data-eoe="play">' + ICON.play + 'Play Now</button><button type="button" class="btn sec sm" data-eoe="cancel">Cancel</button></div></div>' : "") +
+        (rec ? '<div class="eoe-card eoe-rec"><div class="eoe-k">You might also like</div><button type="button" class="eoe-art rec" data-eoe="rec" data-id="' + rec.id + '" style="background-image:url(\'' + esc(rec.bg || rec.poster) + '\')" aria-label="Play ' + esc(rec.n) + '"><span class="eoe-pl">' + ICON.play + "</span></button>" +
+          '<div class="eoe-t"><b>' + esc(rec.n) + "</b><small>" + esc(metaLine(rec)) + "</small></div>" + (next ? "" : '<div class="eoe-b"><button type="button" class="btn pri sm" data-eoe="rec" data-id="' + rec.id + '">' + ICON.play + 'Play</button><button type="button" class="btn sec sm" data-eoe="cancel">Back to ' + esc(it ? it.t === "s" ? "Show" : "Movie" : "Title") + "</button></div>") + "</div>" : "") +
+        (!next && !rec ? '<div class="eoe-card"><div class="eoe-k">The end</div><div class="eoe-b"><button type="button" class="btn sec sm" data-eoe="cancel">Back</button></div></div>' : "");
+      var old = $("#eoe", st.el); if (old) old.remove();
+      st.el.appendChild(box); st.el.classList.add("has-eoe");
+      requestAnimationFrame(function () { box.classList.add("in"); });
+      box.addEventListener("click", function (e) { var b = e.target.closest("[data-eoe]"); if (b) eoeAct(b.getAttribute("data-eoe"), b.getAttribute("data-id")); });
+      var f = $('[data-eoe="play"]', box) || $('[data-eoe="rec"].btn', box) || $("[data-eoe]", box); if (f && (IS_TV || !("ontouchstart" in W))) try { f.focus({ preventScroll: true }); } catch (x) {}
+      if (next) { clearInterval(E.timer); E.timer = setInterval(tick, 1000); tick(true); }
+    }
+    function tick(first) {
+      if (P !== st || st.eoe !== E) return clearInterval(E.timer);
+      if (!first && !(st.v.paused && !E.ended && !st.v.ended && st.user)) E.left--;
+      var n = $(".eoe-n", st.el), pr = $(".eoe-ring .pr", st.el);
+      if (n) n.textContent = Math.max(0, E.left);
+      if (pr) pr.style.strokeDashoffset = ((1 - E.left / EOE_N) * 2 * Math.PI * 26).toFixed(1);
+      if (E.left <= 0) { clearInterval(E.timer); eoeAct("play"); }
+    }
+    if (opts.k === "s") {
+      var ni = opts.nextInfo;
+      draw(ni && st.nextEp ? { label: ni.season ? "Next · Season " + ni.season : "Next Episode", ti: it ? it.n : title, su: ni.su, img: "", go: function () { st.nextEp(); } } : null);
+      if (ni && it && it.tvm) epStills(it.tvm).then(function (m) { var u = m[ni.se], a = $(".eoe-next .eoe-art", st.el); if (u && a && st.eoe === E) a.style.backgroundImage = "url('" + u + "')"; })["catch"](function () {});
+    } else {
+      draw(null);
+      franchises().then(function (fr) {
+        var n = fr && fr.next && fr.next[String(ci)], nit = n != null && S.all["m" + n];
+        if (!nit || P !== st || st.eoe !== E) return;
+        draw({ label: "Next in the series", ti: nit.n, su: metaLine(nit), img: nit.bg || nit.poster, go: function () { saveResume(ci, st.dur, st.dur, {}); NAV.rep = true; location.replace("#/play/m/" + nit.ci); } });
+      });
+    }
+  }
+  function hideEoe(st) { if (!st.eoe) return; clearInterval(st.eoe.timer); st.eoe = null; var b = $("#eoe", st.el); if (b) b.remove(); st.el.classList.remove("has-eoe"); }
+  function eoeAct(a, id) {
+    var st = P; if (!st || !st.eoe) return; var E = st.eoe;
+    if (a === "play" && E.next) { hideEoe(st); st.eoeOff = true; return E.next.go(); }
+    if (a === "rec") { var x = S.all[id]; hideEoe(st); st.eoeOff = true; NAV.rep = true; return location.replace(x.t === "s" ? "#/play/s/" + x.k : "#/play/m/" + x.ci); }
+    if (a === "cancel") {
+      hideEoe(st); st.eoeOff = true;
+      var h = location.hash, m = h.match(/#\/play\/(s|m)\/(\d+)/), tt = m ? "#/title/" + m[1] + "/" + m[2] : "";
+      if (tt && NAV.depth > 0 && NAV.stack[NAV.depth - 1] === tt) return history.back();
+      NAV.rep = true; location.replace(tt || parentOf(h));
+    }
+  }
+  function eoeKey(k, e) {
+    var box = $("#eoe", P.el); if (!box) return false;
+    if (k === "back") { e.preventDefault(); eoeAct("cancel"); return true; }
+    if (/^(left|right|up|down)$/.test(k)) {
+      var all = $$("#eoe button", P.el); if (all.indexOf(D.activeElement) < 0) { if (all[0]) all[0].focus(); e.preventDefault(); return true; }
+      if (k === "up" || k === "down") { var x = D.activeElement; move2(all, k); if (D.activeElement === x) return false; } else move2(all, k);
+      e.preventDefault(); return true;
+    }
+    if (k === "ok" && box.contains(D.activeElement)) { e.preventDefault(); D.activeElement.click(); return true; }
+    return false;
   }
   function playShow(k, ci) {
     var it = S.all["s" + k];
@@ -924,7 +1424,9 @@
       (function go(i) {
         var e = eps[i]; if (!e) return history.back();
         var su = (e[1] ? "S" + e[1] + " " : "") + (e[2] ? "E" + e[2] : "") + (e[3] ? ": " + e[3] : "");
-        playVod(e[0], { k: "s", ref: k, ti: it ? it.n : sd.n, su: su.trim(), from: i === idx && ci == null ? undefined : (r[e[0]] ? r[e[0]].p : 0), next: eps[i + 1] ? function () { go(i + 1); } : null });
+        var nx = eps[i + 1], nsu = nx ? ((nx[1] ? "S" + nx[1] + " " : "") + (nx[2] ? "E" + nx[2] : "") + (nx[3] ? ": " + nx[3] : "")).trim() : "";
+        playVod(e[0], { k: "s", ref: k, ti: it ? it.n : sd.n, su: su.trim(), from: i === idx && ci == null ? undefined : (r[e[0]] ? r[e[0]].p : 0), next: nx ? function () { go(i + 1); } : null,
+          nextInfo: nx ? { ci: nx[0], su: nsu, season: nx[1] !== e[1] && nx[1] ? nx[1] : 0, tvm: it && it.tvm, se: (nx[1] || 0) + "x" + (nx[2] || 0) } : null });
       })(idx);
     })["catch"](function () { toast("Couldn’t load episodes"); });
   }
@@ -972,7 +1474,7 @@
     var c = S.chById[id]; if (!c) return toast("Channel not found");
     var st = P && P.live ? P : (closePlayer(), playerShell(true));
     st.chId = id; st.user = false; st.fails = 0;
-    LS.setItem("cable_v5_ch", id);
+    LS.setItem("cable_chid", id);
     var lg = $("#plogo", st.el); if (c.logo) { lg.src = c.logo; lg.hidden = false; } else lg.hidden = true;
     $("#pt", st.el).textContent = c.name; $("#ps", st.el).textContent = "Channel " + c.n;
     $("#pnow", st.el).textContent = ""; $("#pnext", st.el).textContent = "";
@@ -1190,6 +1692,7 @@
     var inInput = /^(INPUT|TEXTAREA)$/.test(D.activeElement && D.activeElement.tagName);
     if (inInput && (k === "left" || k === "right" || k === "space" || (k === "back" && e.keyCode === 8))) return;
     if (P) {
+      if (P.eoe && eoeKey(k, e)) return;
       wake();
       if (k === "back") { e.preventDefault(); return goBack(); }
       if (k === "pp" || k === "space") { e.preventDefault(); return togglePause(); }
@@ -1230,8 +1733,6 @@
   }
   (function () { var n = 0, t = 0; $("#top .logo").addEventListener("click", function () { n = Date.now() - t < 600 ? n + 1 : 1; t = Date.now(); if (n >= 5) { n = 0; devPicker(true); } }); })();
 
-  /* profile avatar from the current app's profiles on this device */
-  (function () { try { var pf = jget("cable_profiles", null), list = pf && (pf.list || pf.p) || (Array.isArray(pf) ? pf : []), cur = list[0]; var a = $("#avatar"); if (cur && a) { if (cur.img) a.innerHTML = '<img alt="" src="' + esc(cur.img) + '">'; else if (cur.name) a.textContent = cur.name.charAt(0).toUpperCase(); } } catch (e) {} })();
 
   /* ---------- live event hero: a titled special that is ON THE AIR right now takes over the Home billboard ----------
      Source: the same Starting Soon files the guide reads (roku/v2/od3/soon/<hour>.json: [start, end, title, src, manual]).
@@ -1349,14 +1850,16 @@
     J(RV + "odx/idx.json"), J("config/taxonomy.json"), J("config/hubs.json"),
     J("art.json")["catch"](function () { return { s: {}, m: {} }; }),
     J(RV + "guide.json")["catch"](function () { return { ch: [] }; }),
-    J("art/titles.json")["catch"](function () { return { t: {} }; })
+    J("art/titles.json")["catch"](function () { return { t: {} }; }),
+    loadAvatars()
   ]).then(function (r) {
     S.tl = r[5].t || {};
     build(r[0], r[1], r[2], r[3], r[4]);
     W.__cable5 = { S: S, whatsOn: whatsOn, P: function () { return P && { srcs: P.srcs, si: P.si, pos: P.pos && P.pos(), t: P.v.currentTime, rs: P.v.readyState, err: P.v.error && P.v.error.code, slate: P.slate }; } };
     devPicker(false);
-    route();
+    return hydrate().then(function () { route(); pfLaunch(); migrateOld(); });
   })["catch"](function (e) {
+    if (W.console) console.error(e);
     V.innerHTML = '<div class="page"><div class="page-h"><div><h1>Cable is warming up</h1><p>We couldn’t load the library just now. Retrying…</p></div></div></div>';
     setTimeout(function () { location.reload(); }, 5000);
   });

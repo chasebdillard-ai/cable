@@ -1,0 +1,2109 @@
+{
+ "v": 1,
+ "_help": "Franchise chains for end-of-film autoplay (web preview + Roku 5.0). Built by preview/tools/build_franchises.py - edit the CHAINS there, not this file. Each chain is one continuity in release order, films keyed by exact title + year; ci = On Demand catalog id when we have it (null = not in the catalog). next maps a film's ci to the next film's ci in the same chain, only when both are adjacent and in the catalog and neither is in two chains. No entry = recommendations only.",
+ "chains": [
+  {
+   "id": "harry-potter",
+   "title": "Harry Potter + Wizarding World",
+   "order": "release",
+   "films": [
+    {
+     "t": "Harry Potter and the Sorcerer's Stone",
+     "y": 2001,
+     "ci": 56074
+    },
+    {
+     "t": "Harry Potter and the Chamber of Secrets",
+     "y": 2002,
+     "ci": 65078
+    },
+    {
+     "t": "Harry Potter and the Prisoner of Azkaban",
+     "y": 2004,
+     "ci": 65079
+    },
+    {
+     "t": "Harry Potter and the Goblet of Fire",
+     "y": 2005,
+     "ci": null
+    },
+    {
+     "t": "Harry Potter and the Order of the Phoenix",
+     "y": 2007,
+     "ci": null
+    },
+    {
+     "t": "Harry Potter and the Half-Blood Prince",
+     "y": 2009,
+     "ci": null
+    },
+    {
+     "t": "Harry Potter and the Deathly Hallows: Part 1",
+     "y": 2010,
+     "ci": null
+    },
+    {
+     "t": "Harry Potter and the Deathly Hallows: Part 2",
+     "y": 2011,
+     "ci": null
+    },
+    {
+     "t": "Fantastic Beasts and Where to Find Them",
+     "y": 2016,
+     "ci": null
+    },
+    {
+     "t": "Fantastic Beasts: The Crimes of Grindelwald",
+     "y": 2018,
+     "ci": null
+    },
+    {
+     "t": "Fantastic Beasts: The Secrets of Dumbledore",
+     "y": 2022,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "star-wars",
+   "title": "Star Wars (Skywalker saga, release order)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Star Wars",
+     "y": 1977,
+     "ci": 66545
+    },
+    {
+     "t": "The Empire Strikes Back",
+     "y": 1980,
+     "ci": 66546
+    },
+    {
+     "t": "Return of the Jedi",
+     "y": 1983,
+     "ci": 66547
+    },
+    {
+     "t": "Star Wars: Episode I - The Phantom Menace",
+     "y": 1999,
+     "ci": null
+    },
+    {
+     "t": "Star Wars: Episode II - Attack of the Clones",
+     "y": 2002,
+     "ci": null
+    },
+    {
+     "t": "Star Wars: Episode III - Revenge of the Sith",
+     "y": 2005,
+     "ci": null
+    },
+    {
+     "t": "Star Wars: The Force Awakens",
+     "y": 2015,
+     "ci": null
+    },
+    {
+     "t": "Star Wars: The Last Jedi",
+     "y": 2017,
+     "ci": null
+    },
+    {
+     "t": "Star Wars: The Rise of Skywalker",
+     "y": 2019,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "mcu",
+   "title": "Marvel Cinematic Universe (release order)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Iron Man",
+     "y": 2008,
+     "ci": 65087
+    },
+    {
+     "t": "The Incredible Hulk",
+     "y": 2008,
+     "ci": 66652
+    },
+    {
+     "t": "Iron Man 2",
+     "y": 2010,
+     "ci": 66650
+    },
+    {
+     "t": "Thor",
+     "y": 2011,
+     "ci": 66653
+    },
+    {
+     "t": "Captain America: The First Avenger",
+     "y": 2011,
+     "ci": 66655
+    },
+    {
+     "t": "The Avengers",
+     "y": 2012,
+     "ci": null
+    },
+    {
+     "t": "Iron Man 3",
+     "y": 2013,
+     "ci": 66651
+    },
+    {
+     "t": "Thor: The Dark World",
+     "y": 2013,
+     "ci": 66654
+    },
+    {
+     "t": "Captain America: The Winter Soldier",
+     "y": 2014,
+     "ci": null
+    },
+    {
+     "t": "Guardians of the Galaxy",
+     "y": 2014,
+     "ci": null
+    },
+    {
+     "t": "Avengers: Age of Ultron",
+     "y": 2015,
+     "ci": null
+    },
+    {
+     "t": "Ant-Man",
+     "y": 2015,
+     "ci": null
+    },
+    {
+     "t": "Captain America: Civil War",
+     "y": 2016,
+     "ci": 66656
+    },
+    {
+     "t": "Doctor Strange",
+     "y": 2016,
+     "ci": 66661
+    },
+    {
+     "t": "Guardians of the Galaxy Vol. 2",
+     "y": 2017,
+     "ci": null
+    },
+    {
+     "t": "Spider-Man: Homecoming",
+     "y": 2017,
+     "ci": 66665
+    },
+    {
+     "t": "Thor: Ragnarok",
+     "y": 2017,
+     "ci": null
+    },
+    {
+     "t": "Black Panther",
+     "y": 2018,
+     "ci": 66662
+    },
+    {
+     "t": "Avengers: Infinity War",
+     "y": 2018,
+     "ci": 66658
+    },
+    {
+     "t": "Ant-Man and the Wasp",
+     "y": 2018,
+     "ci": null
+    },
+    {
+     "t": "Captain Marvel",
+     "y": 2019,
+     "ci": null
+    },
+    {
+     "t": "Avengers: Endgame",
+     "y": 2019,
+     "ci": 66659
+    },
+    {
+     "t": "Spider-Man: Far From Home",
+     "y": 2019,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "toy-story",
+   "title": "Toy Story",
+   "order": "release",
+   "films": [
+    {
+     "t": "Toy Story",
+     "y": 1995,
+     "ci": 50306
+    },
+    {
+     "t": "Toy Story 2",
+     "y": 1999,
+     "ci": 55903
+    },
+    {
+     "t": "Toy Story 3",
+     "y": 2010,
+     "ci": 55904
+    },
+    {
+     "t": "Toy Story 4",
+     "y": 2019,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "die-hard",
+   "title": "Die Hard",
+   "order": "release",
+   "films": [
+    {
+     "t": "Die Hard",
+     "y": 1988,
+     "ci": 66550
+    },
+    {
+     "t": "Die Hard 2",
+     "y": 1990,
+     "ci": null
+    },
+    {
+     "t": "Die Hard with a Vengeance",
+     "y": 1995,
+     "ci": 66614
+    },
+    {
+     "t": "Live Free or Die Hard",
+     "y": 2007,
+     "ci": null
+    },
+    {
+     "t": "A Good Day to Die Hard",
+     "y": 2013,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "terminator",
+   "title": "Terminator",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Terminator",
+     "y": 1984,
+     "ci": 66552
+    },
+    {
+     "t": "Terminator 2: Judgment Day",
+     "y": 1991,
+     "ci": 66553
+    },
+    {
+     "t": "Terminator 3: Rise of the Machines",
+     "y": 2003,
+     "ci": 66617
+    },
+    {
+     "t": "Terminator Salvation",
+     "y": 2009,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "friday",
+   "title": "Friday trilogy",
+   "order": "release",
+   "films": [
+    {
+     "t": "Friday",
+     "y": 1995,
+     "ci": 55026
+    },
+    {
+     "t": "Next Friday",
+     "y": 2000,
+     "ci": 54622
+    },
+    {
+     "t": "Friday After Next",
+     "y": 2002,
+     "ci": 65014
+    }
+   ]
+  },
+  {
+   "id": "home-alone",
+   "title": "Home Alone",
+   "order": "release",
+   "films": [
+    {
+     "t": "Home Alone",
+     "y": 1990,
+     "ci": 59410
+    },
+    {
+     "t": "Home Alone 2: Lost in New York",
+     "y": 1992,
+     "ci": 55855
+    }
+   ]
+  },
+  {
+   "id": "madea",
+   "title": "Madea (Tyler Perry films, release order)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Tyler Perry's Madea Goes to Jail",
+     "y": 2009,
+     "ci": 75868
+    },
+    {
+     "t": "Tyler Perry's Madea's Big Happy Family",
+     "y": 2011,
+     "ci": 75980
+    },
+    {
+     "t": "Tyler Perry's Madea's Witness Protection",
+     "y": 2012,
+     "ci": 76088
+    },
+    {
+     "t": "Tyler Perry's A Madea Christmas",
+     "y": 2013,
+     "ci": null
+    },
+    {
+     "t": "Tyler Perry's Boo! A Madea Halloween",
+     "y": 2016,
+     "ci": 76405
+    },
+    {
+     "t": "Tyler Perry's Boo 2! A Madea Halloween",
+     "y": 2017,
+     "ci": 76512
+    },
+    {
+     "t": "Tyler Perry's A Madea Family Funeral",
+     "y": 2019,
+     "ci": 76203
+    },
+    {
+     "t": "Tyler Perry's A Madea Homecoming",
+     "y": 2022,
+     "ci": 76294
+    }
+   ]
+  },
+  {
+   "id": "childs-play",
+   "title": "Child's Play (original continuity)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Child's Play",
+     "y": 1988,
+     "ci": 63603
+    },
+    {
+     "t": "Child's Play 2",
+     "y": 1990,
+     "ci": 63604
+    },
+    {
+     "t": "Child's Play 3",
+     "y": 1991,
+     "ci": 63605
+    },
+    {
+     "t": "Bride of Chucky",
+     "y": 1998,
+     "ci": 97745
+    },
+    {
+     "t": "Seed of Chucky",
+     "y": 2004,
+     "ci": 63693
+    },
+    {
+     "t": "Curse of Chucky",
+     "y": 2013,
+     "ci": 63606
+    },
+    {
+     "t": "Cult of Chucky",
+     "y": 2017,
+     "ci": 63607
+    }
+   ]
+  },
+  {
+   "id": "halloween-thorn",
+   "title": "Halloween (original timeline: 1978, II, 4-6)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Halloween",
+     "y": 1978,
+     "ci": 55805
+    },
+    {
+     "t": "Halloween II",
+     "y": 1981,
+     "ci": 55806
+    },
+    {
+     "t": "Halloween 4: The Return of Michael Myers",
+     "y": 1988,
+     "ci": 63589
+    },
+    {
+     "t": "Halloween 5: The Revenge of Michael Myers",
+     "y": 1989,
+     "ci": 63590
+    },
+    {
+     "t": "Halloween: The Curse of Michael Myers",
+     "y": 1995,
+     "ci": 63591
+    }
+   ]
+  },
+  {
+   "id": "halloween-h20",
+   "title": "Halloween (H20 timeline)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Halloween H20: 20 Years Later",
+     "y": 1998,
+     "ci": 63592
+    },
+    {
+     "t": "Halloween: Resurrection",
+     "y": 2002,
+     "ci": 63593
+    }
+   ]
+  },
+  {
+   "id": "halloween-zombie",
+   "title": "Halloween (Rob Zombie remakes)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Halloween",
+     "y": 2007,
+     "ci": 63594
+    },
+    {
+     "t": "Halloween II",
+     "y": 2009,
+     "ci": 63595
+    }
+   ]
+  },
+  {
+   "id": "halloween-2018",
+   "title": "Halloween (2018 trilogy)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Halloween",
+     "y": 2018,
+     "ci": 63596
+    },
+    {
+     "t": "Halloween Kills",
+     "y": 2021,
+     "ci": 63597
+    },
+    {
+     "t": "Halloween Ends",
+     "y": 2022,
+     "ci": 63598
+    }
+   ]
+  },
+  {
+   "id": "friday-13th",
+   "title": "Friday the 13th (original series)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Friday the 13th",
+     "y": 1980,
+     "ci": 63616
+    },
+    {
+     "t": "Friday the 13th Part 2",
+     "y": 1981,
+     "ci": 63617
+    },
+    {
+     "t": "Friday the 13th Part III",
+     "y": 1982,
+     "ci": 63618
+    },
+    {
+     "t": "Friday the 13th: The Final Chapter",
+     "y": 1984,
+     "ci": 63619
+    },
+    {
+     "t": "Friday the 13th: A New Beginning",
+     "y": 1985,
+     "ci": 63620
+    },
+    {
+     "t": "Friday the 13th Part VI: Jason Lives",
+     "y": 1986,
+     "ci": 63621
+    },
+    {
+     "t": "Friday the 13th Part VII: The New Blood",
+     "y": 1988,
+     "ci": 63622
+    },
+    {
+     "t": "Friday the 13th Part VIII: Jason Takes Manhattan",
+     "y": 1989,
+     "ci": 63623
+    },
+    {
+     "t": "Jason Goes to Hell: The Final Friday",
+     "y": 1993,
+     "ci": 63624
+    },
+    {
+     "t": "Jason X",
+     "y": 2001,
+     "ci": 63625
+    }
+   ]
+  },
+  {
+   "id": "elm-street",
+   "title": "A Nightmare on Elm Street (original series)",
+   "order": "release",
+   "films": [
+    {
+     "t": "A Nightmare on Elm Street",
+     "y": 1984,
+     "ci": 63627
+    },
+    {
+     "t": "A Nightmare on Elm Street 2: Freddy's Revenge",
+     "y": 1985,
+     "ci": 63628
+    },
+    {
+     "t": "A Nightmare on Elm Street 3: Dream Warriors",
+     "y": 1987,
+     "ci": 63629
+    },
+    {
+     "t": "A Nightmare on Elm Street 4: The Dream Master",
+     "y": 1988,
+     "ci": 63630
+    },
+    {
+     "t": "A Nightmare on Elm Street 5: The Dream Child",
+     "y": 1989,
+     "ci": 63631
+    },
+    {
+     "t": "Freddy's Dead: The Final Nightmare",
+     "y": 1991,
+     "ci": 63632
+    },
+    {
+     "t": "Wes Craven's New Nightmare",
+     "y": 1994,
+     "ci": 63633
+    }
+   ]
+  },
+  {
+   "id": "tcm-original",
+   "title": "Texas Chainsaw Massacre (original series)",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Texas Chain Saw Massacre",
+     "y": 1974,
+     "ci": 63608
+    },
+    {
+     "t": "The Texas Chainsaw Massacre 2",
+     "y": 1986,
+     "ci": 63609
+    },
+    {
+     "t": "Leatherface: The Texas Chainsaw Massacre III",
+     "y": 1990,
+     "ci": 63610
+    },
+    {
+     "t": "Texas Chainsaw Massacre: The Next Generation",
+     "y": 1994,
+     "ci": 63611
+    }
+   ]
+  },
+  {
+   "id": "tcm-remake",
+   "title": "Texas Chainsaw Massacre (2003 remake + prequel)",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Texas Chainsaw Massacre",
+     "y": 2003,
+     "ci": 63612
+    },
+    {
+     "t": "The Texas Chainsaw Massacre: The Beginning",
+     "y": 2006,
+     "ci": 63613
+    }
+   ]
+  },
+  {
+   "id": "spider-man-raimi",
+   "title": "Spider-Man (Tobey Maguire)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Spider-Man",
+     "y": 2002,
+     "ci": 55889
+    },
+    {
+     "t": "Spider-Man 2",
+     "y": 2004,
+     "ci": 65076
+    },
+    {
+     "t": "Spider-Man 3",
+     "y": 2007,
+     "ci": 65077
+    }
+   ]
+  },
+  {
+   "id": "spider-man-webb",
+   "title": "The Amazing Spider-Man (Andrew Garfield)",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Amazing Spider-Man",
+     "y": 2012,
+     "ci": 66663
+    },
+    {
+     "t": "The Amazing Spider-Man 2",
+     "y": 2014,
+     "ci": 66664
+    }
+   ]
+  },
+  {
+   "id": "spider-verse",
+   "title": "Spider-Verse",
+   "order": "release",
+   "films": [
+    {
+     "t": "Spider-Man: Into the Spider-Verse",
+     "y": 2018,
+     "ci": 81445
+    },
+    {
+     "t": "Spider-Man: Across the Spider-Verse",
+     "y": 2023,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "batman-burton",
+   "title": "Batman (1989-1997 films)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Batman",
+     "y": 1989,
+     "ci": 66683
+    },
+    {
+     "t": "Batman Returns",
+     "y": 1992,
+     "ci": null
+    },
+    {
+     "t": "Batman Forever",
+     "y": 1995,
+     "ci": 66684
+    },
+    {
+     "t": "Batman & Robin",
+     "y": 1997,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "batman-nolan",
+   "title": "The Dark Knight trilogy",
+   "order": "release",
+   "films": [
+    {
+     "t": "Batman Begins",
+     "y": 2005,
+     "ci": 65089
+    },
+    {
+     "t": "The Dark Knight",
+     "y": 2008,
+     "ci": 65088
+    },
+    {
+     "t": "The Dark Knight Rises",
+     "y": 2012,
+     "ci": 66685
+    }
+   ]
+  },
+  {
+   "id": "superman-reeve",
+   "title": "Superman (Christopher Reeve)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Superman",
+     "y": 1978,
+     "ci": 66558
+    },
+    {
+     "t": "Superman II",
+     "y": 1980,
+     "ci": 66559
+    },
+    {
+     "t": "Superman III",
+     "y": 1983,
+     "ci": 66680
+    },
+    {
+     "t": "Superman IV: The Quest for Peace",
+     "y": 1987,
+     "ci": 66681
+    }
+   ]
+  },
+  {
+   "id": "x-men",
+   "title": "X-Men (original films, release order)",
+   "order": "release",
+   "films": [
+    {
+     "t": "X-Men",
+     "y": 2000,
+     "ci": 66666
+    },
+    {
+     "t": "X2",
+     "y": 2003,
+     "ci": 66667
+    },
+    {
+     "t": "X-Men: The Last Stand",
+     "y": 2006,
+     "ci": 66668
+    },
+    {
+     "t": "X-Men Origins: Wolverine",
+     "y": 2009,
+     "ci": 66669
+    },
+    {
+     "t": "X-Men: First Class",
+     "y": 2011,
+     "ci": 66670
+    },
+    {
+     "t": "The Wolverine",
+     "y": 2013,
+     "ci": 66671
+    },
+    {
+     "t": "X-Men: Days of Future Past",
+     "y": 2014,
+     "ci": 66672
+    },
+    {
+     "t": "X-Men: Apocalypse",
+     "y": 2016,
+     "ci": 66676
+    },
+    {
+     "t": "Logan",
+     "y": 2017,
+     "ci": 66675
+    },
+    {
+     "t": "Dark Phoenix",
+     "y": 2019,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "blade",
+   "title": "Blade",
+   "order": "release",
+   "films": [
+    {
+     "t": "Blade",
+     "y": 1998,
+     "ci": 66677
+    },
+    {
+     "t": "Blade II",
+     "y": 2002,
+     "ci": 81420
+    },
+    {
+     "t": "Blade: Trinity",
+     "y": 2004,
+     "ci": 81421
+    }
+   ]
+  },
+  {
+   "id": "back-to-the-future",
+   "title": "Back to the Future",
+   "order": "release",
+   "films": [
+    {
+     "t": "Back to the Future",
+     "y": 1985,
+     "ci": 66573
+    },
+    {
+     "t": "Back to the Future Part II",
+     "y": 1989,
+     "ci": 66574
+    },
+    {
+     "t": "Back to the Future Part III",
+     "y": 1990,
+     "ci": 66575
+    }
+   ]
+  },
+  {
+   "id": "rocky",
+   "title": "Rocky + Creed",
+   "order": "release",
+   "films": [
+    {
+     "t": "Rocky",
+     "y": 1976,
+     "ci": 66470
+    },
+    {
+     "t": "Rocky II",
+     "y": 1979,
+     "ci": 66471
+    },
+    {
+     "t": "Rocky III",
+     "y": 1982,
+     "ci": 66472
+    },
+    {
+     "t": "Rocky IV",
+     "y": 1985,
+     "ci": 66473
+    },
+    {
+     "t": "Rocky V",
+     "y": 1990,
+     "ci": 66623
+    },
+    {
+     "t": "Rocky Balboa",
+     "y": 2006,
+     "ci": 66624
+    },
+    {
+     "t": "Creed",
+     "y": 2015,
+     "ci": null
+    },
+    {
+     "t": "Creed II",
+     "y": 2018,
+     "ci": null
+    },
+    {
+     "t": "Creed III",
+     "y": 2023,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "rambo",
+   "title": "Rambo",
+   "order": "release",
+   "films": [
+    {
+     "t": "First Blood",
+     "y": 1982,
+     "ci": 66556
+    },
+    {
+     "t": "Rambo: First Blood Part II",
+     "y": 1985,
+     "ci": 66619
+    },
+    {
+     "t": "Rambo III",
+     "y": 1988,
+     "ci": 66620
+    },
+    {
+     "t": "Rambo",
+     "y": 2008,
+     "ci": null
+    },
+    {
+     "t": "Rambo: Last Blood",
+     "y": 2019,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "fast-furious",
+   "title": "Fast & Furious (release order)",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Fast and the Furious",
+     "y": 2001,
+     "ci": 65085
+    },
+    {
+     "t": "2 Fast 2 Furious",
+     "y": 2003,
+     "ci": 65086
+    },
+    {
+     "t": "The Fast and the Furious: Tokyo Drift",
+     "y": 2006,
+     "ci": 66640
+    },
+    {
+     "t": "Fast & Furious",
+     "y": 2009,
+     "ci": 66641
+    },
+    {
+     "t": "Fast Five",
+     "y": 2011,
+     "ci": 66642
+    },
+    {
+     "t": "Fast & Furious 6",
+     "y": 2013,
+     "ci": 66643
+    },
+    {
+     "t": "Furious 7",
+     "y": 2015,
+     "ci": 66644
+    },
+    {
+     "t": "The Fate of the Furious",
+     "y": 2017,
+     "ci": 66645
+    },
+    {
+     "t": "F9",
+     "y": 2021,
+     "ci": null
+    },
+    {
+     "t": "Fast X",
+     "y": 2023,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "matrix",
+   "title": "The Matrix",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Matrix",
+     "y": 1999,
+     "ci": 65084
+    },
+    {
+     "t": "The Matrix Reloaded",
+     "y": 2003,
+     "ci": 66634
+    },
+    {
+     "t": "The Matrix Revolutions",
+     "y": 2003,
+     "ci": 66635
+    },
+    {
+     "t": "The Matrix Resurrections",
+     "y": 2021,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "bourne",
+   "title": "Bourne",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Bourne Identity",
+     "y": 2002,
+     "ci": 66572
+    },
+    {
+     "t": "The Bourne Supremacy",
+     "y": 2004,
+     "ci": 66636
+    },
+    {
+     "t": "The Bourne Ultimatum",
+     "y": 2007,
+     "ci": 66637
+    },
+    {
+     "t": "The Bourne Legacy",
+     "y": 2012,
+     "ci": 66638
+    },
+    {
+     "t": "Jason Bourne",
+     "y": 2016,
+     "ci": 66639
+    }
+   ]
+  },
+  {
+   "id": "john-wick",
+   "title": "John Wick",
+   "order": "release",
+   "films": [
+    {
+     "t": "John Wick",
+     "y": 2014,
+     "ci": 66647
+    },
+    {
+     "t": "John Wick: Chapter 2",
+     "y": 2017,
+     "ci": 66648
+    },
+    {
+     "t": "John Wick: Chapter 3 - Parabellum",
+     "y": 2019,
+     "ci": null
+    },
+    {
+     "t": "John Wick: Chapter 4",
+     "y": 2023,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "jurassic",
+   "title": "Jurassic Park / World",
+   "order": "release",
+   "films": [
+    {
+     "t": "Jurassic Park",
+     "y": 1993,
+     "ci": 55864
+    },
+    {
+     "t": "The Lost World: Jurassic Park",
+     "y": 1997,
+     "ci": null
+    },
+    {
+     "t": "Jurassic Park III",
+     "y": 2001,
+     "ci": 65075
+    },
+    {
+     "t": "Jurassic World",
+     "y": 2015,
+     "ci": 66840
+    },
+    {
+     "t": "Jurassic World: Fallen Kingdom",
+     "y": 2018,
+     "ci": null
+    },
+    {
+     "t": "Jurassic World Dominion",
+     "y": 2022,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "alien",
+   "title": "Alien (original series)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Alien",
+     "y": 1979,
+     "ci": 66578
+    },
+    {
+     "t": "Aliens",
+     "y": 1986,
+     "ci": 66579
+    },
+    {
+     "t": "Alien 3",
+     "y": 1992,
+     "ci": null
+    },
+    {
+     "t": "Alien Resurrection",
+     "y": 1997,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "predator",
+   "title": "Predator",
+   "order": "release",
+   "films": [
+    {
+     "t": "Predator",
+     "y": 1987,
+     "ci": 66554
+    },
+    {
+     "t": "Predator 2",
+     "y": 1990,
+     "ci": 66626
+    }
+   ]
+  },
+  {
+   "id": "mad-max",
+   "title": "Mad Max",
+   "order": "release",
+   "films": [
+    {
+     "t": "Mad Max",
+     "y": 1979,
+     "ci": 66850
+    },
+    {
+     "t": "Mad Max 2: The Road Warrior",
+     "y": 1981,
+     "ci": 66851
+    },
+    {
+     "t": "Mad Max Beyond Thunderdome",
+     "y": 1985,
+     "ci": null
+    },
+    {
+     "t": "Mad Max: Fury Road",
+     "y": 2015,
+     "ci": 66852
+    },
+    {
+     "t": "Furiosa: A Mad Max Saga",
+     "y": 2024,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "robocop",
+   "title": "RoboCop (original series)",
+   "order": "release",
+   "films": [
+    {
+     "t": "RoboCop",
+     "y": 1987,
+     "ci": 66555
+    },
+    {
+     "t": "RoboCop 2",
+     "y": 1990,
+     "ci": 66853
+    },
+    {
+     "t": "RoboCop 3",
+     "y": 1993,
+     "ci": 66854
+    }
+   ]
+  },
+  {
+   "id": "scream",
+   "title": "Scream",
+   "order": "release",
+   "films": [
+    {
+     "t": "Scream",
+     "y": 1996,
+     "ci": 55885
+    },
+    {
+     "t": "Scream 2",
+     "y": 1997,
+     "ci": 63599
+    },
+    {
+     "t": "Scream 3",
+     "y": 2000,
+     "ci": 63600
+    },
+    {
+     "t": "Scream 4",
+     "y": 2011,
+     "ci": 63601
+    },
+    {
+     "t": "Scream",
+     "y": 2022,
+     "ci": 63602
+    },
+    {
+     "t": "Scream VI",
+     "y": 2023,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "candyman",
+   "title": "Candyman (original series)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Candyman",
+     "y": 1992,
+     "ci": 63650
+    },
+    {
+     "t": "Candyman: Farewell to the Flesh",
+     "y": 1995,
+     "ci": 63651
+    },
+    {
+     "t": "Candyman: Day of the Dead",
+     "y": 1999,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "godfather",
+   "title": "The Godfather",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Godfather",
+     "y": 1972,
+     "ci": 66500
+    },
+    {
+     "t": "The Godfather Part II",
+     "y": 1974,
+     "ci": 66501
+    },
+    {
+     "t": "The Godfather Part III",
+     "y": 1990,
+     "ci": 66502
+    }
+   ]
+  },
+  {
+   "id": "karate-kid",
+   "title": "The Karate Kid (original series)",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Karate Kid",
+     "y": 1984,
+     "ci": 66744
+    },
+    {
+     "t": "The Karate Kid Part II",
+     "y": 1986,
+     "ci": 66745
+    },
+    {
+     "t": "The Karate Kid Part III",
+     "y": 1989,
+     "ci": 66746
+    },
+    {
+     "t": "The Next Karate Kid",
+     "y": 1994,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "ghostbusters",
+   "title": "Ghostbusters (original continuity)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Ghostbusters",
+     "y": 1984,
+     "ci": 55846
+    },
+    {
+     "t": "Ghostbusters II",
+     "y": 1989,
+     "ci": 66384
+    },
+    {
+     "t": "Ghostbusters: Afterlife",
+     "y": 2021,
+     "ci": null
+    },
+    {
+     "t": "Ghostbusters: Frozen Empire",
+     "y": 2024,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "men-in-black",
+   "title": "Men in Black",
+   "order": "release",
+   "films": [
+    {
+     "t": "Men in Black",
+     "y": 1997,
+     "ci": 65081
+    },
+    {
+     "t": "Men in Black II",
+     "y": 2002,
+     "ci": 65082
+    },
+    {
+     "t": "Men in Black 3",
+     "y": 2012,
+     "ci": 65091
+    }
+   ]
+  },
+  {
+   "id": "bad-boys",
+   "title": "Bad Boys",
+   "order": "release",
+   "films": [
+    {
+     "t": "Bad Boys",
+     "y": 1995,
+     "ci": 65092
+    },
+    {
+     "t": "Bad Boys II",
+     "y": 2003,
+     "ci": 65093
+    },
+    {
+     "t": "Bad Boys for Life",
+     "y": 2020,
+     "ci": 66632
+    },
+    {
+     "t": "Bad Boys: Ride or Die",
+     "y": 2024,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "rush-hour",
+   "title": "Rush Hour",
+   "order": "release",
+   "films": [
+    {
+     "t": "Rush Hour",
+     "y": 1998,
+     "ci": 65015
+    },
+    {
+     "t": "Rush Hour 2",
+     "y": 2001,
+     "ci": 65016
+    },
+    {
+     "t": "Rush Hour 3",
+     "y": 2007,
+     "ci": 66633
+    }
+   ]
+  },
+  {
+   "id": "beverly-hills-cop",
+   "title": "Beverly Hills Cop",
+   "order": "release",
+   "films": [
+    {
+     "t": "Beverly Hills Cop",
+     "y": 1984,
+     "ci": 89430
+    },
+    {
+     "t": "Beverly Hills Cop II",
+     "y": 1987,
+     "ci": null
+    },
+    {
+     "t": "Beverly Hills Cop III",
+     "y": 1994,
+     "ci": null
+    },
+    {
+     "t": "Beverly Hills Cop: Axel F",
+     "y": 2024,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "austin-powers",
+   "title": "Austin Powers",
+   "order": "release",
+   "films": [
+    {
+     "t": "Austin Powers: International Man of Mystery",
+     "y": 1997,
+     "ci": 65011
+    },
+    {
+     "t": "Austin Powers: The Spy Who Shagged Me",
+     "y": 1999,
+     "ci": 65012
+    },
+    {
+     "t": "Austin Powers in Goldmember",
+     "y": 2002,
+     "ci": 65013
+    }
+   ]
+  },
+  {
+   "id": "american-pie",
+   "title": "American Pie (theatrical)",
+   "order": "release",
+   "films": [
+    {
+     "t": "American Pie",
+     "y": 1999,
+     "ci": 65036
+    },
+    {
+     "t": "American Pie 2",
+     "y": 2001,
+     "ci": 65037
+    },
+    {
+     "t": "American Wedding",
+     "y": 2003,
+     "ci": 66320
+    },
+    {
+     "t": "American Reunion",
+     "y": 2012,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "naked-gun",
+   "title": "The Naked Gun",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Naked Gun: From the Files of Police Squad!",
+     "y": 1988,
+     "ci": 66238
+    },
+    {
+     "t": "The Naked Gun 2½: The Smell of Fear",
+     "y": 1991,
+     "ci": 66387
+    },
+    {
+     "t": "Naked Gun 33⅓: The Final Insult",
+     "y": 1994,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "shrek",
+   "title": "Shrek",
+   "order": "release",
+   "films": [
+    {
+     "t": "Shrek",
+     "y": 2001,
+     "ci": 55886
+    },
+    {
+     "t": "Shrek 2",
+     "y": 2004,
+     "ci": 55807
+    },
+    {
+     "t": "Shrek the Third",
+     "y": 2007,
+     "ci": null
+    },
+    {
+     "t": "Shrek Forever After",
+     "y": 2010,
+     "ci": 64885
+    }
+   ]
+  },
+  {
+   "id": "ice-age",
+   "title": "Ice Age",
+   "order": "release",
+   "films": [
+    {
+     "t": "Ice Age",
+     "y": 2002,
+     "ci": 55860
+    },
+    {
+     "t": "Ice Age: The Meltdown",
+     "y": 2006,
+     "ci": 64892
+    },
+    {
+     "t": "Ice Age: Dawn of the Dinosaurs",
+     "y": 2009,
+     "ci": 64893
+    },
+    {
+     "t": "Ice Age: Continental Drift",
+     "y": 2012,
+     "ci": null
+    },
+    {
+     "t": "Ice Age: Collision Course",
+     "y": 2016,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "madagascar",
+   "title": "Madagascar",
+   "order": "release",
+   "films": [
+    {
+     "t": "Madagascar",
+     "y": 2005,
+     "ci": 55868
+    },
+    {
+     "t": "Madagascar: Escape 2 Africa",
+     "y": 2008,
+     "ci": 55869
+    },
+    {
+     "t": "Madagascar 3: Europe's Most Wanted",
+     "y": 2012,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "monsters-inc",
+   "title": "Monsters, Inc. (release order)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Monsters, Inc.",
+     "y": 2001,
+     "ci": 55871
+    },
+    {
+     "t": "Monsters University",
+     "y": 2013,
+     "ci": 55872
+    }
+   ]
+  },
+  {
+   "id": "despicable-me",
+   "title": "Despicable Me",
+   "order": "release",
+   "films": [
+    {
+     "t": "Despicable Me",
+     "y": 2010,
+     "ci": 64908
+    },
+    {
+     "t": "Despicable Me 2",
+     "y": 2013,
+     "ci": null
+    },
+    {
+     "t": "Minions",
+     "y": 2015,
+     "ci": null
+    },
+    {
+     "t": "Despicable Me 3",
+     "y": 2017,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "santa-clause",
+   "title": "The Santa Clause",
+   "order": "release",
+   "films": [
+    {
+     "t": "The Santa Clause",
+     "y": 1994,
+     "ci": 64944
+    },
+    {
+     "t": "The Santa Clause 2",
+     "y": 2002,
+     "ci": 64945
+    },
+    {
+     "t": "The Santa Clause 3: The Escape Clause",
+     "y": 2006,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "stuart-little",
+   "title": "Stuart Little",
+   "order": "release",
+   "films": [
+    {
+     "t": "Stuart Little",
+     "y": 1999,
+     "ci": 64922
+    },
+    {
+     "t": "Stuart Little 2",
+     "y": 2002,
+     "ci": 64973
+    },
+    {
+     "t": "Stuart Little 3: Call of the Wild",
+     "y": 2005,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "halloweentown",
+   "title": "Halloweentown",
+   "order": "release",
+   "films": [
+    {
+     "t": "Halloweentown",
+     "y": 1998,
+     "ci": 55923
+    },
+    {
+     "t": "Halloweentown II: Kalabar's Revenge",
+     "y": 2001,
+     "ci": 55922
+    },
+    {
+     "t": "Halloweentown High",
+     "y": 2004,
+     "ci": 55921
+    },
+    {
+     "t": "Return to Halloweentown",
+     "y": 2006,
+     "ci": 55935
+    }
+   ]
+  },
+  {
+   "id": "grown-ups",
+   "title": "Grown Ups",
+   "order": "release",
+   "films": [
+    {
+     "t": "Grown Ups",
+     "y": 2010,
+     "ci": 55851
+    },
+    {
+     "t": "Grown Ups 2",
+     "y": 2013,
+     "ci": 66367
+    }
+   ]
+  },
+  {
+   "id": "daddy-day-care",
+   "title": "Daddy Day Care",
+   "order": "release",
+   "films": [
+    {
+     "t": "Daddy Day Care",
+     "y": 2003,
+     "ci": 64957
+    },
+    {
+     "t": "Daddy Day Camp",
+     "y": 2007,
+     "ci": 65029
+    }
+   ]
+  },
+  {
+   "id": "legally-blonde",
+   "title": "Legally Blonde",
+   "order": "release",
+   "films": [
+    {
+     "t": "Legally Blonde",
+     "y": 2001,
+     "ci": 55028
+    },
+    {
+     "t": "Legally Blonde 2: Red, White & Blonde",
+     "y": 2003,
+     "ci": 65032
+    }
+   ]
+  },
+  {
+   "id": "underworld",
+   "title": "Underworld",
+   "order": "release",
+   "films": [
+    {
+     "t": "Underworld",
+     "y": 2003,
+     "ci": 66866
+    },
+    {
+     "t": "Underworld: Evolution",
+     "y": 2006,
+     "ci": 66867
+    },
+    {
+     "t": "Underworld: Rise of the Lycans",
+     "y": 2009,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "missing-in-action",
+   "title": "Missing in Action (release order)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Missing in Action",
+     "y": 1984,
+     "ci": 66755
+    },
+    {
+     "t": "Missing in Action 2: The Beginning",
+     "y": 1985,
+     "ci": 66756
+    },
+    {
+     "t": "Braddock: Missing in Action III",
+     "y": 1988,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "twilight",
+   "title": "The Twilight Saga",
+   "order": "release",
+   "films": [
+    {
+     "t": "Twilight",
+     "y": 2008,
+     "ci": 65049
+    },
+    {
+     "t": "The Twilight Saga: New Moon",
+     "y": 2009,
+     "ci": null
+    },
+    {
+     "t": "The Twilight Saga: Eclipse",
+     "y": 2010,
+     "ci": 65050
+    },
+    {
+     "t": "The Twilight Saga: Breaking Dawn - Part 1",
+     "y": 2011,
+     "ci": null
+    },
+    {
+     "t": "The Twilight Saga: Breaking Dawn - Part 2",
+     "y": 2012,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "ultimate-avengers",
+   "title": "Ultimate Avengers (animated)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Ultimate Avengers",
+     "y": 2006,
+     "ci": 81439
+    },
+    {
+     "t": "Ultimate Avengers 2",
+     "y": 2006,
+     "ci": 81440
+    }
+   ]
+  },
+  {
+   "id": "captain-america-1979",
+   "title": "Captain America (1979 TV films)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Captain America",
+     "y": 1979,
+     "ci": 81431
+    },
+    {
+     "t": "Captain America II: Death Too Soon",
+     "y": 1979,
+     "ci": 81432
+    }
+   ]
+  },
+  {
+   "id": "ernest",
+   "title": "Ernest (release order)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Ernest Goes to Camp",
+     "y": 1987,
+     "ci": 66307
+    },
+    {
+     "t": "Ernest Saves Christmas",
+     "y": 1988,
+     "ci": 66344
+    },
+    {
+     "t": "Ernest Goes to Jail",
+     "y": 1990,
+     "ci": null
+    }
+   ]
+  }
+ ],
+ "next": {
+  "56074": 65078,
+  "65078": 65079,
+  "66545": 66546,
+  "66546": 66547,
+  "65087": 66652,
+  "66652": 66650,
+  "66650": 66653,
+  "66653": 66655,
+  "66651": 66654,
+  "66656": 66661,
+  "66662": 66658,
+  "50306": 55903,
+  "55903": 55904,
+  "66552": 66553,
+  "66553": 66617,
+  "55026": 54622,
+  "54622": 65014,
+  "59410": 55855,
+  "75868": 75980,
+  "75980": 76088,
+  "76405": 76512,
+  "76512": 76203,
+  "76203": 76294,
+  "63603": 63604,
+  "63604": 63605,
+  "63605": 97745,
+  "97745": 63693,
+  "63693": 63606,
+  "63606": 63607,
+  "55805": 55806,
+  "55806": 63589,
+  "63589": 63590,
+  "63590": 63591,
+  "63592": 63593,
+  "63594": 63595,
+  "63596": 63597,
+  "63597": 63598,
+  "63616": 63617,
+  "63617": 63618,
+  "63618": 63619,
+  "63619": 63620,
+  "63620": 63621,
+  "63621": 63622,
+  "63622": 63623,
+  "63623": 63624,
+  "63624": 63625,
+  "63627": 63628,
+  "63628": 63629,
+  "63629": 63630,
+  "63630": 63631,
+  "63631": 63632,
+  "63632": 63633,
+  "63608": 63609,
+  "63609": 63610,
+  "63610": 63611,
+  "63612": 63613,
+  "55889": 65076,
+  "65076": 65077,
+  "66663": 66664,
+  "65089": 65088,
+  "65088": 66685,
+  "66558": 66559,
+  "66559": 66680,
+  "66680": 66681,
+  "66666": 66667,
+  "66667": 66668,
+  "66668": 66669,
+  "66669": 66670,
+  "66670": 66671,
+  "66671": 66672,
+  "66672": 66676,
+  "66676": 66675,
+  "66677": 81420,
+  "81420": 81421,
+  "66573": 66574,
+  "66574": 66575,
+  "66470": 66471,
+  "66471": 66472,
+  "66472": 66473,
+  "66473": 66623,
+  "66623": 66624,
+  "66556": 66619,
+  "66619": 66620,
+  "65085": 65086,
+  "65086": 66640,
+  "66640": 66641,
+  "66641": 66642,
+  "66642": 66643,
+  "66643": 66644,
+  "66644": 66645,
+  "65084": 66634,
+  "66634": 66635,
+  "66572": 66636,
+  "66636": 66637,
+  "66637": 66638,
+  "66638": 66639,
+  "66647": 66648,
+  "65075": 66840,
+  "66578": 66579,
+  "66554": 66626,
+  "66850": 66851,
+  "66555": 66853,
+  "66853": 66854,
+  "55885": 63599,
+  "63599": 63600,
+  "63600": 63601,
+  "63601": 63602,
+  "63650": 63651,
+  "66500": 66501,
+  "66501": 66502,
+  "66744": 66745,
+  "66745": 66746,
+  "55846": 66384,
+  "65081": 65082,
+  "65082": 65091,
+  "65092": 65093,
+  "65093": 66632,
+  "65015": 65016,
+  "65016": 66633,
+  "65011": 65012,
+  "65012": 65013,
+  "65036": 65037,
+  "65037": 66320,
+  "66238": 66387,
+  "55886": 55807,
+  "55860": 64892,
+  "64892": 64893,
+  "55868": 55869,
+  "55871": 55872,
+  "64944": 64945,
+  "64922": 64973,
+  "55923": 55922,
+  "55922": 55921,
+  "55921": 55935,
+  "55851": 66367,
+  "64957": 65029,
+  "55028": 65032,
+  "66866": 66867,
+  "66755": 66756,
+  "81439": 81440,
+  "81431": 81432,
+  "66307": 66344
+ }
+}
