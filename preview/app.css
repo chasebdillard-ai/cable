@@ -229,7 +229,7 @@ main { min-height: 100vh; }
   .d-bg.blur + .d-in .d-post { display: block; width: 120px; }
   .d-bg.blur + .d-in { padding-top: calc(var(--top-h) + var(--safe-t) + 18vh); }
   .d-title { font-size: 36px; }
-  .d-sum { font-size: 15px; }
+  .d-sum { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .eps { grid-template-columns: 1fr; }
   .hero { height: 78vh; min-height: 520px; }
   .hero::after { background: linear-gradient(0deg, var(--bg) 4%, color-mix(in srgb, var(--bg) 60%, transparent) 34%, transparent 62%), linear-gradient(180deg, rgba(0,0,0,.5), transparent 25%); }
@@ -278,7 +278,7 @@ html.tv .gnext b { font-size: 19px; }
   .gnow { padding: 12px 12px 12px 14px; }
   .gnow b { font-size: 16.5px; }
   .gnext { display: none; }
-  .gnow .nx { display: block; }
+  .grow .gnow .nx { display: block; }
 }
 .gnow .nx { display: none; font-size: 12.5px; color: var(--faint); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gempty { padding: 60px var(--pad); color: var(--muted); }

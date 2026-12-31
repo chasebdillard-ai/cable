@@ -63,15 +63,18 @@
   }
   function tv(p) { return p ? (/^https?:/.test(p) ? p : TVM + p) : ""; }
   function matchRule(r, it) {
-    var g = it.g;
-    if (r.kids === 1 && !it.kid) return false;
-    if (r.kids === 0 && it.kid) return false;
+    var g = it.g, top = g.slice(0, r.top || 2), i;
+    if (r.kidflag === 1 && !it.kid) return false;
+    if (r.kids === 1 && !it.kidt) return false;
+    if (r.kids === 0 && it.kidt) return false;
     if (r.ymax && !(it.y && it.y <= r.ymax && it.y >= (r.ymin || 0))) return false;
-    var has = !r.any && !r.nets;
-    if (r.any) for (var i = 0; i < r.any.length; i++) if (g.indexOf(r.any[i]) >= 0) { has = true; break; }
+    var has = !r.any && !r.anyTop && !r.nets;
+    if (r.any) for (i = 0; i < r.any.length && !has; i++) if (g.indexOf(r.any[i]) >= 0) has = true;
+    if (r.anyTop) for (i = 0; i < r.anyTop.length && !has; i++) if (top.indexOf(r.anyTop[i]) >= 0) has = true;
     if (!has && r.nets && r.nets.indexOf(it.net) >= 0) has = true;
     if (!has) return false;
-    if (r.none) for (var j = 0; j < r.none.length; j++) if (g.indexOf(r.none[j]) >= 0) return false;
+    if (r.none) for (i = 0; i < r.none.length; i++) if (g.indexOf(r.none[i]) >= 0) return false;
+    if (r.noneFirst && r.noneFirst.indexOf(g[0]) >= 0) return false;
     if (r.notNets && r.notNets.indexOf(it.net) >= 0) return false;
     return true;
   }
@@ -96,7 +99,7 @@
       var it = { t: "m", ci: r[0], id: "m" + r[0], n: r[1], y: r[2] || 0, g: (r[3] || []).map(function (i) { return idx.g[i]; }), net: r[4] >= 0 ? idx.net[r[4]] : "",
         img: artUrl(r[5]), kid: r[6] === 1, len: r[7] || 0, add: String(r[8] || "") };
       if (a) { it.poster = a[0]; it.wt = a[1] || ""; }
-      var prev = mseen[key];
+      var prev = mseen[key] || mseen[norm(r[1]) + "|" + (r[2] - 1)] || mseen[norm(r[1]) + "|" + (r[2] + 1)] || (r[2] ? mseen[norm(r[1]) + "|0"] : null);
       if (prev) { if (!prev.poster && it.poster) { prev.poster = it.poster; prev.wt = it.wt; } return; }
       mseen[key] = it;
       it.pop = (it.poster ? 7.5 : 5) + (it.y >= 1980 && it.y < 2016 ? 1 : 0) + (it.g.length > 2 ? .2 : 0) + (hash(it.n + DAY) % 100) / 400;
@@ -105,6 +108,8 @@
     // normalized genres
     ["tv", "movies"].forEach(function (ty) {
       var list = ty === "tv" ? S.shows : S.movies;
+      var kr = tax[ty].filter(function (r) { return r.id === "kids"; })[0];
+      list.forEach(function (it) { it.kidt = !!(kr && matchRule(kr, it)); });
       S.gen[ty] = tax[ty].map(function (r) {
         var items = list.filter(function (it) { return matchRule(r, it); }).sort(byPop);
         return { id: r.id, t: r.t, ty: ty, items: items };
@@ -242,7 +247,7 @@
   var V = $("#view");
   function setView(html, cls) {
     clearInterval(heroTimer);
-    V.innerHTML = '<div class="view ' + (cls || "") + '">' + html + "</div>";
+    V.innerHTML = '<div class="view v-' + (cls || "x") + '">' + html + "</div>";
     W.scrollTo(0, 0);
     heroStart();
     if (IS_TV) setTimeout(function () { var f = $(".view .btn, .view .chip, .view .card, .view .grow, .view .hub"); if (f) focusEl(f, true); }, 60);
@@ -283,7 +288,7 @@
     return '<div class="chips">' + S.gen[ty].map(function (g) { return '<a class="chip" href="#/genre/' + ty + "/" + g.id + '">' + esc(g.t) + "</a>"; }).join("") + "</div>";
   }
   function heroPick(list, n, seed) {
-    var c = list.filter(function (it) { return it.bg && (it.t !== "s" || it.ft || it.r >= 7.4) && !it.kid; }).slice(0, 30);
+    var c = list.filter(function (it) { return it.bg && (it.t !== "s" || it.ft || it.r >= 7.4) && !it.kidt; }).slice(0, 30);
     if (c.length < (n || 5)) c = c.concat(list.filter(function (it) { return it.bg && c.indexOf(it) < 0; })).slice(0, 30);
     var pick = seeded(c, seed || DAY).slice(0, n || 5);
     return pick.length ? pick : withPosters(list).slice(0, n || 5);
@@ -313,7 +318,7 @@
     var trendShows = S.shows.filter(function (it) { return it.ft; }).sort(function (a, b) { return a.ft - b.ft; });
     var popMovies = seeded(withPosters(S.movies).slice(0, 120), DAY).slice(0, 24);
     var newOn = withPosters(S.shows.concat(S.movies)).sort(byNew).slice(0, 24);
-    var kids = withPosters(S.shows.concat(S.movies).filter(function (it) { return it.kid; })).sort(byPop);
+    var kids = withPosters(S.shows.concat(S.movies).filter(function (it) { return it.kidt; })).sort(byPop);
     var classics = withPosters(S.shows.concat(S.movies).filter(function (it) { return it.y && it.y < 1980; })).sort(byPop);
     var html = heroHtml(heroItems, "") + '<div class="rails">' +
       cwRail() +
@@ -413,7 +418,7 @@
     if (it.y) meta.push("<span>" + it.y + "</span>");
     if (it.t === "s") meta.push("<span>" + (it.ns > 1 ? it.ns + " Seasons · " : it.ns === 1 && it.eps <= 30 ? "1 Season · " : "") + it.eps + " Episodes</span>");
     else if (it.len) meta.push("<span>" + dur(it.len) + "</span>");
-    if (it.kid) meta.push('<span class="pill">Kids</span>');
+    if (it.kidt) meta.push('<span class="pill">Kids</span>');
     if (it.net) meta.push("<span>" + esc(it.net) + "</span>");
     var gens = (it.gen || []).map(function (g) { return '<a href="#/genre/' + g.ty + "/" + g.id + '">' + esc(g.t) + "</a>"; }).join("");
     var hub = S.hubs.filter(function (h) { return h.nets.indexOf(it.net) >= 0; })[0];
@@ -756,7 +761,9 @@
         var ni = i + 1, nAt = ni >= lp.items.length ? (ni = 0, t + (TP - n) + (+lp.st[0])) : t + (lp.st[ni] - n);
         if (n - st < d) { res.mode = "play"; res.src = it[0]; res.title = ctitle(it[1]); res.off = n - st + (+it[3] || 0); res.endAt = t + (st + d - n); }
         else { res.mode = "gap"; res.gapOff = n - st - d; res.endAt = nAt; }
-        res.nextTitle = ctitle(lp.items[ni][1]); res.nextAt = nAt;
+        var nt = lp.items[ni][1], k2 = ni;
+        for (var q = 0; q < 3 && /^up next$/i.test(String(nt)); q++) { k2 = (k2 + 1) % lp.items.length; nt = lp.items[k2][1]; }
+        res.nextTitle = ctitle(nt); res.nextAt = nAt;
         if (nextOv && nextOv < res.endAt) res.endAt = nextOv;
         if (nextOv && nextOv <= res.nextAt) { res.nextAt = nextOv; res.nextTitle = nextOvT; }
         return res;
