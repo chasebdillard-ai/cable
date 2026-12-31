@@ -64,6 +64,16 @@
     return /^https?:/.test(s) ? s : "../" + s.replace(/^\/+/, "");
   }
   function tv(p) { return p ? (/^https?:/.test(p) ? p : TVM + p) : ""; }
+  /* replacement artwork (art.json x, scripts/preview_posters): designed or official key art served from art/p + art/b; WebP where the browser can encode-test it, JPEG otherwise */
+  var WEBP = (function () { try { return D.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0; } catch (e) { return false; } })();
+  function xart(it, k) {
+    var x = S.art.x && S.art.x[k]; if (!x) return;
+    it.poster = "art/p/" + x[0] + (WEBP ? ".webp" : ".jpg");
+    if (x[1] & 2) { it.tvm = 0; it.r = 0; it.bg = ""; it.wt = ""; }
+    if (x[1] & 1) it.xc = it.bg = "art/b/" + x[0] + (WEBP ? ".webp" : "-s.jpg"); /* titled 16:9 card */
+    if (x[1] & 4) it.bg = "art/b/" + x[0] + "-c" + (WEBP ? ".webp" : "-s.jpg"); /* same art without type: hero / detail / featured, where the app sets the title */
+    if (x[1] & 8) it.xe = x[0]; /* per-episode cards art/e/<slug>/<episode id>.jpg */
+  }
   /* clean white wordmarks for hub tiles (brand/hubs/<id>.png, from Wikimedia Commons, made mono). Others use typography. */
   var HUBLOGO = {"abc": 2.52, "ae": 1.93, "bet": 1.0, "boomerang": 1.45, "cartoon": 1.91, "cbs": 3.64, "comedycentral": 2.9, "dc": 1.0, "disney": 2.29, "foxkids": 1.14, "fx": 1.68, "g4": 1.6, "hbo": 2.42, "lifetime": 3.29, "marvel": 2.79, "mtv": 1.66, "nbc": 1.01, "nick": 6.77, "powerrangers": 5.6, "spike": 1.76, "syfy": 4.07, "thewb": 0.89, "upn": 1.02, "vh1": 1.93}; /* id -> aspect, for optical sizing */
   /* title-logo art (art/titles.json: TVmaze id -> aspect) */
@@ -109,6 +119,7 @@
       if (a) { it.tvm = a[0]; it.r = a[1] || 0; it.bg = tv(a[2]); it.po = tv(a[3]); }
       if (!it.eps) return;
       it.poster = it.img || it.po || "";
+      xart(it, "s|" + r[0]);
       it.pop = (it.r || 6.4) + Math.log(it.eps + 1) / Math.LN10 * .8 + (it.ft ? 3 - it.ft / 40 : 0) + (it.poster ? .5 : -2) + (it.bg ? .4 : 0);
       S.shows.push(it); S.all[it.id] = it;
     });
@@ -118,6 +129,7 @@
       var it = { t: "m", ci: r[0], id: "m" + r[0], n: r[1], y: r[2] || 0, g: (r[3] || []).map(function (i) { return idx.g[i]; }), net: r[4] >= 0 ? idx.net[r[4]] : "",
         img: artUrl(r[5]), kid: r[6] === 1, len: r[7] || 0, add: String(r[8] || "") };
       if (a) { it.poster = a[0]; it.wt = a[1] || ""; }
+      xart(it, "m|" + r[1] + "|" + r[2]);
       var prev = mseen[key] || mseen[norm(r[1]) + "|" + (r[2] - 1)] || mseen[norm(r[1]) + "|" + (r[2] + 1)] || (r[2] ? mseen[norm(r[1]) + "|0"] : null);
       if (prev) { if (!prev.poster && it.poster) { prev.poster = it.poster; prev.wt = it.wt; } return; }
       mseen[key] = it;
@@ -1040,14 +1052,14 @@
     var seasons = Object.keys(bySeason).map(Number).sort(function (a, b) { return (a || 999) - (b || 999); });
     var cur = best ? (eps.filter(function (e) { return e[0] === best.ci; })[0] || [0, seasons[0]])[1] : seasons[0];
     if (seasons.indexOf(cur) < 0) cur = seasons[0];
-    var r = resumes(), thumb = it.bg || it.poster || "", stills = {};
+    var r = resumes(), thumb = it.xc || it.bg || it.poster || "", stills = {};
     if (it.tvm) epStills(it.tvm).then(function (m) { stills = m; $$(".ep[data-se]", box).forEach(function (el) { var u = m[el.getAttribute("data-se")]; if (u && !$(".et img", el)) { var t = $(".et", el); t.insertAdjacentHTML("afterbegin", '<img loading="lazy" decoding="async" alt="" src="' + esc(u) + '">'); t.classList.add("still"); } }); });
     function draw(s) {
       var list = bySeason[s] || [];
       box.innerHTML = (seasons.length > 1 ? '<div class="chips">' + seasons.map(function (x) { return '<button class="chip' + (x === s ? " on" : "") + '" data-season="' + x + '">' + (x ? "Season " + x : "Specials") + "</button>"; }).join("") + "</div>" : '<div class="rail-h" style="padding:0;margin-bottom:14px"><h2>Episodes</h2></div>') +
         '<div class="eps">' + list.map(function (e) {
           var rr = r[e[0]], pct = rr && rr.d ? Math.min(100, rr.p / rr.d * 100) : 0;
-          var se = (e[1] || 0) + "x" + (e[2] || 0), still = stills[se];
+          var se = (e[1] || 0) + "x" + (e[2] || 0), still = stills[se] || (it.xe ? "art/e/" + it.xe + "/" + e[0] + ".jpg" : "");
           return '<button class="ep" data-ep="' + e[0] + '" data-show="' + it.k + '" data-se="' + se + '"><div class="et' + (still ? " still" : "") + '" style="background-image:url(\'' + esc(thumb) + '\')">' + (still ? '<img loading="lazy" decoding="async" alt="" src="' + esc(still) + '">' : "") + ICON.play + (pct ? '<div class="prog"><i style="width:' + pct + '%"></i></div>' : "") + "</div><div class=\"eb\">" +
             '<div class="en">' + (e[2] ? "EPISODE " + e[2] : "SPECIAL") + "</div><b>" + esc(e[3] || it.n) + "</b><small>" + (e[4] ? dur(e[4]) : "") + "</small></div></button>";
         }).join("") + "</div>";

@@ -6,6 +6,7 @@ Adds the artwork the On Demand index (roku/v2/odx/idx.json) doesn't carry:
      https://static.tvmaze.com/uploads/images/)
   m: {"title|year": [poster url, wikipedia page title]}   (Wikipedia pageimages, any licence = the film's poster;
      the page title lets the app fetch a synopsis from the Wikipedia summary API)
+  x: replacement artwork index written by scripts/preview_posters/mkindex.py (kept as-is here; see its README)
 Incremental: titles already in preview/art.json are kept, only new ones are looked up, so it is cheap to re-run after
 the catalog grows. Titles with no match stay out (the app draws a title card instead). Never touches data/.
 

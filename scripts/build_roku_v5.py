@@ -163,7 +163,7 @@ class Cat:
         self.tax = J(os.path.join(CFG, "taxonomy.json"))
         self.hubcfg = J(os.path.join(CFG, "hubs.json"))
         art = J(os.path.join(ROOT, "preview", "art.json"), {}) or {}
-        self.art = {"s": art.get("s", {}), "m": art.get("m", {})}
+        self.art = {"s": art.get("s", {}), "m": art.get("m", {}), "x": art.get("x", {})}
         self.guide = J(os.path.join(V2, "guide.json"), {"ch": []})
         self.shows, self.movies, self.all = [], [], {}
         self.build()
@@ -178,6 +178,21 @@ class Cat:
             if n < len(pre):
                 return pre[n] + s[2:]
         return s if s.startswith("http") else ""
+
+    def xart(self, it, k):
+        """replacement artwork from art.json x (scripts/preview_posters): small 240x360 poster, 1280x720 / 640x360 backdrop"""
+        x = self.art["x"].get(k)
+        if not x:
+            return
+        it["poster"] = XART + "p/" + x[0] + "-s.jpg"
+        if x[1] & 2:
+            it["tvm"], it["r"], it["bg"], it["wt"] = 0, 0, "", ""
+        if x[1] & 1:
+            it["card"] = it["bg"] = XART + "b/" + x[0] + ".webp"  # titled 16:9 card (wide rails)
+        if x[1] & 4:
+            it["bg"] = XART + "b/" + x[0] + "-c.webp"  # same art without type (hero, where Roku draws the title)
+        if x[1] & 8:
+            it["xe"] = XART + "e/" + x[0] + "/"  # + <episode id>.jpg, 640x360 per-episode cards
 
     def build(self):
         idx = self.idx
@@ -200,6 +215,7 @@ class Cat:
             if not it["eps"]:
                 continue
             it["poster"] = it["img"] or it["po"] or ""
+            self.xart(it, "s|" + r[0])
             it["pop"] = (it["r"] or 6.4) + math.log10(it["eps"] + 1) * .8 + ((3 - it["ft"] / 40) if it["ft"] else 0) + (.5 if it["poster"] else -2) + (.4 if it["bg"] else 0)
             self.shows.append(it)
             self.all[it["id"]] = it
@@ -212,6 +228,7 @@ class Cat:
             if a:
                 it["poster"] = a[0]
                 it["wt"] = a[1] if len(a) > 1 else ""
+            self.xart(it, "m|%s|%s" % (r[1], r[2]))
             nk = norm(r[1])
             y = r[2] or 0
             prev = mseen.get(nk + "|%s" % y) or mseen.get(nk + "|%s" % (y - 1)) or mseen.get(nk + "|%s" % (y + 1)) or (mseen.get(nk + "|0") if y else None)
@@ -314,6 +331,8 @@ class Img:
         return self.name("p", src)
 
     def wide(self, it):
+        if it.get("card"):
+            return self.name("b", it["card"])
         if it.get("bg"):
             return self.name("b", it["bg"])
         if it.get("poster"):
@@ -347,7 +366,16 @@ def wm_thumb(url):
     return "%s/thumb/%s/%s/%s/%s" % (m.group(1), m.group(2), m.group(3), name, tn)
 
 
+XART = "https://watch.cable-tv.workers.dev/preview/art/"
+
+
 def fetch(url, tries=4):
+    if url.startswith(XART):  # our own replacement artwork: read it from the repo (works before deploy)
+        try:
+            with open(os.path.join(ROOT, "preview", "art", url[len(XART):]), "rb") as f:
+                return f.read()
+        except OSError:
+            pass
     wm = "wikimedia.org" in url
     urls = [wm_thumb(url), url] if wm and wm_thumb(url) != url else [url]
     err = None
