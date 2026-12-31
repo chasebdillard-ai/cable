@@ -114,6 +114,27 @@ function jwtSub(t) { try { const p = String(t).split("."); if (p.length !== 3) r
 
 // Cable password-reset email sender via Resend (2026-12-24). Needs Worker secrets RESEND_API_KEY and MAIL_FROM;
 // until both are set this returns false so /recover keeps returning 501 reset_unavailable.
+// 2026-12-31 Prism brand for this email, OFF until launch. Launch: set the Worker variable BRAND_V5 = "1"
+// (Cloudflare dashboard > Worker > Settings > Variables, or wrangler.jsonc "vars"). Presentation only: same text, links and
+// codes; it recolours the inline styles to the Prism palette and adds the Prism logo (PNG, mail clients drop SVG).
+const PRISM_MAP = [
+  ["background:#f4f4f1", "background:#0B0912"], ["background:#ffffff;border:1px solid #e3e3df", "background:#17131F;border:1px solid #2C2438"],
+  ["background:#fff;border:1px solid #e3e3df", "background:#17131F;border:1px solid #2C2438"], ["color:#1b1d21", "color:#F7F5FA"],
+  ["color:#3c3f45", "color:#B4ADC4"], ["color:#334155", "color:#B4ADC4"], ["color:#1e293b", "color:#B4ADC4"], ["color:#64748b", "color:#8C85A0"],
+  ["color:#475569", "color:#8C85A0"], ["color:#cbd5e1", "color:#B4ADC4"], ["color:#f8fafc", "color:#F7F5FA"], ["color:#1e3a8a", "color:#F7F5FA"],
+  ["background:#2557d6;color:#fff", "background:#FF2E7E;background-image:linear-gradient(110deg,#FF8A3D,#FF2E7E 45%,#7B4DFF);color:#fff"],
+  ["background:#1b1d21;color:#fff", "background:#FF2E7E;background-image:linear-gradient(110deg,#FF8A3D,#FF2E7E 45%,#7B4DFF);color:#fff"],
+  ["background:#1b1d21", "background:#201A2B"], ["color:#2557d6", "color:#FF6FA3"], ["color:#7dff4a", "color:#FF8A3D"],
+  ["border-top:1px solid #ecece8", "border-top:1px solid #2C2438"], ["background:#eef4ff;border:1px solid #bfdbfe", "background:#201A2B;border:1px solid #3A2F52"],
+  ["background:#f8fafc;border:1px solid #e2e8f0", "background:#201A2B;border:1px solid #2C2438"]
+];
+function prismMail(env, html) {
+  if (!/^(1|true|on|yes)$/i.test(String((env && env.BRAND_V5) || "").trim()) || !html) return html;
+  for (const [a, b] of PRISM_MAP) html = html.split(a).join(b);
+  html = html.replace(/(<body[^>]*>\s*<div[^>]*>)/, "$1<img src=\"https://watch.cable-tv.workers.dev/brand/cable-prism-email.png\" width=\"150\" height=\"31\" alt=\"Cable\" style=\"display:block;border:0;margin:0 0 18px;\">");
+  html = html.replace(/<\/div>\s*<\/body>/, "<img src=\"https://watch.cable-tv.workers.dev/brand/cable-is-able-email.png\" width=\"200\" alt=\"\" style=\"display:block;border:0;margin:24px auto 0;\"></div></body>");
+  return html.replace("<body style=\"", "<body bgcolor=\"#0B0912\" style=\"");
+}
 async function sendResetEmail(env, email, link) {
   const key = String(env.RESEND_API_KEY || "").trim(), from = String(env.MAIL_FROM || "").trim();
   if (!key || !from) return false;
@@ -133,7 +154,7 @@ async function sendResetEmail(env, email, link) {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Authorization": "Bearer " + key, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [email], reply_to: replyTo, subject: "Reset your Cable password", html, text })
+      body: JSON.stringify({ from, to: [email], reply_to: replyTo, subject: "Reset your Cable password", html: prismMail(env, html), text })
     });
     return r.ok;
   } catch (e) {

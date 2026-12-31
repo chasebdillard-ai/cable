@@ -304,6 +304,32 @@ def send_resend(api_key, mail_from, to_addrs, subject, html, text, reply_to="Off
         return False, str(e)[:160]
 
 
+# 2026-12-31 Prism brand for the welcome email, OFF until launch. Launch: set BRAND_V5=1 in the perks-square workflow env
+# (or a repo variable it reads). Presentation only: same text, links and member code; recolours the inline styles to the
+# Prism palette and adds the Prism logo (PNG). Same mapping as prismMail() in workers/cable-beta and workers/cable-accounts.
+PRISM_MAP = [
+    ("background:#f4f4f1", "background:#0B0912"), ("background:#ffffff;border:1px solid #e3e3df", "background:#17131F;border:1px solid #2C2438"),
+    ("background:#fff;border:1px solid #e3e3df", "background:#17131F;border:1px solid #2C2438"), ("color:#1b1d21", "color:#F7F5FA"),
+    ("color:#3c3f45", "color:#B4ADC4"), ("color:#334155", "color:#B4ADC4"), ("color:#1e293b", "color:#B4ADC4"), ("color:#64748b", "color:#8C85A0"),
+    ("color:#475569", "color:#8C85A0"), ("color:#cbd5e1", "color:#B4ADC4"), ("color:#f8fafc", "color:#F7F5FA"), ("color:#1e3a8a", "color:#F7F5FA"),
+    ("background:#2557d6;color:#fff", "background:#FF2E7E;background-image:linear-gradient(110deg,#FF8A3D,#FF2E7E 45%,#7B4DFF);color:#fff"),
+    ("background:#1b1d21;color:#fff", "background:#FF2E7E;background-image:linear-gradient(110deg,#FF8A3D,#FF2E7E 45%,#7B4DFF);color:#fff"),
+    ("background:#1b1d21", "background:#201A2B"), ("color:#2557d6", "color:#FF6FA3"), ("color:#7dff4a", "color:#FF8A3D"),
+    ("border-top:1px solid #ecece8", "border-top:1px solid #2C2438"), ("background:#eef4ff;border:1px solid #bfdbfe", "background:#201A2B;border:1px solid #3A2F52"),
+    ("background:#f8fafc;border:1px solid #e2e8f0", "background:#201A2B;border:1px solid #2C2438"),
+]
+
+
+def prism_mail(html):
+    if str(os.environ.get("BRAND_V5", "")).strip().lower() not in ("1", "true", "on", "yes") or not html:
+        return html
+    for a, b in PRISM_MAP:
+        html = html.replace(a, b)
+    html = re.sub(r'(<body[^>]*>\s*<div[^>]*>)', r'\1<img src="https://watch.cable-tv.workers.dev/brand/cable-prism-email.png" width="150" height="31" alt="Cable" style="display:block;border:0;margin:0 0 18px;">', html, count=1)
+    html = re.sub(r'</div>\s*</body>', '<img src="https://watch.cable-tv.workers.dev/brand/cable-is-able-email.png" width="200" alt="" style="display:block;border:0;margin:24px auto 0;"></div></body>', html, count=1)
+    return html.replace('<body style="', '<body bgcolor="#0B0912" style="', 1)
+
+
 def welcome_email_content(email, code, plan_label, plan_price, plan_per, until_ms, reply_to="OfficialCable@protonmail.com"):
     import html as _h
     until = datetime.datetime.fromtimestamp(until_ms / 1000.0, datetime.timezone.utc).strftime("%B %d, %Y") if until_ms else ""
@@ -340,7 +366,7 @@ def welcome_email_content(email, code, plan_label, plan_price, plan_per, until_m
         '</div></body></html>'
     ) % (_h.escape(plan_label), _h.escape(plan_price), _h.escape(plan_per), (" through " + _h.escape(until)) if until else "",
          _h.escape(code), _h.escape(email), _h.escape(reply_to), _h.escape(reply_to))
-    return subject, html, text
+    return subject, prism_mail(html), text
 
 
 def send_welcome_emails(cfg, subs, customers, plans, now, api_key, mail_from, reply_to="OfficialCable@protonmail.com", dry=False, mark_only=False):

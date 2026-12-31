@@ -51,6 +51,7 @@ jobs:
           SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          BRAND_V5: ${{ vars.BRAND_V5 }}  # Prism welcome email: repo variable BRAND_V5=1 at launch (unset = current look)
           MAIL_REPLY_TO: ${{ secrets.MAIL_REPLY_TO }}
         run: |
           python3 scripts/test_perks_square.py && python3 scripts/test_rokubeta_codes.py
