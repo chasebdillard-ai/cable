@@ -170,7 +170,7 @@
     });
     // channels
     /* radio channels (k web + radio, played from ch/<id>.json like any live feed) and web channels (c.web, x/radio.js) are in the lineup too */
-    S.ch = (guide && guide.ch || []).filter(function (c) { return (!c.lock && (c.k !== "web" || c.radio || c.web)) || X.keepCh.some(function (f) { try { return f(c); } catch (e) { return false; } }); });
+    S.ch = (guide && guide.ch || []).filter(function (c) { if (c.rokuOnly) return false; /* Roku-only temporary channels (preview/config/roku-channels.json) */ return (!c.lock && (c.k !== "web" || c.radio || c.web)) || X.keepCh.some(function (f) { try { return f(c); } catch (e) { return false; } }); });
     /* 2026-12-31 extension hooks: keepCh (lineup channels a module shows, e.g. locked After Dark), addCh (a module edits the list: My Channels, Pick Your Lineup) */
     X.addCh.forEach(function (f) { try { f(S.ch); } catch (e) {} });
     S.chAll = {}; S.ch.forEach(function (c) { S.chById[c.id] = c; S.chAll[c.id] = c; });

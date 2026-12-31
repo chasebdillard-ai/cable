@@ -841,6 +841,24 @@ class Gen(V3, V4):
             with open(os.path.join(OUT, "ch", cid + ".json"), "w", encoding="utf-8") as f:
                 json.dump(mx_feed(chf), f, separators=(",", ":"), ensure_ascii=False)
             written.add(cid + ".json")
+        # Roku-only temporary channels (preview/config/roku-channels.json): first rows of the guide until "until"
+        top = []
+        for t in (load(os.path.join(ROOT, "preview", "config", "roku-channels.json"), {}) or {}).get("channels") or []:
+            try:
+                if not t.get("id") or not t.get("hls") or float(t.get("until") or 0) <= self.now or t["id"] in self.v3_feeds:
+                    continue
+                lg = t.get("logo") or ""
+                if lg and not lg.startswith("http"):
+                    lg = SITE + lg + (_lv(os.path.basename(lg)) if lg.startswith("logos/") else "")
+                top.append({"id": t["id"], "n": t.get("n", 0), "name": t.get("name", ""), "logo": lg, "lock": 0, "bug": "", "bp": "br",
+                            "call": t.get("call", ""), "tag": t.get("tag", ""), "g": t.get("g") or [], "hls1": 1, "k": "hls", "rokuOnly": 1})
+                chf = {"id": t["id"], "n": t.get("n", 0), "hls": list(t["hls"]), "loop": None, "ov": [],
+                       "epg": [list(r) for r in (t.get("epg") or []) if r[1] > self.now - 26 * 3600], "fb": [t.get("name", ""), t.get("tag", "")]}
+                with open(os.path.join(OUT, "ch", t["id"] + ".json"), "w", encoding="utf-8") as f:
+                    json.dump(chf, f, separators=(",", ":"), ensure_ascii=False)
+                written.add(t["id"] + ".json")
+            except Exception as e:
+                print("roku-channels.json: skipped %r (%s)" % (t.get("id") if isinstance(t, dict) else t, e))
         for f in os.listdir(os.path.join(OUT, "ch")):
             if f not in written:
                 os.remove(os.path.join(OUT, "ch", f))
@@ -856,7 +874,7 @@ class Gen(V3, V4):
         if popf is None:
             popf = self.whats_new_card()
         with open(os.path.join(OUT, "guide.json"), "w", encoding="utf-8") as f:
-            json.dump({"gen": self.now, "popup": popf, "alias": self.live.get("alias") or {}, "renum": self.live.get("renum") or {}, "moved": self.live.get("moved") or {}, "moved_until": self.live.get("moved_until") or 0, "ch": [{k: e[k] for k in e if e[k] not in ("", None, [], 0) or k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in guide]},
+            json.dump({"gen": self.now, "popup": popf, "alias": self.live.get("alias") or {}, "renum": self.live.get("renum") or {}, "moved": self.live.get("moved") or {}, "moved_until": self.live.get("moved_until") or 0, "ch": [{k: e[k] for k in e if e[k] not in ("", None, [], 0) or k in ("n", "id", "name", "logo", "k", "lock", "bug", "bp")} for e in top + guide]},
                       f, separators=(",", ":"), ensure_ascii=False)
         self.build_od()
         self.v3_finish(guide)

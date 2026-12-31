@@ -1,0 +1,17 @@
+{
+  "_help": "Roku-only temporary channels (scripts/build_roku.py). Each entry is added at the TOP of roku/v2/guide.json (first row, before channel 1) while the build runs before 'until' (epoch s), with its own roku/v2/ch/<id>.json (hls + one guide listing). The entry carries rokuOnly:1 so Prism (preview/app.js) leaves it out of its guide; /classic/ never reads roku/v2. The Roku app has no expiry for lineup channels: the first roku-v2 build after 'until' removes it (run the workflow by hand if no other push triggers one).",
+  "channels": [
+    {
+      "id": "tsq",
+      "n": 0,
+      "name": "Times Square Live",
+      "call": "TSQ",
+      "tag": "Live: New Year's Eve 2027 from Times Square",
+      "g": ["Live", "Special"],
+      "hls": ["https://video-nye.blivenyc.com/004477-036449-blive-24_u4zr/desktop-playlist.m3u8"],
+      "logo": "logos/tsq-d.png",
+      "epg": [[1798758000, 1798780500, "Times Square Live \u00b7 New Year's Eve 2027", "", "Live from Times Square through the ball drop."]],
+      "until": 1798781400
+    }
+  ]
+}
