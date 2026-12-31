@@ -380,7 +380,8 @@ function renderShows(){var el=$("p-sh");
   +'<div class="shc" id="shrc"><div class="seg" id="shr"><button data-sr="today">Today</button><button data-sr="yday">Yesterday</button><button data-sr="7d">7 days</button><button data-sr="30d">30 days</button><button data-sr="custom">Dates</button></div>'
   +'<div class="seg" id="shk" style="flex:0 1 240px"><button data-sk="all">All</button><button data-sk="live">Live TV</button><button data-sk="od">On Demand</button></div></div>'
   +'<div class="shc" id="shcu"><input type="date" id="shf"><input type="date" id="sht"><button class="btn2" id="shgo">Show</button></div>'
-  +'<div class="shc"><input id="shq" type="search" placeholder="Search shows" autocomplete="off"><button class="btn2" id="shcsv">Export CSV</button><button class="btn2" id="shcsv2">Airings CSV</button></div><div id="shres"></div>';
+  +'<div class="shc"><input id="shq" type="search" placeholder="Search shows" autocomplete="off"><button class="btn2" id="shcsv">Export CSV</button><button class="btn2" id="shcsv2">Airings CSV</button>'+(TESTQ?'<button class="btn2" id="shwipe">Wipe test data</button>':'')+'</div><div id="shres"></div>';
+  if(TESTQ)$("shwipe").onclick=function(){var b=this;b.disabled=true;fetch(VW+"test",{method:"DELETE",headers:{Authorization:"Bearer "+TOK}}).then(function(r){return r.json()}).then(function(j){b.textContent="Wiped ("+(j.deleted||0)+")";SH.now=SH.rank=null;SH.rkey="";shLoad(true)}).catch(function(){b.disabled=false;b.textContent="Wipe failed, retry"})};
   $("shq").oninput=function(){SH.q=this.value.trim().toLowerCase();renderShows()};
   $("shcsv").onclick=function(){shCsv()};$("shcsv2").onclick=function(){shCsvAir()};
   $("shgo").onclick=function(){SH.from=$("shf").value;SH.to=$("sht").value||SH.from;shLoad(true)};
