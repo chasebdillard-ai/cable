@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <!-- Live viewer counts (2026-12-19): one heartbeat + all-channel counts RPC (Supabase cable_hb, same as the web's viewers.js)
      at start, every 45 s and at once when `ch` changes. counts = {channel id: screens watching now}; ok = false until the
-     backend has answered (the Guide then shows nothing rather than a guess). -->
+     backend has answered (the Guide then shows nothing rather than a guess).
+     2026-12-31: also reports what this Roku watches (live channel or On Demand title) to the show-viewership endpoint
+     watch.cable-tv.workers.dev/vw/e at once on every change, every 5 min while watching, and at the end of each airing. -->
 <component name="ViewersTask" extends="Task">
   <interface>
     <field id="ch" type="string" />
+    <!-- 2026-12-31 show viewership: the On Demand title playing now (FormatJson {s, t, se, ep, y, a}), "" when none -->
+    <field id="od" type="string" />
     <field id="counts" type="assocarray" />
     <field id="ok" type="boolean" />
     <field id="rev" type="integer" alwaysNotify="true" />

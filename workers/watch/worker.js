@@ -1,3 +1,4 @@
+import { vwHandle, VwStore } from "./vw.js";
 // "watch" Worker script (2026-12-28, Chase). The site is static assets (wrangler.jsonc "assets"); assets are served first and
 // this script only runs for paths no file matches. Its one job: /fb/<videoId>(.mp4) -> 302 to the CURRENT progressive MP4 of a
 // public Facebook video, so Roku can play Facebook Watch On Demand rows (Ball in the Family) with its normal mp4 player.
@@ -260,8 +261,10 @@ function odLog(ctx, line) { // one line to the OdLog Durable Object (global, so 
   } catch (e) {}
 }
 export class OdLog {
-  constructor(state) { this.state = state; this.lines = null; }
+  constructor(state) { this.state = state; this.lines = null; this.vw = null; }
   async fetch(req) {
+    // 2026-12-31: the instance named "vw" is the show-viewership store (vw.js); requests to it use the host "vw"
+    if (new URL(req.url).hostname === "vw") { if (!this.vw) this.vw = new VwStore(this.state); return this.vw.fetch(req); }
     if (!this.lines) this.lines = (await this.state.storage.get("l")) || [];
     if (req.method === "POST" && req.headers.get("X-Clear") === "1") {
       this.lines = [];
@@ -282,6 +285,8 @@ export class OdLog {
     }
     return new Response(this.lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
   }
+  // only the "vw" instance ever sets an alarm (its once-a-minute screen-minute count + save)
+  async alarm() { if (!this.vw) this.vw = new VwStore(this.state); return this.vw.alarm(); }
 }
 function odTrack(ctx, request, resp, t0, tag) {
   const cf = request.cf || {}, u = new URL(request.url);
@@ -525,6 +530,8 @@ export default {
     odEnv = env;
     const url = new URL(request.url);
     if (url.pathname.startsWith("/mx/archive.org/download/")) return mxServe(request, ctx, url);
+    // 2026-12-31 show viewership + Viewership dashboard telemetry (vw.js): POST /vw/e from every screen, owner-only reads
+    if (url.pathname.startsWith("/vw/")) return vwHandle(request, env, ctx, url);
     if (url.pathname === "/od-dbg/f74a00ccec1b") return env.ODLOG.get(env.ODLOG.idFromName("od")).fetch("https://odlog/read");
     // 2026-12-31 Roku 5.0.2 device diagnostics (roku-src/components/Dbg.brs): the sideloaded channel POSTs batches of
     // text lines (keys, real focus chain, OK targets, errors); GET reads the last 3000 lines, ?clear=1 empties it.

@@ -7,6 +7,7 @@ end sub
 sub vwLoop()
     port = CreateObject("roMessagePort")
     m.top.observeField("ch", port)
+    m.top.observeField("od", port)
     di = CreateObject("roDeviceInfo")
     d = CreateObject("roEVPDigest")
     d.Setup("sha256")
@@ -20,6 +21,10 @@ sub vwLoop()
     clock = CreateObject("roTimespan")
     last = -1000
     backoff = 0
+    m.vwKey = ""
+    m.vwLast = -1000
+    m.vwNx = 0
+    m.vwBack = 0
     while true
         msg = wait(1000, port)
         now = clock.TotalSeconds()
@@ -34,6 +39,7 @@ sub vwLoop()
                 backoff = now + 30
             end if
         end if
+        vwShow(c, now)
         if m.top.ok and now - m.okAt > 420
             m.top.ok = false
             m.top.rev = m.top.rev + 1
@@ -86,3 +92,59 @@ function vwNum(v as Dynamic) as Double
     if t = "roInt" or t = "Integer" or t = "roLongInteger" or t = "LongInteger" or t = "roFloat" or t = "Float" or t = "roDouble" or t = "Double" then return v + 0#
     return 0
 end function
+
+' ---------- show viewership (2026-12-31): every screen that watches a show, even for a few seconds, counts for it ----------
+' POST {e:"v", d, k:"tv", p:"Roku", nt:1, c} (live; the server maps the channel to the scheduled airing) or {c:"od", s, t, se, ep, y, a}
+' at once when what this Roku watches changes, every 300 s while it keeps watching, at the end of the airing (server's nx), and
+' {c:""} when it stops. Separate from the counts above; a failure here never touches them (30 s backoff).
+sub vwShow(c as String, now as Integer)
+    od = m.top.od
+    if od = invalid then od = ""
+    key = c
+    if key = "" and od <> "" then key = "od:" + od
+    due = false
+    if key <> m.vwKey and now - m.vwLast >= 1 then due = true
+    if key <> "" and now - m.vwLast >= 300 then due = true
+    if key <> "" and m.vwNx > 0 and now >= m.vwNx then due = true
+    if not due or now < m.vwBack then return
+    if key = "" and m.vwKey = "" then return
+    b = {e: "v", d: m.scr, k: "tv", p: "Roku", nt: 1, app: "roku", c: c}
+    if c = "" and od <> ""
+        o = ParseJson(od)
+        if type(o) = "roAssociativeArray"
+            b.c = "od"
+            for each f in ["s", "t", "se", "ep", "y", "a"]
+                if o.DoesExist(f) then b[f] = o[f]
+            end for
+        end if
+    end if
+    m.vwLast = now
+    m.vwNx = 0
+    port = CreateObject("roMessagePort")
+    ut = CreateObject("roUrlTransfer")
+    ut.SetMessagePort(port)
+    ut.SetUrl("https://watch.cable-tv.workers.dev/vw/e")
+    ut.SetCertificatesFile("common:/certs/ca-bundle.crt")
+    ut.InitClientCertificates()
+    ut.AddHeader("Content-Type", "text/plain")
+    if not ut.AsyncPostFromString(FormatJson(b))
+        m.vwBack = now + 30
+        return
+    end if
+    msg = wait(10000, port)
+    if type(msg) <> "roUrlEvent"
+        ut.AsyncCancel()
+        m.vwBack = now + 30
+        return
+    end if
+    if msg.GetResponseCode() <> 200
+        m.vwBack = now + 30
+        return
+    end if
+    m.vwKey = key
+    j = ParseJson(msg.GetString())
+    if type(j) = "roAssociativeArray" and key <> ""
+        nx = vwNum(j.nx)
+        if nx > 0 and nx < 86400 then m.vwNx = now + Int(nx) + 2
+    end if
+end sub

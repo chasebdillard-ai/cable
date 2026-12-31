@@ -584,6 +584,10 @@ sub vwSyncRun()
     c = ""
     if m.vmode = "live" and m.playCh <> invalid then c = m.playCh.id
     if m.vwT <> invalid and m.vwT.ch <> c then m.vwT.ch = c
+    ' 2026-12-31 show viewership: the On Demand title playing now (Vod.brs m.vodItem.vw)
+    od = ""
+    if m.vmode = "vod" and m.vodItem <> invalid and m.vodItem.vw <> invalid then od = m.vodItem.vw
+    if m.vwT <> invalid and m.vwT.od <> od then m.vwT.od = od
 end sub
 
 ' exact count for one channel (shown on every row, 0 included); "" until the backend has answered

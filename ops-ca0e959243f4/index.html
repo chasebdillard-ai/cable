@@ -68,6 +68,12 @@ nav .dot{position:absolute;top:0;left:calc(50% + 7px);min-width:16px;height:16px
  #sheet{left:auto;right:20px;bottom:20px;top:20px;width:440px;max-height:none;border-radius:22px;transform:translateX(110%)}#sheet.on{transform:none}#sheet .grab{display:none}
  .rows2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 }
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}.tbl th{color:var(--mu);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;text-align:right;padding:6px 6px;white-space:nowrap}.tbl th:nth-child(-n+2){text-align:left}
+.tbl td{padding:9px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tbl td.s{text-align:left;white-space:normal;max-width:340px}.tbl td.rk{text-align:left;color:var(--mu2);width:28px}.tbl tr[data-show]{cursor:pointer}.tbl tr[data-show]:hover td{background:rgba(255,255,255,.03)}
+.tbl td b{font-weight:750}.tbl .sub2{display:block;color:var(--mu);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.shc .seg{margin:0;flex:1 1 260px}.shc input{flex:1 1 200px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);outline:none}
+.shc input[type=date]{flex:0 0 150px;padding:8px}.shc .btn2{white-space:nowrap}
+@media(max-width:640px){.tbl .hs{display:none}}
 </style><style id="porcelain">
 /* 2026-12-15: matches the new Cable logo (Cable Porcelain): deep navy, porcelain white, violet to electric blue, Nunito */
 @font-face{font-family:Nunito;src:url(../fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -88,7 +94,7 @@ nav button.on,nav button.o{color:#fff}
 </style></head><body>
 
 <div id="lock" class="hide"><div class="lk">
-  <img src="../cable-logo.png" alt="Cable"><h1>Cable Viewership</h1><p id="lkp">Private. Sign in to continue.</p>
+  <img src="../cable-logo.png" alt="Cable"><h1>Cable Viewership</h1><p id="lkp">Private. Sign in with Cable’s owner account.</p>
   <form id="lkf" autocomplete="on">
     <input id="lke" type="email" placeholder="Email" autocomplete="username" autocapitalize="off" required>
     <input id="lkw" type="password" placeholder="Password" autocomplete="current-password" required minlength="8">
@@ -96,7 +102,7 @@ nav button.on,nav button.o{color:#fff}
     <button class="btn" id="lkb" type="submit">Sign in</button>
   </form>
   <div class="lkmsg" id="lkm"></div>
-  <button class="lnk" id="lkt" type="button">First time? Create account</button><br>
+  <button class="lnk hide" id="lkt" type="button"></button>
   <button class="lnk" id="lkr" type="button" style="color:var(--mu)">Forgot password</button>
 </div></div>
 
@@ -109,17 +115,18 @@ nav button.on,nav button.o{color:#fff}
   <section class="pg" id="p-he"></section>
   <section class="pg" id="p-dv"></section>
   <section class="pg" id="p-ac"></section>
+  <section class="pg" id="p-sh"></section>
 </div>
 <nav id="nav" class="hide">
   <button data-p="ov" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</button>
   <button data-p="ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="13" rx="2.5"/><path d="M8 21h8M9 2l3 3 3-3"/></svg>Channels</button>
+  <button data-p="sh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Shows</button>
   <button data-p="he"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Health<span class="dot hide" id="hdot"></span></button>
   <button data-p="dv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Devices</button>
   <button data-p="ac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Activity</button>
 </nav>
 <div id="scrim"></div><div id="sheet"><div class="grab"></div><div id="shc"></div></div>
 
-<script src="../supabase.min.js?v=1"></script>
 <script src="engine.js?v=98b9844c"></script>
 <script>
 (function(){
@@ -132,34 +139,33 @@ var $=function(i){return document.getElementById(i)},LS=window.localStorage;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function J(k,d){try{var v=JSON.parse(LS.getItem(k));return v==null?d:v}catch(e){return d}}
 function SJ(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
-var cli=supabase.createClient(SB,SBK,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"cable-viewership-auth",detectSessionInUrl:true}});
-
-/* ---------------- lock ---------------- */
-var mode="in",booted=false,REC=/type=recovery/.test(location.hash);
-function okEmail(s){return s&&String(s.user&&s.user.email||"").toLowerCase()===ALLOWED_EMAIL}
+/* 2026-12-31: sign-in moved from Supabase Auth to the Cable owner account (cable-accounts, the same login as Cable Studio):
+   the live data now comes from Cable's own Workers (watch /vw/ and cable-counts), which only open to an owner session. */
+var ACC="https://cable-accounts.cable-tv.workers.dev",VW="https://watch.cable-tv.workers.dev/vw/",CC="https://cable-counts.cable-tv.workers.dev/",TK="cable_ops_tok",TOK="";
+var mode="in",booted=false;
 function lockMsg(t,ok){$("lkm").textContent=t||"";$("lkm").className="lkmsg"+(ok?" ok":"")}
-function setMode(m){mode=m;var up=m==="up",rs=m==="reset";$("lkw2").classList.toggle("hide",!(up||rs));$("lkw2").required=up||rs;$("lke").classList.toggle("hide",rs);
- $("lkb").textContent=up?"Create account":rs?"Set new password":"Sign in";$("lkt").textContent=up?"Have an account? Sign in":"First time? Create account";$("lkt").classList.toggle("hide",rs||LS.getItem("cvops_acct")==="1"&&!up);
- $("lkp").textContent=up?"Create the dashboard account.":rs?"Choose a new password.":"Private. Sign in to continue.";$("lkw").autocomplete=up||rs?"new-password":"current-password";lockMsg("")}
-function showLock(msg){$("lock").classList.remove("hide");$("app").classList.add("hide");$("nav").classList.add("hide");setMode(mode==="reset"?"reset":"in");if(msg)lockMsg(msg)}
-$("lkt").onclick=function(){setMode(mode==="up"?"in":"up")};
-$("lkr").onclick=function(){var e=$("lke").value.trim().toLowerCase();if(e!==ALLOWED_EMAIL){lockMsg("Enter the dashboard's email first.");return}
- cli.auth.resetPasswordForEmail(e,{redirectTo:location.href.split("#")[0]}).then(function(r){lockMsg(r.error?r.error.message:"If that account exists, a reset link is on its way to that inbox.",!r.error)})};
-$("lkf").onsubmit=function(ev){ev.preventDefault();var e=$("lke").value.trim().toLowerCase(),w=$("lkw").value,b=$("lkb");
- if(mode==="reset"){if(w!==$("lkw2").value)return lockMsg("Passwords don't match.");b.disabled=true;cli.auth.updateUser({password:w}).then(function(r){b.disabled=false;if(r.error)return lockMsg(r.error.message);mode="in";REC=false;try{history.replaceState(null,"",location.pathname)}catch(e){}check()});return}
- if(e!==ALLOWED_EMAIL){lockMsg("This dashboard is private.");return}
- b.disabled=true;
- if(mode==="up"){if(w!==$("lkw2").value){b.disabled=false;return lockMsg("Passwords don't match.")}
-  cli.auth.signUp({email:e,password:w}).then(function(r){b.disabled=false;if(r.error)return lockMsg(/registered|exists/i.test(r.error.message)?"That account already exists. Sign in instead.":r.error.message);
-   LS.setItem("cvops_acct","1");if(r.data&&r.data.session)check();else{setMode("in");lockMsg("Account created. Confirm it from the email sent to that inbox, then sign in.",true)}});return}
- cli.auth.signInWithPassword({email:e,password:w}).then(function(r){b.disabled=false;if(r.error)return lockMsg(/invalid/i.test(r.error.message)?"Wrong email or password.":r.error.message);LS.setItem("cvops_acct","1");check()})};
-function check(){cli.auth.getSession().then(function(r){var s=r.data&&r.data.session;
- if(REC){mode="reset";showLock();return}
- if(!s)return showLock();
- if(!okEmail(s)){cli.auth.signOut().then(function(){showLock("This account doesn't have access.")});return}
- $("lock").classList.add("hide");$("app").classList.remove("hide");$("nav").classList.remove("hide");if(!booted){booted=true;boot()}})}
-cli.auth.onAuthStateChange(function(ev,s){if(ev==="PASSWORD_RECOVERY"){REC=true;mode="reset";showLock();setMode("reset")}else if(ev==="SIGNED_OUT"&&booted){location.reload()}});
-$("out").onclick=function(){try{if(rt)cli.removeChannel(rt)}catch(e){}cli.auth.signOut().then(function(){location.reload()})};
+function setMode(){mode="in";$("lkw2").classList.add("hide");$("lkw2").required=false;$("lke").classList.remove("hide");$("lkb").textContent="Sign in";$("lkt").classList.add("hide");lockMsg("")}
+function showLock(msg){$("lock").classList.remove("hide");$("app").classList.add("hide");$("nav").classList.add("hide");setMode();if(msg)lockMsg(msg)}
+$("lkr").onclick=function(){var e=$("lke").value.trim();location.href="../reset.html"+(e?"?email="+encodeURIComponent(e):"")};
+$("lkf").onsubmit=function(ev){ev.preventDefault();var e=$("lke").value.trim(),w=$("lkw").value,b=$("lkb");b.disabled=true;lockMsg("");
+ fetch(ACC+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e,password:w})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(x){b.disabled=false;if(!x.ok||!x.j.access_token)return lockMsg((x.j&&x.j.msg)||"Wrong email or password.");TOK=x.j.access_token;try{LS.setItem(TK,TOK);LS.removeItem(TK+"_out")}catch(e){}check()})
+ .catch(function(){b.disabled=false;lockMsg("Couldn\u2019t reach Cable. Check your connection.")})};
+function tokLoad(){try{var t=LS.getItem(TK);if(t)return t;if(LS.getItem(TK+"_out"))return"";var s=JSON.parse(LS.getItem("hvplus_session")||"null");if(s&&/^cas_/.test(s.access_token||""))return s.access_token}catch(e){}return""}
+function check(){TOK=TOK||tokLoad();if(!TOK)return showLock();
+ fetch(ACC+"/owner/me",{headers:{Authorization:"Bearer "+TOK},cache:"no-store"}).then(function(r){
+  if(r.status===401){TOK="";try{LS.removeItem(TK)}catch(e){}return showLock()}
+  return r.json().then(function(j){if(!j.owner){showLock("This account doesn\u2019t have access.");TOK="";try{LS.removeItem(TK)}catch(e){}return}
+   $("lock").classList.add("hide");$("app").classList.remove("hide");$("nav").classList.remove("hide");if(!booted){booted=true;boot()}})})
+ .catch(function(){showLock("Couldn\u2019t reach Cable. Check your connection.")})}
+function api(base,path){return fetch(base+path,{headers:{Authorization:"Bearer "+TOK},cache:"no-store"}).then(function(r){
+ if(r.status===401){signOut(false);throw"signin"}if(r.status===403){showLock("This account doesn\u2019t have access.");throw"private"}if(!r.ok)throw"HTTP "+r.status;return r.json()})}
+function signOut(hard){var t=TOK;TOK="";try{LS.removeItem(TK);if(hard)LS.setItem(TK+"_out","1")}catch(e){}
+ var main="";try{main=(JSON.parse(LS.getItem("hvplus_session")||"{}")||{}).access_token||""}catch(e){}
+ if(hard&&t&&t!==main)fetch(ACC+"/logout",{method:"POST",headers:{Authorization:"Bearer "+t}}).catch(function(){}); // never signs this device out of Cable itself
+ location.reload()}
+$("out").onclick=function(){signOut(true)};
 
 /* ---------------- dashboard ---------------- */
 var rt=null,CH={},CHL=[],V={},prevV=null,errs=J("cvops_errs",[]),feed=J("cvops_feed",[]),alerts=J("cvops_alerts",[]),probe=J("cvops_probe",{}),S0,eng=new CVEngine.Engine(),health={},page="ov",sheet=null,dirty=1,connected=false;
@@ -192,16 +198,26 @@ function boot(){
 }
 function go(p){page=p;document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-p")===p)});document.querySelectorAll(".pg").forEach(function(s){s.classList.toggle("on",s.id==="p-"+p)});window.scrollTo(0,0);dirty=1;render()}
 function setLive(on,t){$("live").className="live"+(on?" on":"");$("live").lastChild.textContent=t;connected=on}
-function connect(){
- rt=cli.channel("cable-viewers",{config:{broadcast:{self:false}}});
- rt.on("broadcast",{event:"cv"},function(x){onEvent(x.payload||{})})
-  .on("broadcast",{event:"hb"},function(x){var m=x.payload||{};if(m.sid){HB[m.sid]={m:m,t:Date.now()};onSync()}})
-  .on("broadcast",{event:"bye"},function(x){var m=x.payload||{};if(m.sid&&HB[m.sid]){delete HB[m.sid];onSync()}})
-  .subscribe(function(s){if(s==="SUBSCRIBED")setLive(1,"Live");else if(s==="CLOSED"||s==="CHANNEL_ERROR"||s==="TIMED_OUT"){setLive(0,"Reconnecting…");try{cli.removeChannel(rt)}catch(e){}rt=null;prevV=null;setTimeout(function(){if(!rt)connect()},4000)}});
- // never calls track(), so this page is not counted as a viewer
-}
-var HB={};setInterval(function(){var now=Date.now(),ch=0;Object.keys(HB).forEach(function(k){if(now-HB[k].t>330000){delete HB[k];ch=1}});if(ch)onSync()},15000);
-// 2026-12-16: screens report by HTTP heartbeat (every 5 min + on change) instead of presence; first counts fill in over ~5 min after this page opens
+/* 2026-12-31: screens POST hb / bye / cv to the watch Worker (/vw/e) instead of Supabase Realtime (402 since the plan quota ran
+   out). This page polls /vw/feed every 4 s (owner session): first a snapshot of every screen's last status, then only what changed. */
+var SEQ=0,polling=0,pfail=0,OFF=null,DAYT=null;
+function connect(){poll();setInterval(function(){if(!document.hidden)poll()},4000);official();setInterval(function(){if(!document.hidden)official()},20000);
+ document.addEventListener("visibilitychange",function(){if(!document.hidden){poll();official()}})}
+function poll(){if(polling)return;polling=1;
+ api(VW,"feed?since="+SEQ).then(function(j){polling=0;pfail=0;setLive(1,"Live");var now=Date.now();
+  if(j.full){HB={};(j.hb||[]).forEach(function(x){var m=x.m;if(m&&m.sid)HB[m.sid]={m:m,t:now-Math.max(0,(j.now||now)-x.t)}});
+   if(!SEQ&&!errs.length)(j.cv||[]).forEach(function(x){var e=x.m||{};if(e.k==="err"){e.rt=x.t;errs.unshift(e)}});onSync()}
+  else{(j.msgs||[]).forEach(function(x){var m=x.m||{};if(x.e==="cv")onEvent(m);else if(x.e==="hb"){if(m.sid)HB[m.sid]={m:m,t:now}}else if(x.e==="bye"){if(m.sid)delete HB[m.sid]}});if((j.msgs||[]).length)onSync()}
+  SEQ=j.seq||0}).catch(function(e){polling=0;if(e==="signin"||e==="private")return;if(++pfail>=2)setLive(0,"Reconnecting\u2026")})}
+/* every screen, older Roku apps included, as the app's own counts see them (cable-counts) + today's peak and unique screens */
+function official(){var d=etDay();
+ api(CC,"live/now").then(function(j){OFF={total:j.total||0,od:j.on_demand_screens||0,at:Date.now()};dirty=1}).catch(function(){});
+ api(CC,"live/daily?from="+d).then(function(j){var t=j.days&&j.days[0]&&j.days[0].total;if(t){DAYT={peak:t.peak,at:t.peak_at_et,reach:t.reach,ama:t.ama,day:d};dirty=1}}).catch(function(){})}
+var ETF=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"});
+function etDay(ms){return ETF.format(new Date(ms==null?Date.now():ms))}
+function fmtN(n){return n==null?"\u2013":(+n).toLocaleString("en-US")}
+var HB={};setInterval(function(){var now=Date.now(),ch=0;Object.keys(HB).forEach(function(k){if(now-HB[k].t>400000){delete HB[k];ch=1}});if(ch)onSync()},15000);
+// screens report by HTTP heartbeat (every 5 min + on change); the snapshot from the watch Worker fills the list at once
 function onSync(){
  var st={},n={},now=Date.now();Object.keys(HB).forEach(function(k){st[k]=[HB[k].m]});
  Object.keys(st).forEach(function(k){if(/^ops-/.test(k))return;var m=st[k]&&st[k][0];if(!m||!m.c&&!m.od)return;n[k]=m});
@@ -270,8 +286,9 @@ function feedHtml(list,lim){if(!list.length)return'<div class="empty">No activit
 function rOverview(){var vs=viewers(),tot=vs.length,dc=devCounts(vs),groups=byChannel(),aa=activeAlerts(),vm=0;Object.keys(S0.vmin).forEach(function(k){vm+=S0.vmin[k]});var watching=vs.filter(function(m){return m.c}).length;
  var h='<div class="grid"><div>';
  if(aa.length)h+='<div class="card" style="border-color:rgba(255,77,94,.5);cursor:pointer" data-go="he"><div class="ct" style="color:var(--bad)">⚠ '+aa.length+' channel'+(aa.length>1?"s":"")+' with problems<span class="r">View</span></div>'+aa.slice(0,3).map(function(a){return '<div class="sm" style="font-size:14px;color:var(--tx)">'+esc(chn(a.c))+' · '+(a.level==="down"?"down":"partial")+' since '+tm(a.start)+' · '+esc(a.platforms.join(", "))+'</div>'}).join("")+'</div>';
- h+='<div class="card hero">'+sparkSvg()+'<div style="position:relative"><div class="ct" style="color:#a9b6e0">Live now</div><div class="big">'+tot+'</div><div class="sub">'+(tot===1?"viewer":"viewers")+' · '+watching+' on channels'+(tot-watching?' · '+(tot-watching)+' On Demand':"")+' · '+groups.length+' channel'+(groups.length===1?"":"s")+'</div><div style="height:46px"></div></div></div>';
- h+='<div class="tiles"><div class="tile"><span>Peak today</span><b>'+S0.peak+'</b><small>'+(S0.peakAt?"at "+tm(S0.peakAt):"—")+'</small></div><div class="tile"><span>Sessions today</span><b>'+Object.keys(S0.sess).length+'</b><small>'+Object.keys(S0.devs).length+' devices</small></div>'
+ var allS=OFF?OFF.total+OFF.od:null,rest=allS!=null?Math.max(0,allS-tot):0;
+ h+='<div class="card hero">'+sparkSvg()+'<div style="position:relative"><div class="ct" style="color:#a9b6e0">Live now<span class="r" style="color:#a9b6e0">'+(allS!=null?'all screens':'')+'</span></div><div class="big">'+(allS!=null?fmtN(allS):tot)+'</div><div class="sub">'+(allS!=null&&rest?fmtN(rest)+' older Roku apps / screens not reporting in detail':'')+'</div><div class="sub">'+fmtN(tot)+' reporting in detail · '+watching+' on channels'+(tot-watching?' · '+(tot-watching)+' On Demand':"")+' · '+groups.length+' channel'+(groups.length===1?"":"s")+'</div><div style="height:46px"></div></div></div>';
+ h+='<div class="tiles"><div class="tile"><span>Peak today</span><b>'+(DAYT?fmtN(DAYT.peak):S0.peak)+'</b><small>'+(DAYT?(DAYT.at?"at "+esc(DAYT.at):"—")+" · all screens":(S0.peakAt?"at "+tm(S0.peakAt):"—"))+'</small></div>'+(DAYT?'<div class="tile"><span>Unique screens today</span><b>'+fmtN(DAYT.reach)+'</b><small>avg '+fmtN(DAYT.ama)+' at a time</small></div>':'')+'<div class="tile" data-go="sh" style="cursor:pointer"><span>Shows</span><b>▶</b><small>live now + rankings</small></div><div class="tile"><span>Sessions today</span><b>'+Object.keys(S0.sess).length+'</b><small>'+Object.keys(S0.devs).length+' devices</small></div>'
   +'<div class="tile"><span>Watch time today</span><b>'+(vm>=60?(vm/60).toFixed(1)+"h":Math.round(vm)+"m")+'</b><small>viewer-'+(vm>=60?"hours":"minutes")+'</small></div><div class="tile'+(aa.length?" alert":"")+'"><span>Channel alerts</span><b>'+aa.length+'</b><small>'+alerts.filter(function(a){return a.start>=new Date().setHours(0,0,0,0)}).length+' today</small></div>'
   +'<div class="tile"><span>Having trouble</span><b>'+vs.filter(function(m){return m.s==="snow"||m.s==="error"||m.s==="buffering"}).length+'</b><small>devices right now</small></div><div class="tile"><span>Installed app</span><b>'+vs.filter(function(m){return m.pwa}).length+'</b><small>of '+tot+' watching</small></div></div>';
  h+='</div><div><div class="card"><div class="ct">Devices</div><div class="devs">'+["tv","phone","tablet","computer"].map(function(d){return '<div class="dv">'+IC[d]+'<b>'+dc.d[d]+'</b><span>'+DCL[d]+'</span></div>'}).join("")+'</div><div style="margin-top:12px">'+barsHtml(dc.p,6)+'</div></div>';
@@ -303,6 +320,7 @@ function rDevices(){var vs=viewers().sort(function(a,b){return(a.ss||0)-(b.ss||0
 function rActivity(){return '<div class="seg" id="fseg">'+["all","err","join"].map(function(k){return '<button data-f="'+k+'"'+(ff===k?' class="on"':"")+'>'+({all:"Everything",err:"Problems",join:"Joins & leaves"}[k])+'</button>'}).join("")+'</div><div class="card">'+feedHtml(feed.filter(function(f){return ff==="all"||ff==="err"&&/err|rec|alert/.test(f.k)||ff==="join"&&/join|leave|switch/.test(f.k)}),150)+'</div>'}
 var ff="all";
 function render(){dirty=0;var aa=activeAlerts().length;$("hdot").textContent=aa;$("hdot").classList.toggle("hide",!aa);
+ if(page==="sh"){renderShows();if(sheet)renderSheet();return}
  var y=window.scrollY,el=$("p-"+page),html={ov:rOverview,ch:rChannels,he:rHealth,dv:rDevices,ac:rActivity}[page]();
  if(el.__h!==html){el.innerHTML=html;el.__h=html;window.scrollTo(0,y)}
  if(sheet)renderSheet()}
@@ -318,7 +336,7 @@ document.addEventListener("click",function(e){var t=e.target.closest("[data-ch],
 /* ---------------- detail sheet ---------------- */
 function openSheet(s){sheet=s;renderSheet();$("scrim").classList.add("on");$("sheet").classList.add("on");$("sheet").scrollTop=0}
 function closeSheet(){sheet=null;$("scrim").classList.remove("on");$("sheet").classList.remove("on")}
-function renderSheet(){var h;if(sheet.dv){var m=V[sheet.dv];h=m?devSheet(m,sheet.dv):'<div class="shh"><h2>Device left</h2><button class="ib x" id="shx">'+IC.x+'</button></div><div class="empty">This device stopped watching.</div>'}else h=chSheet(sheet.c);
+function renderSheet(){var h;if(sheet.dv){var m=V[sheet.dv];h=m?devSheet(m,sheet.dv):'<div class="shh"><h2>Device left</h2><button class="ib x" id="shx">'+IC.x+'</button></div><div class="empty">This device stopped watching.</div>'}else if(sheet.show)h=showSheet(sheet);else h=chSheet(sheet.c);
  var el=$("shc");if(el.__h!==h){el.innerHTML=h;el.__h=h}var x=$("shx");if(x)x.onclick=closeSheet}
 function kv(rows){return '<dl class="kv">'+rows.filter(function(r){return r[1]!==""&&r[1]!=null}).map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+r[1]+'</dd>'}).join("")+'</dl>'}
 function chSheet(c){var ch=CH[c]||{},vs=viewers().filter(function(m){return(m.c||"_od")===c}),st=health[c],pr=probe.res&&probe.res[c],ce=errs.filter(function(e){return e.c===c}).slice(0,15),al=alerts.filter(function(a){return a.c===c}).slice(0,6),pg=(vs.filter(function(m){return m.pg})[0]||{}).pg;
@@ -337,6 +355,80 @@ function devSheet(m,k){var de=errs.filter(function(e){return e.sid===k||m.dv&&e.
   ["Device type",esc(DCL[m.d]?DCL[m.d].replace(/s$/,""):"")],["Browser",esc(m.b||"")],["Installed app",m.pwa?"Yes (home screen)":m.pv?"No (browser)":""],["Screen",esc(m.m||"")],["Time zone",esc(m.tz||"")],["App version",esc(m.v||"")+(m.sw?" · SW "+esc(m.sw):"")],["Device id",'<span class="mu-t">'+esc(m.dv||k)+'</span>']])+'</div>';
  h+='<div class="card"><div class="ct">Recent errors on this device</div>'+(de.length?'<div class="feed">'+de.map(function(e){return '<div class="it"><div class="ic i-err">!</div><div style="min-width:0"><div>'+esc(chn(e.c))+' · '+esc(label(e.ty))+'</div><div class="sm">'+esc(e.det||"")+'</div></div><div class="tm">'+tm(e.rt||e.t)+'</div></div>'}).join("")+'</div>':'<div class="empty">None.</div>')+'</div>';
  return h}
+
+/* ---------------- shows (2026-12-31): show viewership from the watch Worker (/vw/) ----------------
+   Every screen that watched a show at all (even a few seconds) counts once per airing and once per show. Live now = what each
+   airing / On Demand title has on screen right now; Rankings = shows by unique screens over a day / week / custom range. */
+var SH={mode:"now",range:"today",kind:"all",q:"",from:"",to:"",now:null,rank:null,rkey:"",loading:0,err:"",air:{},t:0};
+function shRange(){var d=etDay(),pd=function(n){var p=d.split("-");return new Date(Date.UTC(+p[0],p[1]-1,+p[2]+n,12)).toISOString().slice(0,10)};
+ if(SH.range==="today")return[d,d];if(SH.range==="yday")return[pd(-1),pd(-1)];if(SH.range==="7d")return[pd(-6),d];if(SH.range==="30d")return[pd(-29),d];
+ return[SH.from||d,SH.to||SH.from||d]}
+function shLoad(force){var now=Date.now();
+ if(SH.mode==="now"){if(!force&&(SH.nl||SH.now&&now-SH.nt<12000))return;SH.nt=now;SH.nl=1;api(VW,"now").then(function(j){SH.nl=0;SH.now=j;SH.err="";if(page==="sh")render()}).catch(function(e){SH.nl=0;SH.err=String(e);if(page==="sh")render()});return}
+ var r=shRange(),key=r[0]+"|"+r[1]+"|"+SH.kind;if(!force&&SH.rkey===key&&(SH.loading||SH.rank&&now-SH.t<60000))return;
+ if(SH.rkey!==key)SH.rank=null;SH.t=now;SH.loading=1;SH.rkey=key;
+ api(VW,"shows?from="+r[0]+"&to="+r[1]+"&kind="+SH.kind).then(function(j){if(SH.rkey!==key)return;SH.rank=j;SH.loading=0;SH.err="";if(page==="sh")render()}).catch(function(e){SH.loading=0;SH.err=String(e);if(page==="sh")render()})}
+setInterval(function(){if(booted&&page==="sh"&&!document.hidden)shLoad()},5000);
+function hmn(m){m=Math.round(+m||0);if(m<60)return m+" min";return fmtN(Math.floor(m/60))+" h "+(m%60?m%60+" m":"")}
+function etT(ms){return ms?new Date(ms).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}):""}
+function etD(day){var p=day.split("-");return new Date(Date.UTC(+p[0],p[1]-1,+p[2],12)).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"})}
+function epTag(a){return a.se||a.ep?" \u00b7 "+(a.se?"S"+a.se:"")+(a.ep?" E"+a.ep:""):""}
+function renderShows(){var el=$("p-sh");
+ if(!el.__shell){el.__shell=1;el.innerHTML='<div class="shc"><div class="seg" id="shm"><button data-sm="now">Live now</button><button data-sm="rank">Rankings</button></div></div>'
+  +'<div class="shc" id="shrc"><div class="seg" id="shr"><button data-sr="today">Today</button><button data-sr="yday">Yesterday</button><button data-sr="7d">7 days</button><button data-sr="30d">30 days</button><button data-sr="custom">Dates</button></div>'
+  +'<div class="seg" id="shk" style="flex:0 1 240px"><button data-sk="all">All</button><button data-sk="live">Live TV</button><button data-sk="od">On Demand</button></div></div>'
+  +'<div class="shc" id="shcu"><input type="date" id="shf"><input type="date" id="sht"><button class="btn2" id="shgo">Show</button></div>'
+  +'<div class="shc"><input id="shq" type="search" placeholder="Search shows" autocomplete="off"><button class="btn2" id="shcsv">Export CSV</button><button class="btn2" id="shcsv2">Airings CSV</button></div><div id="shres"></div>';
+  $("shq").oninput=function(){SH.q=this.value.trim().toLowerCase();renderShows()};
+  $("shcsv").onclick=function(){shCsv()};$("shcsv2").onclick=function(){shCsvAir()};
+  $("shgo").onclick=function(){SH.from=$("shf").value;SH.to=$("sht").value||SH.from;shLoad(true)};
+  el.addEventListener("click",function(e){var b=e.target.closest("[data-sm],[data-sr],[data-sk],[data-show]");if(!b)return;
+   if(b.hasAttribute("data-sm")){SH.mode=b.getAttribute("data-sm");shLoad(true)}
+   else if(b.hasAttribute("data-sr")){SH.range=b.getAttribute("data-sr");if(SH.range==="custom"){var d=etDay();if(!$("shf").value)$("shf").value=d;if(!$("sht").value)$("sht").value=d;SH.from=$("shf").value;SH.to=$("sht").value}shLoad(true)}
+   else if(b.hasAttribute("data-sk")){SH.kind=b.getAttribute("data-sk");shLoad(true)}
+   else{openSheet({show:b.getAttribute("data-show"),kind:b.getAttribute("data-kind")||SH.kind});return}
+   renderShows()})}
+ el.querySelectorAll("[data-sm]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-sm")===SH.mode)});
+ el.querySelectorAll("[data-sr]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-sr")===SH.range)});
+ el.querySelectorAll("[data-sk]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-sk")===SH.kind)});
+ $("shrc").classList.toggle("hide",SH.mode!=="rank");$("shcu").classList.toggle("hide",SH.mode!=="rank"||SH.range!=="custom");
+ $("shcsv").textContent=SH.mode==="now"?"Export CSV (now)":"Export CSV";$("shcsv2").classList.toggle("hide",SH.mode!=="rank");
+ shLoad();var h=SH.mode==="now"?shNowHtml():shRankHtml(),r=$("shres");if(r.__h!==h){r.innerHTML=h;r.__h=h}}
+function qOk(x){return !SH.q||String(x).toLowerCase().indexOf(SH.q)>=0}
+function shNowHtml(){var j=SH.now;if(!j)return SH.err?'<div class="empty">Couldn\u2019t load ('+esc(SH.err)+')</div>':'<div class="empty">Loading\u2026</div>';
+ var rows=j.airings.filter(function(a){return qOk(a.show+" "+a.title+" "+a.network)});
+ var h='<div class="tiles"><div class="tile"><span>Screens reporting now</span><b>'+fmtN(j.total)+'</b><small>'+fmtN(j.live)+' live TV \u00b7 '+fmtN(j.on_demand)+' On Demand</small></div>'
+  +'<div class="tile"><span>Shows on screen</span><b>'+fmtN(j.shows.length)+'</b><small>'+fmtN(j.airings.length)+' airings / titles</small></div></div>';
+ h+='<div class="card"><div class="ct">Watching now, by show<span class="r">reach = screens that watched this airing at all</span></div>';
+ if(!rows.length)h+='<div class="empty">'+(SH.q?"No show matches.":"Nobody is watching a show right now.")+'</div>';
+ else h+='<table class="tbl"><thead><tr><th></th><th>Show</th><th>Now</th><th>Reach</th><th class="hs">Peak</th><th class="hs">Screen-min</th></tr></thead><tbody>'+rows.slice(0,300).map(function(a,i){
+  return '<tr data-show="'+esc(a.show)+'" data-kind="'+a.kind+'"><td class="rk">'+(i+1)+'</td><td class="s"><b>'+esc(a.show)+'</b><span class="sub2">'+esc(a.kind==="od"?"On Demand \u00b7 "+a.title+epTag(a):(a.num?a.num+" ":"")+a.network+" \u00b7 "+etT(a.start)+"\u2013"+etT(a.end)+(a.title!==a.show?" \u00b7 "+a.title:""))+'</span></td><td><b>'+fmtN(a.watching)+'</b></td><td>'+fmtN(a.reach)+'</td><td class="hs">'+fmtN(a.peak)+'</td><td class="hs">'+fmtN(a.minutes)+'</td></tr>'}).join("")+'</tbody></table>';
+ h+='</div><div class="card"><div class="ct">Reporting screens by type</div>'+barsHtml(j.by_type,6)+'<div class="ct" style="margin-top:14px">By platform</div>'+barsHtml(j.by_platform,12)+'<p class="sm" style="white-space:normal;margin-top:10px">'+esc(j.note||"")+'</p></div>';
+ return h}
+function shRankHtml(){var j=SH.rank,r=shRange();if(!j)return SH.err?'<div class="empty">Couldn\u2019t load ('+esc(SH.err)+')</div>':'<div class="empty">Loading\u2026</div>';
+ var rows=j.shows.filter(function(x){return qOk(x.show+" "+(x.networks||[]).join(" "))}),tot=0;rows.forEach(function(x){tot+=x.minutes});
+ var h='<div class="card"><div class="ct">'+esc(r[0]===r[1]?etD(r[0]):etD(r[0])+" \u2013 "+etD(r[1]))+' \u00b7 '+fmtN(j.total_shows)+' shows'+(SH.loading?' \u00b7 updating\u2026':'')+'<span class="r">reach = unique screens, any amount of time</span></div>';
+ if(!rows.length)h+='<div class="empty">'+(SH.q?"No show matches.":"No viewing recorded in this range yet. Show tracking started Dec 31, 2026.")+'</div>';
+ else h+='<table class="tbl"><thead><tr><th>#</th><th>Show</th><th>Reach</th><th class="hs">Airings</th><th class="hs">Sum of airings</th><th>Screen-min</th><th class="hs">Avg</th><th class="hs">Peak</th></tr></thead><tbody>'+rows.slice(0,500).map(function(x){
+  return '<tr data-show="'+esc(x.show)+'"><td class="rk">'+x.rank+'</td><td class="s"><b>'+esc(x.show)+'</b><span class="sub2">'+esc((x.networks||[]).join(", "))+'</span></td><td><b>'+fmtN(x.reach)+'</b></td><td class="hs">'+fmtN(x.airings+x.od_titles)+'</td><td class="hs">'+fmtN(x.sum_airing_reach)+'</td><td>'+fmtN(x.minutes)+'</td><td class="hs">'+(x.avg==null?"\u2013":x.avg)+'</td><td class="hs">'+fmtN(x.peak)+'</td></tr>'}).join("")+'</tbody></table>'
+  +(rows.length>500?'<p class="sm">Showing the top 500 of '+fmtN(rows.length)+'. Search to find the rest, or export the CSV.</p>':'');
+ return h+'<p class="sm" style="white-space:normal;margin:10px 4px 0">Reach counts each screen once per show for the whole range (watching several airings or episodes still counts once). Sum of airings counts it once per airing. Avg = screen-minutes \u00f7 minutes on air. Older Roku apps (before 5.0.4) are not in these numbers; they still count in Cable Studio\u2019s live ratings.</p></div>'}
+function showSheet(sh){var r=SH.mode==="now"?[etDay(),etDay()]:shRange(),k=sh.show+"|"+r[0]+"|"+r[1]+"|"+(sh.kind||"all"),d=SH.air[k];
+ if(!d){SH.air[k]={loading:1};api(VW,"airings?from="+r[0]+"&to="+r[1]+"&show="+encodeURIComponent(sh.show)+(sh.kind&&sh.kind!=="all"?"&kind="+sh.kind:"")).then(function(j){SH.air[k]=j;if(sheet&&sheet.show===sh.show)renderSheet()}).catch(function(e){SH.air[k]={err:String(e)};if(sheet)renderSheet()});d=SH.air[k]}
+ var h='<div class="shh"><div class="lg">\u25b6</div><div style="min-width:0"><h2>'+esc(sh.show)+'</h2><div class="sm">'+esc(r[0]===r[1]?etD(r[0]):etD(r[0])+" \u2013 "+etD(r[1]))+'</div></div><button class="ib x" id="shx">'+IC.x+'</button></div>';
+ if(d.loading)return h+'<div class="empty">Loading\u2026</div>';if(d.err)return h+'<div class="empty">Couldn\u2019t load ('+esc(d.err)+')</div>';
+ var a=d.airings||[],reach=0,min=0;a.forEach(function(x){reach+=x.reach;min+=x.minutes});
+ var rk=SH.rank&&SH.rank.shows.filter(function(x){return x.show===sh.show})[0];
+ h+='<div class="tiles"><div class="tile"><span>Unique screens</span><b>'+fmtN(rk?rk.reach:reach)+'</b><small>'+(rk?"across all airings":"sum of airings")+'</small></div><div class="tile"><span>Airings / titles</span><b>'+fmtN(a.length)+'</b><small>'+fmtN(min)+' screen-min</small></div></div>';
+ h+='<div class="card"><div class="ct">Airings<span class="r">by reach</span></div>'+(a.length?'<div class="feed">'+a.map(function(x){
+  return '<div class="it"><div class="ic i-'+(x.final?"leave":"join")+'">'+(x.final?"\u2713":"\u25cf")+'</div><div style="min-width:0"><div>'+esc(x.kind==="od"?"On Demand \u00b7 "+x.title+epTag(x):(x.num?x.num+" ":"")+x.network+" \u00b7 "+etD(x.day)+" "+etT(x.start)+"\u2013"+etT(x.end))+'</div><div class="sm">'+esc((x.kind==="live"&&x.title!==x.show?x.title+" \u00b7 ":"")+(x.ama!=null?"avg "+x.ama+" \u00b7 ":"")+"peak "+x.peak+" \u00b7 "+fmtN(x.minutes)+" screen-min"+(x.final?"":" \u00b7 on now"))+'</div></div><div class="tm"><b style="font-size:16px;color:var(--tx)">'+fmtN(x.reach)+'</b></div></div>'}).join("")+'</div>':'<div class="empty">No airings in this range.</div>')+'</div>';
+ return h}
+function csvCell(v){v=v==null?"":String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function dl(name,rows){var t=rows.map(function(r){return r.map(csvCell).join(",")}).join("\r\n");try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)}catch(e){}}
+function shCsv(){if(SH.mode==="now"){var j=SH.now;if(!j)return;dl("cable-shows-now-"+etDay()+".csv",[["show","kind","network","channel","title","season","episode","start_et","end_et","watching_now","reach_so_far","peak","screen_minutes"]].concat(j.airings.map(function(a){return[a.show,a.kind,a.network,a.num,a.title,a.se||"",a.ep||"",etT(a.start),etT(a.end),a.watching,a.reach,a.peak,a.minutes]})));return}
+ var j2=SH.rank,r=shRange();if(!j2)return;dl("cable-shows-"+r[0]+(r[1]!==r[0]?"_"+r[1]:"")+"-"+SH.kind+".csv",[["rank","show","unique_screens","airings","od_titles","sum_of_airing_reach","best_airing_reach","screen_minutes","avg_audience","peak","networks","first_day","last_day"]].concat(j2.shows.filter(function(x){return qOk(x.show)}).map(function(x){return[x.rank,x.show,x.reach,x.airings,x.od_titles,x.sum_airing_reach,x.best_airing_reach,x.minutes,x.avg,x.peak,(x.networks||[]).join("; "),x.first_day,x.last_day]})))}
+function shCsvAir(){var r=shRange();api(VW,"airings?from="+r[0]+"&to="+r[1]+"&limit=5000"+(SH.kind!=="all"?"&kind="+SH.kind:"")).then(function(j){
+ dl("cable-airings-"+r[0]+(r[1]!==r[0]?"_"+r[1]:"")+".csv",[["rank","day","kind","show","title","season","episode","channel","network","start_et","end_et","aired_min","unique_screens","screen_minutes","avg_audience","peak","final"]].concat(j.airings.filter(function(x){return qOk(x.show+" "+x.title)}).map(function(x){return[x.rank,x.day,x.kind,x.show,x.title,x.se||"",x.ep||"",x.num,x.network,etT(x.start),etT(x.end),x.aired_min,x.reach,x.minutes,x.ama,x.peak,x.final?"yes":"no"]})))}).catch(function(){})}
 
 /* ---------------- stream check ---------------- */
 var probing=null,p1=null;

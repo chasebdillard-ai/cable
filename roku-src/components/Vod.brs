@@ -39,6 +39,7 @@ sub vodStart(o as Object)
         return
     end if
     m.vodItem = {t: t, ci: o.i, src: o.id, kind: kind, so: 0, dur: o.d, sub: vodSubOf(o), art: o.art, ctx: pd.ctx, sh: o.sh, hk: pd.hk, hr: pd.hr}
+    m.vodItem.vw = vodVwOf(o)
     if pd.hk <> invalid and pd.hk = "m" then upNextFranLoad()
     ' 4.0: this profile's watch history feeds Because you watched / top-genre rows
     hk = ""
@@ -50,6 +51,29 @@ sub vodStart(o as Object)
     histAdd(o.i, hk, hr, o.sh)
     vodGo(pd.pos)
 end sub
+
+' 2026-12-31 show viewership (ViewersTask): series / title / season / episode of a catalog item, After Dark only as "After Dark"
+function vodVwOf(o as Object) as String
+    if Right(cbStr(o.id), 3) = "#ad" then return FormatJson({s: "After Dark", t: "After Dark", se: 0, ep: 0, y: "other", a: 1})
+    sn = ""
+    if o.sh >= 0 then sn = showName(o.sh)
+    y = "other"
+    if o.ty = "M"
+        y = "movie"
+        sn = ""
+    else if sn <> ""
+        y = "episode"
+    end if
+    s = sn
+    if s = "" then s = cbStr(o.t)
+    se = 0
+    ep = 0
+    if y = "episode"
+        se = Int(cbNum(o.s))
+        ep = Int(cbNum(o.e))
+    end if
+    return FormatJson({s: s, t: cbStr(o.t), se: se, ep: ep, y: y, a: 0})
+end function
 
 function vodSubOf(o as Object) as String
     a = []
@@ -75,6 +99,7 @@ sub vodPlayRaw(it as Object, rpos as Double)
         launchYouTube(it.src)
         return
     end if
+    if it.vw = invalid then it.vw = FormatJson({s: cbStr(it.t), t: cbStr(it.t), se: 0, ep: 0, y: "dvr", a: 0})
     m.vodItem = it
     vodGo(rpos)
 end sub

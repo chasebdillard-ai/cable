@@ -178,13 +178,12 @@
      websocket or join presence (that fanned every screen's update out to every other screen: 21M messages in 2 days, 200+
      connections). Each screen now POSTs its status to Realtime's HTTP broadcast endpoint: on channel change (at most every
      20 s), other changes at most once a minute, and a heartbeat every 5 min. Only the private Viewership dashboard listens. */
-  var BURL = SB + "/realtime/v1/api/broadcast", lastTrack = 0, lastKey = null, lastHB = 0, failN = 0, nextTry = 0;
+  /* 2026-12-31: Supabase Realtime broadcast answers 402 (plan quota), so the same hb / bye / cv messages now go to Cable's own
+     watch Worker through vw.js (CableVW.tel -> POST /vw/e), which the Viewership dashboard reads. Same payloads, same cadence. */
+  var lastTrack = 0, lastKey = null, lastHB = 0, pend = [];
   function post(ev, p) {
-    if (Date.now() < nextTry) return;
-    try { fetch(BURL, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ messages: [{ topic: "cable-viewers", event: ev, payload: p, private: false }] }) })
-      .then(function (r) { if (r.ok) failN = 0; else if (++failN >= 3) { failN = 0; nextTry = Date.now() + 300000; } })
-      .catch(function () { if (++failN >= 3) { failN = 0; nextTry = Date.now() + 300000; } }); } catch (e) {}
+    if (W.CableVW && W.CableVW.tel) { while (pend.length) { var x = pend.shift(); W.CableVW.tel(x[0], x[1]); } W.CableVW.tel(ev, p); }
+    else { pend.push([ev, p]); if (pend.length > 10) pend.shift(); } // vw.js loads right after this file
   }
   ready = true;
   chan = { send: function (o) { post(o.event, o.payload); } };
