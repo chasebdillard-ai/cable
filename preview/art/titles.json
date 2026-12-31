@@ -1,0 +1,18 @@
+{
+"_help": "Title-logo art (white, transparent PNG) keyed by TVmaze show id -> width/height. Source: TVmaze 'typography' images, background removed by /workspace/work/hublogos pipeline. Add a logo by dropping art/titles/<tvmaze-id>.png and listing it here.",
+"t": {
+"35072": 2.52,
+"440": 5.61,
+"35951": 10.53,
+"5488": 4.17,
+"396": 1.58,
+"10": 3.47,
+"2300": 2.83,
+"665": 4.48,
+"714": 6.67,
+"39323": 4.05,
+"206": 4.0,
+"19": 11.85,
+"787": 1.42
+}
+}
