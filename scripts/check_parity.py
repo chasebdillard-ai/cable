@@ -31,6 +31,13 @@ def serve(root):
     class Q(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
             pass
+
+        def translate_path(self, path):
+            # same as the watch Worker since the launch (2026-12-31): /classic/<path> that is not a file there = root <path>
+            f = super().translate_path(path)
+            if path.startswith("/classic/") and not os.path.isfile(f) and not os.path.isdir(f):
+                f = super().translate_path(path[len("/classic"):])
+            return f
     socketserver.ThreadingTCPServer.allow_reuse_address = True
     s = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Q, directory=root))
     s.daemon_threads = True
@@ -136,7 +143,8 @@ def web_eval(root, ids, T, chunk=40):
         ctx.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) and r.request.resource_type != "media" else r.abort())
         ctx.add_init_script("try{localStorage.setItem('cable_home_seen','1');localStorage.setItem('cable_intro_seen','1');localStorage.removeItem('cable_bad')}catch(e){}")
         pg = ctx.new_page()
-        pg.goto(base + "?x=1&nointro=1", wait_until="domcontentloaded", timeout=120000)
+        # the old app (the web engine) lives at /classic/ since the launch (2026-12-31); / is Prism
+        pg.goto(base + "classic/?x=1&nointro=1", wait_until="domcontentloaded", timeout=120000)
         pg.wait_for_function("!!(window.CABLE&&CABLE.S&&CABLE.CH&&CABLE.CH.length>50&&typeof CABLE.at==='function'&&window.CABLE_DEAD!==undefined)", timeout=120000, polling=500)
         pg.wait_for_timeout(1500)
         # only the published dead list counts (heal.js), never what this headless run failed to load
