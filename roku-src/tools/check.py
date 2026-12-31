@@ -123,7 +123,23 @@ def check_blocks(path):
 def assets3():
     import json
     th = json.load(open(os.path.join(ROOT, "data", "themes.json")))
+    p5 = json.load(open(os.path.join(ROOT, "data", "p5themes.json")))["t"]
+    for tid in th["order"]:
+        if tid not in th["t"]:
+            errs.append("theme order names unknown theme " + tid)
     for tid, t in th["t"].items():
+        # 5.0.3: every theme re-skins the Prism screens: a palette (data/p5themes.json) and, unless it is drawn from user
+        # colours (custom), its primary-button gradients images/p5/t/<id>_pri(f).png
+        if tid != "custom":
+            if tid not in p5:
+                errs.append("theme %s has no Prism palette in data/p5themes.json" % tid)
+            elif p5[tid].get("art") == "t":
+                for suf in ("_pri.png", "_prif.png"):
+                    if not os.path.isfile(os.path.join(ROOT, "images", "p5", "t", tid + suf)):
+                        errs.append("missing images/p5/t/%s%s" % (tid, suf))
+        if t.get("gen"):
+            # generated looks (Prism, Porcelain): no background picture, no captured 9-patches
+            continue
         if not os.path.isfile(os.path.join(ROOT, "images", "bg", "bg_%s.jpg" % tid)):
             errs.append("missing images/bg/bg_%s.jpg" % tid)
         for nm in t["np"]:
@@ -158,6 +174,13 @@ def assets3():
         if nm in ("home", "guide", "list", "last", "info", "restart", "mine", "rec", "od", "cc", "pip", "headphone", "mic", "ambi", "mixer", "game", "moon", "zoom", "cloud", "ticker", "mv", "play", "set", "phone", "live"):
             if not os.path.isfile(os.path.join(ROOT, "images", "icons", nm + ".png")):
                 errs.append("missing remote icon " + nm)
+    # every literal pkg:/images/... file the code names exists (5.0.3 dropped the old theme logos)
+    for m in re.finditer(r'"pkg:/(images/[A-Za-z0-9_./-]+\.(?:png|jpg))"', src):
+        if not os.path.isfile(os.path.join(ROOT, m.group(1))):
+            errs.append("missing " + m.group(1))
+    for f in ["w_ring.9.png", "w_corners.9.png", "w_badge.9.png", "w_scrim_hero.png", "w_scrim_b.png", "w_card_p.jpg", "w_card_w.jpg", "w_pill.png", "w_pill_f.png"] + ["w_n%d.png" % i for i in range(1, 11)]:
+        if not os.path.isfile(os.path.join(ROOT, "images", "p5", f)):
+            errs.append("missing images/p5/" + f)
     m = re.search(r"m\.fontW = \{([^}]*)\}", src)
     if m:
         for fam, ws in re.findall(r"(\w+): \[([^\]]*)\]", m.group(1)):

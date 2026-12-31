@@ -9,7 +9,7 @@ function setItems() as Object
     l = []
     l.push({k: "theme", l: "Theme / Cable Era", v: m.T.label})
     if m.T.id = "wizard" then l.push({k: "wizh", l: "Wizarding Week: House", v: wizHouseLabel()})
-    l.push({k: "logo", l: "Logo", v: logoLabel()})
+    ' 5.0.3: no Logo row: the Prism CABLE logo is the same in every theme (Chase, 2026-12-31)
     l.push({k: "local", l: "Local Smart Dial", v: localLabel() + " " + Chr(183) + " " + localChannels().count().toStr() + " stations"})
     l.push({k: "pip", l: "Picture-in-Picture (PiP)", v: "Off"})
     l.push({k: "ticker", l: "BottomLine Ticker", v: optLabel("ticker", s.ticker)})
@@ -306,7 +306,7 @@ sub settingsModalDone(action as String, choice as Integer, value as Dynamic)
             else if k = "ts" or k = "hc"
                 restyle()
             else if k = "wizh"
-                themeSet(m.pset.theme)
+                themeSet(cbStr(m.pset.th5))
                 restyle()
                 if wizHouseLabel() <> "Not sorted yet" then toast("Welcome to " + wizHouseLabel() + "!")
             else if k = "cs" or k = "cb"
@@ -350,7 +350,7 @@ sub wizSortDone(choice as Integer, value as Dynamic)
         toast("You can be sorted any time in Settings")
         return
     end if
-    themeSet(m.pset.theme)
+    themeSet(cbStr(m.pset.th5))
     restyle()
     toast(wizHouseLabel() + "!")
 end sub
@@ -367,11 +367,8 @@ sub aboutDraw(md as Object)
     x = Int((1920 - w) / 2)
     y = 300
     mkSurf(g, "panel", x, y, w, 480)
-    if m.T.id = "prism"
-        mkPoster(g, "pkg:/images/logo/cable-is-able.png", x + 140, y + 60, 720, 84)
-    else
-        mkPoster(g, logoUri(), x + 308, y + 40, 384, 126)
-    end if
+    ' 5.0.3: the same CABLE is ABLE lockup in every theme (the logo never changes)
+    mkPoster(g, "pkg:/images/logo/cable-is-able.png", x + 140, y + 60, 720, 84)
     msg = "Free TV, the way it used to be. " + setItems()[setItems().count() - 1].v + "." + Chr(10) + Chr(10) + "watch.cable-tv.workers.dev" + Chr(10) + "Contact: OfficialCable@protonmail.com"
     mkPara(g, msg, x + 80, y + 190, w - 160, 0, "b", 400, 24, tc("txt2"), 6)
     bw = btnW("OK", "", 24)

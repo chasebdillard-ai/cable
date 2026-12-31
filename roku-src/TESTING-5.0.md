@@ -1,3 +1,33 @@
+# Roku 5.0.3: themes on the new screens + icon + ident fix (test this first, about 3 minutes)
+
+Sideload `roku-app/cable-roku-5.0.3.zip` (5.0.2 / 5.0.1 / 5.0.0 / 4.3.0 zips are unchanged for rollback).
+For the beta (906008): after this passes, package it on the same Roku with the same Packager password and send the .pkg.
+
+**What changed.** Every theme the Roku had (Prism default, Cable Porcelain, the 4.3 Cable Era looks, the Cable+ themes,
+Wizarding Week, Make Your Own) now re-skins Home, Movies, TV Shows, Hubs, hub pages, rails, the billboard, cards, Top 10
+numbers, the top bar, focus rings and Up Next, not just the old screens. Picking another theme no longer swaps the top bar
+back to the old one. The CABLE logo is the same Prism logo in every theme (the Settings > Logo row is gone). Theme picks
+are saved under a new key, so **everyone opens to Prism on first launch** and re-picks. The bar gains **On Demand** (the
+full catalog / classic menus, as in 4.3). Also in this zip: the Prism app icon and the ident fix (no C sliver).
+
+## Check
+- [ ] Channel icon in the Roku home grid is the Prism CABLE wordmark. The intro "CABLE is ABLE" has no stray sliver of a C next to the second ABLE.
+- [ ] First launch: every profile opens in Prism (night ink, magenta focus), even one that had another theme picked in 4.x / 5.0.2.
+- [ ] Settings > Theme / Cable Era: Cable Prism is first and marked ON; Cable Porcelain is second. No "Logo" row in Settings.
+- [ ] Pick **Rusted Steel** (free): Home's billboard Play button turns copper, the focused card border/glow is copper, Top 10 numbers are copper outlines, the bar's focus pill and underline are copper, the text is the rust cream. The top bar still reads Home · Live TV · Guide · Movies · TV Shows · Hubs · On Demand · My Stuff · search · Donors · settings, with the same Prism CABLE logo.
+- [ ] Down into the rails, move around, open a title, Back: all in the theme. Open Hubs and a hub page: buttons and rings in the theme.
+- [ ] Pick **Retro '90s**: yellow buttons with navy text, square cards (no rounded corners). Pick **Cable Porcelain**: navy with violet/blue.
+- [ ] Without Cable+: a Cable+ theme (e.g. **Cableflix**) shows the Cable+ / Perks nag, nothing changes. With Cable+: Cableflix = black + red; signing out or the code ending puts the profile back on Prism (same as 4.3).
+- [ ] Make Your Own (Cable+): pick the cream background (8th swatch) + the black text colour, Save: Home is light with dark text, buttons in your accent, readable.
+- [ ] Switch to another profile: it keeps its own theme. Restart the channel: the pick is still there.
+- [ ] Finish an episode (or skip near the end): Up Next is in the theme (buttons, ring on the suggestion).
+- [ ] On Demand on the bar opens the full On Demand (networks, genres, classic menus); Back returns.
+- [ ] Prism again: everything looks exactly like 5.0.2 (magenta border, gradient Play), focus and OK still land on the card with the border.
+
+If anything is wrong, the device log below still works (https://watch.cable-tv.workers.dev/rk-dbg/1ddf4e8e7f7a).
+
+---
+
 # Roku 5.0.2: focus and selection fix + device diagnostics (test this first)
 
 Sideload `roku-app/cable-roku-5.0.2.zip` (5.0.1, 5.0.0 and 4.3.0 zips are unchanged for rollback).

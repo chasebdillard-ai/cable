@@ -1,5 +1,5 @@
 #!/bin/sh
-# Cable Roku 5.0.2 (Prism): static checks, BrighterScript compile (0 errors required), then zip with files at the root.
+# Cable Roku 5.0.3 (Prism): static checks, BrighterScript compile (0 errors required), then zip with files at the root.
 # Bundles offline fallbacks: data/whats_new.json (Roku notes, roku/v5/whats_new.json) and data/v5_home.json (Home feed).
 # bsc: npm i brighterscript (the build machine has it in /workspace/work/roku30/node_modules).
 set -e
@@ -12,8 +12,8 @@ if [ -n "$BSC" ]; then
   grep -q "Found [1-9][0-9]* error" "${BSLOG:-/tmp/bsc.log}" && { cat "${BSLOG:-/tmp/bsc.log}"; exit 1; } || true
 fi
 # 5.0.0 is sideloaded / packaged by Chase: it is NOT copied to roku-app/cable-roku.zip, and 4.3.0 stays as the rollback
-# (roku-app/cable-roku-4.3.0.zip). Promote it after his device test with: cp ../roku-app/cable-roku-5.0.2.zip ../roku-app/cable-roku.zip
-OUT=../roku-app/cable-roku-5.0.2.zip
+# (roku-app/cable-roku-4.3.0.zip). Promote it after his device test with: cp ../roku-app/cable-roku-5.0.3.zip ../roku-app/cable-roku.zip
+OUT=../roku-app/cable-roku-5.0.3.zip
 rm -f "$OUT"
 zip -q -r -X -9 "$OUT" manifest source components images fonts data -x '*.DS_Store'
 

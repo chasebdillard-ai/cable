@@ -8,31 +8,35 @@ sub uiInit()
     j = ParseJson(ReadAsciiFile("pkg:/data/themes.json"))
     m.themes = j.t
     m.themeOrder = j.order
+    m.p5th = ParseJson(ReadAsciiFile("pkg:/data/p5themes.json")).t
     m.fontW = {nunito: [400, 600, 700, 800, 900], inter: [400, 600, 700], sora: [700, 800], roboto: [400, 500, 700, 900], serif: [400, 700], lato: [300, 700], mono: [400, 700], sym: [400, 700], cinzel: [700]}
 end sub
 
 ' apply a theme by id (custom = user colors on generic shapes)
+' 5.0.3: the pick is saved per profile in pset.th5 (new key: the 4.x pick in pset.theme is NOT carried over, so everyone
+' opens to Prism on the first 5.x launch). "prism" (or nothing) = the Prism default, "modern" = Cable Porcelain, the rest
+' are the 4.3 Cable Era looks. Every theme also re-skins the 5.0 Prism screens (p5ThemeSet -> m.P, m.global.p5th).
 sub themeSet(id as String)
-    ' 2026-12-26 Wizarding Week: the default look ("modern") is the wizarding night until Sat 2027-01-02 11:59 PM ET;
-    ' after that it stays a Cable+ member theme ("wizarding" in the Cable Era Themes list, perksLapse() drops it like the others)
-    ' 5.0: the default look ("modern") is Prism, the new Cable design (night ink, magenta focus, ember -> violet).
-    ' Wizarding Week stays pickable by members as "wizarding"; the other themes are unchanged.
-    if id = "wizarding"
-        themeWizard(true)
-        return
-    end if
-    if id = "modern" or id = ""
+    if id = "" or id = "prism"
         themePrism()
-        return
+    else if id = "wizarding"
+        themeWizard(true)
+    else if id = "modern"
+        themePorcelain()
+    else
+        t = m.themes[id]
+        if t = invalid or cbTrue(t.gen)
+            themePrism()
+        else
+            m.T = t
+            m.T.gen = false
+            if t.id = "custom"
+                c = custGet()
+                if cbTrue(c.set) then themeCustomize(c)
+            end if
+        end if
     end if
-    t = m.themes[id]
-    if t = invalid then t = m.themes["modern"]
-    m.T = t
-    m.T.gen = false
-    if t.id = "custom"
-        c = custGet()
-        if cbTrue(c.set) then themeCustomize(c)
-    end if
+    p5ThemeSet()
 end sub
 
 ' ---------- Wizarding Week (4.2.0 rebuild, 2026-12-26, like the web's wiz/) ----------
@@ -97,27 +101,162 @@ end sub
 ' Built on the generated shapes (genSurf) like Wizarding Week, so every 4.3 screen (Guide, My Stuff, Search, Settings,
 ' title pages, the player bar, dialogs) takes the Prism colours with no new 9-patches: magenta focus fills, Inter type.
 sub themePrism()
+    cv = {bg: "0x0B0912FF", s1: "0x110E19FF", s2: "0x17131FFF", s3: "0x201A2BFF", tx: "0xF7F5FAFF", tx2: "0xB4ADC4FF", tx3: "0x8C85A0FF", ac: "0xFF2E7EFF", light: false}
+    cv.foc = "0xFF2E7EFF"
+    themeGen5("prism", "prism", "Cable Prism", "2027 " + Chr(183) + " Default", cv, "inter", "inter", "0xFF2E7EFF", "0xFF8A3DFF", "0x7B4DFFFF", "0xFF8A3DFF")
+end sub
+
+' 5.0.3: Cable Porcelain (the web Prism themes' "modern": deep navy, porcelain type, violet + electric blue), generated
+' from data/p5themes.json like Prism so the 4.3 screens and the Prism screens share one palette.
+sub themePorcelain()
+    p = m.p5th["modern"]
+    cv = {bg: p.bg, s1: p.bg2, s2: p.card, s3: p.card2, tx: p.tx, tx2: p.mut, tx3: p.faint, ac: p.ac, light: false}
+    cv.foc = p.ring
+    themeGen5("porcelain", "modern", "Cable Porcelain", "2026 " + Chr(183) + " Free", cv, "nunito", "nunito", p.ac, p.a2, p.a3, p.a2)
+end sub
+
+sub themeGen5(id as String, pick as String, label as String, era as String, cv as Object, fb as String, fh as String, hl as String, progF as String, now2 as String, gold as String)
     T = {}
     for each k in m.themes["custom"]
         T[k] = m.themes["custom"][k]
     end for
-    cv = {bg: "0x0B0912FF", s1: "0x110E19FF", s2: "0x17131FFF", s3: "0x201A2BFF", tx: "0xF7F5FAFF", tx2: "0xB4ADC4FF", tx3: "0x8C85A0FF", ac: "0xFF2E7EFF", light: false}
-    cv.foc = "0xFF2E7EFF"
     T.cv = cv
     T.gen = true
-    T.id = "prism"
-    T.label = "Cable Prism"
-    T.era = "2027 " + Chr(183) + " Default"
+    T.id = id
+    T.label = label
+    T.era = era
     T.member = 0
-    T.pick = "modern"
+    T.pick = pick
     T.logo = "prism"
-    T.fb = "inter"
-    T.fh = "inter"
-    hl = "0xFF2E7EFF"
+    T.fb = fb
+    T.fh = fh
     ft = "0xFFFFFFFF"
-    T.c = {bg: cv.bg, txt: cv.tx, txt2: cv.tx2, mut: cv.tx3, nav: cv.tx2, navOn: cv.tx, clock: cv.tx2, num: cv.tx2, numCur: hl, prog: hl, progF: "0xFF8A3DFF", cell: cv.tx, focus: ft, chip: cv.tx2, chipOn: "0xFFFFFFFF", btn: cv.tx, btnPri: "0xFFFFFFFF", od: cv.tx, odSel: ft, accent: hl, crumb: cv.tx2, li: cv.tx, liF: ft, liV: ft, pill: hl, h2: cv.tx, ct: cv.tx, cs: cv.tx3, next: cv.tx3, nextB: cv.tx2, heroSub: cv.tx2, heroTitle: cv.tx, now: hl, now2: "0x7B4DFFFF", gold: "0xFF8A3DFF", ink: "0xFFFFFFFF", ink2: cv.tx2}
+    T.c = {bg: cv.bg, txt: cv.tx, txt2: cv.tx2, mut: cv.tx3, nav: cv.tx2, navOn: cv.tx, clock: cv.tx2, num: cv.tx2, numCur: hl, prog: hl, progF: progF, cell: cv.tx, focus: ft, chip: cv.tx2, chipOn: "0xFFFFFFFF", btn: cv.tx, btnPri: "0xFFFFFFFF", od: cv.tx, odSel: ft, accent: hl, crumb: cv.tx2, li: cv.tx, liF: ft, liV: ft, pill: hl, h2: cv.tx, ct: cv.tx, cs: cv.tx3, next: cv.tx3, nextB: cv.tx2, heroSub: cv.tx2, heroTitle: cv.tx, now: hl, now2: now2, gold: gold, ink: "0xFFFFFFFF", ink2: cv.tx2}
     m.T = T
 end sub
+
+' ---------- 5.0.3: the theme on the Prism screens (Prism.brs, P5Item, the top bar, Up Next) ----------
+' m.P = the palette (data/p5themes.json, from the web's build_themes.py) + the art to use: Prism keeps its own
+' pre-rendered PNGs; the other themes use white art tinted with blendColor and their own button gradients.
+' m.global.p5th carries it to the P5Item cards (their own scope). The CABLE logo never changes.
+sub p5ThemeSet()
+    k = "prism"
+    if m.T <> invalid
+        k = cbStr(m.T.id)
+        if k = "porcelain" then k = "modern"
+        if k = "wizard" then k = "wizarding"
+    end if
+    P = {}
+    if k = "custom"
+        P = p5PalCustom()
+    else
+        src = m.p5th[k]
+        if src = invalid
+            k = "prism"
+            src = m.p5th["prism"]
+        end if
+        for each f in src
+            P[f] = src[f]
+        end for
+    end if
+    if k = "wizarding" and m.T.c <> invalid
+        ' the profile's house colour (Settings > Wizarding Week: House), like the 4.3 screens
+        P.ac = m.T.c.accent
+        P.ring = m.T.cv.foc
+        P.art = "u"
+    end if
+    P.id = k
+    P.fb = cbStr(m.T.fb)
+    P.fh = cbStr(m.T.fh)
+    pi = "pkg:/images/p5/"
+    P.wh = "0xFFFFFFFF"
+    if P.art = "prism"
+        P.pri = pi + "btn_pri.png"
+        P.prif = pi + "btn_pri_f.png"
+        P.priB = P.wh
+        P.ringU = pi + "ring.9.png"
+        P.ringB = P.wh
+        P.cornU = pi + "corners.9.png"
+        P.cornB = P.wh
+        P.scrH = pi + "scrim_hero.png"
+        P.scrB = pi + "scrim_b.png"
+        P.scrC = P.wh
+        P.nU = pi + "n"
+        P.nB = P.wh
+        P.cardP = pi + "card_p.jpg"
+        P.cardW = pi + "card_w.jpg"
+        P.cardB = P.wh
+        P.badge = ""
+        P.onair = pi + "onair.png"
+    else
+        if P.art = "t"
+            P.pri = pi + "t/" + k + "_pri.png"
+            P.prif = pi + "t/" + k + "_prif.png"
+            P.priB = P.wh
+        else
+            P.pri = pi + "w_pill.png"
+            P.prif = pi + "w_pill_f.png"
+            P.priB = P.ac
+        end if
+        P.ringU = pi + "w_ring.9.png"
+        P.ringB = P.ring
+        P.cornU = pi + "w_corners.9.png"
+        P.cornB = P.bg
+        P.scrH = pi + "w_scrim_hero.png"
+        P.scrB = pi + "w_scrim_b.png"
+        P.scrC = P.bg
+        P.nU = pi + "w_n"
+        P.nB = P.ac
+        P.cardP = pi + "w_card_p.jpg"
+        P.cardW = pi + "w_card_w.jpg"
+        P.cardB = P.card2
+        P.badge = pi + "w_badge.9.png"
+        P.onair = ""
+    end if
+    ' text on the LIVE / ON THE AIR badge and on a filled pill: dark on a light colour
+    ' (the page colour when it is dark, else near-black)
+    dk = P.bg
+    if p5Lum(dk) > 0.5 then dk = "0x111318FF"
+    P.liveTx = "0xFFFFFFFF"
+    if p5Lum(P.live) > 0.6 then P.liveTx = dk
+    P.acTx = "0xFFFFFFFF"
+    if p5Lum(P.ac) > 0.6 then P.acTx = dk
+    ' a tinted pill (Make Your Own, Wizarding Week's house colour) carries the text colour that reads on it
+    if P.art = "u" then P.on = P.acTx
+    ' square-cornered themes (Cableflix, the retro CRTs, Cyberpunk) skip the rounded-corner mask
+    P.corn = (cbNum(P.rad) >= 6)
+    P.f700 = fontFile(P.fb, 700)
+    P.f600 = fontFile(P.fb, 600)
+    m.P = P
+    if m.global <> invalid
+        if m.global.hasField("p5th") then m.global.p5th = P else m.global.addFields({p5th: P})
+    end if
+end sub
+
+' Make Your Own on the Prism screens: the same formulas as the web's x/themes.js paintCustom
+function p5PalCustom() as Object
+    c = custGet()
+    bg = cbStr(c.bg)
+    tx = cbStr(c.tx)
+    ac = cbStr(c.ac)
+    if Len(bg) <> 7 then bg = "#0b1a3a"
+    if Len(tx) <> 7 then tx = "#f3f5fa"
+    if Len(ac) <> 7 then ac = "#f5b841"
+    mu = cbMix(tx, bg, 0.3)
+    P = {bg: cbCol(bg), bg2: cbCol(cbMix(bg, tx, 0.03)), card: cbCol(cbMix(bg, tx, 0.07)), card2: cbCol(cbMix(bg, tx, 0.12)), tx: cbCol(tx), mut: cbCol(mu), faint: cbCol(cbMix(tx, bg, 0.5)), meta: cbCol(cbMix(tx, mu, 0.5)), ac: cbCol(ac), a2: cbCol(cbMix(ac, "#ffffff", 0.2)), a3: cbCol(cbMix(ac, "#000000", 0.25)), live: cbCol(ac), ring: cbCol(ac), rad: 12, art: "u"}
+    P.on = "0xFFFFFFFF"
+    if p5Lum(P.ac) > 0.6 then P.on = "0x111318FF"
+    return P
+end function
+
+' 0..1 brightness of a 0xRRGGBBAA colour
+function p5Lum(c as String) as Float
+    if Len(c) < 8 then return 0
+    r = Val(Mid(c, 3, 2), 16)
+    g = Val(Mid(c, 5, 2), 16)
+    b = Val(Mid(c, 7, 2), 16)
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255
+end function
 
 ' ---------- fonts ----------
 function fontFile(fam as String, w as Integer) as String
@@ -314,7 +453,7 @@ sub genSurf(p as Object, name as String, x as Double, y as Double, w as Double, 
     if name = "focus" or name = "btnF" or name = "btnPriF" or name = "liF" or name = "rbtnF" or name = "odSel"
         col = "0xFFFFFFFF"
         if C.light then col = C.tx
-        if m.T.id = "wizard" or m.T.id = "prism" then col = C.foc
+        if m.T.id = "wizard" or m.T.id = "prism" or m.T.id = "porcelain" then col = C.foc
         ring = true
     else if name = "btnPri" or name = "chipOn" or name = "barF"
         col = C.ac
@@ -371,18 +510,9 @@ sub clearKids(g as Object)
     if n > 0 then g.removeChildrenIndex(n, 0)
 end sub
 
-' the brand logo for the current theme (Settings > Logo can override it)
+' the brand logo: 5.0.3 (Chase): the Prism CABLE logo in every theme, it never changes with a theme
 function logoUri() as String
-    if m.T <> invalid and m.T.id = "wizard" then return "pkg:/images/wiz/logo.png"
-    if m.T <> invalid and m.T.id = "prism" and (m.devset = invalid or m.devset.logo = invalid or m.devset.logo = "auto") then return "pkg:/images/logo/cable-logo-prism.png"
-    ' 2026-12-22 (4.0.3): Christmas logo removed, like the web; the marble default uses the marble Cable logo
-    lg = "auto"
-    if m.devset <> invalid and m.devset.logo <> invalid then lg = m.devset.logo
-    if lg = "auto" then lg = m.T.logo
-    if lg = "rust" then return "pkg:/images/logo/cable-logo-rust.png"
-    if lg = "original" then return "pkg:/images/logo/cable-logo-modern.png"
-    if isPorc() then return "pkg:/images/logo/cable-logo-marble.png"
-    return "pkg:/images/logo/cable-logo.png"
+    return "pkg:/images/logo/cable-logo-prism.png"
 end function
 
 ' simple tween helper: animates node.field from a to b over dur seconds

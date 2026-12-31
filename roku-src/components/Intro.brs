@@ -12,6 +12,7 @@ sub introStart()
         introTimer(0.4, "introPicker")
         return
     end if
+    ' Wizarding Week keeps its wand intro (5.0.3: it now materializes the Prism logo, the logo never changes)
     if m.T.id = "wizard"
         introWand()
         return
@@ -98,11 +99,7 @@ end sub
 sub introIdentHandoff()
     if m.introStage = invalid then return
     gm = identGeo()
-    if m.T.id = "prism"
-        identRun(m.introStage, identHandoff())
-    else
-        animKeys(m.introStage, "opacity", [0.0, 1.0], [1.0, 0.0], gm.handoff, 0)
-    end if
+    identRun(m.introStage, identHandoff())
     introTimer(gm.handoff, "introIdentDone")
 end sub
 
@@ -116,12 +113,9 @@ end sub
 ' the logo above Who's watching? (the Prism wordmark keeps its own proportions)
 sub introLogoMk()
     if m.introLogo <> invalid and m.introLogo.getParent() <> invalid then m.introLogo.getParent().removeChild(m.introLogo)
-    if m.T.id = "prism"
-        gm = identGeo()
-        m.introLogo = mkPoster(m.introG, logoUri(), gm.pickX, gm.pickY, gm.pickW, gm.pickH)
-    else
-        m.introLogo = mkPoster(m.introG, logoUri(), 768, 218, 384, 126)
-    end if
+    ' the Prism wordmark in every theme (5.0.3: the logo never changes)
+    gm = identGeo()
+    m.introLogo = mkPoster(m.introG, logoUri(), gm.pickX, gm.pickY, gm.pickW, gm.pickH)
 end sub
 
 sub introTimer(sec as Double, cb as String)
@@ -355,7 +349,7 @@ sub profileSwitch(id as String)
     m.devset.lastpf = id
     devSave()
     pdLoad()
-    themeSet(m.pset.theme)
+    themeSet(cbStr(m.pset.th5))
     m.kidOk = invalid
     restyleSoft()
 end sub

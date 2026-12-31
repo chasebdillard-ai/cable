@@ -1,6 +1,7 @@
 ' ---------- saved data (Roku registry, section "cable3"; 16 KB per channel, so every list is capped) ----------
 ' "pf"   profiles: {list: [{id, name, av (0-19), col, kids, img}], act, pin (Kids parent PIN hash, ext.js hpin), n}
 ' "p_<id>" per profile (profiles.js swaps these per profile): settings, theme, favorites, recent, reminders,
+'          (5.0.3: the theme pick is set.th5, default "prism"; the 4.x pick set.theme is kept but no longer read)
 '          Continue Watching, DVR, hidden channels, Cable Wrapped
 ' "dev"  device: logo choice, parental controls, ticker dismissed, last-used profile
 ' "perks" device Cable Perks state (perks.js keeps it per device too)
@@ -63,7 +64,7 @@ end function
 sub pdLoad()
     d = cbRegGet("cable3", "p_" + m.pf.act)
     if type(d) <> "roAssociativeArray" then d = {}
-    def = {theme: "modern", start: "home", cc: 0, pz: "normal", sleep: 0, rlead: 0, ticker: "all", local: "nat", ctype: "all", ts: "normal", hc: 0, cs: "medium", cb: "see", rm: "auto", ds: "auto", flip: 0, mvn: 2, guidef: "all", showhid: "hide", bgaudio: 0, ambi: 0, pip: 0, flips: 0}
+    def = {theme: "modern", th5: "prism", start: "home", cc: 0, pz: "normal", sleep: 0, rlead: 0, ticker: "all", local: "nat", ctype: "all", ts: "normal", hc: 0, cs: "medium", cb: "see", rm: "auto", ds: "auto", flip: 0, mvn: 2, guidef: "all", showhid: "hide", bgaudio: 0, ambi: 0, pip: 0, flips: 0}
     if type(d.set) <> "roAssociativeArray" then d.set = {}
     for each k in def
         if d.set[k] = invalid then d.set[k] = def[k]

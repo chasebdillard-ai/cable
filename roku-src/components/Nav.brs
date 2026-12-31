@@ -3,8 +3,10 @@
 
 function navItems() as Object
     ' 5.0 Prism: Home / Movies / TV Shows / Hubs (Prism.brs) replace the old Home and On Demand entries
-    if m.T <> invalid and m.T.id = "prism" then return [{k: "home", l: "Home", ic: "home"}, {k: "tv", l: "Live TV", ic: "live"}, {k: "guide", l: "Guide", ic: "guide"}, {k: "movies", l: "Movies", ic: "od"}, {k: "shows", l: "TV Shows", ic: "od"}, {k: "hubs", l: "Hubs", ic: "od"}, {k: "mine", l: "My Stuff", ic: "mine"}, {k: "search", l: "", ic: "search"}, {k: "perks", l: "Donors", ic: "mine"}, {k: "settings", l: "", ic: "set"}]
-    return [{k: "home", l: "Home", ic: "home"}, {k: "tv", l: "Live TV", ic: "live"}, {k: "guide", l: "Guide", ic: "guide"}, {k: "od", l: "On Demand", ic: "od"}, {k: "mine", l: "My Stuff", ic: "mine"}, {k: "search", l: "Search", ic: "search"}, {k: "perks", l: "Donors", ic: "mine"}, {k: "settings", l: "Settings", ic: "set"}]
+    ' 5.0.3: the same Prism bar in every theme (5.0.0-5.0.2 fell back to the 4.3 bar, with no Movies / TV Shows / Hubs,
+    ' when another theme was picked). On Demand stays on the bar: the full catalog (every network, the classic menus)
+    ' is only browsable there, like 4.3.
+    return [{k: "home", l: "Home", ic: "home"}, {k: "tv", l: "Live TV", ic: "live"}, {k: "guide", l: "Guide", ic: "guide"}, {k: "movies", l: "Movies", ic: "od"}, {k: "shows", l: "TV Shows", ic: "od"}, {k: "hubs", l: "Hubs", ic: "od"}, {k: "od", l: "On Demand", ic: "od"}, {k: "mine", l: "My Stuff", ic: "mine"}, {k: "search", l: "", ic: "search"}, {k: "perks", l: "Donors", ic: "mine"}, {k: "settings", l: "", ic: "set"}]
 end function
 
 sub navBuild()
@@ -25,10 +27,11 @@ end sub
 sub navDraw()
     if m.navG = invalid then return
     clearKids(m.navG)
-    if m.T.id = "prism"
-        navDrawPrism()
-        return
-    end if
+    navDrawPrism()
+end sub
+
+' the 4.3 bar (no longer drawn since 5.0.3: every theme uses the Prism bar, themed by m.P)
+sub navDraw43()
     mkRect(m.navG, 0, 0, 1920, 114, cbAlpha(tc("bg"), 0.0))
     mkPoster(m.navG, logoUri(), 96, 41, 186, 61)
     x = 317
@@ -143,7 +146,7 @@ sub navKey(k as String)
 end sub
 
 sub navPaint()
-    if m.T.id = "prism" and m.navPr <> invalid then navPrismPaint() else navDraw()
+    if m.navPr <> invalid then navPrismPaint() else navDraw()
 end sub
 
 sub navClock(now as Double)
@@ -184,21 +187,25 @@ sub navDrawPrism()
         on = (it.k = m.navOn)
         w = 56
         if it.l <> "" then w = textW(it.l, "b", 700, 22) + 36
-        pill = mkShape(m.navG, "pill", x, 40, w, 48, "0xFF2E7EFF")
+        pill = mkShape(m.navG, "pill", x, 40, w, 48, m.P.ac)
         o = {pill: pill, ic: invalid, lbl: invalid, under: invalid, on: on}
         if it.l = ""
-            o.ic = mkIcon(m.navG, it.ic, x + 15, 52, 26, "0xB4ADC4FF")
+            o.ic = mkIcon(m.navG, it.ic, x + 15, 52, 26, m.P.mut)
         else
-            o.lbl = mkLbl(m.navG, it.l, x + 18, 40, w - 32, 48, "b", 700, 22, "0xB4ADC4FF", "left", "center")
-            if on then o.under = mkPoster(m.navG, "pkg:/images/p5/btn_pri.png", x + 18, 90, w - 36, 4, "scaleToFill")
+            o.lbl = mkLbl(m.navG, it.l, x + 18, 40, w - 32, 48, "b", 700, 22, m.P.mut, "left", "center")
+            if on
+                ' the current tab underlined in the theme's button gradient (Prism: ember -> magenta -> violet)
+                o.under = mkPoster(m.navG, m.P.pri, x + 18, 90, w - 36, 4, "scaleToFill")
+                o.under.blendColor = m.P.priB
+            end if
         end if
         m.navPr.push(o)
         m.navX.push(x)
         x = x + w + 6
     end for
-    m.navClockL = mkLbl(m.navG, cbC(cbNowSec()), 1524, 50, 300, 30, "b", 600, 22, "0xB4ADC4FF", "right")
+    m.navClockL = mkLbl(m.navG, cbC(cbNowSec()), 1524, 50, 300, 30, "b", 600, 22, m.P.mut, "right")
     if perksOn()
-        mkLbl(m.navG, perksBadge(), 1524, 82, 300, 22, "b", 700, 15, "0xFF2E7EFF", "right")
+        mkLbl(m.navG, perksBadge(), 1524, 82, 300, 22, "b", 700, 15, m.P.ac, "right")
     end if
     m.navPrSel = -1
     for i = 0 to m.navPr.count() - 1
@@ -212,9 +219,9 @@ sub navPrismPaintOne(i as Integer)
     if i < 0 or i >= m.navPr.count() then return
     o = m.navPr[i]
     foc = (m.navF and i = m.navSel)
-    col = "0xB4ADC4FF"
-    if o.on then col = "0xF7F5FAFF"
-    if foc then col = "0xFFFFFFFF"
+    col = m.P.mut
+    if o.on then col = m.P.tx
+    if foc then col = m.P.acTx
     o.pill.visible = foc
     if o.lbl <> invalid then o.lbl.color = col
     if o.ic <> invalid then o.ic.blendColor = col

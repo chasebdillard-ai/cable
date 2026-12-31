@@ -432,14 +432,10 @@ sub acctJoinDraw(md as Object)
     w = 1420
     h = 780
     mkSurf(g, "panel", x, y, w, h)
-    if m.T.id = "prism"
-        ' 5.0.1: "Get" + the Prism Cable+ logo
-        gw = textW("Get", "h", 700, 38)
-        mkLbl(g, "Get", x + 60, y + 50, gw + 6, 50, "h", 700, 38, tc("txt"))
-        mkPoster(g, "pkg:/images/logo/cableplus-prism.png", x + 60 + gw + 18, y + 53, 268, 44)
-    else
-        mkLbl(g, "Get Cable+", x + 60, y + 50, 900, 50, "h", 700, 38, tc("txt"))
-    end if
+    ' 5.0.1: "Get" + the Prism Cable+ logo (5.0.3: in every theme, the logos never change)
+    gw = textW("Get", "h", 700, 38)
+    mkLbl(g, "Get", x + 60, y + 50, gw + 6, 50, "h", 700, 38, tc("txt"))
+    mkPoster(g, "pkg:/images/logo/cableplus-prism.png", x + 60 + gw + 18, y + 53, 268, 44)
     if acctPlusOn() or perksOn()
         st = acctPlusText()
         if st = "" then st = perksLabel()

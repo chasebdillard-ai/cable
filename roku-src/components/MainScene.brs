@@ -32,7 +32,7 @@ sub init()
 
     uiInit()
     storeInit()
-    themeSet(m.pset.theme)
+    themeSet(cbStr(m.pset.th5))
     applyBg()
 
     m.tick = CreateObject("roSGNode", "Timer")

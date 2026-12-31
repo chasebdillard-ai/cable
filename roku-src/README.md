@@ -1,5 +1,17 @@
 # Cable for Roku 5.0.0 (source)
 
+5.0.3 (2026-12-31, sideload / Chase packages for beta 906008): themes re-skin the 5.0 screens. `p5ThemeSet()` (UI.brs) builds
+`m.P` for the current theme from `data/p5themes.json` (palettes from the web's preview/tools/build_themes.py, written by
+`tools/make_p5themes.py`) and publishes it to the P5Item cards as `m.global.p5th`; Prism.brs, Nav.brs and UpNext.brs draw
+from `m.P`. Prism keeps its own art (tools/make_prism.py); other themes use white art tinted with blendColor
+(`images/p5/w_*`) and their own button gradients (`images/p5/t/<id>_pri(f).png`); Make Your Own and Wizarding Week (house
+colour) tint white pills. Same theme list as 4.3 plus "prism" (default) first; "modern" is now Cable Porcelain (the web's
+navy palette, generated). The Prism bar is used in every theme (5.0.0-5.0.2 fell back to the 4.3 bar) and gains On Demand.
+The logo never changes (logoUri() is always the Prism logo; Settings > Logo removed; old theme logos dropped from the package).
+The pick is saved in a NEW per-profile key `set.th5` (default "prism"), so the 4.x / 5.0.2 pick (`set.theme`) is not
+carried over; gating and lapse are 4.3's (member themes need perksOn(); perksLapse() puts th5 back to "prism").
+Tests: tools/test_themes.sh (brs, every theme), plus test_route.sh, test_p5.sh, check.py, bsc, SCA. Zip roku-app/cable-roku-5.0.3.zip.
+
 5.0.0 (2026-12-31, "Prism", sideload / Chase packages): the new Cable design. Home, Movies, TV Shows, Hubs, hub pages and
 genre/decade grids are new native screens (`Prism.brs`, `P5Item`, `P5Task`, `P5Parse.brs`) driven by `roku/v5` feeds that
 `scripts/build_roku_v5.py` builds in CI (roku-v2 workflow) from the same `preview/config` as the web, so rails, hubs, hero

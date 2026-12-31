@@ -198,7 +198,7 @@ sub p5BuildRails(pg as Object)
     l.drawFocusFeedback = false
     l.showRowLabel = [true]
     l.rowLabelOffset = [[0, 22]]
-    l.rowLabelColor = "0xF7F5FAFF"
+    l.rowLabelColor = m.P.tx
     l.rowLabelFont = p5Font(700, 30)
     l.observeField("rowItemSelected", "onP5Select")
     l.observeField("rowItemFocused", "onP5Focus")
@@ -222,14 +222,17 @@ sub p5BuildRails(pg as Object)
     end if
 end sub
 
-function p5Font(w as Integer, size as Integer) as Object
-    key = "p5f" + w.toStr() + "_" + size.toStr()
+' 5.0.3: the theme's own type (Prism: Inter); role "h" = the theme's display face (hero titles), "b" = its body face
+function p5Font(w as Integer, size as Integer, role = "b" as String) as Object
+    fam = m.T.fb
+    if role = "h" then fam = m.T.fh
+    uri = fontFile(fam, w)
+    key = "p5f" + uri + "_" + size.toStr()
     if m.fontCache = invalid then m.fontCache = {}
     f = m.fontCache[key]
     if f = invalid
         f = CreateObject("roSGNode", "Font")
-        f.uri = "pkg:/fonts/inter-" + w.toStr() + ".ttf"
-        if w <> 400 and w <> 600 and w <> 700 then f.uri = "pkg:/fonts/inter-700.ttf"
+        f.uri = uri
         f.size = size
         m.fontCache[key] = f
     end if
@@ -259,10 +262,10 @@ end function
 sub p5InfoBuild(pg as Object)
     g = pg.g.createChild("Group")
     g.opacity = 0
-    t = mkLbl(g, "", 120, 146, 1600, 70, "b", 700, 54, "0xF7F5FAFF")
-    t.font = p5Font(700, 54)
+    t = mkLbl(g, "", 120, 146, 1600, 70, "b", 700, 54, m.P.tx)
+    t.font = p5Font(700, 54, "h")
     t.maxLines = 1
-    s = mkLbl(g, "", 120, 222, 1500, 36, "b", 600, 28, "0xB4ADC4FF")
+    s = mkLbl(g, "", 120, 222, 1500, 36, "b", 600, 28, m.P.mut)
     s.font = p5Font(600, 28)
     pg.info = {g: g, t: t, s: s}
 end sub
@@ -605,32 +608,43 @@ sub p5HeroBuild(pg as Object)
     h.bgB.opacity = 0
     h.front = 0
     h.want = ""
-    h.scrim = mkPoster(g, "pkg:/images/p5/scrim_hero.png", 0, 0, 1920, 1080, "scaleToFill")
-    h.dim = mkRect(g, 0, 0, 1920, 1080, "0x0B0912FF")
+    h.scrim = mkPoster(g, m.P.scrH, 0, 0, 1920, 1080, "scaleToFill")
+    h.scrim.blendColor = m.P.scrC
+    h.dim = mkRect(g, 0, 0, 1920, 1080, m.P.bg)
     h.dim.opacity = 0
     c = g.createChild("Group")
     h.copy = c
-    h.badge = mkPoster(c, "pkg:/images/p5/onair.png", 120, 238, 171, 36, "scaleToFit")
+    ' ON THE AIR: Prism's pre-rendered badge, or the theme's live colour + a label (5.0.3)
+    h.badge = c.createChild("Group")
+    h.badge.translation = [120, 238]
+    if m.P.onair <> ""
+        mkPoster(h.badge, m.P.onair, 0, 0, 171, 36, "scaleToFit")
+    else
+        bp = mkPoster(h.badge, m.P.badge, 0, 0, 186, 36, "scaleToFill")
+        bp.blendColor = m.P.live
+        bl = mkLbl(h.badge, Chr(9679) + " ON THE AIR", 0, 0, 186, 36, "b", 700, 20, m.P.liveTx, "center", "center")
+        bl.font = p5Font(700, 20)
+    end if
     h.badge.visible = false
     h.logo = mkPoster(c, "", 120, 236, 360, 120, "scaleToFit")
-    h.kick = mkLbl(c, "", 120, 290, 1100, 34, "b", 700, 24, "0xFF2E7EFF")
+    h.kick = mkLbl(c, "", 120, 290, 1100, 34, "b", 700, 24, m.P.ac)
     h.kick.font = p5Font(700, 24)
-    h.title = mkLbl(c, "", 120, 330, 1050, 180, "b", 700, 72, "0xF7F5FAFF")
-    h.title.font = p5Font(700, 72)
+    h.title = mkLbl(c, "", 120, 330, 1050, 180, "b", 700, 72, m.P.tx)
+    h.title.font = p5Font(700, 72, "h")
     h.title.wrap = true
     h.title.maxLines = 2
     ' height 0 = the label sizes to its text, so boundingRect() gives the real height for the layout below
     h.title.height = 0
-    h.meta = mkLbl(c, "", 120, 520, 1100, 36, "b", 600, 26, "0xD9D3E6FF")
+    h.meta = mkLbl(c, "", 120, 520, 1100, 36, "b", 600, 26, m.P.meta)
     h.meta.font = p5Font(600, 26)
-    h.desc = mkLbl(c, "", 120, 566, 980, 110, "b", 400, 26, "0xB4ADC4FF")
+    h.desc = mkLbl(c, "", 120, 566, 980, 110, "b", 400, 26, m.P.mut)
     h.desc.font = p5Font(400, 26)
     h.desc.wrap = true
     h.desc.maxLines = 3
     h.desc.height = 0
-    h.trk = mkRect(c, 120, 0, 520, 6, "0xFFFFFF33")
-    h.bar = mkRect(c, 120, 0, 10, 6, "0xFF2E7EFF")
-    h.left = mkLbl(c, "", 660, 0, 800, 30, "b", 600, 22, "0xD9D3E6FF")
+    h.trk = mkRect(c, 120, 0, 520, 6, cbAlpha(m.P.tx, 0.2))
+    h.bar = mkRect(c, 120, 0, 10, 6, m.P.ac)
+    h.left = mkLbl(c, "", 660, 0, 800, 30, "b", 600, 22, m.P.meta)
     h.left.font = p5Font(600, 22)
     h.btn = []
     ' 5.0.2: both looks are made (and loaded) once, so a focus change only flips visibility: never a blank or unstyled
@@ -639,7 +653,9 @@ sub p5HeroBuild(pg as Object)
     for i = 0 to 1
         bg = c.createChild("Group")
         bp = mkPoster(bg, "pkg:/images/p5/btn_sec.png", 0, 0, 280, 72, "scaleToFill")
-        bf = mkPoster(bg, "pkg:/images/p5/btn_pri_f.png", -18, -18, 316, 108, "scaleToFill")
+        ' focused: the theme's button gradient with its ring + glow (5.0.3; Prism = ember -> magenta -> violet)
+        bf = mkPoster(bg, m.P.prif, -18, -18, 316, 108, "scaleToFill")
+        bf.blendColor = m.P.priB
         bf.visible = false
         bl = mkLbl(bg, "", 0, 0, 280, 72, "b", 700, 26, "0xFFFFFFFF", "center", "center")
         bl.font = p5Font(700, 26)
@@ -647,7 +663,7 @@ sub p5HeroBuild(pg as Object)
     end for
     h.dots = []
     for i = 0 to 5
-        h.dots.push(mkRect(c, 120 + i * 34, 0, 22, 6, "0xFFFFFF44"))
+        h.dots.push(mkRect(c, 120 + i * 34, 0, 22, 6, cbAlpha(m.P.tx, 0.27)))
     end for
     pg.hero = h
 end sub
@@ -757,8 +773,8 @@ sub p5HeroSet(pg as Object)
         d = h.dots[i]
         d.visible = (ev = invalid and n > 1 and i < n)
         d.translation = [120 + 2 * 304 + 24 + i * 34, y + 33]
-        d.color = "0xFFFFFF44"
-        if i = pg.hi then d.color = "0xFF2E7EFF"
+        d.color = cbAlpha(m.P.tx, 0.27)
+        if i = pg.hi then d.color = m.P.ac
     end for
     p5HeroImg(h, img)
 end sub
@@ -790,11 +806,11 @@ sub p5HeroBtns(pg as Object)
             b.p.visible = not foc
             if foc
                 b.p.opacity = 1.0
-                b.l.color = "0xFFFFFFFF"
+                b.l.color = m.P.on
                 b.g.scale = [1.04, 1.04]
             else
                 b.p.opacity = 0.75
-                b.l.color = "0xD9D3E6FF"
+                b.l.color = m.P.meta
                 b.g.scale = [1.0, 1.0]
             end if
             b.g.scaleRotateCenter = [140, 36]

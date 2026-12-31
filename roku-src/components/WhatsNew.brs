@@ -55,11 +55,9 @@ end sub
 function wnLay(g as Object, d as Object, x as Double, y as Double, w as Double, sc as Double) as Double
     y0 = y
     ' 5.0.1: the CABLE is ABLE lockup on top
-    if m.T.id = "prism"
-        ' the CABLE is ABLE lockup (the logo's own letterforms, gradient "is", prism underline), pre-rendered
-        mkPoster(g, "pkg:/images/logo/cable-is-able.png", x, y, Int(480 * sc), Int(56 * sc))
-        y = y + Int(96 * sc)
-    end if
+    ' the CABLE is ABLE lockup (the logo's own letterforms, gradient "is", prism underline), pre-rendered; every theme (5.0.3)
+    mkPoster(g, "pkg:/images/logo/cable-is-able.png", x, y, Int(480 * sc), Int(56 * sc))
+    y = y + Int(96 * sc)
     ver = cbStr(d.version)
     mkLbl(g, "UPDATE " + ver, x, y, w, 0, "b", 900, Int(20 * sc), tc("accent"))
     y = y + Int(34 * sc)

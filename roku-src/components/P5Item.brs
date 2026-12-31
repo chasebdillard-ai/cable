@@ -1,6 +1,10 @@
 ' Cable 5.0 (Prism) card. Sizes come from the list (width / height); the art is decoded at the card's size
 ' (loadWidth / loadHeight), so a 200x300 poster never costs more texture memory than it needs.
 sub init()
+    ' 5.0.3: the theme (UI.brs p5ThemeSet -> m.global.p5th): colours, tinted art, fonts. A theme change rebuilds the lists,
+    ' so each card reads it once here.
+    m.th = p5ItemTheme()
+    th = m.th
     m.fb = m.top.createChild("Poster")
     m.fb.loadDisplayMode = "scaleToFill"
     m.fbL = m.top.createChild("Label")
@@ -8,55 +12,75 @@ sub init()
     m.fbL.maxLines = 4
     m.fbL.horizAlign = "center"
     m.fbL.vertAlign = "center"
-    m.fbL.color = "0xF7F5FAFF"
+    m.fbL.color = th.tx
     m.img = m.top.createChild("Poster")
     m.img.loadDisplayMode = "scaleToFill"
     m.img.observeField("loadStatus", "onImg")
     m.rank = m.top.createChild("Poster")
     m.rank.loadDisplayMode = "scaleToFit"
     m.scrim = m.top.createChild("Poster")
-    m.scrim.uri = "pkg:/images/p5/scrim_b.png"
+    m.scrim.uri = th.scrB
+    m.scrim.blendColor = th.scrC
     m.scrim.loadDisplayMode = "scaleToFill"
     m.logo = m.top.createChild("Poster")
     m.logo.loadDisplayMode = "scaleToFit"
     m.badge = m.top.createChild("Poster")
-    m.badge.uri = "pkg:/images/p5/live.png"
+    if th.badge = ""
+        m.badge.uri = "pkg:/images/p5/live.png"
+    else
+        ' themed LIVE badge: the theme's live colour + a label
+        m.badge.uri = th.badge
+        m.badge.blendColor = th.live
+    end if
+    m.badgeL = m.top.createChild("Label")
+    m.badgeL.text = "LIVE"
+    m.badgeL.color = th.liveTx
+    m.badgeL.horizAlign = "center"
+    m.badgeL.vertAlign = "center"
+    m.badgeL.visible = false
     m.t1 = m.top.createChild("Label")
-    m.t1.color = "0xF7F5FAFF"
+    m.t1.color = th.tx
     m.t1.wrap = true
     m.t1.maxLines = 2
     m.t2 = m.top.createChild("Label")
-    m.t2.color = "0xB4ADC4FF"
+    m.t2.color = th.mut
     m.trk = m.top.createChild("Rectangle")
     m.trk.color = "0xFFFFFF33"
     m.bar = m.top.createChild("Rectangle")
-    m.bar.color = "0xFF2E7EFF"
+    m.bar.color = th.ac
     m.corners = m.top.createChild("Poster")
-    m.corners.uri = "pkg:/images/p5/corners.9.png"
+    m.corners.uri = th.cornU
+    m.corners.blendColor = th.cornB
+    m.corners.visible = th.corn
     m.ring = m.top.createChild("Poster")
-    m.ring.uri = "pkg:/images/p5/ring.9.png"
+    m.ring.uri = th.ringU
+    m.ring.blendColor = th.ringB
     m.ring.visible = false
     ' 5.0.2: the border that cannot fail to draw (plain Rectangles), on top of everything in the card
     m.bd = []
     for i = 0 to 3
         r = m.top.createChild("Rectangle")
-        r.color = "0xFF2E7EFF"
+        r.color = th.ring
         r.visible = false
         m.bd.push(r)
     end for
     m.on = false
     m.f1 = CreateObject("roSGNode", "Font")
-    m.f1.uri = "pkg:/fonts/inter-700.ttf"
+    m.f1.uri = th.f700
     m.f1.size = 26
     m.f2 = CreateObject("roSGNode", "Font")
-    m.f2.uri = "pkg:/fonts/inter-600.ttf"
+    m.f2.uri = th.f600
     m.f2.size = 20
     m.f3 = CreateObject("roSGNode", "Font")
-    m.f3.uri = "pkg:/fonts/inter-700.ttf"
+    m.f3.uri = th.f700
     m.f3.size = 24
+    m.f4 = CreateObject("roSGNode", "Font")
+    m.f4.uri = th.f700
+    m.f4.size = 17
     m.t1.font = m.f1
     m.t2.font = m.f2
     m.fbL.font = m.f3
+    m.badgeL.font = m.f4
     m.c = invalid
     m.kind = ""
 end sub
@@ -97,7 +121,8 @@ sub draw()
     if k = "top10"
         x0 = w - Int(h * 2 / 3)
         m.rank.visible = true
-        m.rank.uri = "pkg:/images/p5/n" + c.rank.toStr() + ".png"
+        m.rank.uri = m.th.nU + c.rank.toStr() + ".png"
+        m.rank.blendColor = m.th.nB
         m.rank.translation = [-6, h * 0.18]
         m.rank.width = x0 + 26
         m.rank.height = h * 0.82
@@ -108,9 +133,9 @@ sub draw()
     cw = w - x0
     ' fallback card (shows until the art loads, and stays when there is none)
     if w - x0 > h
-        m.fb.uri = "pkg:/images/p5/card_w.jpg"
+        m.fb.uri = m.th.cardW
     else
-        m.fb.uri = "pkg:/images/p5/card_p.jpg"
+        m.fb.uri = m.th.cardP
     end if
     m.fb.translation = [x0, 0]
     m.fb.width = cw
@@ -134,6 +159,7 @@ sub draw()
     m.scrim.visible = false
     m.logo.visible = false
     m.badge.visible = false
+    m.badgeL.visible = false
     m.t1.visible = false
     m.t2.visible = false
     m.trk.visible = false
@@ -157,7 +183,7 @@ sub draw()
         m.t2.text = c.sub
         m.fbL.visible = false
     else if k = "live"
-        m.fb.uri = "pkg:/images/p5/card_w.jpg"
+        m.fb.uri = m.th.cardW
         m.img.visible = false
         m.logo.visible = true
         m.logo.uri = c.img
@@ -170,6 +196,12 @@ sub draw()
         m.badge.translation = [w - 84, 24]
         m.badge.width = 60
         m.badge.height = 32
+        if m.th.badge <> ""
+            m.badgeL.visible = true
+            m.badgeL.translation = [w - 84, 24]
+            m.badgeL.width = 60
+            m.badgeL.height = 32
+        end if
         m.t1.visible = true
         m.t1.wrap = true
         m.t1.maxLines = 2
@@ -255,6 +287,29 @@ sub onFocus()
     end for
     m.top.scale = [sc, sc]
     m.img.blendColor = lk.blend
-    m.fb.blendColor = lk.blend
+    ' the fallback card is tinted with the theme's card colour (white art), dimmed the same way when not focused
+    if m.th.cardB = "0xFFFFFFFF" then m.fb.blendColor = lk.blend else m.fb.blendColor = p5Dim(m.th.cardB, lk.on)
     m.logo.blendColor = lk.blend
 end sub
+
+' 5.0.3: the theme the app published (UI.brs p5ThemeSet); Prism when there is none (the brs tests, an early card)
+function p5ItemTheme() as Object
+    th = invalid
+    g = m.global
+    if g <> invalid and g.hasField("p5th") then th = g.p5th
+    if type(th) = "roAssociativeArray" and th.ringU <> invalid then return th
+    pi = "pkg:/images/p5/"
+    return {tx: "0xF7F5FAFF", mut: "0xB4ADC4FF", ac: "0xFF2E7EFF", ring: "0xFF2E7EFF", live: "0xFF2E7EFF", liveTx: "0xFFFFFFFF", scrB: pi + "scrim_b.png", scrC: "0xFFFFFFFF", badge: "", cornU: pi + "corners.9.png", cornB: "0xFFFFFFFF", corn: true, ringU: pi + "ring.9.png", ringB: "0xFFFFFFFF", nU: pi + "n", nB: "0xFFFFFFFF", cardP: pi + "card_p.jpg", cardW: pi + "card_w.jpg", cardB: "0xFFFFFFFF", f700: "pkg:/fonts/inter-700.ttf", f600: "pkg:/fonts/inter-600.ttf"}
+end function
+
+' the tint of a themed fallback card: its colour, a little darker when the card is not focused (like the art's dimming)
+function p5Dim(c as String, on as Boolean) as String
+    if on then return c
+    out = "0x"
+    for i = 0 to 2
+        v = Int(Val(Mid(c, 3 + i * 2, 2), 16) * 0.78)
+        d = "0123456789ABCDEF"
+        out = out + Mid(d, Int(v / 16) + 1, 1) + Mid(d, (v mod 16) + 1, 1)
+    end for
+    return out + "FF"
+end function

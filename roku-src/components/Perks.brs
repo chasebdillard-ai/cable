@@ -180,11 +180,12 @@ sub perksClear()
 end sub
 
 ' Cable+ ended on this Roku (code removed / revoked, account's Cable+ over, signed out): member themes go back to the default
+' (4.3 behavior; 5.0.3: the default is Prism, saved in the 5.x key)
 sub perksLapse()
     if m.pset <> invalid and m.T <> invalid and m.T.member = 1
-        m.pset.theme = "modern"
+        m.pset.th5 = "prism"
         pdSave()
-        themeSet("modern")
+        themeSet("prism")
         restyle()
     end if
 end sub
@@ -317,11 +318,7 @@ sub perksDraw(md as Object)
     end for
     ' program
     ' 5.0.1: the Prism Cable+ logo (CABLE + the gradient plus tile) instead of typed text
-    if m.T.id = "prism"
-        mkPoster(g, "pkg:/images/logo/cableplus-prism.png", 938, 206, 268, 44)
-    else
-        mkLbl(g, "Cable+", 938, 214, 600, 34, "b", 700, 26, tc("txt"))
-    end if
+    mkPoster(g, "pkg:/images/logo/cableplus-prism.png", 938, 206, 268, 44)
     price = "$8"
     if m.perksCfg <> invalid and m.perksCfg.price <> invalid then price = cbStr(m.perksCfg.price)
     pl = "$8 for 31 days " + Chr(183) + " $20 for 3 months " + Chr(183) + " $55 for a year"
@@ -516,6 +513,23 @@ sub themePreview(g as Object, t as Object, x as Double, y as Double, w as Double
         mkLbl(g, "Your colors, your font", x + 12, y + 72, w, 22, "b", 600, 14, cbCol(c.tx))
         return
     end if
+    if cbTrue(t.gen)
+        ' 5.0.3: Prism and Cable Porcelain are generated looks: a mini Prism rail in their own palette
+        P = m.p5th[t.id]
+        if P = invalid then P = m.p5th["prism"]
+        mkRect(g, x, y, w, h, P.bg)
+        mkLbl(g, "CABLE", x + 12, y + 8, 200, 20, "b", 800, 13, P.tx)
+        mkLbl(g, Chr(9679) + " LIVE", x + w - 130, y + 8, 118, 20, "b", 800, 12, P.live, "right")
+        for i = 0 to 3
+            cx = x + 12 + i * 82
+            if i = 0
+                mkShape(g, "r6", cx - 3, y + 35, 78, 62, P.ring)
+            end if
+            mkShape(g, "r6", cx, y + 38, 72, 56, P.card2)
+        end for
+        mkShape(g, "r6", x + 12, y + 98, 120, 4, P.ac)
+        return
+    end if
     tc0 = t.c
     mkLbl(g, "CABLE GUIDE", x + 10, y + 6, 200, 20, "b", 800, 12, tc0.txt)
     mkLbl(g, Chr(9679) + " LIVE 8:00P", x + w - 130, y + 6, 120, 20, "b", 800, 12, tc0.accent, "right")
@@ -586,7 +600,7 @@ function themeKey(md as Object, k as String) as Boolean
 end function
 
 sub themeApply(id as String)
-    m.pset.theme = id
+    m.pset.th5 = id
     pdSave()
     themeSet(id)
     restyle()

@@ -133,7 +133,9 @@ end function
 
 sub upNextDraw(md as Object)
     g = md.body
-    mkPoster(g, "pkg:/images/p5/scrim_hero.png", 0, 0, 1920, 1080, "scaleToFill")
+    ' 5.0.3: themed like the billboard (m.P: scrim in the page colour, the theme's buttons, ring and card)
+    sc = mkPoster(g, m.P.scrH, 0, 0, 1920, 1080, "scaleToFill")
+    sc.blendColor = m.P.scrC
     bl = upNextBtns(md)
     x = 120
     y = 560
@@ -154,16 +156,30 @@ sub upNextDraw(md as Object)
         if b.a <> "rec"
             foc = (md.sel = i)
             u = "pkg:/images/p5/btn_sec.png"
+            bc = "0xFFFFFFFF"
+            col = m.P.tx
             gx = 0
-            if b.a = "play" then u = "pkg:/images/p5/btn_pri.png"
+            if b.a = "play"
+                u = m.P.pri
+                bc = m.P.priB
+                col = m.P.on
+            end if
             if foc
                 gx = 18
-                u = "pkg:/images/p5/btn_sec_f.png"
-                if b.a = "play" then u = "pkg:/images/p5/btn_pri_f.png"
+                if b.a = "play"
+                    u = m.P.prif
+                else if m.P.art = "prism"
+                    u = "pkg:/images/p5/btn_sec_f.png"
+                    col = "0x0B0912FF"
+                else
+                    ' focused secondary: a solid pill in the theme's text colour, the label in the page colour
+                    u = "pkg:/images/p5/w_pill_f.png"
+                    bc = m.P.tx
+                    col = m.P.bg
+                end if
             end if
-            mkPoster(g, u, bx - gx, by - gx, 280 + 2 * gx, 72 + 2 * gx, "scaleToFill")
-            col = "0xFFFFFFFF"
-            if foc and b.a <> "play" then col = "0x0B0912FF"
+            bp = mkPoster(g, u, bx - gx, by - gx, 280 + 2 * gx, 72 + 2 * gx, "scaleToFill")
+            bp.blendColor = bc
             mkLbl(g, b.l, bx, by, 280, 72, "b", 700, 26, col, "center", "center")
             bx = bx + 304
         end if
@@ -174,8 +190,12 @@ sub upNextDraw(md as Object)
         ry = 470
         mkLbl(g, "You might also like", rx, ry, 400, 34, "b", 700, 24, tc("txt2"))
         foc = (md.sel = ri)
-        if foc then mkPoster(g, "pkg:/images/p5/ring.9.png", rx - 18, ry + 44 - 18, 240 + 36, 360 + 36, "scaleToFill")
-        mkPoster(g, "pkg:/images/p5/card_p.jpg", rx, ry + 44, 240, 360, "scaleToFill")
+        if foc
+            rg = mkPoster(g, m.P.ringU, rx - 18, ry + 44 - 18, 240 + 36, 360 + 36, "scaleToFill")
+            rg.blendColor = m.P.ringB
+        end if
+        cp = mkPoster(g, m.P.cardP, rx, ry + 44, 240, 360, "scaleToFill")
+        cp.blendColor = m.P.cardB
         fl = mkPara(g, md.rec.t, rx + 12, ry + 44, 216, 360, "b", 700, 24, tc("txt"), 4)
         fl.horizAlign = "center"
         fl.vertAlign = "center"
