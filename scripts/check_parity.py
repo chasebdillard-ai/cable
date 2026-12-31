@@ -40,6 +40,8 @@ def serve(root):
 
 def norm(u):
     u = (u or "").split("?v=")[0]
+    if u.startswith(SITE + "mx/archive.org/download/"):
+        u = "https://" + u[len(SITE + "mx/"):]  # Roku feeds play archive.org through the watch media proxy (2026-12-30): same file
     if u.startswith(SITE):
         u = u[len(SITE):]
     return u

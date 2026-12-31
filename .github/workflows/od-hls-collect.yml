@@ -7,7 +7,9 @@ name: On Demand HLS queue (collect finished titles + dispatch more)
 # then dispatches the next titles when the encoder runs are nearly empty. Titles that fail a check are left out.
 on:
   schedule:
-    - cron: "40 */4 * * *"
+    # 2026-12-30: no collect commit (= deploy, which can cut live /mx/ and Roku streams) in prime time 8 PM-midnight ET:
+    # 00:40, 06:40, 10:40, 14:40, 18:40, 22:40 UTC (7:40 PM, 1:40 AM, 5:40 AM, 9:40 AM, 1:40 PM, 5:40 PM EST; +1 h in EDT)
+    - cron: "40 0,6,10,14,18,22 * * *"
   workflow_dispatch:
     inputs:
       dispatch_only: { required: false, default: "0", description: "1 = only feed the encoder, no commit" }

@@ -28,6 +28,31 @@ YT_RE = re.compile(r"^[\w-]{11}$")
 HEVC_RE = re.compile(r"hevc|x265|h\.?265", re.I)
 
 
+
+# 2026-12-30 evening (Chase: archive.org loop channels buffered on Roku + iPhone, outside FAST channels fine): archive.org caps one
+# connection at ~3.5-6.5 Mbps and Roku plays a loop program as one progressive MP4 download, so live archive.org programs in the
+# ch/<id>.json feeds point at the watch Worker media proxy (workers/watch/worker.js mxServe: parallel archive.org range fetches,
+# same bytes, same offsets). The path keeps "archive.org/download/" so Roku cbArt still finds the item's art. Only the files
+# written for Roku change (loop items + override rows); everything else (On Demand, Starting Soon, Continue Watching ids,
+# parity) keeps the archive.org URL. If the proxy can't reach archive.org it answers 302 to the archive.org URL.
+MX_PRE = "https://archive.org/download/"
+MX_RE = re.compile(r"^https://archive\.org/download/[^/#?]+/[^#?]")
+
+
+def mx(u):
+    return SITE + "mx/" + u[len("https://"):] if isinstance(u, str) and MX_RE.match(u) else u
+
+
+def mx_feed(chf):
+    """copy of a ch/<id>.json feed with live archive.org MP4s through the proxy"""
+    o = dict(chf)
+    if chf.get("loop"):
+        lp = dict(chf["loop"])
+        lp["items"] = [[mx(it[0])] + list(it[1:]) for it in chf["loop"]["items"]]
+        o["loop"] = lp
+    o["ov"] = [(r[:3] + [mx(r[3])] + r[4:]) if r[2] == "mp4" else r for r in (chf.get("ov") or [])]
+    return o
+
 def load(name, default=None):
     p = os.path.join(ROOT, name)
     if not os.path.exists(p):
@@ -814,7 +839,7 @@ class Gen(V3, V4):
             guide.append(ent)
             self.v3_feeds[cid] = chf
             with open(os.path.join(OUT, "ch", cid + ".json"), "w", encoding="utf-8") as f:
-                json.dump(chf, f, separators=(",", ":"), ensure_ascii=False)
+                json.dump(mx_feed(chf), f, separators=(",", ":"), ensure_ascii=False)
             written.add(cid + ".json")
         for f in os.listdir(os.path.join(OUT, "ch")):
             if f not in written:
