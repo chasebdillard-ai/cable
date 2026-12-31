@@ -1,13 +1,65 @@
 {
-  "_help": "Live event hero (Home billboard takeover). While a program is ON THE AIR it takes over the billboard if it matches an 'events' entry, or (auto) it is a manual special (live.json ov) at least auto.minMinutes long whose title matches one of auto.match (case-insensitive regex). There is no upcoming/countdown state; it appears at start and drops out at end. events[]: match = regex on the program title, ch = channel id (optional), title = headline to show instead of the program title (the program title becomes the subline, e.g. a marathon), label = extra subline text, ref = catalog title whose art to use, art = image URL, priority = higher wins, hide = true never features it. Set auto.off = true to feature only events listed here.",
+  "_help": "Live event hero (Home billboard takeover). While a program is ON THE AIR it takes over the billboard if it matches an 'events' entry, or (auto) it is a manual special (live.json ov) at least auto.minMinutes long whose title matches one of auto.match (case-insensitive regex). There is no upcoming/countdown state; it appears at start and drops out at end. events[]: match = regex on the program title, ch = channel id (optional), title = headline to show instead of the program title (the program title becomes the subline, e.g. a marathon), label = extra subline text, ref = catalog title whose art to use, art = image URL, priority = higher wins, hide = true never features it. Set auto.off = true to feature only events listed here. promos[]: a stream that is not a channel (never in the guide) shown as the first Home billboard slide with a LIVE badge only while from <= now < until (epoch s): id, title, kicker, sub, desc, art (path under preview/), src (https HLS), off.",
   "auto": {
     "minMinutes": 75,
     "manualOnly": true,
-    "match": ["WrestleMania", "SummerSlam", "Royal Rumble", "Survivor Series", "King of the Ring", "Starrcade", "Halloween Havoc", "Great American Bash", "Slamboree", "Bash at the Beach", "SuperBrawl", "Clash of the Champions", "Wrestle ?Kingdom", "Bound for Glory", "Slammiversary", "Marathon", "Premiere", "Series Finale", "Season Finale", "Special Presentation", "Awards", "Super Bowl", "Pay-Per-View", "Live Event"]
+    "match": [
+      "WrestleMania",
+      "SummerSlam",
+      "Royal Rumble",
+      "Survivor Series",
+      "King of the Ring",
+      "Starrcade",
+      "Halloween Havoc",
+      "Great American Bash",
+      "Slamboree",
+      "Bash at the Beach",
+      "SuperBrawl",
+      "Clash of the Champions",
+      "Wrestle ?Kingdom",
+      "Bound for Glory",
+      "Slammiversary",
+      "Marathon",
+      "Premiere",
+      "Series Finale",
+      "Season Finale",
+      "Special Presentation",
+      "Awards",
+      "Super Bowl",
+      "Pay-Per-View",
+      "Live Event"
+    ]
   },
   "events": [
-    { "match": "^WWE RAW \\| March 31, 2003", "ch": "thewb", "ref": "WWE Monday Night RAW", "priority": 3 },
-    { "match": "^Harry Potter and the ", "ch": "hbo", "title": "Harry Potter Marathon", "priority": 3 },
-    { "match": "^Up Next$", "hide": true }
+    {
+      "match": "^WWE RAW \\| March 31, 2003",
+      "ch": "thewb",
+      "ref": "WWE Monday Night RAW",
+      "priority": 3
+    },
+    {
+      "match": "^Harry Potter and the ",
+      "ch": "hbo",
+      "title": "Harry Potter Marathon",
+      "priority": 3
+    },
+    {
+      "match": "^Up Next$",
+      "hide": true
+    }
+  ],
+  "promos": [
+    {
+      "id": "tsq-nye-2027",
+      "title": "Times Square Live",
+      "kicker": "LIVE",
+      "sub": "New Year's Eve 2027 · Live from Times Square through the ball drop",
+      "desc": "Commercial-free coverage of the celebration with hosts Jonathan Bennett and Jeremy Hassell, live through midnight.",
+      "art": "art/promo/times-square-live-2027.jpg",
+      "src": "https://video-nye.blivenyc.com/004356-035101-blive-24_mjnq/hls/desktop-playlist.m3u8",
+      "from": 1798758000,
+      "until": 1798781400,
+      "_note": "Official Times Square Alliance webcast (balldropshere.com embed source). Home billboard only, not a channel. 6:00 PM ET Dec 31 to 12:30 AM ET Jan 1."
+    }
   ]
 }

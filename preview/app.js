@@ -661,8 +661,46 @@
 
   /* ---------- hero ---------- */
   var heroTimer = 0;
+  /* ---------- time-gated promo slides (config/featured-live.json "promos") ----------
+     A promo is a stream that is not a channel (never in the guide): { id, title, sub, kicker, art, src (https HLS), from, until (epoch s) }.
+     It shows on the Home billboard (first slide, LIVE badge) only while from <= now < until, then drops off by itself. */
+  function promosNow() { var c = (LH && LH.cfg) || {}, t = now(); return (c.promos || []).filter(function (p) { return p && p.src && /^https:/.test(p.src) && +p.from <= t && t < +p.until && !p.off; }); }
+  function promoSlide(p, on, cls) {
+    return '<div class="hero-slide promo' + (cls || "") + (on ? " on" : "") + '" data-until="' + (+p.until) + '">' +
+      '<div class="hero-bg" style="background-image:url(\'' + esc(U5(p.art || "")) + '\')"></div>' +
+      '<div class="hero-copy"><div class="onair"><i></i>' + esc(p.kicker || "LIVE") + "</div>" +
+      '<h1 class="hero-title' + (String(p.title).length > 26 ? " long" : "") + '">' + esc(p.title) + "</h1>" +
+      (p.sub ? '<div class="lv-sub">' + esc(p.sub) + "</div>" : "") + (p.desc ? '<div class="hero-sum lv-d">' + esc(p.desc) + "</div>" : "") +
+      '<div class="btns"><button class="btn pri" data-promo="' + esc(p.id) + '"><span class="ldot"></span>Watch Live</button></div></div></div>';
+  }
+  function playPromo(id) {
+    var p = promosNow().filter(function (x) { return x.id === id; })[0];
+    if (!p) { toast("This live event has ended"); return; }
+    X.playVod("promo-" + p.id, { src: p.src, ti: p.title, su: p.sub || "", k: "live", ref: "promo-" + p.id });
+    var st = P; if (!st || st.live) return;
+    st.el.classList.add("promo-live");
+    $$('[data-pa="rw"],[data-pa="ff"]', st.el).forEach(function (b) { b.remove(); });
+    var bot = $(".p-bot", st.el); if (bot) bot.innerHTML = '<div class="p-live"><div class="nowt"><span class="live">LIVE</span><b>' + esc(p.title) + "</b><small>" + esc(p.sub || "") + "</small></div></div>";
+    st.timers.push(setTimeout(function () { if (P === st) goBack(); }, Math.max(60, (+p.until + 900 - now())) * 1000));
+  }
+  function promoExpire() {   /* drop promo slides whose window has passed (page left open past the end) */
+    var h = $("#hero"); if (!h) return;
+    var t = now(), gone = $$(".hero-slide.promo", h).filter(function (s) { return +s.getAttribute("data-until") <= t; });
+    if (!gone.length) return;
+    var norm = $(".hero-norm", h), wasOn = false;
+    gone.forEach(function (s) { if (s.classList.contains("on")) wasOn = true; var inNorm = norm && norm.contains(s), k = inNorm ? $$(".hero-slide", norm).indexOf(s) : -1; s.remove(); if (k >= 0) { var d = $$(".hero-dots button", norm)[k]; if (d) d.remove(); } });
+    if (norm) {
+      var sl = $$(".hero-slide", norm), ds = $$(".hero-dots button", norm);
+      sl.forEach(function (s, i) { s.setAttribute("data-i", i); if (wasOn) s.classList.toggle("on", !i); });
+      ds.forEach(function (d, i) { d.setAttribute("data-hdot", i); d.setAttribute("aria-label", "Slide " + (i + 1) + " of " + ds.length); if (wasOn) { d.classList.toggle("on", !i); d.setAttribute("aria-selected", i ? "false" : "true"); } });
+      if (sl.length < 2) $$(".hero-dots,.harr", norm).forEach(function (e) { e.remove(); });
+      if (!h.classList.contains("on-air")) heroStart();
+    }
+    var box = $("#hero-live", h); if (box && !$(".hero-slide.on", box)) { var f = $(".hero-slide", box); if (f) f.classList.add("on"); }
+  }
   function heroHtml(items, kick) {
-    var slides = items.map(function (it, i) {
+    var pr = kick === "" ? promosNow() : [];
+    var slides = pr.map(function (p, i) { return promoSlide(p, !i); }).join("") + items.map(function (it, j) { var i = j + pr.length;
       var bg = it.bg, isP = !bg;
       var meta = [];
       if (it.r) meta.push('<span class="mchip star">★ ' + it.r.toFixed(1) + "</span>");
@@ -682,8 +720,8 @@
         '<div class="btns"><button class="btn pri" data-play="' + it.id + '">' + ICON.play + "Play</button>" +
         '<a class="btn sec" href="' + href + '">' + ICON.info + "More Info</a></div></div></div>";
     }).join("");
-    var n = items.length;
-    var dots = n > 1 ? '<div class="hero-dots" role="tablist" aria-label="Featured">' + items.map(function (_, i) { return '<button type="button" tabindex="-1" role="tab" class="hnav' + (i ? "" : " on") + '" data-hdot="' + i + '" aria-selected="' + (i ? "false" : "true") + '" aria-label="Slide ' + (i + 1) + " of " + n + '"><i></i></button>'; }).join("") + "</div>" +
+    var all = pr.concat(items), n = all.length;
+    var dots = n > 1 ? '<div class="hero-dots" role="tablist" aria-label="Featured">' + all.map(function (_, i) { return '<button type="button" tabindex="-1" role="tab" class="hnav' + (i ? "" : " on") + '" data-hdot="' + i + '" aria-selected="' + (i ? "false" : "true") + '" aria-label="Slide ' + (i + 1) + " of " + n + '"><i></i></button>'; }).join("") + "</div>" +
       '<button type="button" tabindex="-1" class="hnav harr prev" data-hstep="-1" aria-label="Previous">' + ICON.chev + '</button><button type="button" tabindex="-1" class="hnav harr next" data-hstep="1" aria-label="Next">' + ICON.chev + "</button>" : "";
     return '<section class="hero" id="hero"><div class="hero-norm' + (n > 1 ? " swipe" : "") + '">' + slides + dots + '</div><div class="hero-live" id="hero-live" hidden></div></section>';
   }
@@ -1728,6 +1766,7 @@
 
   /* ---------- global events ---------- */
   D.addEventListener("click", function (e) {
+    var pb = e.target.closest && e.target.closest("[data-promo]"); if (pb) { e.preventDefault(); playPromo(pb.getAttribute("data-promo")); return; }
     var b = e.target.closest("[data-play],[data-ch],[data-ep],[data-resume],[data-list],[data-cat],[data-at],#devopen");
     if (!b || b.closest("#pl")) return;
     if (b.id === "devopen") return devPicker(true);
@@ -1875,6 +1914,7 @@
   function left(sec) { var m = Math.max(1, Math.round(sec / 60)); return (m >= 60 ? Math.floor(m / 60) + "h " + (m % 60 < 10 ? "0" : "") + m % 60 + "m" : m + " min") + " left"; }
   function liveHeroCheck() {
     var h = $("#hero"); if (!h || !D.body.contains(h)) { clearInterval(LH.timer); return; }
+    promoExpire();
     var t = now(), hr = Math.floor(t / 3600) * 3600;
     liveCfg().then(function (cfg) {
       /* pinned events on a named channel read that channel's own schedule, so a long special is found for its whole run */
@@ -1890,7 +1930,7 @@
   }
   function renderLiveHero(h, x) {
     var box = $("#hero-live", h);
-    if (!x) { if (LH.key) { LH.key = ""; h.classList.remove("on-air"); box.hidden = true; box.innerHTML = ""; heroStart(); } return; }
+    if (!x) { if (LH.key) { LH.key = ""; clearInterval(LH.rot); h.classList.remove("on-air"); box.hidden = true; box.innerHTML = ""; heroStart(); } return; }
     var t = now(), pct = Math.min(100, Math.max(0, (t - x.s) / (x.e - x.s) * 100)), key = x.ch + x.s;
     var info = left(x.e - t) + " · ends " + localET(x.e);
     if (LH.key === key) { var b = $(".lv-prog i", box), tx = $(".lv-prog span", box); if (b) b.style.width = pct.toFixed(2) + "%"; if (tx) tx.textContent = info; return; }
@@ -1909,6 +1949,19 @@
       (sub ? '<div class="lv-sub">' + esc(sub) + "</div>" : "") + (x.d ? '<div class="hero-sum lv-d">' + esc(x.d) + "</div>" : "") +
       '<div class="lv-prog"><div class="bar"><i style="width:' + pct.toFixed(2) + '%"></i></div><span>' + esc(info) + "</span></div>" +
       '<div class="btns"><button class="btn pri" data-ch="' + esc(x.ch) + '"><span class="ldot"></span>Watch Live</button><a class="btn sec" href="#/live">' + ICON.guide + "Full Guide</a></div></div></div>";
+    /* a promo (e.g. a live event that is not a channel) that is on now rotates with the on-air special instead of hiding */
+    var pr = promosNow(); clearInterval(LH.rot);
+    if (pr.length) {
+      var cur = $(".hero-slide", box); cur.classList.remove("on");
+      box.insertAdjacentHTML("afterbegin", pr.map(function (p, i) { return promoSlide(p, !i, " lv"); }).join(""));
+      LH.rot = setInterval(function () {
+        if (!D.body.contains(box)) return clearInterval(LH.rot);
+        if (D.hidden || (IS_TV && box.contains(D.activeElement))) return;
+        var ss = $$(".hero-slide", box); if (ss.length < 2) return;
+        var k = 0; ss.forEach(function (s, i) { if (s.classList.contains("on")) k = i; });
+        ss[k].classList.remove("on"); ss[(k + 1) % ss.length].classList.add("on");
+      }, 8000);
+    }
     box.hidden = false; h.classList.add("on-air"); clearTimeout(heroTimer);
   }
 
@@ -1948,7 +2001,8 @@
     J("art.json")["catch"](function () { return { s: {}, m: {} }; }),
     J(RV + "guide.json")["catch"](function () { return { ch: [] }; }),
     J("art/titles.json")["catch"](function () { return { t: {} }; }),
-    loadAvatars()
+    loadAvatars(),
+    liveCfg().then(function (c) { LH.cfg = c || {}; })
   ]).then(function (r) {
     S.tl = r[5].t || {};
     build(r[0], r[1], r[2], r[3], r[4]);
