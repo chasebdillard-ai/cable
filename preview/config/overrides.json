@@ -1,0 +1,18 @@
+{
+  "_help": [
+    "Chase's manual corrections for the Cable v5 preview. One line per title. These win over everything else.",
+    "genres: key = 'tv/<id>' or 'movies/<id>' (ids are in taxonomy.json: comedy, drama, crime, action, scifi, reality, kids,",
+    "  animation, anime, horror, docs, wrestling, sports, talk, news, classics / movies: action, comedy, drama, thriller, horror,",
+    "  scifi, crime, romance, kids, animation, holiday, sports, docs, music, war, classics).",
+    "hubs: key = hub id from hubs.json (hbo, nick, cartoon, disney, wrestling, mtv, comedycentral, marvel, dc, nbc, cbs, abc, vh1,",
+    "  lifetime, boomerang, syfy, ae, spike, fx, kidswb, foxkids, powerrangers, thewb, upn, bet, g4, xsports, combat).",
+    "'add' forces a title in, 'remove' forces it out. Write movies as \"Name (Year)\" (year optional = every year), series by name.",
+    "Examples:  \"movies/kids\": {\"remove\": [\"Friday (1995)\"]}   \"hbo\": {\"add\": [\"The Sopranos\"]}",
+    "After editing, run: python3 scripts/preview_taxonomy.py   (rewrites the title lists in taxonomy.json + hubs.json)."
+  ],
+  "genres": {
+    "movies/kids": {"add": [], "remove": ["Friday (1995)", "Next Friday (2000)", "Friday After Next (2002)"]}
+  },
+  "hubs": {
+  }
+}
