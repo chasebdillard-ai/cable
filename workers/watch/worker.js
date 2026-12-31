@@ -334,10 +334,167 @@ async function tubiProxy(request, target, origin) {
   return new Response(request.method === "HEAD" ? null : r.body, { status: r.status, headers: oh });
 }
 
+// /mx/archive.org/download/<item>/<file> (2026-12-30 evening, Chase: archive.org loops buffered on Roku + iPhone while outside
+// FAST channels played fine). archive.org caps ONE connection at roughly 3.5-6.5 Mbps, and our loop programs are single-connection
+// progressive MP4 downloads, so on a home connection they stalled. This path serves the same file, byte for byte, by fetching each
+// client byte range from archive.org as several parallel sub-ranges (MX_W pieces of MX_CS bytes in flight) and streaming them back
+// in order: one client connection gets several archive.org connections' worth of speed.
+//  - only archive.org: the path IS the archive.org URL minus "https://" (so Roku cbArt / app.js still see archive.org/download/)
+//  - correct 200/206/416, Content-Range, Content-Length, Accept-Ranges, Content-Type; HEAD; open-ended and suffix ranges
+//  - archive.org's redirect to the storage node is followed once and remembered per file for MX_TTL (re-resolved on failure)
+//  - each piece is retried (3 tries, resuming where it stopped, re-resolving the node on the 2nd failure)
+//  - whole aligned pieces go to the edge cache (viewers of one channel in one city ask for the same bytes at the same time)
+//  - read-ahead is bounded (MX_W pieces) and paced by the client: a paused player costs at most MX_W*MX_CS of memory
+// Workers Paid plan: 10,000 subrequests per request (1 MB pieces = ~10 GB per response), CPU limit default.
+const MX_CS = 1 << 20, MX_W = 6, MX_TTL = 10 * 60 * 1000, MX_CV = "m1";
+const MX_HOST = /^([a-z0-9-]+\.)*archive\.org$/;
+const mxMemo = new Map(); // rest -> {u, n, ct, at}
+function mxOk(u) { try { const x = new URL(u); return x.protocol === "https:" && MX_HOST.test(x.hostname); } catch (e) { return false; } }
+function mxCors(h) {
+  h.set("Access-Control-Allow-Origin", "*");
+  h.set("Access-Control-Expose-Headers", "Content-Length, Content-Range, Accept-Ranges, Content-Type");
+  return h;
+}
+async function mxResolve(rest, force) {
+  const c = mxMemo.get(rest);
+  if (c && !force && Date.now() - c.at < MX_TTL) return c;
+  let u = "https://archive.org/download/" + rest;
+  for (let hop = 0; hop < 4; hop++) {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10000);
+    let r;
+    try { r = await fetch(u, { redirect: "manual", signal: ac.signal, headers: { Range: "bytes=0-0", "User-Agent": "cable-watch-worker" } }); }
+    finally { clearTimeout(t); }
+    if (r.status >= 300 && r.status < 400 && r.headers.get("Location")) {
+      try { await r.body?.cancel(); } catch (e) {}
+      const nu = new URL(r.headers.get("Location"), u).href;
+      if (!mxOk(nu)) throw { st: 502, m: "redirect off archive.org" };
+      u = nu; continue;
+    }
+    let n = 0;
+    const cr = r.headers.get("Content-Range");
+    if (r.status === 206 && cr) n = +(cr.split("/")[1] || 0);
+    else if (r.status === 200) n = +(r.headers.get("Content-Length") || 0);
+    const ct = r.headers.get("Content-Type") || "video/mp4";
+    try { await r.body?.cancel(); } catch (e) {}
+    if (r.status === 404 || r.status === 403 || r.status === 410) throw { st: r.status, m: "origin " + r.status };
+    if (!n) throw { st: 502, m: "origin status " + r.status };
+    const v = { u, n, ct: /^text\//.test(ct) ? "video/mp4" : ct, at: Date.now() };
+    mxMemo.set(rest, v);
+    if (mxMemo.size > 500) mxMemo.delete(mxMemo.keys().next().value);
+    return v;
+  }
+  throw { st: 502, m: "too many redirects" };
+}
+function mxKey(origin, rest, k) { return new Request(origin + "/mx-c/" + MX_CV + "/" + k + "/" + rest, { method: "GET" }); }
+// one piece [a, b]: fetched in the background, its bytes kept in arrival order; the writer reads them as they come
+function mxPiece(ctx, st, rest, origin, a, b, ac) {
+  const p = { a, b, parts: [], got: 0, done: false, err: null, w: null }, keep = [];
+  const wake = () => { const f = p.w; p.w = null; if (f) f(); };
+  const full = a % MX_CS === 0 && (b + 1) % MX_CS === 0, k = a / MX_CS;
+  p.run = (async () => {
+    if (full) {
+      try {
+        const hit = await caches.default.match(mxKey(origin, rest, k));
+        if (hit) {
+          const buf = new Uint8Array(await hit.arrayBuffer());
+          if (buf.byteLength === b - a + 1) { p.parts.push(buf); p.got = buf.byteLength; p.done = true; p.hit = 1; wake(); return; }
+        }
+      } catch (e) {}
+    }
+    let last = "";
+    for (let i = 0; i < 4 && !ac.signal.aborted; i++) {
+      try {
+        if (i === 2) { const s2 = await mxResolve(rest, true); st.u = s2.u; }
+        const from = a + p.got;
+        const r = await fetch(st.u, { signal: ac.signal, redirect: "manual", headers: { Range: "bytes=" + from + "-" + b, "User-Agent": "cable-watch-worker" } });
+        if (r.status !== 206) { last = "status " + r.status; try { await r.body?.cancel(); } catch (e) {} await new Promise((s) => setTimeout(s, 250 * (i + 1))); continue; }
+        const rd = r.body.getReader();
+        for (;;) {
+          const { done, value } = await rd.read();
+          if (done) break;
+          if (value && value.byteLength) {
+            const room = b - a + 1 - p.got;
+            const v = value.byteLength > room ? value.subarray(0, room) : value;
+            p.parts.push(v); if (full) keep.push(v); p.got += v.byteLength; wake();
+            if (p.got >= b - a + 1) { try { rd.cancel(); } catch (e) {} break; }
+          }
+        }
+        if (p.got >= b - a + 1) {
+          p.done = true; wake();
+          if (full) ctx.waitUntil(caches.default.put(mxKey(origin, rest, k), new Response(new Blob(keep), { headers: { "Content-Type": "application/octet-stream", "Cache-Control": "public, max-age=21600" } })).catch(() => {}));
+          return;
+        }
+        last = "short " + p.got + "/" + (b - a + 1);
+      } catch (e) { last = String(e && e.message || e).slice(0, 80); }
+    }
+    p.err = last || "aborted"; wake();
+  })();
+  return p;
+}
+async function mxServe(request, ctx, url) {
+  const h0 = mxCors(new Headers());
+  if (request.method === "OPTIONS") { h0.set("Access-Control-Allow-Headers", "Range"); h0.set("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS"); return new Response(null, { status: 204, headers: h0 }); }
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("method not allowed", { status: 405, headers: h0 });
+  const rest = url.pathname.slice("/mx/archive.org/download/".length);
+  if (!/^[^/]+\/.+/.test(rest) || rest.includes("..")) return new Response("bad path", { status: 400, headers: h0 });
+  let st;
+  try { st = await mxResolve(rest, false); }
+  catch (e) {
+    // anything we can't resolve goes straight to archive.org (the player follows the redirect: as before the proxy)
+    if (e && e.st >= 500 || !(e && e.st)) return new Response(null, { status: 302, headers: mxCors(new Headers({ Location: "https://archive.org/download/" + rest + url.search, "Cache-Control": "no-store" })) });
+    return new Response("not found", { status: e.st, headers: h0 });
+  }
+  const n = st.n, h = mxCors(new Headers());
+  h.set("Content-Type", st.ct); h.set("Accept-Ranges", "bytes"); h.set("Cache-Control", "public, max-age=3600, no-transform");
+  if (url.searchParams.get("mxinfo") === "1") return Response.json({ node: new URL(st.u).hostname, n, ct: st.ct, age: Math.round((Date.now() - st.at) / 1000) }, { headers: h0 });
+  const rg = (request.headers.get("Range") || "").trim(), m = /^bytes=(\d*)-(\d*)$/.exec(rg);
+  let A = 0, B = n - 1, part = false;
+  if (m && !(m[1] === "" && m[2] === "")) {
+    if (m[1] === "") { A = Math.max(0, n - +m[2]); } else { A = +m[1]; if (m[2] !== "") B = Math.min(+m[2], n - 1); }
+    if (A >= n || A > B) { h.set("Content-Range", "bytes */" + n); return new Response(null, { status: 416, headers: h }); }
+    part = true;
+  }
+  h.set("Content-Length", String(B - A + 1));
+  if (part) h.set("Content-Range", "bytes " + A + "-" + B + "/" + n);
+  const status = part ? 206 : 200;
+  if (request.method === "HEAD") return new Response(null, { status, headers: h });
+  const W = Math.min(16, Math.max(1, +(url.searchParams.get("mxw") || MX_W))), origin = url.origin;
+  const ac = new AbortController(), ts = new TransformStream(), wr = ts.writable.getWriter();
+  // piece edges: to the next MX_CS boundary first, then whole aligned pieces (cacheable), then the tail
+  const edges = [];
+  for (let a = A; a <= B;) { const e = Math.min(B, (Math.floor(a / MX_CS) + 1) * MX_CS - 1); edges.push([a, e]); a = e + 1; }
+  const pump = (async () => {
+    const live = [];
+    let next = 0;
+    const fill = () => { while (next < edges.length && live.length < W) { live.push(mxPiece(ctx, st, rest, origin, edges[next][0], edges[next][1], ac)); next++; } };
+    try {
+      fill();
+      while (live.length) {
+        const p = live[0];
+        let i = 0;
+        for (;;) {
+          while (i < p.parts.length) { const v = p.parts[i]; p.parts[i++] = null; await wr.write(v); }
+          if (p.err) throw new Error("piece " + p.a + ": " + p.err);
+          if (p.done && i >= p.parts.length) break;
+          await new Promise((s) => { p.w = s; if (p.parts.length > i || p.done || p.err) { p.w = null; s(); } });
+        }
+        live.shift(); fill();
+      }
+      await wr.close();
+    } catch (e) {
+      ac.abort();
+      try { await wr.abort(e); } catch (e2) {}
+    }
+  })();
+  ctx.waitUntil(pump);
+  return new Response(ts.readable, { status, headers: h });
+}
+
 export default {
   async fetch(request, env, ctx) {
     odEnv = env;
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/mx/archive.org/download/")) return mxServe(request, ctx, url);
     if (url.pathname === "/od-dbg/f74a00ccec1b") return env.ODLOG.get(env.ODLOG.idFromName("od")).fetch("https://odlog/read");
     const os = url.pathname.match(/^\/od\/([a-z0-9-]{2,40})\/([a-z0-9_-]{1,40}\.ts)$/);
     if (os && (request.method === "GET" || request.method === "HEAD")) {
