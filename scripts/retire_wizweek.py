@@ -79,6 +79,11 @@ def restore(paths, dry):
 
 def main():
     force, dry = "--force" in sys.argv, "--dry-run" in sys.argv
+    # 2026-12-31 (Chase): the app icon is now the Prism CABLE wordmark on every device (brand/icons/, Roku 5.0.2, APK, Tizen,
+    # webOS). Putting the Marble icons back on Jan 3 would undo that, so this retirement is switched off. The Wizarding LOOK still
+    # ends by date on its own (client-side), so nothing else needs this script.
+    if (ROOT / "brand" / "icons" / "icon-512.png").exists() and "--apply" not in sys.argv:
+        print("Prism icons are in place (brand/icons/); Marble icon restore is retired."); return 0
     if "--apply" in sys.argv:
         print("applied wizarding icons in", swap(True, dry)); return 0
     if time.time() * 1000 < END_MS and not force:

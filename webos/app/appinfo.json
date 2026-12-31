@@ -1,6 +1,6 @@
 {
   "id": "io.github.chasebdillardai.cable",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "vendor": "Cable",
   "type": "web",
   "main": "index.html",
@@ -9,8 +9,8 @@
   "largeIcon": "icon130.png",
   "bgImage": "splash.png",
   "splashBackground": "splash.png",
-  "iconColor": "#f7f7f5",
-  "bgColor": "#f7f7f5",
+  "iconColor": "#0B0912",
+  "bgColor": "#0B0912",
   "resolution": "1920x1080",
   "disableBackHistoryAPI": true,
   "handlesRelaunch": false,
