@@ -176,9 +176,11 @@ sub draw()
     m.corners.translation = [x0, 0]
     m.corners.width = cw
     m.corners.height = h
-    m.ring.translation = [x0 - 18, -18]
-    m.ring.width = cw + 36
-    m.ring.height = h + 36
+    m.ring.translation = [x0 - 22, -22]
+    m.ring.width = cw + 44
+    m.ring.height = h + 44
+    ' the lift scales the card about its own centre
+    m.top.scaleRotateCenter = [x0 + cw / 2, h / 2]
     onFocus()
 end sub
 
@@ -209,6 +211,14 @@ sub onImg()
 end sub
 
 sub onFocus()
-    on = m.top.focusPercent > 0.5 and m.top.rowListHasFocus and m.top.gridHasFocus
-    m.ring.visible = on
+    ' 5.0.1: the ring fades in and the card lifts (x1.08) as the list's own focus animation runs (focusPercent 0..1),
+    ' so focus glides from card to card with no app code per frame beyond two field writes
+    f = m.top.focusPercent
+    if not (m.top.rowListHasFocus and m.top.gridHasFocus) then f = 0
+    if f < 0 then f = 0
+    if f > 1 then f = 1
+    m.ring.visible = (f > 0.02)
+    m.ring.opacity = f
+    sc = 1 + 0.08 * f
+    m.top.scale = [sc, sc]
 end sub

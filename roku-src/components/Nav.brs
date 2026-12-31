@@ -85,7 +85,7 @@ sub navFocus()
     for i = 0 to items.count() - 1
         if items[i].k = m.navOn then m.navSel = i
     end for
-    navDraw()
+    navPaint()
     screenFocusChanged()
 end sub
 
@@ -93,13 +93,26 @@ sub navKey(k as String)
     items = navItems()
     if k = "left" and m.navSel > 0
         m.navSel = m.navSel - 1
-        navDraw()
+        navPaint()
     else if k = "right" and m.navSel < items.count() - 1
         m.navSel = m.navSel + 1
-        navDraw()
+        navPaint()
+    else if k = "back" and m.mode = "p5"
+        ' 5.0.1: Back from the bar on a Prism page: a pushed page goes back, another tab goes Home, Home asks to leave
+        ' (the bar keeps focus behind the dialog, so Cancel lands back here)
+        if m.p5 <> invalid and m.p5.stack.count() > 1
+            m.navF = false
+            navPaint()
+            p5Back()
+        else if m.p5 <> invalid and m.p5.tab <> "home"
+            m.navF = false
+            go("home")
+        else
+            confirmExit()
+        end if
     else if k = "down" or k = "back"
         m.navF = false
-        navDraw()
+        navPaint()
         screenFocusChanged()
         if k = "back" and m.mode <> "home" then goBack()
     else if k = "ok"
@@ -108,24 +121,28 @@ sub navKey(k as String)
         if it.k = "tv"
             tuneStart()
         else if it.k = "perks"
-            navDraw()
+            navPaint()
             perksOpen()
         else if it.k = "od" and m.mode = "od" and (cbTrue(m.odClassic) or (m.oxStack <> invalid and m.oxStack.count() > 1))
             ' On Demand again from inside it: back to its main page
-            navDraw()
+            navPaint()
             m.odClassic = false
             if m.oxStack <> invalid then m.oxStack = [m.oxStack[0]]
             oxShow(invalid)
         else if it.k = m.mode
-            navDraw()
+            navPaint()
             screenFocusChanged()
         else
             go(it.k)
         end if
     else if k = "pp" or k = "menu"
         m.navF = false
-        navDraw()
+        navPaint()
     end if
+end sub
+
+sub navPaint()
+    if m.T.id = "prism" and m.navPr <> invalid then navPrismPaint() else navDraw()
 end sub
 
 sub navClock(now as Double)
@@ -150,34 +167,31 @@ end sub
 
 ' 5.0 Prism bar: the Prism logo, text tabs (Search and Settings as icons), a magenta pill on focus, the current tab
 ' underlined in the Prism gradient. Same keys and items order as navItems().
+' 5.0.1: the bar's nodes are made once per draw; moving along the bar only repaints two items (navPrismPaint), so
+' Left / Right in the bar answer instantly on a basic Roku.
 sub navDrawPrism()
-    mkPoster(m.navG, logoUri(), 96, 46, 170, 35, "scaleToFit")
+    ' the Prism wordmark (white C B L E + the gradient A), pre-rendered at exactly the bar's size
+    lu = logoUri()
+    if lu = "pkg:/images/logo/cable-logo-prism.png" then lu = "pkg:/images/logo/cable-logo-prism-nav.png"
+    mkPoster(m.navG, lu, 96, 47, 170, 35, "scaleToFit")
     x = 300
     items = navItems()
     m.navX = []
+    m.navPr = []
     for i = 0 to items.count() - 1
         it = items[i]
         on = (it.k = m.navOn)
-        foc = (m.navF and i = m.navSel)
-        col = "0xB4ADC4FF"
-        if on then col = "0xF7F5FAFF"
+        w = 56
+        if it.l <> "" then w = textW(it.l, "b", 700, 22) + 36
+        pill = mkShape(m.navG, "pill", x, 40, w, 48, "0xFF2E7EFF")
+        o = {pill: pill, ic: invalid, lbl: invalid, under: invalid, on: on}
         if it.l = ""
-            w = 56
-            if foc
-                mkShape(m.navG, "pill", x, 40, w, 48, "0xFF2E7EFF")
-                col = "0xFFFFFFFF"
-            end if
-            mkIcon(m.navG, it.ic, x + 15, 52, 26, col)
+            o.ic = mkIcon(m.navG, it.ic, x + 15, 52, 26, "0xB4ADC4FF")
         else
-            tw = textW(it.l, "b", 700, 22)
-            w = tw + 36
-            if foc
-                mkShape(m.navG, "pill", x, 40, w, 48, "0xFF2E7EFF")
-                col = "0xFFFFFFFF"
-            end if
-            mkLbl(m.navG, it.l, x + 18, 40, tw + 4, 48, "b", 700, 22, col, "left", "center")
-            if on and not foc then mkPoster(m.navG, "pkg:/images/p5/btn_pri.png", x + 18, 90, tw, 4, "scaleToFill")
+            o.lbl = mkLbl(m.navG, it.l, x + 18, 40, w - 32, 48, "b", 700, 22, "0xB4ADC4FF", "left", "center")
+            if on then o.under = mkPoster(m.navG, "pkg:/images/p5/btn_pri.png", x + 18, 90, w - 36, 4, "scaleToFill")
         end if
+        m.navPr.push(o)
         m.navX.push(x)
         x = x + w + 6
     end for
@@ -185,4 +199,41 @@ sub navDrawPrism()
     if perksOn()
         mkLbl(m.navG, perksBadge(), 1524, 82, 300, 22, "b", 700, 15, "0xFF2E7EFF", "right")
     end if
+    m.navPrSel = -1
+    for i = 0 to m.navPr.count() - 1
+        navPrismPaintOne(i)
+    end for
+    m.navPrSel = m.navSel
+    m.navPrF = m.navF
+end sub
+
+sub navPrismPaintOne(i as Integer)
+    if i < 0 or i >= m.navPr.count() then return
+    o = m.navPr[i]
+    foc = (m.navF and i = m.navSel)
+    col = "0xB4ADC4FF"
+    if o.on then col = "0xF7F5FAFF"
+    if foc then col = "0xFFFFFFFF"
+    o.pill.visible = foc
+    if o.lbl <> invalid then o.lbl.color = col
+    if o.ic <> invalid then o.ic.blendColor = col
+    if o.under <> invalid then o.under.visible = not foc
+end sub
+
+' repaint only what changed (the old and the new focused item)
+sub navPrismPaint()
+    if m.navPr = invalid or m.navPr.count() <> navItems().count()
+        navDraw()
+        return
+    end if
+    if m.navPrF <> m.navF
+        for i = 0 to m.navPr.count() - 1
+            navPrismPaintOne(i)
+        end for
+    else
+        navPrismPaintOne(m.navPrSel)
+        navPrismPaintOne(m.navSel)
+    end if
+    m.navPrSel = m.navSel
+    m.navPrF = m.navF
 end sub

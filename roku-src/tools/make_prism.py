@@ -63,7 +63,7 @@ def ring(path, r=14, stroke=4, glow=16, col=MAG):
     # glow: a blurred ring, ember top-left / violet bottom-right
     glowim = Image.new("RGBA", big.size, (0, 0, 0, 0))
     gd = ImageDraw.Draw(glowim)
-    gd.rounded_rectangle([g, g, n * ss - g - 1, n * ss - g - 1], r * ss, outline=MAG + (200,), width=6 * ss)
+    gd.rounded_rectangle([g, g, n * ss - g - 1, n * ss - g - 1], r * ss, outline=MAG + (235,), width=9 * ss)
     glowim = glowim.filter(ImageFilter.GaussianBlur(glow * ss / 2.6))
     big = Image.alpha_composite(big, glowim)
     d = ImageDraw.Draw(big)
@@ -231,7 +231,7 @@ def brand():
 
 
 def main():
-    ring(os.path.join(P5, "ring.9.png"))
+    ring(os.path.join(P5, "ring.9.png"), r=14, stroke=7, glow=22)  # 5.0.1: thicker ring + stronger glow (card at 22 px in)
     corner_mask(os.path.join(P5, "corners.9.png"))
     pill(280, 72, "grad", os.path.join(P5, "btn_pri.png"))
     pill(280, 72, "grad", os.path.join(P5, "btn_pri_f.png"), focus=True, outline=(255, 255, 255, 255))

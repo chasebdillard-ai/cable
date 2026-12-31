@@ -54,6 +54,12 @@ end sub
 ' one pass of the layout at a font scale; returns the content height
 function wnLay(g as Object, d as Object, x as Double, y as Double, w as Double, sc as Double) as Double
     y0 = y
+    ' 5.0.1: the Prism wordmark with the tagline under it
+    if m.T.id = "prism"
+        mkPoster(g, "pkg:/images/logo/cable-logo-prism.png", x, y, Int(240 * sc), Int(49 * sc))
+        mkLbl(g, "Cable is Able", x, y + Int(60 * sc), w, 0, "b", 600, Int(22 * sc), "0xB4ADC4FF")
+        y = y + Int(112 * sc)
+    end if
     ver = cbStr(d.version)
     mkLbl(g, "UPDATE " + ver, x, y, w, 0, "b", 900, Int(20 * sc), tc("accent"))
     y = y + Int(34 * sc)

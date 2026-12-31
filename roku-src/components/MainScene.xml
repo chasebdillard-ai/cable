@@ -15,6 +15,7 @@
   <script type="text/brightscript" uri="pkg:/components/Data.brs" />
   <script type="text/brightscript" uri="pkg:/components/Modal.brs" />
   <script type="text/brightscript" uri="pkg:/components/Intro.brs" />
+  <script type="text/brightscript" uri="pkg:/components/IntroIdent.brs" />
   <script type="text/brightscript" uri="pkg:/components/Nav.brs" />
   <script type="text/brightscript" uri="pkg:/components/Home.brs" />
   <script type="text/brightscript" uri="pkg:/components/Guide.brs" />

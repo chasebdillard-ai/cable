@@ -117,10 +117,7 @@ end sub
 function p5Back() as Boolean
     pg = p5Top()
     if pg = invalid then return false
-    if pg.zone = "rails" and pg.hero <> invalid
-        p5Zone(pg, "hero")
-        return true
-    end if
+    ' a pushed page (hub, genre / decade grid, See all): back to the page under it
     if m.p5.stack.count() > 1
         p5PopRaw()
         pg = p5Top()
@@ -129,7 +126,14 @@ function p5Back() as Boolean
         p5FocusSync()
         return true
     end if
-    return false
+    ' a tab's first page: scroll back to the top, then the top bar takes focus (Back there: Home asks to leave)
+    if pg.zone = "rails" and pg.list <> invalid and pg.kind = "rails"
+        if pg.rowsN > 0 then pg.list.jumpToRowItem = [0, 0]
+        if pg.hero <> invalid then p5Zone(pg, "hero")
+    end if
+    navFocus()
+    p5FocusSync()
+    return true
 end function
 
 ' a page comes back on screen (Back from a title page / the player, or from a pushed page)
@@ -180,16 +184,20 @@ sub p5BuildRails(pg as Object)
     pg.kind = "rails"
     hasHero = (meta.hero.count() > 0 or meta.hub <> invalid)
     if hasHero then p5HeroBuild(pg)
+    p5InfoBuild(pg)
+    ' 5.0.1: the focused row always sits at the same height and the whole list scrolls a row at a time (fixedFocus),
+    ' so Down / Up visibly move the page; 2 to 3 rails are on screen. The focus ring + lift is drawn by each card
+    ' (P5Item, driven by the list's own focusPercent), so it is exact on every firmware.
     l = pg.g.createChild("RowList")
     l.itemComponentName = "P5Item"
-    l.translation = [96, 840]
-    l.itemSize = [1824, 315]
-    l.numRows = 4
+    l.translation = [96, p5HeroListY()]
+    l.itemSize = [1824, 276]
+    l.numRows = 3
     l.rowFocusAnimationStyle = "floatingFocus"
-    l.vertFocusAnimationStyle = "floatingFocus"
+    l.vertFocusAnimationStyle = "fixedFocus"
     l.drawFocusFeedback = false
     l.showRowLabel = [true]
-    l.rowLabelOffset = [[0, 16]]
+    l.rowLabelOffset = [[0, 22]]
     l.rowLabelColor = "0xF7F5FAFF"
     l.rowLabelFont = p5Font(700, 30)
     l.observeField("rowItemSelected", "onP5Select")
@@ -202,7 +210,8 @@ sub p5BuildRails(pg as Object)
         p5HeroTimer(true)
     else
         pg.zone = "rails"
-        l.translation = [96, 190]
+        l.translation = [96, p5RailsY(pg)]
+        p5Info(pg)
     end if
     if not hasHero and pg.rowsN = 0 then p5Loading(pg, "Nothing here yet.")
     ' Roku's launch-time beacon, once, when the first Prism page is on screen (older OS without it: ignored)
@@ -232,12 +241,53 @@ end function
 
 ' card size per rail type (FHD coordinates)
 function p5Size(typ as String) as Object
-    if typ = "top10" then return [330, 315]
+    if typ = "top10" then return [300, 276]
     if typ = "wide" then return [448, 252]
     if typ = "hub" or typ = "tile" then return [320, 180]
     if typ = "live" then return [400, 225]
-    return [210, 315]
+    return [184, 276]
 end function
+
+' where the list sits: under the billboard (hero zone) / under the focused-title header (rails zone)
+function p5HeroListY() as Float
+    return 862
+end function
+
+function p5RailsY(pg as Object) as Float
+    if pg.hero = invalid and pg.key <> "home" then return 330
+    return 400
+end function
+
+' ---------- focused-title header (rails zone): the title + one line of the focused card, so posters stay clean ----------
+sub p5InfoBuild(pg as Object)
+    g = pg.g.createChild("Group")
+    g.opacity = 0
+    t = mkLbl(g, "", 120, 146, 1600, 70, "b", 700, 54, "0xF7F5FAFF")
+    t.font = p5Font(700, 54)
+    t.maxLines = 1
+    s = mkLbl(g, "", 120, 222, 1500, 36, "b", 600, 28, "0xB4ADC4FF")
+    s.font = p5Font(600, 28)
+    pg.info = {g: g, t: t, s: s}
+end sub
+
+sub p5Info(pg as Object)
+    if pg.info = invalid then return
+    t = ""
+    s = ""
+    if pg.list <> invalid and pg.list.content <> invalid and pg.foc <> invalid
+        row = pg.list.content.getChild(pg.foc[0])
+        if row <> invalid
+            n = row.getChild(pg.foc[1])
+            if n <> invalid
+                t = n.title
+                s = n.sub
+                if n.kind = "more" then s = ""
+            end if
+        end if
+    end if
+    if pg.info.t.text <> t then pg.info.t.text = t
+    if pg.info.s.text <> s then pg.info.s.text = s
+end sub
 
 ' (re)assemble the rows: the server rows plus Continue Watching and On Now built from this Roku's own data.
 ' Only rebuilt when they changed (signature), keeping the focused row / card.
@@ -303,7 +353,7 @@ sub p5ClientRows(pg as Object, first as Boolean)
         sz = p5Size(ty)
         sizes.push(sz)
         heights.push(sz[1])
-        spac.push(96)
+        spac.push(110)
     end for
     if sizes.count() = 0
         sizes = [[210, 315]]
@@ -317,7 +367,7 @@ sub p5ClientRows(pg as Object, first as Boolean)
     l.rowItemSize = sizes
     l.rowHeights = heights
     l.rowSpacings = spac
-    l.rowItemSpacing = [[28, 0]]
+    l.rowItemSpacing = [[40, 0]]
     l.content = root
     if focRow >= 0 and rows.count() > 0
         nr = focRow
@@ -754,6 +804,7 @@ sub p5HeroImg(h as Object, u as String)
     if cur.uri = u then return
     h.want = u
     nxt.opacity = 0
+    nxt.visible = true
     nxt.uri = u
     if nxt.loadStatus = "ready" then p5HeroFlip(h)
 end sub
@@ -778,9 +829,28 @@ sub p5HeroFlip(h as Object)
     g = h.g
     g.removeChild(nxt)
     g.insertChild(nxt, 1)
+    nxt.visible = true
     tween(nxt, "opacity", 0.0, 1.0, 0.45, "linear")
     h.front = 1 - h.front
     h.want = ""
+    if h.fadeT = invalid
+        h.fadeT = CreateObject("roSGNode", "Timer")
+        h.fadeT.duration = 0.6
+        h.fadeT.observeField("fire", "onP5HeroFaded")
+    end if
+    h.fadeT.control = "stop"
+    h.fadeT.control = "start"
+end sub
+
+' the cross-fade is over: the backdrop underneath is hidden so the Roku composites one full-screen picture, not two
+sub onP5HeroFaded()
+    if m.p5 = invalid then return
+    pg = p5Top()
+    if pg = invalid or pg.hero = invalid then return
+    h = pg.hero
+    back = h.bgB
+    if h.front = 1 then back = h.bgA
+    if cbStr(h.want) = "" then back.visible = false
 end sub
 
 sub p5HeroTimer(on as Boolean)
@@ -798,6 +868,8 @@ sub onP5HeroAdvanceRun()
     if m.mode <> "p5" or m.navF or m.modals.count() > 0 then return
     pg = p5Top()
     if pg = invalid or pg.hero = invalid or pg.ev <> invalid or pg.meta = invalid then return
+    ' never swap the backdrop (image load + decode + cross-fade) while the viewer is moving in the rails
+    if pg.zone <> "hero" then return
     if pg.meta.hero.count() < 2 then return
     pg.hi = (pg.hi + 1) mod pg.meta.hero.count()
     p5HeroSet(pg)
@@ -821,17 +893,22 @@ sub p5Zone(pg as Object, z as String)
     pg.zone = z
     h = pg.hero
     if z = "rails"
+        ' the billboard steps back to a dimmed backdrop; the focused card's title takes the top; rails slide up
         if h <> invalid
-            tween(h.copy, "opacity", h.copy.opacity, 0.0, 0.22, "linear")
-            tween(h.dim, "opacity", h.dim.opacity, 0.86, 0.3, "linear")
+            tween(h.copy, "opacity", h.copy.opacity, 0.0, 0.2, "linear")
+            tween(h.dim, "opacity", h.dim.opacity, 0.8, 0.25, "linear")
         end if
-        tween(pg.list, "translation", pg.list.translation, [96.0, 190.0], 0.3)
+        p5HeroTimer(false)
+        p5Info(pg)
+        if pg.info <> invalid then tween(pg.info.g, "opacity", pg.info.g.opacity, 1.0, 0.25, "linear")
+        tween(pg.list, "translation", pg.list.translation, [96.0, p5RailsY(pg)], 0.28)
     else
         if h <> invalid
-            tween(h.copy, "opacity", h.copy.opacity, 1.0, 0.3, "linear")
-            tween(h.dim, "opacity", h.dim.opacity, 0.0, 0.3, "linear")
+            tween(h.copy, "opacity", h.copy.opacity, 1.0, 0.28, "linear")
+            tween(h.dim, "opacity", h.dim.opacity, 0.0, 0.28, "linear")
         end if
-        tween(pg.list, "translation", pg.list.translation, [96.0, 840.0], 0.3)
+        if pg.info <> invalid then tween(pg.info.g, "opacity", pg.info.g.opacity, 0.0, 0.15, "linear")
+        tween(pg.list, "translation", pg.list.translation, [96.0, p5HeroListY()], 0.28)
         p5HeroTimer(true)
     end if
     if h <> invalid then p5HeroBtns(pg)
@@ -847,11 +924,13 @@ sub p5FocusSync()
         if m.sleepOv = invalid or not m.sleepOv.visible then want = pg.list
     end if
     if want <> invalid
-        if not want.hasFocus() then want.setFocus(true)
-    else
-        if not m.top.hasFocus() and not m.top.isInFocusChain() then m.top.setFocus(true)
-        if pg <> invalid and pg.list <> invalid and pg.list.hasFocus() then m.top.setFocus(true)
+        if not want.isInFocusChain() then want.setFocus(true)
+        return
     end if
+    ' 5.0.1 fix: a RowList / MarkupGrid passes the key focus to an inner node, so list.hasFocus() is false while it holds
+    ' it. 5.0.0 checked hasFocus() and never took the focus back: the list kept eating Left / Right / Down while the
+    ' billboard or the top bar looked focused. Everything that is not the list's zone is handled by the scene itself.
+    if not m.top.hasFocus() then m.top.setFocus(true)
 end sub
 
 ' ---------- keys (keys the list did not use reach the scene, then here) ----------
@@ -1001,6 +1080,8 @@ sub onP5FocusRun(ev as Object)
         pg.gfoc = d
     else if type(d) = "roArray" and d.count() >= 2
         pg.foc = d
+        ' two label texts, no images, no node work: safe on every key repeat
+        if pg.zone = "rails" then p5Info(pg)
     end if
 end sub
 
@@ -1139,13 +1220,13 @@ sub p5BuildGrid(pg as Object)
     gr.vertFocusAnimationStyle = "floatingFocus"
     if meta.grid = "hub" or meta.grid = "tile"
         gr.itemSize = [320, 180]
-        gr.itemSpacing = [34, 40]
+        gr.itemSpacing = [40, 56]
         gr.numColumns = 5
         gr.numRows = 4
         pg.gcols = 5
     else
         gr.itemSize = [210, 315]
-        gr.itemSpacing = [32, 40]
+        gr.itemSpacing = [40, 56]
         gr.numColumns = 7
         gr.numRows = 3
         pg.gcols = 7

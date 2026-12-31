@@ -249,7 +249,7 @@ sub settingsOpen(k as String)
     else if k = "clrrec"
         modalChoose("Clear recent channels?", "", ["Cancel", "Clear"], "clrrec")
     else if k = "about"
-        modalInfo("About Cable", "Free TV, the way it used to be. " + setItems()[setItems().count() - 1].v + "." + Chr(10) + Chr(10) + "watch.cable-tv.workers.dev" + Chr(10) + "Contact: OfficialCable@protonmail.com")
+        modalInfo("About Cable", "Cable is Able" + Chr(10) + Chr(10) + "Free TV, the way it used to be. " + setItems()[setItems().count() - 1].v + "." + Chr(10) + Chr(10) + "watch.cable-tv.workers.dev" + Chr(10) + "Contact: OfficialCable@protonmail.com")
     end if
 end sub
 
