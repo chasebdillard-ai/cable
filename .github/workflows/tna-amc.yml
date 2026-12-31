@@ -35,7 +35,7 @@ jobs:
 
       - name: Commit and push if updated
         run: |
-          git add catalog.json live.json data search index.html cable.m3u
+          git add catalog.json live.json data search index.html classic/index.html cable.m3u
           if git diff --cached --quiet; then
             echo "No new TNA iMPACT! episode to add"; exit 0
           fi

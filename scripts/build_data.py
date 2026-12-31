@@ -98,6 +98,10 @@ def eff_start(o) -> float:
     return min(s, m) if isinstance(m, (int, float)) else s
 
 
+# 2026-12-31 launch: the old app's page (the one with the <!--cable-data--> block) moved to classic/index.html; the site root is Prism
+INDEX = "classic/index.html"
+
+
 def build(now: float | None = None):
     """Return {relative path: bytes} for everything under data/ plus the index.html block."""
     cat, live, epg = load("catalog.json"), load("live.json"), load("epg.json")
@@ -349,9 +353,9 @@ def main() -> int:
     full_rows = unpack(od_full.get("p") or [], od_full["v"])
     assert o0["bid"] == od_full["bid"] and o0["n"] == od_full["n"], "cat-od0 build id"
     assert all(i in fpos and full_rows[fpos[i]] == r for i, r in zip(o0["i"], unpack(o0.get("p") or [], o0["v"]))), "cat-od0 rows differ from cat-od"
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = (ROOT / INDEX).read_text(encoding="utf-8")
     if not BLOCK_RE.search(html):
-        print("index.html has no <!--cable-data--> block", file=sys.stderr)
+        print(INDEX + " has no <!--cable-data--> block", file=sys.stderr)
         return 1
     new_html = BLOCK_RE.sub(lambda _: index_block(out, chunks), html, count=1)
     want = set(out)
@@ -366,7 +370,7 @@ def main() -> int:
             for p in extra[:20]:
                 print("  - leftover:", p, file=sys.stderr)
             if new_html != html:
-                print("  - index.html cable-data block", file=sys.stderr)
+                print("  - " + INDEX + " cable-data block", file=sys.stderr)
             return 1
         print(f"OK: data/ reproduces catalog.json, live.json and epg.json ({len(want)} files)")
         return 0
@@ -381,8 +385,8 @@ def main() -> int:
         (ROOT / p).unlink()
         changed += 1
     if new_html != html:
-        (ROOT / "index.html").write_text(new_html, encoding="utf-8")
-    print(f"data/: {changed} file(s) written/removed of {len(want)}; index.html {'stamped' if new_html != html else 'unchanged'}")
+        (ROOT / INDEX).write_text(new_html, encoding="utf-8")
+    print(f"data/: {changed} file(s) written/removed of {len(want)}; {INDEX} {'stamped' if new_html != html else 'unchanged'}")
     return 0
 
 

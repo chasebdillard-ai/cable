@@ -57,7 +57,7 @@ jobs:
 
       - name: Commit and push if updated
         run: |
-          git add -A live.json epg.json data search index.html cable.m3u roku/v2
+          git add -A live.json epg.json data search index.html classic/index.html cable.m3u roku/v2
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0

@@ -528,7 +528,14 @@ async function mxServe(request, ctx, url) {
 export default {
   async fetch(request, env, ctx) {
     odEnv = env;
-    const url = new URL(request.url);
+    let url = new URL(request.url);
+    // 2026-12-31 launch: the old app lives at /classic/ (classic/index.html, a copy of the old root page with its relative
+    // paths unchanged). Every other /classic/<path> is the root's <path> (app.js, data/, logos/, perks.json, sw.js ...), so
+    // the old app runs as before from one folder down. Assets are served first, so this only runs for paths that are not files.
+    if (url.pathname.startsWith("/classic/")) {
+      const u2 = new URL(url.toString()); u2.pathname = url.pathname.slice(8) || "/";
+      request = new Request(u2.toString(), request); url = u2;
+    }
     if (url.pathname.startsWith("/mx/archive.org/download/")) return mxServe(request, ctx, url);
     // 2026-12-31 show viewership + Viewership dashboard telemetry (vw.js): POST /vw/e from every screen, owner-only reads
     if (url.pathname.startsWith("/vw/")) return vwHandle(request, env, ctx, url);

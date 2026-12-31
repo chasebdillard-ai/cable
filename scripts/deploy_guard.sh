@@ -11,14 +11,20 @@ cd "$(dirname "$0")/.." || exit 1
 fail=0
 bad() { echo "deploy_guard: FAIL: $*" >&2; fail=1; }
 
-for p in wrangler.jsonc workers/watch/worker.js version.js livesync.js index.html \
-         data/live-core.json roku/v2/guide.json; do
+for p in wrangler.jsonc workers/watch/worker.js version.js livesync.js index.html classic/index.html \
+         preview/app.js data/live-core.json roku/v2/guide.json; do
   [ -s "$p" ] || bad "missing or empty $p"
 done
 
+# 2026-12-31 launch: index.html = the Prism app (small page that loads preview/*), classic/index.html = the old app (big page)
+if [ -f classic/index.html ]; then
+  sz=$(wc -c < classic/index.html | tr -d ' ')
+  [ "$sz" -gt 40000 ] || bad "classic/index.html is only $sz bytes (expected > 40000)"
+fi
 if [ -f index.html ]; then
-  sz=$(wc -c < index.html | tr -d ' ')
-  [ "$sz" -gt 40000 ] || bad "index.html is only $sz bytes (expected > 40000)"
+  rs=$(wc -c < index.html | tr -d ' ')
+  [ "$rs" -gt 5000 ] || bad "index.html is only $rs bytes (expected > 5000)"
+  grep -q 'preview/app.js' index.html || bad "index.html does not load the Prism app (preview/app.js)"
 fi
 
 # JSON checks: node is always there (wrangler needs it); python3 as a fallback.
@@ -60,5 +66,5 @@ if [ "$fail" -ne 0 ]; then
   echo "deploy_guard: refusing to deploy this tree; the live site keeps its last good version." >&2
   exit 1
 fi
-echo "deploy_guard: OK ($n files, index.html ${sz:-?} bytes)"
+echo "deploy_guard: OK ($n files, index.html ${rs:-?} bytes, classic/index.html ${sz:-?} bytes)"
 exit 0

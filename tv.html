@@ -79,7 +79,7 @@ th{background:#eef1f6;color:#0b0e17}
       <a class="tile" href="#samsung">Samsung Smart TVs (Tizen)<span>Native .wgt home-screen app or Samsung Internet</span></a>
       <a class="tile" href="#lg">LG Smart TVs (webOS)<span>Web browser, Homebrew Channel app, or Developer Mode</span></a><a class="tile" href="#enigma2">Enigma2 receivers<span>One-line install: Cable bouquet + TV guide</span></a>
       <a class="tile" href="#xbox">Xbox (Series X|S &amp; One)<span>All 456 channels in Edge + Xbox controller support</span></a>
-      <a class="tile" href="#roku">Roku &amp; TCL Roku TV<span>355 live HLS channels + Phone Remote</span></a>
+      <a class="tile" href="#roku">Roku &amp; TCL Roku TV<span>Cable 5.0: live TV, guide + On Demand</span></a>
       <a class="tile" href="#playstation">PlayStation &amp; Plex / Jellyfin<span>Plex or free Jellyfin Live TV + Smart TV guide</span></a>
       <a class="tile" href="#cast">Apple TV &amp; Casting<span>355-channel M3U + XMLTV guide or AirPlay</span></a>
       <a class="tile" href="#desktop">Windows, Mac &amp; Chromebook<span>Install as a standalone desktop app with shortcuts</span></a>
@@ -168,21 +168,21 @@ th{background:#eef1f6;color:#0b0e17}
       <p><b>Option B &mdash; Native Store App via Kodi (355 HLS Live Channels):</b> Install <b>Kodi</b> from the Xbox Microsoft Store &rarr; Add-ons &rarr; <b>PVR IPTV Simple Client</b> &rarr; set M3U URL to <code>https://watch.cable-tv.workers.dev/cable.m3u</code> and XMLTV Guide URL to <code>https://watch.cable-tv.workers.dev/epg.xml</code>.</p>
     </div></div>
 
-    <div class="box" id="roku"><h2>Roku &amp; TCL Roku TV <small>355 Live HLS Channels + Phone Remote</small></h2><div class="in">
-      <p>Roku can't run web pages directly, so Cable has a dedicated Roku channel (v1.1) that streams live HLS channels natively:</p>
+    <div class="box" id="roku"><h2>Roku &amp; TCL Roku TV <small>Cable 5.0 for Roku &middot; Live TV, Guide &amp; On Demand</small></h2><div class="in">
+      <p>Roku can't run web pages directly, so Cable has its own Roku channel. <b>Cable 5.0</b> has the new Cable look with live channels, the program guide and On Demand built in:</p>
       <ul>
-        <li><span class="ok">Plays right inside the Roku channel:</span> all <b>355 live HLS networks</b> (Entertainment &amp; Diginets, Movies, Local &amp; National News, Sports, Kids, and Stingray Music) &mdash; press <b>&#9650;&#9660;</b> while watching to flip channels.</li>
-        <li><span class="ok">Phone Remote built in:</span> press <b>&#10033; (Options)</b> on the Roku remote to pair your phone.</li>
-        <li><span class="ok">Shows what's On Now / Up Next</span> for the Cable-programmed channels, on the same clock as the website.</li>
-        <li><span class="ok">Cable-programmed channels &amp; On Demand</span> play right inside the Cable channel.</li>
+        <li><span class="ok">Live TV right inside the Roku channel</span> &mdash; press <b>&#9650;&#9660;</b> while watching to flip channels.</li>
+        <li><span class="ok">Program guide</span> with what's On Now / Up Next, on the same clock as the website.</li>
+        <li><span class="ok">Movies, TV shows &amp; On Demand</span> play right inside the Cable channel.</li>
+        <li><span class="ok">Profiles, themes and the Phone Remote</span>, like the website.</li>
       </ul>
       <p><b>Install (developer side-load, takes 2 minutes):</b></p>
       <ol>
         <li>On the Roku remote press <b>Home &times;3, Up &times;2, Right, Left, Right, Left, Right</b>. Turn on the developer installer, set a password, and note the Roku's IP address.</li>
-        <li>On a computer on the same Wi-Fi, download <a class="btn" href="roku-app/cable-roku.zip">Download cable-roku.zip (v1.1)</a>.</li>
-        <li>Open <code>http://&lt;Roku IP address&gt;</code> in a browser, sign in as <b>rokudev</b>, choose <b>Upload</b> &rarr; <code>cable-roku.zip</code> &rarr; <b>Install with zip</b>.</li>
+        <li>On a computer on the same Wi-Fi, download <a class="btn" href="https://watch.cable-tv.workers.dev/roku-app/cable-roku-5.0.3.zip">Download Cable for Roku (5.0.3)</a>.</li>
+        <li>Open <code>http://&lt;Roku IP address&gt;</code> in a browser, sign in as <b>rokudev</b>, choose <b>Upload</b> &rarr; <code>cable-roku-5.0.3.zip</code> &rarr; <b>Install with zip</b>.</li>
       </ol>
-      <p class="note">Already installed Cable on Roku? Just open it &mdash; it automatically loads all 355 live channels with no reinstall required! For all 456 channels + On Demand inside Cable's web guide, AirPlay 2 from iPhone/iPad/Mac also works on most 4K Roku &amp; TCL Roku TVs.</p>
+      <p class="note">Already have an older Cable on your Roku? Install 5.0.3 the same way; it replaces the old version. AirPlay 2 from iPhone/iPad/Mac also works on most 4K Roku &amp; TCL Roku TVs.</p>
     </div></div>
 
     <div class="box" id="playstation"><h2>PlayStation (PS4 &amp; PS5), Plex &amp; Jellyfin <small>Live TV &amp; DVR on Every Device</small></h2><div class="in">
@@ -312,11 +312,11 @@ th{background:#eef1f6;color:#0b0e17}
         <li>Point your phone's camera at the QR code, or open <a href="remote/"><b>watch.cable-tv.workers.dev/remote</b></a> and type the 6-character code.</li>
         <li>That's it &mdash; the phone remembers your TV. iPhone: <b>Share &rsaquo; Add to Home Screen</b> keeps it one tap away.</li>
       </ol>
-      <p class="note">Works with Fire TV, Google TV, Samsung Tizen, LG webOS, Xbox, Raspberry Pi, Roku (v1.1), smart-TV browsers and computers. "Unpair all phones" on the TV's Phone Remote screen disconnects every paired phone.</p>
+      <p class="note">Works with Fire TV, Google TV, Samsung Tizen, LG webOS, Xbox, Raspberry Pi, Roku (5.0), smart-TV browsers and computers. "Unpair all phones" on the TV's Phone Remote screen disconnects every paired phone.</p>
     </div></div>
     <p><a class="btn" href="./">&#9664; Back to Cable</a></p>
   </div>
-  <div class="foot">Cable &middot; free channels from official sources. Apps: Android 5.1+ (Fire OS 5+, Google TV / Onn / Shield), Samsung Tizen (.wgt), LG webOS (.ipk), Roku (v1.1), Xbox Edge + Gamepad, Apple TV / Plex / Jellyfin (M3U + XMLTV), Desktop PWA, Meta Quest, Vision Pro, Tesla &amp; Raspberry Pi Cable Box.</div>
+  <div class="foot">Cable &middot; free channels from official sources. Apps: Android 5.1+ (Fire OS 5+, Google TV / Onn / Shield), Samsung Tizen (.wgt), LG webOS (.ipk), Roku (5.0), Xbox Edge + Gamepad, Apple TV / Plex / Jellyfin (M3U + XMLTV), Desktop PWA, Meta Quest, Vision Pro, Tesla &amp; Raspberry Pi Cable Box.</div>
 </div>
 <script>
 /* Remote / arrow-key navigation for TV browsers and the Cable app (which sends arrow / Enter / Escape key events). */

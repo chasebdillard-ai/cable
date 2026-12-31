@@ -58,7 +58,7 @@ jobs:
 
       - name: Commit and push if updated
         run: |
-          git add -A index.html tv.html link roku-beta manifest.json sw.js app tizen webos roku-src roku-app data cable.m3u
+          git add -A index.html classic/index.html tv.html link roku-beta manifest.json sw.js app tizen webos roku-src roku-app data cable.m3u
           if git diff --cached --quiet; then
             echo "Nothing to commit."
             exit 0

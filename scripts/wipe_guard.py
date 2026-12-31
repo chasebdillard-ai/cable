@@ -27,6 +27,9 @@ API = f"https://api.github.com/repos/{OWNER}/{REPO}"
 LIVE = "https://watch.cable-tv.workers.dev"
 CRITICAL = ["wrangler.jsonc", "workers/watch/worker.js", "version.js", "livesync.js",
             "index.html", "data/live-core.json", "roku/v2/guide.json"]
+# 2026-12-31 launch: index.html is the small Prism root page (loads preview/*); the old app's big page (with the
+# <!--cable-data--> block) moved to classic/index.html. Once classic/index.html exists it is critical and size-guarded.
+CLASSIC = "classic/index.html"
 MIN_FILES = 8000
 MAX_DELETES = 500
 HARK = {"name": "Hark", "email": "hark@users.noreply.github.com"}
@@ -96,10 +99,17 @@ def tree_files(commit_sha):
 
 def health(files):
     problems = [f"missing {p}" for p in CRITICAL if p not in files]
+    if CLASSIC in files and "preview/app.js" not in files:   # the Prism root page loads preview/app.js
+        problems.append("missing preview/app.js")
     if len(files) < MIN_FILES:
         problems.append(f"only {len(files)} files (< {MIN_FILES})")
     sz = _sizes.get(id(files), {})
-    if "index.html" in sz and sz["index.html"] < 40000:
+    if CLASSIC in sz:   # after the launch: Prism root (small) + classic (big)
+        if sz[CLASSIC] < 40000:
+            problems.append(f"{CLASSIC} only {sz[CLASSIC]} bytes")
+        if "index.html" in sz and sz["index.html"] < 5000:
+            problems.append(f"index.html only {sz['index.html']} bytes")
+    elif "index.html" in sz and sz["index.html"] < 40000:
         problems.append(f"index.html only {sz['index.html']} bytes")
     if "roku/v2/guide.json" in sz and sz["roku/v2/guide.json"] < 50000:
         problems.append(f"roku/v2/guide.json only {sz['roku/v2/guide.json']} bytes")
@@ -114,6 +124,13 @@ def gutted(before, after):
     if len(deleted) > MAX_DELETES:
         why.append(f"deletes {len(deleted)} files")
     lost = [p for p in CRITICAL if p in b and p not in a]
+    # after the launch: losing classic/index.html is a wipe only while the root is still the small Prism page
+    # (a rollback that puts the old big page back at index.html removes classic/ on purpose)
+    asz = _sizes.get(id(a), {})
+    if CLASSIC in b and CLASSIC not in a and asz.get("index.html", 0) < 40000:
+        lost.append(CLASSIC)
+    if "preview/app.js" in b and "preview/app.js" not in a and CLASSIC in a:
+        lost.append("preview/app.js")
     if lost:
         why.append("removes " + ", ".join(lost))
     return why, deleted
@@ -173,7 +190,7 @@ def open_issue(title, body):
 
 def live_check():
     bad = []
-    for path in ["/", "/version.js", "/livesync.js", "/data/live-core.json", "/roku/v2/guide.json"]:
+    for path in ["/", "/classic/", "/version.js", "/livesync.js", "/data/live-core.json", "/roku/v2/guide.json"]:
         url = f"{LIVE}{path}?wg={int(time.time())}"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "cable-wipe-guard", "Cache-Control": "no-cache"})
@@ -185,8 +202,10 @@ def live_check():
                     n = len(json.loads(body).get("ch", []))
                     if n < 400:
                         bad.append(f"{path} only {n} channels")
-                elif path == "/" and len(body) < 40000:
-                    bad.append(f"/ only {len(body)} bytes")
+                elif path == "/" and (len(body) < 5000 or (b"preview/app.js" not in body and len(body) < 40000)):
+                    bad.append(f"/ only {len(body)} bytes")   # Prism root (loads preview/app.js) or the old big page
+                elif path == "/classic/" and len(body) < 40000:
+                    bad.append(f"/classic/ only {len(body)} bytes")
         except urllib.error.HTTPError as e:
             bad.append(f"{path} {e.code}")
         except Exception as e:

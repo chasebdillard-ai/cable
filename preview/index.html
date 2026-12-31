@@ -2,120 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0B0912">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Cable">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cable</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="../brand/icons/icon.svg?v=p1">
-<link rel="icon" type="image/png" sizes="32x32" href="../brand/icons/favicon-32.png?v=p1">
-<link rel="icon" type="image/png" sizes="192x192" href="../brand/icons/icon-192.png?v=p1">
-<link rel="apple-touch-icon" sizes="180x180" href="../brand/icons/icon-180.png?v=p1">
-<link rel="apple-touch-icon" sizes="167x167" href="../brand/icons/icon-167.png?v=p1">
-<link rel="apple-touch-icon" sizes="152x152" href="../brand/icons/icon-152.png?v=p1">
-<link rel="preconnect" href="https://static.tvmaze.com" crossorigin>
-<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
-<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../roku/v2/odx/idx.json" as="fetch" crossorigin>
-<script>
-/* before first paint: palette / logo / TV mode (preview picker; ?palette=1..5|prism, ?logo=0..4, ?tv=1) */
-(function(){var d=document.documentElement,q=location.search,L=window.localStorage,g=function(k){try{return L.getItem(k)}catch(e){return null}},s=function(k,v){try{L.setItem(k,v)}catch(e){}};
-/* keys bumped to _b on 2026-12-31 so earlier picker choices do not hide the new Prism default */
-var p=(q.match(/[?&]palette=([1-5]|prism)/)||[])[1],l=(q.match(/[?&]logo=([0-4])/)||[])[1];if(p==="prism")p="5";
-if(p)s("cable_v5b_palette",p);if(l)s("cable_v5b_logo",l);p=p||g("cable_v5b_palette")||"5";l=l||g("cable_v5b_logo")||"3";
-d.setAttribute("data-palette",p);d.setAttribute("data-logo",l);
-var ua=navigator.userAgent;if(/CableApp|SMART-TV|SmartTV|Tizen|Web0S|webOS|AFT[A-Z]|CrKey|BRAVIA|Android TV|GoogleTV|Google TV|AppleTV|HbbTV|NetCast|Silk\/.*TV|Large Screen|Xbox|PlayStation/i.test(ua)||/[?&]tv=1/.test(q))d.classList.add("tv");
-/* theme before first paint (x/themes.js re-checks Cable+ against perks.json right after) */var th=g("cable_v5_theme");if(th&&th!=="prism"&&/^[a-z0-9]+$/.test(th)){var mem=/^(productred|cableflix|cableubi|citysix|ps2|gbc|hogwarts|timemachine|custom|wizarding)$/.test(th),pk=null;try{pk=JSON.parse(g("cable_perks")||"null")}catch(e){}if(!mem||(pk&&pk.h&&pk.until>Date.now()))d.setAttribute("data-theme",th);}
-if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_dev","0");})();
-</script>
-<link rel="stylesheet" href="brand/brand.css">
-<link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="brand/themes.css">
-<link rel="stylesheet" href="x/x.css">
-<link rel="stylesheet" href="../perks.css">
-<link rel="stylesheet" href="../cx.css">
-<link rel="stylesheet" href="x/plus.css">
-<link rel="stylesheet" href="x/player.css">
-<link rel="stylesheet" href="x/devices.css">
-<link rel="stylesheet" href="x/services.css">
-<link rel="stylesheet" href="x/guide.css">
+<!-- 2026-12-31 launch: Cable Prism moved from /preview/ to the site root. Same query and #route (Watch Party ?party=, #/live ...). -->
+<script>location.replace("/" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=/">
 </head>
-<body>
-<script src="intro.js"></script>
-<header class="top" id="top">
-  <button type="button" class="backbtn" id="backbtn" aria-label="Back" data-f hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <a href="#/" class="logo" aria-label="Cable home" data-f></a>
-  <nav class="nav" id="nav">
-    <a href="#/" data-r="home" data-f>Home</a>
-    <a href="#/movies" data-r="movies" data-f>Movies</a>
-    <a href="#/tv" data-r="tv" data-f>TV Shows</a>
-    <a href="#/hubs" data-r="hubs" data-f>Hubs</a>
-    <a href="#/live" data-r="live" data-f><span class="dot"></span>Live TV</a>
-  </nav>
-  <div class="sp"></div>
-  <a href="#/search" class="iconbtn" aria-label="Search" data-f><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
-  <a href="#/me" class="avatar" id="avatar" aria-label="Profile" data-f>C</a>
-</header>
-<main id="view"></main>
-<nav class="tabs" id="tabs">
-  <a href="#/" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-  <a href="#/movies" data-r="movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Movies</a>
-  <a href="#/tv" data-r="tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/></svg>TV Shows</a>
-  <a href="#/hubs" data-r="hubs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Hubs</a>
-  <a href="#/live" data-r="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Live TV</a>
-</nav>
-<div id="player-root"></div>
-<!-- Cable+ engine + extension core shared with the old app (perks.js hooks the lineup, so it loads before app.js) -->
-<script src="x/base.js" defer></script>
-<script src="../perks.js" defer></script>
-<script src="../ext.js" defer></script>
-<script src="app.js" defer></script>
-<script src="x/settings.js" defer></script>
-<script src="x/themes.js" defer></script>
-<script src="x/account.js" defer></script>
-<script src="x/plus.js" defer></script>
-<script src="x/wiz.js" defer></script>
-<script src="x/player.js" defer></script>
-<script src="x/timeshift.js" defer></script>
-<script src="x/dvr.js" defer></script>
-<script src="x/multiview.js" defer></script>
-<script src="x/pip.js" defer></script>
-<script src="x/mixer.js" defer></script>
-<script src="x/ambilight.js" defer></script>
-<script src="x/timemachine.js" defer></script>
-<!-- shared Cable+ modules (badges, Lounge, Cable Play / Points Shop, shoutouts, fantasy, tips) on the x/plus.js runtime -->
-<script src="../badges.js" defer></script>
-<script src="../lounge.js" defer></script>
-<script src="../play.js" defer></script>
-<script src="../shoutouts.js" defer></script>
-<script src="../fantasy.js" defer></script>
-<script src="../donate.js" defer></script>
-<script src="x/devices.js" defer></script>
-<script src="x/remote.js" defer></script>
-<script src="x/tvlogin.js" defer></script>
-<script src="x/party.js" defer></script>
-<script src="x/cast.js" defer></script>
-<script src="x/smartdial.js" defer></script>
-<script src="x/voice.js" defer></script>
-<script src="x/gamepad.js" defer></script>
-<script src="../vw.js?v=13e6c0ee" defer></script>
-<!-- services (What's New, push, notices, reminders, telemetry, radio/web channels, parental + Kids rules, Wrapped, Geeks, accessibility) -->
-<script src="x/a11y.js" defer></script>
-<script src="x/telemetry.js" defer></script>
-<script src="x/whatsnew.js" defer></script>
-<script src="x/push.js" defer></script>
-<script src="x/notify.js" defer></script>
-<script src="x/reminders.js" defer></script>
-<script src="x/radio.js" defer></script>
-<script src="x/kids.js" defer></script>
-<script src="x/wrapped.js" defer></script>
-<script src="x/geeks.js" defer></script>
-<!-- launch gaps (2026-12-31): Members-First Premieres, guide program details (Record / Catch Up / Remind me) -->
-<script src="x/mfp.js" defer></script>
-<script src="x/guidex.js" defer></script>
-</body>
+<body style="background:#0B0912;color:#F7F5FA;font-family:sans-serif"><p><a href="/" style="color:#FF2E7E">Open Cable</a></p></body>
 </html>

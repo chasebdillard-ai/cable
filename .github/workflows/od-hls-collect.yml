@@ -52,7 +52,7 @@ jobs:
           python3 scripts/od_collect.py collect > collect.log; cat collect.log
           if git status --porcelain od catalog.json live.json adds.json lite.json | grep -q .; then
             build
-            git add -A od roku/v2 roku/whatsnew data search index.html cable.m3u catalog.json live.json adds.json lite.json
+            git add -A od roku/v2 roku/whatsnew data search index.html classic/index.html cable.m3u catalog.json live.json adds.json lite.json
             n=$(grep -c '^OK' collect.log || true)
             git commit -q -m "On Demand HLS: $n more titles from slow hosts / unplayable codecs -> watch /od/<slug>/ HLS packs (od-hls-collect)"
             git checkout -- . ; git clean -fdq scripts/__pycache__ || true
@@ -63,7 +63,7 @@ jobs:
               git fetch -q origin main && git reset -q --hard origin/main
               python3 scripts/od_collect.py collect > /dev/null
               build
-              git add -A od roku/v2 roku/whatsnew data search index.html cable.m3u catalog.json live.json adds.json lite.json
+              git add -A od roku/v2 roku/whatsnew data search index.html classic/index.html cable.m3u catalog.json live.json adds.json lite.json
               git diff --cached --quiet && break
               git commit -q -m "On Demand HLS: $n more titles -> watch /od/<slug>/ HLS packs (od-hls-collect, rebuilt on newer main)"
               git checkout -- . ; git clean -fdq scripts/__pycache__ || true

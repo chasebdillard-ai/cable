@@ -158,7 +158,7 @@ def main():
         if a.no_push:
             return 0
         names = ", ".join("%s (%s)" % (d[0].get("title"), datetime.datetime.fromtimestamp(d[1], ET).strftime("%-m/%-d")) for d in new)
-        subprocess.run(["git", "add", "live.json", "data", "index.html"], check=True)
+        subprocess.run(["git", "add", "live.json", "data", "index.html", "classic/index.html"], check=True)
         subprocess.run(["git", "commit", "-q", "-m", "NBC: Golden Cable Card movie at 8 PM ET \u2014 " + names], check=True)
         ok = subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0
         if not ok:

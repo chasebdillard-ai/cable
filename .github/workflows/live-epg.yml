@@ -34,7 +34,7 @@ jobs:
             python3 scripts/update_live_epg.py
             python3 scripts/build_data.py
             python3 scripts/build_data.py --check
-            git add epg.json data index.html
+            git add epg.json data index.html classic/index.html
             git diff --cached --quiet && { echo "no change"; exit 0; }
             git commit -q -m "Guide: refresh live listings (COMET, CHARGE!, REELZ, ION, The Nest, Stadium, get., Scripps Sports)"
             git push -q origin HEAD:main && exit 0

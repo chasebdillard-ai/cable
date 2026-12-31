@@ -85,7 +85,7 @@ jobs:
 
       - name: Commit roku/v2 if it changed
         run: |
-          git add -A roku/v2 roku/v5 roku/whatsnew data search index.html cable.m3u catalog.json live.json
+          git add -A roku/v2 roku/v5 roku/whatsnew data search index.html classic/index.html cable.m3u catalog.json live.json
           if git diff --cached --quiet; then
             echo "roku/v2 and data/ unchanged"; exit 0
           fi
@@ -108,7 +108,7 @@ jobs:
               python3 scripts/sync_lineup.py || echo "::warning::sync_lineup.py validation failed on rebuild"
               python3 scripts/build_roku.py
               V5_IMG_SECONDS=120 python3 scripts/build_roku_v5.py || echo "::warning::roku/v5 rebuild failed; keeping the last one"
-              git add -A roku/v2 roku/v5 data search index.html cable.m3u catalog.json live.json
+              git add -A roku/v2 roku/v5 data search index.html classic/index.html cable.m3u catalog.json live.json
               if git diff --cached --quiet; then echo "rebuilt on new main: nothing to commit"; exit 0; fi
               git commit -m "Roku v2 + web data/: rebuild guide, loops, overrides and On Demand"
               git checkout -- .

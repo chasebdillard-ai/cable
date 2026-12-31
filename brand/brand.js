@@ -11,7 +11,7 @@
    Each page loads it in <head>:  <script src="brand/brand.js" data-page="join"></script>  (path relative to the page). */
 (function (W, D) {
   "use strict";
-  var LAUNCH = false; // <- launch: true
+  var LAUNCH = true; // <- launch: true (flipped 2026-12-31 with the Prism app at the site root; rollback = false)
   var KEY = "cable_brand_v5", H = D.documentElement, CS = D.currentScript;
   var BASE = CS && CS.src ? CS.src.replace(/[^\/]*$/, "") : "/brand/";
   var PAGE = (CS && CS.getAttribute("data-page")) || "";

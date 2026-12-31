@@ -215,10 +215,16 @@ def main() -> int:
         print("data/ build/check failed (scripts/build_data.py)", file=sys.stderr)
         return 1
 
-    idx_path = ROOT / "index.html"
-    idx_old = idx_path.read_text(encoding="utf-8")
-    idx_new, hash_changes = stamp_index_hashes(idx_old)
-    idx_dirty = idx_new != idx_old
+    # 2026-12-31 launch: two pages name ?v= files: the site root (Prism, index.html) and the old app (classic/index.html)
+    pages = []
+    for rel in ("index.html", "classic/index.html"):
+        pth = ROOT / rel
+        if pth.exists():
+            old = pth.read_text(encoding="utf-8")
+            new, ch = stamp_index_hashes(old)
+            pages.append((rel, pth, old, new, [rel + ": " + c for c in ch]))
+    hash_changes = [c for p in pages for c in p[4]]
+    idx_dirty = any(p[2] != p[3] for p in pages)
 
     if args.check:
         failed = False
@@ -242,8 +248,10 @@ def main() -> int:
         print(f"cable.m3u already up to date ({(len(m3u_new.splitlines()) - 1) // 2} direct streams)")
 
     if idx_dirty:
-        idx_path.write_text(idx_new, encoding="utf-8")
-        print(f"Stamped {len(hash_changes)} cache hash(es) in index.html:")
+        for rel, pth, old, new, _ in pages:
+            if new != old:
+                pth.write_text(new, encoding="utf-8")
+        print(f"Stamped {len(hash_changes)} cache hash(es) in index.html / classic/index.html:")
         for c in hash_changes:
             print(f"  - {c}")
     else:
