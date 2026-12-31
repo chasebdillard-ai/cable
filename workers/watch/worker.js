@@ -364,7 +364,7 @@ async function mxResolve(rest, force) {
   for (let hop = 0; hop < 4; hop++) {
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10000);
     let r;
-    try { r = await fetch(u, { redirect: "manual", signal: ac.signal, headers: { Range: "bytes=0-0", "User-Agent": "cable-watch-worker" } }); }
+    try { r = await fetch(u, { redirect: "manual", cache: "no-store", signal: ac.signal, headers: { Range: "bytes=0-0", "User-Agent": "cable-watch-worker" } }); }
     finally { clearTimeout(t); }
     if (r.status >= 300 && r.status < 400 && r.headers.get("Location")) {
       try { await r.body?.cancel(); } catch (e) {}
@@ -415,7 +415,9 @@ function mxPiece(ctx, st, rest, origin, a, b, ac) {
         let tm = setTimeout(() => { last = "headers timeout"; at.abort(); }, 8000);
         const pet = () => { clearTimeout(tm); tm = setTimeout(() => { last = "stalled"; mxNote("stall " + a + "+" + p.got + " " + rest.slice(0, 50)); at.abort(); }, MX_IDLE); };
         try {
-        const r = await fetch(st.u, { signal: at.signal, redirect: "manual", headers: { Range: "bytes=" + from + "-" + b, "User-Agent": "cable-watch-worker" } });
+        // cache: "no-store": through Cloudflare's own cache a ranged miss on an .mp4 waits for Cloudflare to pull the WHOLE file from
+        // archive.org over one connection (a far offset stalled for minutes); straight to archive.org every piece starts at once
+        const r = await fetch(st.u, { signal: at.signal, cache: "no-store", redirect: "manual", headers: { Range: "bytes=" + from + "-" + b, "User-Agent": "cable-watch-worker" } });
         if (r.status !== 206) { last = "status " + r.status; try { await r.body?.cancel(); } catch (e) {} await new Promise((s) => setTimeout(s, 250 * (i + 1))); continue; }
         pet();
         const rd = r.body.getReader();
