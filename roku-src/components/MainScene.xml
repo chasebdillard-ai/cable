@@ -34,6 +34,9 @@
   <script type="text/brightscript" uri="pkg:/components/Remote.brs" />
   <script type="text/brightscript" uri="pkg:/components/GuideCh.brs" />
   <script type="text/brightscript" uri="pkg:/components/NewsCh.brs" />
+  <script type="text/brightscript" uri="pkg:/components/P5Parse.brs" />
+  <script type="text/brightscript" uri="pkg:/components/Prism.brs" />
+  <script type="text/brightscript" uri="pkg:/components/UpNext.brs" />
   <children>
     <Poster id="bg" width="1920" height="1080" loadDisplayMode="scaleToFill" />
     <Group id="vlayer">

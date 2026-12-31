@@ -87,6 +87,18 @@ end sub
 ' ---------- screens ----------
 ' modes: home | tv | guide | od | mine | search | perks (Donors modal over the last screen) | settings | vod
 sub go(md as String, opt = invalid as Dynamic)
+    ' 5.0 Prism: Home / Movies / TV Shows / Hubs are one screen ("p5", Prism.brs) with a tab; the bar highlights the tab
+    navMd = md
+    p5tab = ""
+    if md = "home" or md = "movies" or md = "shows" or md = "hubs"
+        p5tab = p5TabOf(md)
+        md = "p5"
+    else if md = "p5"
+        p5tab = "home"
+        if m.p5 <> invalid and m.p5.tab <> "" then p5tab = m.p5.tab
+        navMd = p5NavKey(p5tab)
+    end if
+    if m.mode = "p5" and md <> "p5" then p5Hide()
     if m.mode <> md and m.mode <> "" and m.mode <> "boot" and m.mode <> "intro"
         m.prevModes.push(m.mode)
         if m.prevModes.count() > 12 then m.prevModes.Shift()
@@ -99,8 +111,10 @@ sub go(md as String, opt = invalid as Dynamic)
     for each k in m.scr
         m.scr[k].visible = (k = md)
     end for
-    navSet(md)
-    if md = "home"
+    navSet(navMd)
+    if md = "p5"
+        p5Show(p5tab, opt)
+    else if md = "home"
         homeShow()
     else if md = "guide"
         guideShow()
@@ -129,6 +143,7 @@ sub go(md as String, opt = invalid as Dynamic)
     end if
     tickerSync()
     remoteInfo(remoteState())
+    p5FocusSync()
 end sub
 
 function screenGroup(name as String) as Object
@@ -153,7 +168,7 @@ sub goBack()
             return
         end if
     end while
-    if m.mode <> "home" then go("home")
+    if m.mode <> "p5" then go("home")
 end sub
 
 ' ---------- the one picture ----------
@@ -203,6 +218,7 @@ sub onTickRun()
     navClock(now)
     if m.mode = "guide" then guideTick(now)
     if m.mode = "home" then homeTick(now)
+    if m.mode = "p5" then p5Tick(now)
     if m.mode = "tv" then liveTick(now)
     if m.mode = "od"
         if cbTrue(m.odClassic) then odTick(now) else oxTick(now)
@@ -290,12 +306,19 @@ end function
 function onKeyEvent(key as String, press as Boolean) as Boolean
     if not press then return true
     ' 4.0.2: a runtime error inside any screen's key handling shows a toast and recovers instead of halting
+    r = true
     try
-        return onKeyRun(key)
+        r = onKeyRun(key)
     catch e
         cbCrash(e, "key " + key)
     end try
-    return true
+    ' 5.0: hand the key focus to the Prism list or back to the scene after whatever the key did
+    try
+        p5FocusSync()
+    catch e2
+        cbCrash(e2, "focus")
+    end try
+    return r
 end function
 
 function onKeyRun(key as String) as Boolean
@@ -321,6 +344,16 @@ function onKeyRun(key as String) as Boolean
         navKey(k)
         return true
     end if
+    if k = "back" and m.mode = "p5"
+        if p5Back() then return true
+        ' a tab's first page: Home asks before leaving, the other tabs go to Home
+        if m.p5 <> invalid and m.p5.tab <> "home"
+            go("home")
+        else
+            confirmExit()
+        end if
+        return true
+    end if
     if k = "back" and (m.mode = "home" or m.mode = "guide" or m.mode = "od" or m.mode = "mine" or m.mode = "search" or m.mode = "settings")
         if screenBack() then return true
         ' the web app keeps running: Back on Home asks before leaving like a TV app
@@ -331,7 +364,9 @@ function onKeyRun(key as String) as Boolean
         goBack()
         return true
     end if
-    if m.mode = "home"
+    if m.mode = "p5"
+        p5Key(k)
+    else if m.mode = "home"
         homeKey(k)
     else if m.mode = "guide"
         guideKey(k)
@@ -397,6 +432,11 @@ end sub
 
 sub onModalDone(action as String, choice as Integer, value as Dynamic)
     if action = "exitApp" and choice = 1 then m.top.exitApp = true
+    if action = "upnext"
+        upNextDone(m.unMd, choice)
+        m.unMd = invalid
+        return
+    end if
     featureModalDone(action, choice, value)
 end sub
 

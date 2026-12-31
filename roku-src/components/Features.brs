@@ -469,6 +469,7 @@ sub sleepCheck(now as Double)
         m.sleepT.observeField("fire", "sleepCount")
     end if
     m.sleepOv.visible = true
+    p5FocusSync()
     sleepDraw()
     m.sleepT.control = "start"
 end sub

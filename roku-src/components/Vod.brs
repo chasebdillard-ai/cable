@@ -38,7 +38,8 @@ sub vodStart(o as Object)
         wrappedAdd("", t, 0)
         return
     end if
-    m.vodItem = {t: t, ci: o.i, src: o.id, kind: kind, so: 0, dur: o.d, sub: vodSubOf(o), art: o.art, ctx: pd.ctx, sh: o.sh}
+    m.vodItem = {t: t, ci: o.i, src: o.id, kind: kind, so: 0, dur: o.d, sub: vodSubOf(o), art: o.art, ctx: pd.ctx, sh: o.sh, hk: pd.hk, hr: pd.hr}
+    if pd.hk <> invalid and pd.hk = "m" then upNextFranLoad()
     ' 4.0: this profile's watch history feeds Because you watched / top-genre rows
     hk = ""
     hr = -1
@@ -244,14 +245,9 @@ sub vodFinished()
     end if
     if it <> invalid and it.ci <> invalid and m.pd.cw[Int(it.ci).toStr()] <> invalid then cwDel(Int(it.ci).toStr())
     pdSave()
-    if it <> invalid and type(it.ctx) = "roArray"
-        k = cbIdxOf(it.ctx, it.ci)
-        if k >= 0 and k + 1 < it.ctx.count()
-            toast("Up next" + Chr(8230))
-            vodPlay(Int(cbNum(it.ctx[k + 1])), 0, it.ctx)
-            return
-        end if
-    end if
+    ' 5.0: Up next overlay (UpNext.brs): next episode across seasons / next film of a franchise with a 30 s countdown,
+    ' plus one suggestion; nothing to offer = back as before
+    if upNextOpen(it) then return
     goBack()
 end sub
 

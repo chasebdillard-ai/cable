@@ -54,6 +54,13 @@ end function
 sub cbRecover()
     m.navF = false
     if m.modals <> invalid and m.modals.count() > 0 then modalCloseAll()
+    if m.mode = "p5"
+        ' 5.0: rebuild the Prism tab from its feed
+        if m.p5 <> invalid then m.p5.tab = ""
+        m.mode = ""
+        go("home")
+        return
+    end if
     if m.mode = "home"
         m.hZone = "hero"
         m.hRow = 0
@@ -535,5 +542,77 @@ sub onPtsAskTimeout()
         onPtsAskTimeoutRun()
     catch e
         cbCrash(e, "onPtsAskTimeout")
+    end try
+end sub
+
+sub onAvPacks(ev as Object)
+    try
+        onAvPacksRun(ev)
+    catch e
+        cbCrash(e, "onAvPacks")
+    end try
+end sub
+
+sub upNextTick()
+    try
+        upNextTickRun()
+    catch e
+        cbCrash(e, "upNextTick")
+    end try
+end sub
+
+sub onFranchises(ev as Object)
+    try
+        onFranchisesRun(ev)
+    catch e
+        cbCrash(e, "onFranchises")
+    end try
+end sub
+
+sub onP5Task(ev as Object)
+    try
+        onP5TaskRun(ev)
+    catch e
+        cbCrash(e, "onP5Task")
+    end try
+end sub
+
+sub onP5Now(ev as Object)
+    try
+        onP5NowRun(ev)
+    catch e
+        cbCrash(e, "onP5Now")
+    end try
+end sub
+
+sub onP5Select(ev as Object)
+    try
+        onP5SelectRun(ev)
+    catch e
+        cbCrash(e, "onP5Select")
+    end try
+end sub
+
+sub onP5Focus(ev as Object)
+    try
+        onP5FocusRun(ev)
+    catch e
+        cbCrash(e, "onP5Focus")
+    end try
+end sub
+
+sub onP5HeroImg()
+    try
+        onP5HeroImgRun()
+    catch e
+        cbCrash(e, "onP5HeroImg")
+    end try
+end sub
+
+sub onP5HeroAdvance()
+    try
+        onP5HeroAdvanceRun()
+    catch e
+        cbCrash(e, "onP5HeroAdvance")
     end try
 end sub

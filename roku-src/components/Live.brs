@@ -784,7 +784,7 @@ end sub
 
 ' ---------- number entry (web #numentry) ----------
 sub numEntry(ch as String)
-    if m.mode <> "tv" and m.mode <> "guide" and m.mode <> "home" then return
+    if m.mode <> "tv" and m.mode <> "guide" and m.mode <> "home" and m.mode <> "p5" then return
     if m.numBuf = invalid then m.numBuf = ""
     if Len(m.numBuf) >= 5 then m.numBuf = ""
     m.numBuf = m.numBuf + ch

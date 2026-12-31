@@ -15,7 +15,7 @@ errs = []
 
 BUILTIN_NODES = {"Scene", "Group", "Rectangle", "Label", "Poster", "Video", "Timer", "Task", "LabelList", "MarkupList",
                  "MarkupGrid", "Font", "ContentNode", "StandardKeyboardDialog", "KeyboardDialog", "BusySpinner", "Animation",
-                 "Vector2DFieldInterpolator", "FloatFieldInterpolator", "ColorFieldInterpolator", "Audio"}
+                 "Vector2DFieldInterpolator", "FloatFieldInterpolator", "ColorFieldInterpolator", "Audio", "RowList"}
 BUILTINS = set("""createobject wait type parsejson formatjson str val int fix abs sqr rnd sin cos atn tan chr asc len left right mid instr ucase lcase
 string stri strtoi sleep getinterface box invalid tostr trim split join replace count push pop shift unshift delete keys exists
 lookup sort readasciifile writeasciifile uptime print getglobalaa observefield unobservefield observefieldscoped unobservefieldscoped
@@ -28,7 +28,7 @@ getparent isscreenclosed show createscene setsendtoaddress connect close sethost
 getcountrcvbuf receivestr sendstr totalseconds mark match getmessageport cdbl cint
 sortby append insertchild removechild boundingrect hasfield setfields getmessage fromiso8601string getdayofweek getmonth
 doesexist getchannelclientid getdayofmonth getyear getmodeldisplayname getvideomode getrandomuuid gettostring getconnectioninfo setfocus asyncgettofile getfield
-setmodecasesensitive""".split())
+setmodecasesensitive hasfocus isinfocuschain getchildren appendchildren signalbeacon""".split())
 
 def strip_comment(line):
     out, q = [], False

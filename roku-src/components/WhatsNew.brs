@@ -11,11 +11,10 @@ sub wnMaybe()
     fetchJson(wnUrl(), "whatsnew", "wnLoaded")
 end sub
 
+' 5.0: the Roku has its own notes (roku/v5/whats_new.json, from preview/config/roku-whats-new.json), so the web pop-up and
+' the Roku pop-up can say different things; the copy bundled at data/whats_new.json is the offline fallback
 function wnUrl() as String
-    b = cbStr(m.base)
-    i = Instr(1, b, "roku/v2/")
-    if i > 0 then return Left(b, i - 1) + "whats_new.json"
-    return "https://watch.cable-tv.workers.dev/whats_new.json"
+    return p5Base() + "whats_new.json"
 end function
 
 function wnBundled() as Dynamic

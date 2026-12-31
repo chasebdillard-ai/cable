@@ -253,8 +253,15 @@ sub avatarTile(g as Object, p as Object, x as Double, y as Double, foc as Boolea
         mkSurf(g, "focus", x, y, 168, 168)
     end if
     mkShape(g, "r22", x + o + 3 * b2i(foc), y + o + 3 * b2i(foc), s - 6 * b2i(foc), s - 6 * b2i(foc), cbCol(cbStr(p.col)))
-    av = Int(cbNum(p.av))
-    mkEmoji(g, "av" + av.toStr(), x + o + s * 0.2, y + o + s * 0.2, s * 0.6)
+    if pfAvUrl(p) <> ""
+        ' picture avatar (avatar packs, 128 px): the initial sits underneath, so a picture that cannot load still shows a face
+        mkLbl(g, pfInitial(p), x + o, y + o, s, s, "b", 800, Int(s * 0.42), "0xFFFFFFFF", "center", "center")
+        mkPoster(g, pfAvUrl(p), x + o + s * 0.08, y + o + s * 0.08, s * 0.84, s * 0.84, "scaleToFit")
+    else
+        av = Int(cbNum(p.av))
+        mkEmoji(g, "av" + av.toStr(), x + o + s * 0.2, y + o + s * 0.2, s * 0.6)
+    end if
+    if cbStr(p.lock) <> "" then mkIcon(g, "lock", x + o + 10, y + o + 10, 26, "0xFFFFFFFF")
     if cbTrue(p.kids)
         mkShape(g, "pill", x + o + s - 70, y + o + s - 34, 62, 26, "0xF5B841FF")
         mkLbl(g, "KIDS", x + o + s - 70, y + o + s - 34, 62, 26, "b", 800, 14, "0x1A1300FF", "center", "center")
@@ -313,6 +320,18 @@ sub introKey(k as String)
 end sub
 
 sub profilePick(id as String)
+    p = pfGet(id)
+    if p = invalid then return
+    ' 5.0: a profile with its own PIN asks for it before it opens (hash: SHA-256 hex of "cable-pin:" + id + ":" + pin, like the web)
+    if cbStr(p.lock) <> ""
+        m.pendPick = id
+        modalPin("Enter PIN", "Enter the PIN for " + cbStr(p.name) + ".", "pfUnlock")
+        return
+    end if
+    profilePickGo(id)
+end sub
+
+sub profilePickGo(id as String)
     cur = pfCur()
     p = pfGet(id)
     if p = invalid then return
@@ -433,6 +452,12 @@ end sub
 sub profileEdit(id as String)
     p = pfGet(id)
     if p = invalid then return
+    if cbStr(p.lock) <> "" and not cbTrue(m.pfEditOk)
+        m.pendEdit = id
+        modalPin("Enter PIN", "Enter the PIN for " + cbStr(p.name) + " to edit it.", "pfEditUnlock")
+        return
+    end if
+    m.pfEditOk = false
     c = {}
     for each k in p
         c[k] = p[k]
@@ -445,7 +470,7 @@ sub profileEditOpen(p as Object)
 end sub
 
 function pfEditRows(md as Object) as Object
-    rows = [1, 4, 2, 9, 9, 2, 8, 1]
+    rows = [1, 4, 2, 2, 9, 9, 2, 8, 1]
     b = 2
     if not cbTrue(md.p.isNew) and md.p.id <> m.pf.list[0].id then b = 3
     rows.push(b)
@@ -460,7 +485,12 @@ sub pfEditDraw(md as Object)
     mkShape(g, "r22", x, y, 562, 1038, "0x161B2BFF")
     mkLbl(g, "Edit profile", x + 32, y + 30, 500, 44, "b", 800, 32, "0xFFFFFFFF")
     mkShape(g, "r15", x + 32, y + 83, 72, 72, cbCol(cbStr(p.col)))
-    mkEmoji(g, "av" + Int(cbNum(p.av)).toStr(), x + 44, y + 95, 48)
+    if pfAvUrl(p) <> ""
+        mkLbl(g, pfInitial(p), x + 32, y + 83, 72, 72, "b", 800, 32, "0xFFFFFFFF", "center", "center")
+        mkPoster(g, pfAvUrl(p), x + 36, y + 87, 64, 64, "scaleToFit")
+    else
+        mkEmoji(g, "av" + Int(cbNum(p.av)).toStr(), x + 44, y + 95, 48)
+    end if
     foc = (md.r = 0)
     if foc then mkSurf(g, "focus", x + 116, y + 85, 424, 68)
     mkShape(g, "r12", x + 118, y + 87, 420, 64, "0x0B0E18FF")
@@ -490,14 +520,31 @@ sub pfEditDraw(md as Object)
         end if
         cx = cx + w + 14
     end for
-    mkLbl(g, "PHOTO", x + 32, y + 348, 400, 24, "b", 400, 18, "0x8C93A8FF")
-    mkPara(g, "Add a photo from your phone or computer. It shows here after you sync profiles.", x + 32, y + 385, 498, 70, "b", 400, 20, "0xC9CEDCFF", 2)
+    ' 5.0: avatar packs (the same avatar ids as the web) and an optional PIN for this profile
+    ol = ["Choose avatar", "PIN lock: Off"]
+    if cbStr(p.lock) <> "" then ol[1] = "PIN lock: On"
+    ox = x + 32
+    for i = 0 to 1
+        w = textW(ol[i], "b", 700, 22) + 48
+        f = (md.r = 3 and md.c = i)
+        if f
+            mkSurf(g, "focus", ox, y + 352, w, 60)
+            mkLbl(g, ol[i], ox, y + 352, w, 60, "b", 700, 22, tc("focus"), "center", "center")
+        else
+            mkShape(g, "pill32", ox, y + 352, w, 60, "0x232A40FF")
+            mkLbl(g, ol[i], ox, y + 352, w, 60, "b", 700, 22, "0xFFFFFFFF", "center", "center")
+        end if
+        ox = ox + w + 14
+    end for
+    an = "Emoji below, or a picture from the avatar packs."
+    if pfAvUrl(p) <> "" then an = "Picture avatar chosen. Pick an emoji below to go back."
+    mkLbl(g, an, x + 32, y + 420, 498, 30, "b", 400, 18, "0xC9CEDCFF")
     mkLbl(g, "AVATAR", x + 32, y + 464, 400, 24, "b", 400, 18, "0x8C93A8FF")
     for i = 0 to 19
-        r = 3 + Int(i / 9)
+        r = 4 + Int(i / 9)
         cc = i mod 9
         ax = x + 32 + cc * 55
-        ay = y + 494 + (r - 3) * 55
+        ay = y + 494 + (r - 4) * 55
         f = (md.r = r and md.c = cc)
         if f then mkSurf(g, "focus", ax, ay, 46, 46)
         bc = "0x232A40FF"
@@ -509,11 +556,11 @@ sub pfEditDraw(md as Object)
     for i = 0 to 7
         sx = x + 32 + i * 55
         sy = y + 700
-        f = (md.r = 6 and md.c = i)
+        f = (md.r = 7 and md.c = i)
         if f or cbStr(p.col) = m.COL[i] then mkSurf(g, "focus", sx, sy, 46, 46)
         mkShape(g, "r12", sx + 2, sy + 2, 42, 42, cbCol(m.COL[i]))
     end for
-    f = (md.r = 7)
+    f = (md.r = 8)
     if f then mkSurf(g, "focus", x + 32, y + 755, 498, 124)
     mkShape(g, "r15", x + 32 + 2 * b2i(f), y + 755 + 2 * b2i(f), 498 - 4 * b2i(f), 124 - 4 * b2i(f), "0x232A40FF")
     mkLbl(g, "Kids profile", x + 64, y + 772, 360, 40, "b", 800, 27, "0xFFFFFFFF")
@@ -529,9 +576,9 @@ sub pfEditDraw(md as Object)
     bl = ["Save", "Cancel", "Delete"]
     rows = pfEditRows(md)
     bx = x + 32
-    for i = 0 to rows[8] - 1
+    for i = 0 to rows[9] - 1
         w = textW(bl[i], "b", 700, 24) + 56
-        f = (md.r = 8 and md.c = i)
+        f = (md.r = 9 and md.c = i)
         if f then mkSurf(g, "focus", bx, y + 910, w, 66)
         bc = "0x232A40FF"
         if i = 0 then bc = "0xE8173FFF"
@@ -567,13 +614,23 @@ function pfEditKey(md as Object, k as String) as Boolean
             if md.r = 2 then i = 4 + md.c
             p.name = names[i]
             if i = 2 then p.kids = true
-        else if md.r >= 3 and md.r <= 5
-            p.av = (md.r - 3) * 9 + md.c
-        else if md.r = 6
-            p.col = m.COL[md.c]
+        else if md.r = 3
+            if md.c = 0
+                avPickOpen(md)
+            else
+                pfPinMenu(md)
+            end if
+            return true
+        else if md.r >= 4 and md.r <= 6
+            p.av = (md.r - 4) * 9 + md.c
+            ' an emoji replaces a picture avatar
+            p.avi = ""
+            p.avs = ""
         else if md.r = 7
-            p.kids = not (cbTrue(p.kids))
+            p.col = m.COL[md.c]
         else if md.r = 8
+            p.kids = not (cbTrue(p.kids))
+        else if md.r = 9
             if md.c = 0
                 pfEditSave(md)
             else if md.c = 1
@@ -641,6 +698,35 @@ sub introModalDone(action as String, choice as Integer, value as Dynamic)
             s = m.pfPendSave
             m.pfPendSave = invalid
             pfEditSave(s)
+        end if
+    else if action = "pfUnlock" and choice = 0
+        p = pfGet(cbStr(m.pendPick))
+        if p <> invalid and pfPinHash(p.id, cbStr(value)) = cbStr(p.lock)
+            profilePickGo(p.id)
+        else
+            toast("Wrong PIN")
+        end if
+    else if action = "pfEditUnlock" and choice = 0
+        p = pfGet(cbStr(m.pendEdit))
+        if p <> invalid and pfPinHash(p.id, cbStr(value)) = cbStr(p.lock)
+            m.pfEditOk = true
+            profileEdit(p.id)
+        else
+            toast("Wrong PIN")
+        end if
+    else if action = "pfSetPpin" and choice = 0 and md <> invalid and md.action = "pfEdit"
+        v = cbStr(value)
+        if Len(v) = 4
+            md.p.lock = pfPinHash(md.p.id, v)
+            toast("PIN set for " + cbStr(md.p.name) + ". Press Save to keep it.")
+        end if
+        modalDraw(md)
+    else if action = "pfPinMenu" and md <> invalid and md.action = "pfEdit"
+        if choice = 1
+            modalPin("New PIN", "Choose 4 digits for " + cbStr(md.p.name) + ".", "pfSetPpin")
+        else if choice = 2
+            md.p.lock = ""
+            modalDraw(md)
         end if
     else if action = "pfLeaveKids" and choice = 0
         if cbPinHash("cable-kpin:", cbStr(value)) = m.pf.pin
@@ -745,3 +831,171 @@ sub introWand()
     animKeys(gl, "opacity", [0.0, 1.0], [0.5, 0.0], 0.4, 2.35)
     introTimer(2.85, "introPicker")
 end sub
+
+' ---------- 5.0 profile PIN + avatar packs ----------
+' SHA-256 hex of "cable-pin:" + profileId + ":" + pin (the web app uses the same string, so a synced PIN works on both)
+function pfPinHash(id as String, pin as String) as String
+    ba = CreateObject("roByteArray")
+    ba.FromAsciiString("cable-pin:" + id + ":" + pin)
+    d = CreateObject("roEVPDigest")
+    d.Setup("sha256")
+    return LCase(d.Process(ba))
+end function
+
+' a picture avatar's 128 px image: the url saved when it was picked here, else built from the web's avatar id
+' ("<pack>.<slug>" -> preview/avatars/<pack>/<slug>_sm.png), so an avatar picked on the phone shows after Import
+function pfAvUrl(p as Object) as String
+    u = cbStr(p.avs)
+    if u <> "" then return u
+    id = cbStr(p.avi)
+    k = Instr(1, id, ".")
+    if k > 1 then return m.site + "preview/avatars/" + Left(id, k - 1) + "/" + Mid(id, k + 1) + "_sm.png"
+    return ""
+end function
+
+function pfInitial(p as Object) as String
+    n = cbStr(p.name).Trim()
+    if n = "" then return "?"
+    return UCase(Left(n, 1))
+end function
+
+sub pfPinMenu(md as Object)
+    if cbStr(md.p.lock) = ""
+        modalPin("Set a PIN", "4 digits. Cable asks for it whenever someone opens " + cbStr(md.p.name) + ".", "pfSetPpin")
+    else
+        modalChoose("PIN lock", cbStr(md.p.name) + " asks for a PIN before it opens.", ["Keep PIN", "Change PIN", "Remove PIN"], "pfPinMenu")
+    end if
+end sub
+
+' avatar packs: preview/config/avatars.json [{pack, title, items: [{id, name, src, src_small}]}]; one row per pack
+sub avPickOpen(md as Object)
+    m.avEdit = md
+    if cbTrue(m.avPacksKids) <> cbTrue(md.p.kids) then m.avPacks = invalid
+    m.avPacksKids = cbTrue(md.p.kids)
+    if m.avPacks <> invalid and m.avPacks.count() > 0
+        avPickShow()
+        return
+    end if
+    toast("Loading avatars" + Chr(8230), 1500)
+    fetchJson(m.site + "preview/config/avatars.json", "avpacks", "onAvPacks")
+end sub
+
+sub onAvPacksRun(ev as Object)
+    t = takeTask(ev)
+    packs = []
+    d = invalid
+    base = m.site + "preview/"
+    if t <> invalid and t.error = ""
+        d = t.arr
+        ' preview/config/avatars.json: {base, packs: [{pack, title, kids, items: [{id, name, src, src_small}]}]}, paths relative to base
+        if d = invalid and type(t.obj) = "roAssociativeArray"
+            d = t.obj.packs
+            if cbStr(t.obj.base) <> "" then base = cbStr(t.obj.base)
+        end if
+    end if
+    if Right(base, 1) <> "/" then base = base + "/"
+    kidsOnly = false
+    ed = m.avEdit
+    if ed <> invalid and cbTrue(ed.p.kids) then kidsOnly = true
+    if type(d) = "roArray"
+        for each pk in d
+            if type(pk) = "roAssociativeArray" and type(pk.items) = "roArray" and (not kidsOnly or cbTrue(pk.kids))
+                its = []
+                for each a in pk.items
+                    if type(a) = "roAssociativeArray" and cbStr(a.id) <> ""
+                        u = cbStr(a.src_small)
+                        if u = "" then u = cbStr(a.src)
+                        if u <> "" and Left(u, 1) = "/"
+                            u = m.site + Mid(u, 2)
+                        else if u <> "" and Left(u, 4) <> "http"
+                            u = base + u
+                        end if
+                        if u <> "" then its.push({id: cbStr(a.id), n: cbStr(a.name), u: u})
+                    end if
+                end for
+                ti = cbStr(pk.title)
+                if ti = "" then ti = cbStr(pk.pack)
+                if its.count() > 0 then packs.push({t: ti, items: its})
+            end if
+        end for
+    end if
+    if packs.count() = 0
+        toast("Avatar packs aren" + Chr(8217) + "t available right now. The emoji avatars still work.", 3500)
+        return
+    end if
+    m.avPacks = packs
+    if m.avEdit <> invalid and modalTop() <> invalid and modalTop().action = "pfEdit" then avPickShow()
+end sub
+
+sub avPickShow()
+    modalCustom("avPick", avPickDraw, avPickKey, {r: 0, c: 0, top: 0, off: {}})
+end sub
+
+sub avPickDraw(md as Object)
+    g = md.body
+    mkRect(g, 0, 0, 1920, 1080, cbAlpha(tc("bg"), 0.96))
+    mkLbl(g, "Choose an avatar", 120, 70, 1200, 60, "h", 800, 44, tc("txt"))
+    mkLbl(g, "OK picks it " + Chr(183) + " Back keeps the current one", 120, 132, 1200, 34, "b", 600, 22, tc("mut"))
+    packs = m.avPacks
+    y = 200
+    for r = md.top to packs.count() - 1
+        if y > 900 then exit for
+        pk = packs[r]
+        mkLbl(g, pk.t, 120, y, 1400, 40, "b", 700, 28, tc("txt"))
+        off = 0
+        if md.off[r.toStr()] <> invalid then off = md.off[r.toStr()]
+        x = 120
+        for i = off to pk.items.count() - 1
+            if x > 1700 then exit for
+            a = pk.items[i]
+            foc = (r = md.r and i = md.c)
+            if foc then mkSurf(g, "focus", x, y + 50, 140, 140)
+            mkShape(g, "r22", x + 6, y + 56, 128, 128, tc("bg"))
+            mkPoster(g, a.u, x + 6, y + 56, 128, 128, "scaleToFit")
+            if foc then mkLbl(g, a.n, x - 30, y + 196, 200, 28, "b", 600, 18, tc("txt"), "center")
+            x = x + 160
+        end for
+        y = y + 250
+    end for
+end sub
+
+function avPickKey(md as Object, k as String) as Boolean
+    packs = m.avPacks
+    if packs = invalid or packs.count() = 0 then return false
+    n = packs[md.r].items.count()
+    if k = "left" and md.c > 0
+        md.c = md.c - 1
+    else if k = "right" and md.c < n - 1
+        md.c = md.c + 1
+    else if k = "up" and md.r > 0
+        md.r = md.r - 1
+    else if k = "down" and md.r < packs.count() - 1
+        md.r = md.r + 1
+    else if k = "ok"
+        a = packs[md.r].items[md.c]
+        ed = m.avEdit
+        modalDone(0, invalid)
+        if ed <> invalid
+            ed.p.avi = a.id
+            ed.p.avs = a.u
+            if modalTop() <> invalid and modalTop().action = "pfEdit" then modalDraw(modalTop())
+        end if
+        return true
+    else if k = "back"
+        return false
+    else
+        return true
+    end if
+    if md.c >= packs[md.r].items.count() then md.c = packs[md.r].items.count() - 1
+    ' keep the focused row and tile on screen (3 rows, 10 tiles)
+    if md.r < md.top then md.top = md.r
+    if md.r > md.top + 2 then md.top = md.r - 2
+    key = md.r.toStr()
+    off = 0
+    if md.off[key] <> invalid then off = md.off[key]
+    if md.c < off then off = md.c
+    if md.c > off + 9 then off = md.c - 9
+    md.off[key] = off
+    modalDraw(md)
+    return true
+end function

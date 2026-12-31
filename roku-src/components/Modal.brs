@@ -11,6 +11,7 @@ function modalPush(md as Object) as Object
     if md.sel = invalid then md.sel = 0
     m.modals.push(md)
     modalDraw(md)
+    p5FocusSync()
     return md
 end function
 
@@ -22,6 +23,7 @@ end function
 sub modalPop()
     md = m.modals.Pop()
     if md <> invalid and md.g <> invalid then m.modRoot.removeChild(md.g)
+    p5FocusSync()
 end sub
 
 sub modalCloseAll()

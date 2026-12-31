@@ -153,6 +153,7 @@ end function
 
 sub cwRefresh()
     if m.mode = "home" then homeRowsRefresh()
+    if m.mode = "p5" then p5Refresh()
     if m.mode = "od" then odRender()
     if m.mode = "settings" then settingsRender()
 end sub

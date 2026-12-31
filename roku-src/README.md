@@ -1,4 +1,15 @@
-# Cable for Roku 4.2.0 (source)
+# Cable for Roku 5.0.0 (source)
+
+5.0.0 (2026-12-31, "Prism", sideload / Chase packages): the new Cable design. Home, Movies, TV Shows, Hubs, hub pages and
+genre/decade grids are new native screens (`Prism.brs`, `P5Item`, `P5Task`, `P5Parse.brs`) driven by `roku/v5` feeds that
+`scripts/build_roku_v5.py` builds in CI (roku-v2 workflow) from the same `preview/config` as the web, so rails, hubs, hero
+picks, labels and live events change with no channel update. Billboard with auto-advance, ON THE AIR live-event takeover,
+Featured / Top 10 / On Now / Hubs / genre rails, Up Next with a 30 s countdown (`UpNext.brs`), up to 8 profiles with avatar
+packs and an optional per-profile PIN (SHA-256 hex of "cable-pin:"+id+":"+pin, same as the web), Prism theme for every 4.3
+screen (`themePrism()` in UI.brs). Title pages, playback, Live TV, Guide, My Stuff, Search, Settings, Cable+, Points and the
+phone remote are the 4.3.0 code. Performance notes: PERF-5.0.md. Device test: TESTING-5.0.md. Feed tests: tools/test_p5.sh.
+Assets: tools/make_prism.py. Rollback: roku-app/cable-roku-4.3.0.zip.
+
 
 4.3.0 (2026-12-30, beta channel 906008): What's New pop-up (`WhatsNew.brs`). After the intro (and the Sorting, if it asks) and when
 no other dialog is open, the app reads whats_new.json at the site root (same file as the web's version.js pop-up; offline it uses

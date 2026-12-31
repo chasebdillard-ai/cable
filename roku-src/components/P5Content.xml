@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Cable 5.0 (Prism): one card in a rail or grid. The fields are declared once here so P5Task fills each card with a
+     single setFields() call (no per-node addFields). act = what OK does: {t:"s", k, n} show page, {t:"m", ci, n} movie page,
+     {hub} hub page, {g} genre/decade grid, {more} a page key, {ch} tune a channel, {cw, ci, pos} resume. -->
+<component name="P5Content" extends="ContentNode">
+  <interface>
+    <field id="kind" type="string" />
+    <field id="img" type="string" />
+    <field id="sub" type="string" />
+    <field id="rank" type="integer" />
+    <field id="prog" type="float" value="-1" />
+    <field id="rev" type="integer" />
+    <field id="act" type="assocarray" />
+  </interface>
+</component>

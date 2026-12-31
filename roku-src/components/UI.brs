@@ -15,8 +15,14 @@ end sub
 sub themeSet(id as String)
     ' 2026-12-26 Wizarding Week: the default look ("modern") is the wizarding night until Sat 2027-01-02 11:59 PM ET;
     ' after that it stays a Cable+ member theme ("wizarding" in the Cable Era Themes list, perksLapse() drops it like the others)
-    if id = "wizarding" or (id = "modern" and wizOn())
-        themeWizard(id = "wizarding")
+    ' 5.0: the default look ("modern") is Prism, the new Cable design (night ink, magenta focus, ember -> violet).
+    ' Wizarding Week stays pickable by members as "wizarding"; the other themes are unchanged.
+    if id = "wizarding"
+        themeWizard(true)
+        return
+    end if
+    if id = "modern" or id = ""
+        themePrism()
         return
     end if
     t = m.themes[id]
@@ -84,6 +90,32 @@ sub themeWizard(picked = false as Boolean)
     hl = cbCol(hs.hcl)
     ft = "0x0A0C12FF"
     T.c = {bg: cv.bg, txt: cv.tx, txt2: cv.tx2, mut: cv.tx3, nav: cv.tx2, navOn: cv.tx, clock: cv.tx2, num: cv.tx2, numCur: hl, prog: hl, progF: cv.ac, cell: cv.tx, focus: ft, chip: cv.tx2, chipOn: cv.tx, btn: cv.tx, btnPri: "0xFFFFFFFF", od: cv.tx, odSel: ft, accent: hl, crumb: cv.tx2, li: cv.tx, liF: ft, liV: ft, pill: hl, h2: cv.tx, ct: cv.tx, cs: cv.tx3, next: cv.tx3, nextB: cv.tx2, heroSub: cv.tx2, heroTitle: cv.tx, now: hl, now2: hl, gold: cbCol("#e2b662"), ink: "0xFFFFFFFF", ink2: cv.tx2}
+    m.T = T
+end sub
+
+'  ---------- 5.0 Prism (preview/brand/brand.css) ----------
+' Built on the generated shapes (genSurf) like Wizarding Week, so every 4.3 screen (Guide, My Stuff, Search, Settings,
+' title pages, the player bar, dialogs) takes the Prism colours with no new 9-patches: magenta focus fills, Inter type.
+sub themePrism()
+    T = {}
+    for each k in m.themes["custom"]
+        T[k] = m.themes["custom"][k]
+    end for
+    cv = {bg: "0x0B0912FF", s1: "0x110E19FF", s2: "0x17131FFF", s3: "0x201A2BFF", tx: "0xF7F5FAFF", tx2: "0xB4ADC4FF", tx3: "0x8C85A0FF", ac: "0xFF2E7EFF", light: false}
+    cv.foc = "0xFF2E7EFF"
+    T.cv = cv
+    T.gen = true
+    T.id = "prism"
+    T.label = "Cable Prism"
+    T.era = "2027 " + Chr(183) + " Default"
+    T.member = 0
+    T.pick = "modern"
+    T.logo = "prism"
+    T.fb = "inter"
+    T.fh = "inter"
+    hl = "0xFF2E7EFF"
+    ft = "0xFFFFFFFF"
+    T.c = {bg: cv.bg, txt: cv.tx, txt2: cv.tx2, mut: cv.tx3, nav: cv.tx2, navOn: cv.tx, clock: cv.tx2, num: cv.tx2, numCur: hl, prog: hl, progF: "0xFF8A3DFF", cell: cv.tx, focus: ft, chip: cv.tx2, chipOn: "0xFFFFFFFF", btn: cv.tx, btnPri: "0xFFFFFFFF", od: cv.tx, odSel: ft, accent: hl, crumb: cv.tx2, li: cv.tx, liF: ft, liV: ft, pill: hl, h2: cv.tx, ct: cv.tx, cs: cv.tx3, next: cv.tx3, nextB: cv.tx2, heroSub: cv.tx2, heroTitle: cv.tx, now: hl, now2: "0x7B4DFFFF", gold: "0xFF8A3DFF", ink: "0xFFFFFFFF", ink2: cv.tx2}
     m.T = T
 end sub
 
@@ -282,7 +314,7 @@ sub genSurf(p as Object, name as String, x as Double, y as Double, w as Double, 
     if name = "focus" or name = "btnF" or name = "btnPriF" or name = "liF" or name = "rbtnF" or name = "odSel"
         col = "0xFFFFFFFF"
         if C.light then col = C.tx
-        if m.T.id = "wizard" then col = C.foc
+        if m.T.id = "wizard" or m.T.id = "prism" then col = C.foc
         ring = true
     else if name = "btnPri" or name = "chipOn" or name = "barF"
         col = C.ac
@@ -342,6 +374,7 @@ end sub
 ' the brand logo for the current theme (Settings > Logo can override it)
 function logoUri() as String
     if m.T <> invalid and m.T.id = "wizard" then return "pkg:/images/wiz/logo.png"
+    if m.T <> invalid and m.T.id = "prism" and (m.devset = invalid or m.devset.logo = invalid or m.devset.logo = "auto") then return "pkg:/images/logo/cable-logo-prism.png"
     ' 2026-12-22 (4.0.3): Christmas logo removed, like the web; the marble default uses the marble Cable logo
     lg = "auto"
     if m.devset <> invalid and m.devset.logo <> invalid then lg = m.devset.logo

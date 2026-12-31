@@ -59,6 +59,7 @@ end sub
 sub oxCall(cb as String)
     if cb = "oxReady" then oxReady()
     if cb = "homeOxReady" then homeOxReady()
+    if cb = "p5OxReady" then p5OxReady()
 end sub
 
 ' "1|medium_portrait/..." -> full url
