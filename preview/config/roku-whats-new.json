@@ -1,0 +1,15 @@
+{
+  "_help": "Roku What's New pop-up (Roku 5.0+ reads roku/v5/whats_new.json, written from this file by scripts/build_roku_v5.py). Shown once per 'version' on each Roku. The web keeps its own /whats_new.json.",
+  "version": "5.0",
+  "date": "2026-12-31",
+  "title": "Welcome to the new Cable",
+  "items": [
+    {"t": "A whole new look", "d": "Cable Prism: a darker, cleaner screen with big artwork, a glowing focus and the new Cable logo."},
+    {"t": "Home, Movies, TV Shows and Hubs", "d": "Browse featured picks, the Top 10, genres and every network hub, with a big billboard up top."},
+    {"t": "On Now", "d": "See what's playing on your favorite channels right from Home, and jump in live."},
+    {"t": "Live events take over Home", "d": "When a big special is on the air, it shows up front with Watch Live."},
+    {"t": "Up next", "d": "The next episode starts by itself after a short countdown, with something else to watch if you'd rather."},
+    {"t": "Profiles, your way", "d": "Up to 8 profiles, picture avatars and an optional PIN for any profile."}
+  ],
+  "ok": "Let's go"
+}
