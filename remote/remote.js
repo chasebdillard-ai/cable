@@ -161,13 +161,14 @@
     var code = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (code.length !== 6) return pairMsg("The code on your TV has 6 letters and numbers.", "err");
     if (pairN) pairN.close(); clearTimeout(pairT); $("#pairbtn").disabled = true; pairMsg("Looking for your TV\u2026");
-    var topic = L.pairTopic(code), done = false, posted = 0;
-    function post() { posted++; L.ntfyPost(topic, JSON.stringify({ t: "pair", p: ST.pid, n: phoneName() })).catch(function (e) { pairMsg(e && e.message === "limit" ? "The free relay is busy for your network right now. Try again in a minute." : "Couldn't reach the pairing relay. Check your internet connection.", "err"); $("#pairbtn").disabled = false; }); }
-    pairN = new L.Ntfy(topic, function (s) {
+    var done = false, posted = 0;
+    /* 2026-12-31: the request goes out on MQTT and ntfy at once (rlink.js Pair): web TVs answer on MQTT, Roku on ntfy */
+    function post() { posted++; pairN.send(JSON.stringify({ t: "pair", p: ST.pid, n: phoneName() })).catch(function (e) { pairMsg(e && e.message === "limit" ? "The free relay is busy for your network right now. Try again in a minute." : "Couldn't reach the pairing relay. Check your internet connection.", "err"); $("#pairbtn").disabled = false; }); }
+    pairN = new L.Pair(code, function (s) {
       var m; try { m = JSON.parse(s); } catch (x) { return; }
       if (!m || m.t !== "key" || m.p !== ST.pid || done) return; done = true; clearTimeout(pairT); pairN.close(); pairN = null; $("#pairbtn").disabled = false;
       addTv(m.k, m.n, m.tr); pairMsg("\u2714 Paired with " + esc(m.n || "your TV"), "ok"); toast("Paired with " + (m.n || "your TV")); $("#code").value = ""; setTimeout(showRemote, 700);
-    }, function (ok) { if (ok && !posted) post(); });
+    }, function (st) { if (st && st.ok && !posted && pairN) post(); });
     setTimeout(function () { if (!done && posted === 1) post(); }, 5000);
     pairT = setTimeout(function () { if (done) return; if (pairN) pairN.close(); pairN = null; $("#pairbtn").disabled = false;
       pairMsg("No TV answered that code. Check it against the TV (it changes every 10 minutes) and keep the TV on its <b>Phone Remote</b> screen.", "err"); }, 14000);

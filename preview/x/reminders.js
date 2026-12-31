@@ -145,5 +145,5 @@
     return rows;
   } });
   X.meButtons.push({ label: "Starting Soon", href: "#/soon" });
-  X.reminders = { list: rems, toggle: toggle, soon: soon, check: check, fire: fire };
+  X.reminders = { list: rems, toggle: toggle, isSet: isSet, soon: soon, check: check, fire: fire };
 })();

@@ -414,7 +414,7 @@
     ["\ud83c\udf89", "Watch Party", "Start a party with a share code: synced channel, live chat and reactions (friends join free)"],
     ["\u23ea", "Catch Up TV", "Replay anything from the last 24 hours on Cable-programmed channels"],
     ["\u23f8", "Pause & Rewind Live", "Pause, back 30 s, forward 30 s and Back to Live on Cable-programmed channels"],
-    ["\ud83d\udd00", "Channel types", "Show only YouTube channels or only live channels in the guide"],
+    ["\ud83d\udd00", "Channel types", "Show only Cable-programmed channels or only live channels in the guide"],
     ["\u2b50", "3 of your own 24/7 channels", "Built from your playlists or streams"],
     ["\ud83d\udd22", "Pick Your Lineup", "Your own channel numbers and guide order"],
     ["\ud83c\udfa8", "Make Your Own theme", "Pick your colors and font"],
@@ -584,8 +584,8 @@
       case "adunlock": return formHTML("Cable After Dark \u00b7 18+", "Channel 900 is a $3 add-on for 31 days, and anyone can get it (no Cable+ membership needed). Send $3 to Cash App " + esc(cfg.cashtag) + (cfg.venmo ? " or Venmo " + esc(cfg.venmo) : "") + " with the note \u201cAfter Dark\u201d, and you'll get an AD- code. Enter it here, then confirm you're 18 or older.", [["code", "After Dark code", "", "AD-XXXX-XXXX"]], "doadunlock", "Unlock After Dark");
       case "mych": return mychHTML();
       case "lineup": return lineupHTML();
-      case "slot": return formHTML("My Channel " + (SLOT + 1), "Paste a YouTube playlist link, a YouTube channel link (youtube.com/channel/UC\u2026), or an .m3u8 stream. It plays 24/7 on channel " + (9999 - SLOT) + ".",
-        [["name", "Channel name", "", "My Channel", o.name || ""], ["src", "Playlist, channel or stream link", "", "https://www.youtube.com/playlist?list=\u2026", o.src || ""]], "saveown", "Save channel") +
+      case "slot": return formHTML("My Channel " + (SLOT + 1), "Paste a playlist link, a channel link, or an https .m3u8 stream. It plays 24/7 on channel " + (9999 - SLOT) + ".",
+        [["name", "Channel name", "", "My Channel", o.name || ""], ["src", "Playlist, channel or stream link", "", "Playlist / channel link or https://\u2026m3u8", o.src || ""]], "saveown", "Save channel") +
         '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="mybug">\ud83c\udfa8 Logo &amp; corner bug</button>' + (o.src ? '<button type="button" class="pk-b pk-f" data-pk="delown">Remove this channel</button>' : "") + '</div>';
       case "welcome": return formHTML("Your welcome screen", "Each time Cable opens, it says hi to you by name.", [["nm", "Your name", "", "First name or nickname", read(LS_NAME) || ""]], "savename", "Save name");
       case "vote": return voteHTML();
@@ -664,7 +664,7 @@
         toast(wn ? "\ud83d\udc4b Saved. See you next time, " + wn + "!" : "Name cleared.", 3000); close(); if (wn) setTimeout(function () { welcome(true); }, 300); return;
       case "saveown":
         var src = val("src"), nm = val("name") || "My Channel";
-        if (!parseSrc(src)) return msg("That link won't work. Use a YouTube playlist, a youtube.com/channel/UC\u2026 link, or an https .m3u8 stream.");
+        if (!parseSrc(src)) return msg("That link won't work. Use a playlist link, a channel link, or an https .m3u8 stream.");
         var all = owns(); all[SLOT] = { name: nm.slice(0, 28), src: src, at: Date.now() };
         for (var z = 0; z < 3; z++) if (!all[z]) all[z] = null;
         write(LS_OWN, all.slice(0, 3));

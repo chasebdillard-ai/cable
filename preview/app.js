@@ -44,7 +44,7 @@
   /* 2026-12-31 extension API: feature modules (x/*.js, loaded after this file) register routes, Settings sections and
      player hooks here and get the app's helpers. Events on window: p5:play {kind:"live"|"vod", chId, ci, title}, p5:prog
      {chId, title, s, e} (live program change), p5:close, p5:ready. */
-  var X = W.P5 = { routes: {}, settings: [], meButtons: [], guideCats: [], keepCh: [], addCh: [], gates: [], chSrc: {}, chTag: null, chLock: null, skipCh: null, ready: false, emit: function (n, d) { try { W.dispatchEvent(new CustomEvent(n, { detail: d || {} })); } catch (e) {} } };
+  var X = W.P5 = { routes: {}, settings: [], meButtons: [], guideCats: [], chFix: [], guideFix: [], schedWait: [], keepCh: [], addCh: [], gates: [], chSrc: {}, chTag: null, chLock: null, skipCh: null, ready: false, emit: function (n, d) { try { W.dispatchEvent(new CustomEvent(n, { detail: d || {} })); } catch (e) {} } };
   X.S = S; X.J = J; X.U5 = U5; X.base = P5B; X.$ = $; X.$$ = $$; X.esc = esc; X.toast = toast; X.LS = LS; X.now = now; X.jget = jget; X.jset = jset; X.IS_TV = IS_TV;
   X.setView = setView; X.layer = layer; X.pinPad = pinPad; X.focusFirst = focusFirst; X.pfCur = pfCur; X.player = function () { return P; };
   /* 2026-12-31 player features (x/player.js, x/timeshift.js, x/dvr.js, x/multiview.js ...): schedule + player internals.
@@ -1140,7 +1140,7 @@
   function guideData(t) {
     var h = Math.floor(t / 3600) * 3600, b = Math.floor(t / 21600) * 21600;
     var hs = [h - 3600, h, h + 3600, h + 7200], bs = [b - 21600, b, b + 21600];
-    return Promise.all(hs.map(hourFile).concat(bs.map(epgFile))).then(function (all) {
+    return Promise.all(hs.map(hourFile).concat(bs.map(epgFile))).then(function (all) { return schedReady().then(function () { return all; }); }).then(function (all) {
       var map = {};
       all.forEach(function (c, i) {
         Object.keys(c).forEach(function (id) {
@@ -1153,6 +1153,7 @@
         l.forEach(function (p) { if (!o.length || p.s >= o[o.length - 1].e - 1) o.push(p); });
         GLOADED[id] = o;
       });
+      for (var gi = 0; gi < X.guideFix.length; gi++) { try { X.guideFix[gi](GLOADED); } catch (e) {} }   /* x/mfp.js */
       return GLOADED;
     });
   }
@@ -1481,7 +1482,7 @@
 
   /* --- live (schedule-locked; same rules as roku-src Util.brs cbWhatsOn) --- */
   var CHJ = {};
-  function chJson(id) {
+  function chJsonRaw(id) {
     if (X.chSrc[id]) return Promise.resolve(X.chSrc[id](id));
     var c = CHJ[id];
     if (c && now() - c.at < 1800) return c.p;
@@ -1489,6 +1490,11 @@
     CHJ[id] = { at: now(), p: p["catch"](function (e) { delete CHJ[id]; throw e; }) };
     return CHJ[id].p;
   }
+  /* 2026-12-31 X.chFix = [fn(id, j) -> j' or null]: per-viewer schedule changes (x/mfp.js Members-First Premieres); a fix returns a
+     new object and never edits the cached feed */
+  /* X.schedWait = [promise]: schedule fixes that must be in place before the first lookup (x/mfp.js list, <= 2 s) */
+  function schedReady() { return X.schedWait.length ? Promise.all(X.schedWait)["catch"](function () {}) : Promise.resolve(); }
+  function chJson(id) { return schedReady().then(function () { return chJsonRaw(id); }).then(function (j) { for (var i = 0; i < X.chFix.length; i++) { try { j = X.chFix[i](id, j) || j; } catch (e) {} } return j; }); }
   function findSt(st, n) { var lo = 0, hi = st.length - 1; if (hi < 0) return 0; if (n < st[0]) return hi; while (lo < hi) { var md = (lo + hi + 1) >> 1; if (st[md] <= n) lo = md; else hi = md - 1; } return lo; }
   function whatsOn(j, t) {
     var res = { mode: "none", src: "", title: "", off: 0, endAt: t + 600, nextTitle: "", nextAt: 0 }, nextOv = 0, nextOvT = "";

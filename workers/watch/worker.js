@@ -548,6 +548,19 @@ export default {
       if (url.searchParams.get("clear") === "1") return st.fetch("https://odlog/clear", { method: "POST", headers: { "X-Clear": "1" } });
       return st.fetch("https://odlog/read");
     }
+    // 2026-12-31 ntfy relay for the phone remote / TV pairing (rlink.js): ntfy.sh answers 403 to any POST that carries a web
+    // page's Origin, so browsers post here and the Worker forwards the same text body without one. Only Cable's own topics
+    // (pairing codes and the HMAC-signed remote links), small bodies, cache=no passed through. No storage here.
+    if (url.pathname.startsWith("/nr/")) {
+      const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Cache-Control": "no-store" };
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+      const tp = url.pathname.slice(4);
+      if (request.method !== "POST" || !/^(cable-pair-[A-Z0-9]{6}|cbl[0-9a-f]{32}[cs])$/.test(tp)) return new Response("bad request", { status: 400, headers: cors });
+      const body = await request.text();
+      if (!body || body.length > 4096) return new Response("bad body", { status: 413, headers: cors });
+      const r = await fetch("https://ntfy.sh/" + tp + (url.searchParams.get("cache") === "no" ? "?cache=no" : ""), { method: "POST", body, headers: { "Content-Type": "text/plain" } });
+      return new Response(await r.text(), { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
+    }
     const os = url.pathname.match(/^\/od\/([a-z0-9-]{2,40})\/([a-z0-9_-]{1,40}\.ts)$/);
     if (os && (request.method === "GET" || request.method === "HEAD")) {
       const t0 = Date.now();

@@ -110,8 +110,16 @@
   };
   Ntfy.prototype.retry = function () { var me = this; if (me.dead) return; me.fails++; clearTimeout(me.rt); me.rt = setTimeout(function () { me.open(); }, Math.min(60000, 1500 * Math.pow(2, Math.min(me.fails, 5))) + Math.random() * 800); };
   Ntfy.prototype.close = function () { this.dead = true; clearTimeout(this.rt); clearInterval(this.wd); var es = this.es; this.es = null; this.ok = false; if (es) try { es.close(); } catch (e) {} };
-  function ntfyPost(topic, body, nocache) { // text/plain body, no custom headers -> no CORS preflight
-    return fetch(NTFY + topic + (nocache ? "?cache=no" : ""), { method: "POST", body: body, mode: "cors", credentials: "omit" }).then(function (r) { if (r.status === 429) throw new Error("limit"); if (!r.ok) throw new Error("http " + r.status); return r; });
+  /* 2026-12-31: ntfy.sh now refuses POSTs that come from a web page (403 "blocked" for any request with an Origin), so a browser
+     posts through the watch Worker's relay /nr/<topic> (same body, cache=no kept; the Worker posts without an Origin).
+     A direct post is still tried first (old WebViews / apps that send no Origin); after one refusal this page uses the relay. */
+  var RELAY = "https://watch.cable-tv.workers.dev/nr/", viaRelay = false;
+  function post1(base, topic, body, nocache) { // text/plain body, no custom headers -> no CORS preflight
+    return fetch(base + topic + (nocache ? "?cache=no" : ""), { method: "POST", body: body, mode: "cors", credentials: "omit" }).then(function (r) { if (r.status === 429) throw new Error("limit"); if (!r.ok) throw new Error("http " + r.status); return r; });
+  }
+  function ntfyPost(topic, body, nocache) {
+    if (viaRelay) return post1(RELAY, topic, body, nocache);
+    return post1(NTFY, topic, body, nocache)["catch"](function (e) { if (e && e.message === "limit") throw e; viaRelay = true; return post1(RELAY, topic, body, nocache); });
   }
 
   // ---------- a paired link: both relays, signed messages ----------
@@ -152,7 +160,36 @@
   };
   Link.prototype.close = function () { this.dead = true; this.mq.forEach(function (m) { m.close(); }); if (this.nt) this.nt.close(); };
 
-  W.CableLink = { Link: Link, Ntfy: Ntfy, ntfyPost: ntfyPost, topics: topics, sha256hex: H, hmac: hmac, rnd: rnd, code: function () { return rnd(6, CODEABC); }, CODEABC: CODEABC,
+  /* ---------- pairing by code (2026-12-31): MQTT first, ntfy kept as the fallback (and for Roku, which listens on ntfy) ----------
+     Both sides watch the MQTT topic cable-pair/<SHA-256("pair:"+CODE)[0:32]> (2 brokers + the spare) AND the ntfy topic
+     cable-pair-<CODE>; send() publishes on every connected broker and on ntfy (direct or through the relay), so a web TV,
+     a phone and a Roku 5.x TV (ntfy only) all find each other. The same message arriving twice is passed on once. */
+  function normCode(c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function pairTopicM(c) { return "cable-pair/" + H("pair:" + normCode(c)).slice(0, 32); }
+  function Pair(code, onMsg, onState, opts) {
+    var me = this; me.code = normCode(code); me.tm = pairTopicM(me.code); me.tn = "cable-pair-" + me.code; me.onMsg = onMsg; me.opts = opts || {};
+    me.onState = onState || function () {}; me.mq = []; me.nt = null; me.dead = false; me.seen = {};
+    var got = function (s) { if (me.dead) return; var k = String(s); if (me.seen[k] && Date.now() - me.seen[k] < 60000) return; me.seen[k] = Date.now(); me.onMsg(s); };
+    var st = function () { me.onState(me.status()); };
+    if (me.opts.mqtt !== false && W.WebSocket) {
+      BROKERS.slice(0, 2).forEach(function (u) { me.mq.push(new Mqtt(u, [me.tm], function (s) { got(s); }, st)); });
+      me.sp = setTimeout(function () { if (!me.dead && !me.mq.some(function (m) { return m.ok; })) me.mq.push(new Mqtt(BROKERS[2], [me.tm], function (s) { got(s); }, st)); }, 8000);
+    }
+    if (me.opts.ntfy !== false) me.nt = new Ntfy(me.tn, function (s) { got(s); }, st);
+  }
+  Pair.prototype.status = function () { var n = this.mq.filter(function (m) { return m.ok; }).length; return { ok: n > 0 || !!(this.nt && this.nt.ok), mqtt: n, ntfy: !!(this.nt && this.nt.ok) }; };
+  /* send(s, nocache): resolves "mqtt" as soon as a broker took it (ntfy still gets a copy in the background), else waits for ntfy */
+  Pair.prototype.send = function (s, nocache) {
+    var me = this, sent = false;
+    me.seen[String(s)] = Date.now();   // our own message coming back is not news
+    me.mq.forEach(function (m) { if (m.pub(me.tm, s)) sent = true; });
+    var n = me.opts.ntfy === false ? null : ntfyPost(me.tn, s, !!nocache);
+    if (sent) { if (n) n["catch"](function () {}); return Promise.resolve("mqtt"); }
+    return n ? n.then(function () { return "ntfy"; }) : Promise.reject(new Error("offline"));
+  };
+  Pair.prototype.close = function () { this.dead = true; clearTimeout(this.sp); this.mq.forEach(function (m) { m.close(); }); if (this.nt) this.nt.close(); };
+
+  W.CableLink = { Link: Link, Pair: Pair, pairTopicM: pairTopicM, Ntfy: Ntfy, ntfyPost: ntfyPost, topics: topics, sha256hex: H, hmac: hmac, rnd: rnd, code: function () { return rnd(6, CODEABC); }, CODEABC: CODEABC,
     pairTopic: function (code) { return "cable-pair-" + String(code).toUpperCase().replace(/[^A-Z0-9]/g, ""); }, newKey: function () { return rnd(22); },
     REMOTE_URL: "https://watch.cable-tv.workers.dev/remote/" };
 })(window);

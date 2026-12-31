@@ -16,23 +16,23 @@
     var c = C(), o = {}, S = c && c.S; if (!S) return { Status: "Starting\u2026" };
     var ch = c.CH[S.ch], ts = W.CABLE_TS && W.CABLE_TS.state(), pl = String(S.playing || "");
     var v = null, kind = "", url = "";
-    if (ts) { kind = ts.item && ts.item.k === "mp4" ? "MP4 (Pause/Catch Up)" : "YouTube (Pause/Catch Up)"; if (ts.item && ts.item.k === "mp4") { v = ts.m.box.querySelector(".ts-v"); url = ts.item.url; } else url = "https://www.youtube.com/"; }
+    if (ts) { kind = ts.item && ts.item.k === "mp4" ? "MP4 (Pause/Catch Up)" : "Video embed (Pause/Catch Up)"; if (ts.item && ts.item.k === "mp4") { v = ts.m.box.querySelector(".ts-v"); url = ts.item.url; } else url = "https://www.youtube.com/"; }
     else if (S.vod && S.vod.lr) { kind = "HLS (DVR recording)"; v = D.getElementById("hls"); }
-    else if (S.vod) { kind = "YouTube (On Demand)"; url = "https://www.youtube.com/"; }
-    else if (ch && ch.web) { var f = D.getElementById("web"); url = (f && f.getAttribute("src")) || ch.web; kind = /youtube/.test(url) ? "YouTube embed (web channel)" : "Web embed"; }
+    else if (S.vod) { kind = "Video embed (On Demand)"; url = "https://www.youtube.com/"; }
+    else if (ch && ch.web) { var f = D.getElementById("web"); url = (f && f.getAttribute("src")) || ch.web; kind = /youtube/.test(url) ? "Video embed (web channel)" : "Web embed"; }
     else if (ch && ch.radio) { kind = "Radio"; v = D.getElementById("radio-audio"); }
     else if (/^bump:/.test(pl)) kind = "Intermission slate";
     else if (/^lock:/.test(pl)) kind = "Locked (parental)";
     else if (/^rb:/.test(pl) || vis(D.querySelector(".rmbi"))) { kind = "Rumble"; url = "https://rumble.com/"; }
     else if (ch && ch.hls && ch.hls.length || /^hls:|^ia:/.test(pl) || vis(D.getElementById("hls"))) { v = D.getElementById("hls"); url = v && (v.currentSrc || v.getAttribute("src")) || ""; kind = /\.mp4(\?|#|$)/i.test(url) || /^ia:/.test(pl) ? "MP4" : "HLS"; }
-    else if (pl) { kind = "YouTube"; url = "https://www.youtube.com/"; }
+    else if (pl) { kind = "Video embed"; url = "https://www.youtube.com/"; }
     var hl = c.hlsI && c.hlsI();
     if (kind === "HLS" && hl) { url = hl.url || url; }
     o.Source = kind || "\u2013";
     if (ch) o.Channel = ch.n + " " + ch.name + (ch.id ? " (" + ch.id + ")" : "");
     if (S.asleep && !ts) o.Status = "Picture asleep";
     if (v && (v.videoWidth || kind !== "Radio")) o.Resolution = v.videoWidth ? v.videoWidth + "\u00d7" + v.videoHeight : "\u2013";
-    var yp = null; if (!v && /YouTube/.test(kind)) { yp = ts ? ts.yt : c.YTP && c.YTP(); try { var q = yp && yp.getPlaybackQuality && yp.getPlaybackQuality(); if (q) o.Resolution = q; } catch (e) {} }
+    var yp = null; if (!v && /Video embed/.test(kind)) { yp = ts ? ts.yt : c.YTP && c.YTP(); try { var q = yp && yp.getPlaybackQuality && yp.getPlaybackQuality(); if (q) o.Resolution = q; } catch (e) {} }
     if (kind === "HLS" && hl && hl.levels && hl.levels.length) {
       var lv = hl.levels[hl.currentLevel >= 0 ? hl.currentLevel : hl.loadLevel] || {};
       o.Bitrate = (lv.bitrate ? fmtKb(lv.bitrate) : "\u2013") + (hl.bandwidthEstimate ? " \u00b7 est. " + fmtKb(hl.bandwidthEstimate) : "");
@@ -47,7 +47,7 @@
       else if (v && v.webkitDroppedFrameCount != null) o["Dropped frames"] = v.webkitDroppedFrameCount + " / " + v.webkitDecodedFrameCount;
       else o["Dropped frames"] = "n/a";
     } catch (e) {}
-    o.Host = host(url) || "\u2013";
+    o.Host = (/youtube|youtu\.be|ytimg/i.test(host(url) || "") ? "video embed" : host(url)) || "\u2013";
     var tel = null; try { tel = W.__cableTelemetry && W.__cableTelemetry(); } catch (e) {}
     var dev = tel && tel.dev || (W.__cvDevice ? W.__cvDevice(navigator.userAgent) : null);
     o.Device = dev ? dev.p + (dev.md ? " \u00b7 " + dev.md : "") + " \u00b7 " + dev.b : navigator.platform || "";

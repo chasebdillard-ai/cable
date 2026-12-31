@@ -12,7 +12,7 @@
   var W = window, D = document, X = W.P5; if (!X || !X.dev) return;
   var KEY = "cable_rk", IDK = "cable_rid", L = null, link = null, pairN = null, code = "", codeT = 0, ov = null, phones = {}, lastPub = "", pubT = 0, lastVia = "mqtt", watchT = 0;
   var LS = X.LS, dev = X.dev;
-  function lib() { return dev.script("../rlink.js?v=1", function () { return !!W.CableLink; }).then(function () { L = W.CableLink; return L; }); }
+  function lib() { return dev.script("../rlink.js?v=31ff7ca7", function () { return !!W.CableLink; }).then(function () { L = W.CableLink; return L; }); }
   function key() { var k = LS.getItem(KEY); if (!k || k.length < 20) { k = L.newKey(); LS.setItem(KEY, k); } return k; }
   function myId() { var i = LS.getItem(IDK); if (!i) { i = "tv" + L.rnd(10); LS.setItem(IDK, i); } return i; }
 
@@ -136,14 +136,14 @@
   function newCode() {
     if (pairN) pairN.close(); code = L.code(); codeT = Date.now();
     var c = ov && ov.querySelector(".rm5-code"); if (c) c.innerHTML = code.split("").map(function (x) { return "<span>" + x + "</span>"; }).join("");
-    pairN = new L.Ntfy(L.pairTopic(code), onPair, function () { ovStatus(); });
+    pairN = L.Pair ? new L.Pair(code, onPair, function () { ovStatus(); }) : new L.Ntfy(L.pairTopic(code), onPair, function () { ovStatus(); });   /* 2026-12-31: MQTT + ntfy (rlink.js Pair) */
     clearTimeout(newCode.t); newCode.t = setTimeout(function () { if (ov) newCode(); }, 10 * 60000);
   }
   function onPair(s) {
     var m; try { m = JSON.parse(s); } catch (e) { return; }
     if (!m || m.t !== "pair" || !m.p || Date.now() - codeT > 11 * 60000) return;
     var reply = JSON.stringify({ t: "key", p: m.p, k: key(), n: dev.tvName(), tr: "mn" });
-    L.ntfyPost(L.pairTopic(code), reply, true).then(function () { st("\u2714 Paired with " + String(m.n || "your phone").slice(0, 40) + ". Your phone remote is ready.", true); setTimeout(function () { if (ov) closeOv(); }, 4000); })
+    (pairN && pairN.send ? pairN.send(reply, true) : L.ntfyPost(L.pairTopic(code), reply, true)).then(function () { st("\u2714 Paired with " + String(m.n || "your phone").slice(0, 40) + ". Your phone remote is ready.", true); setTimeout(function () { if (ov) closeOv(); }, 4000); })
       ["catch"](function () { st("Couldn\u2019t answer the phone (relay busy). Enter the code again.", false); });
   }
   function st(t, ok) { var e = ov && ov.querySelector(".rm5-st"); if (!e) return; e.textContent = t; e.className = "dv5-st rm5-st" + (ok ? " ok" : ""); }

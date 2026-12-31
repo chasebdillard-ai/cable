@@ -125,6 +125,11 @@ def build(now: float | None = None):
     lc["cut"], lc["lid"], lc["ovn"] = cut, lid, len(ov)
     out["data/live-core.json"] = dumps(lc)
     out["data/live-later.json"] = dumps({"lid": lid, "ov": later_ov})
+    # 2026-12-31 Members-First Premieres for the Prism app (preview/x/mfp.js): every special with "mfp" (unix time it airs
+    # early for Cable+ members), small enough to fetch on its own (Prism never loads live-core.json). Same rule as perks.js mf().
+    out["data/mfp.json"] = dumps({"p": [{"ch": o.get("ch"), "s": o.get("start"), "e": o.get("end"), "m": o.get("mfp"), "t": o.get("title") or ""}
+                                        for o in ov if isinstance(o.get("mfp"), (int, float)) and isinstance(o.get("start"), (int, float))
+                                        and isinstance(o.get("end"), (int, float)) and o["mfp"] < o["start"]]})
 
     # ---------- catalog ----------
     V = cat["v"]

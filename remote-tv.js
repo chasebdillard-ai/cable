@@ -96,14 +96,14 @@
   function newCode() {
     if (pairN) pairN.close(); code = L.code(); codeT = Date.now();
     var c = ov && ov.querySelector(".cp-code"); if (c) c.innerHTML = code.split("").map(function (x) { return "<span>" + x + "</span>"; }).join("");
-    pairN = new L.Ntfy(L.pairTopic(code), onPair, function () { ovStatus(); });
+    pairN = L.Pair ? new L.Pair(code, onPair, function () { ovStatus(); }) : new L.Ntfy(L.pairTopic(code), onPair, function () { ovStatus(); });   /* 2026-12-31: MQTT + ntfy (rlink.js Pair) */
     clearTimeout(newCode.t); newCode.t = setTimeout(function () { if (ov) newCode(); }, 10 * 60000);
   }
   function onPair(s) {
     var m; try { m = JSON.parse(s); } catch (e) { return; }
     if (!m || m.t !== "pair" || !m.p || Date.now() - codeT > 11 * 60000) return;
     var reply = JSON.stringify({ t: "key", p: m.p, k: key(), n: tvName(), tr: "mn" });
-    L.ntfyPost(L.pairTopic(code), reply, true).then(function () { st("\u2714 Paired with " + (String(m.n || "your phone").slice(0, 40)) + ". You can put the phone remote to work.", true); setTimeout(function () { if (ov) closeOv(); }, 4000); })
+    (pairN && pairN.send ? pairN.send(reply, true) : L.ntfyPost(L.pairTopic(code), reply, true)).then(function () { st("\u2714 Paired with " + (String(m.n || "your phone").slice(0, 40)) + ". You can put the phone remote to work.", true); setTimeout(function () { if (ov) closeOv(); }, 4000); })
       .catch(function () { st("Couldn't answer the phone (relay busy). Try entering the code again.", false); });
   }
   function st(t, ok) { var e = ov && ov.querySelector(".cp-st"); if (!e) return; e.textContent = t; e.className = "cp-st" + (ok ? " ok" : ""); }

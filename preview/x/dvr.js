@@ -448,9 +448,10 @@
   X.routes.dvr = renderDVR;
 
   /* ---------- Record from the live player (old zn / Ur) ---------- */
-  function recordLive(P) {
-    var c = ch(P.chId); if (!c) return;
-    var T = now() - (X.TS ? X.TS.behind(P) : 0);
+  function recordLive(P) { var c = ch(P.chId); if (!c) return; recordAt(c.id, now() - (X.TS ? X.TS.behind(P) : 0)); }
+  /* 2026-12-31: record the program airing on channel chId at air time T (now, or a later program picked in the guide) */
+  function recordAt(chId, T) {
+    var c = ch(chId); if (!c) return;
     if (c.k === "seq") {
       seqAt(c.id, T).then(function (p) {
         if (!p) return X.toast("This program can't be recorded");
@@ -463,8 +464,8 @@
       return;
     }
     if (!recordable(c)) return X.toast("This channel can't be recorded");
-    X.guideData(now()).then(function () {
-      var t = now(), g = X.progAt(c.id, t), acts = [];
+    X.guideData(Math.max(now(), T || 0)).then(function () {
+      var t = now(), g = X.progAt(c.id, Math.max(t, T || 0)), acts = [];
       if (!g || g.e <= t) {
         [[30, "30 minutes"], [60, "hour"], [120, "2 hours"]].forEach(function (x) { acts.push({ l: "\u25cf Record the next " + x[1], f: function () { lrAdd(c, { s: t, e: t + 60 * x[0], t: c.name + " (live)" }); X.toast("Recording \u25cf " + c.name + " for " + x[1] + " on this device"); } }); });
       } else {
@@ -482,6 +483,18 @@
     var c = ch(P.chId); if (!c) return false; var t = now();
     if (c.k === "hls") { var L = lrs(); for (var i = 0; i < L.length; i++) if (L[i].ch === c.id && L[i].st - PRE <= t && t < L[i].en && status(L[i]) === "rec") return true; return false; }
     var pr0 = P.prog; return !!(pr0 && doc().r.some(function (x) { return x.ch === c.id && Math.abs(x.st - pr0.s) < 2; }));
+  }
+  /* 2026-12-31 guide dot: is the program on channel chId starting at s (title t) set to record? "one" | "series" | "" */
+  function recState(chId, s, t) {
+    var c = ch(chId); if (!c) return ""; var d = doc();
+    if (c.k === "seq") {
+      if (hasOne(d, chId, s)) return "one";
+      var sh = showOf(t); if (sh && d.s.some(function (x) { return x.key === "sh:" + sh; })) return "series";
+      return "";
+    }
+    if (lrAt(chId, s)) return "one";
+    if (t && lsAt(chId, t)) return "series";
+    return "";
   }
   X.px.addAct({ id: "rec", order: 20, label: "Record", sub: "One-time or series, kept in My DVR", show: function (P) { var c = P.live && ch(P.chId); return !!(c && (c.k === "seq" || recordable(c))); }, value: function (P) { return isRecLive(P) ? "\u25cf Recording" : ""; }, run: recordLive });
   X.px.addAct({ id: "dvr", order: 40, label: "My DVR", run: function () { X.closePlayer(); location.hash = "#/dvr"; } });
@@ -618,5 +631,5 @@
     var Lx = lists(), n = Lx.rec.length + Lx.lr.filter(function (r) { return status(r) !== "sch"; }).length, dn = dlList().filter(function (x) { return x.done; }).length;
     return [{ label: "My DVR", sub: "Recorded, scheduled and series recordings", value: n + " recorded", href: "#/dvr", id: "set-dvr" }, { label: "Downloads", sub: "Movies and episodes saved on this device", value: dn + " saved", href: "#/downloads", id: "set-dls" }];
   } });
-  X.DVR = { doc: doc, lists: lists, status: status, lrAdd: lrAdd, lrDelete: lrDelete, serve: serve, tick: tickRec, scan: scanSeries, showOf: showOf, dl: { list: dlList, start: dlStart, has: has, remove: dlRemove, queue: dlQueue, can: canDL } };
+  X.DVR = { doc: doc, lists: lists, status: status, recordAt: recordAt, recState: recState, menu: menu, sub: function (f) { subs.push(f); }, recordable: function (c) { return !!(c && (c.k === "seq" || recordable(c))); }, lrAdd: lrAdd, lrDelete: lrDelete, serve: serve, tick: tickRec, scan: scanSeries, showOf: showOf, dl: { list: dlList, start: dlStart, has: has, remove: dlRemove, queue: dlQueue, can: canDL } };
 })();
