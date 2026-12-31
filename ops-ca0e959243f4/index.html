@@ -159,7 +159,8 @@ function check(){TOK=TOK||tokLoad();if(!TOK)return showLock();
   return r.json().then(function(j){if(!j.owner){showLock("This account doesn\u2019t have access.");TOK="";try{LS.removeItem(TK)}catch(e){}return}
    $("lock").classList.add("hide");$("app").classList.remove("hide");$("nav").classList.remove("hide");if(!booted){booted=true;boot()}})})
  .catch(function(){showLock("Couldn\u2019t reach Cable. Check your connection.")})}
-function api(base,path){return fetch(base+path,{headers:{Authorization:"Bearer "+TOK},cache:"no-store"}).then(function(r){
+var TESTQ=/[?&]test=1/.test(location.search); // ?test=1: only synthetic test- devices (checks), never mixed with real ones
+function api(base,path){if(TESTQ&&base===VW)path+=(path.indexOf("?")<0?"?":"&")+"test=1";return fetch(base+path,{headers:{Authorization:"Bearer "+TOK},cache:"no-store"}).then(function(r){
  if(r.status===401){signOut(false);throw"signin"}if(r.status===403){showLock("This account doesn\u2019t have access.");throw"private"}if(!r.ok)throw"HTTP "+r.status;return r.json()})}
 function signOut(hard){var t=TOK;TOK="";try{LS.removeItem(TK);if(hard)LS.setItem(TK+"_out","1")}catch(e){}
  var main="";try{main=(JSON.parse(LS.getItem("hvplus_session")||"{}")||{}).access_token||""}catch(e){}
