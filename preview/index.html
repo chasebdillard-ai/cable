@@ -29,10 +29,13 @@ var p=(q.match(/[?&]palette=([1-5]|prism)/)||[])[1],l=(q.match(/[?&]logo=([0-4])
 if(p)s("cable_v5b_palette",p);if(l)s("cable_v5b_logo",l);p=p||g("cable_v5b_palette")||"5";l=l||g("cable_v5b_logo")||"3";
 d.setAttribute("data-palette",p);d.setAttribute("data-logo",l);
 var ua=navigator.userAgent;if(/CableApp|SMART-TV|SmartTV|Tizen|Web0S|webOS|AFT[A-Z]|CrKey|BRAVIA|Android TV|GoogleTV|Google TV|AppleTV|HbbTV|NetCast|Silk\/.*TV|Large Screen|Xbox|PlayStation/i.test(ua)||/[?&]tv=1/.test(q))d.classList.add("tv");
+/* theme before first paint (x/themes.js re-checks Cable+ against perks.json right after) */var th=g("cable_v5_theme");if(th&&th!=="prism"&&/^[a-z0-9]+$/.test(th)){var mem=/^(productred|cableflix|cableubi|citysix|ps2|gbc|hogwarts|timemachine|custom|wizarding)$/.test(th),pk=null;try{pk=JSON.parse(g("cable_perks")||"null")}catch(e){}if(!mem||(pk&&pk.h&&pk.until>Date.now()))d.setAttribute("data-theme",th);}
 if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_dev","0");})();
 </script>
 <link rel="stylesheet" href="brand/brand.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="brand/themes.css">
+<link rel="stylesheet" href="x/x.css">
 </head>
 <body>
 <script src="intro.js"></script>
@@ -60,5 +63,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 </nav>
 <div id="player-root"></div>
 <script src="app.js" defer></script>
+<script src="x/settings.js" defer></script>
+<script src="x/themes.js" defer></script>
 </body>
 </html>

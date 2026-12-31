@@ -29,6 +29,9 @@
   /* focus: magenta ring + ember/violet glow (box-shadow only, works on old TV browsers) */
   --ring: 0 0 0 3px #FF2E7E, -8px 10px 28px -6px rgba(255, 138, 61, .55), 8px -8px 30px -6px rgba(123, 77, 255, .6);
   --ring-thin: 0 0 0 2px #FF2E7E, 0 0 18px -4px rgba(255, 46, 126, .55);
+  /* rgb triplets for translucent scrims / glows (themes override them) */
+  --bg-rgb: 11, 9, 18; --card-rgb: 23, 19, 31; --a1-rgb: 255, 46, 126; --a2-rgb: 255, 138, 61; --a3-rgb: 123, 77, 255;
+  --warn: #ff6b8a;
 }
 /* 1 · Obsidian & Gold (former default) */
 html[data-palette="1"] {

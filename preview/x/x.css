@@ -1,0 +1,50 @@
+/* Cable Prism feature modules (x/*.js), 2026-12-31. Reads only the brand/theme variables. */
+
+/* Settings */
+.set5-s { padding: 0 var(--pad) 26px; max-width: 980px; }
+.set5-s h2 { font-family: var(--display); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 10px; }
+.set5-l { display: flex; flex-direction: column; gap: 8px; }
+.set5-r { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 12px 16px; border: 0; border-radius: var(--radius); background: var(--card); color: var(--text); font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: background .2s, box-shadow .2s, transform .2s; }
+.set5-r:hover, .set5-r:focus-visible, .set5-r:focus { background: var(--card-2); box-shadow: var(--ring); outline: none; }
+.set5-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.set5-t b { font-size: 16px; font-weight: 700; }
+.set5-t small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.set5-v { color: var(--muted); font-size: 14px; font-weight: 600; text-align: right; max-width: 45%; }
+.set5-c { color: var(--faint); font-size: 22px; line-height: 1; }
+html.tv .set5-r { min-height: 76px; }
+html.tv .set5-t b { font-size: 20px; }
+
+/* Themes picker */
+.th5-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; padding: 0 var(--pad) 40px; }
+.th5-t { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 0; border-radius: calc(var(--radius) + 4px); background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: transform .25s var(--spring), box-shadow .2s, background .2s; }
+.th5-t:hover, .th5-t:focus-visible, .th5-t:focus { background: var(--card-2); box-shadow: var(--ring); outline: none; transform: translateY(-2px); }
+.th5-t.on { box-shadow: 0 0 0 2px var(--accent); }
+.th5-sw { position: relative; display: block; height: 92px; border-radius: var(--radius); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.th5-sw i { position: absolute; top: 18px; width: 30%; height: 54px; border-radius: 6px; }
+.th5-sw i:first-child { left: 10%; }
+.th5-sw i:nth-child(2) { left: 44%; }
+.th5-sw b { position: absolute; right: 8%; top: 18px; width: 14%; height: 54px; border-radius: 6px; }
+.th5-m { display: flex; flex-direction: column; gap: 3px; padding-right: 64px; }
+.th5-m b { font-size: 15.5px; font-weight: 800; }
+.th5-m small { color: var(--muted); font-size: 12.5px; }
+.th5-d { color: var(--faint); font-size: 12.5px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.th5-b { position: absolute; right: 12px; bottom: 12px; font-style: normal; font-size: 11.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--text); }
+.th5-b.on { background: var(--accent-grad); color: var(--on-accent); }
+.th5-b.plus { color: var(--accent); }
+.th5-note { padding: 0 var(--pad) 30px; color: var(--muted); }
+html.tv .th5-g { grid-template-columns: repeat(4, 1fr); }
+
+/* Make Your Own editor (a pfl layer) */
+.pfl.th5-edit { position: fixed; inset: auto 0 0 0; z-index: 220; display: flex; justify-content: center; padding: 12px; }
+.th5-ebox { width: min(720px, 100%); max-height: 78vh; overflow: auto; padding: 18px 18px 16px; border-radius: 20px; background: rgba(var(--card-rgb), .94); color: var(--text); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.1); }
+.th5-ebox h2 { margin: 0 0 4px; font-family: var(--display); }
+.th5-ebox p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+.th5-er { margin: 0 0 12px; }
+.th5-er > b { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.th5-ew { display: flex; flex-wrap: wrap; gap: 8px; }
+.th5-dot { width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25); }
+.th5-dot.on, .th5-dot:focus-visible, .th5-dot:focus { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--text); outline: none; }
+.th5-f { padding: 9px 14px; border-radius: 10px; border: 0; background: var(--card-2); color: var(--text); cursor: pointer; font-size: 15px; }
+.th5-f.on, .th5-f:focus-visible, .th5-f:focus { box-shadow: var(--ring); outline: none; }
+.th5-hex { width: 110px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: 600 14px/1 ui-monospace, monospace; }
+.th5-ebox .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }

@@ -11,7 +11,10 @@
 (function () {
   "use strict";
   var D = document, W = window, H = D.documentElement;
-  var RV = "../roku/v2/", DATA = "../data/", TVM = "https://static.tvmaze.com/uploads/images/";
+  /* 2026-12-31: base URL of this build (the folder app.js is served from), so the same files work at /preview/ and at the site root */
+  var P5B = (function () { try { var c = D.currentScript && D.currentScript.src; if (c) return c.replace(/[?#].*$/, "").replace(/[^\/]*$/, ""); } catch (e) {} return ""; })();
+  function U5(u) { return !u || /^(https?:|data:|blob:|\/)/.test(u) ? u : P5B + u; }
+  var RV = U5("../roku/v2/"), DATA = U5("../data/"), TVM = "https://static.tvmaze.com/uploads/images/";
   var LS = (function () { try { var s = W.localStorage; s.setItem("_t", "1"); s.removeItem("_t"); return s; } catch (e) { var m = {}; return { getItem: function (k) { return m[k] == null ? null : m[k]; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; } })();
   var IS_TV = H.classList.contains("tv");
   var S = { tl: {}, ready: false, shows: [], movies: [], all: {}, hubs: [], tax: null, gen: { tv: [], movies: [] }, ch: [], chById: {}, art: { s: {}, m: {} }, idx: null };
@@ -20,7 +23,7 @@
   function $(s, r) { return (r || D).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || D).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function J(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
+  function J(u) { u = U5(u); return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
   /* preview QA only: ?simnow=<unix seconds> runs the app's clock from that moment (to check a live special) */
   var SIM = (function () { var m = location.search.match(/[?&]simnow=(\d{9,11})/); return m ? +m[1] - Date.now() / 1000 : 0; })();
   function now() { return Date.now() / 1000 + SIM; }
@@ -38,6 +41,12 @@
   function jget(k, d) { try { var v = JSON.parse(LS.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
   function jset(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function toast(msg) { var t = D.createElement("div"); t.className = "toast"; t.textContent = msg; D.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  /* 2026-12-31 extension API: feature modules (x/*.js, loaded after this file) register routes, Settings sections and
+     player hooks here and get the app's helpers. Events on window: p5:play {kind:"live"|"vod", chId, ci, title}, p5:prog
+     {chId, title, s, e} (live program change), p5:close, p5:ready. */
+  var X = W.P5 = { routes: {}, settings: [], meButtons: [], ready: false, emit: function (n, d) { try { W.dispatchEvent(new CustomEvent(n, { detail: d || {} })); } catch (e) {} } };
+  X.J = J; X.U5 = U5; X.base = P5B; X.$ = $; X.$$ = $$; X.esc = esc; X.toast = toast; X.LS = LS; X.now = now; X.jget = jget; X.jset = jset; X.IS_TV = IS_TV;
+  X.setView = setView; X.layer = layer; X.pinPad = pinPad; X.focusFirst = focusFirst; X.pfCur = pfCur; X.player = function () { return P; };
   function seeded(arr, seed) { var a = arr.slice(), s = seed || 1; for (var i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; var j = Math.floor(s / 233280 * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   var DAY = Math.floor((now() - 5 * 3600) / 86400);
   var ICON = {
@@ -61,23 +70,23 @@
     if (!s) return "";
     var i = s.indexOf("|");
     if (i === 1 && S.idx) { var n = +s.charAt(0); if (S.idx.pre[n] != null) return S.idx.pre[n] + s.slice(2); }
-    return /^https?:/.test(s) ? s : "../" + s.replace(/^\/+/, "");
+    return /^https?:/.test(s) ? s : U5("../" + s.replace(/^\/+/, ""));
   }
   function tv(p) { return p ? (/^https?:/.test(p) ? p : TVM + p) : ""; }
   /* replacement artwork (art.json x, scripts/preview_posters): designed or official key art served from art/p + art/b; WebP where the browser can encode-test it, JPEG otherwise */
   var WEBP = (function () { try { return D.createElement("canvas").toDataURL("image/webp").indexOf("data:image/webp") === 0; } catch (e) { return false; } })();
   function xart(it, k) {
     var x = S.art.x && S.art.x[k]; if (!x) return;
-    it.poster = "art/p/" + x[0] + (WEBP ? ".webp" : ".jpg");
+    it.poster = P5B + "art/p/" + x[0] + (WEBP ? ".webp" : ".jpg");
     if (x[1] & 2) { it.tvm = 0; it.r = 0; it.bg = ""; it.wt = ""; }
-    if (x[1] & 1) it.xc = it.bg = "art/b/" + x[0] + (WEBP ? ".webp" : "-s.jpg"); /* titled 16:9 card */
-    if (x[1] & 4) it.bg = "art/b/" + x[0] + "-c" + (WEBP ? ".webp" : "-s.jpg"); /* same art without type: hero / detail / featured, where the app sets the title */
+    if (x[1] & 1) it.xc = it.bg = P5B + "art/b/" + x[0] + (WEBP ? ".webp" : "-s.jpg"); /* titled 16:9 card */
+    if (x[1] & 4) it.bg = P5B + "art/b/" + x[0] + "-c" + (WEBP ? ".webp" : "-s.jpg"); /* same art without type: hero / detail / featured, where the app sets the title */
     if (x[1] & 8) it.xe = x[0]; /* per-episode cards art/e/<slug>/<episode id>.jpg */
   }
   /* clean white wordmarks for hub tiles (brand/hubs/<id>.png, from Wikimedia Commons, made mono). Others use typography. */
   var HUBLOGO = {"abc": 2.52, "ae": 1.93, "bet": 1.0, "boomerang": 1.45, "cartoon": 1.91, "cbs": 3.64, "comedycentral": 2.9, "dc": 1.0, "disney": 2.29, "foxkids": 1.14, "fx": 1.68, "g4": 1.6, "hbo": 2.42, "lifetime": 3.29, "marvel": 2.79, "mtv": 1.66, "nbc": 1.01, "nick": 6.77, "powerrangers": 5.6, "spike": 1.76, "syfy": 4.07, "thewb": 0.89, "upn": 1.02, "vh1": 1.93}; /* id -> aspect, for optical sizing */
   /* title-logo art (art/titles.json: TVmaze id -> aspect) */
-  function titleArt(it) { var a = it && it.tvm && S.tl[it.tvm]; return a ? { src: "art/titles/" + it.tvm + ".png", ar: a } : null; }
+  function titleArt(it) { var a = it && it.tvm && S.tl[it.tvm]; return a ? { src: P5B + "art/titles/" + it.tvm + ".png", ar: a } : null; }
   function titleHtml(it, cls) {
     var a = titleArt(it);
     if (a) return '<h1 class="' + cls + ' tlogo"><img alt="' + esc(it.n) + '" src="' + a.src + '" style="aspect-ratio:' + a.ar + '" class="' + (a.ar > 4 ? "wide" : a.ar < 1.8 ? "tall" : "") + '"></h1>';
@@ -162,7 +171,7 @@
         return false;
       }).sort(byPop);
       var c = h.ch && S.chById[h.ch];
-      return { id: h.id, t: h.t, tag: h.tag || "", c: h.c || ["#222", "#444"], ch: c ? h.ch : "", logo: h.logo || (c && c.logo) || "", mono: HUBLOGO[h.id] ? "brand/hubs/" + h.id + ".png" : "", lh: HUBLOGO[h.id] ? Math.min(44, 50 / Math.sqrt(HUBLOGO[h.id])).toFixed(1) : 0, items: items, nets: h.nets };
+      return { id: h.id, t: h.t, tag: h.tag || "", c: h.c || ["#222", "#444"], ch: c ? h.ch : "", logo: h.logo || (c && c.logo) || "", mono: HUBLOGO[h.id] ? P5B + "brand/hubs/" + h.id + ".png" : "", lh: HUBLOGO[h.id] ? Math.min(44, 50 / Math.sqrt(HUBLOGO[h.id])).toFixed(1) : 0, items: items, nets: h.nets };
     }).filter(function (h) { return h.items.length >= (hubs.min || 8); });
     if (KIDS) kidsOnly();
     S.ready = true;
@@ -194,7 +203,7 @@
   var PF_MAX = 8;
   var PF_AV = ["\ud83d\ude00", "\ud83d\ude0e", "\ud83e\udd20", "\ud83e\uddb8", "\ud83e\uddd9", "\ud83d\udc7d", "\ud83e\udd16", "\ud83d\udc36", "\ud83d\udc31", "\ud83e\udd8a", "\ud83d\udc3c", "\ud83e\udd81", "\ud83d\udc38", "\ud83e\udd84", "\ud83d\udc19", "\u26bd", "\ud83c\udfae", "\ud83c\udfb8", "\ud83c\udf55", "\u2b50"];
   var PF_COL = ["#e8173f", "#f5b841", "#3ddc97", "#7cc4ff", "#a66bff", "#ff7ac6", "#ff8a3d", "#2a3149"];
-  var PF_PK = ["cable_set", "cable_theme", "cable_theme_custom", "cable_cc", "cable_chid", "cable_ticker_mode", "cable_ambi", "cable_bgaudio", "cable_pip_pos", "cable_a11y", "cable_guidef"];
+  var PF_PK = ["cable_set", "cable_theme", "cable_v5_theme", "cable_theme_custom", "cable_cc", "cable_chid", "cable_ticker_mode", "cable_ambi", "cable_bgaudio", "cable_pip_pos", "cable_a11y", "cable_guidef"];
   function pfLoad() {
     var s = jget("cable_profiles", null);
     if (!s || !s.list || !s.list.length) { var nm = jget("cable_perks_name", "") || "Main"; s = { list: [{ id: "p1", name: String(nm).slice(0, 20), av: PF_AV[0], col: PF_COL[0] }], act: "p1", pin: "", n: 1 }; }
@@ -339,7 +348,7 @@
   function loadAvatars() {
     return J("config/avatars.json").then(function (a) {
       AVA.packs = (Array.isArray(a) ? a : (a && a.packs) || []).filter(function (p) { return p && p.items && p.items.length; });
-      AVA.packs.forEach(function (p) { p.items.forEach(function (x) { if (x && x.id && x.src) AVA.map[x.id] = x; }); });
+      AVA.packs.forEach(function (p) { p.items.forEach(function (x) { if (x && x.id && x.src) { ["src", "src_small", "webp", "webp_small"].forEach(function (k) { if (x[k]) x[k] = U5(x[k]); }); AVA.map[x.id] = x; } }); });
     })["catch"](function () { AVA.packs = []; });
   }
   function initials(n) { var w = String(n || "?").trim().split(/\s+/); return ((w[0] || "?").charAt(0) + (w[1] ? w[1].charAt(0) : "")).toUpperCase(); }
@@ -819,7 +828,7 @@
     W.scrollTo(0, 0);
     heroStart();
     revealRails();
-    if (IS_TV && !NAV.back) setTimeout(function () { if (LAYERS.length) return; var f = $(".view .btn, .view .chip, .view .card, .view .grow, .view .hub"); if (f) focusEl(f, true); }, 60);
+    if (IS_TV && !NAV.back) setTimeout(function () { if (LAYERS.length) return; var f = $(".view .btn, .view .chip, .view .card, .view .grow, .view .hub, .view .set5-r, .view .th5-t, .view [data-tvf]"); if (f) focusEl(f, true); }, 60);
   }
   /* staggered rail entrance (first ~8 cards of each rail), driven by IntersectionObserver */
   var RIO = null;
@@ -1059,7 +1068,7 @@
       box.innerHTML = (seasons.length > 1 ? '<div class="chips">' + seasons.map(function (x) { return '<button class="chip' + (x === s ? " on" : "") + '" data-season="' + x + '">' + (x ? "Season " + x : "Specials") + "</button>"; }).join("") + "</div>" : '<div class="rail-h" style="padding:0;margin-bottom:14px"><h2>Episodes</h2></div>') +
         '<div class="eps">' + list.map(function (e) {
           var rr = r[e[0]], pct = rr && rr.d ? Math.min(100, rr.p / rr.d * 100) : 0;
-          var se = (e[1] || 0) + "x" + (e[2] || 0), still = stills[se] || (it.xe ? "art/e/" + it.xe + "/" + e[0] + ".jpg" : "");
+          var se = (e[1] || 0) + "x" + (e[2] || 0), still = stills[se] || (it.xe ? P5B + "art/e/" + it.xe + "/" + e[0] + ".jpg" : "");
           return '<button class="ep" data-ep="' + e[0] + '" data-show="' + it.k + '" data-se="' + se + '"><div class="et' + (still ? " still" : "") + '" style="background-image:url(\'' + esc(thumb) + '\')">' + (still ? '<img loading="lazy" decoding="async" alt="" src="' + esc(still) + '">' : "") + ICON.play + (pct ? '<div class="prog"><i style="width:' + pct + '%"></i></div>' : "") + "</div><div class=\"eb\">" +
             '<div class="en">' + (e[2] ? "EPISODE " + e[2] : "SPECIAL") + "</div><b>" + esc(e[3] || it.n) + "</b><small>" + (e[4] ? dur(e[4]) : "") + "</small></div></button>";
         }).join("") + "</div>";
@@ -1100,9 +1109,9 @@
   function viewMe() {
     var cur = pfCur();
     setView('<div class="page"><div class="page-h"><div><h1>' + esc(cur.name) + '</h1><p>' + (cur.kids ? "Kids profile · " : "") + PF.list.length + " of " + PF_MAX + ' profiles on this device. My List and Continue Watching are kept per profile.</p></div></div>' +
-      '<div class="btns" style="padding:0 var(--pad) 24px"><button class="btn pri" id="me-sw">Switch Profile</button><button class="btn sec" id="me-ed">Edit Profile</button><a class="btn sec" href="../">Open current Cable</a><button class="btn sec" id="devopen">Preview look</button></div>' +
+      '<div class="btns" style="padding:0 var(--pad) 24px"><button class="btn pri" id="me-sw">Switch Profile</button><button class="btn sec" id="me-ed">Edit Profile</button><a class="btn sec" href="#/settings" id="me-set">Settings</a>' + X.meButtons.map(function (b) { return '<a class="btn sec" href="' + esc(b.href) + '">' + esc(b.label) + "</a>"; }).join("") + '</div>' +
       listRail() + cwRail() +
-      '<section class="about" aria-label="About Cable" style="padding:28px var(--pad) 40px;text-align:center"><img src="brand/cable-is-able.png" alt="Cable is Able" width="1200" height="140" style="display:block;margin:0 auto 10px;width:min(420px,86%);height:auto"><p style="margin:0;opacity:.6;font-size:13px">Free TV, the way it used to be.</p></section>' + "</div>", "me");
+      '<section class="about" aria-label="About Cable" style="padding:28px var(--pad) 40px;text-align:center"><img src="' + P5B + 'brand/cable-is-able.png" alt="Cable is Able" width="1200" height="140" style="display:block;margin:0 auto 10px;width:min(420px,86%);height:auto"><p style="margin:0;opacity:.6;font-size:13px">Free TV, the way it used to be.</p></section>' + "</div>", "me");
     $("#me-sw").onclick = function () { openPicker({}); };
     $("#me-ed").onclick = function () { editGuard(pfCur()); };
   }
@@ -1254,6 +1263,7 @@
     if (P.onTime) P.onTime(true);
     teardown(); clearInterval(P.wd); clearTimeout(P.idle);
     P = null; $("#player-root").innerHTML = ""; D.body.classList.remove("noscroll");
+    X.emit("p5:close", {});
   }
   /* load source si at position pos() (a function so a reload lands on the live position) */
   function loadSrc(st) {
@@ -1487,6 +1497,7 @@
     var c = S.chById[id]; if (!c) return toast("Channel not found");
     var st = P && P.live ? P : (closePlayer(), playerShell(true));
     st.chId = id; st.user = false; st.fails = 0;
+    X.emit("p5:play", { kind: "live", chId: id, title: c.name, n: c.n });
     LS.setItem("cable_chid", id);
     var lg = $("#plogo", st.el); if (c.logo) { lg.src = c.logo; lg.hidden = false; } else lg.hidden = true;
     $("#pt", st.el).textContent = c.name; $("#ps", st.el).textContent = "Channel " + c.n;
@@ -1516,6 +1527,7 @@
         st.srcs = srcs; st.si = 0; st.pos = posFn; loadSrc(st);
       } else { st.pos = posFn; }
       st.prog = { s: t - (w.mode === "play" ? w.off : 0), e: w.endAt };
+      X.emit("p5:prog", { chId: id, title: title || c.name, s: st.prog.s, e: st.prog.e, mode: w.mode, src: srcs[0] || "", off: w.off || 0, kind: w.kind || "" });
       $("#pnow", st.el).textContent = title || c.name;
       $("#pnext", st.el).textContent = (w.endAt && w.mode !== "live" ? "Until " + clock(w.endAt) : "") + (w.nextTitle ? "  ·  Next: " + w.nextTitle : "");
       var pb = $("#pbar", st.el); if (pb) { var p = progAt(id, t); var s = w.mode === "play" ? t - w.off : (p ? p.s : 0), e = w.mode === "play" ? w.endAt : (p ? p.e : 0); pb.parentNode.style.visibility = s && e ? "visible" : "hidden"; if (s && e) pb.style.width = Math.min(100, (t - s) / (e - s) * 100) + "%"; }
@@ -1629,6 +1641,7 @@
     else if (s0 === "live") viewLive();
     else if (s0 === "search") viewSearch();
     else if (s0 === "me") viewMe();
+    else if (X.routes[s0]) X.routes[s0](seg);
     else viewHome();
   }
   /* back button (top-left) + tapping the current tab again pops to that tab's root (or scrolls it to the top) */
@@ -1870,7 +1883,11 @@
     build(r[0], r[1], r[2], r[3], r[4]);
     W.__cable5 = { S: S, whatsOn: whatsOn, P: function () { return P && { srcs: P.srcs, si: P.si, pos: P.pos && P.pos(), t: P.v.currentTime, rs: P.v.readyState, err: P.v.error && P.v.error.code, slate: P.slate }; } };
     devPicker(false);
-    return hydrate().then(function () { route(); pfLaunch(); migrateOld(); });
+    var api = { $: $, $$: $$, esc: esc, J: J, U5: U5, base: P5B, now: now, clock: clock, hm: hm, toast: toast, jget: jget, jset: jset, LS: LS, IS_TV: IS_TV, S: S,
+      setView: setView, layer: layer, pinPad: pinPad, focusFirst: focusFirst, pfCur: pfCur, pf: function () { return PF; }, sfx: function () { return pfSfx ? pfSfx() : ""; },
+      player: function () { return P; }, playChannel: function (id) { location.hash = "#/play/ch/" + id; }, chJson: chJson, whatsOn: whatsOn, mx: mx, hlsLib: hlsLib, act: function (a) { if (P) act(a); }, route: route, ICON: ICON };
+    for (var ak in api) X[ak] = api[ak];
+    return hydrate().then(function () { X.ready = true; X.emit("p5:ready", {}); route(); pfLaunch(); migrateOld(); });
   })["catch"](function (e) {
     if (W.console) console.error(e);
     V.innerHTML = '<div class="page"><div class="page-h"><div><h1>Cable is warming up</h1><p>We couldn’t load the library just now. Retrying…</p></div></div></div>';
