@@ -242,22 +242,141 @@
         '<div class="btns"><button class="btn pri" data-play="' + it.id + '">' + ICON.play + "Play</button>" +
         '<a class="btn sec" href="' + href + '">' + ICON.info + "More Info</a></div></div></div>";
     }).join("");
-    var dots = items.length > 1 ? '<div class="hero-dots">' + items.map(function (_, i) { return '<i class="' + (i ? "" : "on") + '"></i>'; }).join("") + "</div>" : "";
-    return '<section class="hero" id="hero"><div class="hero-norm">' + slides + dots + '</div><div class="hero-live" id="hero-live" hidden></div></section>';
+    var n = items.length;
+    var dots = n > 1 ? '<div class="hero-dots" role="tablist" aria-label="Featured">' + items.map(function (_, i) { return '<button type="button" tabindex="-1" role="tab" class="hnav' + (i ? "" : " on") + '" data-hdot="' + i + '" aria-selected="' + (i ? "false" : "true") + '" aria-label="Slide ' + (i + 1) + " of " + n + '"><i></i></button>'; }).join("") + "</div>" +
+      '<button type="button" tabindex="-1" class="hnav harr prev" data-hstep="-1" aria-label="Previous">' + ICON.chev + '</button><button type="button" tabindex="-1" class="hnav harr next" data-hstep="1" aria-label="Next">' + ICON.chev + "</button>" : "";
+    return '<section class="hero" id="hero"><div class="hero-norm' + (n > 1 ? " swipe" : "") + '">' + slides + dots + '</div><div class="hero-live" id="hero-live" hidden></div></section>';
   }
+  /* Billboard carousel. Auto-rotates every 7 s (crossfade). Touch / pen / mouse: the slide follows the finger
+     (pointer events; only mostly-horizontal drags are taken, touch-action: pan-y keeps vertical page scroll native)
+     and springs to the next / previous slide past 30% of the width or on a flick, else back. Loops at both ends.
+     Dots and hover arrows jump; arrow keys / D-pad change slides from the hero. Rotation pauses while touching and
+     for 8 s after any manual change. Reduced motion: no drag motion, the slide switches instantly on release. */
+  var HERO = null;
   function heroStart() {
-    clearInterval(heroTimer);
+    clearTimeout(heroTimer); HERO = null;
     var h = $("#hero"); if (!h) return;
-    var sl = $$(".hero-norm .hero-slide", h), dots = $$(".hero-norm .hero-dots i", h), i = 0;
-    fillSum(sl[0]);
-    if (sl.length < 2) return;
-    heroTimer = setInterval(function () {
-      if (D.hidden || !D.body.contains(h) || h.classList.contains("on-air")) return;
-      if (h.contains(D.activeElement) && IS_TV) return;
-      sl[i].classList.remove("on"); dots[i].classList.remove("on");
-      i = (i + 1) % sl.length;
-      sl[i].classList.add("on"); dots[i].classList.add("on"); fillSum(sl[i]);
-    }, 7000);
+    var norm = $(".hero-norm", h), sl = $$(".hero-slide", norm), dots = $$(".hero-dots button", norm), n = sl.length, i = 0, drag = null, fin = null, swallow = 0, L = [];
+    for (var q = 0; q < n; q++) if (sl[q].classList.contains("on")) i = q;
+    fillSum(sl[i]);
+    if (n < 2) return;
+    if (norm._off) norm._off();   /* restarted after a live event ended: drop the old gesture listeners */
+    function on(t, f, c) { norm.addEventListener(t, f, c); L.push([t, f, c]); }
+    norm._off = function () { L.forEach(function (x) { norm.removeEventListener(x[0], x[1], x[2]); }); L = []; };
+    var ROT = 7000, HOLD = 8000, DUR = 440;
+    var RM = W.matchMedia ? W.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var CAN = !!(W.CSS && CSS.supports && CSS.supports("translate", "1px 0"));
+    function still() { return !CAN || !!(RM && RM.matches) || H.classList.contains("lite"); }
+    function wrap(j) { return ((j % n) + n) % n; }
+    function width() { return h.clientWidth || W.innerWidth; }
+    function arm(ms, hold) { clearTimeout(heroTimer); h.classList.toggle("held", !!hold); heroTimer = setTimeout(tick, ms); }
+    function tick() {
+      if (!D.body.contains(h)) return;
+      if (h.classList.contains("held")) return arm(ROT, false);  /* hold over: the dot starts filling again */
+      if (D.hidden || drag || fin || h.classList.contains("on-air") || (IS_TV && h.contains(D.activeElement))) return arm(ROT, false);
+      setOn(i + 1); arm(ROT, false);
+    }
+    function setOn(j) {
+      var o = i; i = wrap(j); if (o === i) return;
+      sl[o].classList.remove("on"); sl[i].classList.add("on");
+      dots[o].classList.remove("on"); dots[o].setAttribute("aria-selected", "false");
+      dots[i].classList.add("on"); dots[i].setAttribute("aria-selected", "true");
+      fillSum(sl[i]);
+      var ae = D.activeElement;   /* keep TV / keyboard focus on the same button of the new slide */
+      if (ae && sl[o].contains(ae)) { var bs = $$(".btn", sl[o]), k = bs.indexOf(ae), nb = $$(".btn", sl[i])[k < 0 ? 0 : k]; if (nb) focusEl(nb, true); }
+    }
+    function pos(s, x) { s.style.setProperty("--dx", Math.round(x) + "px"); }
+    function lift(s) { if (s.style.opacity !== "1") { s.style.transition = "none"; s.style.opacity = "1"; } }
+    function reset(list) {  /* drop inline drag state without letting the 1 s opacity crossfade run */
+      list.forEach(function (s) { s.classList.remove("anim"); s.style.transition = "none"; s.style.opacity = s === sl[i] ? "1" : "0"; s.style.removeProperty("--dx"); });
+      void h.offsetWidth;
+      list.forEach(function (s) { s.style.opacity = ""; s.style.transition = ""; });
+    }
+    function touched() { return sl.filter(function (s) { return s.style.opacity || s.style.getPropertyValue("--dx"); }); }
+    function follow(dx) {
+      var w = width(), nb = sl[wrap(i + (dx < 0 ? 1 : -1))];
+      sl.forEach(function (s) { if (s !== sl[i] && s !== nb && s.style.opacity) { s.style.opacity = "0"; s.style.removeProperty("--dx"); } });
+      lift(sl[i]); pos(sl[i], dx);
+      if (nb !== sl[i]) { lift(nb); pos(nb, dx + (dx < 0 ? w : -w)); }
+    }
+    /* animate to slide j, coming in from the side `dir` (+1 = from the right); dir 0 = spring back */
+    function go(j, dir, fromDrag) {
+      finish();
+      j = wrap(j);
+      if (still() || (!dir && !fromDrag)) { reset(touched()); setOn(j); return; }
+      var w = width(), cur = sl[i], nb = dir ? sl[j] : null;
+      if (dir && j === i) { reset(touched()); return; }
+      if (!fromDrag) { reset(touched()); lift(cur); pos(cur, 0); lift(nb); pos(nb, dir * w); void h.offsetWidth; }
+      var moving = touched();
+      moving.forEach(function (s) { s.classList.add("anim"); });
+      if (dir) { pos(cur, -dir * w); pos(nb, 0); moving.forEach(function (s) { if (s !== cur && s !== nb) pos(s, s.style.getPropertyValue("--dx").charAt(0) === "-" ? -w : w); }); }
+      else moving.forEach(function (s) { pos(s, s === cur ? 0 : (parseFloat(s.style.getPropertyValue("--dx")) < 0 ? -w : w)); });
+      var t = setTimeout(function () { finish(); }, DUR + 40);
+      fin = function () { clearTimeout(t); fin = null; if (dir) setOn(j); reset(moving); };
+    }
+    function finish() { if (fin) fin(); }
+    function manual(j, dir) { go(j, dir); arm(HOLD, true); }
+    /* pointer gestures */
+    on("pointerdown", function (e) {
+      if ((e.pointerType === "mouse" && e.button !== 0) || h.classList.contains("on-air") || e.target.closest(".hnav")) return;
+      finish();
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, lock: 0, pts: [[e.timeStamp, e.clientX]], mouse: e.pointerType === "mouse" };
+      clearTimeout(heroTimer); h.classList.add("held");
+    });
+    on("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.lock) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dx) > Math.abs(dy) * 1.15) { drag.lock = 1; h.classList.add("dragging"); try { norm.setPointerCapture(e.pointerId); } catch (x) {} }
+        else { drag.lock = -1; return; }  /* vertical: the browser scrolls the page */
+      }
+      if (drag.lock !== 1) return;
+      if (e.cancelable) e.preventDefault();
+      drag.dx = dx; drag.pts.push([e.timeStamp, e.clientX]); if (drag.pts.length > 8) drag.pts.shift();
+      if (!still()) follow(dx);
+    });
+    function up(e, cancel) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var d = drag; drag = null; h.classList.remove("dragging");
+      try { norm.releasePointerCapture(e.pointerId); } catch (x) {}
+      arm(HOLD, true);
+      if (d.lock !== 1) return;
+      swallow = Date.now();   /* a drag that started on a button or link must not click it */
+      var w = width(), last = d.pts[d.pts.length - 1], p0 = d.pts[0];
+      for (var k = d.pts.length - 1; k >= 0; k--) { if (last[0] - d.pts[k][0] > 100) break; p0 = d.pts[k]; }
+      var v = (last[1] - p0[1]) / Math.max(16, last[0] - p0[0]), dx = d.dx, dir = 0;  /* v in px/ms */
+      if (!cancel) {
+        if (Math.abs(v) > 0.3 && Math.abs(dx) > 16) dir = v < 0 ? 1 : -1;
+        else if (Math.abs(dx) > w * 0.3) dir = dx < 0 ? 1 : -1;
+        if (dir && (dx < 0 ? 1 : -1) !== dir) dir = 0;   /* flicked back against the drag */
+      }
+      go(dir ? i + dir : i, dir, !still());
+    }
+    on("pointerup", function (e) { up(e, false); });
+    on("pointercancel", function (e) { up(e, true); });
+    on("click", function (e) {
+      if (Date.now() - swallow < 450) { e.preventDefault(); e.stopPropagation(); return; }
+      var b = e.target.closest(".hnav"); if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      if (b.hasAttribute("data-hdot")) { var j = +b.getAttribute("data-hdot"); if (j !== i) manual(j, j > i ? 1 : -1); else arm(HOLD, true); }
+      else { var st = +b.getAttribute("data-hstep"); manual(i + st, st); }
+    }, true);
+    on("dragstart", function (e) { e.preventDefault(); });
+    HERO = {
+      /* arrow keys / D-pad: from the hero's edge buttons (TV focus) or with nothing focused while the hero is on screen */
+      key: function (k) {
+        if (!D.body.contains(h) || h.classList.contains("on-air")) return false;
+        var ae = D.activeElement, st = k === "left" ? -1 : 1;
+        if (ae && sl[i].contains(ae)) {
+          var bs = $$(".btn", sl[i]), at = bs.indexOf(ae);
+          if (!(st < 0 ? at === 0 : at === bs.length - 1)) return false;
+        } else if (ae && ae !== D.body && !(ae.closest && ae.closest(".hero-norm"))) return false;
+        else if (h.getBoundingClientRect().bottom < W.innerHeight * 0.45) return false;
+        manual(i + st, st); return true;
+      }
+    };
+    arm(ROT, false);
   }
   function fillSum(slide) {
     var el = slide && $("[data-sum]", slide); if (!el || el.textContent) return;
@@ -278,7 +397,7 @@
   /* ---------- views ---------- */
   var V = $("#view");
   function setView(html, cls) {
-    clearInterval(heroTimer);
+    clearTimeout(heroTimer); HERO = null;
     V.innerHTML = '<div class="view v-' + (cls || "x") + '">' + html + "</div>";
     W.scrollTo(0, 0);
     heroStart();
@@ -944,7 +1063,7 @@
   W.addEventListener("hashchange", route);
 
   /* ---------- D-pad / arrow-key spatial navigation (TV + desktop keyboard) ---------- */
-  var FSEL = ".view a[href], .view button, .view [data-f], #top [data-f], #top .nav a, .view input";
+  var FSEL = ".view a[href], .view button:not(.hnav), .view [data-f], #top [data-f], #top .nav a, .view input";
   function visible(el) { if (!el.offsetParent && el.tagName !== "BODY") return false; var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
   function focusEl(el, quiet) {
     try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
@@ -990,6 +1109,7 @@
       return;
     }
     if (k === "back") { if (inInput) return; e.preventDefault(); if (location.hash && location.hash !== "#/") history.back(); return; }
+    if ((k === "left" || k === "right") && !inInput && HERO && HERO.key(k)) { e.preventDefault(); return; }
     if (/^(left|right|up|down)$/.test(k)) { e.preventDefault(); move(k); }
     else if (k === "ok" && D.activeElement && D.activeElement !== D.body && !inInput) { e.preventDefault(); D.activeElement.click(); }
   });
@@ -1098,7 +1218,7 @@
       (sub ? '<div class="lv-sub">' + esc(sub) + "</div>" : "") + (x.d ? '<div class="hero-sum lv-d">' + esc(x.d) + "</div>" : "") +
       '<div class="lv-prog"><div class="bar"><i style="width:' + pct.toFixed(2) + '%"></i></div><span>' + esc(info) + "</span></div>" +
       '<div class="btns"><button class="btn pri" data-ch="' + esc(x.ch) + '"><span class="ldot"></span>Watch Live</button><a class="btn sec" href="#/live">' + ICON.guide + "Full Guide</a></div></div></div>";
-    box.hidden = false; h.classList.add("on-air"); clearInterval(heroTimer);
+    box.hidden = false; h.classList.add("on-air"); clearTimeout(heroTimer);
   }
 
   /* ---------- desktop: expanded info card on hover (mouse only, never on TV / touch) ---------- */

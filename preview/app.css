@@ -528,3 +528,42 @@ html.tv .eps { grid-template-columns: repeat(4, 1fr); }
   .rail.rv:not(.in) .row > * { opacity: 1; }
   .hub .sheen { display: none; }
 }
+
+/* ==========================================================================
+   SWIPE (2026-12-31): billboard follows the finger, tappable dots, hover arrows; rails snap with momentum.
+   ========================================================================== */
+.hero-slide:not(.on) { pointer-events: none; }
+.hero-slide > * { translate: var(--dx, 0px) 0; }
+.hero-slide.anim > * { transition: translate .44s cubic-bezier(.2, .9, .25, 1); }
+.hero-norm.swipe { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hero-norm.swipe img, .hero-norm.swipe a { -webkit-user-drag: none; }
+.hero.dragging .hero-norm { cursor: grabbing; }
+.hero.dragging .hero-slide .hero-bg { animation-play-state: paused; }
+.hero-dots { gap: 0; margin-right: -6px; }
+.hero-dots button { display: block; padding: 12px 4px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hero-dots button i { display: block; width: 30px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.25); overflow: hidden; position: relative; transition: background .2s, width .3s var(--ease); }
+.hero-dots button:hover i { background: rgba(255,255,255,.45); }
+.hero-dots button.on i { background: rgba(255,255,255,.32); }
+.hero-dots button.on i::after { content: ""; position: absolute; inset: 0; background: var(--accent-grad); transform-origin: left; animation: dotfill 7s linear both; }
+.hero.held .hero-dots button.on i::after { animation: none; transform: scaleX(.14); }
+.harr { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  html:not(.tv) .harr { display: flex; align-items: center; justify-content: center; position: absolute; z-index: 4; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%;
+    color: #fff; background: rgba(12, 10, 20, .42); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+    opacity: 0; transition: opacity .25s var(--ease), background .2s, transform .25s var(--spring); cursor: pointer; }
+  html:not(.tv) .harr svg { width: 20px; height: 20px; }
+  .harr.prev { left: 14px; } .harr.prev svg { transform: rotate(180deg); }
+  .harr.next { right: 14px; }
+  .hero:hover .harr { opacity: .9; }
+  .harr:hover { opacity: 1; background: rgba(12, 10, 20, .7); transform: scale(1.08); }
+  .hero-norm.swipe { cursor: grab; }
+  .hero-norm.swipe .btn, .hero-norm.swipe a { cursor: pointer; }
+}
+/* rails: native momentum, every card a snap point; mandatory snap on touch screens, proximity with a mouse */
+.row { -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+.row > * { scroll-snap-stop: normal; }
+@media (pointer: coarse) { .row { scroll-snap-type: x mandatory; } .chips, .timebar { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.anim > * { transition: none; }
+  .hero-dots button.on i::after { animation: none; transform: none; }
+}
