@@ -371,6 +371,11 @@ html[data-bp="app"].brand-v5 #cable-perks .pk-donor { background: #201A2B; borde
 html[data-bp="app"].brand-v5 #cable-perks .pk-donor.me { border-color: #FF2E7E; }
 html[data-bp="app"].brand-v5 #cable-perks .pk-brand img { max-width: 260px; height: auto; }
 html[data-bp="app"].brand-v5 #cable-perks .pk-new { background: var(--v5-grad); color: #fff; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-b.pk-pp { background: #FFC439 !important; border-color: #F2B600 !important; color: #111 !important; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-b.pk-pp i em { color: #003087 !important; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-b.pk-pp i span { color: #0070E0 !important; }
+html[data-bp="app"].brand-v5 #cable-perks .pk-b.focus, html[data-bp="app"].brand-v5 #cable-perks .pk-b:focus,
+html[data-bp="app"].brand-v5 #cable-perks .pk-b:focus-visible { outline: none !important; box-shadow: var(--v5-ring) !important; }
 /* donate box */
 html.brand-v5 .hkd-box { background: rgba(23, 19, 31, .95) !important; color: #F7F5FA !important; border: 1px solid rgba(196, 180, 255, .22) !important; border-radius: 24px !important; font-family: var(--v5-font) !important; }
 html.brand-v5 .hkd-box h2 { font-family: var(--v5-font) !important; font-weight: 800 !important; letter-spacing: -.01em; color: #F7F5FA !important; }
