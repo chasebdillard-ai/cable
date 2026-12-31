@@ -36,6 +36,9 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="brand/themes.css">
 <link rel="stylesheet" href="x/x.css">
+<link rel="stylesheet" href="../perks.css">
+<link rel="stylesheet" href="../cx.css">
+<link rel="stylesheet" href="x/plus.css">
 </head>
 <body>
 <script src="intro.js"></script>
@@ -62,8 +65,22 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
   <a href="#/live" data-r="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Live TV</a>
 </nav>
 <div id="player-root"></div>
+<!-- Cable+ engine + extension core shared with the old app (perks.js hooks the lineup, so it loads before app.js) -->
+<script src="x/base.js" defer></script>
+<script src="../perks.js" defer></script>
+<script src="../ext.js" defer></script>
 <script src="app.js" defer></script>
 <script src="x/settings.js" defer></script>
 <script src="x/themes.js" defer></script>
+<script src="x/account.js" defer></script>
+<script src="x/plus.js" defer></script>
+<script src="x/wiz.js" defer></script>
+<!-- shared Cable+ modules (badges, Lounge, Cable Play / Points Shop, shoutouts, fantasy, tips) on the x/plus.js runtime -->
+<script src="../badges.js" defer></script>
+<script src="../lounge.js" defer></script>
+<script src="../play.js" defer></script>
+<script src="../shoutouts.js" defer></script>
+<script src="../fantasy.js" defer></script>
+<script src="../donate.js" defer></script>
 </body>
 </html>

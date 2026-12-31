@@ -1,0 +1,161 @@
+/* Cable Prism: account, Cable+ and the shared Cable+ modules (2026-12-31). Reads only the theme variables
+   (brand/brand.css + brand/themes.css), so every theme re-skins it. The shared modules' own CSS (perks.css, cx.css, the
+   styles badges/lounge/play/shoutouts/fantasy/tvlogin inject) is kept for layout; colours, type and focus come from here. */
+
+/* old-app variable names the shared module CSS reads, answered with the active Prism theme */
+:root, html[data-theme] {
+  --tx: var(--text); --tx2: var(--muted); --tx3: var(--faint); --s1: var(--bg-2); --s2: var(--card-2); --bg2: var(--card);
+  --ln: var(--line); --ln2: rgba(var(--a1-rgb), .22); --gold: var(--accent); --red: var(--accent); --red2: var(--warn, #ff6b8a);
+  --acc: var(--accent); --pk: var(--accent); --ok: #3DDC97; --r: 12px; --r2: 22px; --disp: var(--display); --ff-ui: var(--ui);
+}
+
+/* toast used by the shared modules (#toast) */
+#toast.cx5-toast { position: fixed; left: 50%; bottom: calc(86px + var(--safe-b, 0px)); transform: translateX(-50%); z-index: 2147483600; max-width: min(92vw, 620px); padding: 12px 18px; border-radius: 14px; background: rgba(var(--card-rgb), .96); color: var(--text); font: 600 15px/1.35 var(--ui); box-shadow: 0 16px 40px rgba(0,0,0,.5), inset 0 0 0 1px rgba(var(--a1-rgb), .3); text-align: center; pointer-events: none; }
+#toast.cx5-toast[hidden] { display: none; }
+html.tv #toast.cx5-toast { bottom: 56px; font-size: 22px; padding: 16px 26px; }
+
+/* ---------- Account (#/account) ---------- */
+.acc5-b { padding: 0 var(--pad) 40px; max-width: 720px; }
+.acc5-form { display: flex; flex-direction: column; gap: 12px; }
+.acc5-f { display: flex; flex-direction: column; gap: 6px; }
+.acc5-f span { color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.acc5-f input { width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 14px; border-radius: 14px; border: 0; background: var(--bg-2); color: var(--text); font: 500 16px/1.3 var(--ui); box-shadow: inset 0 0 0 1px rgba(var(--a1-rgb), .22); }
+.acc5-f input:focus { outline: none; box-shadow: var(--ring-thin); }
+.acc5-f input:disabled { opacity: .5; }
+.acc5-form .btns, .acc5-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0; }
+.acc5-btns .btn svg, .acc5-form .btn svg { width: 20px; height: 20px; margin-right: 8px; }
+.acc5-h2 { margin: 18px 0 2px; font-family: var(--display); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.acc5-msg { min-height: 1.3em; margin: 4px 0 0; color: var(--accent-2); font-weight: 600; line-height: 1.4; }
+.acc5-note, .acc5-or { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.acc5-or { margin: 6px 0 10px; }
+.acc5-card { display: flex; align-items: center; gap: 14px; padding: 16px; margin-bottom: 14px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.acc5-av { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent-grad); color: var(--on-accent); flex: none; }
+.acc5-av svg { width: 28px; height: 28px; }
+.acc5-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.acc5-who b { font-size: 18px; }
+.acc5-who small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc5-tvl { margin: 6px 0 16px; padding: 18px; border-radius: 18px; background: var(--card); color: var(--text); }
+html.tv .acc5-f input { min-height: 64px; font-size: 22px; }
+html.tv .acc5-b { max-width: 980px; }
+
+/* ---------- Cable+ (#/plus) ---------- */
+.plus5 { padding-bottom: 40px; }
+.plus5-hero { margin: 8px var(--pad) 22px; padding: 26px 24px 22px; border-radius: 24px; background: radial-gradient(120% 140% at 0% 0%, rgba(var(--a2-rgb), .22), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(var(--a3-rgb), .26), transparent 55%), var(--card); box-shadow: inset 0 0 0 1px rgba(var(--a1-rgb), .18); }
+.plus5-logo { display: block; width: min(300px, 70%); height: auto; margin: 0 0 12px; }
+.plus5-st { display: inline-block; margin: 0 0 16px; padding: 7px 14px; border-radius: 999px; background: var(--card-2); color: var(--muted); font-weight: 700; font-size: 14.5px; }
+.plus5-st.on { background: rgba(61, 220, 151, .16); color: #3DDC97; box-shadow: inset 0 0 0 1px rgba(61, 220, 151, .4); }
+.plus5-hero .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.plus5-note { margin: 14px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 760px; }
+.plus5-s { padding: 0 var(--pad) 22px; }
+.plus5-s h2 { font-family: var(--display); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 10px; }
+.plus5-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.plus5-t { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 14px; border: 0; border-radius: var(--radius); background: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background .2s, box-shadow .2s, transform .2s; }
+.plus5-t:hover, .plus5-t:focus, .plus5-t:focus-visible { background: var(--card-2); box-shadow: var(--ring); outline: none; }
+.plus5-t.lk .plus5-m { opacity: .78; }
+.plus5-i { flex: none; width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: rgba(var(--a1-rgb), .14); color: var(--accent); }
+.plus5-i svg { width: 24px; height: 24px; }
+.plus5-m { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-right: 54px; }
+.plus5-m b { font-size: 15.5px; font-weight: 800; }
+.plus5-m small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+.plus5-b { position: absolute; right: 12px; top: 12px; font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .04em; padding: 4px 8px; border-radius: 999px; background: rgba(var(--a1-rgb), .16); color: var(--accent); }
+.plus5-b.on { background: rgba(255,255,255,.1); color: var(--text); }
+.plus5-lockn { margin: 0 var(--pad) 18px; padding: 16px; border-radius: 18px; background: var(--card); }
+.plus5-lockn .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+html.tv .plus5-g { grid-template-columns: repeat(3, 1fr); }
+html.tv .plus5-m b { font-size: 19px; }
+html.tv .plus5-m small { font-size: 15px; }
+.mych5 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; padding: 0 var(--pad); }
+.mych5-s { padding: 16px; border-radius: 18px; background: var(--card); }
+.mych5-s .acc5-h2 { margin-top: 0; }
+.pfl.mych5-web { position: fixed; inset: 0; z-index: 260; background: #000; }
+.mych5-w, .mych5-w iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.mych5-bar { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px var(--pad); background: linear-gradient(rgba(0,0,0,.75), transparent); color: #fff; }
+
+/* guide: lock / Cable+ tags next to the channel logo */
+.lk5 { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; padding: 2px 7px; border-radius: 999px; font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; background: rgba(255,255,255,.1); color: var(--muted); }
+.lk5 svg { width: 11px; height: 11px; }
+.lk5.pl { background: rgba(var(--a1-rgb), .16); color: var(--accent); }
+.lk5.on { background: rgba(61, 220, 151, .14); color: #3DDC97; }
+.gch .lk5 { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); white-space: nowrap; }
+.gch { position: relative; }
+html.tv .lk5 { font-size: 13px; }
+
+/* ---------- shared Cable+ overlay (perks.js #cable-perks) ---------- */
+html #cable-perks { z-index: 2147481800; background: rgba(var(--bg-rgb), .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--text); font-family: var(--ui); }
+html #cable-perks .pk-box { background: var(--card); border: 1px solid rgba(var(--a1-rgb), .2); border-radius: 24px; box-shadow: 0 30px 80px rgba(0,0,0,.6); color: var(--text); }
+html #cable-perks h2, html #cable-perks h3 { font-family: var(--display); color: var(--text); }
+html #cable-perks p { color: var(--muted); }
+html #cable-perks .pk-b { font-family: var(--ui); border-radius: 999px; background: var(--card-2); border-color: rgba(var(--a1-rgb), .2); color: var(--text); min-height: 44px; }
+html #cable-perks .pk-b.pri, html #cable-perks .pk-plans .pk-b:first-child { background: var(--accent-grad); color: var(--on-accent); border-color: transparent; text-shadow: var(--on-accent-shadow); }
+html #cable-perks .pk-f.focus, html #cable-perks .pk-f:focus-visible, html #cable-perks .pk-b:focus { outline: none; box-shadow: var(--ring); transform: scale(1.03); }
+html #cable-perks .pk-b.on { outline: none; box-shadow: 0 0 0 2px var(--accent); }
+html #cable-perks .pk-in { background: var(--bg-2); border: 0; box-shadow: inset 0 0 0 1px rgba(var(--a1-rgb), .22); border-radius: 14px; color: var(--text); }
+html #cable-perks .pk-in:focus, html #cable-perks .pk-in.pk-typing { outline: none; box-shadow: var(--ring-thin); }
+html #cable-perks .pk-wall { background: var(--bg-2); border-color: var(--line); border-radius: 16px; }
+html #cable-perks .pk-donor { background: var(--card-2); border-radius: 14px; }
+html #cable-perks .pk-donor.me { border: 1px solid var(--accent); }
+html #cable-perks .pk-status { background: var(--card-2); color: var(--text); }
+html #cable-perks .pk-status.on { background: rgba(61, 220, 151, .16); color: #3DDC97; }
+html #cable-perks .pk-new { background: var(--accent-grad); color: var(--on-accent); }
+html #cable-perks .pk-list li.new { background: rgba(var(--a1-rgb), .1); }
+html #cable-perks .pk-msg { color: var(--accent-2); }
+html #cable-perks .pk-k { background: var(--card-2); color: var(--text); }
+html #cable-perks .pk-k.on { background: var(--accent); color: var(--on-accent); }
+html #cable-perks .pk-kb { background: var(--bg-2); border-color: var(--line); }
+html #cable-perks .pk-note b { color: var(--text); }
+html #cable-perks .pk-brand img { filter: none; }
+
+/* ---------- CX modals (badges, lounge, Cable Play / Points Shop, shoutouts, fantasy, tvlogin) ---------- */
+html .cx-ov { background: rgba(var(--bg-rgb), .8); color: var(--text); font-family: var(--ui); }
+html .cx-box { background: var(--card); box-shadow: 0 0 0 1px rgba(var(--a1-rgb), .18), 0 30px 80px rgba(0,0,0,.6); border-radius: 22px; color: var(--text); }
+html .cx-h { font-family: var(--display); }
+html .cx-sub { color: var(--muted); }
+html .cx-b { background: var(--card-2); color: var(--text); }
+html .cx-b.pri { background: var(--accent-grad); color: var(--on-accent); text-shadow: var(--on-accent-shadow); }
+html .cx-on, html .cx-f:focus-visible { box-shadow: var(--ring) !important; outline: none; }
+html .cx-in { background: var(--bg-2); border: 1px solid rgba(var(--a1-rgb), .22); color: var(--text); }
+html .cx-x { background: var(--card-2); color: var(--text); }
+html .cp-tile, html .fn-tile, html .cp-li, html .fn-pi, html .cp-chip { background: var(--card-2); border-color: var(--line); color: var(--text); }
+html .cp-pts, html .fn-my { background: linear-gradient(135deg, rgba(var(--a2-rgb), .2), rgba(var(--a3-rgb), .18)); }
+html .cp-bar { background: rgba(255,255,255,.12); }
+html .fn-plus { background: var(--accent-grad); color: var(--on-accent); }
+html .bd-card, html .bd-streak, html .lg-count, html .lg-join { background: var(--bg-2); color: var(--text); }
+html .lg-mute { background: var(--card-2); color: var(--text); }
+html .lg-live { background: var(--live); }
+html .lg-pill { background: rgba(var(--card-rgb), .92); color: var(--text); }
+html .so-pvbox { background: var(--bg-2); }
+html .tvl-m, html .tvl-m * { color: var(--text); }
+html .hkd-box { background: var(--card) !important; color: var(--text) !important; border-radius: 24px !important; font-family: var(--ui) !important; }
+html .hkd-box p { color: var(--muted) !important; }
+html .hkd-c { background: var(--card-2) !important; border-radius: 18px !important; }
+html .hkd-open:focus, html .hkd-x:focus { outline: none !important; box-shadow: var(--ring) !important; }
+
+/* ---------- Wizarding Sorting (x/wiz.js) ---------- */
+.pfl.wz5 { position: fixed; inset: 0; z-index: 240; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(var(--bg-rgb), .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.wz5-box { width: min(760px, 100%); max-height: 92vh; overflow: auto; padding: 24px; border-radius: 24px; background: var(--card); color: var(--text); text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(var(--a1-rgb), .2); }
+.wz5-hat { font-size: 52px; line-height: 1; }
+.wz5-box h2 { font-family: var(--display); margin: 8px 0 6px; }
+.wz5-box > p { color: var(--muted); margin: 0 0 16px; }
+.wz5-hs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.wz5-hb { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; border: 0; border-radius: 16px; background: rgba(var(--hc), .18); color: var(--text); font: inherit; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(var(--hc), .5); }
+.wz5-hb span { font-size: 30px; }
+.wz5-hb small { color: var(--muted); font-size: 12.5px; }
+.wz5-hb.cur { box-shadow: inset 0 0 0 2px rgb(var(--hc)); }
+.wz5-hb:focus, .wz5-hb:focus-visible { outline: none; box-shadow: 0 0 0 3px rgb(var(--hc)), 0 0 24px -2px rgba(var(--hc), .8); }
+.wz5-pick { min-height: 1.4em; font-weight: 800; color: var(--accent); margin: 12px 0 4px; }
+.wz5-box .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+@media (min-width: 720px) { .wz5-hs { grid-template-columns: repeat(4, 1fr); } }
+/* the house tints the Wizarding theme's accents and focus ring */
+html.wz5-g { --hc5: 200, 44, 56; } html.wz5-s { --hc5: 38, 150, 98; } html.wz5-r { --hc5: 62, 108, 214; } html.wz5-h { --hc5: 226, 170, 36; }
+html.wz5-g[data-theme="wizarding"], html.wz5-s[data-theme="wizarding"], html.wz5-r[data-theme="wizarding"], html.wz5-h[data-theme="wizarding"] {
+  --accent: rgb(var(--hc5)); --live: rgb(var(--hc5)); --a1-rgb: var(--hc5); --live-soft: rgba(var(--hc5), .22);
+  --ring: 0 0 0 3px rgb(var(--hc5)), 0 0 26px -4px rgba(var(--hc5), .75); --ring-thin: 0 0 0 2px rgb(var(--hc5));
+}
+html.wz5-nox[data-theme="wizarding"] { --card: #0d0c10; --card-2: #15131a; --bg-2: #0a090c; --card-rgb: 13, 12, 16; }
+
+/* on-air layer inside the Prism player for the shared modules (#screen) */
+.scr5 { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.scr5 > * { pointer-events: auto; }
+/* perks.js member welcome splash: Prism background (the logo is swapped to the Prism logo) */
+html body > div[role="dialog"][aria-label="Welcome"] { background: radial-gradient(ellipse at 50% 40%, rgba(var(--a3-rgb), .35) 0%, var(--bg) 60%) !important; color: var(--text) !important; font-family: var(--ui) !important; }
+html body > div[role="dialog"][aria-label="Welcome"] > div:last-child { color: var(--accent) !important; }

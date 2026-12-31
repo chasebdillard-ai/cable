@@ -44,8 +44,8 @@
   /* 2026-12-31 extension API: feature modules (x/*.js, loaded after this file) register routes, Settings sections and
      player hooks here and get the app's helpers. Events on window: p5:play {kind:"live"|"vod", chId, ci, title}, p5:prog
      {chId, title, s, e} (live program change), p5:close, p5:ready. */
-  var X = W.P5 = { routes: {}, settings: [], meButtons: [], ready: false, emit: function (n, d) { try { W.dispatchEvent(new CustomEvent(n, { detail: d || {} })); } catch (e) {} } };
-  X.J = J; X.U5 = U5; X.base = P5B; X.$ = $; X.$$ = $$; X.esc = esc; X.toast = toast; X.LS = LS; X.now = now; X.jget = jget; X.jset = jset; X.IS_TV = IS_TV;
+  var X = W.P5 = { routes: {}, settings: [], meButtons: [], keepCh: [], addCh: [], gates: [], chSrc: {}, chTag: null, chLock: null, skipCh: null, ready: false, emit: function (n, d) { try { W.dispatchEvent(new CustomEvent(n, { detail: d || {} })); } catch (e) {} } };
+  X.S = S; X.J = J; X.U5 = U5; X.base = P5B; X.$ = $; X.$$ = $$; X.esc = esc; X.toast = toast; X.LS = LS; X.now = now; X.jget = jget; X.jset = jset; X.IS_TV = IS_TV;
   X.setView = setView; X.layer = layer; X.pinPad = pinPad; X.focusFirst = focusFirst; X.pfCur = pfCur; X.player = function () { return P; };
   function seeded(arr, seed) { var a = arr.slice(), s = seed || 1; for (var i = a.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; var j = Math.floor(s / 233280 * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   var DAY = Math.floor((now() - 5 * 3600) / 86400);
@@ -158,7 +158,9 @@
       S.gen[ty].forEach(function (g) { g.items.forEach(function (it) { it.gen.push(g); }); });
     });
     // channels
-    S.ch = (guide && guide.ch || []).filter(function (c) { return !c.lock && c.k !== "web"; });
+    S.ch = (guide && guide.ch || []).filter(function (c) { return (!c.lock && c.k !== "web") || X.keepCh.some(function (f) { try { return f(c); } catch (e) { return false; } }); });
+    /* 2026-12-31 extension hooks: keepCh (lineup channels a module shows, e.g. locked After Dark), addCh (a module edits the list: My Channels, Pick Your Lineup) */
+    X.addCh.forEach(function (f) { try { f(S.ch); } catch (e) {} });
     S.ch.forEach(function (c) { S.chById[c.id] = c; });
     S.alias = (guide && guide.alias) || {};
     // hubs
@@ -1172,10 +1174,11 @@
     box.innerHTML = list.map(function (c) {
       var p = progAt(c.id, T), nx = p ? progAfter(c.id, p.e - 1) : progAfter(c.id, T);
       if (nx && p && nx.s < p.e - 1) nx = null;
-      var nowT = p ? p.ti : (c.k === "hls" ? c.name + " Live" : c.name), sub = p ? (p.sub ? p.sub + " · " : "") + clock(p.s) + " – " + clock(p.e) : (c.tag || "").replace(/^Live:\s*/, "");
+      var lk = X.chLock && X.chLock(c); if (lk) { p = null; nx = null; }   /* locked channel (x/plus.js): name + "Locked", no programs */
+      var nowT = p ? p.ti : (c.k === "hls" ? c.name + " Live" : c.name), sub = lk ? "Locked" : p ? (p.sub ? p.sub + " · " : "") + clock(p.s) + " – " + clock(p.e) : (c.tag || "").replace(/^Live:\s*/, "");
       var pct = p && live ? Math.max(0, Math.min(100, (T - p.s) / (p.e - p.s) * 100)) : 0;
       return '<button class="grow" data-ch="' + c.id + '" aria-label="Channel ' + c.n + " " + esc(c.name) + ", now " + esc(nowT) + '">' +
-        '<div class="gch"><span class="gn">' + c.n + '</span><span class="gl">' + (c.logo ? '<img alt="" loading="lazy" src="' + esc(c.logo) + '" data-fb="' + esc(c.call || c.name) + '">' : '<span class="gt">' + esc(c.call || c.name) + "</span>") + "</span></div>" +
+        '<div class="gch"><span class="gn">' + c.n + '</span><span class="gl">' + (c.logo ? '<img alt="" loading="lazy" src="' + esc(c.logo) + '" data-fb="' + esc(c.call || c.name) + '">' : '<span class="gt">' + esc(c.call || c.name) + "</span>") + "</span>" + (X.chTag ? X.chTag(c) : "") + "</div>" +
         '<div class="gnow"><div class="gk">' + (live ? "On now" : "At " + clock(T)) + "</div><b>" + esc(nowT) + "</b><small>" + esc(sub) + "</small>" + (live && p ? '<div class="bar" data-s="' + p.s + '" data-e="' + p.e + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' : "") +
         (nx ? '<div class="nx">Next · ' + clock(nx.s) + " " + esc(nx.ti) + "</div>" : "") + "</div>" +
         '<div class="gnext"><div class="gk">' + (nx ? "Next · " + clock(nx.s) : "&nbsp;") + "</div><b>" + (nx ? esc(nx.ti) : "") + "</b>" + (nx && nx.sub ? "<small>" + esc(nx.sub) + "</small>" : "") + "</div></button>";
@@ -1457,6 +1460,7 @@
   /* --- live (schedule-locked; same rules as roku-src Util.brs cbWhatsOn) --- */
   var CHJ = {};
   function chJson(id) {
+    if (X.chSrc[id]) return Promise.resolve(X.chSrc[id](id));
     var c = CHJ[id];
     if (c && now() - c.at < 1800) return c.p;
     var p = J(RV + "ch/" + id + ".json");
@@ -1495,6 +1499,8 @@
   }
   function playChannel(id) {
     var c = S.chById[id]; if (!c) return toast("Channel not found");
+    /* gates (x/plus.js: After Dark, My Channels, First Look): a gate that returns true has taken over (lock screen / unlock) */
+    for (var gi = 0; gi < X.gates.length; gi++) { var gr = false; try { gr = X.gates[gi](c); } catch (e) {} if (gr) { if (!P) goBack(); return; } }
     var st = P && P.live ? P : (closePlayer(), playerShell(true));
     st.chId = id; st.user = false; st.fails = 0;
     X.emit("p5:play", { kind: "live", chId: id, title: c.name, n: c.n });
@@ -1540,6 +1546,7 @@
     if (!P || !P.live) return;
     var i = S.ch.map(function (c) { return c.id; }).indexOf(P.chId);
     var c = S.ch[(i + d + S.ch.length) % S.ch.length];
+    for (var sk = 0, L = S.ch.length; X.skipCh && sk < L && X.skipCh(c); sk++) { i += d; c = S.ch[((i + d) % L + L) % L]; }
     NAV.rep = true; location.replace("#/play/ch/" + c.id);
   }
 
