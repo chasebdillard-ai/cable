@@ -251,37 +251,67 @@ main { min-height: 100vh; }
 .timebar .chip { height: 34px; font-size: 13px; }
 .gclock { font-family: var(--display); font-weight: 700; font-size: 22px; margin-right: 6px; white-space: nowrap; }
 .grows { padding: 6px 0 40px; }
-.grow { display: grid; grid-template-columns: 150px minmax(0, 1.25fr) minmax(0, 1fr); align-items: stretch; gap: 0; margin: 0 var(--pad); border-bottom: 1px solid var(--line); min-height: 96px; content-visibility: auto; contain-intrinsic-size: auto 96px; transition: background .15s; outline: none; border-radius: 12px; cursor: pointer; text-align: left; width: calc(100% - 2 * var(--pad)); }
+/* guide rows (2026-12-31 program details): the layout follows the screen width, never html.tv alone (the Cable Android app
+   on a phone is html.tv), so phones always get the compact channel column. Titles wrap to 2 lines, then ellipsis. */
+.grow { display: grid; grid-template-columns: 132px minmax(0, 1.45fr) minmax(0, 1fr); align-items: stretch; gap: 0; margin: 0 var(--pad); border-bottom: 1px solid var(--line); min-height: 96px; content-visibility: auto; contain-intrinsic-size: auto 132px; transition: background .15s; outline: none; border-radius: 12px; cursor: pointer; text-align: left; width: calc(100% - 2 * var(--pad)); }
 .grow:hover { background: rgba(255,255,255,.04); }
 .grow:focus-visible, .grow.f { background: var(--card); box-shadow: var(--ring); border-color: transparent; }
-.gch { display: flex; align-items: center; gap: 14px; padding: 0 12px; }
-.gch .gn { font-family: var(--display); font-weight: 800; font-size: 22px; min-width: 50px; letter-spacing: -.02em; }
-.gch .gl { width: 64px; height: 40px; display: grid; place-items: center; }
-.gch .gl img { max-width: 64px; max-height: 40px; object-fit: contain; }
-.gch .gl .gt { font-size: 12px; font-weight: 800; color: var(--muted); text-align: center; line-height: 1.1; }
-.gnow, .gnext { padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.gch { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 10px 8px; min-width: 0; text-align: center; }
+.gch .gn { font-family: var(--display); font-weight: 800; font-size: 20px; line-height: 1; letter-spacing: -.02em; }
+.gch .gl { width: 72px; height: 36px; display: grid; place-items: center; }
+.gch .gl img { max-width: 72px; max-height: 36px; object-fit: contain; }
+.gch .gl .gt { font-size: 12px; font-weight: 800; color: var(--muted); text-align: center; line-height: 1.1; overflow-wrap: anywhere; }
+.gnow, .gnext { padding: 14px 18px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 .gnow { border-left: 1px solid var(--line); }
-.gnow .gk, .gnext .gk { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.gnow .gk, .gnext .gk { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gnext .gk { color: var(--faint); }
-.gnow b { font-size: 19px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gnext b { font-size: 16px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gnow small, .gnext small { font-size: 13px; color: var(--faint); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gnow .bar { margin-top: 9px; max-width: 420px; }
-html.tv .grow { min-height: 112px; grid-template-columns: 190px minmax(0, 1.3fr) minmax(0, 1fr); }
-html.tv .gnow b { font-size: 24px; }
-html.tv .gnext b { font-size: 19px; }
+.gnow b, .gnext b, .gnow .gde, .gnext .gde, .gnow .nx { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }
+.gnow b { font-size: 19px; font-weight: 700; line-height: 1.25; max-height: 2.5em; }
+.gnext b { font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--muted); max-height: 2.5em; }
+.gnext b:empty { display: none; }
+.gep { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-top: 3px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gnow small, .gnext small { display: block; font-size: 13px; color: var(--faint); margin-top: 3px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+.gde { margin: 5px 0 0; font-size: 13px; line-height: 1.4; color: var(--faint); max-height: 2.8em; }
+.gnow .bar { margin-top: 9px; max-width: none; }
+.gnow .nx { display: none; font-size: 12.5px; line-height: 1.35; color: var(--faint); margin-top: 7px; max-height: 2.7em; }
+.gnow .nx .nxt { color: var(--muted); font-weight: 600; }
+@media (min-width: 761px) {
+  html.tv .grow { min-height: 124px; grid-template-columns: 172px minmax(0, 1.5fr) minmax(0, 1fr); contain-intrinsic-size: auto 160px; }
+  html.tv .gch .gn { font-size: 26px; }
+  html.tv .gch .gl { width: 96px; height: 48px; } html.tv .gch .gl img { max-width: 96px; max-height: 48px; }
+  html.tv .gnow, html.tv .gnext { padding: 16px 22px; }
+  html.tv .gnow .gk, html.tv .gnext .gk { font-size: 14px; }
+  html.tv .gnow b { font-size: 26px; }
+  html.tv .gnext b { font-size: 21px; }
+  html.tv .gep { font-size: 18px; margin-top: 4px; }
+  html.tv .gnow small, html.tv .gnext small { font-size: 17px; margin-top: 4px; }
+  html.tv .gde { font-size: 16.5px; margin-top: 6px; }
+  html.tv .gnow .bar { height: 5px; }
+  html.tv .gch .vw5 { font-size: 15px; }
+}
 @media (max-width: 760px) {
-  .grow { grid-template-columns: 92px minmax(0, 1fr); min-height: 88px; margin: 0 10px; width: calc(100% - 20px); }
-  .gch { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 4px; }
-  .gch .gn { font-size: 17px; min-width: 0; }
+  html.tv { --pad: clamp(16px, 4vw, 56px); }
+  .grow { margin: 0 10px; width: calc(100% - 20px); }
+  .grow, html.tv .grow { grid-template-columns: 80px minmax(0, 1fr); min-height: 88px; font-size: 16px; contain-intrinsic-size: auto 150px; }
+  .gch { gap: 3px; padding: 10px 4px; }
+  .gch .gn { font-size: 16px; }
   .gch .gl { width: 56px; height: 28px; }
   .gch .gl img { max-width: 56px; max-height: 28px; }
-  .gnow { padding: 12px 12px 12px 14px; }
+  .gnow { padding: 11px 6px 11px 12px; }
+  .gnow .gk { font-size: 10.5px; margin-bottom: 3px; }
   .gnow b { font-size: 16.5px; }
-  .gnext { display: none; }
-  .grow .gnow .nx { display: block; }
+  .gep { font-size: 13px; }
+  .gnow small { font-size: 12.5px; }
+  .gnow .bar { max-width: none; margin-top: 8px; }
+  .gnow .gde, .gnext { display: none; }
+  .grow .gnow .nx { display: -webkit-box; }
 }
-.gnow .nx { display: none; font-size: 12.5px; color: var(--faint); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Large / Extra large text zooms the page (x/a11y.js): on narrow phones give the zoomed program area more room */
+@media (max-width: 430px) {
+  html.a5-ts1 .grow, html.a5-ts2 .grow, html.a5-ts1.tv .grow, html.a5-ts2.tv .grow { grid-template-columns: 66px minmax(0, 1fr); }
+  html.a5-ts1 .gch .gl, html.a5-ts2 .gch .gl { width: 50px; height: 26px; } html.a5-ts1 .gch .gl img, html.a5-ts2 .gch .gl img { max-width: 50px; max-height: 26px; }
+  html.a5-ts1 .gnow, html.a5-ts2 .gnow { padding-left: 10px; padding-right: 4px; }
+}
 .gempty { padding: 60px var(--pad); color: var(--muted); }
 
 /* ---------- player ---------- */

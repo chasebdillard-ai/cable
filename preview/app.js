@@ -1145,12 +1145,12 @@
       all.forEach(function (c, i) {
         Object.keys(c).forEach(function (id) {
           var l = map[id] = map[id] || [];
-          c[id].forEach(function (p) { var soon = i < hs.length; l.push({ s: p[0], e: p[1], ti: ctitle(p[2]), sub: soon ? "" : (p[3] || ""), ad: soon && (p[2] === "Up Next" || /\/ads\//.test(p[3] || "")) }); });
+          c[id].forEach(function (p) { var soon = i < hs.length; l.push({ s: p[0], e: p[1], ti: ctitle(p[2]), sub: soon ? "" : (p[3] || ""), de: soon ? "" : (typeof p[4] === "string" ? p[4] : ""), ad: soon && (p[2] === "Up Next" || /\/ads\//.test(p[3] || "")) }); });
         });
       });
       Object.keys(map).forEach(function (id) {
         var l = map[id].filter(function (p) { return !p.ad && p.e > p.s; }).sort(function (a, b) { return a.s - b.s; }), o = [];
-        l.forEach(function (p) { if (!o.length || p.s >= o[o.length - 1].e - 1) o.push(p); });
+        l.forEach(function (p) { var q = o[o.length - 1]; if (!q || p.s >= q.e - 1) o.push(p); else if (Math.abs(p.s - q.s) < 120) { if (!q.sub && p.sub) q.sub = p.sub; if (!q.de && p.de) q.de = p.de; } });   /* same airing in the hour file and the EPG: keep the EPG's episode name + description */
         GLOADED[id] = o;
       });
       for (var gi = 0; gi < X.guideFix.length; gi++) { try { X.guideFix[gi](GLOADED); } catch (e) {} }   /* x/mfp.js */
@@ -1183,6 +1183,20 @@
       if (!at) guideData(now()).then(function () { updateBars(now()); });
     }, 30000);
   }
+  /* 2026-12-31 guide details: split "Show S3 E8: Episode" / "Show - S02E01 Episode" / "Show: Season 1, Episode 11" into the show
+     title and an episode line; EPG rows bring their own episode name (p.sub) and description (p.de). */
+  function gSplit(ti) {
+    var t = String(ti || ""), m, ep = "";
+    if ((m = t.match(/^(.+?)[\s:,\-–]+S(\d{1,2})\s*E(\d{1,3})\b[\s:\-–.]*(.*)$/i)) || (m = t.match(/^(.+?)[\s:,\-–]+Season\s*(\d{1,2}),?\s*Episode\s*(\d{1,3})\b[\s:\-–.]*(.*)$/i))) {
+      t = m[1].replace(/[\s:\-–]+$/, ""); ep = "S" + (+m[2]) + " E" + (+m[3]) + (m[4] ? " \u00b7 " + m[4] : "");
+      var k = t.split(/\s+-\s+/), nz = function (x) { return x.toLowerCase().replace(/[^a-z0-9]/g, ""); };
+      if (k.length === 2 && nz(k[1]) && nz(k[0]).indexOf(nz(k[1])) === 0) t = k[0];
+    }
+    return { t: t || String(ti || ""), ep: ep };
+  }
+  function gRange(s, e) { var a = clock(s), b = clock(e), ma = a.slice(-2), mb = b.slice(-2); return (ma === mb && /[AP]M$/.test(ma) ? a.slice(0, -3) : a) + " \u2013 " + b; }
+  function gLeft(p, t) { var m = Math.max(1, Math.ceil((p.e - t) / 60)); return (m >= 60 ? Math.floor(m / 60) + " hr" + (m % 60 ? " " + m % 60 + " min" : "") : m + " min") + " left"; }
+  function gEp(p, sp) { var x = sp.ep; if (p.sub && (!x || x.toLowerCase().indexOf(p.sub.toLowerCase()) < 0)) x = x ? x + " \u00b7 " + p.sub : p.sub; return x; }
   function drawGuide(list, T, live) {
     var box = $("#grows"); if (!box) return;
     if (!list.length) { box.innerHTML = '<p class="gempty">No channels in this category.</p>'; return; }
@@ -1190,17 +1204,26 @@
       var p = progAt(c.id, T), nx = p ? progAfter(c.id, p.e - 1) : progAfter(c.id, T);
       if (nx && p && nx.s < p.e - 1) nx = null;
       var lk = X.chLock && X.chLock(c); if (lk) { p = null; nx = null; }   /* locked channel (x/plus.js): name + "Locked", no programs */
-      var nowT = p ? p.ti : (c.k === "hls" ? c.name + " Live" : c.name), sub = lk ? "Locked" : p ? (p.sub ? p.sub + " · " : "") + clock(p.s) + " – " + clock(p.e) : (c.tag || "").replace(/^Live:\s*/, "");
-      var pct = p && live ? Math.max(0, Math.min(100, (T - p.s) / (p.e - p.s) * 100)) : 0;
-      return '<button class="grow" data-ch="' + c.id + '" aria-label="Channel ' + c.n + " " + esc(c.name) + ", now " + esc(nowT) + '">' +
+      var sp = p ? gSplit(p.ti) : { t: c.k === "hls" ? c.name + " Live" : c.name, ep: "" }, ep = p ? gEp(p, sp) : "";
+      var nowT = sp.t, tm = lk ? "Locked" : p ? gRange(p.s, p.e) : (c.tag || "").replace(/^Live:\s*/, "");
+      var on = p && live && p.s <= T && T < p.e, pct = on ? Math.max(0, Math.min(100, (T - p.s) / (p.e - p.s) * 100)) : 0;
+      var ns = nx ? gSplit(nx.ti) : null, nep = nx ? gEp(nx, ns) : "";
+      return '<button class="grow" data-ch="' + c.id + '" aria-label="Channel ' + c.n + " " + esc(c.name) + ", " + (live ? "now " : "at " + clock(T) + " ") + esc(nowT) + (ep ? ", " + esc(ep) : "") + (p ? ", " + esc(gRange(p.s, p.e)) : "") + (nx ? ", next " + esc(ns.t) + " at " + clock(nx.s) : "") + '">' +
         '<div class="gch"><span class="gn">' + c.n + '</span><span class="gl">' + (c.logo ? '<img alt="" loading="lazy" src="' + esc(c.logo) + '" data-fb="' + esc(c.call || c.name) + '">' : '<span class="gt">' + esc(c.call || c.name) + "</span>") + "</span>" + (X.chTag ? X.chTag(c) : "") + "</div>" +
-        '<div class="gnow"><div class="gk">' + (live ? "On now" : "At " + clock(T)) + "</div><b>" + esc(nowT) + "</b><small>" + esc(sub) + "</small>" + (live && p ? '<div class="bar" data-s="' + p.s + '" data-e="' + p.e + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' : "") +
-        (nx ? '<div class="nx">Next · ' + clock(nx.s) + " " + esc(nx.ti) + "</div>" : "") + "</div>" +
-        '<div class="gnext"><div class="gk">' + (nx ? "Next · " + clock(nx.s) : "&nbsp;") + "</div><b>" + (nx ? esc(nx.ti) : "") + "</b>" + (nx && nx.sub ? "<small>" + esc(nx.sub) + "</small>" : "") + "</div></button>";
+        '<div class="gnow"><div class="gk">' + (live ? "On now" : "At " + clock(T)) + "</div><b>" + esc(nowT) + "</b>" + (ep ? '<span class="gep">' + esc(ep) + "</span>" : "") +
+        "<small>" + esc(tm) + (on ? ' <span class="gleft" data-e="' + p.e + '">\u00b7 ' + gLeft(p, T) + "</span>" : "") + "</small>" +
+        (p && p.de ? '<p class="gde">' + esc(p.de) + "</p>" : "") +
+        (on ? '<div class="bar" data-s="' + p.s + '" data-e="' + p.e + '"><i style="width:' + pct.toFixed(1) + '%"></i></div>' : "") +
+        (nx ? '<div class="nx">Next: <span class="nxt">' + esc(ns.t) + "</span> at " + clock(nx.s) + "</div>" : "") + "</div>" +
+        '<div class="gnext"><div class="gk">' + (nx ? "Next \u00b7 " + clock(nx.s) : "&nbsp;") + "</div><b>" + (nx ? esc(ns.t) : "") + "</b>" + (nep ? '<span class="gep">' + esc(nep) + "</span>" : "") + (nx ? "<small>" + esc(gRange(nx.s, nx.e)) + "</small>" : "") + (nx && nx.de ? '<p class="gde">' + esc(nx.de) + "</p>" : "") + "</div></button>";
     }).join("");
     if (IS_TV) { var f = $(".grow", box); if (f) focusEl(f, true); }
   }
-  function updateBars(t) { $$("#grows .bar").forEach(function (b) { var s = +b.getAttribute("data-s"), e = +b.getAttribute("data-e"); b.firstChild.style.width = Math.max(0, Math.min(100, (t - s) / (e - s) * 100)).toFixed(1) + "%"; }); }
+  X.gSplit = gSplit;
+  function updateBars(t) {
+    $$("#grows .bar").forEach(function (b) { var s = +b.getAttribute("data-s"), e = +b.getAttribute("data-e"); b.firstChild.style.width = Math.max(0, Math.min(100, (t - s) / (e - s) * 100)).toFixed(1) + "%"; });
+    $$("#grows .gleft").forEach(function (g) { var e = +g.getAttribute("data-e"); g.textContent = t < e ? "\u00b7 " + gLeft({ e: e }, t) : "\u00b7 ended"; });
+  }
 
   /* ---------- player ---------- */
   var P = null;

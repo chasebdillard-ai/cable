@@ -73,7 +73,7 @@
       if (!blocks.length) h += '<p class="cu5-sub">No guide listing for this channel right now.</p><div class="px-list"><button type="button" class="px-row" data-gk="watch0" data-first><span class="px-l">Watch ' + esc(c.name) + "</span></button></div>";
       blocks.forEach(function (bl, bi) {
         var p0 = bl.p;
-        h += '<div class="gx-p"><div class="gx-k">' + esc(bl.label) + '</div><div class="gx-t">' + dot(recOf(c.id, p0)) + esc(p0.ti) + '</div><div class="gx-m">' + esc(X.clock(p0.s) + " \u2013 " + X.clock(p0.e)) + (p0.sub ? " \u00b7 " + esc(p0.sub) : "") + "</div></div>";
+        h += '<div class="gx-p"><div class="gx-k">' + esc(bl.label) + '</div><div class="gx-t">' + dot(recOf(c.id, p0)) + esc(p0.ti) + '</div><div class="gx-m">' + esc(X.clock(p0.s) + " \u2013 " + X.clock(p0.e)) + (p0.sub ? " \u00b7 " + esc(p0.sub) : "") + "</div>" + (p0.de ? '<p class="gx-d">' + esc(p0.de) + "</p>" : "") + "</div>";
         h += '<div class="px-list">' + bl.acts.map(function (a) {
           var i = flat.length; flat.push({ a: a, p: p0 });
           return '<button type="button" class="px-row" data-gk="' + i + '"' + (i === 0 ? " data-first" : "") + '><span class="px-l">' + esc(a.l) + (a.plus && !plusOn() ? ' <i class="px-pb">Cable+</i>' : "") + (a.s ? "<small>" + esc(a.s) + "</small>" : "") + "</span></button>";

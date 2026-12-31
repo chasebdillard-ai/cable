@@ -5,9 +5,10 @@
 .gx-i svg { width: 24px; height: 24px; }
 .gx-i:hover { color: var(--text); background: rgba(255,255,255,.06); }
 .gx-i:focus-visible, .gx-i:focus, .gx-i.f { color: var(--text); background: var(--card); box-shadow: var(--ring); }
-html.tv .gx-i { width: 76px; }
-html.tv .gx-i svg { width: 30px; height: 30px; }
-@media (max-width: 760px) { .gx-w { margin: 0 10px; } .gx-w > .grow { margin: 0; width: auto; } .gx-i { width: 44px; } }
+/* sizes follow the screen width (the Cable Android app on a phone is html.tv too): TV-size button only on wide screens */
+@media (min-width: 761px) { html.tv .gx-i { width: 76px; } html.tv .gx-i svg { width: 30px; height: 30px; } }
+@media (max-width: 760px) { .gx-w { margin: 0 10px; } .gx-w > .grow { margin: 0; width: auto; } .gx-i { width: 40px; } .gx-i svg { width: 22px; height: 22px; } }
+@media (max-width: 430px) { html.a5-ts1 .gx-i, html.a5-ts2 .gx-i { width: 32px; } html.a5-ts1 .gx-i svg, html.a5-ts2 .gx-i svg { width: 20px; height: 20px; } }
 .gx-dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 0 2px rgba(255,59,48,.25); margin-right: .4em; vertical-align: .12em; }
 .gx-dot.ser { box-shadow: .7em 0 0 0 #ff3b30; margin-right: 1.1em; }
 .gx-p { padding: 6px 4px 10px; }
@@ -16,3 +17,5 @@ html.tv .gx-i svg { width: 30px; height: 30px; }
 .gx-m { font-size: 13px; color: var(--faint); margin-top: 3px; }
 .gx-sh .px-list + .gx-p { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
 html.tv .gx-t { font-size: 24px; }
+.gx-d { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+html.tv .gx-d { font-size: 17px; }
