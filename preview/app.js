@@ -1036,7 +1036,7 @@
       Object.keys(c || {}).forEach(function (id) {
         if (!S.chById[id]) return;
         (c[id] || []).forEach(function (p) {
-          if (!(p[0] <= t && t < p[1]) || seen[id + p[0]]) return; seen[id + p[0]] = 1;
+          if (!(p[0] <= t && t < p[1]) || seen[id + p[0]]) return; seen[id + p[0]] = 1;  /* pinned channel files come first, so their description wins */
           var title = ctitle(p[2]), ev = null;
           for (var i = 0; i < evs.length; i++) { var e = evs[i], r = rx(e.match || "^$"); if (r && r.test(title) && (!e.ch || e.ch === id)) { ev = e; break; } }
           if (ev && ev.hide) return;
@@ -1045,7 +1045,7 @@
             if (!am.some(function (r) { return r.test(title); })) return;
             ev = {};
           }
-          var c2 = { ch: id, s: p[0], e: p[1], raw: title, ev: ev, pri: ev.priority || (ev.match ? 2 : 1) };
+          var c2 = { ch: id, s: p[0], e: p[1], raw: title, d: p[5] || "", ev: ev, pri: ev.priority || (ev.match ? 2 : 1) };
           if (!best || c2.pri > best.pri || (c2.pri === best.pri && c2.s > best.s)) best = c2;
         });
       });
@@ -1065,10 +1065,16 @@
   function liveHeroCheck() {
     var h = $("#hero"); if (!h || !D.body.contains(h)) { clearInterval(LH.timer); return; }
     var t = now(), hr = Math.floor(t / 3600) * 3600;
-    Promise.all([liveCfg()].concat([hr - 10800, hr - 7200, hr - 3600, hr].map(hourFile))).then(function (a) {
-      if (!D.body.contains(h)) return;
-      var ev = findSpecial(a[0] || {}, a.slice(1), now());
-      renderLiveHero(h, ev);
+    liveCfg().then(function (cfg) {
+      /* pinned events on a named channel read that channel's own schedule, so a long special is found for its whole run */
+      var chs = {}; (cfg.events || []).forEach(function (e) { if (e.ch && !e.hide && S.chById[e.ch]) chs[e.ch] = 1; });
+      var pins = Object.keys(chs).map(function (id) {
+        return chJson(id).then(function (j) { var o = {}; o[id] = (j.ov || []).filter(function (r) { return r && r[0] <= t && t < r[1] && r[2] !== "slate"; }).map(function (r) { var m = r[6] || []; return [r[0], r[1], r[4] || m[0] || "", r[3], 1, (m[4] && m[4].d) || ""]; }); return o; })["catch"](function () { return {}; });
+      });
+      return Promise.all(pins.concat([hr - 10800, hr - 7200, hr - 3600, hr].map(hourFile))).then(function (a) {
+        if (!D.body.contains(h)) return;
+        renderLiveHero(h, findSpecial(cfg, a, now()));
+      });
     });
   }
   function renderLiveHero(h, x) {
@@ -1089,7 +1095,7 @@
       '<div class="hero-copy"><div class="onair"><i></i>ON THE AIR</div>' +
       '<div class="lv-ch">' + (logo ? '<img alt="" src="' + esc(logo) + '">' : "") + "<span>Now on " + esc(c ? c.name : x.ch) + (c ? " · Ch " + c.n : "") + "</span></div>" +
       '<h1 class="hero-title' + (main.length > 26 ? " long" : "") + '">' + esc(main) + "</h1>" +
-      (sub ? '<div class="lv-sub">' + esc(sub) + "</div>" : "") +
+      (sub ? '<div class="lv-sub">' + esc(sub) + "</div>" : "") + (x.d ? '<div class="hero-sum lv-d">' + esc(x.d) + "</div>" : "") +
       '<div class="lv-prog"><div class="bar"><i style="width:' + pct.toFixed(2) + '%"></i></div><span>' + esc(info) + "</span></div>" +
       '<div class="btns"><button class="btn pri" data-ch="' + esc(x.ch) + '"><span class="ldot"></span>Watch Live</button><a class="btn sec" href="#/live">' + ICON.guide + "Full Guide</a></div></div></div>";
     box.hidden = false; h.classList.add("on-air"); clearInterval(heroTimer);
