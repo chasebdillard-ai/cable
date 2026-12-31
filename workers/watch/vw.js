@@ -74,7 +74,8 @@ async function sched(env, ch) {
       d.ov.sort((a, b) => a[0] - b[0]);
       const L = j.loop;
       if (L && Array.isArray(L.items) && Array.isArray(L.st) && L.T > 0 && L.items.length === L.st.length)
-        d.loop = { st: L.st, T: L.T, ep: L.ep || 0, it: L.items.map((i) => [String(i[1] || ""), int(i[9]), int(i[10])]) };
+        d.loop = { st: L.st, T: L.T, ep: L.ep || 0, it: L.items.map((i) => [String(i[1] || ""), int(i[9]), int(i[10]), typeof i[4] === "number" ? i[4] : -1]) };
+      d.sn = Array.isArray(j.sn) ? j.sn.map(String) : []; // loop item [4] = index of its show name in sn
       for (const e of j.epg || []) if (Array.isArray(e) && e[1] > e[0]) d.epg.push([e[0], e[1], String(e[2] || "")]);
     }
   } catch (e) { d = null; }
@@ -90,7 +91,7 @@ function progAt(d, t) { // -> {title, show, se, ep, st, en, slate} (seconds) or 
     const L = d.loop, x = ((t - L.ep) % L.T + L.T) % L.T; let lo = 0, hi = L.st.length - 1;
     while (lo < hi) { const m = (lo + hi + 1) >> 1; if (L.st[m] <= x) lo = m; else hi = m - 1; }
     const st = t - (x - L.st[lo]), en = st + ((lo + 1 < L.st.length ? L.st[lo + 1] : L.T) - L.st[lo]), it = L.it[lo];
-    return { title: it[0], show: showOf(it[0]), se: it[1], ep: it[2], st: Math.round(st), en: Math.round(en), slate: false };
+    return { title: it[0], show: it[3] >= 0 && d.sn[it[3]] ? d.sn[it[3]] : showOf(it[0]), se: it[1], ep: it[2], st: Math.round(st), en: Math.round(en), slate: false };
   }
   const e = bfind(d.epg, t);
   if (e) return { title: e[2], show: showOf(e[2]), se: 0, ep: 0, st: e[0], en: e[1], slate: false };
@@ -207,7 +208,8 @@ export class VwStore {
     const day = ai.k === "L" ? etDay(ai.st) : etDay(now);
     const key = (test ? "T|" : "") + (ai.k === "L" ? "L|" + ai.ch + "|" + ai.st : "O|" + day + "|" + ai.s + "\u0001" + ai.se + "\u0001" + ai.ep + "\u0001" + ai.t);
     let a = this.air.get(key); if (a) { a.touched = now; return a; }
-    let row = [...this.sql.exec("SELECT id, reach, mins, peak, peak_at, last FROM air WHERE akey = ?", key)][0];
+    let row = [...this.sql.exec("SELECT id, reach, mins, peak, peak_at, last, show, title FROM air WHERE akey = ?", key)][0];
+    if (row && ai.k === "L" && (row.show !== ai.show || row.title !== ai.title)) this.sql.exec("UPDATE air SET show = ?, title = ? WHERE id = ?", ai.show, ai.title, row.id); // schedule names corrected
     if (!row) {
       if (ai.k === "L") this.sql.exec("INSERT INTO air(akey,k,ch,num,net,title,show,se,ep,y,a,st,en,day,first,last,test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         key, "L", ai.ch, ai.num, ai.net, ai.title, ai.show, ai.se, ai.ep, "", 0, ai.st, ai.en, day, now, now, test ? 1 : 0);
