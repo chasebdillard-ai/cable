@@ -117,13 +117,16 @@ async function resolveLive(env, ev, nowMs) {
 
 // ---------------- owner check (cable-accounts /owner/me, cached 5 min per isolate) ----------------
 const OWN = new Map();
-async function ownerOk(req) {
+async function ownerOk(req, env) {
   const t = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
   if (!/^cas_[A-Za-z0-9_-]{20,80}$/.test(t)) return 401;
   const c = OWN.get(t), now = Date.now(); if (c && c.exp > now) return c.st;
   let st = 401;
   try {
-    const r = await fetch(ACC + "/owner/me", { headers: { Authorization: "Bearer " + t, Origin: "https://watch.cable-tv.workers.dev" }, cf: { cacheTtl: 0 } });
+    // service binding ACCOUNTS (wrangler.jsonc, same as cable-counts): a Worker cannot fetch another workers.dev Worker of the
+    // same account over the public URL
+    const h = { headers: { Authorization: "Bearer " + t, Origin: "https://watch.cable-tv.workers.dev" } };
+    const r = env.ACCOUNTS ? await env.ACCOUNTS.fetch("https://cable-accounts/owner/me", h) : await fetch(ACC + "/owner/me", h);
     if (r.ok) { const j = await r.json(); st = j && j.owner === true ? 200 : 403; } else if (r.status >= 500) return 503;
   } catch (e) { return 503; }
   if (OWN.size > 200) OWN.clear(); OWN.set(t, { st, exp: now + (st === 200 ? 300000 : 60000) }); return st;
@@ -161,7 +164,7 @@ export async function vwHandle(request, env, ctx, url) {
     if (!out.length) return J({ ok: 1 });
     return stub.fetch("https://vw/ingest", { method: "POST", body: JSON.stringify(out) });
   }
-  const st = await ownerOk(request);
+  const st = await ownerOk(request, env);
   if (st !== 200) return J({ error: st === 403 ? "private" : st === 503 ? "sign-in check unavailable" : "unauthorized" }, st);
   if (request.method === "GET" && /^\/vw\/(feed|now|shows|airings)$/.test(p)) return stub.fetch("https://vw" + p.slice(3) + url.search);
   if (request.method === "DELETE" && p === "/vw/test") return stub.fetch("https://vw/test", { method: "DELETE" });

@@ -11,5 +11,7 @@
   // 2026-12-30: temporary On Demand request log (worker.js OdLog)
   "durable_objects": { "bindings": [{ "name": "ODLOG", "class_name": "OdLog" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OdLog"] }],
+  // 2026-12-31: owner sign-in check for the Viewership dashboard's /vw/ reads (workers/watch/vw.js), like cable-counts' ACCOUNTS
+  "services": [{ "binding": "ACCOUNTS", "service": "cable-accounts" }],
   "assets": { "directory": ".", "binding": "ASSETS", "not_found_handling": "none", "run_worker_first": ["/ads/*", "/od/*", "/roku/v2/od3/i/*"] }
 }

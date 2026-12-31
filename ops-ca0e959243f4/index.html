@@ -161,6 +161,7 @@ function check(){TOK=TOK||tokLoad();if(!TOK)return showLock();
  .catch(function(){showLock("Couldn\u2019t reach Cable. Check your connection.")})}
 var TESTQ=/[?&]test=1/.test(location.search); // ?test=1: only synthetic test- devices (checks), never mixed with real ones
 function api(base,path){if(TESTQ&&base===VW)path+=(path.indexOf("?")<0?"?":"&")+"test=1";return fetch(base+path,{headers:{Authorization:"Bearer "+TOK},cache:"no-store"}).then(function(r){
+ if(base===VW&&(r.status===401||r.status===503)){setLive(0,r.status===503?"Sign-in check unavailable":"Not authorized");throw"auth"} // the data server could not confirm the owner: keep this sign-in, retry
  if(r.status===401){signOut(false);throw"signin"}if(r.status===403){showLock("This account doesn\u2019t have access.");throw"private"}if(!r.ok)throw"HTTP "+r.status;return r.json()})}
 function signOut(hard){var t=TOK;TOK="";try{LS.removeItem(TK);if(hard)LS.setItem(TK+"_out","1")}catch(e){}
  var main="";try{main=(JSON.parse(LS.getItem("hvplus_session")||"{}")||{}).access_token||""}catch(e){}
@@ -209,7 +210,7 @@ function poll(){if(polling)return;polling=1;
   if(j.full){HB={};(j.hb||[]).forEach(function(x){var m=x.m;if(m&&m.sid)HB[m.sid]={m:m,t:now-Math.max(0,(j.now||now)-x.t)}});
    if(!SEQ&&!errs.length)(j.cv||[]).forEach(function(x){var e=x.m||{};if(e.k==="err"){e.rt=x.t;errs.unshift(e)}});onSync()}
   else{(j.msgs||[]).forEach(function(x){var m=x.m||{};if(x.e==="cv")onEvent(m);else if(x.e==="hb"){if(m.sid)HB[m.sid]={m:m,t:now}}else if(x.e==="bye"){if(m.sid)delete HB[m.sid]}});if((j.msgs||[]).length)onSync()}
-  SEQ=j.seq||0}).catch(function(e){polling=0;if(e==="signin"||e==="private")return;if(++pfail>=2)setLive(0,"Reconnecting\u2026")})}
+  SEQ=j.seq||0}).catch(function(e){polling=0;if(e==="signin"||e==="private"||e==="auth")return;if(++pfail>=2)setLive(0,"Reconnecting\u2026")})}
 /* every screen, older Roku apps included, as the app's own counts see them (cable-counts) + today's peak and unique screens */
 function official(){var d=etDay();
  api(CC,"live/now").then(function(j){OFF={total:j.total||0,od:j.on_demand_screens||0,at:Date.now()};dirty=1}).catch(function(){});
