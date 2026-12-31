@@ -346,7 +346,7 @@ async function tubiProxy(request, target, origin) {
 //  - whole aligned pieces go to the edge cache (viewers of one channel in one city ask for the same bytes at the same time)
 //  - read-ahead is bounded (MX_W pieces) and paced by the client: a paused player costs at most MX_W*MX_CS of memory
 // Workers Paid plan: 10,000 subrequests per request (1 MB pieces = ~10 GB per response), CPU limit default.
-const MX_CS = 1 << 20, MX_W = 6, MX_TTL = 10 * 60 * 1000, MX_CV = "m1";
+const MX_CS = 1 << 20, MX_W = 6, MX_IDLE = 5000, MX_TTL = 10 * 60 * 1000, MX_CV = "m1";
 const MX_HOST = /^([a-z0-9-]+\.)*archive\.org$/;
 const mxMemo = new Map(); // rest -> {u, n, ct, at}
 const mxLog = []; // last 200 failures in this isolate (?mxlog=1 on any /mx/ URL)
@@ -396,7 +396,7 @@ function mxPiece(ctx, st, rest, origin, a, b, ac) {
   p.run = (async () => {
     if (full) {
       try {
-        const hit = await caches.default.match(mxKey(origin, rest, k));
+        const hit = await Promise.race([caches.default.match(mxKey(origin, rest, k)), new Promise((s) => setTimeout(() => s(null), 1500))]); // a slow cache never holds the player up
         if (hit) {
           const buf = new Uint8Array(await hit.arrayBuffer());
           if (buf.byteLength === b - a + 1) { p.parts.push(buf); p.got = buf.byteLength; p.done = true; p.hit = 1; wake(); return; }
@@ -404,15 +404,24 @@ function mxPiece(ctx, st, rest, origin, a, b, ac) {
       } catch (e) {}
     }
     let last = "";
-    for (let i = 0; i < 4 && !ac.signal.aborted; i++) {
+    for (let i = 0; i < 6 && !ac.signal.aborted; i++) {
       try {
         if (i === 2) { const s2 = await mxResolve(rest, true); st.u = s2.u; }
         const from = a + p.got;
-        const r = await fetch(st.u, { signal: ac.signal, redirect: "manual", headers: { Range: "bytes=" + from + "-" + b, "User-Agent": "cable-watch-worker" } });
+        // per-attempt watchdog: 8 s for headers, then at most MX_IDLE ms without a byte; a stalled archive.org connection is
+        // dropped and the piece resumes from where it stopped on a new one (it never hangs the player)
+        const at = new AbortController(), kill = () => at.abort();
+        ac.signal.addEventListener("abort", kill);
+        let tm = setTimeout(() => { last = "headers timeout"; at.abort(); }, 8000);
+        const pet = () => { clearTimeout(tm); tm = setTimeout(() => { last = "stalled"; mxNote("stall " + a + "+" + p.got + " " + rest.slice(0, 50)); at.abort(); }, MX_IDLE); };
+        try {
+        const r = await fetch(st.u, { signal: at.signal, redirect: "manual", headers: { Range: "bytes=" + from + "-" + b, "User-Agent": "cable-watch-worker" } });
         if (r.status !== 206) { last = "status " + r.status; try { await r.body?.cancel(); } catch (e) {} await new Promise((s) => setTimeout(s, 250 * (i + 1))); continue; }
+        pet();
         const rd = r.body.getReader();
         for (;;) {
           const { done, value } = await rd.read();
+          pet();
           if (done) break;
           if (value && value.byteLength) {
             const room = b - a + 1 - p.got;
@@ -427,7 +436,8 @@ function mxPiece(ctx, st, rest, origin, a, b, ac) {
           return;
         }
         last = "short " + p.got + "/" + (b - a + 1);
-      } catch (e) { last = String(e && e.message || e).slice(0, 80); }
+        } finally { clearTimeout(tm); ac.signal.removeEventListener("abort", kill); }
+      } catch (e) { if (!/timeout|stalled/.test(last)) last = String(e && e.message || e).slice(0, 80); }
     }
     p.err = last || "aborted"; if (!ac.signal.aborted) mxNote("piece fail " + a + "-" + b + " " + p.err + " " + rest.slice(0, 60)); wake();
   })();
