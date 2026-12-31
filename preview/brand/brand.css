@@ -5,23 +5,38 @@
      2. Point the .logo background-image below at it and set --logo-ar (width / height).
      3. Keep the palette block you like as :root and delete the others.
    app.css never hard-codes a brand color; everything reads these variables.
+   Prism (concept 03) is the default palette + logo; the others stay for the picker.
    ========================================================================== */
 :root {
   --logo-ar: 3.183;            /* width / height of the lockup */
-  /* 1 · Obsidian & Gold (default) */
-  --bg: #0A0A0F;
-  --bg-2: #101017;
-  --card: #1C1C24;
-  --card-2: #26262F;
-  --accent: #F2C14E;
-  --accent-2: #F7D57E;
-  --accent-grad: linear-gradient(135deg, #F2C14E 0%, #E9A92C 100%);
-  --on-accent: #16120A;
-  --text: #F5F5F7;
-  --muted: rgba(245, 245, 247, .66);
-  --faint: rgba(245, 245, 247, .38);
-  --line: rgba(255, 255, 255, .08);
-  --live: #FF3B4E;
+  /* 5 · Prism (DEFAULT, chosen 2026-12-31): night ink + ember → magenta → violet */
+  --bg: #0B0912;
+  --bg-2: #110E19;
+  --card: #17131F;
+  --card-2: #201A2B;
+  --accent: #FF2E7E;                     /* solid accent (text, icons): 5.6:1 on --bg */
+  --accent-2: #FF8A3D;
+  --accent-3: #7B4DFF;
+  --accent-grad: linear-gradient(110deg, #FF8A3D 0%, #FF2E7E 45%, #7B4DFF 100%);
+  --on-accent: #FFFFFF;
+  --on-accent-shadow: 0 1px 2px rgba(40, 0, 30, .45);  /* keeps white legible over the ember end */
+  --text: #F7F5FA;
+  --muted: #B4ADC4;                      /* lavender-grey, 9.2:1 on --bg */
+  --faint: #8C85A0;                      /* 5.6:1 on --bg, 5.2:1 on --card */
+  --line: rgba(196, 180, 255, .09);
+  --live: #FF2E7E;
+  --live-soft: rgba(255, 46, 126, .22);
+  /* focus: magenta ring + ember/violet glow (box-shadow only, works on old TV browsers) */
+  --ring: 0 0 0 3px #FF2E7E, -8px 10px 28px -6px rgba(255, 138, 61, .55), 8px -8px 30px -6px rgba(123, 77, 255, .6);
+  --ring-thin: 0 0 0 2px #FF2E7E, 0 0 18px -4px rgba(255, 46, 126, .55);
+}
+/* 1 · Obsidian & Gold (former default) */
+html[data-palette="1"] {
+  --bg: #0A0A0F; --bg-2: #101017; --card: #1C1C24; --card-2: #26262F;
+  --accent: #F2C14E; --accent-2: #F7D57E; --accent-3: #E9A92C; --accent-grad: linear-gradient(135deg, #F2C14E 0%, #E9A92C 100%);
+  --on-accent: #16120A; --on-accent-shadow: none; --text: #F5F5F7; --muted: rgba(245, 245, 247, .66); --faint: rgba(245, 245, 247, .38);
+  --line: rgba(255, 255, 255, .08); --live: #FF3B4E; --live-soft: rgba(255, 59, 78, .2);
+  --ring: 0 0 0 3px var(--text); --ring-thin: 0 0 0 2px var(--text);
 }
 /* THE logo slot: every .logo element draws this file (url relative to this stylesheet). */
 .logo { background-image: url("logos/3/logo.svg"); }
@@ -37,18 +52,21 @@ html[data-logo="3"] .logo { background-image: url("logos/3/logo.svg"); }
 html[data-logo="4"] { --logo-ar: 3.127; }
 html[data-logo="4"] .logo { background-image: url("logos/4/logo.svg"); }
 
-/* palettes (preview picker / ?palette=1..4) */
-html[data-palette="2"] { /* Midnight & Electric Cyan */
+/* other palettes (preview picker / ?palette=1..5 or ?palette=prism) */
+html[data-palette="2"] {
+  --line: rgba(255, 255, 255, .08); --live: #FF3B4E; --live-soft: rgba(255, 59, 78, .2); --on-accent-shadow: none; --ring: 0 0 0 3px var(--text); --ring-thin: 0 0 0 2px var(--text); /* Midnight & Electric Cyan */
   --bg: #070B14; --bg-2: #0C1220; --card: #121A2B; --card-2: #1A2438;
   --accent: #22D3EE; --accent-2: #67E8F9; --accent-grad: linear-gradient(135deg, #22D3EE 0%, #3B82F6 100%);
   --on-accent: #04161C; --text: #F1F5F9; --muted: rgba(241, 245, 249, .66); --faint: rgba(241, 245, 249, .38);
 }
-html[data-palette="3"] { /* Graphite & Crimson */
+html[data-palette="3"] {
+  --line: rgba(255, 255, 255, .08); --live: #FF3B4E; --live-soft: rgba(255, 59, 78, .2); --on-accent-shadow: none; --ring: 0 0 0 3px var(--text); --ring-thin: 0 0 0 2px var(--text); /* Graphite & Crimson */
   --bg: #0C0C0D; --bg-2: #121214; --card: #1A1A1D; --card-2: #242428;
   --accent: #E11D48; --accent-2: #FB7185; --accent-grad: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
   --on-accent: #FFFFFF; --text: #FAFAFA; --muted: rgba(250, 250, 250, .66); --faint: rgba(250, 250, 250, .38);
 }
-html[data-palette="4"] { /* Deep Ink & Ember */
+html[data-palette="4"] {
+  --line: rgba(255, 255, 255, .08); --live: #FF3B4E; --live-soft: rgba(255, 59, 78, .2); --on-accent-shadow: none; --ring: 0 0 0 3px var(--text); --ring-thin: 0 0 0 2px var(--text); /* Deep Ink & Ember */
   --bg: #0B0A12; --bg-2: #110F1B; --card: #1A1726; --card-2: #241F34;
   --accent: #FF4A5E; --accent-2: #FF6A3D; --accent-grad: linear-gradient(135deg, #FF6A3D 0%, #FF2E7E 100%);
   --on-accent: #FFFFFF; --text: #F8F7FF; --muted: rgba(248, 247, 255, .66); --faint: rgba(248, 247, 255, .38);

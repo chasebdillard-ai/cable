@@ -936,22 +936,22 @@
   function move2(all, dir) { var c = D.activeElement, a = c.getBoundingClientRect(), best = null, bd = 1e9; all.forEach(function (el) { if (el === c) return; var b = el.getBoundingClientRect(), dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2), d; if (dir === "right" && dx > 4) d = dx + Math.abs(dy) * 2; else if (dir === "left" && dx < -4) d = -dx + Math.abs(dy) * 2; else if (dir === "down" && dy > 4) d = dy + Math.abs(dx) * .5; else if (dir === "up" && dy < -4) d = -dy + Math.abs(dx) * .5; else return; if (d < bd) { bd = d; best = el; } }); if (best) best.focus(); }
 
   /* ---------- preview-only look picker (?dev=1, or tap the logo 5 times) ---------- */
-  var PAL = [["1", "Obsidian & Gold", "#0A0A0F", "#F2C14E"], ["2", "Midnight & Cyan", "#070B14", "#22D3EE"], ["3", "Graphite & Crimson", "#0C0C0D", "#E11D48"], ["4", "Ink & Ember", "#0B0A12", "linear-gradient(135deg,#FF6A3D,#FF2E7E)"]];
+  var PAL = [["5", "Prism", "#0B0912", "linear-gradient(110deg,#FF8A3D,#FF2E7E,#7B4DFF)"], ["1", "Obsidian & Gold", "#0A0A0F", "#F2C14E"], ["2", "Midnight & Cyan", "#070B14", "#22D3EE"], ["3", "Graphite & Crimson", "#0C0C0D", "#E11D48"], ["4", "Ink & Ember", "#0B0A12", "linear-gradient(135deg,#FF6A3D,#FF2E7E)"]];
   function devPicker(open) {
     var old = $("#dev"); if (old) old.remove(); var ob = $("#devbtn"); if (ob) ob.remove();
     if (LS.getItem("cable_v5_dev") !== "1" && !open) return;
     LS.setItem("cable_v5_dev", "1");
     var p = H.getAttribute("data-palette"), l = H.getAttribute("data-logo");
     var el = D.createElement("div"); el.className = "dev"; el.id = "dev";
-    el.innerHTML = '<button class="x" id="devx" aria-label="Hide">×</button><h4>Palette</h4><div class="sw">' + PAL.map(function (x) { return '<button title="' + x[1] + '" data-pal="' + x[0] + '" class="' + (x[0] === p ? "on" : "") + '" style="background:linear-gradient(135deg,' + x[2] + " 45%," + (x[3].indexOf("gradient") >= 0 ? "#FF4A5E" : x[3]) + ' 45%)"></button>'; }).join("") + "</div>" +
-      '<h4>Logo</h4><div class="sw lg">' + ["1", "2", "3", "4"].map(function (x) { return '<button data-logo="' + x + '" class="' + (x === l ? "on" : "") + '" style="background-image:url(brand/logos/' + x + '/logo.svg)" title="Concept ' + x + '"></button>'; }).join("") + "</div>" +
+    el.innerHTML = '<button class="x" id="devx" aria-label="Hide">×</button><h4>Palette</h4><div class="sw">' + PAL.map(function (x) { return '<button title="' + x[1] + '" data-pal="' + x[0] + '" class="' + (x[0] === p ? "on" : "") + '" style="background:' + (x[3].indexOf("gradient") >= 0 ? "linear-gradient(135deg," + x[2] + " 45%,transparent 45%)," + x[3] : "linear-gradient(135deg," + x[2] + " 45%," + x[3] + " 45%)") + '"></button>'; }).join("") + "</div>" +
+      '<h4>Logo</h4><div class="sw lg">' + ["3", "1", "2", "4"].map(function (x) { return '<button data-logo="' + x + '" class="' + (x === l ? "on" : "") + '" style="background-image:url(brand/logos/' + x + '/logo.svg)" title="Concept ' + x + (x === "3" ? " · Prism" : "") + '"></button>'; }).join("") + "</div>" +
       '<div style="color:var(--faint);font-size:11.5px">Preview only. ' + PAL.filter(function (x) { return x[0] === p; })[0][1] + " · logo " + l + "</div>";
     D.body.appendChild(el);
     el.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.id === "devx") { el.remove(); var t = D.createElement("button"); t.className = "devbtn"; t.id = "devbtn"; t.textContent = "◐"; t.setAttribute("aria-label", "Look picker"); t.onclick = function () { devPicker(true); }; D.body.appendChild(t); return; }
-      if (b.hasAttribute("data-pal")) { LS.setItem("cable_v5_palette", b.getAttribute("data-pal")); H.setAttribute("data-palette", b.getAttribute("data-pal")); }
-      if (b.hasAttribute("data-logo")) { LS.setItem("cable_v5_logo", b.getAttribute("data-logo")); H.setAttribute("data-logo", b.getAttribute("data-logo")); }
+      if (b.hasAttribute("data-pal")) { LS.setItem("cable_v5b_palette", b.getAttribute("data-pal")); H.setAttribute("data-palette", b.getAttribute("data-pal")); }
+      if (b.hasAttribute("data-logo")) { LS.setItem("cable_v5b_logo", b.getAttribute("data-logo")); H.setAttribute("data-logo", b.getAttribute("data-logo")); }
       devPicker(true);
     });
   }
