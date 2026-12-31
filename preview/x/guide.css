@@ -19,3 +19,9 @@
 html.tv .gx-t { font-size: 24px; }
 .gx-d { margin: 6px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 html.tv .gx-d { font-size: 17px; }
+/* sticky guide header (category chips + time chips): solid theme background on every screen and theme, so rows scroll
+   cleanly under it (headless/TV WebViews often draw no backdrop blur, and 92% alpha let titles show through, 2026-12-31).
+   On Live TV the top bar is solid too (html.v5-live, set by app.js setView). Rows focused by D-pad/keyboard stop below it. */
+.guide-top { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 8px 18px -12px rgba(0,0,0,.6); }
+html.v5-live .top, html.v5-live .top.solid { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 1px 0 var(--line); }
+.v-live .gx-w, .v-live .grows > .grow { scroll-margin-top: calc(var(--top-h) + var(--safe-t) + 140px); scroll-margin-bottom: 90px; }

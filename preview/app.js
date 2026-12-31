@@ -839,6 +839,7 @@
   function setView(html, cls) {
     clearTimeout(heroTimer); HERO = null;
     V.innerHTML = '<div class="view v-' + (cls || "x") + '">' + html + "</div>";
+    H.classList.toggle("v5-live", cls === "live");   /* x/guide.css: solid top bar over the guide */
     W.scrollTo(0, 0);
     heroStart();
     revealRails();

@@ -197,7 +197,11 @@ html[data-theme="custom"] { --on-accent-shadow: none; --radius: 12px; }
 COMMON = """/* every theme: the Prism CABLE logo stays exactly the same (Chase, 2026-12-31) - no .logo rules here.
    Buttons/chips follow the theme radius; the primary button uses the theme gradient + its text color. */
 html[data-theme] .btn.pri { background: var(--accent-grad); color: var(--on-accent); text-shadow: none; }
-html[data-theme] .chip.on, html[data-theme] .nav a.on { color: var(--text); }
+html[data-theme] .nav a.on { color: var(--text); }
+/* selected chip: the theme's text color as the fill, its background color as the label (2026-12-31: was text-on-text = invisible in every theme);
+   the guide's "Now" chip keeps the theme gradient + its on-accent text */
+html[data-theme] .chip.on:not(.now) { background: var(--text); color: var(--bg); }
+html[data-theme] .timebar .chip.now { background: var(--accent-grad); color: var(--on-accent); }
 @media (prefers-reduced-motion: reduce) { html[data-theme] { background-attachment: scroll; } }
 """
 
