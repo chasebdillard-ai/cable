@@ -40,3 +40,12 @@ how the work is done.
   5.0 adds the AppLaunchComplete beacon.
 - `tools/test_p5.sh`: brs interpreter run of the feed parser against every roku/v5 page for normal and Kids profiles
   (160 page parses, 16,500 cards), every On Now file, plus hostile input (missing, wrongly typed and empty fields).
+
+## 5.0.2 additions
+- Focus ownership: one `setFocus` on the scene or the list per key (no change when it already holds it); the focus chain
+  check is `isInFocusChain()` on each page's list (1 to 3 lists).
+- Card focus: the app flips one boolean on the old and the new focused content node (P5Content.foc) per move; the card
+  shows/hides 4 Rectangles + the glow poster and sets scale/blendColor. No animation, no image load on focus.
+- Hero buttons: both looks are created and loaded once per page; focus flips visibility only.
+- Diagnostics (sideloaded builds): a string push per key / list move, a 3 s Timer, one small POST (Task thread) only
+  when lines are waiting. The overlay label is updated only while it is shown.

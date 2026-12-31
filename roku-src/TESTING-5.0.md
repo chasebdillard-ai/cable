@@ -1,3 +1,48 @@
+# Roku 5.0.2: focus and selection fix + device diagnostics (test this first)
+
+Sideload `roku-app/cable-roku-5.0.2.zip` (5.0.1, 5.0.0 and 4.3.0 zips are unchanged for rollback).
+
+**What was wrong in 5.0.1.** When you went from the rails back up to the billboard or the top bar, the app redrew the
+billboard / bar as focused, but the real Roku focus stayed on the rail list. So Down and OK went to the list: OK on
+"Play" or on "Live TV" opened the list's current card (the first Continue Watching card, Corey Feldman vs. The World),
+and the billboard never collapsed because the app never saw the Down key. The hand-back was skipped because of a
+`hasFocus()` check that does not prove the list let go. 5.0.2 always takes the focus back, double-checks it, and the
+list can no longer open a card unless it really is the focused thing.
+
+## Check (about 3 minutes)
+- [ ] Home opens on the billboard: Play is a filled gradient pill with a white ring; More Info is dim glass. Right / Left swaps which one looks like that.
+- [ ] OK on Play plays the billboard title (not Continue Watching). OK on More Info opens its page.
+- [ ] Down: the billboard dims, its text fades, the rails slide up (2 to 3 rails on screen) and the focused card has a thick magenta border, a glow and is bigger; other cards are slightly dimmer.
+- [ ] Move around the rails: the border follows every press. OK opens exactly the card with the border (try 3 or 4 different ones).
+- [ ] Up from the first rail: back to the billboard (no card border anywhere). OK = the billboard's Play.
+- [ ] Up again: the top bar (magenta pill). Right to Live TV, OK: Live TV starts (not a movie).
+- [ ] A Continue Watching movie shows its poster.
+- [ ] A hub (Hubs > Disney): the Play / Watch Live buttons are styled pills right away; backdrop fades in when loaded.
+- [ ] A genre grid: the border is on the focused poster; OK opens it.
+
+## Device log (ground truth for anything that still looks wrong)
+The sideloaded channel logs to the watch Worker while it runs. Nothing to switch on.
+- Read it: open **https://watch.cable-tv.workers.dev/rk-dbg/1ddf4e8e7f7a** (plain text, newest at the bottom, last 3000 lines).
+- Start clean before a test: **https://watch.cable-tv.workers.dev/rk-dbg/1ddf4e8e7f7a?clear=1**
+- Each line: time, the Roku's id, then one of:
+  - `KEY OK mode=p5 zone=hero navF=0 modals=0 focus=MainScene*`: a key the scene received and who really had the focus
+    (`*` marks the focused node; `...>Group>RowList*` means the rail list had it). Keys the rail list uses itself do
+    not reach the scene; those show as `MOVE [row,col]`.
+  - `FOCUS -> list` / `FOCUS -> scene (taken from list)`: every focus hand-over the app made, with the chain after it.
+  - `OK hero play`, `OK nav tv`, `OK card [2,3] Title`: what an OK did.
+  - `STRAY select` / `MIRROR`: the list reported a select or move while it was not supposed to have the remote
+    (the 5.0.1 bug). 5.0.2 sends that OK to what you see focused instead. If these appear, send me the log.
+  - `CRASH File.function line N: ...`: any caught error.
+- On-screen overlay: press the **\* (options)** key **5 times within 5 seconds** (on the billboard or the top bar, so the
+  presses don't open a card). A box at the bottom right shows the real focus chain, the zone and the last 8 keys. Same again hides it.
+  In a store-packaged (non-sideloaded) build the log is off until you do this.
+
+## What still can't be proven without your Roku
+- The tests run the shipped key / focus / selection code in the brs interpreter with a simulated remote, not the real
+  RowList firmware. If something is still off, the log above shows exactly what the Roku did.
+
+---
+
 # Roku 5.0 device test (Chase, on your basic HD Roku first)
 
 Sideload `roku-app/cable-roku-5.0.0.zip`. If anything is badly wrong, roll back by sideloading

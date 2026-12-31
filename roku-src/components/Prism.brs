@@ -247,12 +247,12 @@ end function
 
 ' where the list sits: under the billboard (hero zone) / under the focused-title header (rails zone)
 function p5HeroListY() as Float
-    return 862
+    return 862.0
 end function
 
 function p5RailsY(pg as Object) as Float
-    if pg.hero = invalid and pg.key <> "home" then return 330
-    return 400
+    if pg.hero = invalid and pg.key <> "home" then return 330.0
+    return 400.0
 end function
 
 ' ---------- focused-title header (rails zone): the title + one line of the focused card, so posters stay clean ----------
@@ -1183,6 +1183,7 @@ sub onP5FocusRun(ev as Object)
     else
         return
     end if
+    dbg("MOVE " + dbgVal(d) + " zone=" + cbStr(pg.zone) + " navF=" + b2i(m.navF).toStr())
     ' the visible focus follows the real one: if the list moved while it was not supposed to own the remote (it can only
     ' move when it has the focus), switch the page to the rails zone instead of showing a stale billboard / bar focus
     if pg.list <> invalid and pg.list.isInFocusChain() and not p5WantList(pg) and m.mode = "p5" and m.modals.count() = 0
