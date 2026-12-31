@@ -17,7 +17,7 @@ function identLayers() as Object
 end function
 
 function identGeo() as Object
-    return {lockX: 510.0, lockY: 396.0, lockW: 900.0, lockH: 183.99, aCx: 277.5, aCy: 92.0, tagW: 316.0, tagH: 36.0, tagY: 623.99, sweepW: 600.0, end: 2.42, handoff: 0.42, pickX: 768.0, pickY: 218.0, pickW: 384.0, pickH: 78.5}
+    return {lockX: 510.0, lockY: 396.0, lockW: 900.0, lockH: 183.99, aCx: 277.5, aCy: 92.0, tagW: 316.0, tagH: 36.0, tagY: 623.99, sweepW: 600.0, holdEnd: 2.42, handoff: 0.42, pickX: 768.0, pickY: 218.0, pickW: 384.0, pickH: 78.5}
 end function
 
 ' tracks: [node id, field, delay s, duration s, keys, values]

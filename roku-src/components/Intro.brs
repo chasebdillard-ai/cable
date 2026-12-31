@@ -74,7 +74,7 @@ sub identPlay()
     tg.id = "iTag"
     tg.opacity = 0
     identRun(st, identTracks())
-    introTimer(gm.end, "introIdentHandoff")
+    introTimer(gm.holdEnd, "introIdentHandoff")
 end sub
 
 sub identRun(st as Object, tracks as Object)

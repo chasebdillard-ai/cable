@@ -204,6 +204,7 @@ sub p5BuildRails(pg as Object)
     l.observeField("rowItemFocused", "onP5Focus")
     pg.list = l
     p5ClientRows(pg, true)
+    if pg.foc = invalid then pg.foc = [0, 0]
     if hasHero
         pg.zone = "hero"
         p5HeroSet(pg)

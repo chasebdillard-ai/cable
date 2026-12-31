@@ -291,7 +291,7 @@ def write_brs(L, T, H):
     out.append("function identGeo() as Object")
     acx = L["A"]["x"] + L["A"]["w"] / 2
     acy = L["A"]["y"] + L["A"]["h"] / 2
-    out.append("    return {lockX: %s, lockY: %s, lockW: %s, lockH: %s, aCx: %s, aCy: %s, tagW: %s, tagH: %s, tagY: %s, sweepW: 600.0, end: %s, handoff: %s, pickX: %s, pickY: %s, pickW: %s, pickH: %s}" % (
+    out.append("    return {lockX: %s, lockY: %s, lockW: %s, lockH: %s, aCx: %s, aCy: %s, tagW: %s, tagH: %s, tagY: %s, sweepW: 600.0, holdEnd: %s, handoff: %s, pickX: %s, pickY: %s, pickW: %s, pickH: %s}" % (
         brs(float(LOCK_X)), brs(float(LOCK_Y)), brs(float(LOCK_W)), brs(round(LOCK_H, 2)), brs(round(acx, 2)), brs(round(acy, 2)),
         brs(float(L["tag"]["w"])), brs(float(L["tag"]["h"])), brs(round(LOCK_Y + LOCK_H + TAG_GAP, 2)), brs(HOLD_END), brs(HANDOFF),
         brs(PICK[0]), brs(PICK[1]), brs(PICK[2]), brs(round(PICK[2] * LOCK_H / LOCK_W, 2))))

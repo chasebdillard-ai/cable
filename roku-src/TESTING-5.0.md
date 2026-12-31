@@ -59,3 +59,13 @@ If something breaks, a toast reads "Something went wrong (File.function line N: 
 1. Up from the first rail: I rely on RowList passing that key up. Back always works as a fallback.
 2. Hero text layout uses the label's measured height. If the title and synopsis ever overlap the buttons, send a photo.
 3. Posters for about 1,100 movies are still being made (the image host rate-limits). Those show as titled cards until the nightly feed job fills them in. No app update is needed.
+
+# 5.0.1 (Chase's first device test of 5.0.0)
+Sideload `roku-app/cable-roku-5.0.1.zip` (5.0.0 and 4.3.0 zips are kept).
+- [ ] Launch: the splash (CABLE with the gradient A, "Cable is Able") dims, a light sweep crosses, the A draws in and slides into the word as C and B-L-E slide out, a glint runs across, ABLE glows and "Cable is Able" fades in, then the word glides up into Who's watching? (about 2.8 s). Any key skips straight to the picker.
+- [ ] The top bar shows the Prism wordmark (gradient A), never plain text.
+- [ ] Home, billboard: Up goes to the top bar. In the bar Left/Right move a magenta pill across Home / Live TV / Guide / Movies / TV Shows / Hubs / My Stuff / Search / Donors / Settings and nothing else moves; OK opens; Down comes back to Play / More Info.
+- [ ] Down from the billboard: it dims, the focused card's title shows at the top, 2 to 3 rails are on screen. Every Down/Up moves the whole list one rail; the focused rail always sits in the same place.
+- [ ] The focused card has a thick magenta ring and lifts; moving Left/Right the ring glides card to card. Same on hub tiles, genre / decade grids.
+- [ ] Back: rails -> billboard + top bar -> "Leave Cable?". On Movies / TV Shows / Hubs: Back -> top bar -> Home. On a hub page or grid: Back returns to the page before.
+- [ ] Hold Down / Right: no stall; the billboard never changes slides while you are in the rails.
