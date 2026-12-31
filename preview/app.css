@@ -567,3 +567,58 @@ html.tv .eps { grid-template-columns: repeat(4, 1fr); }
   .hero-slide.anim > * { transition: none; }
   .hero-dots button.on i::after { animation: none; transform: none; }
 }
+
+/* ==========================================================================
+   FOLDABLE / FLUID (2026-12-31): outer ~360 px, inner ~880-1000 px near-square, live resize.
+   ========================================================================== */
+.detail { overflow-x: hidden; overflow-x: clip; }
+.ep .eb { min-width: 0; flex: 1 1 auto; }
+.ep .eb b, .ep .eb small, .ep .en { overflow-wrap: anywhere; }
+.view, .rails, .page { max-width: 100vw; }
+
+/* ==========================================================================
+   NAVIGATION (2026-12-31): back button on pushed screens, player back, intentional poster backdrop, synopsis More.
+   ========================================================================== */
+.top { padding-left: max(var(--pad), env(safe-area-inset-left, 0px)); padding-right: max(var(--pad), env(safe-area-inset-right, 0px)); }
+.backbtn { flex: none; width: 44px; height: 44px; margin: 0 -18px 0 -6px; border-radius: 50%; display: grid; place-items: center; color: #fff; cursor: pointer;
+  background: rgba(16, 12, 26, .46); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 6px 18px rgba(0,0,0,.35); transition: transform .2s var(--spring), background .2s; -webkit-tap-highlight-color: transparent; }
+.backbtn[hidden] { display: none; }
+.backbtn svg { width: 22px; height: 22px; margin-left: -2px; }
+.backbtn:hover, .backbtn:focus-visible { background: rgba(40, 30, 60, .66); outline: none; transform: scale(1.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), var(--ring); }
+.backbtn:active { transform: scale(.94); }
+@media (max-width: 760px) { .backbtn { margin-right: -4px; } html.pushed .top .logo { opacity: .9; } }
+html.tv .backbtn { width: 56px; height: 56px; }
+.p-top [data-pa="back"] { width: 44px; height: 44px; flex: none; border-radius: 50%; background: rgba(16, 12, 26, .5); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+.p-top { padding-left: max(var(--pad), env(safe-area-inset-left, 0px)); }
+
+/* title with no real backdrop: framed poster + ambient wash from the poster's own colours */
+.d-bg.pz { overflow: hidden; background: var(--bg); filter: none; transform: none; }
+.d-amb { position: absolute; inset: -8%; background: center 30% / cover; filter: blur(64px) saturate(1.6) brightness(.8); opacity: .62; transform: scale(1.15); }
+.d-amb.wash { background: radial-gradient(70% 80% at 80% 20%, rgba(255, 46, 126, .3), transparent 60%), radial-gradient(60% 70% at 100% 90%, rgba(123, 77, 255, .35), transparent 60%), var(--bg-2); filter: none; }
+.d-bg.pz::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 90% at 72% 18%, transparent 30%, color-mix(in srgb, var(--bg) 70%, transparent) 75%), repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
+.d-bg.pz::after { z-index: 1; }
+.d-pbig { position: absolute; z-index: 2; right: max(var(--pad), 4vw); top: calc(var(--top-h) + var(--safe-t) + 28px); width: clamp(220px, 30vw, 440px); aspect-ratio: 2/3; border-radius: 18px; background: center / cover;
+  box-shadow: 0 40px 100px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); }
+.detail.nobg .d-head .d-post { display: none; }
+.detail.nobg .d-head > div:last-child { max-width: calc(100% - clamp(220px, 30vw, 440px) - 4vw - 32px); }
+@media (max-width: 760px) {
+  .d-bg.pz { height: 78vh; }
+  .d-pbig { display: none; }
+  .detail.nobg .d-in { padding-top: calc(var(--top-h) + var(--safe-t) + 20px); }
+  .detail.nobg .d-head { align-items: center; text-align: center; }
+  .detail.nobg .d-head .d-post { display: block; width: min(58vw, 240px); box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+  .detail.nobg .d-head > div:last-child { max-width: none; width: 100%; }
+  .detail.nobg .d-head .hero-meta, .detail.nobg .d-head .btns, .detail.nobg .d-gen { justify-content: center; }
+  .detail.nobg .d-head .d-sum { margin-left: auto; margin-right: auto; text-align: left; }
+  .detail.nobg .tlogo img { margin: 0 auto; }
+}
+/* synopsis: clamped, "More" opens it */
+.d-sum { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.d-sum.open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+@media (max-width: 760px) { .d-sum { -webkit-line-clamp: 4; } }
+.d-more { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; margin: 0 0 -8px; font-weight: 700; font-size: 14.5px; color: var(--text); cursor: pointer; background: none; border: 0; }
+.d-more::after { content: ""; width: 7px; height: 7px; margin-left: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.d-more[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.d-more[hidden] { display: none; }

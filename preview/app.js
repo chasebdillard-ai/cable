@@ -402,7 +402,7 @@
     W.scrollTo(0, 0);
     heroStart();
     revealRails();
-    if (IS_TV) setTimeout(function () { var f = $(".view .btn, .view .chip, .view .card, .view .grow, .view .hub"); if (f) focusEl(f, true); }, 60);
+    if (IS_TV && !NAV.back) setTimeout(function () { var f = $(".view .btn, .view .chip, .view .card, .view .grow, .view .hub"); if (f) focusEl(f, true); }, 60);
   }
   /* staggered rail entrance (first ~8 cards of each rail), driven by IntersectionObserver */
   var RIO = null;
@@ -592,7 +592,10 @@
     var mh = S.hubs.filter(function (h) { return h.items.indexOf(it) >= 0; }), hub = mh.filter(function (h) { return h.nets.indexOf(it.net) >= 0; })[0] || mh[0];
     if (hub) gens = '<a href="#/hub/' + hub.id + '" style="background:var(--accent-grad);color:var(--on-accent);opacity:1;font-weight:700">' + esc(hub.t) + " Hub</a>" + gens;
     var inList = myList().indexOf(it.id) >= 0;
-    var html = '<div class="detail"><div class="d-bg' + (it.bg ? "" : " blur") + '" style="background-image:url(\'' + esc(bg) + '\')"></div><div class="d-in">' +
+    /* no real backdrop: the poster becomes the art (sharp, framed) over an ambient wash sampled from it, never a full-screen smear */
+    var bgHtml = it.bg ? '<div class="d-bg" style="background-image:url(\'' + esc(bg) + '\')"></div>' :
+      '<div class="d-bg pz">' + (it.poster ? '<div class="d-amb" style="background-image:url(\'' + esc(it.poster) + '\')"></div><div class="d-pbig" style="background-image:url(\'' + esc(it.poster) + '\')"></div>' : '<div class="d-amb wash"></div>') + "</div>";
+    var html = '<div class="detail' + (it.bg ? "" : " nobg") + '">' + bgHtml + '<div class="d-in">' +
       '<div class="d-head"><div class="d-post">' + (it.poster ? '<img alt="" src="' + esc(it.poster) + '">' : tcard(it)) + "</div><div>" +
       '<div class="kicker">' + (it.t === "s" ? "Series" : "Movie") + "</div>" +
       titleHtml(it, "d-title") +
@@ -606,13 +609,25 @@
     var more = uniq(((it.gen && it.gen[0]) ? it.gen[0].items : []).filter(function (x) { return x.id !== it.id && x.poster; })).slice(0, 20);
     if (more.length) html += '<div class="rails" style="position:relative;z-index:2;margin:0">' + rail("More Like This", posters(more)) + "</div>";
     setView(html, "title");
-    synopsis(it).then(function (s) { var e = $("#d-sum"); if (s && !/[.!?"”)]$/.test(s)) s += "…"; if (e) e.textContent = s || [it.y || "", (it.gen || []).map(function (g) { return g.t; }).join(", ")].filter(Boolean).join(" · "); });
+    synopsis(it).then(function (s) { var e = $("#d-sum"); if (s && !/[.!?"”)]$/.test(s)) s += "…"; if (e) { e.textContent = s || [it.y || "", (it.gen || []).map(function (g) { return g.t; }).join(", ")].filter(Boolean).join(" · "); sumMore(); } });
     var r = resumes(), best = null;
     Object.keys(r).forEach(function (ci) { var e = r[ci]; if ((it.t === "s" && e.k === "s" && e.ref === it.k) || (it.t === "m" && +ci === it.ci)) if (!best || e.t > best.t) { best = e; best.ci = +ci; } });
     if (best) { var pb = $("#d-play span"); if (pb) pb.textContent = "Resume" + (it.t === "s" && best.su ? " " + best.su.split(":")[0] : ""); }
     if (it.t === "s") series(it.k).then(function (sd) { renderSeasons(it, sd, best); })["catch"](function () { var s = $("#seasons"); if (s) s.innerHTML = '<p class="count">Episodes are loading slowly. Try again in a moment.</p>'; });
     else J(RV + "odx/mc/" + (it.ci % 32) + ".json").then(function (mc) { var c = mc[it.ci]; var e = $("#cast"); if (c && e) e.innerHTML = '<p class="d-sum" style="margin-top:28px"><b style="color:var(--text)">Starring</b> ' + esc(c.slice(0, 8).join(", ")) + "</p>"; })["catch"](function () {});
   }
+  /* synopsis clamps to a few lines; "More" opens it when it is actually cut off (re-checked on resize / fold) */
+  function sumMore() {
+    var e = $("#d-sum"); if (!e) return;
+    var b = $("#d-more");
+    if (!b) { b = D.createElement("button"); b.type = "button"; b.id = "d-more"; b.className = "d-more"; b.setAttribute("aria-controls", "d-sum");
+      b.onclick = function () { var o = e.classList.toggle("open"); b.textContent = o ? "Less" : "More"; b.setAttribute("aria-expanded", o ? "true" : "false"); };
+      e.parentNode.insertBefore(b, e.nextSibling); }
+    var open = e.classList.contains("open");
+    b.textContent = open ? "Less" : "More"; b.setAttribute("aria-expanded", open ? "true" : "false");
+    b.hidden = !open && e.scrollHeight <= e.clientHeight + 2;
+  }
+  W.addEventListener("resize", function () { clearTimeout(sumMore.t); sumMore.t = setTimeout(sumMore, 120); });
   function renderSeasons(it, sd, best) {
     var box = $("#seasons"); if (!box) return;
     var eps = sd.e || [], bySeason = {};
@@ -660,9 +675,10 @@
         (chs.length ? rail("Live Channels", chs.map(function (c) { return '<button class="lcard" data-ch="' + c.id + '"><div class="lt">' + (c.logo ? '<img alt="" src="' + esc(c.logo) + '">' : "") + '</div><div class="lb"><b>' + esc(c.name) + "</b><small>Channel " + c.n + "</small></div></button>"; }).join("")) : "") +
         (res.length ? '<div class="rail-h"><h2>Titles <span class="count">' + res.length + '</span></h2></div><div class="grid">' + res.slice(0, 60).map(function (it) { return poster(it); }).join("") + "</div>" : '<p class="gempty">Nothing on Cable matches “' + esc(q.value) + "”.</p>");
     }
-    q.addEventListener("input", function () { clearTimeout(t); t = setTimeout(run, 120); });
+    var st0 = hstate(); if (st0 && st0.q) q.value = st0.q;
+    q.addEventListener("input", function () { clearTimeout(t); t = setTimeout(run, 120); setState({ q: q.value }); });
     run();
-    if (!IS_TV) setTimeout(function () { q.focus(); }, 50);
+    if (!IS_TV && !NAV.back) setTimeout(function () { q.focus({ preventScroll: true }); }, 50);
   }
   function viewMe() {
     var pf = jget("cable_profiles", null), names = [];
@@ -799,7 +815,7 @@
   function togglePause() { if (!P) return; P.user = !P.v.paused; if (P.v.paused) { if (P.live) { tuneProgram(true); } else P.v.play(); } else P.v.pause(); setPP(); }
   function seekTo(t) { if (!P || P.live) return; var d = P.v.duration || P.dur || 0; P.v.currentTime = Math.max(0, Math.min(d ? d - 2 : t, t)); wake(); }
   function act(a) {
-    if (a === "back") return history.back();
+    if (a === "back") return goBack();
     if (a === "pp") return togglePause();
     if (a === "rw") return seekTo(P.v.currentTime - 10);
     if (a === "ff") return seekTo(P.v.currentTime + 10);
@@ -997,13 +1013,73 @@
     if (!P || !P.live) return;
     var i = S.ch.map(function (c) { return c.id; }).indexOf(P.chId);
     var c = S.ch[(i + d + S.ch.length) % S.ch.length];
-    location.replace("#/play/ch/" + c.id);
+    NAV.rep = true; location.replace("#/play/ch/" + c.id);
   }
 
-  /* ---------- router ---------- */
-  var lastView = "";
-  function setNav(r) { $$("#nav a, #tabs a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-r") === r); }); }
+  /* ---------- router + history ----------
+     Every screen is its own history entry (hash navigation pushes one), so browser / OS back, iOS edge-swipe,
+     the Android back button and TV Back / Return keys all land on the exact previous screen. history.state carries
+     { d: depth, k: key }; a snapshot of the page scroll, each rail's scrollLeft and the TV focus is saved per key
+     when the screen is left and put back when it is returned to. Deep links have depth 0: Back then goes to the
+     logical parent (title -> its tab, play -> its title / guide) instead of leaving Cable. */
+  var lastView = "", curTab = "home";
+  var NAV = { depth: 0, key: "", stack: [], init: false, rep: false, back: false };
+  var SNAP = {};
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  try { SNAP = JSON.parse(W.sessionStorage.getItem("cable_v5_snap") || "{}") || {}; NAV.stack = JSON.parse(W.sessionStorage.getItem("cable_v5_stack") || "[]") || []; } catch (e) {}
+  function persist() { try { var ks = Object.keys(SNAP); if (ks.length > 60) ks.slice(0, ks.length - 60).forEach(function (k) { delete SNAP[k]; }); W.sessionStorage.setItem("cable_v5_snap", JSON.stringify(SNAP)); W.sessionStorage.setItem("cable_v5_stack", JSON.stringify(NAV.stack)); } catch (e) {} }
+  function hstate() { var s = history.state; return s && s.cv5 ? s : null; }
+  function setState(o) { try { var s = {}, c = hstate() || {}, k; for (k in c) s[k] = c[k]; for (k in o) s[k] = o[k]; s.cv5 = 1; history.replaceState(s, "", location.href); } catch (e) {} }
+  var ROOTS = { "": "home", "/": "home", "/movies": "movies", "/tv": "tv", "/hubs": "hubs", "/live": "live" };
+  function rootTab(hash) { var p = String(hash || "").replace(/^#/, "").split("?")[0]; return ROOTS.hasOwnProperty(p) ? ROOTS[p] : null; }
+  var SCROLLERS = ".view .row, .view .chips, .view .timebar, .view .gscroll";
+  function snapshot() {
+    if (!NAV.key || P || !lastView) return;
+    var f = -1, ae = D.activeElement, all;
+    if (IS_TV && ae && ae !== D.body) { all = $$(FSEL); f = all.indexOf(ae); }
+    SNAP[NAV.key] = { y: Math.round(W.scrollY), rows: $$(SCROLLERS).map(function (r) { return Math.round(r.scrollLeft); }), f: f, v: lastView };
+    persist();
+  }
+  function restore() {
+    var sn = SNAP[NAV.key]; if (!sn) return;
+    var n = 0;
+    (function put() {
+      $$(SCROLLERS).forEach(function (r, i) { if (sn.rows[i]) r.scrollLeft = sn.rows[i]; });
+      if (IS_TV && sn.f >= 0) { var el = $$(FSEL)[sn.f]; if (el) try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+      W.scrollTo(0, sn.y);
+      /* rails that fill in late (live rail, seasons) can still be short: try again a few times */
+      if (++n < 6 && Math.abs(W.scrollY - sn.y) > 2) setTimeout(put, n * 90);
+    })();
+  }
+  function track() {
+    var st = hstate(), h = location.hash || "#/";
+    if (st && st.k) { NAV.depth = st.d || 0; NAV.key = st.k; NAV.stack[NAV.depth] = h; NAV.init = true; NAV.rep = false; persist(); return true; }
+    var d = !NAV.init ? 0 : NAV.rep ? NAV.depth : NAV.depth + 1;
+    NAV.init = true; NAV.rep = false;
+    NAV.depth = d; NAV.key = "k" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+    NAV.stack.length = d; NAV.stack[d] = h;
+    setState({ d: d, k: NAV.key }); persist();
+    return false;
+  }
+  function parentOf(hash) {
+    var seg = String(hash || "").replace(/^#\/?/, "").split("?")[0].split("/").filter(Boolean);
+    if (seg[0] === "play") return seg[1] === "ch" ? "#/live" : seg[1] === "s" || seg[1] === "m" ? "#/title/" + seg[1] + "/" + seg[2] : "#/";
+    if (seg[0] === "title") return seg[1] === "s" ? "#/tv" : "#/movies";
+    if (seg[0] === "genre" || seg[0] === "decade") return seg[1] === "tv" ? "#/tv" : "#/movies";
+    if (seg[0] === "hub") return "#/hubs";
+    return "#/";
+  }
+  function goBack() {
+    if (NAV.depth > 0) return history.back();
+    if (rootTab(location.hash) === "home") return;
+    NAV.rep = true; location.replace(parentOf(location.hash));
+  }
+  function setNav(r) { curTab = r; $$("#nav a, #tabs a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-r") === r); }); }
+  function setBack(show) { var b = $("#backbtn"); if (b) b.hidden = !show; H.classList.toggle("pushed", !!show); }
   function route() {
+    var wasPlayer = !!P;
+    if (!wasPlayer) snapshot();
+    var back = track();
     var h = location.hash.replace(/^#/, "") || "/", path = h.split("?")[0], seg = path.split("/").filter(Boolean);
     if (seg[0] === "play") {
       if (!lastView) { lastView = "/"; renderView(["home"]); }
@@ -1014,13 +1090,19 @@
       return;
     }
     if (P) closePlayer();
-    if (h === lastView) return;
+    setBack(!rootTab("#" + h));
+    if (h === lastView) return;   /* back from the player: the screen underneath is still there, untouched */
     lastView = h;
+    NAV.back = back && !!SNAP[NAV.key];
     renderView(seg);
+    if (NAV.back) restore();
+    NAV.back = false;
   }
+  /* the tab a pushed screen belongs to = the tab root it was opened from (falls back to its content type) */
+  function originTab() { for (var d = NAV.depth - 1; d >= 0; d--) { var t = rootTab(NAV.stack[d]); if (t) return t; } return null; }
   function renderView(seg) {
-    var s0 = seg[0] || "home";
-    setNav(s0 === "title" || s0 === "genre" || s0 === "decade" ? (seg[1] === "s" || seg[1] === "tv" ? "tv" : "movies") : s0 === "hub" ? "hubs" : s0);
+    var s0 = seg[0] || "home", own = ROOTS.hasOwnProperty("/" + (seg[0] || "")) ? (s0 === "home" ? "home" : s0) : null;
+    setNav(own || originTab() || (s0 === "title" || s0 === "genre" || s0 === "decade" ? (seg[1] === "s" || seg[1] === "tv" ? "tv" : "movies") : s0 === "hub" ? "hubs" : s0));
     if (s0 === "home") viewHome();
     else if (s0 === "movies") viewType("movies");
     else if (s0 === "tv") viewType("tv");
@@ -1034,6 +1116,17 @@
     else if (s0 === "me") viewMe();
     else viewHome();
   }
+  /* back button (top-left) + tapping the current tab again pops to that tab's root (or scrolls it to the top) */
+  D.addEventListener("click", function (e) {
+    if (e.target.closest("#backbtn")) { e.preventDefault(); return goBack(); }
+    var a = e.target.closest("#nav a[data-r], #tabs a[data-r]"); if (!a) return;
+    var r = a.getAttribute("data-r"), root = a.getAttribute("href");
+    if (r !== curTab || P) return;   /* another tab: a normal push */
+    e.preventDefault();
+    if (rootTab(location.hash) === r) { W.scrollTo({ top: 0, behavior: "smooth" }); $$(SCROLLERS).forEach(function (x) { if (x.scrollLeft) x.scrollTo({ left: 0, behavior: "smooth" }); }); return; }
+    for (var d = NAV.depth - 1; d >= 0; d--) if (rootTab(NAV.stack[d]) === r) return history.go(d - NAV.depth);
+    location.hash = root;
+  });
 
   /* ---------- global events ---------- */
   D.addEventListener("click", function (e) {
@@ -1046,8 +1139,8 @@
     else if ((a = b.getAttribute("data-ep"))) location.hash = "#/play/s/" + b.getAttribute("data-show") + "/" + a;
     else if ((a = b.getAttribute("data-resume"))) location.hash = "#/play/r/" + a;
     else if ((a = b.getAttribute("data-list"))) { var on = toggleList(a); b.innerHTML = (on ? ICON.check : ICON.plus) + "My List"; toast(on ? "Added to My List" : "Removed from My List"); }
-    else if ((a = b.getAttribute("data-cat"))) { location.replace("#/live?cat=" + a); }
-    else if (b.hasAttribute("data-at")) { var cat = (location.hash.match(/cat=(\w+)/) || [])[1] || "all"; var at = b.getAttribute("data-at"); location.replace("#/live?cat=" + cat + (at !== "0" ? "&at=" + at : "")); }
+    else if ((a = b.getAttribute("data-cat"))) { NAV.rep = true; location.replace("#/live?cat=" + a); }
+    else if (b.hasAttribute("data-at")) { var cat = (location.hash.match(/cat=(\w+)/) || [])[1] || "all"; var at = b.getAttribute("data-at"); NAV.rep = true; location.replace("#/live?cat=" + cat + (at !== "0" ? "&at=" + at : "")); }
   });
   D.addEventListener("load", function (e) { var t = e.target; if (t.tagName === "IMG") t.classList.add("ok"); }, true);
   D.addEventListener("error", function (e) {
@@ -1091,14 +1184,14 @@
     if (best) focusEl(best);
     else if (dir === "up" && !cur.closest("#top")) { var n = $("#top .nav a.on") || $("#top .nav a"); if (n && visible(n)) focusEl(n); }
   }
-  var KEYS = { 37: "left", 38: "up", 39: "right", 40: "down", 13: "ok", 27: "back", 8: "back", 10009: "back", 461: "back", 166: "back", 33: "chup", 34: "chdn", 427: "chup", 428: "chdn", 415: "pp", 19: "pp", 179: "pp", 32: "space", 412: "rw", 417: "ff" };
+  var KEYS = { 37: "left", 38: "up", 39: "right", 40: "down", 13: "ok", 27: "back", 8: "back", 10009: "back", 461: "back", 166: "back", 4: "back", 33: "chup", 34: "chdn", 427: "chup", 428: "chdn", 415: "pp", 19: "pp", 179: "pp", 32: "space", 412: "rw", 417: "ff" };
   D.addEventListener("keydown", function (e) {
     var k = KEYS[e.keyCode]; if (!k) return;
     var inInput = /^(INPUT|TEXTAREA)$/.test(D.activeElement && D.activeElement.tagName);
     if (inInput && (k === "left" || k === "right" || k === "space" || (k === "back" && e.keyCode === 8))) return;
     if (P) {
       wake();
-      if (k === "back") { e.preventDefault(); return history.back(); }
+      if (k === "back") { e.preventDefault(); return goBack(); }
       if (k === "pp" || k === "space") { e.preventDefault(); return togglePause(); }
       if (P.live && (k === "chup" || k === "up") && !D.activeElement.closest(".p-ui")) { e.preventDefault(); return chStep(1); }
       if (P.live && (k === "chdn" || k === "down") && !D.activeElement.closest(".p-ui")) { e.preventDefault(); return chStep(-1); }
@@ -1108,7 +1201,7 @@
       if (/^(left|right|up|down)$/.test(k)) { e.preventDefault(); var all = $$("#pl .p-ui button, #pl #scrub").filter(visible); if (all.indexOf(D.activeElement) < 0) { if (all[0]) all[0].focus(); return; } move2(all, k); }
       return;
     }
-    if (k === "back") { if (inInput) return; e.preventDefault(); if (location.hash && location.hash !== "#/") history.back(); return; }
+    if (k === "back") { if (inInput) return; if (NAV.depth > 0 || !rootTab(location.hash)) { e.preventDefault(); goBack(); } return; }
     if ((k === "left" || k === "right") && !inInput && HERO && HERO.key(k)) { e.preventDefault(); return; }
     if (/^(left|right|up|down)$/.test(k)) { e.preventDefault(); move(k); }
     else if (k === "ok" && D.activeElement && D.activeElement !== D.body && !inInput) { e.preventDefault(); D.activeElement.click(); }
