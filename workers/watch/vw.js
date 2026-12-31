@@ -23,7 +23,10 @@
 //   GET /vw/now                  shows on air / On Demand titles being watched now, devices by type and platform
 //   GET /vw/shows?from&to[&kind=live|od|all][&q=]   per-show ranking (unique screens across all its airings)
 //   GET /vw/airings?from&to[&show=][&kind=]         every airing with its final reach, AMA, peak
+//   GET /vw/pc[?mins=60]         TV picture check (Android TV class): sessions with picture vs sound only, by device / build / engine
 //   DELETE /vw/test              wipes synthetic test- devices
+// TV picture check event (preview/x/tvcheck.js): {e:"pc", d, cls, p, b (cable-build), av (app.js ?v=), eng, w, h, fr, dr, fd, dct, aud, r, c, flat}
+//   r = picture | sound (audio moving, no frames / no size) | none; kept 7 days in table pc.
 const EXP = 400000;            // a screen counts as watching for 400 s after its last report (clients re-report every 300 s)
 const KEEP_SEEN_DAYS = 100;    // per-device rows kept 100 days (weekly/monthly unique counts); airing totals are kept forever
 const LOG_MAX = 4000;
@@ -157,6 +160,12 @@ export async function vwHandle(request, env, ctx, url) {
           if (ai && ai.slate) { o.nx = ai.en; o.ch = c; } else if (ai) o.ai = ai; else continue;
         } else continue;
         out.push(o);
+      } else if (ev.e === "pc") { // 2026-12-31 TV picture check (preview/x/tvcheck.js): one per live channel after ~10 s, Android TV class
+        const d = str(ev.d, 64); if (!ID_RE.test(d)) continue;
+        const n = (x) => { const v = Math.floor(+x); return isFinite(v) && v >= 0 && v < 1e9 ? v : null; };
+        out.push({ e: "pc", d, cls: ["firetv", "googletv", "androidapp", "other"].includes(ev.cls) ? ev.cls : "other", p: str(ev.p, 40), b: str(ev.b, 16), av: str(ev.av, 12),
+          eng: ["hls.js", "native", "mse", "file", "none"].includes(ev.eng) ? ev.eng : "?", r: ["picture", "sound", "none"].includes(ev.r) ? ev.r : "none",
+          w: n(ev.w), h: n(ev.h), fr: n(ev.fr), dr: n(ev.dr), fd: n(ev.fd), dct: Math.round((+ev.dct || 0) * 10) / 10, aud: ev.aud ? 1 : 0, c: str(ev.c, 48), flat: ev.flat ? 1 : 0 });
       } else if (ev.e === "hb" || ev.e === "bye" || ev.e === "cv") {
         if (!ev.m || typeof ev.m !== "object") continue; let m = ev.m; const s = JSON.stringify(m); if (s.length > 3000) continue;
         out.push({ e: ev.e, m });
@@ -167,7 +176,7 @@ export async function vwHandle(request, env, ctx, url) {
   }
   const st = await ownerOk(request, env);
   if (st !== 200) return J({ error: st === 403 ? "private" : st === 503 ? "sign-in check unavailable" : "unauthorized" }, st);
-  if (request.method === "GET" && /^\/vw\/(feed|now|shows|airings)$/.test(p)) return stub.fetch("https://vw" + p.slice(3) + url.search);
+  if (request.method === "GET" && /^\/vw\/(feed|now|shows|airings|pc)$/.test(p)) return stub.fetch("https://vw" + p.slice(3) + url.search);
   if (request.method === "DELETE" && p === "/vw/test") return stub.fetch("https://vw/test", { method: "DELETE" });
   return J({ error: "not found" }, 404);
 }
@@ -183,6 +192,9 @@ export class VwStore {
     this.sql.exec("CREATE INDEX IF NOT EXISTS air_show ON air(test, show, day)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS seen(aid INTEGER, dev TEXT, t INTEGER, dk TEXT, PRIMARY KEY(aid, dev)) WITHOUT ROWID");
     this.sql.exec("CREATE TABLE IF NOT EXISTS snap(k TEXT PRIMARY KEY, v TEXT)");
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS pc(t INTEGER, dev TEXT, cls TEXT, p TEXT, b TEXT, av TEXT, eng TEXT, r TEXT, w INTEGER, h INTEGER, fr INTEGER, dr INTEGER,
+      fd INTEGER, dct REAL, aud INTEGER, c TEXT, flat INTEGER, test INTEGER)`);
+    this.sql.exec("CREATE INDEX IF NOT EXISTS pc_t ON pc(t)");
     this.air = new Map();   // akey -> {id, reach, mins, peak, peak_at, last, devs:Set, row, dirty, touched}
     this.byId = new Map();  // id -> same object
     this.live = new Map();  // dev -> {aid, c, k, p, t, s0 (on this airing since), test, nt, sid}
@@ -231,6 +243,12 @@ export class VwStore {
   async ingest(evs, now) {
     this.restore(now); let nx = 0;
     for (const ev of evs) {
+      if (ev.e === "pc") {
+        const n = (this.rate.get("pc:" + ev.d) || 0) + 1; this.rate.set("pc:" + ev.d, n); if (n > 6) continue;
+        this.sql.exec("INSERT INTO pc(t,dev,cls,p,b,av,eng,r,w,h,fr,dr,fd,dct,aud,c,flat,test) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+          now, ev.d, ev.cls, ev.p, ev.b, ev.av, ev.eng, ev.r, ev.w, ev.h, ev.fr, ev.dr, ev.fd, ev.dct, ev.aud, ev.c, ev.flat, isTest(ev.d) ? 1 : 0);
+        continue;
+      }
       if (ev.e === "v") {
         const d = ev.d, test = isTest(d), prev = this.live.get(d);
         const n = (this.rate.get(d) || 0) + 1; this.rate.set(d, n); if (n > 40) continue; // at most 40 reports a minute per screen
@@ -283,6 +301,7 @@ export class VwStore {
       this.sql.exec("UPDATE air SET reach = ?, mins = ?, peak = ?, peak_at = ?, last = ? WHERE id = ?", a.reach, Math.round(a.mins * 10) / 10, a.peak, a.peak_at, a.last, a.id); }
   }
   clean(day) { // per-device rows older than KEEP_SEEN_DAYS (their airings keep the final reach)
+    try { this.sql.exec("DELETE FROM pc WHERE t < ?", Date.now() - 7 * 86400000); } catch (e) {}
     try { const cut = dayAdd(day, -KEEP_SEEN_DAYS);
       for (let i = 0; i < 20; i++) { const ids = [...this.sql.exec("SELECT id FROM air WHERE day < ? AND id IN (SELECT DISTINCT aid FROM seen) LIMIT 200", cut)].map((r) => r.id);
         if (!ids.length) break; this.sql.exec("DELETE FROM seen WHERE aid IN (" + ids.join(",") + ")"); } } catch (e) {}
@@ -351,12 +370,27 @@ export class VwStore {
           peak: r.peak, peak_at: r.peak_at || null, first_seen: r.first, last_seen: r.last, final: r.k === "L" ? now > r.en : r.day < etDay(now) }; });
     return { from: R.from, to: R.to, airings: rows, note: "reach = unique screens on that airing (any amount of time). Final once the airing has ended (On Demand: once its ET day is over)." };
   }
+  // TV picture check: each screen's latest check in the window decides its session (picture / sound only / nothing moving)
+  pcView(u) {
+    const now = Date.now(), test = u.searchParams.get("test") === "1" ? 1 : 0, mins = Math.min(10080, Math.max(5, +u.searchParams.get("mins") || 60));
+    const rows = [...this.sql.exec("SELECT t, dev, cls, p, b, av, eng, r, w, h, fr, dr, fd, dct, aud, c, flat FROM pc WHERE t >= ? AND test = ? ORDER BY t", now - mins * 60000, test)];
+    const last = new Map(); for (const x of rows) last.set(x.dev, x);
+    const z = () => ({ sessions: 0, picture: 0, sound: 0, none: 0 }), tot = z(), by = { firetv: z(), googletv: z(), androidapp: z(), other: z() }, builds = {}, eng = {};
+    const add = (o, r) => { o.sessions++; o[r] = (o[r] || 0) + 1; };
+    for (const x of last.values()) { add(tot, x.r); add(by[x.cls] || by.other, x.r); add(builds[x.av + (x.b ? " / " + x.b : "")] || (builds[x.av + (x.b ? " / " + x.b : "")] = z()), x.r); add(eng[x.eng] || (eng[x.eng] = z()), x.r); }
+    const ev = z(); for (const x of rows) add(ev, x.r);
+    return { now, mins, sessions: tot, by_class: by, by_build: builds, by_engine: eng, events: ev,
+      sound_only: [...last.values()].filter((x) => x.r !== "picture").slice(-30).reverse(),
+      recent: rows.slice(-20).reverse(),
+      note: "One check per live channel after ~10 s of play on Fire TV / Google TV / Android TV / the Cable Android app (Prism builds from 2026-12-31 2 PM ET). A screen counts once: its latest check. picture = video size > 0 and frames decoded; sound = audio moving with no frames or no size; none = nothing moving. Decoded frames cannot see a picture hidden by the page's compositing." };
+  }
   wipeTest() {
     const ids = [...this.sql.exec("SELECT id FROM air WHERE test = 1")].map((r) => r.id); let n = ids.length;
     if (ids.length) { this.sql.exec("DELETE FROM seen WHERE aid IN (SELECT id FROM air WHERE test = 1)"); this.sql.exec("DELETE FROM air WHERE test = 1"); }
     for (const [k, a] of this.air) if (a.test) { this.air.delete(k); this.byId.delete(a.id); }
     for (const [d, v] of this.live) if (v.test) { this.live.delete(d); n++; }
     for (const [s, v] of this.tel) if (v.test) { this.tel.delete(s); n++; }
+    try { n += this.sql.exec("DELETE FROM pc WHERE test = 1").rowsWritten || 0; } catch (e) {}
     this.log = this.log.filter((x) => !x.test); this.saveSnap(Date.now());
     return { deleted: n, airings: ids.length };
   }
@@ -369,6 +403,7 @@ export class VwStore {
     if (u.pathname === "/now") return J(this.nowView(test));
     if (u.pathname === "/shows") return J(this.shows(this.range(u)));
     if (u.pathname === "/airings") return J(this.airings(this.range(u)));
+    if (u.pathname === "/pc") return J(this.pcView(u));
     if (u.pathname === "/test" && req.method === "DELETE") return J(this.wipeTest());
     return J({ error: "not found" }, 404);
   }
