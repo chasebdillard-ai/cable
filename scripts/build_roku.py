@@ -703,14 +703,15 @@ class Gen(V3, V4):
         return ""
 
     def bug(self, c):
+        # Chase 2026-12-31: Cable's corner bug shows on EVERY live channel on every device (Prism web + Roku), incl.
+        # partner HLS channels that used to need bug:1. Uses the channel's own logo files (logo never changes):
+        # the see-through -w bug, the colour logo for tnn/spike/playhousedisney/tvguide, else the guide logo.
         cid = c["id"]
-        if c.get("hls") and not c.get("bug"):
-            return ""
         col = cid in ("tnn", "spike", "playhousedisney", "tvguide")
         f = cid + ".png" if col else cid + "-w.png"
-        if not os.path.exists(os.path.join(ROOT, "logos", f)):
-            return ""
-        return SITE + "logos/" + f + _lv(f)
+        if os.path.exists(os.path.join(ROOT, "logos", f)):
+            return SITE + "logos/" + f + _lv(f)
+        return self.logo(cid)
 
     def build(self):
         os.makedirs(os.path.join(OUT, "ch"), exist_ok=True)
@@ -729,7 +730,7 @@ class Gen(V3, V4):
                 left_out.append((c["n"], cid, "radio")); continue
             lock = 1 if (c.get("perks") or c.get("adult")) else 0  # adult: old Roku builds (no 18+ gate) see it as members-only
             hls = [u for u in (c.get("hls") or [])]
-            ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": c.get("bugpos") if c.get("bugpos") in ("tl", "bl", "tr", "br") else "br", "bs": c.get("bugsz") or 0}
+            ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": c.get("bugpos") if c.get("bugpos") in ("tl", "bl", "tr", "br") else "br", "bs": c.get("bugsz") or 0, "bsc": c.get("bugsc") or 0}
             if c.get("adult"):
                 ent["adult"] = 1  # 18+ birth-year gate on Roku (Features.brs parentalOk)
             ent.update(self.v3_guide(c))

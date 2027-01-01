@@ -19,7 +19,7 @@
 <!-- launch 2026-12-31: open tabs of the old app (livesync.js) see this as a new build and reload into Prism at a safe moment -->
 <meta name="cable-live" content="preview/app.js?v=b8663e82">
 <meta name="cable-app" content="prism">
-<meta name="cable-build" content="202612312005"><!-- YYYYMMDDHHMM ET of the build; bump it when a push must be targetable by tvsignal.json "build_below" (preview/x/tvcheck.js) -->
+<meta name="cable-build" content="202612312020"><!-- YYYYMMDDHHMM ET of the build; bump it when a push must be targetable by tvsignal.json "build_below" (preview/x/tvcheck.js) -->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="brand/icons/icon.svg?v=p1">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icons/favicon-32.png?v=p1">
@@ -130,7 +130,8 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <!-- launch gaps (2026-12-31): Members-First Premieres, guide program details (Record / Catch Up / Remind me) -->
 <script src="preview/x/mfp.js?v=046886a4" defer></script>
 <script src="preview/x/guidex.js?v=2274af30" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=b7c63adb").catch(function () {}); });</script>
+<script src="preview/x/bug.js?v=21050d97" defer></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=08c47aa9").catch(function () {}); });</script>
 <script>/* Prism at the root (2026-12-31): a screen left open (TV apps, home-screen app) picks up a new build: every 15 min while visible it
    compares the ?v= files the page names; when they changed and nothing is playing or open on top, it reloads. ES5.
    A "Who's watching?" picker nobody touched for 10 min counts as idle (2026-12-31 launch fix, so TVs left on it update too). */
