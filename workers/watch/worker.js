@@ -461,12 +461,28 @@ function mxPiece(ctx, st, rest, origin, a, b, ac) {
   })();
   return p;
 }
+async function luraResolve(vid, ack) {
+  const h = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
+  try {
+    const r = await fetch("https://tkx.mp.lura.live/rest/v2/mcp/video/" + vid + "?anvack=" + ack, { cache: "no-store", headers: { "User-Agent": "Mozilla/5.0" } });
+    const t = await r.text();
+    const j = JSON.parse(t.slice(t.indexOf("(") + 1, t.lastIndexOf(")")));
+    const u = ((j.published_urls || []).find((p) => p && p.embed_url) || {}).embed_url;
+    if (!u || !/^https:\/\/[a-z0-9.-]+\.lura\.live\//.test(u)) return new Response("lura: no stream", { status: 502, headers: h });
+    return new Response(null, { status: 302, headers: { ...h, Location: u } });
+  } catch (e) {
+    return new Response("lura: " + String(e && e.message || e).slice(0, 80), { status: 502, headers: h });
+  }
+}
 async function mxServe(request, ctx, url) {
   const h0 = mxCors(new Headers());
   if (request.method === "OPTIONS") { h0.set("Access-Control-Allow-Headers", "Range"); h0.set("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS"); return new Response(null, { status: 204, headers: h0 }); }
   if (request.method !== "GET" && request.method !== "HEAD") return new Response("method not allowed", { status: 405, headers: h0 });
   const rest = url.pathname.slice("/mx/archive.org/download/".length);
-  if (!/^[^/]+\/.+/.test(rest) || rest.includes("..")) return new Response("bad path", { status: 400, headers: h0 });
+  // 2026-12-31 health audit: only a real dot segment ("." / "..", also %2e-encoded) is refused. The old rest.includes("..")
+  // refused every archive.org file or item with ".." in its NAME ("In Search Of...", "The Glory That Was...", "Romeo + Juliet"
+  // on Cable Millennials): 764 live loop slots on 48 channels + 462 On Demand rows got a 400 (Roku plays the proxy URL only).
+  if (!/^[^/]+\/.+/.test(rest) || rest.split("/").some((sg) => { let d = sg; try { d = decodeURIComponent(sg); } catch (e) {} return d === "." || d === ".."; })) return new Response("bad path", { status: 400, headers: h0 });
   let st;
   try { st = await mxResolve(rest, false); }
   catch (e) {
@@ -589,6 +605,12 @@ export default {
       pr.headers.set("Access-Control-Allow-Origin", "*");
       return odTrack(ctx, request, pr, t0, "pl");
     }
+    // 2026-12-31 health audit: /lura/<video id>/<anvack>.m3u8 = a Lura (Anvato) live channel (WGN 9, CW39, KXAN). The old app
+    // resolved "lura:<id>:<ack>" in the browser; Prism and Roku play plain URLs, so those channels never started there. The
+    // Worker asks Lura for a fresh tokenized master playlist (its token lives ~90 s, so never cached) and redirects to it;
+    // Lura's playlists and segments already send CORS. The player keeps using this URL, so every tune gets a new token.
+    const lu = url.pathname.match(/^\/lura\/([A-Za-z0-9]{8,40})\/([A-Za-z0-9]{8,64})\.m3u8$/);
+    if (lu) return luraResolve(lu[1], lu[2]);
     const tb = url.pathname.match(/^\/tubi\/([0-9a-f-]{36})\.m3u8$/);
     if (tb) return tubiProxy(request, "https://live-manifest.production-public.tubi.io/live/" + tb[1] + "/playlist.m3u8", url.origin);
     if (url.pathname === "/tubip") return tubiProxy(request, url.searchParams.get("u") || "", url.origin);
