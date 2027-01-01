@@ -266,7 +266,7 @@ function perksBtns() as Object
 end function
 
 function perksFeatures() as Object
-    return [["palette", "Member themes", "Liquid Glass, iRed XR, Cableflix, Cable-ubi, Home for the Holidays, Cable City VI, CableStation 2, Cable Boy COLOR and Cable and the Sorcerer's Theme"], ["tv", "6 at once", "Multiview with six pictures"], ["rewind", "Start Over", "Restart a show that's already on"], ["nerd", "Cable Geeks", "Stats for nerds: source, resolution, bitrate, buffer, dropped frames, plus Report problem"], ["popcorn", "Members-Only Movie Night", "Channel 398: movie premieres just for members, with a countdown before each one"], ["gift", "Cable Wrapped", "Your own recap: top channels, shows, hours watched, longest binge (fills in as you watch)"], ["party", "Watch Party", "Start a party with a share code: synced channel, live chat and reactions (friends join free)"], ["rewind", "Catch Up TV", "Replay anything from the last 24 hours on Cable-programmed channels"], ["pause", "Pause & Rewind Live", "Pause, back 30 s, forward 30 s and Back to Live on Cable-programmed channels"], ["star2", "Channel types", "Show only YouTube channels or only live networks"], ["star2", "3 of your own 24/7 channels", "Channels 9999, 9998 and 9997 play your stream"]]
+    return [["palette", "Member themes", "Liquid Glass, iRed XR, Cableflix, Cable-ubi, Home for the Holidays, Cable City VI, CableStation 2, Cable Boy COLOR and Cable and the Sorcerer's Theme"], ["tv", "6 at once", "Multiview with six pictures"], ["rewind", "Start Over", "Restart a show that's already on"], ["nerd", "Cable Geeks", "Stats for nerds: source, resolution, bitrate, buffer, dropped frames, plus Report problem"], ["popcorn", "Members-Only Movie Night", "Channel 398: movie premieres just for members, with a countdown before each one"], ["gift", "Cable Wrapped", "Your own recap: top channels, shows, hours watched, longest binge (fills in as you watch)"], ["party", "Watch Party", "Start a party with a share code: synced channel, live chat and reactions (friends join free)"], ["rewind", "Catch Up TV", "Replay anything from the last 24 hours on Cable-programmed channels"], ["pause", "Pause & Rewind Live", "Pause, back 30 s, forward 30 s and Back to Live on Cable-programmed channels"], ["star2", "Channel types", "Show only Cable-programmed channels or only live channels in the guide"], ["star2", "3 of your own 24/7 channels", "Channels 9999, 9998 and 9997 play your stream"]]
 end function
 
 sub perksDraw(md as Object)
@@ -390,7 +390,7 @@ sub ownMenu()
         if k < m.perksOwn.count() and type(m.perksOwn[k]) = "roAssociativeArray" and m.perksOwn[k].src <> invalid then nm = cbStr(m.perksOwn[k].name)
         l.push({l: (9999 - k).toStr() + " " + Chr(183) + " " + nm, slot: k})
     end for
-    modalList("My Channels", "Up to three 24/7 channels of your own, on 9999, 9998 and 9997. Roku plays .m3u8 streams; YouTube playlists play in the web app.", l, "ownSlot", 0)
+    modalList("My Channels", "Up to three 24/7 channels of your own, on 9999, 9998 and 9997. Roku plays .m3u8 streams; playlists play in the web app.", l, "ownSlot", 0)
 end sub
 
 sub pollOpen()
@@ -416,7 +416,7 @@ sub perksModalDone(action as String, choice as Integer, value as Dynamic)
         m.ownSlot = value.slot
         cur = ""
         if m.ownSlot < m.perksOwn.count() and type(m.perksOwn[m.ownSlot]) = "roAssociativeArray" then cur = cbStr(m.perksOwn[m.ownSlot].src)
-        modalKbd("My Channel " + (m.ownSlot + 1).toStr() + " " + Chr(183) + " stream link", "Type an https .m3u8 stream link (or a YouTube playlist link for the web app). Leave empty to remove.", cur, "ownSrc", {sym: true, lower: true, max: 200})
+        modalKbd("My Channel " + (m.ownSlot + 1).toStr() + " " + Chr(183) + " stream link", "Type an https .m3u8 stream link (or a playlist link for the web app). Leave empty to remove.", cur, "ownSrc", {sym: true, lower: true, max: 200})
     else if action = "ownSrc" and choice = 0
         v = cbStr(value).Trim()
         while m.perksOwn.count() <= m.ownSlot

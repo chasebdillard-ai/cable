@@ -79,7 +79,7 @@ function setOpts(k as String) as Object
     if k = "lite" then return [[0, "Off"], [1, "On (no animations)"]]
     if k = "geeks" then return [[0, "Off"], [1, "On"]]
     if k = "logo" then return [["auto", "Match theme"], ["new", "Cable (Porcelain)"], ["original", "Modern (Original)"], ["rust", "Rusted Steel"]]
-    if k = "ctype" then return [["all", "All channels"], ["yt", "YouTube channels"], ["live", "Live networks"]]
+    if k = "ctype" then return [["all", "All channels"], ["yt", "Cable channels"], ["live", "Live channels"]]
     if k = "wizh" then return [["", "Not sorted"], ["g", "Gryffindor"], ["s", "Slytherin"], ["r", "Ravenclaw"], ["h", "Hufflepuff"]]
     return []
 end function
@@ -263,7 +263,7 @@ sub ctypeMenu()
         items.push({l: x[1], on: x[0] = ctype(), val: x[0]})
     end for
     m.stKey = "ctype"
-    modalList("Channel types", "Show only YouTube channels or only live networks in the guide, channel surfing and Home.", items, "set")
+    modalList("Channel types", "Show only Cable-programmed channels or only live channels in the guide, channel surfing and Home.", items, "set")
 end sub
 
 sub settingsModalDone(action as String, choice as Integer, value as Dynamic)

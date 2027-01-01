@@ -12,7 +12,7 @@ end function
 
 function ctypeLabel() as String
     v = ctype()
-    if v = "yt" then return "YouTube"
+    if v = "yt" then return "Cable"
     if v = "live" then return "Live"
     return "All"
 end function
@@ -444,7 +444,7 @@ sub guideChipKey(k as String)
     guideChipsDraw()
 end sub
 
-' web cbCT cycle: All -> YouTube channels -> Live networks (Cable Perks)
+' web cbCT cycle: All -> Cable channels -> Live channels (Cable Perks)
 sub ctypeCycle()
     if not perksOn()
         perksNag("Channel types")

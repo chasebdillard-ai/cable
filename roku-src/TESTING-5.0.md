@@ -154,3 +154,4 @@ Sideload `roku-app/cable-roku-5.0.4.zip` (5.0.3 and older zips are kept; nothing
 - [ ] Kids profile: only kids channels in the rail; locked / adult / hidden channels never appear.
 - [ ] Nothing else on Home moved: Up/Down through the rails, focus ring, Back to the bar, the live row still updates.
 - [ ] 5.0.3 on the same feed: no Starting Soon rail (it skips the new rail type), everything else unchanged.
+- [ ] No "YouTube" in the Roku text (same "Cable-programmed" wording as the web): Guide Type chip reads All / Cable / Live; Settings > Channel types lists All channels / Cable channels / Live channels ("Show only Cable-programmed channels or only live channels ..."); Cable Perks list and My Channels say "playlists", not YouTube playlists; a live channel on an unplayable program says "Not available on Roku".

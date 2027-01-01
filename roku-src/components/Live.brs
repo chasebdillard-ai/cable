@@ -412,8 +412,8 @@ sub slateDraw()
         end if
     else if kind = "yt"
         t1 = progTitle(m.liveP)
-        t2 = "This program plays in the YouTube app. Press OK to watch it there."
-        if not full then t2 = "Plays in the YouTube app"
+        t2 = "This program isn" + Chr(8217) + "t available on Roku. Up next is on the way."
+        if not full then t2 = "Not available on Roku"
     else if kind = "web"
         t1 = c.name
         t2 = "This channel only plays in the Cable web app (it's a web page, which Roku can't show)."
