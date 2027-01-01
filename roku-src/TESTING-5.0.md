@@ -133,7 +133,7 @@ If something breaks, a toast reads "Something went wrong (File.function line N: 
 ## Things I could not verify without a Roku (please watch for them)
 1. Up from the first rail: I rely on RowList passing that key up. Back always works as a fallback.
 2. Hero text layout uses the label's measured height. If the title and synopsis ever overlap the buttons, send a photo.
-3. Posters for about 1,100 movies are still being made (the image host rate-limits). Those show as titled cards until the nightly feed job fills them in. No app update is needed.
+3. ~~Posters for about 1,100 movies are still being made~~ Done (Dec 31 2026 audit): the nightly feed job finished them; every Movies / TV Shows / Hubs card has a poster (the 8 VH1 specials got theirs from the feed fix, no app update).
 
 # 5.0.1 (Chase's first device test of 5.0.0)
 Sideload `roku-app/cable-roku-5.0.1.zip` (5.0.0 and 4.3.0 zips are kept).
@@ -145,3 +145,12 @@ Sideload `roku-app/cable-roku-5.0.1.zip` (5.0.0 and 4.3.0 zips are kept).
 - [ ] The focused card has a thick magenta ring and lifts; moving Left/Right the ring glides card to card. Same on hub tiles, genre / decade grids.
 - [ ] Back: rails -> billboard + top bar -> "Leave Cable?". On Movies / TV Shows / Hubs: Back -> top bar -> Home. On a hub page or grid: Back returns to the page before.
 - [ ] Hold Down / Right: no stall; the billboard never changes slides while you are in the rails.
+
+# 5.0.4 (Dec 31 2026 audit: Starting Soon on Prism Home)
+Sideload `roku-app/cable-roku-5.0.4.zip` (5.0.3 and older zips are kept; nothing is published to beta).
+- [ ] Home: a **Starting Soon** rail right under On Now (premieres and live events in the next hours, like the web app's Home). Cards: channel logo, the title, "Today 8:00 PM · 52 Comedy Central", and a PREMIERE pill (LIVE for a live event). Theme change: the pill takes the theme's colour.
+- [ ] OK on a Starting Soon card: toast "Reminder set · 8:00 PM · when it starts" and the card now reads "Reminder set · Today 8:00 PM ...". OK again: "Reminder removed". The same reminder shows in the Guide (bell) and My Stuff > Reminders, and the alert pops at the start time ("Starting now: ...", Watch now).
+- [ ] A card whose program has already started tunes the channel instead.
+- [ ] Kids profile: only kids channels in the rail; locked / adult / hidden channels never appear.
+- [ ] Nothing else on Home moved: Up/Down through the rails, focus ring, Back to the bar, the live row still updates.
+- [ ] 5.0.3 on the same feed: no Starting Soon rail (it skips the new rail type), everything else unchanged.

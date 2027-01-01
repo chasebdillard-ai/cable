@@ -94,7 +94,7 @@ sub onContent()
     end if
     m.c = c
     ' live cards refresh in place when the app bumps rev (program change, progress)
-    if c.kind = "live" then c.observeFieldScoped("rev", "onRev")
+    if c.kind = "live" or c.kind = "soon" then c.observeFieldScoped("rev", "onRev")
     ' the app marks the focused card on its content node (Prism.brs p5Mark)
     c.observeFieldScoped("foc", "onFocus")
     draw()
@@ -144,7 +144,7 @@ sub draw()
     m.fbL.width = cw - 24
     m.fbL.height = h
     m.fbL.text = c.title
-    m.fbL.visible = (k <> "live")
+    m.fbL.visible = (k <> "live" and k <> "soon")
     ' art
     u = c.img
     m.img.translation = [x0, 0]
@@ -182,7 +182,7 @@ sub draw()
         m.t2.height = 26
         m.t2.text = c.sub
         m.fbL.visible = false
-    else if k = "live"
+    else if k = "live" or k = "soon"
         m.fb.uri = m.th.cardW
         m.img.visible = false
         m.logo.visible = true
@@ -192,14 +192,31 @@ sub draw()
         m.logo.height = 64
         m.logo.loadWidth = 170
         m.logo.loadHeight = 64
+        ' LIVE on On Now; Starting Soon: LIVE for a live event, PREMIERE otherwise (5.0.4)
+        bw = 60
+        m.badgeL.text = "LIVE"
+        if k = "soon" and not (type(c.act) = "roAssociativeArray" and c.act.live = true)
+            bw = 124
+            m.badgeL.text = "PREMIERE"
+        end if
+        ' Prism's LIVE badge is a finished image; PREMIERE uses the themed pill + label in every theme
+        lbl = (m.th.badge <> "" or bw <> 60)
+        bu = "pkg:/images/p5/live.png"
+        bb = "0xFFFFFFFF"
+        if lbl
+            bu = "pkg:/images/p5/w_badge.9.png"
+            bb = m.th.live
+        end if
+        if m.badge.uri <> bu then m.badge.uri = bu
+        m.badge.blendColor = bb
         m.badge.visible = true
-        m.badge.translation = [w - 84, 24]
-        m.badge.width = 60
+        m.badge.translation = [w - bw - 24, 24]
+        m.badge.width = bw
         m.badge.height = 32
-        if m.th.badge <> ""
+        if lbl
             m.badgeL.visible = true
-            m.badgeL.translation = [w - 84, 24]
-            m.badgeL.width = 60
+            m.badgeL.translation = [w - bw - 24, 24]
+            m.badgeL.width = bw
             m.badgeL.height = 32
         end if
         m.t1.visible = true
@@ -265,7 +282,7 @@ sub onImg()
     else if st = "failed"
         ' art missing on the server: keep the text card
         m.img.visible = false
-        m.fbL.visible = (m.kind <> "live")
+        m.fbL.visible = (m.kind <> "live" and m.kind <> "soon")
     end if
 end sub
 

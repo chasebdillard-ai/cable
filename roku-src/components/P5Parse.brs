@@ -179,6 +179,17 @@ function p5Model(j as Dynamic, kids as Boolean, base as String, site as String) 
                     if c <> invalid then rail.items.push(c)
                 end for
                 md.rails.push(rail)
+            else if typ = "soon"
+                ' 5.0.4: Starting Soon (premieres + live events, web x/reminders.js): {ch, s, e, t, live}; cards are made on the
+                ' render thread (channel logos, the profile's reminders), like On Now
+                rail.client = "soon"
+                for each o in p5A(r.items)
+                    if type(o) = "roAssociativeArray"
+                        sc = {ch: p5S(o.ch), s: p5D(o.s), e: p5D(o.e), t: p5S(o.t), live: (p5I(o.live) = 1)}
+                        if sc.ch <> "" and sc.t <> "" and sc.e > sc.s then rail.items.push(sc)
+                    end if
+                end for
+                md.rails.push(rail)
             else if typ = "poster" or typ = "wide" or typ = "top10" or typ = "hub" or typ = "tile"
                 rank = 0
                 for each o in p5A(r.items)

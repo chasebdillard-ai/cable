@@ -244,7 +244,7 @@ function p5Size(typ as String) as Object
     if typ = "top10" then return [300, 276]
     if typ = "wide" then return [448, 252]
     if typ = "hub" or typ = "tile" then return [320, 180]
-    if typ = "live" then return [400, 225]
+    if typ = "live" or typ = "soon" then return [400, 225]
     return [184, 276]
 end function
 
@@ -328,6 +328,12 @@ sub p5ClientRows(pg as Object, first as Boolean)
             if row <> invalid
                 rows.push(row)
                 types.push("live")
+            end if
+        else if r.client = "soon"
+            row = p5SoonRow(r)
+            if row <> invalid
+                rows.push(row)
+                types.push("soon")
             end if
         end if
     end for
@@ -502,6 +508,58 @@ function p5LiveRow(r as Object) as Dynamic
     row.appendChildren(kids)
     return row
 end function
+
+' 5.0.4: Home "Starting Soon" (web x/reminders.js): the next premieres / live events; OK sets or cancels a reminder
+' (Features.brs toggleReminder, the same m.pd.rem list the guide and Settings > Reminders use)
+function p5SoonRow(r as Object) as Dynamic
+    if m.CH = invalid then return invalid
+    now = cbNowSec()
+    kids = []
+    for each sv in r.items
+        c = chById(cbStr(sv.ch))
+        if kids.count() < 14 and sv.s > now and c <> invalid and not cbTrue(c.lock) and not cbTrue(c.adult) and (not pfIsKids() or cbTrue(c.kids)) and not isHidden(c.id) and ctOk(c)
+            n = CreateObject("roSGNode", "P5Content")
+            n.setFields({kind: "soon", img: cbStr(c.logo), title: cbStr(sv.t), sub: p5SoonSub(c, sv.s), rank: 0, prog: -1.0, act: {soon: 1, ch: c.id, s: sv.s, e: sv.e, t: cbStr(sv.t), live: sv.live}})
+            kids.push(n)
+        end if
+    end for
+    if kids.count() = 0 then return invalid
+    row = CreateObject("roSGNode", "ContentNode")
+    row.title = "Starting Soon"
+    row.appendChildren(kids)
+    return row
+end function
+
+function p5SoonSub(c as Object, s as Double) as String
+    t = cbDayLabel(s) + " " + cbC(s) + " " + Chr(183) + " " + cbStr(c.n) + " " + cbStr(c.name)
+    if hasReminder(c.id, s) then return Chr(10003) + " Reminder set " + Chr(183) + " " + t
+    return t
+end function
+
+' a reminder changed: the Starting Soon cards on the page say so
+sub p5SoonRepaint()
+    pg = p5Top()
+    if pg = invalid or pg.list = invalid or pg.kind <> "rails" or pg.list.content = invalid then return
+    for i = 0 to pg.types.count() - 1
+        if pg.types[i] = "soon"
+            row = pg.list.content.getChild(i)
+            if row <> invalid
+                for j = 0 to row.getChildCount() - 1
+                    n = row.getChild(j)
+                    c = chById(cbStr(n.act.ch))
+                    if c <> invalid
+                        sb = p5SoonSub(c, cbNum(n.act.s))
+                        if n.sub <> sb
+                            n.sub = sb
+                            n.rev = n.rev + 1
+                        end if
+                    end if
+                end for
+            end if
+        end if
+    end for
+    if pg.zone = "rails" then p5Info(pg)
+end sub
 
 sub p5LiveFill(n as Object, c as Object, now as Double)
     p = p5NowAt(m.p5.nowJ, c.id, now)
@@ -1235,6 +1293,22 @@ end function
 ' what a card does. play = true: start it (Play button / play key) instead of opening its page
 sub p5Act(a as Object, play as Boolean)
     if a = invalid then return
+    if a.soon <> invalid
+        c = chById(cbStr(a.ch))
+        if c = invalid
+            toast("This channel isn" + Chr(8217) + "t on right now")
+            return
+        end if
+        s = cbNum(a.s)
+        if s <= cbNowSec()
+            ' it has started: OK watches it, like the web card after its start
+            tune(c)
+            return
+        end if
+        toggleReminder(c, {start: s, end: cbNum(a.e), t: cbStr(a.t), sub: "", ex: {}})
+        p5SoonRepaint()
+        return
+    end if
     if a.cw <> invalid
         vodPlay(Int(cbNum(a.ci)), cbNum(a.pos), invalid, a.hk, Int(cbNum(a.hr)))
         return
