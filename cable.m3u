@@ -289,6 +289,8 @@ https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8
 https://adultswim-vodlive.cdn.turner.com/live/robot-chicken/stream.m3u8
 #EXTINF:-1 tvg-id="athf" tvg-chno="377" channel-number="377" tvg-name="Aqua Teen Hunger Force" tvg-logo="https://watch.cable-tv.workers.dev/logos/athf.png" group-title="Comedy",Aqua Teen Hunger Force
 https://adultswim-vodlive.cdn.turner.com/live/aqua-teen/stream.m3u8
+#EXTINF:-1 tvg-id="ncisla" tvg-chno="400" channel-number="400" tvg-name="NCIS: Los Angeles" tvg-logo="https://watch.cable-tv.workers.dev/logos/ncisla.png" group-title="Drama",NCIS: Los Angeles
+https://watch.cable-tv.workers.dev/pluto/66a106c8a79dea0008aa5ef3.m3u8
 #EXTINF:-1 tvg-id="storiesamc" tvg-chno="402" channel-number="402" tvg-name="Stories by AMC" tvg-logo="https://watch.cable-tv.workers.dev/logos/storiesamc.png" group-title="Drama",Stories by AMC
 https://amc-amcpresents-1-us.xumo.wurl.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="twdu" tvg-chno="403" channel-number="403" tvg-name="The Walking Dead Universe" tvg-logo="https://watch.cable-tv.workers.dev/logos/twdu.png" group-title="Drama",The Walking Dead Universe

@@ -20,6 +20,9 @@ Sources, matched to the feed each channel actually plays (verified 2026-12-23 ag
   plex     Plex live TV grid API (ION, Stadium, SSN extension, ~9 days)
   sinclair Sinclair network sites' schedule JSON (comettv.com, watchcharge.com, watchthenest.com), Eastern
   reelz    reelz.com/schedule (ET)
+  pluto    Pluto TV's own guide (timelines API, episode names) for the channel id; session token = the jwt jmp2.uk hands out
+           (region of jmp2's server, CA, which is what the feed plays). plutoca = i.mjh.nz Pluto CA XMLTV (S/E only) to fill gaps.
+           Added 2026-12-31 for NCIS: Los Angeles (400).
 """
 import gzip, html, json, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
@@ -41,6 +44,7 @@ CHANNELS = {
     "scrippssports": [("sam", "US400221W2"), ("roku", "2aefb6659b573e55d0eb5fd2ff580079"), ("plex", "69b047eed42e70e462105dbb")],
     "stadium":       [("sam", "USAJ3504705A"), ("plex", "5f6142d2fc6ce20041ec3c92")],
     "gettv":         [("roku", "d54dae14466b380a18d261ff2048e25e")],
+    "ncisla":        [("pluto", "66a106c8a79dea0008aa5ef3"), ("plutoca", "66a106c8a79dea0008aa5ef3")],
 }
 SRC_LABEL = {
     "sam": "Samsung TV Plus guide (i.mjh.nz mirror)",
@@ -48,8 +52,11 @@ SRC_LABEL = {
     "plex": "Plex live TV guide",
     "sinclair": "network schedule (Sinclair site)",
     "reelz": "reelz.com schedule",
+    "pluto": "Pluto TV guide",
+    "plutoca": "Pluto TV guide (i.mjh.nz mirror)",
 }
-XMLTV = {"sam": "https://i.mjh.nz/SamsungTVPlus/us.xml.gz", "roku": "https://i.mjh.nz/Roku/all.xml.gz"}
+XMLTV = {"sam": "https://i.mjh.nz/SamsungTVPlus/us.xml.gz", "roku": "https://i.mjh.nz/Roku/all.xml.gz",
+         "plutoca": "https://i.mjh.nz/PlutoTV/ca.xml.gz"}
 DESC = 220
 OVERNIGHT = 6           # schedule-site times before 6 AM belong to the next calendar day
 MAX_GAP = 3 * 3600      # a listing with no end time runs to the next one, unless that's > 3 h away (then 1 h)
@@ -129,6 +136,9 @@ def xmltv(kind, want):
                         m = re.match(r"\s*(\d+)\s*\.\s*(\d+)", en.text or "") if en.get("system") == "xmltv_ns" else None
                         if m:
                             s, e = int(m.group(1)) + 1, int(m.group(2)) + 1
+                        m2 = re.match(r"\s*S(\d+)\s*E(\d+)", en.text or "", re.I) if en.get("system") == "onscreen" else None
+                        if m2 and s is None:
+                            s, e = int(m2.group(1)), int(m2.group(2))
                     if t:
                         res[c].append([a, b, t, sub_of(s, e, st), clean(el.findtext("desc"), DESC)])
                 el.clear()
@@ -220,10 +230,48 @@ def reelz(_key, now):
     return ends_from_starts(uniq)
 
 
+def pluto(cid, now):
+    """Pluto TV guide for one channel: jmp2.uk's redirect carries a Pluto session jwt; timelines API, 2 x 24 h."""
+    class NoRedir(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    loc = ""
+    try:
+        urllib.request.build_opener(NoRedir).open(
+            urllib.request.Request(f"https://jmp2.uk/plu-{cid}.m3u8", headers={"User-Agent": "okhttp/4.9.0"}), timeout=30)
+    except urllib.error.HTTPError as e:
+        loc = e.headers.get("Location") or ""
+    m = re.search(r"[?&]jwt=([^&]+)", loc)
+    if not m:
+        raise RuntimeError("no pluto session from jmp2.uk")
+    out = []
+    t0 = now - now % 3600 - 3 * 3600
+    for k in range(2):
+        st = datetime.fromtimestamp(t0 + k * 86400, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        j = json.loads(get(f"https://service-channels.clusters.pluto.tv/v2/guide/timelines?start={st}&channelIds={cid}&duration=1440",
+                           {"Authorization": "Bearer " + m.group(1), "Accept": "application/json"}))
+        for d in j.get("data") or []:
+            for x in d.get("timelines") or []:
+                ep = x.get("episode") or {}
+                ser = clean((ep.get("series") or {}).get("name"))
+                title = ser or clean(x.get("title"))
+                name = clean(ep.get("name"))
+                if name.lower() == title.lower():
+                    name = ""
+                try:
+                    a = int(datetime.fromisoformat(x["start"].replace("Z", "+00:00")).timestamp())
+                    b = int(datetime.fromisoformat(x["stop"].replace("Z", "+00:00")).timestamp())
+                except Exception:
+                    continue
+                if title:
+                    out.append([a, b, title, sub_of(ep.get("season"), ep.get("number"), name), clean(ep.get("description"), DESC)])
+    return out
+
+
 def fetch(kind, key, now):
     if kind in XMLTV:
         return xmltv(kind, key)
-    return {"plex": plex, "sinclair": sinclair, "reelz": reelz}[kind](key, now)
+    return {"plex": plex, "sinclair": sinclair, "reelz": reelz, "pluto": pluto}[kind](key, now)
 
 
 # ---------------- merge ----------------
@@ -256,7 +304,10 @@ def main():
     live_ids = {c["id"] for c in json.loads((ROOT / "live.json").read_text(encoding="utf-8"))["ch"]}
     ok_any = False
     report = []
+    only = set(sys.argv[sys.argv.index("--only") + 1].split(",")) if "--only" in sys.argv else None
     for cid, sources in CHANNELS.items():
+        if only and cid not in only:
+            continue
         if cid not in live_ids:
             report.append(f"{cid}: not in live.json, skipped"); continue
         L, used = [], []

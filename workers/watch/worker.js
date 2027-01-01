@@ -350,6 +350,48 @@ async function tubiProxy(request, target, origin) {
   return new Response(request.method === "HEAD" ? null : r.body, { status: r.status, headers: oh });
 }
 
+// 2026-12-31: Pluto TV channels (NCIS: Los Angeles 400). jmp2.uk/plu-<id> 302s to Pluto's stitcher, whose playlists only allow
+// the pluto.tv origin (and the 302 has no CORS header), so hls.js in browsers can't open them. /pluto/<channel id>.m3u8 resolves
+// jmp2.uk (UA okhttp/4.9.0) and serves the master with CORS; every playlist URI goes through /plutop?u=<url> (Pluto hosts only).
+// Segments and AES keys on *.plutotv.net already send CORS *, so they stay direct (the Worker only relays small playlists).
+const PLUTO_HOST = /(^|\.)(pluto\.tv|plutotv\.net)$/;
+function plutoPx(origin, u) { return origin + "/plutop?u=" + encodeURIComponent(u); }
+function plutoUri(u, base, origin, pl) {
+  const a = new URL(u, base);
+  return (pl || /\.m3u8$/i.test(a.pathname)) && PLUTO_HOST.test(a.hostname) ? plutoPx(origin, a.href) : a.href;
+}
+function plutoRewrite(text, base, origin) {
+  return text.split("\n").map(function (line) {
+    const l = line.trim();
+    if (!l) return line;
+    if (l.charAt(0) === "#") {
+      const pl = /^#EXT-X-(MEDIA|I-FRAME-STREAM-INF)/i.test(l);
+      return line.replace(/URI="([^"]+)"/g, function (m, u) { return 'URI="' + plutoUri(u, base, origin, pl) + '"'; });
+    }
+    return plutoUri(l, base, origin, false);
+  }).join("\n");
+}
+async function plutoProxy(request, target, origin) {
+  const h = { "Access-Control-Allow-Origin": "*", "Access-Control-Expose-Headers": "Content-Length, Content-Type" };
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...h, "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS", "Access-Control-Allow-Headers": "*" } });
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("method not allowed", { status: 405, headers: h });
+  let t;
+  try { t = new URL(target); } catch (e) { return new Response("bad url", { status: 400, headers: h }); }
+  const jmp = t.hostname === "jmp2.uk" && /^\/plu-[0-9a-f]{24}\.m3u8$/.test(t.pathname);
+  if (t.protocol !== "https:" || !(jmp || PLUTO_HOST.test(t.hostname))) return new Response("forbidden", { status: 403, headers: h });
+  let r;
+  try { r = await fetch(t.href, { headers: { "User-Agent": "okhttp/4.9.0" }, redirect: "follow", cache: "no-store" }); }
+  catch (e) { return new Response("pluto: " + String(e && e.message || e).slice(0, 80), { status: 502, headers: h }); }
+  const ct = r.headers.get("content-type") || "";
+  if (/mpegurl/i.test(ct) || /\.m3u8$/i.test(new URL(r.url).pathname)) {
+    const body = r.ok ? plutoRewrite(await r.text(), r.url, origin) : await r.text();
+    return new Response(request.method === "HEAD" ? null : body, { status: r.status, headers: { ...h, "Content-Type": "application/vnd.apple.mpegurl", "Cache-Control": "no-store" } });
+  }
+  const oh = { ...h, "Content-Type": ct || "application/octet-stream", "Cache-Control": "no-store" };
+  const cl = r.headers.get("content-length"); if (cl) oh["Content-Length"] = cl;
+  return new Response(request.method === "HEAD" ? null : r.body, { status: r.status, headers: oh });
+}
+
 // /mx/archive.org/download/<item>/<file> (2026-12-30 evening, Chase: archive.org loops buffered on Roku + iPhone while outside
 // FAST channels played fine). archive.org caps ONE connection at roughly 3.5-6.5 Mbps, and our loop programs are single-connection
 // progressive MP4 downloads, so on a home connection they stalled. This path serves the same file, byte for byte, by fetching each
@@ -614,6 +656,9 @@ export default {
     const tb = url.pathname.match(/^\/tubi\/([0-9a-f-]{36})\.m3u8$/);
     if (tb) return tubiProxy(request, "https://live-manifest.production-public.tubi.io/live/" + tb[1] + "/playlist.m3u8", url.origin);
     if (url.pathname === "/tubip") return tubiProxy(request, url.searchParams.get("u") || "", url.origin);
+    const pl = url.pathname.match(/^\/pluto\/([0-9a-f]{24})\.m3u8$/);
+    if (pl) return plutoProxy(request, "https://jmp2.uk/plu-" + pl[1] + ".m3u8", url.origin);
+    if (url.pathname === "/plutop") return plutoProxy(request, url.searchParams.get("u") || "", url.origin);
     if (url.pathname.startsWith("/ads/") && (request.method === "GET" || request.method === "HEAD")) return adsRange(request, env);
     const m = url.pathname.match(/^\/fb\/(\d{5,25})(?:\.mp4)?\/?$/);
     if (!m) return env.ASSETS.fetch(request);
