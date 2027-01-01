@@ -19,7 +19,7 @@
 <!-- launch 2026-12-31: open tabs of the old app (livesync.js) see this as a new build and reload into Prism at a safe moment -->
 <meta name="cable-live" content="preview/app.js?v=37d688dc">
 <meta name="cable-app" content="prism">
-<meta name="cable-build" content="202612311600"><!-- YYYYMMDDHHMM ET of the build; bump it when a push must be targetable by tvsignal.json "build_below" (preview/x/tvcheck.js) -->
+<meta name="cable-build" content="202612312000"><!-- YYYYMMDDHHMM ET of the build; bump it when a push must be targetable by tvsignal.json "build_below" (preview/x/tvcheck.js) -->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="brand/icons/icon.svg?v=p1">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icons/favicon-32.png?v=p1">
@@ -36,7 +36,7 @@
 (function(){var d=document.documentElement,q=location.search,L=window.localStorage,g=function(k){try{return L.getItem(k)}catch(e){return null}},s=function(k,v){try{L.setItem(k,v)}catch(e){}};
 /* keys bumped to _b on 2026-12-31 so earlier picker choices do not hide the new Prism default */
 d.setAttribute("data-palette","5");d.setAttribute("data-logo","3");/* site root: Prism palette + the Prism logo, always (the ?palette / ?logo preview picker is /preview/-only) */
-/* TV mode (html.tv: TV layout, D-pad focus, resume): TV devices by UA; the Cable Android app (CableApp) only on a TV-size screen (no touch, or a 720px+ short side), so on phones it gets the phone layout (2026-12-31). Device-class rules (p5-flatvid, hls.js, TV Back) do not use html.tv. */var ua=navigator.userAgent,sw=0;try{sw=Math.min(screen.width||0,screen.height||0)}catch(e){}if(/SMART-TV|SmartTV|Tizen|Web0S|webOS|AFT[A-Z]|CrKey|BRAVIA|Android TV|GoogleTV|Google TV|AppleTV|HbbTV|NetCast|Silk\/.*TV|Large Screen|Xbox|PlayStation/i.test(ua)||(/CableApp/.test(ua)&&(!(navigator.maxTouchPoints>0)||sw>=720))||/[?&]tv=1/.test(q))d.classList.add("tv");
+/* TV mode (html.tv: TV layout, D-pad focus, resume): TV devices by UA (Chromecast = Google TV WebViews, 2026-12-31 8 PM); the Cable Android app (CableApp) only on a TV-size screen (no touch, or a 720px+ short side), so on phones it gets the phone layout (2026-12-31). Device-class rules (p5-flatvid, hls.js, TV Back) do not use html.tv. */var ua=navigator.userAgent,sw=0;try{sw=Math.min(screen.width||0,screen.height||0)}catch(e){}if(/SMART-TV|SmartTV|Tizen|Web0S|webOS|AFT[A-Z]|CrKey|Chromecast|BRAVIA|Android TV|GoogleTV|Google TV|AppleTV|HbbTV|NetCast|Silk\/.*TV|Large Screen|Xbox|PlayStation/i.test(ua)||(/CableApp/.test(ua)&&(!(navigator.maxTouchPoints>0)||sw>=720))||/[?&]tv=1/.test(q))d.classList.add("tv");
 /* theme before first paint (x/themes.js re-checks Cable+ against perks.json right after) */var th=g("cable_v5_theme");if(th&&th!=="prism"&&/^[a-z0-9]+$/.test(th)){var mem=/^(productred|cableflix|cableubi|citysix|ps2|gbc|hogwarts|timemachine|custom|wizarding)$/.test(th),pk=null;try{pk=JSON.parse(g("cable_perks")||"null")}catch(e){}if(!mem||(pk&&pk.h&&pk.until>Date.now()))d.setAttribute("data-theme",th);}
 /* 2026-12-31 Fire TV / Google TV black picture fix: Android TV WebViews draw the video on a hardware layer under the page, so the picture goes black (sound only) when the video or anything around it is transformed, rounded, shadowed, filtered, blurred behind or blended. html.p5-flatvid flattens the player there (preview/x/player.css); same devices as the old app's cx-flatvid plus Google TV / Android TV. ?flatvid=0 / ?flatvid=1 force it off / on (testing). */var fv=/AFT[A-Z]|CableApp|Android ?TV|Google ?TV|Chromecast|BRAVIA|SHIELD|Silk\/.*TV|[?&]app=android/i.test(ua+" "+q)||(/Android/.test(ua)&&/; wv\)/.test(ua))||!!window.CableNative;if(/[?&]flatvid=1/.test(q))fv=true;if(/[?&]flatvid=0/.test(q))fv=false;if(fv)d.classList.add("p5-flatvid");
 if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_dev","0");})();
@@ -83,7 +83,8 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="perks.js?v=81a7a08e" defer></script>
 <script src="ext.js?v=0f740381" defer></script>
 <script src="preview/app.js?v=37d688dc" defer></script>
-<script src="preview/x/tvback.js?v=bc44e7a5" defer></script>
+<script src="preview/x/tvback.js?v=08ad296b" defer></script>
+<script src="preview/x/remotekeys.js?v=07d003cc" defer></script>
 <script src="preview/x/tvresume.js?v=f54b1e90" defer></script>
 <script src="preview/x/tvcheck.js?v=523f2aa6" defer></script>
 <script src="preview/x/settings.js?v=642d6c26" defer></script>
@@ -129,7 +130,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <!-- launch gaps (2026-12-31): Members-First Premieres, guide program details (Record / Catch Up / Remind me) -->
 <script src="preview/x/mfp.js?v=046886a4" defer></script>
 <script src="preview/x/guidex.js?v=2274af30" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=50270060").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=a9ff8eea").catch(function () {}); });</script>
 <script>/* Prism at the root (2026-12-31): a screen left open (TV apps, home-screen app) picks up a new build: every 15 min while visible it
    compares the ?v= files the page names; when they changed and nothing is playing or open on top, it reloads. ES5.
    A "Who's watching?" picker nobody touched for 10 min counts as idle (2026-12-31 launch fix, so TVs left on it update too). */

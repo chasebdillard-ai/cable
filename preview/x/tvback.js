@@ -73,5 +73,21 @@
         cur = fn;
       } });
   } catch (e) { W.__cableBack = prismBack; }
+  /* 2026-12-31 (Shield / Fire TV / Google TV app): the Android app (app/cable.apk) takes every remote key natively and replays it
+     with cablebridge.js as a SYNTHETIC keydown (isTrusted = false). A synthetic Enter never triggers the browser's own "press the
+     focused button", so every control that relied on it did nothing in the app: all player buttons (Back, Channel up/down,
+     rewind/forward, Closed captions, More options -> Start Over / Catch Up / Record / Multiview / PiP / Mixer / Sleep timer ...,
+     Watch Party, Voice Remote, Next Episode) and anything else Prism leaves to the browser. Runs last (window, bubble): when the
+     Enter is synthetic and nothing used it, press the focused control. Real key presses (TV browsers, Tizen, webOS, keyboards)
+     keep the browser's own behavior, so nothing is pressed twice. */
+  W.addEventListener("keydown", function (e) {
+    if (e.isTrusted || e.defaultPrevented || (e.keyCode !== 13 && e.key !== "Enter")) return;
+    var a = D.activeElement;
+    if (!a || a === D.body || a === D.documentElement || inInput() || a.disabled || a.getAttribute("role") === "slider") return;   /* a slider (the seek bar) would read a click as "seek to 0" */
+    if (!(a.matches ? a.matches('button, a[href], summary, [role="button"], [role="menuitem"], [role="tab"], [role="option"], [tabindex]') : /^(BUTTON|A)$/.test(a.tagName))) return;
+    e.preventDefault();
+    try { a.click(); } catch (er) {}
+  }, false);
+
   X.tvBack = { decide: function () { return last; }, prismBack: prismBack };
 })();
