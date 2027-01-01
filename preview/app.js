@@ -1293,9 +1293,31 @@
     hlsLib.p = new Promise(function (res, rej) { var s = D.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.6.19/dist/hls.min.js"; s.onload = function () { res(W.Hls); }; s.onerror = function () { hlsLib.p = null; rej(new Error("hls.js")); }; D.head.appendChild(s); });
     return hlsLib.p;
   }
+  /* 2026-12-31 Fire TV "audio, no picture after a few channels": TV-class screens (html.tv or html.p5-flatvid: Fire TV, Google TV /
+     Android TV, Shield, the Cable Android app) keep ONE <video> for the whole visit, like the old app's single video#hls. Prism made a
+     new <video> (and a new hls.js + MediaSource) every time the player opened, e.g. each channel picked from the guide; Android TV
+     WebViews give each element its own hardware decoder + video surface and free them late, so after ~3 guide picks the picture
+     came out partial, then not at all. Every switch now releases the decoder fully (hls.js stopLoad/detachMedia/destroy, pause,
+     src removed, load()) before the next source attaches to the same element. ?onevid=0 / ?onevid=1 force it off / on (testing). */
+  var ONEV = /[?&]onevid=1/.test(location.search) || (!/[?&]onevid=0/.test(location.search) && (IS_TV || H.classList.contains("p5-flatvid"))), TVV = null;
+  function relMedia(v, h) {
+    if (h) { try { h.stopLoad(); } catch (e) {} try { h.detachMedia(); } catch (e) {} try { h.destroy(); } catch (e) {} }
+    if (!v) return;
+    try { v.pause(); } catch (e) {}
+    try { if (v.srcObject) v.srcObject = null; } catch (e) {}
+    var s = ""; try { s = v.getAttribute("src") || ""; } catch (e) {}
+    try { v.removeAttribute("src"); v.load(); } catch (e) {}
+    if (/^blob:/.test(s)) { try { URL.revokeObjectURL(s); } catch (e) {} }
+  }
+  function tvVideo() {
+    if (!TVV) { TVV = D.createElement("video"); TVV.setAttribute("playsinline", ""); TVV.setAttribute("webkit-playsinline", ""); TVV.preload = "auto"; }
+    else { relMedia(TVV, null); try { TVV.muted = false; TVV.playbackRate = 1; TVV.onerror = null; TVV.removeAttribute("style"); TVV.className = ""; } catch (e) {} }
+    return TVV;
+  }
+  X.oneVideo = function () { return ONEV ? TVV : null; };
   function playerShell(live) {
     var root = $("#player-root");
-    root.innerHTML = '<div class="player" id="pl"><video playsinline webkit-playsinline preload="auto"></video><div class="slate" id="pslate" hidden></div><div class="p-msg" id="pmsg"><div class="spin"></div></div>' +
+    root.innerHTML = '<div class="player" id="pl">' + (ONEV ? "" : '<video playsinline webkit-playsinline preload="auto"></video>') + '<div class="slate" id="pslate" hidden></div><div class="p-msg" id="pmsg"><div class="spin"></div></div>' +
       '<div class="p-ui"><div class="p-top"><button class="iconbtn" data-pa="back" aria-label="Back">' + ICON.back + '</button><img class="chlogo" id="plogo" alt="" hidden><div class="t"><b id="pt"></b><small id="ps"></small></div><div class="sp" style="flex:1"></div><div class="p-xb" id="pxb"></div>' +
       (live ? '<button class="iconbtn" data-pa="guide" aria-label="Guide">' + ICON.guide + "</button>" : "") + "</div>" +
       '<div class="p-mid">' + (live ? '<button class="iconbtn" data-pa="chdn" aria-label="Channel down">' + ICON.down + "</button>" : '<button class="iconbtn" data-pa="rw" aria-label="Back 10 seconds">' + ICON.rw + "</button>") +
@@ -1305,8 +1327,9 @@
         '<div class="scrub" id="scrub" tabindex="0" role="slider" aria-label="Seek"><div class="tr"><div class="bf" id="pbf"></div><div class="pl" id="ppl"></div><div class="kn" id="pkn"></div></div></div><div class="p-row"><span id="pcur">0:00</span><span class="sp"></span><button class="btn sec" data-pa="next" id="pnextep" hidden style="height:38px;padding:0 16px;font-size:14px">' + ICON.next + 'Next Episode</button><span id="pdur"></span></div>') +
       "</div></div></div>";
     D.body.classList.add("noscroll");
-    var el = $("#pl"), v = $("video", el);
-    var st = { el: el, v: v, live: live, srcs: [], si: 0, hls: null, last: -1, stall: 0, reloads: [], bufEnd: 0, fails: 0, user: false, timers: [], idle: 0 };
+    var el = $("#pl"), v = ONEV ? tvVideo() : $("video", el);
+    if (ONEV) el.insertBefore(v, el.firstChild);
+    var st = { el: el, v: v, live: live, srcs: [], si: 0, hls: null, last: -1, stall: 0, reloads: [], bufEnd: 0, fails: 0, user: false, timers: [], idle: 0, gen: 0, vh: [] };
     el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-pa]");
       wake();
@@ -1315,12 +1338,14 @@
     });
     el.addEventListener("mousemove", wake);
     el.addEventListener("touchstart", wake, { passive: true });
-    v.addEventListener("error", function () { if (P === st) nextSrc("error"); });
-    v.addEventListener("playing", function () { msg(""); st.fails = 0; setPP(); });
-    v.addEventListener("pause", setPP);
-    v.addEventListener("waiting", function () { if (P === st) msg("spin"); });
-    v.addEventListener("ended", function () { if (P === st && st.onEnded) st.onEnded(); });
-    v.addEventListener("timeupdate", function () { if (P === st && st.onTime) st.onTime(); });
+    /* listeners are kept in st.vh so closePlayer takes them off the shared TV <video> */
+    function vOn(n, f) { v.addEventListener(n, f); st.vh.push([n, f]); }
+    vOn("error", function () { if (P === st && (v.getAttribute("src") || st.hls)) nextSrc("error"); });
+    vOn("playing", function () { if (P !== st) return; msg(""); st.fails = 0; setPP(); });
+    vOn("pause", function () { if (P === st) setPP(); });
+    vOn("waiting", function () { if (P === st) msg("spin"); });
+    vOn("ended", function () { if (P === st && st.onEnded) st.onEnded(); });
+    vOn("timeupdate", function () { if (P === st && st.onTime) st.onTime(); });
     var sc = $("#scrub", el);
     if (sc) sc.addEventListener("click", function (e) { var r = sc.getBoundingClientRect(); seekTo((e.clientX - r.left) / r.width * (v.duration || st.dur || 0)); });
     st.wd = setInterval(function () { watchdog(st); }, 1000);
@@ -1344,14 +1369,17 @@
   }
   function teardown() {
     if (!P) return;
-    if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; }
+    P.gen = (P.gen || 0) + 1;   /* a pending hls.js load for the old source sees this and stops */
+    var h = P.hls; P.hls = null;
     P.timers.forEach(clearTimeout); P.timers = [];
-    try { P.v.removeAttribute("src"); P.v.load(); } catch (e) {}
+    relMedia(P.v, h);
   }
   function closePlayer() {
     if (!P) return;
     if (P.onTime) P.onTime(true);
     teardown(); clearInterval(P.wd); clearTimeout(P.idle);
+    var v = P.v; (P.vh || []).forEach(function (x) { try { v.removeEventListener(x[0], x[1]); } catch (e) {} }); P.vh = [];
+    if (ONEV && v && v.parentNode) { try { v.parentNode.removeChild(v); } catch (e) {} }
     P = null; $("#player-root").innerHTML = ""; D.body.classList.remove("noscroll");
     X.emit("p5:close", {});
   }
@@ -1364,13 +1392,21 @@
     var v = st.v, at = Math.max(0, st.pos()), isH = /\.m3u8(\?|$)/i.test(u);
     msg("spin");
     var xo = X.hlsOpts ? X.hlsOpts(u) : null;   /* e.g. My DVR live recordings: hls.js with a loader that reads this device's copy */
+    var g = st.gen;
     if (isH && (xo || !natHls(v))) {
       hlsLib().then(function (Hls) {
-        if (P !== st) return;
+        if (P !== st || st.gen !== g || st.hls) return;
         if (!Hls.isSupported()) { v.src = u; return; }
-        var hc = { startPosition: at > 1 ? Math.max(0, st.pos()) : -1, maxBufferLength: 30, enableWorker: true, lowLatencyMode: false }; if (xo) for (var xk in xo) hc[xk] = xo[xk];
-        var h = st.hls = new Hls(hc);
-        h.on(Hls.Events.ERROR, function (_, d) { if (d && d.fatal && P === st) { if (d.type === "mediaError") { try { h.recoverMediaError(); return; } catch (e) {} } nextSrc("hls fatal"); } });
+        /* back buffer 30 s like the old app (hls.js keeps everything played otherwise); TV-class screens also keep less ahead,
+           less in memory, and never fetch a level bigger than the picture (low-memory Fire TV / Android TV sticks) */
+        var hc = { startPosition: at > 1 ? Math.max(0, st.pos()) : -1, maxBufferLength: 30, backBufferLength: 30, enableWorker: true, lowLatencyMode: false };
+        if (ONEV) { hc.maxBufferLength = 20; hc.maxMaxBufferLength = 30; hc.backBufferLength = 10; hc.maxBufferSize = 30 * 1000 * 1000; hc.capLevelToPlayerSize = true; }
+        if (xo) for (var xk in xo) hc[xk] = xo[xk];
+        var h = st.hls = new Hls(hc), mr = 0;
+        h.on(Hls.Events.FRAG_BUFFERED, function () { mr = 0; });
+        /* a fatal media error gets one recoverMediaError until a fragment buffers again (each recovery opens a new MediaSource +
+           decoder; Prism retried without limit), then the next source */
+        h.on(Hls.Events.ERROR, function (_, d) { if (d && d.fatal && P === st && st.hls === h) { if (d.type === "mediaError" && !mr) { mr = 1; try { h.recoverMediaError(); return; } catch (e) {} } nextSrc("hls fatal"); } });
         h.loadSource(u); h.attachMedia(v); X.emit("p5:hls", { h: h, live: st.live });
         h.on(Hls.Events.MANIFEST_PARSED, function () { v.play()["catch"](function () {}); });
       })["catch"](function () { nextSrc("hls.js"); });

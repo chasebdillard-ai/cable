@@ -16,7 +16,7 @@
       the last 2 min waits. Viewers see only a small "Updating…" toast for ~1.5 s.
 
    2) TV PICTURE CHECK. Android TV class screens (Fire TV, Google TV / Android TV, the Cable Android app) send one anonymous
-      event per live channel after it has played ~10 s (at most 3 per page): device class, build, player engine (hls.js /
+      event per live channel after it has played ~10 s (at most 8 per page): device class, build, player engine (hls.js /
       native / file), videoWidth x videoHeight, decoded and dropped frames (getVideoPlaybackQuality), whether frames and audio
       moved during those 10 s, and the verdict picture | sound (audio moving, no frames / no size) | none (nothing moving).
       POST https://watch.cable-tv.workers.dev/vw/e {e:"pc", ...}; the Viewership dashboard shows it as "TV picture check".
@@ -122,7 +122,7 @@
     return /\.m3u8(\?|$)/i.test(s) ? "native" : /^blob:/.test(s) ? "mse" : s ? "file" : "none";
   }
   function check(chId) {
-    if (sent >= 3 || done[chId]) return;
+    if (sent >= 8 || done[chId]) return;   /* 8 (was 3): the Fire TV decoder fault showed from the 3rd-4th channel on */
     var my = ++run, t0 = Date.now(), a = null, aAt = 0;
     function alive() { var P = X.player && X.player(); return my === run && P && P.live && P.chId === chId && P.v ? P : null; }
     var iv = setInterval(function () {
