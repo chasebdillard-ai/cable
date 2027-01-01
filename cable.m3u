@@ -1,6 +1,10 @@
 #EXTM3U url-tvg="https://watch.cable-tv.workers.dev/epg.xml" x-tvg-url="https://watch.cable-tv.workers.dev/epg.xml"
+#EXTINF:-1 tvg-id="pbs" tvg-chno="6" channel-number="6" tvg-name="PBS National" tvg-logo="https://watch.cable-tv.workers.dev/logos/pbs.png" group-title="Documentary",PBS National
+https://pbs.lls.cdn.pbs.org/est/index.m3u8
 #EXTINF:-1 tvg-id="ion" tvg-chno="8" channel-number="8" tvg-name="ION" tvg-logo="https://watch.cable-tv.workers.dev/logos/ion.png" group-title="Drama",ION
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01438-ewscrippscompan-ion-tablo/playlist.m3u8
+#EXTINF:-1 tvg-id="metv" tvg-chno="9" channel-number="9" tvg-name="MeTV" tvg-logo="https://watch.cable-tv.workers.dev/logos/metv.png" group-title="Classic",MeTV
+https://sr-live-weigel1.akamaized.net/out/v1/ec1a82ca1e6b438daf35445bfbec9ad8/index_5.m3u8
 #EXTINF:-1 tvg-id="comet" tvg-chno="12" channel-number="12" tvg-name="COMET" tvg-logo="https://watch.cable-tv.workers.dev/logos/comet.png" group-title="Sci-Fi",COMET
 https://fast-channels.sinclairstoryline.com/COMET/index.m3u8
 #EXTINF:-1 tvg-id="charge" tvg-chno="13" channel-number="13" tvg-name="Charge!" tvg-logo="https://watch.cable-tv.workers.dev/logos/charge.png" group-title="Action",Charge!
@@ -361,6 +365,8 @@ https://amg00276-aenetwork-amg00276c3-lg-us-1235.playouts.now.amagi.tv/playlist/
 https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realcrime-tcl/playlist.m3u8
 #EXTINF:-1 tvg-id="crimescults" tvg-chno="437" channel-number="437" tvg-name="Crimes Cults Killers by A&E" tvg-logo="https://watch.cable-tv.workers.dev/logos/crimescults.png" group-title="True Crime",Crimes Cults Killers by A&E
 https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-63c97410187b3c9f3581fdf4.m3u8?X-Plex-Token=sXjxTtNitqQQ7AW7wr7R
+#EXTINF:-1 tvg-id="justicecentral" tvg-chno="438" channel-number="438" tvg-name="Justice Central" tvg-logo="https://watch.cable-tv.workers.dev/logos/justicecentral.png" group-title="True Crime",Justice Central
+https://a-cdn.klowdtv.com/live2/justicecentral_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="lawandcrime" tvg-chno="439" channel-number="439" tvg-name="Law&Crime" tvg-logo="https://watch.cable-tv.workers.dev/logos/lawandcrime.png" group-title="True Crime",Law&Crime
 https://d7fab335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGF3YW5kQ3JpbWUtMV9ITFM/playlist-absolute_scte_v2.m3u8
 #EXTINF:-1 tvg-id="badgirlsclub" tvg-chno="506" channel-number="506" tvg-name="Bad Girls Club" tvg-logo="https://watch.cable-tv.workers.dev/logos/badgirlsclub.png" group-title="Reality",Bad Girls Club
@@ -657,6 +663,8 @@ https://dbrb49pjoymg4.cloudfront.net/10001/99951563/hls/playlist.m3u8?ads.xumo_c
 https://6c849fb3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctbXhfRklGQVBsdXNTcGFuaXNoLTFfSExT/playlist.m3u8
 #EXTINF:-1 tvg-id="beinxtraes" tvg-chno="1012" channel-number="1012" tvg-name="beIN SPORTS XTRA en Español" tvg-logo="https://watch.cable-tv.workers.dev/logos/beinxtraes.png" group-title="Sports",beIN SPORTS XTRA en Español
 https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8
+#EXTINF:-1 tvg-id="galavision" tvg-chno="1013" channel-number="1013" tvg-name="Galavisión" tvg-logo="https://watch.cable-tv.workers.dev/logos/galavision.png" group-title="Spanish",Galavisión
+https://streaming-live-fcdn.api.prd.univisionnow.com/galaeast/galaeast.isml/hls/galaeast.m3u8
 #EXTINF:-1 tvg-id="radionpr" tvg-chno="1100" channel-number="1100" tvg-name="NPR News" tvg-logo="https://watch.cable-tv.workers.dev/logos/radionpr.png" group-title="Radio",NPR News
 https://npr-ice.streamguys1.com/live.mp3
 #EXTINF:-1 tvg-id="radiobbcws" tvg-chno="1101" channel-number="1101" tvg-name="BBC World Service" tvg-logo="https://watch.cable-tv.workers.dev/logos/radiobbcws.png" group-title="Radio",BBC World Service
