@@ -15252,24 +15252,29 @@ turbo a power rangers movie	m	1533	1	Turbo: A Power Rangers Movie	1997
 power rangers	m	1534	1	Power Rangers	2017
 mighty morphin power rangers once and always	m	1535	1	Mighty Morphin Power Rangers: Once & Always	2023
 wwe wrestlemania xx	m	1536	0	WWE WrestleMania XX	2004
-action	g	0	0	Action	698
-adventure	g	1	0	Adventure	369
+spy kids 2 the island of lost dreams	m	1537	1	Spy Kids 2: The Island of Lost Dreams	2002
+spy kids 3 d game over	m	1538	1	Spy Kids 3-D: Game Over	2003
+death race 2	m	1539	0	Death Race 2	2010
+death race 3 inferno	m	1540	0	Death Race 3: Inferno	2013
+death race beyond anarchy	m	1541	0	Death Race: Beyond Anarchy	2018
+action	g	0	0	Action	703
+adventure	g	1	0	Adventure	371
 animation	g	2	1	Animation	336
-comedy	g	3	0	Comedy	1089
-crime	g	4	0	Crime	314
+comedy	g	3	0	Comedy	1091
+crime	g	4	0	Crime	317
 documentary	g	5	0	Documentary	127
 drama	g	6	0	Drama	761
-family	g	7	1	Family	299
+family	g	7	1	Family	301
 fantasy	g	8	0	Fantasy	304
 horror	g	9	0	Horror	244
 music	g	10	0	Music	154
 mystery	g	11	0	Mystery	134
 reality	g	12	0	Reality	131
 romance	g	13	0	Romance	281
-sci fi	g	14	0	Sci-Fi	374
+sci fi	g	14	0	Sci-Fi	376
 sports	g	15	0	Sports	159
 talk and variety	g	16	0	Talk & Variety	48
-thriller	g	17	0	Thriller	344
+thriller	g	17	0	Thriller	347
 war	g	18	0	War	73
 western	g	19	0	Western	28
 kids	g	20	1	Kids	441
