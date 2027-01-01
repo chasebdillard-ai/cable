@@ -485,6 +485,41 @@ def sync(cfg):
     print("buyers written:", len(buyers), "early access:", early, "launched:", launched, "build:", out["build"])
 
 
+def preorders(cfg):
+    """Read-only (2027-01-01, Chase delay): list game + add-on payments since env SINCE (default 2027-01-01T05:00:00Z =
+    midnight ET Jan 1) with masked email, amount, status and refund state. Changes nothing (no store write)."""
+    since = os.environ.get("SINCE", "").strip() or "2027-01-01T05:00:00Z"
+    pays = fetch_payments(cfg["location"], since)
+    aprice = int(cfg.get("addon_price_cents") or 150)
+    gp = game_prices(cfg)
+    cand = [p for p in pays if p.get("amount_money", {}).get("amount") in gp | {aprice}]
+    orders = fetch_orders(cfg["location"], [p.get("order_id") for p in cand])
+
+    def mask(e):
+        e = norm_email(e)
+        if not e: return "(no email)"
+        u, d = e.split("@", 1)
+        return (u[:1] + "***" + (u[-1:] if len(u) > 2 else "")) + "@" + d
+
+    print("payments at location %s since %s: %d total" % (cfg["location"], since, len(pays)))
+    n_game = n_paid = 0
+    for p in pays:
+        amt = (p.get("amount_money") or {}).get("amount")
+        kind = "game" if (amt in gp and is_item_payment(p, cfg, orders)) else ("addon" if amt == aprice and addon_of(p, cfg, orders) else "other")
+        e = p.get("buyer_email_address")
+        if not e and p.get("customer_id") and kind != "other":
+            _, cu = sq("GET", "customers/" + p["customer_id"], soft=True)
+            e = ((cu or {}).get("customer") or {}).get("email_address")
+        ok = paid(p, cfg, amt)
+        if kind == "game":
+            n_game += 1; n_paid += ok
+        print("  %s | %s | $%.2f %s | status=%s card=%s | refunded=$%.2f | paid_unrefunded=%s | email=%s | receipt=%s" % (
+            p.get("created_at"), kind, (amt or 0) / 100, (p.get("amount_money") or {}).get("currency"), p.get("status"),
+            (p.get("card_details") or {}).get("status"), ((p.get("refunded_money") or {}).get("amount") or 0) / 100, ok,
+            mask(e) if kind != "other" else "-", (p.get("receipt_number") or "")[:2] + "**" if p.get("receipt_number") else "-"))
+    print("SUMMARY game payments since %s: %d; paid+unrefunded: %d" % (since, n_game, n_paid))
+
+
 def selftest():
     """Known-answer vector shared with the game site's purchase page (site/purchase/store-verify.test.js)."""
     k, bid = derive(" Test.Buyer@Example.com ", "ab-12")
@@ -499,4 +534,4 @@ if __name__ == "__main__":
         print("::warning::SQUARE_ACCESS_TOKEN not set"); sys.exit(0)
     c = load_cfg()
     {"diagnose": diagnose, "create-location": create_location, "create-link": create_link,
-     "create-addon-links": create_addon_links, "set-price": set_price, "sync": sync}[mode](c)
+     "create-addon-links": create_addon_links, "set-price": set_price, "sync": sync, "preorders": preorders}[mode](c)

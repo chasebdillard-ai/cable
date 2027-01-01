@@ -24,9 +24,9 @@
   "long_url": "https://checkout.square.site/merchant/ML2FN7N9JWGJW/order/OqwGs8waFObc4TGoRRqt4oSvSLdZY",
   "order_template_id": "OqwGs8waFObc4TGoRRqt4oSvSLdZY",
   "link_created_at": "2026-12-27T20:45:44Z",
-  "launch": "2027-02-14T05:00:00Z",
+  "launch": "2027-04-14T04:00:00Z",
   "launch_note": "Launch Sun Feb 14, 2027 12:00 AM ET. Before it, paid buyers (pre-orders) are recorded but their sealed entry holds no download links; the first sync at/after launch (cron every 15 min) seals the links in. Site mode (off/preorder/live) is site/store.json in game-by-cable.",
-  "early_access": "2027-02-12T05:00:00Z",
+  "early_access": "2027-04-12T04:00:00Z",
   "early_access_note": "Oath Keeper Pack (Chase 2026-12-27): pre-order buyers (paid before launch) get download links from Fri Feb 12, 2027 12:00 AM ET (05:00Z), 48 hours early; everyone else from launch. Pre-order entries also hold an Oath Keeper redeem code and the digital extras (soundtrack zip + art book PDF).",
   "addon_price_cents": 150,
   "addon_item_prefix": "GAME by Cable | SILENT OATH – ",
@@ -149,5 +149,6 @@
     }
   },
   "extras_note": "Digital extras (Oath Keeper Pack / soundtrack + art book add-ons): prerelease so-extras-2026-12-27 of game-by-cable (public repo, so concealment only, like the builds). Re-upload with game-by-cable workflow so-extras-upload.yml from the so-extras branch.",
-  "price_set_at": "2026-12-28T00:43:23Z"
+  "price_set_at": "2026-12-28T00:43:23Z",
+  "delay_note": "2027-01-01 1:07 AM ET (Chase): game delayed 2 months; launch Sun Feb 14 -> Wed Apr 14, 2027 12:00 AM ET (04:00Z, EDT); pre-order early access moved with it to Mon Apr 12, 2027 12:00 AM ET (04:00Z). Pre-orders taken down on the site (game-by-cable site/store.json mode off). Payment link left active (not linked from the site)."
 }
