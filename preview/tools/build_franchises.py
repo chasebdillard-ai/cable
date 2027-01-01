@@ -92,6 +92,8 @@ CHAINS = [
   ("ultimate-avengers", "Ultimate Avengers (animated)", R, [("Ultimate Avengers", 2006), ("Ultimate Avengers 2", 2006)]),
   ("captain-america-1979", "Captain America (1979 TV films)", R, [("Captain America", 1979), ("Captain America II: Death Too Soon", 1979)]),
   ("ernest", "Ernest (release order)", R, [("Ernest Goes to Camp", 1987), ("Ernest Saves Christmas", 1988), ("Ernest Goes to Jail", 1990)]),
+  ("spy-kids", "Spy Kids collection (release order; Armageddon 2023 is a reboot)", R, [("Spy Kids", 2001), ("Spy Kids 2: The Island of Lost Dreams", 2002), (["Spy Kids 3-D: Game Over", "Spy Kids 3: Game Over"], 2003), (["Spy Kids: All the Time in the World", "Spy Kids: All the Time in the World in 4D"], 2011), ("Spy Kids: Armageddon", 2023)]),
+  ("death-race-sequels", "Death Race 2, 3: Inferno, Beyond Anarchy (Chase: chain 2 -> 3 -> 4)", R, [("Death Race 2", 2010), ("Death Race 3: Inferno", 2013), ("Death Race: Beyond Anarchy", 2018)]),
 ]
 
 def norm(s):

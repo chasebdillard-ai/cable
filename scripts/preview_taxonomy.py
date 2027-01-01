@@ -239,6 +239,7 @@ CURATION = {
     # ---- Kids & Family, Movies (automatic rating rule + these)
     "movies/kids": {
         "add": [  # family films with no rating on Wikidata: Disney Channel / Nickelodeon originals, studio kids films
+            "Spy Kids (2001)", "Spy Kids 2: The Island of Lost Dreams (2002)", "Spy Kids 3-D: Game Over (2003)", "Spy Kids: All the Time in the World (2011)",  # PG, added Dec 31 2026
             "16 Wishes", "A Ring of Endless Light", "Alley Cats Strike", "Brink!", "Cadet Kelly", "Can of Worms", "Cow Belles",
             "Double Teamed", "Full-Court Miracle", "Geek Charming", "Genius", "Get a Clue", "Gotta Kick It Up!", "Halloweentown",
             "Halloweentown II: Kalabar's Revenge", "Halloweentown High", "Return to Halloweentown", "Hatching Pete", "Horse Sense",

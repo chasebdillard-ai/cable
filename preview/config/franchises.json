@@ -1960,6 +1960,60 @@
      "ci": null
     }
    ]
+  },
+  {
+   "id": "spy-kids",
+   "title": "Spy Kids collection (release order; Armageddon 2023 is a reboot)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Spy Kids",
+     "y": 2001,
+     "ci": 115513
+    },
+    {
+     "t": "Spy Kids 2: The Island of Lost Dreams",
+     "y": 2002,
+     "ci": 115508
+    },
+    {
+     "t": "Spy Kids 3-D: Game Over",
+     "y": 2003,
+     "ci": 115509
+    },
+    {
+     "t": "Spy Kids: All the Time in the World",
+     "y": 2011,
+     "ci": 115514
+    },
+    {
+     "t": "Spy Kids: Armageddon",
+     "y": 2023,
+     "ci": null
+    }
+   ]
+  },
+  {
+   "id": "death-race-sequels",
+   "title": "Death Race 2, 3: Inferno, Beyond Anarchy (Chase: chain 2 -> 3 -> 4)",
+   "order": "release",
+   "films": [
+    {
+     "t": "Death Race 2",
+     "y": 2010,
+     "ci": 115510
+    },
+    {
+     "t": "Death Race 3: Inferno",
+     "y": 2013,
+     "ci": 115511
+    },
+    {
+     "t": "Death Race: Beyond Anarchy",
+     "y": 2018,
+     "ci": 115512
+    }
+   ]
   }
  ],
  "next": {
@@ -2104,6 +2158,11 @@
   "66755": 66756,
   "81439": 81440,
   "81431": 81432,
-  "66307": 66344
+  "66307": 66344,
+  "115513": 115508,
+  "115508": 115509,
+  "115509": 115514,
+  "115510": 115511,
+  "115511": 115512
  }
 }
