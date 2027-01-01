@@ -46,7 +46,8 @@
 
   var ICO = {
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
-    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>'
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+    kbd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>'
   };
 
   function page(inner, cls) {
@@ -80,7 +81,12 @@
         '<div class="btns"><button type="button" class="btn sec" data-a="up">Create Account</button></div>' +
         '<p class="acc5-msg" aria-live="polite"></p></form>' +
         (tv ? "" : '<div class="btns acc5-btns"><a class="btn sec" href="#/account/phone" id="acc-phone">' + ICO.phone + "Sign in a TV with this phone</a></div>") });
-    var f = X.$("#acc-form"), m = X.$(".acc5-msg", f), busy = 0;
+    wireForm(X.$("#acc-form"));
+    focus();
+  }
+  /* Sign In / Forgot password / Create Account on a form made with field() (Sign In page and the TV phone sign-in page) */
+  function wireForm(f) {
+    var m = X.$(".acc5-msg", f), busy = 0;
     function say(t) { m.textContent = t; }
     function run(a) {
       if (busy) return;
@@ -97,7 +103,7 @@
       }
       if (!raw || pw.length < 6) { say("Enter your email/phone and a password (6+ characters)."); return; }
       busy = 1; say("Please wait\u2026");
-      (a === "in" ? post("login", { email: id, password: pw }) : post("signup", { email: id, password: pw, data: { display_name: f.nm.value || raw.split("@")[0], signup_site: "cable" } })).then(function (r) {
+      (a === "in" ? post("login", { email: id, password: pw }) : post("signup", { email: id, password: pw, data: { display_name: (f.nm && f.nm.value) || raw.split("@")[0], signup_site: "cable" } })).then(function (r) {
         busy = 0;
         if (r.ok && r.j.access_token && r.j.user) { save(r.j); say("\u2714 Welcome!"); X.toast("Welcome!"); reload(); return; }
         say(errOf(r, "Sign in didn't work. Check your details."));
@@ -112,7 +118,6 @@
       try { x.blur(); } catch (er) {}
       var a = x.name === "nm" ? "up" : "in", b = X.$('[data-a="' + a + '"]', f); if (b) b.focus(); run(a);
     });
-    focus();
   }
   function viewPassword() {
     var s = sess(); if (!s) { location.replace("#/account"); return; }
@@ -155,16 +160,55 @@
         b: '<div class="btns acc5-btns"><a class="btn pri" href="https://watch.cable-tv.workers.dev/link/" target="_blank" rel="noopener" data-first>Open the TV link page</a><a class="btn sec" href="#/account">Back to Account</a></div>' });
       return focus();
     }
-    page({ h: "Sign in with your phone", p: "Scan the QR code with your phone, or go to the link and type the code. You sign in on your phone; nothing is typed with the remote.",
-      b: '<div class="acc5-tvl" id="acc-tvl"><p class="acc5-note">Loading\u2026</p></div><div class="btns acc5-btns"><button type="button" class="btn sec" id="acc-new" data-first>Get a new code</button><a class="btn sec" href="#/account">Back</a></div>' });
-    var box = X.$("#acc-tvl");
+    /* TV (2027-01-01 fix): the QR, the code, the buttons and a way to type email + password all fit on the first screen at any TV size or
+       text zoom (Android TV WebViews scale text with the system font size). The buttons sit beside the code inside the panel; fitPhone()
+       steps the panel down (.pf1..pf5) until the last button is on screen; the email/password form follows right below and D-pad DOWN or
+       "Type email & password" reaches it. Before, the panel had a fixed 330-px QR + 70-px code boxes, so on a 960x540 WebView with
+       larger text the steps were squeezed into a narrow right column and the page scrolled the QR and code off the top. */
+    var BTN = '<div class="btns acc5-btns acc5-phb"><button type="button" class="btn sec" data-ph="new" data-first>Get a new code</button>' +
+      '<button type="button" class="btn sec" data-ph="type">' + ICO.kbd + 'Type email &amp; password</button><a class="btn sec" href="#/account" data-ph="back">Back</a></div>';
+    page({ h: "Sign in with your phone", p: "",
+      b: '<div class="acc5-tvl" id="acc-tvl"><div class="dv5-box tvl5"><div class="dv5-tx"><p class="acc5-note">Loading\u2026</p>' + BTN + '</div></div></div>' +
+        '<form class="acc5-form acc5-man" id="acc-form" autocomplete="on" onsubmit="return false"><h2 class="acc5-h2">Or type it with the remote</h2>' +
+        field("id", "Email or phone", "text", "username") + field("pw", "Password", "password", "current-password") +
+        '<div class="btns"><button type="button" class="btn pri" data-a="in">Sign In</button><button type="button" class="btn sec" data-a="fp">Forgot password?</button><a class="btn sec" href="#/account">Create an account</a></div>' +
+        '<p class="acc5-msg" aria-live="polite"></p></form>' }, "acc5-ph");
+    var pg = X.$(".view .acc5-ph"), box = X.$("#acc-tvl"), form = X.$("#acc-form");
+    pg.setAttribute("data-fscroll", "near");
+    wireForm(form);
+    pg.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ph]"); if (!b) return; var a = b.getAttribute("data-ph");
+      if (a === "new") { e.preventDefault(); if (W.CableTVLogin && W.CableTVLogin.newCode) W.CableTVLogin.newCode(); }
+      else if (a === "type") { e.preventDefault(); var i = form.id; try { i.focus({ preventScroll: true }); } catch (er) { i.focus(); } nearScroll(i); }
+    });
+    var fit = function () { fitPhone(pg); };
     lib("../tvlogin.js", function () { return !!W.CableTVLogin; }).then(function () {
       if (!D.body.contains(box)) return;
-      box.innerHTML = "";
-      W.CableTVLogin.mount(box, { app: "cable", qr: X.U5("../qrcode.js"), onDone: function (n) { X.toast("Welcome, " + n + "!"); LS().setItem(CHK, String(Date.now())); reload(900); } });
-    })["catch"](function () { box.innerHTML = '<p class="acc5-note">Couldn\u2019t load phone sign-in. Check the connection and try again.</p>'; });
-    X.$("#acc-new").onclick = function () { if (W.CableTVLogin && W.CableTVLogin.newCode) W.CableTVLogin.newCode(); };
-    focus();
+      W.CableTVLogin.mount(box, { app: "cable", title: false, buttons: BTN, qr: X.U5("../qrcode.js"), onDraw: fit,
+        onDone: function (n) { X.toast("Welcome, " + n + "!"); LS().setItem(CHK, String(Date.now())); reload(900); } });
+    })["catch"](function () { var n = X.$(".acc5-note", box); if (n) n.textContent = "Couldn\u2019t load phone sign-in. Type your email and password below instead."; fit(); });
+    fit(); focus();
+    var onR = function () { if (!D.body.contains(pg)) return W.removeEventListener("resize", onR); fit(); };
+    W.addEventListener("resize", onR);
+  }
+  /* scroll only as far as needed to show el below the fixed top bar; back to the very top when el fits on the first screen */
+  function nearScroll(el) {
+    var r = el.getBoundingClientRect(), vh = W.innerHeight, t = X.$("#top"), tb = t ? t.getBoundingClientRect().bottom : 0;
+    if (W.scrollY + r.bottom <= vh - 12) W.scrollTo(0, 0);
+    else if (r.top < tb + 8) W.scrollTo(0, W.scrollY + r.top - tb - 16);
+    else if (r.bottom > vh - 12) W.scrollTo(0, W.scrollY + r.bottom - vh + 28);
+  }
+  X.nearScroll = nearScroll;
+  function fitPhone(pg) {
+    if (!pg || !D.body.contains(pg)) return;
+    var L = ["pf1", "pf2", "pf3", "pf4", "pf5"], y0 = W.scrollY;
+    L.forEach(function (c) { pg.classList.remove(c); });
+    var a = D.activeElement, keep = a && pg.contains(a) ? a : null;
+    W.scrollTo(0, 0);
+    function over() { var bs = X.$$(".acc5-phb .btn", pg), last = bs[bs.length - 1], q = X.$(".dv5-qr", pg); if (!last) return false;
+      var b = Math.max(last.getBoundingClientRect().bottom, q ? q.getBoundingClientRect().bottom : 0); return b > W.innerHeight - 10; }
+    for (var i = 0; i < L.length && over(); i++) pg.classList.add(L[i]);
+    if (keep && D.body.contains(keep)) nearScroll(keep); else if (y0) W.scrollTo(0, 0);
   }
   function focus() { var f = X.$(".view [data-first]") || X.$(".view .btn"); if (f && (X.IS_TV || f.tagName !== "INPUT")) try { f.focus({ preventScroll: true }); } catch (e) {} }
   function route(seg) {

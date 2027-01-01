@@ -98,6 +98,7 @@
   function stop() { if (!S) return; try { if (S.relay) S.relay.close(); } catch (e) {} clearInterval(S.tick); S = null; }
   function draw() {
     if (!S || !S.el) return; var o = S.opts, c = S.code;
+    var af = D.activeElement, fk = af && S.el.contains(af) ? (af.getAttribute("data-ph") || af.getAttribute("data-tvl") || "") : null;
     S.el.innerHTML = '<div class="dv5-box tvl5"><div class="dv5-qr tvl5-qr" aria-label="QR code: open the sign-in page on your phone"></div><div class="dv5-tx">' +
       (o.title === false ? "" : "<h2>Sign in with your phone</h2>") +
       '<ol class="dv5-steps"><li>Scan the code with your phone camera, or go to <b>' + esc(shortUrl(o.app)) + "</b></li><li>Enter this code on your phone:</li></ol>" +
@@ -105,6 +106,10 @@
       '<ol class="dv5-steps" start="3"><li>Sign in on your phone. This ' + esc(dev()) + " signs in by itself.</li></ol>" +
       '<div class="dv5-st tvl5-m">' + (S.connected ? "Waiting for your phone\u2026" : "Connecting\u2026") + "</div>" + (o.buttons || "") + "</div></div>";
     X.dev.qr(S.el.querySelector(".tvl5-qr"), linkUrl(o.app));
+    /* the redraw (new code every 10 min / Get a new code) replaced the focused button: focus its new copy so the D-pad is not lost */
+    if (fk !== null) { var nf = fk ? S.el.querySelector('[data-ph="' + fk + '"],[data-tvl="' + fk + '"]') : null; nf = nf || S.el.querySelector("[data-first]") || S.el.querySelector(".btn");
+      if (nf) try { nf.focus({ preventScroll: true }); } catch (e) {} }
+    if (o.onDraw) try { o.onDraw(); } catch (e) {}
   }
   function onMsg(raw) {
     var m; try { m = JSON.parse(raw); } catch (e) { return; }
@@ -145,7 +150,7 @@
   }
   function start(el, opts) {
     stop();
-    if (!W.crypto || !W.crypto.subtle || !W.TextEncoder || !W.WebSocket) { el.innerHTML = '<div class="dv5-st er">Phone sign-in isn\u2019t supported on this device.</div>'; return; }
+    if (!W.crypto || !W.crypto.subtle || !W.TextEncoder || !W.WebSocket) { el.innerHTML = '<div class="dv5-box tvl5"><div class="dv5-tx"><div class="dv5-st er">Phone sign-in isn\u2019t supported on this device.</div>' + ((opts || {}).buttons || "") + "</div></div>"; if ((opts || {}).onDraw) try { opts.onDraw(); } catch (e) {} return; }
     var me = { code: newCode(), born: Date.now(), el: el, opts: opts || {}, seen: Date.now(), seenHi: {}, seenTok: {}, connected: false }; S = me;
     W.crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, false, ["deriveKey"]).then(function (kp) {
       me.priv = kp.privateKey; return W.crypto.subtle.exportKey("raw", kp.publicKey);
@@ -156,7 +161,7 @@
         if (me.el && D.contains(me.el)) me.seen = Date.now(); else if (Date.now() - me.seen > 5000) return stop(); // screen closed
         if (Date.now() - me.born > LIFE) start(me.el, me.opts); // new code every 10 minutes
       }, 1000);
-    }).catch(function () { el.innerHTML = '<div class="dv5-st er">Phone sign-in isn\u2019t available right now. Try again in a minute.</div>'; });
+    }).catch(function () { el.innerHTML = '<div class="dv5-box tvl5"><div class="dv5-tx"><div class="dv5-st er">Phone sign-in isn\u2019t available right now. Try again in a minute.</div>' + (me.opts.buttons || "") + "</div></div>"; if (me.opts.onDraw) try { me.opts.onDraw(); } catch (e) {} });
   }
   var LY = null;
   function openLayer(opts) {

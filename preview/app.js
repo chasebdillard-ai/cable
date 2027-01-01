@@ -599,7 +599,11 @@
     MENU = layer("pf-menu", '<div class="pf-mbox"><div class="pf-mcur">' + avHtml(cur, "sm") + '<div><b>' + esc(cur.name) + "</b><small>" + (cur.kids ? "Kids profile" : "Watching now") + '</small></div><button type="button" class="pf-mini" data-m="edit" data-first>' + PFI.pen + "Edit</button></div>" +
       (others.length ? '<div class="pf-mlist">' + others.map(function (p) { return '<button type="button" class="pf-mi" data-m="sw" data-id="' + esc(p.id) + '">' + avHtml(p, "sm") + "<span>" + esc(p.name) + "</span>" + (p.lock ? '<i class="pf-mlk">' + PFI.lock + "</i>" : "") + "</button>"; }).join("") + "</div>" : "") +
       '<div class="pf-mact">' + (PF.list.length < PF_MAX ? '<button type="button" class="pf-mi" data-m="add"><span class="pf-av sm pf-addav">' + ICON.plus + "</span><span>Add Profile</span></button>" : "") +
-      '<button type="button" class="pf-mi" data-m="manage"><span class="pf-av sm pf-addav">' + PFI.pen + "</span><span>Manage Profiles</span></button></div></div>",
+      '<button type="button" class="pf-mi" data-m="manage"><span class="pf-av sm pf-addav">' + PFI.pen + "</span><span>Manage Profiles</span></button></div>" +
+      /* 2027-01-01: the avatar opens this menu instead of the Me page (#/me), which left My DVR, Downloads, Account, Watch Party ... with no
+         way in from the top bar; link them here */
+      '<div class="pf-mact"><button type="button" class="pf-mi" data-m="go" data-href="#/dvr"><span class="pf-av sm pf-addav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></span><span>My DVR</span></button>' +
+      '<button type="button" class="pf-mi" data-m="go" data-href="#/me"><span class="pf-av sm pf-addav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span>Downloads, Account &amp; more</span></button></div></div>',
       { back: closeMenu });
     MENU.el.addEventListener("click", function (e) {
       var b = e.target.closest("[data-m]"); if (!b) { if (!e.target.closest(".pf-mbox")) closeMenu(); return; }
@@ -607,6 +611,7 @@
       if (m === "edit") editGuard(cur);
       else if (m === "sw") choose(pfGet(b.getAttribute("data-id")));
       else if (m === "add") { var go = function () { editor(null); }; return cur.kids ? needParent("Adding a profile needs the parent PIN.", go) : go(); }
+      else if (m === "go") location.hash = b.getAttribute("data-href");
       else if (m === "manage") { if (cur.kids) return needParent("Managing profiles needs the parent PIN.", function () { openPicker({ manage: true }); }); openPicker({ manage: true }); }
     });
     focusFirst(MENU.el);
@@ -1869,6 +1874,8 @@
     var row = el.closest(".row, .chips, .timebar");
     if (row) { var rr = row.getBoundingClientRect(), er = el.getBoundingClientRect(); if (er.left < rr.left + 40 || er.right > rr.right - 40) row.scrollBy({ left: er.left - rr.left - (rr.width - er.width) / 2.6, behavior: IS_TV ? "auto" : "smooth" }); }
     if (el.closest("#top")) return;
+    /* pages that fit their key controls on the first screen (TV sign-in): scroll only as far as needed, back to the top when it fits */
+    if (el.closest("[data-fscroll=near]") && X.nearScroll) { X.nearScroll(el); return; }
     var r = el.getBoundingClientRect(), vh = W.innerHeight;
     if (el.closest(".hero, .hubhero") || (el.closest(".d-head"))) {
       /* title-page header: keep it at the top, but never leave the focused control (Play / My List / Record / Download / genres) under the
