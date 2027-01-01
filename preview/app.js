@@ -1091,13 +1091,38 @@
     var more = uniq(((it.gen && it.gen[0]) ? it.gen[0].items : []).filter(function (x) { return x.id !== it.id && x.poster; })).slice(0, 20);
     if (more.length) html += '<div class="rails" style="position:relative;z-index:2;margin:0">' + rail("More Like This", posters(more)) + "</div>";
     setView(html, "title");
-    synopsis(it).then(function (s) { var e = $("#d-sum"); if (s && !/[.!?"”)]$/.test(s)) s += "…"; if (e) { e.textContent = s || [it.y || "", (it.gen || []).map(function (g) { return g.t; }).join(", ")].filter(Boolean).join(" · "); sumMore(); } });
+    watchTitleFit();
+    synopsis(it).then(function (s) { var e = $("#d-sum"); if (s && !/[.!?"”)]$/.test(s)) s += "…"; if (e) { e.textContent = s || [it.y || "", (it.gen || []).map(function (g) { return g.t; }).join(", ")].filter(Boolean).join(" · "); sumMore(); fitTitle(); } });
     var r = resumes(), best = null;
     Object.keys(r).forEach(function (ci) { var e = r[ci]; if ((it.t === "s" && e.k === "s" && e.ref === it.k) || (it.t === "m" && +ci === it.ci)) if (!best || e.t > best.t) { best = e; best.ci = +ci; } });
     if (best) { var pb = $("#d-play span"); if (pb) pb.textContent = "Resume" + (it.t === "s" && best.su ? " " + best.su.split(":")[0] : ""); }
     if (it.t === "s") series(it.k).then(function (sd) { renderSeasons(it, sd, best); })["catch"](function () { var s = $("#seasons"); if (s) s.innerHTML = '<p class="count">Episodes are loading slowly. Try again in a moment.</p>'; });
     else J(RV + "odx/mc/" + (it.ci % 32) + ".json").then(function (mc) { var c = mc[it.ci]; var e = $("#cast"); if (c && e) e.innerHTML = '<p class="d-sum" style="margin-top:28px"><b style="color:var(--text)">Starring</b> ' + esc(c.slice(0, 8).join(", ")) + "</p>"; })["catch"](function () {});
   }
+  /* TV title pages (2027-01-01): the action buttons must be fully on screen without scrolling. app.css sizes the header to the screen
+     height; if the buttons still end below the fold (long titles, 2 button rows, Large text, overscan-trimmed WebViews) add .fit1..fit4
+     one at a time (shorter synopsis, smaller title, tighter padding, slimmer buttons). Re-run as the synopsis / Record / Download arrive. */
+  var FITN = 4;
+  function fitTitle(reset) {
+    if (!IS_TV || W.innerWidth <= 760) return;
+    var d = $(".view .detail"), bs = d && $(".d-head .btns", d); if (!d || !bs) return;
+    if (reset) for (var i = 1; i <= FITN; i++) d.classList.remove("fit" + i);
+    if ($("#d-sum.open")) return;
+    function low() { var m = 0; $$(".btn", bs).forEach(function (b) { if (b.hidden || !b.offsetParent) return; var r = b.getBoundingClientRect(); if (r.height) m = Math.max(m, r.bottom + W.scrollY); }); return m; }
+    var lim = W.innerHeight - Math.max(14, W.innerHeight * .035), n = 0;
+    while (n < FITN && d.classList.contains("fit" + (n + 1))) n++;
+    while (low() > lim && n < FITN) { n++; d.classList.add("fit" + n); }
+    sumMore();
+    var a = D.activeElement; if (a && a !== D.body && a.closest && a.closest(".d-head")) focusEl(a, true);
+  }
+  X.fitTitle = fitTitle;
+  function watchTitleFit() {
+    if (!IS_TV) return;
+    [0, 250, 900, 2500].forEach(function (t) { setTimeout(function () { fitTitle(); }, t); });
+    var h = $(".view .d-head");
+    if (h && W.ResizeObserver) { var ro = new ResizeObserver(function () { if (!D.body.contains(h)) return ro.disconnect(); clearTimeout(fitTitle.t); fitTitle.t = setTimeout(function () { fitTitle(); }, 60); }); ro.observe($(".btns", h) || h); }
+  }
+  W.addEventListener("resize", function () { clearTimeout(fitTitle.r); fitTitle.r = setTimeout(function () { fitTitle(true); }, 150); });
   /* synopsis clamps to a few lines; "More" opens it when it is actually cut off (re-checked on resize / fold) */
   function sumMore() {
     var e = $("#d-sum"); if (!e) return;
@@ -1845,8 +1870,13 @@
     if (row) { var rr = row.getBoundingClientRect(), er = el.getBoundingClientRect(); if (er.left < rr.left + 40 || er.right > rr.right - 40) row.scrollBy({ left: er.left - rr.left - (rr.width - er.width) / 2.6, behavior: IS_TV ? "auto" : "smooth" }); }
     if (el.closest("#top")) return;
     var r = el.getBoundingClientRect(), vh = W.innerHeight;
-    if (el.closest(".hero, .hubhero") || (el.closest(".d-head"))) { W.scrollTo({ top: 0, behavior: quiet || IS_TV ? "auto" : "smooth" }); return; }
-    if (r.top < vh * 0.22 || r.bottom > vh * 0.85) W.scrollTo({ top: W.scrollY + r.top - vh * 0.36, behavior: IS_TV ? "auto" : "smooth" });
+    if (el.closest(".hero, .hubhero") || (el.closest(".d-head"))) {
+      /* title-page header: keep it at the top, but never leave the focused control (Play / My List / Record / Download / genres) under the
+         fold; scroll just far enough to show it with padding (2027-01-01, Shield: buttons were cut off and DOWN seemed to skip them) */
+      var y0 = W.scrollY + r.bottom - (vh - Math.max(24, vh * .06)), y = el.closest(".d-head") && y0 > 0 ? Math.min(y0, W.scrollY + r.top - 20) : 0;
+      W.scrollTo({ top: Math.max(0, y), behavior: quiet || IS_TV ? "auto" : "smooth" }); return; }
+    /* tall items (posters at Large text on a 540-px TV) get less top offset so their bottom edge stays on screen too */
+    if (r.top < vh * 0.22 || r.bottom > vh * 0.85) W.scrollTo({ top: W.scrollY + r.top - Math.max(Math.min(vh * 0.36, vh - r.height - 24), 0), behavior: IS_TV ? "auto" : "smooth" });
   }
   function move(dir) {
     var cur = D.activeElement;

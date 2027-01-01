@@ -17,9 +17,9 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://watch.cable-tv.workers.dev/brand/icons/og.png?v=p1">
 <!-- launch 2026-12-31: open tabs of the old app (livesync.js) see this as a new build and reload into Prism at a safe moment -->
-<meta name="cable-live" content="preview/app.js?v=7e8bf47d">
+<meta name="cable-live" content="preview/app.js?v=554099c5">
 <meta name="cable-app" content="prism">
-<meta name="cable-build" content="202612312030"><!-- YYYYMMDDHHMM ET of the build; bump it when a push must be targetable by tvsignal.json "build_below" (preview/x/tvcheck.js) -->
+<meta name="cable-build" content="202612312230"><!-- YYYYMMDDHHMM ET of the build; bump it when a push must be targetable by tvsignal.json "build_below" (preview/x/tvcheck.js) -->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="brand/icons/icon.svg?v=p1">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icons/favicon-32.png?v=p1">
@@ -42,7 +42,7 @@ d.setAttribute("data-palette","5");d.setAttribute("data-logo","3");/* site root:
 if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_dev","0");})();
 </script>
 <link rel="stylesheet" href="preview/brand/brand.css?v=9e02d873">
-<link rel="stylesheet" href="preview/app.css?v=3dc3b2dc">
+<link rel="stylesheet" href="preview/app.css?v=37d3327f">
 <link rel="stylesheet" href="preview/brand/themes.css?v=b1a53c45">
 <link rel="stylesheet" href="preview/x/x.css?v=ae7dd663">
 <link rel="stylesheet" href="perks.css?v=d2dee36c">
@@ -83,7 +83,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="preview/x/base.js?v=e9f2ab53" defer></script>
 <script src="perks.js?v=81a7a08e" defer></script>
 <script src="ext.js?v=0f740381" defer></script>
-<script src="preview/app.js?v=7e8bf47d" defer></script>
+<script src="preview/app.js?v=554099c5" defer></script>
 <script src="preview/x/tvback.js?v=08ad296b" defer></script>
 <script src="preview/x/remotekeys.js?v=07d003cc" defer></script>
 <script src="preview/x/tvresume.js?v=f54b1e90" defer></script>
@@ -132,7 +132,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="preview/x/mfp.js?v=046886a4" defer></script>
 <script src="preview/x/guidex.js?v=2274af30" defer></script>
 <script src="preview/x/bug.js?v=21050d97" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=09eda42c").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=1f674472").catch(function () {}); });</script>
 <script>/* Prism at the root (2026-12-31): a screen left open (TV apps, home-screen app) picks up a new build: every 15 min while visible it
    compares the ?v= files the page names; when they changed and nothing is playing or open on top, it reloads. ES5.
    A "Who's watching?" picker nobody touched for 10 min counts as idle (2026-12-31 launch fix, so TVs left on it update too). */

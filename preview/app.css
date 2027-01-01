@@ -798,3 +798,39 @@ html.tv .pf-tile { --s: 190px; } html.tv .pf-scr h1 { font-size: 60px; }
 @media (max-height: 500px) and (max-width: 1000px) { .eoe { bottom: 70px; } .eoe-card { width: 240px; display: block; } .eoe-art { aspect-ratio: 21/9; } }
 html.tv .eoe-card { width: 400px; } html.tv .eoe-b .btn { height: 56px; font-size: 17px; }
 @media (prefers-reduced-motion: reduce) { .eoe { transition: none; } .eoe-ring .pr { transition: none; } }
+
+/* ==========================================================================
+   TV TITLE PAGE FIT (2027-01-01): on TV-class screens (Shield / Fire TV / Google TV / Xbox / Samsung, 1920x1080, 1280x720, 960x540 and
+   overscan-trimmed viewports) the Play / My List / Record / Download buttons always sit fully above the fold. The hero, title, poster and
+   synopsis size to the screen height; app.js fitTitle() tightens further (.fit1..fit4) if the buttons still don't fit. Phones (incl. the
+   Cable Android app on a phone, which is html.tv) keep the phone layout.
+   ========================================================================== */
+@media (min-width: 761px) {
+  html.tv .detail { --pbw: min(clamp(200px, 28vw, 420px), calc((100vh - var(--top-h) - var(--safe-t) - 56px) * .667)); }
+  html.tv .detail .d-in { padding-top: calc(var(--top-h) + var(--safe-t) + clamp(10px, 5vh, 72px)); }
+  html.tv .detail.nobg .d-in { padding-top: calc(var(--top-h) + var(--safe-t) + clamp(8px, 4vh, 56px)); }
+  html.tv .d-head { gap: clamp(20px, 3vw, 40px); }
+  html.tv .d-post { width: min(clamp(150px, 17vw, 260px), calc((100vh - var(--top-h) - var(--safe-t) - 90px) * .667)); }
+  html.tv .d-pbig { width: var(--pbw); top: calc(var(--top-h) + var(--safe-t) + clamp(8px, 3vh, 28px)); }
+  html.tv .detail.nobg .d-head > div:last-child, html.tv .detail.nobg #cast { max-width: calc(100% - var(--pbw) - 4vw - 24px); }
+  html.tv .d-head .kicker { margin-bottom: clamp(6px, 1.2vh, 14px); }
+  html.tv .d-title { font-size: clamp(30px, min(4.8vw, 8.2vh), 76px); }
+  html.tv .d-title.tlogo img { max-height: clamp(56px, 13vh, 150px); }
+  html.tv .d-title.tlogo img.wide { max-height: clamp(40px, 8vh, 88px); }
+  html.tv .d-title.tlogo img.tall { max-height: clamp(70px, 16vh, 180px); }
+  html.tv .d-head .hero-meta { margin-top: clamp(6px, 1.4vh, 14px); }
+  html.tv .d-sum { margin-top: clamp(8px, 1.6vh, 16px); font-size: clamp(15px, 2.9vh, 19px); line-height: 1.5; -webkit-line-clamp: 3; }
+  html.tv .d-more { min-height: 38px; margin: 2px 0 -6px; }
+  html.tv .d-head .btns { margin-top: clamp(10px, 2vh, 22px); }
+  html.tv .d-gen { margin-top: 10px; }
+  /* fitTitle() levels, added one at a time while the buttons still end below the fold */
+  html.tv .detail.fit1 .d-sum:not(.open) { -webkit-line-clamp: 2; }
+  html.tv .detail.fit2 .d-head .kicker { display: none; }
+  html.tv .detail.fit2 .d-title { font-size: clamp(26px, min(3.8vw, 6.4vh), 60px); }
+  html.tv .detail.fit2 .d-title.tlogo img { max-height: clamp(44px, 9vh, 110px); }
+  html.tv .detail.fit3 .d-sum:not(.open) { -webkit-line-clamp: 1; }
+  html.tv .detail.fit3 .d-in { padding-top: calc(var(--top-h) + var(--safe-t) + 6px); }
+  html.tv .detail.fit3 .d-head .btns { margin-top: 10px; }
+  html.tv .detail.fit4 .d-head .btns .btn { height: 44px; padding: 0 18px; }
+  html.tv .detail.fit4 .d-more { min-height: 30px; }
+}
