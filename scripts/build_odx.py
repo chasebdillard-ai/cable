@@ -103,17 +103,44 @@ def series_of(c):
         elif len(ids) >= 2 or SE.match(v[ids[0]][1]):
             out.append({"n": key[3], "src": key[1], "v": ids})
     # merge same-name series across networks? keep separate (different channel libraries), but name-merge identical names
+    def fold(ss):
+        # the real series (catalog show) stays the base; a channel's loose copy of an episode the series already
+        # lists (same "| M.D.YYYY" air date in the title) is left out, so the series never shows it twice
+        ss.sort(key=lambda s: ("sh" not in s, -len(s["v"])))
+        base = dict(ss[0]); ids = list(base["v"])
+        seen = {odate(v[i][1]) for i in ids} - {None} if "sh" in base else set()
+        for s in ss[1:]:
+            for i in s["v"]:
+                d = odate(v[i][1]) if "sh" not in s else None
+                if d and d in seen:
+                    continue
+                ids.append(i)
+        base["v"] = sorted(set(ids))
+        return base
     by = defaultdict(list)
     for s in out:
         by[norm(s["n"])].append(s)
-    merged = []
-    for k, ss in by.items():
-        if len(ss) == 1:
-            merged.append(ss[0]); continue
-        ss.sort(key=lambda s: -len(s["v"]))
-        base = dict(ss[0]); base["v"] = sorted(set(i for s in ss for i in s["v"]))
-        merged.append(base)
-    return merged
+    merged = [ss[0] if len(ss) == 1 else fold(ss) for ss in by.values()]
+    # WWF/WWE are one brand across eras (renamed May 2002): "WWF SmackDown!" copies belong with "WWE SmackDown".
+    # Only folds loose title groups into at most one catalog show; two real shows are never merged.
+    bb = defaultdict(list)
+    for s in merged:
+        bb[re.sub(r"^(wwf|wwe) ", "", norm(s["n"]))].append(s)
+    final = []
+    for ss in bb.values():
+        if len(ss) == 1 or sum(1 for s in ss if "sh" in s) > 1:
+            final.extend(ss)
+        else:
+            final.append(fold(ss))
+    return final
+
+
+ODATE = re.compile(r" \| (\d{1,2})\.(\d{1,2})\.(\d{4})")
+
+
+def odate(t):
+    m = ODATE.search(t or "")
+    return m.groups() if m else None
 
 
 def load_cache(name):
