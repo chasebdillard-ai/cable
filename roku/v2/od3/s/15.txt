@@ -3046,3 +3046,6 @@ spy kids 3 d game over 2003	115509
 death race 2 2010	115510
 death race 3 inferno 2013	115511
 death race beyond anarchy 2018	115512
+spy kids 2001	115513
+spy kids all the time in the world 2011	115514
+punisher war zone 2008	115515

@@ -15257,24 +15257,27 @@ spy kids 3 d game over	m	1538	1	Spy Kids 3-D: Game Over	2003
 death race 2	m	1539	0	Death Race 2	2010
 death race 3 inferno	m	1540	0	Death Race 3: Inferno	2013
 death race beyond anarchy	m	1541	0	Death Race: Beyond Anarchy	2018
-action	g	0	0	Action	703
-adventure	g	1	0	Adventure	371
+spy kids	m	1542	1	Spy Kids	2001
+spy kids all the time in the world	m	1543	1	Spy Kids: All the Time in the World	2011
+punisher war zone	m	1544	0	Punisher: War Zone	2008
+action	g	0	0	Action	706
+adventure	g	1	0	Adventure	373
 animation	g	2	1	Animation	336
-comedy	g	3	0	Comedy	1091
-crime	g	4	0	Crime	317
+comedy	g	3	0	Comedy	1093
+crime	g	4	0	Crime	318
 documentary	g	5	0	Documentary	127
 drama	g	6	0	Drama	761
-family	g	7	1	Family	301
+family	g	7	1	Family	303
 fantasy	g	8	0	Fantasy	304
 horror	g	9	0	Horror	244
 music	g	10	0	Music	154
 mystery	g	11	0	Mystery	134
 reality	g	12	0	Reality	131
 romance	g	13	0	Romance	281
-sci fi	g	14	0	Sci-Fi	376
+sci fi	g	14	0	Sci-Fi	378
 sports	g	15	0	Sports	159
 talk and variety	g	16	0	Talk & Variety	48
-thriller	g	17	0	Thriller	347
+thriller	g	17	0	Thriller	348
 war	g	18	0	War	73
 western	g	19	0	Western	28
 kids	g	20	1	Kids	441
