@@ -40,7 +40,9 @@
   function dur(sec) { var m = Math.round(sec / 60); return m >= 60 ? Math.floor(m / 60) + "h" + (m % 60 ? " " + m % 60 + "m" : "") : m + "m"; }
   function jget(k, d) { try { var v = JSON.parse(LS.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } }
   function jset(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function toast(msg) { var t = D.createElement("div"); t.className = "toast"; t.textContent = msg; D.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  function toast(msg) { var t = D.createElement("div"); t.className = "toast"; t.textContent = msg; fsHost().appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  /* while the player is full screen (desktop: requestFullscreen on #player-root) only that element is drawn, so dialogs, sheets and toasts go inside it */
+  function fsHost() { var f = D.fullscreenElement || D.webkitFullscreenElement || D.mozFullScreenElement; return f && f !== D.documentElement && f !== D.body && f.appendChild && f.tagName !== "VIDEO" ? f : D.body; }
   /* 2026-12-31 extension API: feature modules (x/*.js, loaded after this file) register routes, Settings sections and
      player hooks here and get the app's helpers. Events on window: p5:play {kind:"live"|"vod", chId, ci, title}, p5:prog
      {chId, title, s, e} (live program change), p5:close, p5:ready. */
@@ -387,7 +389,7 @@
   function layer(cls, html, opts) {
     opts = opts || {};
     var el = D.createElement("div"); el.className = "pfl " + cls; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
-    el.innerHTML = html; D.body.appendChild(el); D.body.classList.add("noscroll");
+    el.innerHTML = html; fsHost().appendChild(el); D.body.classList.add("noscroll");
     var L = { el: el, back: opts.back, keys: opts.keys, close: function () { var i = LAYERS.indexOf(L); if (i >= 0) LAYERS.splice(i, 1); el.classList.add("out"); setTimeout(function () { el.remove(); }, 200); if (!LAYERS.length && !P) D.body.classList.remove("noscroll"); var t = LAYERS[LAYERS.length - 1]; if (t) focusFirst(t.el); else if (IS_TV) { var f = $(".view .btn, .view .card, .view .grow"); if (f) focusEl(f, true); } } };
     LAYERS.push(L); requestAnimationFrame(function () { el.classList.add("in"); });
     return L;
@@ -1169,6 +1171,12 @@
     $("#me-sw").onclick = function () { openPicker({}); };
     $("#me-ed").onclick = function () { editGuard(pfCur()); };
   }
+  /* 2026-12-31: Settings > Profiles (the old app's Settings had Switch / Manage profiles; Prism kept them only on the profile page) */
+  X.settings.push({ id: "profiles", title: "Profiles", order: 6, rows: function () {
+    var cur = pfCur();
+    return [{ label: "Switch Profile", sub: "Watching as " + cur.name + (cur.kids ? " (Kids)" : ""), value: PF.list.length + " of " + PF_MAX, id: "set-pfsw", act: function () { openPicker({}); } },
+      { label: "Edit Profile", sub: "Name, picture, Kids and PIN lock for " + cur.name, id: "set-pfed", act: function () { editGuard(pfCur()); } }];
+  } });
 
 
   /* ---------- live guide ---------- */
@@ -1857,7 +1865,9 @@
     if (best) focusEl(best);
     else if (dir === "up" && !cur.closest("#top")) { var n = $("#top .nav a.on") || $("#top .nav a"); if (n && visible(n)) focusEl(n); }
   }
-  var KEYS = { 37: "left", 38: "up", 39: "right", 40: "down", 13: "ok", 27: "back", 8: "back", 10009: "back", 461: "back", 166: "back", 4: "back", 33: "chup", 34: "chdn", 427: "chup", 428: "chdn", 415: "pp", 19: "pp", 179: "pp", 32: "space", 412: "rw", 417: "ff" };
+  var KEYS = { 37: "left", 38: "up", 39: "right", 40: "down", 13: "ok", 27: "back", 8: "back", 10009: "back", 461: "back", 166: "back", 4: "back", 33: "chup", 34: "chdn", 427: "chup", 428: "chdn", 415: "pp", 19: "pp", 179: "pp", 32: "space", 412: "rw", 417: "ff",
+    /* Xbox (Edge on Xbox) controller keys, when the browser sends them as key presses: A, B, D-pad, left stick */
+    195: "ok", 196: "back", 203: "up", 204: "down", 205: "left", 206: "right", 211: "up", 212: "down", 213: "right", 214: "left" };
   D.addEventListener("keydown", function (e) {
     var k = KEYS[e.keyCode]; if (!k) return;
     var inInput = /^(INPUT|TEXTAREA)$/.test(D.activeElement && D.activeElement.tagName);
@@ -1868,6 +1878,10 @@
       wake();
       if (k === "back") { e.preventDefault(); return goBack(); }
       if (k === "pp" || k === "space") { e.preventDefault(); return togglePause(); }
+      /* 2026-12-31: TV remotes / Xbox / the Android app: LEFT while watching live TV opens the guide, like the old app (its LEFT opened the
+         channel list). Only when the player controls are not in use (hidden, or no control focused); on a control LEFT still moves along
+         the controls. On Demand keeps LEFT = back 10 s, and behind-live time-shift keeps LEFT = back 30 s (X.pkeys above). */
+      if (P.live && IS_TV && k === "left" && (P.el.classList.contains("idle") || !D.activeElement.closest(".p-ui"))) { e.preventDefault(); return act("guide"); }
       if (P.live && (k === "chup" || k === "up") && !D.activeElement.closest(".p-ui")) { e.preventDefault(); return chStep(1); }
       if (P.live && (k === "chdn" || k === "down") && !D.activeElement.closest(".p-ui")) { e.preventDefault(); return chStep(-1); }
       if (!P.live && (k === "left" || k === "rw") && (!D.activeElement.closest(".p-ui") || D.activeElement.id === "scrub")) { e.preventDefault(); return seekTo(P.v.currentTime - 10); }

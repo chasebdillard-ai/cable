@@ -178,7 +178,81 @@
   /* keep the focused Settings row after a re-render (TV remotes) */
   (function () { var orig2 = X.renderSettings; X.renderSettings = function () { var id = D.activeElement && D.activeElement.id; orig2(); if (id) { var b = D.getElementById(id); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} } }; })();
 
-  X.px = { plus: plus, nag: nag, addQuick: addQuick, addAct: addAct, paint: paintQuick, sheet: sheet, rd: rd, wr: wr, cc: function () { return CC.on; }, ccApply: ccApply,
+  /* ---------- player Settings (gear) + Full screen (2026-12-31) ----------
+     The old app's player bar had Settings and Full screen buttons; Prism's player only had CC and More, so viewers read it as
+     "no settings in the player". The gear opens the player's settings: Quality (hls.js levels, Auto by default), captions and
+     caption style, Sleep timer, Data Saver, Full screen where the browser has it, and "All settings" (the Settings page).
+     Full screen is the whole player (#player-root, like x/bug.js dblclick / F) so the controls, sheets and toasts stay on screen. */
+  var SVG2 = {
+    set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+    fs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    fsx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+  };
+  function fsEl() { return D.fullscreenElement || D.webkitFullscreenElement || D.mozFullScreenElement || null; }
+  function fsRoot() { return D.getElementById("player-root"); }
+  function fsAble() { var r = fsRoot(); return !X.IS_TV && !!(r && (r.requestFullscreen || r.webkitRequestFullscreen || r.mozRequestFullScreen)) && D.fullscreenEnabled !== false; }
+  function fsToggle() {
+    var r = fsRoot(); if (!r) return;
+    try {
+      if (fsEl()) { var x = D.exitFullscreen || D.webkitExitFullscreen || D.mozCancelFullScreen; if (x) { var q = x.call(D); if (q && q["catch"]) q["catch"](function () {}); } }
+      else { var f = r.requestFullscreen || r.webkitRequestFullscreen || r.mozRequestFullScreen; var p = f.call(r); if (p && p["catch"]) p["catch"](function () { X.toast("Full screen isn\u2019t available here"); }); }
+    } catch (e) { X.toast("Full screen isn\u2019t available here"); }
+  }
+  ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange"].forEach(function (n) { D.addEventListener(n, function () { setTimeout(paintQuick, 0); }); });
+  function hlsOf(P) { return P && P.hls && P.hls.levels && P.hls.levels.length > 1 ? P.hls : null; }
+  function qName(L) { return L.height ? L.height + "p" : L.bitrate ? Math.round(L.bitrate / 1000) + " kbps" : "?"; }
+  function qLabel(P) {
+    var h = hlsOf(P); if (!h) return "Auto";
+    if (h.manualLevel == null || h.manualLevel < 0) { var c = h.levels[h.currentLevel]; return "Auto" + (c ? " (" + qName(c) + ")" : ""); }
+    var m = h.levels[h.manualLevel]; return m ? qName(m) : "Auto";
+  }
+  function qCycle(P) {
+    var h = hlsOf(P); if (!h) return;
+    /* Auto, then highest to lowest (duplicate heights skipped) */
+    var seen = {}, opts = [-1];
+    h.levels.map(function (L, i) { return { i: i, h: L.height || 0, b: L.bitrate || 0 }; }).sort(function (a, b) { return b.h - a.h || b.b - a.b; })
+      .forEach(function (o) { var k = o.h || ("b" + o.b); if (!seen[k]) { seen[k] = 1; opts.push(o.i); } });
+    var cur = h.manualLevel == null ? -1 : h.manualLevel, i = opts.indexOf(cur), nx = opts[(i + 1) % opts.length];
+    try { if (nx < 0) { h.currentLevel = -1; h.nextLevel = -1; } else { h.currentLevel = nx; } } catch (e) {}
+    X.toast("Quality: " + (nx < 0 ? "Auto" : qName(h.levels[nx])));
+  }
+  function setSheet() {
+    var P = X.player(); if (!P) return;
+    var o = a11y();
+    var rows = [
+      hlsOf(P) ? { label: "Quality", value: function () { return qLabel(X.player()); }, run: function () { qCycle(X.player()); } } : null,
+      { label: "Closed captions", value: function () { return CC.on ? "On" : "Off"; }, run: function () { ccToggle(); } },
+      { label: "Caption size", value: function () { return CSL[a11y().cs]; }, run: function () { cycA("cs", 4, "Caption size", CSL); } },
+      { label: "Caption background", value: function () { return CBL[a11y().cb]; }, run: function () { cycA("cb", 3, "Caption background", CBL); } },
+      { label: "Sleep timer", value: slLabel, run: function () { slCycle(1); } },
+      { label: "Data Saver", value: dsLabel, run: function () { dsCycle(); } },
+      fsAble() ? { label: "Full screen", value: function () { return fsEl() ? "On" : "Off"; }, run: function () { fsToggle(); } } : null,
+      { label: "All settings", sub: "Themes, profiles, Cable+, account, accessibility, parental controls", go: true, run: function () { if (fsEl()) fsToggle(); location.hash = "#/settings"; } }
+    ].filter(Boolean);
+    void o;
+    var L = X.layer("px-sheet px-set", '<div class="px-sbox" role="menu" aria-label="Settings"><div class="px-sh"><b>Settings</b><button type="button" class="px-x" data-x aria-label="Close">\u2715</button></div><div class="px-list">' +
+      rows.map(function (a, i) {
+        return '<button type="button" class="px-row" role="menuitem" data-i="' + i + '"' + (i === 0 ? " data-first" : "") + '><span class="px-l">' + esc(a.label) + (a.sub ? "<small>" + esc(a.sub) + "</small>" : "") + "</span>" +
+          (a.value ? '<span class="px-v">' + esc(a.value()) + "</span>" : '<span class="px-v" aria-hidden="true">\u203a</span>') + "</button>";
+      }).join("") + "</div></div>", { back: function () { L.close(); } });
+    L.el.addEventListener("click", function (e) {
+      if (e.target === L.el || e.target.closest("[data-x]")) return L.close();
+      var b = e.target.closest("[data-i]"); if (!b) return;
+      var a = rows[+b.getAttribute("data-i")]; if (!a) return;
+      if (a.go) { L.close(); a.run(); return; }
+      a.run();
+      X.$$("[data-i]", L.el).forEach(function (bb) { var r = rows[+bb.getAttribute("data-i")], v = $(".px-v", bb); if (r && r.value && v) v.textContent = r.value(); });
+      paintQuick();
+    });
+    X.focusFirst(L.el);
+    return L;
+  }
+  addQuick({ id: "set", label: "Settings", order: 80, svg: SVG2.set, run: function () { setSheet(); } });
+  addQuick({ id: "fs", label: "Full screen", order: 95, svg: SVG2.fs, show: function () { return fsAble(); }, on: function () { return !!fsEl(); }, run: function () { fsToggle(); } });
+  /* the full-screen button's icon follows the state */
+  (function () { var p0 = paintQuick; paintQuick = function () { p0(); var b = D.querySelector('#pl [data-pxq="fs"]'); if (b) { var on = !!fsEl(); b.innerHTML = on ? SVG2.fsx : SVG2.fs; b.setAttribute("aria-label", on ? "Exit full screen" : "Full screen"); b.title = on ? "Exit full screen" : "Full screen"; } }; })();
+
+  X.px = { plus: plus, nag: nag, addQuick: addQuick, addAct: addAct, paint: function () { paintQuick(); }, sheet: sheet, settings: setSheet, fs: { toggle: fsToggle, able: fsAble, on: function () { return !!fsEl(); } }, rd: rd, wr: wr, cc: function () { return CC.on; }, ccApply: ccApply,
     sleep: { set: slSet, label: slLabel, state: function () { return SL; } }, ds: { active: dsActive, mode: dsMode, why: dsWhy, cycle: dsCycle } };
   W.CABLE_DS = W.CABLE_DS || { active: dsActive };
 })();

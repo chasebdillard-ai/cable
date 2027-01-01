@@ -47,5 +47,9 @@
   });
   /* controllers already connected before the page loaded (Xbox Edge) */
   setTimeout(function () { var l = navigator.getGamepads ? navigator.getGamepads() : []; for (var i = 0; i < l.length; i++) if (l[i] && l[i].connected) { start(l[i]); break; } }, 800);
+  /* 2026-12-31 (Xbox): Edge on Xbox can also send the controller as key presses (GamepadA 195 ... GamepadLeftThumbstickLeft 214, which
+     app.js KEYS now understands). While this module reads the same controller through the Gamepad API, drop those key presses so one
+     press is never handled twice. */
+  W.addEventListener("keydown", function (e) { var k = e.keyCode; if (raf && e.isTrusted && k >= 195 && k <= 218) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
   X.gamepad = { fire: fire, map: MAP.slice() };
 })();
