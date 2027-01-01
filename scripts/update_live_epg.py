@@ -44,7 +44,16 @@ CHANNELS = {
     "scrippssports": [("sam", "US400221W2"), ("roku", "2aefb6659b573e55d0eb5fd2ff580079"), ("plex", "69b047eed42e70e462105dbb")],
     "stadium":       [("sam", "USAJ3504705A"), ("plex", "5f6142d2fc6ce20041ec3c92")],
     "gettv":         [("roku", "d54dae14466b380a18d261ff2048e25e")],
-    "ncisla":        [("pluto", "66a106c8a79dea0008aa5ef3"), ("plutoca", "66a106c8a79dea0008aa5ef3")],
+    "ncisla":         [("pluto", "66a106c8a79dea0008aa5ef3"), ("plutoca", "66a106c8a79dea0008aa5ef3")],
+    "plutocomedy":    [("pluto", "62e92178946c8000079a3160"), ("plutoca", "62e92178946c8000079a3160")],
+    "pluto90scomedy": [("pluto", "6a315581df0b6d462c18397e"), ("plutoca", "6a315581df0b6d462c18397e")],
+    "plutotgif":      [("pluto", "6a71f490f5f14c2045cd6118"), ("plutoca", "6a71f490f5f14c2045cd6118")],
+    "sabrina":        [("pluto", "6ad7c302365deb3f0242d25b"), ("plutoca", "6ad7c302365deb3f0242d25b")],
+    "kingofqueens":   [("pluto", "62f4f414c2ba130007f8b24e"), ("plutoca", "62f4f414c2ba130007f8b24e")],
+    "frasier":        [("pluto", "62f4f90e39183b000769f12b"), ("plutoca", "62f4f90e39183b000769f12b")],
+    "cheers":         [("pluto", "62bdb7f0db2eb30007376d4d"), ("plutoca", "62bdb7f0db2eb30007376d4d")],
+    "osbournes":      [("plex", "6515fa752ff655e77635c626")],
+    "pinkpanther":    [("plex", "6876f76054325376973fd314")],
 }
 SRC_LABEL = {
     "sam": "Samsung TV Plus guide (i.mjh.nz mirror)",
@@ -230,26 +239,32 @@ def reelz(_key, now):
     return ends_from_starts(uniq)
 
 
+_pluto_jwt = None
+
+
 def pluto(cid, now):
     """Pluto TV guide for one channel: jmp2.uk's redirect carries a Pluto session jwt; timelines API, 2 x 24 h."""
-    class NoRedir(urllib.request.HTTPRedirectHandler):
-        def redirect_request(self, *a, **k):
-            return None
-    loc = ""
-    try:
-        urllib.request.build_opener(NoRedir).open(
-            urllib.request.Request(f"https://jmp2.uk/plu-{cid}.m3u8", headers={"User-Agent": "okhttp/4.9.0"}), timeout=30)
-    except urllib.error.HTTPError as e:
-        loc = e.headers.get("Location") or ""
-    m = re.search(r"[?&]jwt=([^&]+)", loc)
-    if not m:
-        raise RuntimeError("no pluto session from jmp2.uk")
+    global _pluto_jwt
+    if not _pluto_jwt:
+        class NoRedir(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, *a, **k):
+                return None
+        loc = ""
+        try:
+            urllib.request.build_opener(NoRedir).open(
+                urllib.request.Request(f"https://jmp2.uk/plu-{cid}.m3u8", headers={"User-Agent": "okhttp/4.9.0"}), timeout=30)
+        except urllib.error.HTTPError as e:
+            loc = e.headers.get("Location") or ""
+        m = re.search(r"[?&]jwt=([^&]+)", loc)
+        if not m:
+            raise RuntimeError("no pluto session from jmp2.uk")
+        _pluto_jwt = m.group(1)
     out = []
     t0 = now - now % 3600 - 3 * 3600
     for k in range(2):
         st = datetime.fromtimestamp(t0 + k * 86400, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         j = json.loads(get(f"https://service-channels.clusters.pluto.tv/v2/guide/timelines?start={st}&channelIds={cid}&duration=1440",
-                           {"Authorization": "Bearer " + m.group(1), "Accept": "application/json"}))
+                           {"Authorization": "Bearer " + _pluto_jwt, "Accept": "application/json"}))
         for d in j.get("data") or []:
             for x in d.get("timelines") or []:
                 ep = x.get("episode") or {}

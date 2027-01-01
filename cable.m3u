@@ -293,6 +293,26 @@ https://linear-1208.frequency.stream/mt/vizio/1208/hls/master/playlist.m3u8
 https://adultswim-vodlive.cdn.turner.com/live/robot-chicken/stream.m3u8
 #EXTINF:-1 tvg-id="athf" tvg-chno="377" channel-number="377" tvg-name="Aqua Teen Hunger Force" tvg-logo="https://watch.cable-tv.workers.dev/logos/athf.png" group-title="Comedy",Aqua Teen Hunger Force
 https://adultswim-vodlive.cdn.turner.com/live/aqua-teen/stream.m3u8
+#EXTINF:-1 tvg-id="plutocomedy" tvg-chno="378" channel-number="378" tvg-name="Pluto TV Comedy" tvg-logo="https://watch.cable-tv.workers.dev/logos/plutocomedy.png" group-title="Comedy",Pluto TV Comedy
+https://watch.cable-tv.workers.dev/pluto/62e92178946c8000079a3160.m3u8
+#EXTINF:-1 tvg-id="pluto90scomedy" tvg-chno="379" channel-number="379" tvg-name="Pluto TV 90s Hit Comedy" tvg-logo="https://watch.cable-tv.workers.dev/logos/pluto90scomedy.png" group-title="Comedy",Pluto TV 90s Hit Comedy
+https://watch.cable-tv.workers.dev/pluto/6a315581df0b6d462c18397e.m3u8
+#EXTINF:-1 tvg-id="plutotgif" tvg-chno="380" channel-number="380" tvg-name="Pluto TV TGIF Comedy" tvg-logo="https://watch.cable-tv.workers.dev/logos/plutotgif.png" group-title="Comedy",Pluto TV TGIF Comedy
+https://watch.cable-tv.workers.dev/pluto/6a71f490f5f14c2045cd6118.m3u8
+#EXTINF:-1 tvg-id="sabrina" tvg-chno="381" channel-number="381" tvg-name="Sabrina: The Teenage Witch" tvg-logo="https://watch.cable-tv.workers.dev/logos/sabrina.png" group-title="Comedy",Sabrina: The Teenage Witch
+https://watch.cable-tv.workers.dev/pluto/6ad7c302365deb3f0242d25b.m3u8
+#EXTINF:-1 tvg-id="kingofqueens" tvg-chno="382" channel-number="382" tvg-name="The King of Queens" tvg-logo="https://watch.cable-tv.workers.dev/logos/kingofqueens.png" group-title="Comedy",The King of Queens
+https://watch.cable-tv.workers.dev/pluto/62f4f414c2ba130007f8b24e.m3u8
+#EXTINF:-1 tvg-id="frasier" tvg-chno="383" channel-number="383" tvg-name="Frasier" tvg-logo="https://watch.cable-tv.workers.dev/logos/frasier.png" group-title="Comedy",Frasier
+https://watch.cable-tv.workers.dev/pluto/62f4f90e39183b000769f12b.m3u8
+#EXTINF:-1 tvg-id="cheers" tvg-chno="384" channel-number="384" tvg-name="Cheers" tvg-logo="https://watch.cable-tv.workers.dev/logos/cheers.png" group-title="Comedy",Cheers
+https://watch.cable-tv.workers.dev/pluto/62bdb7f0db2eb30007376d4d.m3u8
+#EXTINF:-1 tvg-id="homeimprovement" tvg-chno="385" channel-number="385" tvg-name="Home Improvement" tvg-logo="https://watch.cable-tv.workers.dev/logos/homeimprovement.png" group-title="Comedy",Home Improvement
+https://amg00497-amg00497c44-amgplt0023.playout.now3.amagi.tv/ts-us-w2-n1/playlist/amg00497-amg00497c44-amgplt0023/playlist.m3u8
+#EXTINF:-1 tvg-id="mywifeandkids" tvg-chno="386" channel-number="386" tvg-name="My Wife and Kids" tvg-logo="https://watch.cable-tv.workers.dev/logos/mywifeandkids.png" group-title="Comedy",My Wife and Kids
+https://amg00497-amg00497c46-amgplt0023.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg00497-amg00497c46-amgplt0023/playlist.m3u8
+#EXTINF:-1 tvg-id="threestooges" tvg-chno="387" channel-number="387" tvg-name="The Three Stooges+" tvg-logo="https://watch.cable-tv.workers.dev/logos/threestooges.png" group-title="Comedy",The Three Stooges+
+https://amg02451-c3-amg02451c1-vizio-us-3670.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="ncisla" tvg-chno="400" channel-number="400" tvg-name="NCIS: Los Angeles" tvg-logo="https://watch.cable-tv.workers.dev/logos/ncisla.png" group-title="Drama",NCIS: Los Angeles
 https://watch.cable-tv.workers.dev/pluto/66a106c8a79dea0008aa5ef3.m3u8
 #EXTINF:-1 tvg-id="storiesamc" tvg-chno="402" channel-number="402" tvg-name="Stories by AMC" tvg-logo="https://watch.cable-tv.workers.dev/logos/storiesamc.png" group-title="Drama",Stories by AMC
@@ -369,6 +389,8 @@ https://epg.provider.plex.tv/library/parts/6a1610bebdf296985fd95603-63c97410187b
 https://a-cdn.klowdtv.com/live2/justicecentral_720p/playlist.m3u8
 #EXTINF:-1 tvg-id="lawandcrime" tvg-chno="439" channel-number="439" tvg-name="Law&Crime" tvg-logo="https://watch.cable-tv.workers.dev/logos/lawandcrime.png" group-title="True Crime",Law&Crime
 https://d7fab335.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGF3YW5kQ3JpbWUtMV9ITFM/playlist-absolute_scte_v2.m3u8
+#EXTINF:-1 tvg-id="osbournes" tvg-chno="504" channel-number="504" tvg-name="The Osbournes" tvg-logo="https://watch.cable-tv.workers.dev/logos/osbournes.png" group-title="Reality",The Osbournes
+https://banijay-allreal-lg-us.amagi.tv/hls/amagi_hls_data_lgAAAAAAA-banijay-allreal-lg-us/CDN/master.m3u8
 #EXTINF:-1 tvg-id="badgirlsclub" tvg-chno="506" channel-number="506" tvg-name="Bad Girls Club" tvg-logo="https://watch.cable-tv.workers.dev/logos/badgirlsclub.png" group-title="Reality",Bad Girls Club
 https://d4whmvwm0rdvi.cloudfront.net/10007/99951467/hls/master.m3u8?ads.xumo_channelId=99951467
 #EXTINF:-1 tvg-id="ekeepingup" tvg-chno="507" channel-number="507" tvg-name="E! Keeping Up" tvg-logo="https://watch.cable-tv.workers.dev/logos/ekeepingup.png" group-title="Reality",E! Keeping Up
@@ -599,6 +621,8 @@ https://pb-xs4ais85724vy.akamaized.net/Pokeman.m3u8
 https://sis-global.prod.samsungtv.plus/v1/tvpprd/sc-ka1ld8dymxh90.m3u8?ads.service_id=US1000003G8&coppa=1
 #EXTINF:-1 tvg-id="lego" tvg-chno="824" channel-number="824" tvg-name="LEGO Channel" tvg-logo="https://watch.cable-tv.workers.dev/logos/lego.png" group-title="Kids",LEGO Channel
 https://dltiqboxjw21d.cloudfront.net/index.m3u8
+#EXTINF:-1 tvg-id="pinkpanther" tvg-chno="825" channel-number="825" tvg-name="Pink Panther by MGM" tvg-logo="https://watch.cable-tv.workers.dev/logos/pinkpanther.png" group-title="Animation",Pink Panther by MGM
+https://linear-1069.frequency.stream/dist/plex/1069/hls/master/playlist.m3u8
 #EXTINF:-1 tvg-id="sesamestreet" tvg-chno="827" channel-number="827" tvg-name="Sesame Street" tvg-logo="https://watch.cable-tv.workers.dev/logos/sesamestreet.png" group-title="Kids",Sesame Street
 https://d38d8jwr5u7ckx.cloudfront.net/v1/master/2235ea0b65a152869ea53a8429808cfe476767a6/test-xumo-linear-main-hlsv3-ams/playlist.m3u8?includeAssetTags=true&ads.xumo_channelId=99951595&ads.xumo_streamId=99951595&ads.channelId=99951595&ads.caid=CricketMediaSesameStreet&ads._fw_coppa=1&ads.xumo_contentId=4536&ads.xumo_contentName=CricketMediaSesameStreet&ads.xumo_providerId=4536&ads.xumo_providerName=CricketMediaSesameStreet&ads.channelName=CricketMediaSesameStreet&ads.appName=xumo
 #EXTINF:-1 tvg-id="teletubbies" tvg-chno="828" channel-number="828" tvg-name="Teletubbies" tvg-logo="https://watch.cable-tv.workers.dev/logos/teletubbies.png" group-title="Kids",Teletubbies
