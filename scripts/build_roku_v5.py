@@ -809,6 +809,31 @@ class Pages:
                     progs.setdefault(cid, {})[p[0]] = p
         return {cid: [d[k] for k in sorted(d)] for cid, d in progs.items()}
 
+    def soon_rail(self, soon):
+        """Home "Starting Soon" (web preview/x/reminders.js soon()): premieres and live events (the manual / special
+        programs, p[4] == 1 in od3/soon) starting in the next 48 h; the next part of a back-to-back run of the same title
+        is not a new start. Roku 5.0.4+ shows the ones still ahead with Remind me; older apps skip the unknown rail type."""
+        out = []
+        for cid, l in soon.items():
+            if cid not in self.c.chById:
+                continue
+            last = None
+            for p in l:
+                if len(p) < 5 or p[4] != 1:
+                    continue
+                ti = ctitle(p[2])
+                if not ti or ti.lower() == "up next":
+                    continue
+                lk, last = last, (p[1], ti)
+                if lk and lk[1] == ti and abs(p[0] - lk[0]) < 120:
+                    continue
+                if p[0] <= NOW or p[0] > NOW + 48 * 3600 or p[1] <= p[0] or BAD_NAME.search(ti):
+                    continue
+                live = 1 if re.search(r"\.m3u8|/live|^live:", str(p[3] if len(p) > 3 else ""), re.I) else 0
+                out.append({"ch": cid, "s": int(p[0]), "e": int(p[1]), "t": short(ti, 80), "live": live})
+        out.sort(key=lambda x: (x["s"], x["ch"]))
+        return {"t": "Starting Soon", "type": "soon", "id": "soon", "items": out[:60]}
+
     def now_files(self, soon):
         picks = set(self.live_picks())
         hours = {}
@@ -950,7 +975,9 @@ def check_text(name, obj, key=""):
         for v in obj:
             check_text(name, v, key)
     elif isinstance(obj, str) and not obj.startswith("img/") and key not in ("ch", "hub", "g", "logo", "tile"):
-        rx = BAD_NAME if key in ("n", "t", "sub") else BAD
+        # now/<hour>.json lists titles under each channel id ({"c": {"usa": [[s, e, title]]}}): titles, so checked
+        # like "n"/"t" (Total Divas: Roadside Rumble stopped the build mid-way on 2026-12-31 and left stale hours)
+        rx = BAD_NAME if key in ("n", "t", "sub") or name == "now" else BAD
         if rx.search(obj):
             raise SystemExit("build_roku_v5: hosting name in viewer text of %s (%s): %s" % (name, key, obj[:160]))
 
@@ -966,6 +993,11 @@ def main():
     soon = pg.soon()
     evs = pg.events(soon)
     pages["home.json"]["events"] = evs
+    sr = pg.soon_rail(soon)
+    if sr["items"]:
+        hr = pages["home.json"]["rails"]
+        at = next((i + 1 for i, r in enumerate(hr) if r.get("id") == "live"), len(hr))
+        hr.insert(at, sr)
     nows = pg.now_files(soon)
     run_images(pg.img)
     stamp = int(NOW)

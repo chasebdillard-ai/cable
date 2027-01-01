@@ -431,6 +431,12 @@ class Gen(V3, V4):
         self.days = days
         self.live = load("live.json")
         self.cat = load("catalog.json")
+        # show posters kept on the site itself are relative on the web ("od/posters/vh1-top20.jpg"); the Roku needs
+        # a full url (8 VH1 shows had blank posters in On Demand / search / v5 rails until 2026-12-31)
+        for s_ in self.cat.get("shows") or []:
+            im = s_.get("img") if isinstance(s_, dict) else None
+            if isinstance(im, str) and im and not re.match(r"^[a-z]+://", im) and "|" not in im[:2]:
+                s_["img"] = SITE + im.lstrip("/")
         self.perks = load("perks.json", {}) or {}
         dead = load("dead.json", {}) or {}
         self.dead = set(dead.get("dead", []))

@@ -30,6 +30,8 @@ def _norm(s):
 
 def _short(u):
     u = u or ""
+    if u and not re.match(r"^[a-z]+://", u) and "|" not in u[:2]:
+        u = "https://watch.cable-tv.workers.dev/" + u.lstrip("/")  # site-relative poster (od/posters/...): the Roku needs a full url
     for i, p in enumerate(PRE):
         if u.startswith(p):
             return "%d|%s" % (i, u[len(p):])
