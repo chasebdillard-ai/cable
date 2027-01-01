@@ -2896,7 +2896,7 @@ simon reynolds	p	Simon Reynolds	0	Simon Reynolds	1
 tico wells	p	Tico Wells	1	Tico Wells	1
 chris benoit	p	Chris Benoit	0	Chris Benoit	1
 mike rotunda	p	Mike Rotunda	0	Mike Rotunda	1
-booker t	p	Booker T	0	Booker T	3
+booker t	p	Booker T	0	Booker T	2
 joe laurinaitis	p	Joe Laurinaitis	0	Joe Laurinaitis	1
 lex luger	p	Lex Luger	0	Lex Luger	1
 paul wight	p	Paul Wight	1	Paul Wight	3
@@ -2984,19 +2984,15 @@ erik griffin	p	Erik Griffin	0	Erik Griffin	1
 jillian bell	p	Jillian Bell	0	Jillian Bell	2
 maribeth monroe	p	Maribeth Monroe	0	Maribeth Monroe	1
 john bunnell	p	John Bunnell	0	John Bunnell	1
-nicholas aldis	p	Nicholas Aldis	0	Nicholas Aldis	1
-mark nash	p	Mark Nash	0	Mark Nash	1
-cathy kelley	p	Cathy Kelley	0	Cathy Kelley	1
-wade barrett	p	Wade Barrett	0	Wade Barrett	2
-joe tessitore	p	Joe Tessitore	0	Joe Tessitore	2
-michael coulthard	p	Michael Coulthard	0	Michael Coulthard	2
-corey graves	p	Corey Graves	0	Corey Graves	2
-byron saxton	p	Byron Saxton	0	Byron Saxton	2
-alicia warrington	p	Alicia Warrington	0	Alicia Warrington	2
-jackie redmond	p	Jackie Redmond	0	Jackie Redmond	2
-vic joseph	p	Vic Joseph	0	Vic Joseph	1
+alicia warrington	p	Alicia Warrington	0	Alicia Warrington	1
 adam pearce	p	Adam Pearce	0	Adam Pearce	1
+corey graves	p	Corey Graves	0	Corey Graves	1
+michael coulthard	p	Michael Coulthard	0	Michael Coulthard	1
+jackie redmond	p	Jackie Redmond	0	Jackie Redmond	1
 roman reigns	p	Roman Reigns	0	Roman Reigns	2
+byron saxton	p	Byron Saxton	0	Byron Saxton	1
+joe tessitore	p	Joe Tessitore	0	Joe Tessitore	1
+wade barrett	p	Wade Barrett	0	Wade Barrett	1
 colby lopez	p	Colby Lopez	0	Colby Lopez	1
 chavo guerrero jr	p	Chavo Guerrero Jr.	0	Chavo Guerrero Jr.	1
 trish stratus	p	Trish Stratus	0	Trish Stratus	1
@@ -13692,39 +13688,36 @@ wwa championship wrestling	s	1083	0	WWA Championship Wrestling	2
 wwe 205 live	s	1084	0	WWE 205 Live	270
 wwe cruiserweight classic	s	1085	0	WWE Cruiserweight Classic	10
 wwe evolve	s	1086	0	WWE EVOLVE	41
-wwe friday night smackdown	s	1087	0	WWE Friday Night SmackDown	31
-wwe mae young classic	s	1088	0	WWE Mae Young Classic	18
-wwe main event	s	1089	0	WWE Main Event	686
-wwe mixed match challenge	s	1090	0	WWE Mixed Match Challenge	26
-wwe monday night raw	s	1091	0	WWE Monday Night RAW	1231
-wwe network specials	s	1092	0	WWE Network Specials	25
-wwe next gen	s	1093	0	WWE Next Gen	8
-wwe nxt	s	1094	0	WWE NXT	856
-wwe pay per views	s	1095	0	WWE Pay-Per-Views	253
-wwe ruthless aggression	s	1096	0	WWE Ruthless Aggression	10
-wwe saturday night s main event	s	1097	0	WWE Saturday Night's Main Event	45
-wwe smackdown	s	1098	0	WWE SmackDown	648
-wwe superstars	s	1099	0	WWE Superstars	199
-wwe tough enough	s	1100	0	WWE Tough Enough	14
-wwf smackdown	s	1101	0	WWF SmackDown!	150
-wwf sunday night heat	s	1102	0	WWF Sunday Night Heat	50
-wwf superstars	s	1103	0	WWF Superstars	7
-wwf tough enough	s	1104	0	WWF Tough Enough	12
-x games	s	1105	0	X Games	8
-x men	s	1106	1	X-Men	125
-x men evolution	s	1107	1	X-Men: Evolution	49
-x play	s	1108	0	X-Play	150
-xavier renegade angel	s	1109	1	Xavier: Renegade Angel	20
-xena warrior princess	s	1110	0	Xena: Warrior Princess	24
-xiaolin showdown	s	1111	1	Xiaolin Showdown	52
-xpw	s	1112	0	XPW	25
-xpw tv	s	1113	0	XPW TV	97
-xpw tv monday nightmare	s	1114	0	XPW TV (Monday Nightmare)	6
-yes dear	s	1115	0	Yes, Dear	14
-yin yang yo	s	1116	1	Yin Yang Yo!	65
-yo mtv raps	s	1117	0	Yo! MTV Raps	14
-young justice	s	1118	1	Young Justice	52
-zoids	s	1119	1	Zoids	67
+wwe mae young classic	s	1087	0	WWE Mae Young Classic	18
+wwe main event	s	1088	0	WWE Main Event	686
+wwe mixed match challenge	s	1089	0	WWE Mixed Match Challenge	26
+wwe monday night raw	s	1090	0	WWE Monday Night RAW	1170
+wwe network specials	s	1091	0	WWE Network Specials	25
+wwe next gen	s	1092	0	WWE Next Gen	8
+wwe nxt	s	1093	0	WWE NXT	855
+wwe pay per views	s	1094	0	WWE Pay-Per-Views	253
+wwe ruthless aggression	s	1095	0	WWE Ruthless Aggression	10
+wwe saturday night s main event	s	1096	0	WWE Saturday Night's Main Event	45
+wwe smackdown	s	1097	0	WWE SmackDown	517
+wwe superstars	s	1098	0	WWE Superstars	199
+wwe tough enough	s	1099	0	WWE Tough Enough	26
+wwf sunday night heat	s	1100	0	WWF Sunday Night Heat	50
+wwf superstars	s	1101	0	WWF Superstars	7
+x games	s	1102	0	X Games	8
+x men	s	1103	1	X-Men	125
+x men evolution	s	1104	1	X-Men: Evolution	49
+x play	s	1105	0	X-Play	150
+xavier renegade angel	s	1106	1	Xavier: Renegade Angel	20
+xena warrior princess	s	1107	0	Xena: Warrior Princess	24
+xiaolin showdown	s	1108	1	Xiaolin Showdown	52
+xpw	s	1109	0	XPW	25
+xpw tv	s	1110	0	XPW TV	97
+xpw tv monday nightmare	s	1111	0	XPW TV (Monday Nightmare)	6
+yes dear	s	1112	0	Yes, Dear	14
+yin yang yo	s	1113	1	Yin Yang Yo!	65
+yo mtv raps	s	1114	0	Yo! MTV Raps	14
+young justice	s	1115	1	Young Justice	52
+zoids	s	1116	1	Zoids	67
 coraline	m	0	1	Coraline	2009
 paranorman	m	1	1	ParaNorman	2012
 the boxtrolls	m	2	1	The Boxtrolls	2014
@@ -15270,22 +15263,22 @@ death race beyond anarchy	m	1541	0	Death Race: Beyond Anarchy	2018
 spy kids	m	1542	1	Spy Kids	2001
 spy kids all the time in the world	m	1543	1	Spy Kids: All the Time in the World	2011
 punisher war zone	m	1544	0	Punisher: War Zone	2008
-action	g	0	0	Action	706
+action	g	0	0	Action	705
 adventure	g	1	0	Adventure	373
 animation	g	2	1	Animation	336
-comedy	g	3	0	Comedy	1093
+comedy	g	3	0	Comedy	1092
 crime	g	4	0	Crime	318
 documentary	g	5	0	Documentary	127
-drama	g	6	0	Drama	762
+drama	g	6	0	Drama	761
 family	g	7	1	Family	303
 fantasy	g	8	0	Fantasy	304
 horror	g	9	0	Horror	244
 music	g	10	0	Music	154
 mystery	g	11	0	Mystery	134
-reality	g	12	0	Reality	131
+reality	g	12	0	Reality	130
 romance	g	13	0	Romance	281
 sci fi	g	14	0	Sci-Fi	378
-sports	g	15	0	Sports	162
+sports	g	15	0	Sports	161
 talk and variety	g	16	0	Talk & Variety	48
 thriller	g	17	0	Thriller	348
 war	g	18	0	War	73
@@ -15294,7 +15287,7 @@ kids	g	20	1	Kids	441
 news	g	21	0	News	32
 true crime	g	22	0	True Crime	19
 game shows	g	23	0	Game Shows	25
-wrestling	g	24	0	Wrestling	92
+wrestling	g	24	0	Wrestling	90
 combat sports	g	25	0	Combat Sports	83
 nature	g	26	0	Nature	18
 travel	g	27	0	Travel	1
@@ -15306,43 +15299,43 @@ anime	g	32	0	Anime	36
 tech and gaming	g	33	0	Tech & Gaming	3
 tlc	n	0	0	TLC	9
 a and e	n	1	0	A&E	32
-bet	n	2	0	BET	23
+bet	n	2	0	BET	24
 hulu	n	3	0	Hulu	6
 syfy	n	4	0	Syfy	27
-the wb	n	5	0	The WB	25
-mtv	n	6	0	MTV	46
+the wb	n	5	0	The WB	26
+mtv	n	6	0	MTV	47
 cable sports	n	7	0	Cable Sports	19
-mountain dew x sports	n	8	0	Mountain Dew X-Sports	41
+mountain dew x sports	n	8	0	Mountain Dew X-Sports	40
 cartoon network	n	9	0	Cartoon Network	25
 cable news	n	10	0	Cable News	35
 nbc	n	11	0	NBC	24
-boomerang	n	12	0	Boomerang	25
-nickelodeon	n	13	0	Nickelodeon	30
+boomerang	n	12	0	Boomerang	24
+nickelodeon	n	13	0	Nickelodeon	29
 disney xd	n	14	0	Disney XD	17
-code 3 network	n	15	0	CODE 3 Network	16
+code 3 network	n	15	0	CODE 3 Network	15
 aew hub	n	16	0	AEW Hub	7
 abc	n	17	0	ABC	20
-cable sitcoms	n	18	0	Cable Sitcoms	35
-cable women	n	19	0	Cable Women	6
-variety television	n	20	0	Variety Television	17
+cable sitcoms	n	18	0	Cable Sitcoms	34
+cable women	n	19	0	Cable Women	5
+variety television	n	20	0	Variety Television	18
 hbo	n	21	0	HBO	43
 disney channel	n	22	0	Disney Channel	29
-mynetworktv	n	23	0	MyNetworkTV	13
+mynetworktv	n	23	0	MyNetworkTV	12
 fx	n	24	0	FX	13
 mgm	n	25	0	MGM	1
 cable reality	n	26	0	Cable Reality	10
 history	n	27	0	HISTORY	4
 animal planet	n	28	0	Animal Planet	8
-kids wb	n	29	0	Kids' WB!	21
-cbs	n	30	0	CBS	16
+kids wb	n	29	0	Kids' WB!	20
+cbs	n	30	0	CBS	18
 netflix	n	31	0	Netflix	7
 g4	n	32	0	G4	14
 toonami	n	33	0	Toonami	21
 oxygen	n	34	0	Oxygen	4
 cable combat	n	35	0	Cable Combat	36
-dc	n	36	0	DC	33
+dc	n	36	0	DC	32
 comedy central	n	37	0	Comedy Central	37
-spike	n	38	0	Spike	26
+spike	n	38	0	Spike	27
 the cw	n	39	0	The CW	17
 vh1	n	40	0	VH1	37
 usa network	n	41	0	USA Network	18
@@ -15350,8 +15343,8 @@ fox kids	n	42	0	Fox Kids	18
 cable guide	n	43	0	Cable Guide	7
 free web series	n	44	0	Free Web Series	4
 amc network	n	45	0	AMC Network	11
-upn	n	46	0	UPN	27
-jetix	n	47	0	Jetix	12
+upn	n	46	0	UPN	26
+jetix	n	47	0	Jetix	13
 blender studio	n	48	0	Blender Studio	14
 cops tv	n	49	0	COPS TV	1
 cable wrestling	n	50	0	Cable Wrestling	26
@@ -15387,15 +15380,16 @@ boomer channel	n	81	0	Boomer Channel	1
 the banana splits	n	82	0	The Banana Splits	1
 tna wrestling	n	83	0	TNA Wrestling	1
 total divas and bellas	n	84	0	Total Divas & Bellas	2
-tough enough	n	86	0	Tough Enough	2
-wwf attitude era network	n	87	0	WWF Attitude Era Network	2
-laika studios	n	88	0	LAIKA Studios	5
-merry christmas network	n	89	0	Merry Christmas Network	1
-bet networks	n	90	0	BET Networks	2
-cable slasher	n	91	0	Cable Slasher	107
-cable millennials	n	92	0	Cable Millennials	226
-cable comedy	n	93	0	Cable Comedy	158
-cable classics	n	94	0	Cable Classics	220
-cable action	n	95	0	Cable Action	250
-free indie films	n	96	0	Free Indie Films	12
-apple tv	n	97	0	Apple TV+	2
+tough enough	n	86	0	Tough Enough	1
+wwf attitude era network	n	87	0	WWF Attitude Era Network	1
+wwe tv	n	88	0	WWE TV	1
+laika studios	n	89	0	LAIKA Studios	5
+merry christmas network	n	90	0	Merry Christmas Network	1
+bet networks	n	91	0	BET Networks	2
+cable slasher	n	92	0	Cable Slasher	107
+cable millennials	n	93	0	Cable Millennials	226
+cable comedy	n	94	0	Cable Comedy	158
+cable classics	n	95	0	Cable Classics	220
+cable action	n	96	0	Cable Action	250
+free indie films	n	97	0	Free Indie Films	12
+apple tv	n	98	0	Apple TV+	2
