@@ -1,9 +1,9 @@
 {
   "_doc": "Remote refresh signal for open Cable (Prism) screens, read by preview/x/tvcheck.js every ~5 min while visible (also during playback). OFF while id is empty. To fire: set a NEW id, pick devices (androidtv = firetv + googletv + androidapp | firetv | googletv | androidapp | all), optionally build_below (reload only pages whose <meta name=cable-build> is lower; leave it out = reload only pages whose files differ from the live site), optionally until (ISO time after which it is ignored). Commit + push; live in ~2-4 min, screens act within ~5-6 min, each screen at most once per id. Turn off again by setting id to an empty string.",
-  "id": "2026-12-31-fireplay",
+  "id": "2026-12-31-navfix",
   "devices": [
     "androidtv"
   ],
-  "build_below": 202612312005,
-  "until": "2026-12-31T21:10:00-05:00"
+  "build_below": 202612312030,
+  "until": "2026-12-31T21:45:00-05:00"
 }
