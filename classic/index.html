@@ -62,7 +62,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <script src="gate.js?v=e1e000ba"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--cable-data: written by scripts/build_data.py (sync_lineup.py runs it); edit live.json / catalog.json / epg.json, never these -->
-<meta name="cable-cat" content="data/cat-meta.json?v=23f3be3d">
+<meta name="cable-cat" content="data/cat-meta.json?v=8495340b">
 <meta name="cable-catc" content="data/cat-0.json?v=6945aa63">
 <meta name="cable-catc" content="data/cat-1.json?v=0089896d">
 <meta name="cable-catc" content="data/cat-2.json?v=f0dc6cf4">
@@ -77,14 +77,14 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <meta name="cable-catc" content="data/cat-11.json?v=2b2db0cc">
 <meta name="cable-catc" content="data/cat-12.json?v=e48d36ea">
 <meta name="cable-catc" content="data/cat-13.json?v=774f0473">
-<meta name="cable-catc" content="data/cat-14.json?v=29162a67">
+<meta name="cable-catc" content="data/cat-14.json?v=e0a25e97">
 <meta name="cable-live" content="data/live-core.json?v=236255be">
 <meta name="cable-livel" content="data/live-later.json?v=0ef0b74a">
 <meta name="cable-epg" content="data/epg-meta.json?v=de52701b">
-<meta name="cable-od" data-u="data/cat-od.json?v=2308935c">
-<meta name="cable-od0" content="data/cat-od0.json?v=612f9040">
+<meta name="cable-od" data-u="data/cat-od.json?v=123f49af">
+<meta name="cable-od0" content="data/cat-od0.json?v=a0738a6e">
 <link rel="preload" href="data/live-core.json?v=236255be" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-meta.json?v=23f3be3d" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/cat-meta.json?v=8495340b" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-0.json?v=6945aa63" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-1.json?v=0089896d" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-2.json?v=f0dc6cf4" as="fetch" crossorigin="anonymous">
@@ -99,7 +99,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="preload" href="data/cat-11.json?v=2b2db0cc" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-12.json?v=e48d36ea" as="fetch" crossorigin="anonymous">
 <link rel="preload" href="data/cat-13.json?v=774f0473" as="fetch" crossorigin="anonymous">
-<link rel="preload" href="data/cat-14.json?v=29162a67" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/cat-14.json?v=e0a25e97" as="fetch" crossorigin="anonymous">
 <!--/cable-data-->
 <link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://archive.org">
@@ -144,7 +144,7 @@ try { if (localStorage.getItem("cable_wf") === "1" && navigator.serviceWorker &&
 <link rel="stylesheet" href="a11y.css?v=ee947bfc">
 <link rel="stylesheet" href="clite.css?v=b51fd02d">
 <link rel="stylesheet" href="compat.css?v=712c56cf">
-<script>/* Cable beta (2026-12-21, Chase): the redesign is ON for everyone since 2026-12-22 (Chase launched it). ?beta=0 switches a device back to classic Cable (kept in localStorage cable_beta=0), ?beta=1 turns the new look back on. ES5. */(function(){try{var q=location.search,k="cable_beta",ls=localStorage;if(/[?&]beta=1(&|$)/.test(q))ls.setItem(k,"1");else if(/[?&]beta=0(&|$)/.test(q))ls.setItem(k,"0");if(ls.getItem(k)==="0")return;var B=window.__cbeta={i:"beta/intro.js?v=d26879d1",c:"beta/beta.css?v=89d8cb08",j:"beta/beta.js?v=80c0bed1",od:"beta/od.js?v=dca4e870",search:"beta/search.js?v=7638f66b",x:"search/odx.json?v=49a22cc3"};document.documentElement.className+=" cbeta";document.write('<link rel="stylesheet" href="'+B.c+'">')}catch(e){}})();</script>
+<script>/* Cable beta (2026-12-21, Chase): the redesign is ON for everyone since 2026-12-22 (Chase launched it). ?beta=0 switches a device back to classic Cable (kept in localStorage cable_beta=0), ?beta=1 turns the new look back on. ES5. */(function(){try{var q=location.search,k="cable_beta",ls=localStorage;if(/[?&]beta=1(&|$)/.test(q))ls.setItem(k,"1");else if(/[?&]beta=0(&|$)/.test(q))ls.setItem(k,"0");if(ls.getItem(k)==="0")return;var B=window.__cbeta={i:"beta/intro.js?v=d26879d1",c:"beta/beta.css?v=89d8cb08",j:"beta/beta.js?v=80c0bed1",od:"beta/od.js?v=dca4e870",search:"beta/search.js?v=7638f66b",x:"search/odx.json?v=a821c909"};document.documentElement.className+=" cbeta";document.write('<link rel="stylesheet" href="'+B.c+'">')}catch(e){}})();</script>
 <!--wiz--><script>/* Wizarding Week (2026-12-26, Chase). Until Sat 2027-01-02 11:59 PM ET (END) the redesign's default look is a moody wizarding night with the viewer's house colours (wiz/); from END on it is the "Wizarding Week" Cable+ member theme (themes.js id "wizarding": stored as cable_theme=wizarding with NO data-theme attribute, so the default-look CSS scoped to :not([data-theme]) applies; themes.js turns it on/off and checks Cable+). ?wiz=0 turns the week's takeover off on a device, ?wiz=1 previews it. window.__wizsrc always names the files so themes.js can load them later. ES5. */(function(){try{var END=1798952340000,q=location.search,ls=localStorage,R=document.documentElement;if(/[?&]wiz=0(&|$)/.test(q))ls.setItem("cable_wiz_off","1");else if(/[?&]wiz=1(&|$)/.test(q))ls.removeItem("cable_wiz_off");var S=window.__wizsrc={end:END,c:"wiz/wiz-all.css?v=43ec9438",j:"wiz/wiz.js?v=177dcee7"};if(!window.__cbeta)return;var pick=ls.getItem("cable_theme")==="wizarding",week=(Date.now()<END||/[?&]wiz=1(&|$)/.test(q))&&ls.getItem("cable_wiz_off")!=="1";if(!pick&&!week)return;var Z=window.__wiz={on:1,end:END,pick:pick?1:0,c:S.c,j:S.j},o={},a="p1";try{o=JSON.parse(ls.getItem("cable_wiz")||"{}")||{};a=(JSON.parse(ls.getItem("cable_profiles")||"null")||{}).act||"p1"}catch(e){}var h=o.h&&o.h[a];R.className+=" hpw"+(/^[gsrh]$/.test(h||"")?" wz-"+h:"")+(o.n&&o.n[a]?" wz-nox":"");document.write('<link id="wz-css" rel="stylesheet" href="'+Z.c+'">')}catch(e){}})();</script><!--/wiz-->
 <script src="brand/brand.js" data-page="app"></script><!-- Prism brand switch (off until launch): brand/brand.js -->
 </head>
