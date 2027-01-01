@@ -1,6 +1,6 @@
 /* Cable in-app notifications (Chase, 2026-12-13). Items live in notify.json: {id, at, until, title, body, img, ch}.
    While the app is open, the newest item whose window (at..until) is active pops once per device as a banner.
-   Tap/OK opens the poster with a Watch button that tunes to ch. Works on phones, computers and TVs. */
+   Tap/OK opens the poster with a Watch button that tunes to ch. Works on phones, computers and TVs (item tv:0 = not on TVs). */
 (function(){
   var W=window,D=document,KEY="cable_notif_seen",items=[],box=null,full=null,hideT=0;
   function now(){return (W.__cableNow?W.__cableNow():Date.now())/1e3}
@@ -46,7 +46,7 @@
   }
   function tick(){
     if(full||(box&&box.classList.contains('on')))return;var t=now(),s=seen(),pick=null;
-    items.forEach(function(it){if(it.at<=t&&t<(it.until||it.at+3600)&&!s[it.id]&&(!pick||it.at>pick.at))pick=it});
+    var tvh=D.documentElement.classList.contains("tv");items.forEach(function(it){if(!(tvh&&(it.tv===0||it.tv===false))&&it.at<=t&&t<(it.until||it.at+3600)&&!s[it.id]&&(!pick||it.at>pick.at))pick=it});
     if(pick){items.forEach(function(it){if(it.at<pick.at&&it.ch===pick.ch&&!s[it.id])mark(it.id)});show(pick)}
   }
   function load(){fetch("notify.json?t="+Math.floor(Date.now()/6e4),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){items=(j&&j.items)||[];tick()}).catch(function(){})}

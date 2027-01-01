@@ -62,6 +62,17 @@
    "body": "Starts in 5 minutes on Variety Television, Channel 122.",
    "img": "promo/schitts-vtv.jpg",
    "ch": 122
+  },
+  {
+   "id": "frankenstein-usa-20270101",
+   "at": 1798844340,
+   "until": 1798848612,
+   "title": "Frankenstein starts now ⚡",
+   "body": "The 1931 horror classic is on USA Network, channel 150, at 6/5c. Free on Cable.",
+   "ch": 150,
+   "cid": "usa",
+   "act": "Watch",
+   "tv": 0
   }
  ]
 }
