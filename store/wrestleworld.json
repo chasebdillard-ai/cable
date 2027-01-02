@@ -14,8 +14,8 @@
   "location_note": "Own Square location L54J763CR93ER (name \"Game by Cable - WrestleWorld '27\", business name \"GbC WrestleWorld '27\", created 2026-12-29 by create-location after Chase approved the name at 5:54 AM ET): the checkout page header shows GbC WrestleWorld '27 and card statements use that business name (Square adds the SQ * prefix and may shorten/uppercase it; Locations API has no separate statement descriptor field). The first link NJA3FKAU7IN5PTHJ lived on the shared Silent Oath location L4EA384DBRWAY (header GbC SILENT OATH); it was replaced and deleted (see old_links), and sync still reads that location for any payment made on it. Silent Oath's location and links are untouched.",
   "support_email": "officialcable@protonmail.com",
   "redirect_url": "https://game.cable-tv.workers.dev/wrestleworld/purchase/?paid=1",
-  "launch": "2027-01-04T22:00:00Z",
-  "launch_label": "Monday, January 4, 2027 at 5:00 PM ET",
+  "launch": "2027-01-22T22:00:00Z",
+  "launch_label": "Friday, January 22, 2027 at 5:00 PM ET",
   "sales_since": "2026-12-29T00:00:00Z",
   "link_id": "LX6DTLB2UASMS3ZM",
   "url": "https://square.link/u/qEgTH8s5",
@@ -43,7 +43,7 @@
   "link_verified_at": "2026-12-29T10:57:51Z",
   "packs": {
     "passport": {
-      "note": "Passport Pack (paid DLC, $2.25). Chase 2026-12-30: any PAID pack can be bought before its release date; it unlocks for the buyer on release day (game: src/data/dlc.js PACKS.passport.releaseAt = Sun 2027-02-14 12:00 AM ET). Sold as a PRE-ORDER from base-game launch (Mon 2027-01-04 5:00 PM ET, game-by-cable games/wrestleworld/src/store.json packs.passport). Same location as One More Run; codes WWPSP, paid-only.",
+      "note": "Passport Pack (paid DLC, $2.25). Chase 2026-12-30: any PAID pack can be bought before its release date; it unlocks for the buyer on release day (game: src/data/dlc.js PACKS.passport.releaseAt = Sun 2027-02-14 12:00 AM ET). Sold as a PRE-ORDER from base-game launch (Fri 2027-01-22 5:00 PM ET, moved from Mon Jan 4 by Chase 2027-01-01, game-by-cable games/wrestleworld/src/store.json packs.passport). Same location as One More Run; codes WWPSP, paid-only.",
       "item_id": "passport",
       "item_label": "Passport Pack (DLC)",
       "item_name": "GAME by Cable | WRESTLEWORLD – Passport Pack (DLC, unlocks Feb 14, 2027)",
