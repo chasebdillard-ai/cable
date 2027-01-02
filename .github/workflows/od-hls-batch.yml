@@ -15,6 +15,7 @@ on:
       items: { required: true, description: "JSON list of {s,u,g,m,c}" }
       preset: { required: false, default: "veryfast" }
       parallel: { required: false, default: "15" }
+      runner: { required: false, default: "ubuntu-latest" }
 
 permissions:
   contents: write
@@ -52,7 +53,7 @@ jobs:
 
   enc:
     needs: prep
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 300
     strategy:
       fail-fast: false
@@ -128,7 +129,34 @@ jobs:
           if not m3u8_url:
               raise SystemExit(f"No valid stream URL in {streams!r}")
 
-          pl = get_bytes(m3u8_url, seg_hdr).decode("utf-8", "ignore")
+          pl = None
+          try:
+              pl = get_bytes(m3u8_url, seg_hdr, tries=2, timeout=20).decode("utf-8", "ignore")
+          except Exception as e:
+              if "403" not in str(e):
+                  raise
+              print(f"Primary host returned 403, trying alternate streaming servers...", flush=True)
+              parsed = urllib.parse.urlsplit(m3u8_url)
+              alt_hosts = [
+                  "https://srv248.aeroyce.cfd",
+                  "https://srv240.aeroyce.cfd",
+                  "https://srv315.aeroyce.cfd",
+                  "https://srv317.aeroyce.cfd",
+              ]
+              for dom in alt_hosts:
+                  cand = urllib.parse.urlunsplit((dom.split("://")[0], dom.split("://")[1], parsed.path, parsed.query, ""))
+                  if cand == m3u8_url:
+                      continue
+                  try:
+                      pl = get_bytes(cand, seg_hdr, tries=1, timeout=15).decode("utf-8", "ignore")
+                      m3u8_url = cand
+                      print(f"Fallback succeeded on {dom}", flush=True)
+                      break
+                  except Exception as ae:
+                      print(f"  {dom} -> {ae}", flush=True)
+              if pl is None:
+                  print("IP_BLOCKED_403: all streaming servers returned 403 for this runner IP", flush=True)
+                  sys.exit(43)
           if "#EXT-X-STREAM-INF" in pl:
               variants = []
               lines = [l.strip() for l in pl.splitlines() if l.strip()]
@@ -197,8 +225,14 @@ jobs:
           LM_PY
               then
                 break
+              else
+                RC=$?
+                rm -f src.bin src.bin.aria2
+                if [ "$RC" = "43" ]; then
+                  exit 43
+                fi
+                sleep 20; continue
               fi
-              rm -f src.bin src.bin.aria2; sleep 20; continue
             elif [[ "$SRC" == https://meetdownload.com/* ]]; then
               DL_URL="$(python3 - "$SRC" "$UA" <<'PY'
           import base64, http.cookiejar, json, re, sys, urllib.parse, urllib.request
