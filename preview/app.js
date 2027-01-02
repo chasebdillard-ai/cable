@@ -391,6 +391,9 @@
     var el = D.createElement("div"); el.className = "pfl " + cls; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
     el.innerHTML = html; fsHost().appendChild(el); D.body.classList.add("noscroll");
     var L = { el: el, back: opts.back, keys: opts.keys, close: function () { var i = LAYERS.indexOf(L); if (i >= 0) LAYERS.splice(i, 1); el.classList.add("out"); setTimeout(function () { el.remove(); }, 200); if (!LAYERS.length && !P) D.body.classList.remove("noscroll"); var t = LAYERS[LAYERS.length - 1]; if (t) focusFirst(t.el); else if (IS_TV) { var f = $(".view .btn, .view .card, .view .grow"); if (f) focusEl(f, true); } } };
+    /* remember the last control that had focus in this layer: when focus is lost (a text field that blurred itself as the Android
+       TV keyboard failed to open, a redraw), the next D-pad press resumes from there instead of jumping to the first button (Back) */
+    el.addEventListener("focusin", function (e) { if (e.target && e.target !== el) L.lastF = e.target; });
     LAYERS.push(L); requestAnimationFrame(function () { el.classList.add("in"); });
     return L;
   }
@@ -404,7 +407,13 @@
       if (inInput && (k === "left" || k === "right")) return;
       e.preventDefault(); e.stopPropagation();
       var all = $$("button:not([disabled]), input", L.el).filter(visible);
-      if (all.indexOf(D.activeElement) < 0) { if (all[0]) all[0].focus(); return; }
+      if (all.indexOf(D.activeElement) < 0) {
+        /* focus left the layer: resume at the last focused control (a text field resumes at the control after it, so a field
+           whose keyboard cannot open never traps the remote); only a layer that never had focus starts at the first control */
+        var lf = L.lastF, li = lf ? all.indexOf(lf) : -1, to = li >= 0 ? (lf.tagName === "INPUT" ? all[li + 1] || lf : lf) : all[0];
+        if (to) try { to.focus({ preventScroll: true }); } catch (er) { to.focus(); }
+        return;
+      }
       move2(all, k); var a = D.activeElement, row = a && a.closest(".pf-arow"); if (row) { var rr = row.getBoundingClientRect(), ar = a.getBoundingClientRect(); if (ar.left < rr.left || ar.right > rr.right) row.scrollBy({ left: ar.left - rr.left - rr.width / 3, behavior: IS_TV ? "auto" : "smooth" }); }
       a.scrollIntoView && a.closest(".pf-scroll") && a.scrollIntoView({ block: "nearest" });
       return;
@@ -522,7 +531,7 @@
     function draw(sel) {
       var lk = lockState();
       L.el.innerHTML = '<div class="pf-escr pf-scroll"><div class="pf-ehead"><button type="button" class="backbtn pf-eback" data-e="cancel" aria-label="Back">' + ICON.back + "</button><h1>" + (isNew ? "Add Profile" : "Edit Profile") + "</h1></div>" +
-        '<div class="pf-etop">' + avHtml(d, "big", true) + '<div class="pf-ef"><label class="pf-lbl" for="pf-name">Name</label><input id="pf-name" maxlength="20" autocomplete="off" placeholder="Name" value="' + esc(d.name) + '"' + (isNew ? " data-first" : "") + ">" +
+        '<div class="pf-etop">' + avHtml(d, "big", true) + '<div class="pf-ef"><label class="pf-lbl" for="pf-name">Name</label>' + nameField() +
         '<div class="pf-opts"><button type="button" class="pf-sw' + (d.kids ? " on" : "") + '" data-e="kids" role="switch" aria-checked="' + (d.kids ? "true" : "false") + '"><i></i><span><b>Kids profile</b><small>Only Kids &amp; Family titles and channels</small></span></button>' +
         '<div class="pf-lockrow"><span class="pf-lki">' + PFI.lock + "</span><span><b>Profile lock</b><small>" + (lk ? "4-digit PIN to open this profile" : "Off") + "</small></span>" +
         (lk ? '<button type="button" class="pf-mini" data-e="pinchg">Change PIN</button><button type="button" class="pf-mini" data-e="pinrm">Remove</button>' : '<button type="button" class="pf-mini" data-e="pinset">Set PIN</button>') + "</div></div></div></div>" +
@@ -532,7 +541,22 @@
         (!isNew && d.id === "p1" ? '<p class="pf-note left">This is the main profile. It holds this device’s original favorites and history, so it can’t be deleted.</p>' : "") + "</div>";
       focusFirst(L.el, sel);
     }
-    function keepName() { var i = $("#pf-name", L.el); if (i) d.name = i.value; }
+    function keepName() { var i = $("#pf-name", L.el); if (i && i.tagName === "INPUT") d.name = i.value; }
+    /* TVs (html.tv): the name is a button that opens the on-screen keyboard (x/tvkb.js). A live <input> here broke on the Cable
+       Android app (onn 4K Plus / Google TV, 2027-01-01): focusing it switched the app into typing mode and asked for the Android
+       keyboard, which did not open; the field dropped focus at once and the next remote press jumped to Back, so NAME flickered
+       between Back and the field and could not be edited. Phones / computers keep the normal field. */
+    var TVKB = IS_TV && !!X.tvKeyboard;
+    function nameField() {
+      if (!TVKB) return '<input id="pf-name" maxlength="20" autocomplete="off" placeholder="Name" value="' + esc(d.name) + '"' + (isNew ? " data-first" : "") + ">";
+      return '<button type="button" id="pf-name" class="pf-namebtn" data-e="name" aria-label="Name: ' + esc(d.name || "none") + '. Press OK to type"' + (isNew ? " data-first" : "") + "><span>" + esc(d.name || "Name") + "</span><small>OK to type</small></button>";
+    }
+    function typeName() {
+      X.tvKeyboard({ title: isNew ? "Name the profile" : "Profile name", value: d.name || "", max: 20, placeholder: "Name",
+        hint: "Pick letters with the arrows and OK, or type on your phone. Done when finished, Back to cancel.",
+        done: function (v) { d.name = String(v || "").replace(/[<>]/g, "").trim().slice(0, 20) || d.name; re('[data-e="save"]'); if (d.name) toast("Name: " + d.name + ". Press Save to keep it."); },
+        cancel: function () { focusFirst(L.el, '[data-e="name"]'); } });
+    }
     function re(sel) { keepName(); var y = $(".pf-escr", L.el), st = y ? y.scrollTop : 0, rows = $$(".pf-arow", L.el).map(function (r) { return r.scrollLeft; }); draw(sel); y = $(".pf-escr", L.el); if (y) y.scrollTop = st; $$(".pf-arow", L.el).forEach(function (r, i) { r.scrollLeft = rows[i] || 0; }); }
     L.el.addEventListener("input", function (e) { if (e.target.id === "pf-name") { d.name = e.target.value; if (!d.avi && !d.img && !d.av) { var a = $(".pf-etop .pf-ini", L.el); if (a) a.textContent = initials(d.name); } } });
     L.el.addEventListener("click", function (e) {
@@ -542,6 +566,7 @@
       if (b.hasAttribute("data-ini")) { d.av = ""; d.avi = ""; d.img = ""; d.ax = ""; return re("[data-ini]"); }
       if (b.hasAttribute("data-col")) { d.col = b.getAttribute("data-col"); return re('[data-col="' + d.col + '"]'); }
       var a = b.getAttribute("data-e"); keepName();
+      if (a === "name") return typeName();
       if (a === "cancel") return L.close();
       if (a === "kids") {
         var flip = function () { d.kids = !d.kids; re('[data-e="kids"]'); };
