@@ -58,14 +58,14 @@
     QUICK.forEach(function (q) { if (q.id === id) q.run(P, b); });
     X.wake(); paintQuick();
   }, true);
-  /* More sheet: rows { id, label, order, show(P), value(P), plus (Cable+ badge when not a member), run(P) } */
+  /* More sheet: rows { id, label (text, or function(P) for a label that changes, e.g. x/favs.js), order, show(P), value(P), plus (Cable+ badge when not a member), run(P) } */
   function sheet() {
     var P = X.player(); if (!P) return;
     var rows = ACTS.filter(function (a) { return !a.show || a.show(P); });
     var L = X.layer("px-sheet", '<div class="px-sbox" role="menu"><div class="px-sh"><b>' + esc(P.live ? "Live TV options" : "Playback options") + '</b><button type="button" class="px-x" data-x aria-label="Close">\u2715</button></div><div class="px-list">' +
       rows.map(function (a, i) {
         var v = a.value ? a.value(P) : "", lock = a.plus && !plus();
-        return '<button type="button" class="px-row" role="menuitem" data-i="' + i + '"' + (i === 0 ? " data-first" : "") + '><span class="px-l">' + esc(a.label) + (lock ? ' <i class="px-pb">Cable+</i>' : "") + (a.sub ? "<small>" + esc(a.sub) + "</small>" : "") + "</span>" + (v ? '<span class="px-v">' + esc(v) + "</span>" : "") + "</button>";
+        return '<button type="button" class="px-row" role="menuitem" data-i="' + i + '"' + (i === 0 ? " data-first" : "") + '><span class="px-l">' + esc(typeof a.label === "function" ? a.label(P) : a.label) + (lock ? ' <i class="px-pb">Cable+</i>' : "") + (a.sub ? "<small>" + esc(a.sub) + "</small>" : "") + "</span>" + (v ? '<span class="px-v">' + esc(v) + "</span>" : "") + "</button>";
       }).join("") + "</div></div>", { back: function () { L.close(); } });
     L.el.addEventListener("click", function (e) {
       if (e.target === L.el || e.target.closest("[data-x]")) return L.close();

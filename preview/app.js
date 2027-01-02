@@ -55,7 +55,7 @@
      X.vodSrc(url) -> (promise of) a local copy to try first (Downloads); playVod opts.src plays a URL that is not in On Demand. */
   X.whatsOn = whatsOn; X.chJson = chJson; X.progAt = progAt; X.guideData = guideData; X.clock = clock; X.hm = hm; X.mx = mx; X.hlsLib = hlsLib; X.ctitle = ctitle; X.icon = function () { return ICON; }; X.S = S;
   X.playChannel = function (id) { var h = "#/play/ch/" + id; if (location.hash === h) playChannel(id); else location.hash = h; }; X.tune = function (reload) { tuneProgram(!!reload); }; X.closePlayer = closePlayer; X.goBack = goBack; X.playVod = playVod; X.itemRow = itemRow;
-  X.wake = wake; X.msg = msg; X.setPP = setPP; X.move2 = move2; X.visible = visible; X.pfSfx = pfSfx; X.acct = acct; X.pkeys = [];
+  X.wake = wake; X.msg = msg; X.setPP = setPP; X.move2 = move2; X.visible = visible; X.pfSfx = pfSfx; X.acct = acct; X.favChannels = function () { return favChannels(); }; X.focusEl = focusEl; X.pkeys = [];
   /* 2026-12-31 (services modules): X.pkey("rem") = the old app's per-account/profile key "cable_rem_<acct><~profile>"; X.gate(kind "ch"|"vod", obj, st, go)
      runs once the player is open (parental lock screen, Kids lineup PIN, web channel) and returns true when it took over. */
   X.rail = rail; X.hourFile = hourFile; X.needParent = needParent; X.pf = function () { return PF; };
@@ -1302,6 +1302,7 @@
   function drawGuide(list, T, live) {
     var box = $("#grows"); if (!box) return;
     if (!list.length) { box.innerHTML = '<p class="gempty">No channels in this category.</p>'; return; }
+    var fvs = favChannels();   /* small star after the channel number on favorite channels (x/favs.js adds / removes them) */
     box.innerHTML = list.map(function (c) {
       var p = progAt(c.id, T), nx = p ? progAfter(c.id, p.e - 1) : progAfter(c.id, T);
       if (nx && p && nx.s < p.e - 1) nx = null;
@@ -1311,7 +1312,7 @@
       var on = p && live && p.s <= T && T < p.e, pct = on ? Math.max(0, Math.min(100, (T - p.s) / (p.e - p.s) * 100)) : 0;
       var ns = nx ? gSplit(nx.ti) : null, nep = nx ? gEp(nx, ns) : "";
       return '<button class="grow" data-ch="' + c.id + '" aria-label="Channel ' + c.n + " " + esc(c.name) + ", " + (live ? "now " : "at " + clock(T) + " ") + esc(nowT) + (ep ? ", " + esc(ep) : "") + (p ? ", " + esc(gRange(p.s, p.e)) : "") + (nx ? ", next " + esc(ns.t) + " at " + clock(nx.s) : "") + '">' +
-        '<div class="gch"><span class="gn">' + c.n + '</span><span class="gl">' + (c.logo ? '<img alt="" loading="lazy" src="' + esc(c.logo) + '" data-fb="' + esc(c.call || c.name) + '">' : '<span class="gt">' + esc(c.call || c.name) + "</span>") + "</span>" + (X.chTag ? X.chTag(c) : "") + "</div>" +
+        '<div class="gch"><span class="gn">' + c.n + (fvs.indexOf(c.id) >= 0 ? '<i class="gfav" aria-hidden="true">\u2605</i>' : "") + '</span><span class="gl">' + (c.logo ? '<img alt="" loading="lazy" src="' + esc(c.logo) + '" data-fb="' + esc(c.call || c.name) + '">' : '<span class="gt">' + esc(c.call || c.name) + "</span>") + "</span>" + (X.chTag ? X.chTag(c) : "") + "</div>" +
         '<div class="gnow"><div class="gk">' + (live ? "On now" : "At " + clock(T)) + "</div><b>" + esc(nowT) + "</b>" + (ep ? '<span class="gep">' + esc(ep) + "</span>" : "") +
         "<small>" + esc(tm) + (on ? ' <span class="gleft" data-e="' + p.e + '">\u00b7 ' + gLeft(p, T) + "</span>" : "") + "</small>" +
         (p && p.de ? '<p class="gde">' + esc(p.de) + "</p>" : "") +
