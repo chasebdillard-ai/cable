@@ -414,6 +414,15 @@
     "plan": "AHMA5H45MNRSLRCAOHVMCDFP",
     "extra": [
       {
+        "variation": "BI3J7IWO4IOHB2ATWEYP5QW3",
+        "list": "codes365",
+        "label": "Yearly (2027 Happy New Year Weekend Sale)",
+        "price": "$40",
+        "per": "first year, then $55/year",
+        "then": "LUWQ2NY3LMEKSGROJWHFAPCW",
+        "note": "2027-01-01..04 sale: one paid $40 ANNUAL phase; scripts/perks_square.py continue_sales() starts the regular Yearly on the buyer's card when the $40 year ends. Keep this entry so sale buyers stay unlocked."
+      },
+      {
         "variation": "CWXH3SO2X7OUSL3N2DRJNUT2",
         "list": "codes",
         "label": "Monthly (Christmas sale)",
@@ -459,7 +468,25 @@
       "1e1f3c34ebb4f1",
       "5770eac91aff5",
       "6ad0146f58f23"
-    ]
+    ],
+    "promo": {
+      "plan": "y",
+      "price": "$40",
+      "per": "first year",
+      "was": "$55",
+      "unit": "/yr",
+      "label": "2027 Happy New Year Weekend Sale",
+      "emoji": "🎉",
+      "renews": "then $55/yr",
+      "tag": "$40/yr, was $55",
+      "ends": "2027-01-04T05:01:00Z",
+      "ends_ts": 1799038860,
+      "ends_txt": "ends Sun 11:59 PM ET",
+      "keep_link": true,
+      "url": "https://square.link/u/Hg97QICj",
+      "link": "3SUO7IME5T6O3KIM",
+      "variation": "BI3J7IWO4IOHB2ATWEYP5QW3"
+    }
   },
   "subs": {
     "109ffe0b1d0947": 1805889600000,
