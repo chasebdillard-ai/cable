@@ -138,12 +138,18 @@ jobs:
               raise SystemExit(f"No valid stream URL in {streams!r}")
 
           pl = None
+          first_err = None
           try:
-              pl = get_bytes(m3u8_url, seg_hdr, tries=2, timeout=20).decode("utf-8", "ignore")
+              body = get_bytes(m3u8_url, seg_hdr, tries=2, timeout=20).decode("utf-8", "ignore")
+              if "#EXTM3U" in body:
+                  pl = body
+              else:
+                  first_err = RuntimeError(f"Primary host did not return #EXTM3U (len={len(body)})")
+                  print(f"Primary host invalid playlist: {first_err}", flush=True)
           except Exception as e:
-              if "403" not in str(e):
-                  raise
-              print(f"Primary host returned 403, trying alternate streaming servers...", flush=True)
+              first_err = e
+              print(f"Primary host failed ({e}), trying alternate streaming servers...", flush=True)
+          if pl is None:
               parsed = urllib.parse.urlsplit(m3u8_url)
               alt_hosts = [
                   "https://srv248.aeroyce.cfd",
@@ -151,20 +157,27 @@ jobs:
                   "https://srv315.aeroyce.cfd",
                   "https://srv317.aeroyce.cfd",
               ]
+              errs = [str(first_err)]
               for dom in alt_hosts:
                   cand = urllib.parse.urlunsplit((dom.split("://")[0], dom.split("://")[1], parsed.path, parsed.query, ""))
                   if cand == m3u8_url:
                       continue
                   try:
-                      pl = get_bytes(cand, seg_hdr, tries=1, timeout=15).decode("utf-8", "ignore")
-                      m3u8_url = cand
-                      print(f"Fallback succeeded on {dom}", flush=True)
-                      break
+                      body = get_bytes(cand, seg_hdr, tries=1, timeout=15).decode("utf-8", "ignore")
+                      if "#EXTM3U" in body:
+                          pl = body
+                          m3u8_url = cand
+                          print(f"Fallback succeeded on {dom}", flush=True)
+                          break
+                      errs.append(f"{dom}: no #EXTM3U")
                   except Exception as ae:
+                      errs.append(str(ae))
                       print(f"  {dom} -> {ae}", flush=True)
               if pl is None:
-                  print("IP_BLOCKED_403: all streaming servers returned 403 for this runner IP", flush=True)
-                  sys.exit(43)
+                  if all("403" in x for x in errs):
+                      print("IP_BLOCKED_403: all streaming servers returned 403 for this runner IP", flush=True)
+                      sys.exit(43)
+                  raise first_err or RuntimeError("All streaming servers failed")
           if "#EXT-X-STREAM-INF" in pl:
               variants = []
               lines = [l.strip() for l in pl.splitlines() if l.strip()]
