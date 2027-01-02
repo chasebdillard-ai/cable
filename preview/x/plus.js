@@ -87,7 +87,10 @@
   function owns() { var p = PK(); if (p && p.owns) return p.owns(); var o = rd("cable_perks_own"); return !o ? [] : Array.isArray(o) ? o : [o]; }
   function isMine(c) { return /^mychannel\d?$/.test(c.id); }
   /* guide: After Dark stays in the lineup (locked); perks.js adds My Channels and applies Pick Your Lineup (same as the old lineup hook) */
-  X.keepCh.push(function (c) { return c.id === "afterdark"; });
+  /* 2027-01-02 (Chase): Cable After Dark ends Mon 2027-02-01 12:00 AM ET (guide.json sun); from then it is in no list, page or row */
+  var AD_END = 1801458000;
+  function adGone() { return X.now() >= AD_END; }
+  X.keepCh.push(function (c) { return c.id === "afterdark" && !adGone(); });
   X.addCh.push(function (list) {
     var p = PK(); if (p && p.addOwn) p.addOwn(list);
     list.forEach(function (c) { if (isMine(c)) { c.k = c.web ? "web" : "hls"; c.cat = []; if (!c.logo) c.logo = ""; } });
@@ -228,7 +231,7 @@
       (on ? "" : saleNote() + '<p class="plus5-note">Monthly, every 3 months or yearly. Member themes, Multiview, Start Over, Pause & Rewind, Catch Up, Watch Party hosting, your own channels, voting and more. Signed in, your membership follows your account to every device.</p>') + "</section>" +
       (kd ? "" : '<section class="plus5-s"><h2>Member perks</h2><div class="plus5-g">' + perks.map(tile).join("") + "</div></section>") +
       '<section class="plus5-s"><h2>Community & games</h2><div class="plus5-g">' + extra.concat(wiz).map(tile).join("") + "</div></section>" +
-      (kd ? "" : '<section class="plus5-s"><h2>Add-ons</h2><div class="plus5-g">' + tile({ i: SV.moon, t: "Cable After Dark \u00b7 ch 900", d: "Adults only, 18+. Anyone can add it, no Cable+ needed.", pk: adOn() ? "" : "adunlock", go: adOn() ? "#/play/ch/afterdark" : "", badge: adTxt }) + "</div></section>") +
+      (kd || adGone() ? "" : '<section class="plus5-s"><h2>Add-ons</h2><div class="plus5-g">' + tile({ i: SV.moon, t: "Cable After Dark \u00b7 ch 900", d: "Adults only, 18+. Anyone can add it, no Cable+ needed.", pk: adOn() ? "" : "adunlock", go: adOn() ? "#/play/ch/afterdark" : "", badge: adTxt }) + "</div></section>") +
       "</div>";
     X.setView(html, "plus"); SIG = sig();
     bindPk(); first();
@@ -256,7 +259,7 @@
   function first() { var f = X.$(".view [data-first]") || X.$(".view .btn"); if (f && X.IS_TV) try { f.focus({ preventScroll: true }); } catch (e) {} }
   /* re-draw after a membership change, only when something shown changed, keeping the focused control (TV remotes) */
   var SIG = "";
-  function sig() { return [status().t, adOn(), owns().filter(Boolean).length, kids(), !!(X.account && X.account.signedIn()), saleNote()].join("|"); }
+  function sig() { return [status().t, adOn(), adGone(), owns().filter(Boolean).length, kids(), !!(X.account && X.account.signedIn()), saleNote()].join("|"); }
   function rerender() {
     var g = sig(); if (g === SIG) return; SIG = g;
     var a = D.activeElement, key = null;
@@ -270,13 +273,14 @@
   W.addEventListener("cable-perks-ui", rerender);
   /* perks.js re-checks perks.json and the account a moment after start: refresh the page once it has */
   setTimeout(rerender, 2500);
+  setInterval(rerender, 30000); /* picks up the After Dark sunset on an open Cable+ page / Settings (sig() changes) */
 
   /* ---------- Settings: Cable+ section + the shared modules' own rows ---------- */
   X.settings.push({ id: "plus", title: "Cable+", order: 8, rows: function () {
     var s = status(), r = [{ label: "Cable+", sub: s.t, href: "#/plus", id: "set-plus" }];
     if (!s.on) r.push({ label: "Enter a Cable+ code", act: function () { open("unlock"); } }, { label: "Already subscribed by card or PayPal", act: function () { open("cardfind"); } });
-    if (!kids()) r.push({ label: "My Channels", sub: "9999, 9998, 9997", value: s.on ? String(owns().filter(Boolean).length) + " of 3" : "Cable+", href: "#/plus/mych" },
-      { label: "Cable After Dark (ch 900)", sub: "Adults only, 18+ add-on", value: adOn() ? "On" : "Off", act: function () { if (adOn()) location.hash = "#/play/ch/afterdark"; else open("adunlock"); } });
+    if (!kids()) r.push({ label: "My Channels", sub: "9999, 9998, 9997", value: s.on ? String(owns().filter(Boolean).length) + " of 3" : "Cable+", href: "#/plus/mych" });
+    if (!kids() && !adGone()) r.push({ label: "Cable After Dark (ch 900)", sub: "Adults only, 18+ add-on", value: adOn() ? "On" : "Off", act: function () { if (adOn()) location.hash = "#/play/ch/afterdark"; else open("adunlock"); } });
     return r;
   } });
   X.settings.push({ id: "plusx", title: "Cable+ extras", order: 9, rows: function () {

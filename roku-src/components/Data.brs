@@ -32,8 +32,9 @@ sub onGuideLoadedRun(ev as Object)
     end if
     m.CH = []
     m.chIdx = {}
+    sunNow = CreateObject("roDateTime").AsSeconds() ' 2027-01-02 channel sunset: guide.json sun (unix s) drops the channel
     for each c in t.obj.ch
-        if type(c) = "roAssociativeArray" and c.id <> invalid
+        if type(c) = "roAssociativeArray" and c.id <> invalid and not (cbNum(c.sun) > 0 and sunNow >= cbNum(c.sun))
             ch = {n: cbStr(c.n), id: cbStr(c.id), name: cbStr(c.name), logo: cbStr(c.logo), k: cbStr(c.k), lock: (cbNum(c.lock) = 1 and cbNum(c.adult) <> 1), bug: cbStr(c.bug), bp: cbStr(c.bp), bs: cbNum(c.bs), call: cbStr(c.call), tag: cbStr(c.tag), g: c.g, cat: c.cat, kids: (cbNum(c.kids) = 1), sty: c.sty, web: cbStr(c.web), radio: (cbNum(c.radio) = 1), freq: cbStr(c.freq), live: (cbNum(c.hls1) = 1), aka: cbStr(c.aka), adult: (cbNum(c.adult) = 1)}
             if type(ch.g) <> "roArray" then ch.g = []
             if type(ch.cat) <> "roArray" then ch.cat = []

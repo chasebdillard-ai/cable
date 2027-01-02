@@ -172,7 +172,7 @@
     });
     // channels
     /* radio channels (k web + radio, played from ch/<id>.json like any live feed) and web channels (c.web, x/radio.js) are in the lineup too */
-    S.ch = (guide && guide.ch || []).filter(function (c) { if (c.rokuOnly) return false; /* Roku-only temporary channels (preview/config/roku-channels.json) */ return (!c.lock && (c.k !== "web" || c.radio || c.web)) || X.keepCh.some(function (f) { try { return f(c); } catch (e) { return false; } }); });
+    S.ch = (guide && guide.ch || []).filter(function (c) { if (c.rokuOnly) return false; if (c.sun && now() >= c.sun) return false; /* 2027-01-02 channel sunset (guide.json sun) */ /* Roku-only temporary channels (preview/config/roku-channels.json) */ return (!c.lock && (c.k !== "web" || c.radio || c.web)) || X.keepCh.some(function (f) { try { return f(c); } catch (e) { return false; } }); });
     /* 2026-12-31 extension hooks: keepCh (lineup channels a module shows, e.g. locked After Dark), addCh (a module edits the list: My Channels, Pick Your Lineup) */
     X.addCh.forEach(function (f) { try { f(S.ch); } catch (e) {} });
     S.chAll = {}; S.ch.forEach(function (c) { S.chById[c.id] = c; S.chAll[c.id] = c; });
@@ -1719,6 +1719,15 @@
     if (nextOv) { res.mode = "slate"; res.endAt = res.nextAt = nextOv; res.nextTitle = nextOvT; }
     return res;
   }
+  /* 2027-01-02 channel sunset (Chase: Cable After Dark 900 ends Mon 2027-02-01 12:00 AM ET): a channel whose guide.json "sun" has passed
+     leaves an open app too: out of the lineup, a viewer on it goes to channel 1, an open guide redraws. No banner. */
+  setInterval(function () { try {
+    if (!S.ch || !S.ch.some(function (c) { return c.sun && now() >= c.sun; })) return;
+    var gone = {}; S.ch = S.ch.filter(function (c) { if (c.sun && now() >= c.sun) { gone[c.id] = 1; return false; } return true; });
+    Object.keys(gone).forEach(function (id) { delete S.chById[id]; if (S.chAll) delete S.chAll[id]; });
+    if (P && P.live && gone[P.chId]) { var c1 = S.ch.filter(function (c) { return String(c.n) === "1"; })[0] || S.ch[0]; if (c1) location.replace("#/play/ch/" + c1.id); }
+    lastView = ""; if (!P) route(); /* redraw the screen underneath (guide, Home, Cable+ page) now, or when the player closes */
+  } catch (e) {} }, 30000);
   function playChannel(id) {
     var c = S.chById[id] || (S.chAll || {})[id]; if (!c) return toast("Channel not found");
     /* gates (x/plus.js: After Dark, My Channels, First Look): a gate that returns true has taken over (lock screen / unlock) */

@@ -1,0 +1,83 @@
+name: Retire Cable After Dark
+
+# 2027-01-01 (Chase): Cable After Dark (ch 900) ends Mon 2027-02-01 12:00 AM ET (EST) = 05:00 UTC = unix 1801458000.
+# Every screen already drops it at that moment by itself (live.json ch "sunset" -> classic app.js, Prism app.js/plus.js via
+# guide.json "sun", perks.js; build_roku.py leaves it out of any build at/after the sunset). This job cleans the data and
+# republishes web data/ + Roku/Prism feeds right after: scripts/retire_afterdark.py. Retries at 05:20 and 06:45 UTC in case
+# GitHub delays a tick. Idempotent: once retired, runs exit 0 with no commit. Same concurrency group as the Roku v2 build.
+on:
+  schedule:
+    - cron: "1 5 1 2 *"
+    - cron: "20 5 1 2 *"
+    - cron: "45 6 1 2 *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Retire now even before Mon 2027-02-01 12:00 AM ET"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roku-v2
+  cancel-in-progress: false
+
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Remove Cable After Dark if past the sunset
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then python3 scripts/retire_afterdark.py --force; else python3 scripts/retire_afterdark.py; fi
+
+      - name: Rebuild web data, Roku v2/v5 feeds and validate
+        run: |
+          if git diff --quiet live.json epg.json logos; then echo "Nothing to retire."; exit 0; fi
+          python3 -m pip install --quiet pillow || true
+          python3 scripts/apply_adds.py
+          python3 scripts/build_data.py
+          python3 scripts/sync_lineup.py
+          python3 scripts/build_roku.py
+          V5_IMG_SECONDS=240 python3 scripts/build_roku_v5.py || echo "::warning::roku/v5 rebuild failed; the nightly Roku v2 job retries"
+          python3 scripts/sync_lineup.py --check
+
+      - name: Commit and push
+        run: |
+          git add -A live.json epg.json logos data search index.html classic/index.html cable.m3u catalog.json roku/v2 roku/v5
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Retire Cable After Dark (ch 900) at 12:00 AM ET Mon Feb 1 2027 (Chase)"
+          git checkout -- .
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main; then
+              git push origin HEAD:main && exit 0
+            else
+              git rebase --abort || true
+              git fetch origin main && git reset --hard origin/main && git clean -fdq roku/v2 roku/v5 data search
+              python3 scripts/retire_afterdark.py --force
+              python3 scripts/apply_adds.py
+              python3 scripts/build_data.py
+              python3 scripts/sync_lineup.py
+              python3 scripts/build_roku.py
+              V5_IMG_SECONDS=120 python3 scripts/build_roku_v5.py || true
+              git add -A live.json epg.json logos data search index.html classic/index.html cable.m3u catalog.json roku/v2 roku/v5
+              if git diff --cached --quiet; then echo "rebuilt on new main: nothing to commit"; exit 0; fi
+              git commit -m "Retire Cable After Dark (ch 900) at 12:00 AM ET Mon Feb 1 2027 (Chase)"
+              git checkout -- .
+            fi
+            sleep 5
+          done
+          exit 1

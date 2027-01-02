@@ -430,6 +430,9 @@ class Gen(V3, V4):
         self.now = int(now)
         self.days = days
         self.live = load("live.json")
+        # 2027-01-02 channel sunset (live.json ch "sunset", unix s; Cable After Dark 900 ends 2027-02-01 12:00 AM ET): a build at or after
+        # it leaves the channel out of every Roku / Prism feed (its ch/<id>.json is deleted as stale); before it guide.json carries "sun"
+        self.live["ch"] = [c for c in self.live.get("ch", []) if not (c.get("sunset") and self.now >= int(c["sunset"]))]
         self.cat = load("catalog.json")
         # show posters kept on the site itself are relative on the web ("od/posters/vh1-top20.jpg"); the Roku needs
         # a full url (8 VH1 shows had blank posters in On Demand / search / v5 rails until 2026-12-31)
@@ -733,6 +736,8 @@ class Gen(V3, V4):
             lock = 1 if (c.get("perks") or c.get("adult")) else 0  # adult: old Roku builds (no 18+ gate) see it as members-only
             hls = [u for u in (c.get("hls") or [])]
             ent = {"id": cid, "n": c["n"], "name": c.get("name", ""), "logo": self.logo(cid), "lock": lock, "bug": self.bug(c), "bp": c.get("bugpos") if c.get("bugpos") in ("tl", "bl", "tr", "br") else "br", "bs": c.get("bugsz") or 0, "bsc": c.get("bugsc") or 0}
+            if c.get("sunset"):
+                ent["sun"] = int(c["sunset"])  # Prism app.js + Roku Data.brs drop it at this time
             if c.get("adult"):
                 ent["adult"] = 1  # 18+ birth-year gate on Roku (Features.brs parentalOk)
             ent.update(self.v3_guide(c))

@@ -17,6 +17,9 @@
   // Cable After Dark (ch 900): a separate $3 / 31-day add-on anyone can buy (no Cable+ needed). AD- codes, hashes in perks.json codes_ad.
   var LS_AD = "cable_ad", ad = read(LS_AD) || {};
   function adOn() { return !!(ad && ad.h && ad.until > Date.now()); }
+  // 2027-01-02 (Chase): Cable After Dark ends Mon 2027-02-01 12:00 AM ET; from then the add-on is never offered (no banner)
+  var AD_END = 1801458000e3;
+  function adGone() { var t = W.__cableNow ? W.__cableNow() : (W.P5 && W.P5.now ? W.P5.now() * 1e3 : Date.now()); return t >= AD_END; }
   function adUnlock(code) {
     var h = hashOf(code);
     if (!norm(code)) return "Type your code first.";
@@ -693,6 +696,7 @@
   }
 
   function open(v) {
+    if (v === "adunlock" && adGone()) return;
     if (!box) {
       box = D.createElement("div"); box.id = "cable-perks"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
       box.innerHTML = '<div class="pk-box"></div>';
@@ -780,5 +784,5 @@
   // ?perks=home|card|join|unlock opens Cable+ on that screen (join.html's "Open Cable" after a card checkout)
   try { var qv = /[?&]perks=(home|card|join|unlock)(&|$)/.exec(location.search); if (qv) { var qo = function () { setTimeout(function () { if (!box) open(qv[1]); }, 1500); }; if (D.readyState === "complete") qo(); else W.addEventListener("load", qo); } } catch (e) {}
 
-  W.CABLE_PERKS = { promo: function () { try { return promo(); } catch (e) { return null; } }, welcome: welcome, adOn: adOn, adDaysLeft: function () { return adOn() ? Math.ceil((ad.until - Date.now()) / DAY) : 0; }, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf, cardOn: cardOn, _subsOf: subsOf, _reload: loadCfg, _acct: function () { return ACC; }, _ptsSet: ptsSet };
+  W.CABLE_PERKS = { promo: function () { try { return promo(); } catch (e) { return null; } }, welcome: welcome, adOn: adOn, adGone: adGone, adDaysLeft: function () { return adOn() ? Math.ceil((ad.until - Date.now()) / DAY) : 0; }, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf, cardOn: cardOn, _subsOf: subsOf, _reload: loadCfg, _acct: function () { return ACC; }, _ptsSet: ptsSet };
 })(window, document);
