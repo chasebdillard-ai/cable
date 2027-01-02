@@ -72,6 +72,25 @@ def pbug_url(k):
     return ""
 
 
+def promo_meta(pm):
+    """Cross-channel promo card (live.json ov field promo, e.g. NBC Royal Rumble 2007 -> countdown to RAW on DEFY 441).
+    Feed meta ex.pm: same keys; logo / to_logo become absolute content-hashed URLs (PNG, so Roku can draw them).
+    Web: ovpromo.js; Roku: Live.brs promoDraw (next Roku build)."""
+    if not isinstance(pm, dict) or not pm.get("to") or not pm.get("at"):
+        return None
+    out = {}
+    for k in ("to", "at", "start", "end", "style", "head", "pre", "now_pre", "now", "to_num", "to_name"):
+        if pm.get(k) not in (None, ""):
+            out[k] = pm[k]
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for k in ("logo", "to_logo"):
+        v = pm.get(k)
+        if isinstance(v, str) and re.match(r"^[a-z0-9/_.@-]+\.png$", v) and os.path.exists(os.path.join(root, v)):
+            with open(os.path.join(root, v), "rb") as fh:
+                out[k] = SITE + v + "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
+    return out
+
+
 def _has(g, L):
     return any(x in g for x in L)
 
@@ -215,6 +234,10 @@ class V3:
             bu = pbug_url(o["bug"])
             if bu:
                 ex["b"] = bu
+        if o.get("promo"):  # cross-channel promo card (countdown to a show on another channel): ovpromo.js + Roku promoDraw
+            pm = promo_meta(o["promo"])
+            if pm:
+                ex["pm"] = pm
         return [title, gs, "ovv" if vod else "live", ci, ex]
 
     def v3_soon(self, cid, S, lo, hi):

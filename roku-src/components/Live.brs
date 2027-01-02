@@ -372,6 +372,7 @@ sub slateDraw()
         mkLbl(m.vover, "Background Audio Mode is on. Press OK for the menu to turn it off.", 0, h / 2, w, 30, "b", 500, 22, tc("txt2"), "center")
     end if
     if full and m.playCh <> invalid and kind = "" then bugDraw()
+    if full and m.playCh <> invalid and kind = "" then promoDraw() else promoStop()
     if kind = "" then return
     c = m.slateCh
     if c = invalid then c = m.playCh
@@ -476,6 +477,181 @@ sub bugDraw()
     end if
     b = mkPoster(m.vover, u, x, y, w, h)
     b.opacity = 0.42
+end sub
+
+' cross-channel promo card (feed meta ex.pm, from live.json ov promo; web ovpromo.js): e.g. during the last 45 min of
+' WWE Royal Rumble 2007 on NBC, a RAW card upper right counting down to WWE Monday Night RAW on DEFY 441 (10:45 PM ET).
+' 360x200 at 1080p, 40 px from the top/right: show logo (pm.logo), gunmetal panel (pkg:/images/promo/raw07-panel.png),
+' head line, "<pre> [channel logo] <num>", live m:ss countdown to pm.at; from pm.at on "<now_pre> [logo] <num>".
+function promoPm() as Object
+    p = m.liveP
+    if p = invalid or type(p.ex) <> "roAssociativeArray" then return invalid
+    pm = p.ex.pm
+    if type(pm) <> "roAssociativeArray" or pm.at = invalid then return invalid
+    return pm
+end function
+
+function promoActive(pm as Object, t as Double) as Boolean
+    s = 0#
+    if pm.start <> invalid then s = pm.start
+    e = 0#
+    if pm.end <> invalid then e = pm.end
+    if e = 0 and m.liveP <> invalid then e = m.liveP.end
+    return t >= s and (e = 0 or t < e)
+end function
+
+function promoStr(v as Dynamic) as String
+    if v = invalid then return ""
+    if type(v) = "roString" or type(v) = "String" then return v
+    return ""
+end function
+
+function promoCd(r as Double) as String
+    r = Int(r + 0.999)
+    if r < 0 then r = 0
+    h = Int(r / 3600)
+    mi = Int((r mod 3600) / 60)
+    sx = r mod 60
+    ss = sx.toStr()
+    if sx < 10 then ss = "0" + ss
+    ms = mi.toStr()
+    if mi < 10 then ms = "0" + ms
+    if h > 0 then return h.toStr() + ":" + ms + ":" + ss
+    return ms + ":" + ss
+end function
+
+function promoFont(f as String, size as Integer) as Object
+    key = "pkg:/fonts/" + f + "|" + size.toStr()
+    n = m.fontCache[key]
+    if n = invalid
+        n = CreateObject("roSGNode", "Font")
+        n.uri = "pkg:/fonts/" + f
+        n.size = size
+        m.fontCache[key] = n
+    end if
+    return n
+end function
+
+sub promoStop()
+    if m.promoT <> invalid then m.promoT.control = "stop"
+    m.promoLbl = invalid
+    m.promoLive = invalid
+end sub
+
+sub promoDraw()
+    m.promoLbl = invalid
+    if m.vmode <> "live" or m.cgOn = true or m.nwOn = true or cbTrue(m.liveAd) 
+        promoStop()
+        return
+    end if
+    pm = promoPm()
+    if pm = invalid 
+        promoStop()
+        return
+    end if
+    if m.promoT = invalid
+        m.promoT = CreateObject("roSGNode", "Timer")
+        m.promoT.repeat = true
+        m.promoT.duration = 1
+        m.promoT.observeField("fire", "promoTick")
+    end if
+    m.promoT.control = "start"
+    t = cbNowSec() - m.tsOff
+    m.promoLive = invalid
+    if not promoActive(pm, t) then return
+    live = (t >= pm.at)
+    m.promoLive = live
+    x = 1920 - 40 - 360
+    y = 40
+    g = m.vover.createChild("Group")
+    g.translation = [x, y]
+    mkPoster(g, "pkg:/images/promo/raw07-panel.png", 0, 52, 360, 148)
+    lu = promoStr(pm.logo)
+    if lu <> "" then mkPoster(g, lu, 70, 7, 220, 71)
+    l = g.createChild("Label")
+    l.translation = [10, 80]
+    l.width = 340
+    l.height = 30
+    l.horizAlign = "center"
+    l.font = promoFont("oswald-400.ttf", 21)
+    l.color = "0xFFCDAAFF"
+    l.text = promoStr(pm.head)
+    a = promoStr(pm.pre)
+    if a = "" then a = "NEXT ON"
+    if live
+        a = promoStr(pm.now_pre)
+        if a = "" then a = "ON NOW ON"
+    end if
+    b = promoStr(pm.to_num)
+    fo = promoFont("oswald-400.ttf", 21)
+    tl = promoStr(pm.to_logo)
+    lw = 0
+    if tl <> "" then lw = 75
+    wa = textWF(a, fo) : wb = textWF(b, fo)
+    tot = wa + 8 + lw + 8 + wb
+    if lw = 0 then tot = wa + 8 + wb
+    cx = (360 - tot) / 2
+    la = g.createChild("Label")
+    la.translation = [cx, 106]
+    la.font = fo
+    la.color = "0xFFFFFFFF"
+    la.text = a
+    cx = cx + wa + 8
+    if lw > 0
+        mkPoster(g, tl, cx, 106, lw, 30)
+        cx = cx + lw + 8
+    end if
+    lb = g.createChild("Label")
+    lb.translation = [cx, 106]
+    lb.font = fo
+    lb.color = "0xFFFFFFFF"
+    lb.text = b
+    if not live
+        sh = g.createChild("Label")
+        sh.translation = [12, 142]
+        sh.width = 340
+        sh.horizAlign = "center"
+        sh.font = promoFont("anton-400.ttf", 40)
+        sh.color = "0x000000C8"
+        sh.text = promoCd(pm.at - t)
+        cl = g.createChild("Label")
+        cl.translation = [10, 140]
+        cl.width = 340
+        cl.horizAlign = "center"
+        cl.font = promoFont("anton-400.ttf", 40)
+        cl.color = "0xFFFFFFFF"
+        cl.text = sh.text
+        m.promoLbl = [cl, sh]
+    end if
+end sub
+
+function textWF(s as String, f as Object) as Double
+    if m.promoMeasure = invalid then m.promoMeasure = CreateObject("roSGNode", "Label")
+    m.promoMeasure.font = f
+    m.promoMeasure.text = s
+    r = m.promoMeasure.boundingRect()
+    return r.width
+end function
+
+sub promoTick()
+    pm = promoPm()
+    if pm = invalid or m.vmode <> "live" 
+        promoStop()
+        return
+    end if
+    t = cbNowSec() - m.tsOff
+    act = promoActive(pm, t)
+    live = (t >= pm.at)
+    if (m.promoLive = invalid) = act or (act and m.promoLive <> live)
+        slateDraw()
+        return
+    end if
+    if act and m.promoLbl <> invalid
+        s = promoCd(pm.at - t)
+        for each l in m.promoLbl
+            l.text = s
+        end for
+    end if
 end sub
 
 sub liveRetryPill(msg as String)

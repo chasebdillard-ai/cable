@@ -1689,7 +1689,7 @@
       if (!o || o.length < 5 || res.mode !== "none") return;
       var s = +o[0], e = +o[1];
       if (s <= t && t < e) {
-        res.kind = o[2]; res.src = o[3]; res.title = o[4]; res.endAt = e; res.off = t - s + (+o[5] || 0); res.mode = o[2] === "slate" ? "slate" : "play"; res.bug = (o[6] && o[6][4] && typeof o[6][4].b === "string") ? o[6][4].b : "";
+        res.kind = o[2]; res.src = o[3]; res.title = o[4]; res.endAt = e; res.off = t - s + (+o[5] || 0); res.mode = o[2] === "slate" ? "slate" : "play"; res.bug = (o[6] && o[6][4] && typeof o[6][4].b === "string") ? o[6][4].b : ""; res.promo = (o[6] && o[6][4] && o[6][4].pm && typeof o[6][4].pm === "object") ? o[6][4].pm : null;
         var pe = +o[7] || 0;
         if (res.mode === "play" && j.ad && pe >= s && pe < e - 0.5 && o.length > 8) {
           if (t < pe) res.endAt = pe;
@@ -1770,7 +1770,7 @@
         st.srcs = srcs; st.si = 0; st.pos = posFn; loadSrc(st);
       } else { st.pos = posFn; }
       st.prog = { s: t - (w.mode === "play" ? w.off : 0), e: w.endAt };
-      X.emit("p5:prog", { chId: id, title: title || c.name, s: st.prog.s, e: st.prog.e, mode: w.mode, src: srcs[0] || "", off: w.off || 0, kind: w.kind || "", bug: w.bug || "" });
+      X.emit("p5:prog", { chId: id, title: title || c.name, s: st.prog.s, e: st.prog.e, mode: w.mode, src: srcs[0] || "", off: w.off || 0, kind: w.kind || "", bug: w.bug || "", promo: w.promo || null });
       $("#pnow", st.el).textContent = title || c.name;
       $("#pnext", st.el).textContent = (w.endAt && w.mode !== "live" ? "Until " + clock(w.endAt) : "") + (w.nextTitle ? "  ·  Next: " + w.nextTitle : "");
       var pb = $("#pbar", st.el); if (pb) { var p = progAt(id, t); var s = w.mode === "play" ? t - w.off : (p ? p.s : 0), e = w.mode === "play" ? w.endAt : (p ? p.e : 0); pb.parentNode.style.visibility = s && e ? "visible" : "hidden"; if (s && e) pb.style.width = Math.min(100, (t - s) / (e - s) * 100) + "%"; }
