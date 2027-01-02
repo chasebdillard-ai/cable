@@ -211,11 +211,13 @@ class T(unittest.TestCase):
         cur = {p["variation"] for p in c["plans"]}
         for x in c.get("extra") or []:  # sale variation (with "then") + old-price variations kept after the 2026-12-26 price cut
             self.assertIn(x["list"], ps.LISTS); self.assertNotIn(x["variation"], cur)
-            if "then" in x: self.assertEqual(x["list"], "codes"); self.assertEqual(x["then"], m["variation"])
+            if "then" in x:  # sale variation: continues on the current plan of the same length (2027-01: yearly sale too)
+                tp = [p for p in c["plans"] if p["variation"] == x["then"]]
+                self.assertEqual(len(tp), 1); self.assertEqual(x["list"], tp[0]["list"])
         self.assertTrue(any("then" in x for x in c.get("extra") or []))
         pr = c.get("promo")
         if pr:
-            self.assertEqual(pr["plan"], "m"); self.assertTrue(pr["url"].startswith("https://square.link/")); self.assertTrue(ps.iso_ms(pr["ends"]))
+            self.assertIn(pr["plan"], [p["id"] for p in c["plans"]]); self.assertTrue(pr["url"].startswith("https://square.link/")); self.assertTrue(ps.iso_ms(pr["ends"]))
             self.assertIn(pr["variation"], [x["variation"] for x in c["extra"]])
 
 
