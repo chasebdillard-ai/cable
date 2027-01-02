@@ -225,7 +225,7 @@
       '<div class="btns">' + (on ? '<button type="button" class="btn sec" data-pk="home" data-first>Membership & Donors</button><button type="button" class="btn sec" data-pk="unlock">Enter another code</button>'
         : '<button type="button" class="btn pri" data-pk="card" data-first>Join Cable+</button><button type="button" class="btn sec" data-pk="unlock">Enter code</button><button type="button" class="btn sec" data-pk="cardfind">Already subscribed</button>') +
       (acct ? "" : '<a class="btn sec" href="#/account">Sign in</a>') + "</div>" +
-      (on ? "" : '<p class="plus5-note">Monthly, every 3 months or yearly. Member themes, Multiview, Start Over, Pause & Rewind, Catch Up, Watch Party hosting, your own channels, voting and more. Signed in, your membership follows your account to every device.</p>') + "</section>" +
+      (on ? "" : saleNote() + '<p class="plus5-note">Monthly, every 3 months or yearly. Member themes, Multiview, Start Over, Pause & Rewind, Catch Up, Watch Party hosting, your own channels, voting and more. Signed in, your membership follows your account to every device.</p>') + "</section>" +
       (kd ? "" : '<section class="plus5-s"><h2>Member perks</h2><div class="plus5-g">' + perks.map(tile).join("") + "</div></section>") +
       '<section class="plus5-s"><h2>Community & games</h2><div class="plus5-g">' + extra.concat(wiz).map(tile).join("") + "</div></section>" +
       (kd ? "" : '<section class="plus5-s"><h2>Add-ons</h2><div class="plus5-g">' + tile({ i: SV.moon, t: "Cable After Dark \u00b7 ch 900", d: "Adults only, 18+. Anyone can add it, no Cable+ needed.", pk: adOn() ? "" : "adunlock", go: adOn() ? "#/play/ch/afterdark" : "", badge: adTxt }) + "</div></section>") +
@@ -233,6 +233,9 @@
     X.setView(html, "plus"); SIG = sig();
     bindPk(); first();
   }
+  // 2027-01-01 sale banner: root perks.js card.promo (shows only until card.promo.ends, so it goes away by itself)
+  function saleNote() { var pr = W.CABLE_PERKS && W.CABLE_PERKS.promo && W.CABLE_PERKS.promo(); if (!pr || !pr.unit || !pr.was) return "";
+    return '<p class="plus5-note plus5-sale">' + esc(pr.emoji || "") + ' <b>' + esc(pr.label || "Sale") + '</b> \u00b7 <b>' + esc(pr.price + pr.unit) + '</b>, was <s>' + esc(pr.was) + '</s>' + (pr.ends_txt ? ' \u00b7 ' + esc(pr.ends_txt) : '') + '</p>'; }
   function lib(src, test) { return new Promise(function (res, rej) { if (test()) return res(); var s = D.createElement("script"); s.src = X.U5(src); s.onload = function () { test() ? res() : rej(); }; s.onerror = rej; D.head.appendChild(s); }); }
   var MOD = {
     play: function () { if (W.CABLE_PLAY) W.CABLE_PLAY.open("hub"); else X.toast("Cable Play is still loading."); },
@@ -253,7 +256,7 @@
   function first() { var f = X.$(".view [data-first]") || X.$(".view .btn"); if (f && X.IS_TV) try { f.focus({ preventScroll: true }); } catch (e) {} }
   /* re-draw after a membership change, only when something shown changed, keeping the focused control (TV remotes) */
   var SIG = "";
-  function sig() { return [status().t, adOn(), owns().filter(Boolean).length, kids(), !!(X.account && X.account.signedIn())].join("|"); }
+  function sig() { return [status().t, adOn(), owns().filter(Boolean).length, kids(), !!(X.account && X.account.signedIn()), saleNote()].join("|"); }
   function rerender() {
     var g = sig(); if (g === SIG) return; SIG = g;
     var a = D.activeElement, key = null;

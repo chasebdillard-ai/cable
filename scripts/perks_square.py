@@ -440,7 +440,7 @@ def cleanup_promo(cfg, now, dry=False, call=None):
     if end and now * 1000 < end: return False
     if dry: print("promo ended: would delete link %s and card.promo" % pr.get("link")); return False
     call = call or sq_soft
-    if pr.get("link"):
+    if pr.get("link") and not pr.get("keep_link"):  # keep_link (2027-01 sale): the link is hidden, not deleted (subscription order template)
         st, j = call("DELETE", "online-checkout/payment-links/" + pr["link"])
         if st not in (200, 404):
             print("::warning::could not delete promo payment link %s (HTTP %s); will retry next run" % (pr["link"], st))
@@ -490,7 +490,7 @@ def continue_sales(all_subs, extra, location, now, call=None, window_days=7):
         start = max(ct, _ymd(now))
         body = {"idempotency_key": "cpc-" + hashlib.sha1(s["id"].encode()).hexdigest()[:32], "location_id": location, "plan_variation_id": then,
                 "customer_id": cust, "card_id": card_id, "start_date": start, "timezone": s.get("timezone") or "America/New_York",
-                "source": {"name": "Cable+ (continues after Christmas sale month)"}}
+                "source": {"name": "Cable+ (continues after sale period)"}}
         st, j = call("POST", "subscriptions", body)
         if st == 200 and j.get("subscription"):
             made += 1

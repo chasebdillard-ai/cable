@@ -88,7 +88,10 @@
     var pr = promo();
     return ((cfg.card && cfg.card.plans) || []).map(function (x) { return pr && x.id === pr.plan ? { id: x.id, label: x.label, list: x.list, price: pr.price, per: pr.per, url: pr.url, was: x.price, sale: 1 } : x; });
   }
-  function saleHTML() { var pr = promo(); return pr ? '<div class="pk-status pk-sale">\ud83c\udf84 <b>' + esc(pr.label || "Sale") + ':</b> ' + esc(pr.tag || (pr.price + " / " + pr.per)) + (pr.ends_txt ? ' (' + esc(pr.ends_txt) + ')' : '') + '</div>' : ''; }
+  // 2027-01-01: promo.unit + promo.was -> "\ud83c\udf89 Label \u00b7 $40/yr, was <s>$55</s> \u00b7 ends Sun 11:59 PM ET" (older promos keep "Label: tag (ends)")
+  function saleHTML() { var pr = promo(); if (!pr) return ''; var em = esc(pr.emoji || "\ud83c\udf84") + ' ';
+    if (pr.unit && pr.was) return '<div class="pk-status pk-sale">' + em + '<b>' + esc(pr.label || "Sale") + '</b> \u00b7 <b>' + esc(pr.price + pr.unit) + '</b>, was <s>' + esc(pr.was) + '</s>' + (pr.ends_txt ? ' \u00b7 ' + esc(pr.ends_txt) : '') + (pr.renews ? ' <small>(' + esc(pr.renews) + ')</small>' : '') + '</div>';
+    return '<div class="pk-status pk-sale">' + em + '<b>' + esc(pr.label || "Sale") + ':</b> ' + esc(pr.tag || (pr.price + " / " + pr.per)) + (pr.ends_txt ? ' (' + esc(pr.ends_txt) + ')' : '') + '</div>'; }
   function planOf(id) { var r = null; cardPlans().forEach(function (p) { if (p.id === id) r = p; }); return r; }
   function newCode() {
     var b = new Uint8Array(12), s = "";
@@ -223,7 +226,8 @@
   }
   function plansTxt() {
     var pr = promo();
-    return cfg.plans ? cfg.plans.map(function (x, i) { return pr && !i && cardOn() ? pr.tag || (pr.price + " " + pr.per) : x.price + " for " + x.label; }).join(" \u00b7 ") : cfg.price + " a month";
+    var pi = pr ? ["m", "q", "y"].indexOf(pr.plan || "m") : -1;
+    return cfg.plans ? cfg.plans.map(function (x, i) { return pr && i === pi && cardOn() ? (pr.unit && pr.was ? pr.price + " for " + x.label + " (" + (pr.label || "sale") + ", was " + pr.was + ")" : pr.tag || (pr.price + " " + pr.per)) : x.price + " for " + x.label; }).join(" \u00b7 ") : cfg.price + " a month";
   }
   function unlock(code) {
     var h = hashOf(code);
@@ -493,7 +497,7 @@
           '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="acct">\ud83d\udc64 Sign in / Create account</button></div>') +
       (world ? '<p class="pk-note">\ud83d\udcb3 Or pay by card:</p>' : '') +
       '<div class="pk-row pk-plans">' + pl.map(function (x, i) {
-        return '<button type="button" class="pk-b pk-f' + (i || world ? '' : ' pri') + '" data-pk="buy" data-plan="' + esc(x.id) + '"><b>' + esc(x.price) + '</b> / ' + esc(x.per) + '</button>';
+        return '<button type="button" class="pk-b pk-f' + (i || world ? '' : ' pri') + '" data-pk="buy" data-plan="' + esc(x.id) + '"><b>' + esc(x.price) + '</b>' + (x.sale && x.was ? ' <s>' + esc(x.was) + '</s>' : '') + ' / ' + esc(x.per) + '</button>';
       }).join("") + '</div>' + (world ? '' : '<div class="pk-row">' + ppBtn(1) + '</div>') +
       '<p class="pk-note">' + esc(CARDONLY) + ' ' + esc(renewTxt()) + '</p>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="cardfind">\u2714 Already subscribed</button>' +
@@ -771,5 +775,5 @@
   // ?perks=home|card|join|unlock opens Cable+ on that screen (join.html's "Open Cable" after a card checkout)
   try { var qv = /[?&]perks=(home|card|join|unlock)(&|$)/.exec(location.search); if (qv) { var qo = function () { setTimeout(function () { if (!box) open(qv[1]); }, 1500); }; if (D.readyState === "complete") qo(); else W.addEventListener("load", qo); } } catch (e) {}
 
-  W.CABLE_PERKS = { welcome: welcome, adOn: adOn, adDaysLeft: function () { return adOn() ? Math.ceil((ad.until - Date.now()) / DAY) : 0; }, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf, cardOn: cardOn, _subsOf: subsOf, _reload: loadCfg, _acct: function () { return ACC; }, _ptsSet: ptsSet };
+  W.CABLE_PERKS = { promo: function () { try { return promo(); } catch (e) { return null; } }, welcome: welcome, adOn: adOn, adDaysLeft: function () { return adOn() ? Math.ceil((ad.until - Date.now()) / DAY) : 0; }, on: on, nag: nag, open: open, close: close, isOpen: function () { return !!box; }, addOwn: addOwn, mf: mf, own: own, owns: owns, lineup: lineup, daysLeft: daysLeft, _hash: hashOf, cardOn: cardOn, _subsOf: subsOf, _reload: loadCfg, _acct: function () { return ACC; }, _ptsSet: ptsSet };
 })(window, document);

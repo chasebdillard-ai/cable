@@ -1,0 +1,47 @@
+name: Cable+ sale (Square variation + link -> perks.json card.promo)
+
+# 2027-01-01 (Chase): 2027 Happy New Year Weekend Sale, Yearly $40 (was $55) until Mon 2027-01-04 12:01 AM ET.
+# Run by hand (workflow_dispatch). mode=create makes the $40 one-year Square plan variation + payment link (fixed
+# idempotency keys, so a re-run returns the same objects) and writes perks.json card.promo + card.extra; mode=inspect only
+# prints what Square has. See scripts/cableplus_sale.py. The sale ends by itself on every device (card.promo.ends) and
+# perks-square.yml removes card.promo afterwards; nothing here needs a manual revert.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "create or inspect"
+        required: false
+        default: "create"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perks-square
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Square
+        run: |
+          if [ -z "$SQUARE_ACCESS_TOKEN" ]; then echo "::error::SQUARE_ACCESS_TOKEN not set"; exit 1; fi
+          python3 scripts/cableplus_sale.py "${{ github.event.inputs.mode || 'create' }}"
+      - name: Commit perks.json
+        if: ${{ github.event.inputs.mode != 'inspect' }}
+        run: |
+          git config user.name "cable-bot"; git config user.email "cable-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/cableplus_sale.py write /tmp/cableplus_sale.json
+            git diff --quiet perks.json && { echo "perks.json already has the sale"; exit 0; }
+            git add perks.json && git commit -q -m "Cable+: 2027 Happy New Year Weekend Sale, Yearly \$40 first year (Square link + card.promo, ends 2027-01-04 05:01 UTC)"
+            git push -q origin HEAD:main && { echo pushed; exit 0; }
+            sleep $((i*3))
+          done
+          exit 1
