@@ -1667,12 +1667,34 @@
   function schedReady() { return X.schedWait.length ? Promise.all(X.schedWait)["catch"](function () {}) : Promise.resolve(); }
   function chJson(id) { return schedReady().then(function () { return chJsonRaw(id); }).then(function (j) { for (var i = 0; i < X.chFix.length; i++) { try { j = X.chFix[i](id, j) || j; } catch (e) {} } return j; }); }
   function findSt(st, n) { var lo = 0, hi = st.length - 1; if (hi < 0) return 0; if (n < st[0]) return hi; while (lo < hi) { var md = (lo + hi + 1) >> 1; if (st[md] <= n) lo = md; else hi = md - 1; } return lo; }
+  /* the ads of the break after loop slot k ([[url, secs], ...]); k = -1: post-show break. Same pick as Roku Util3 cbAdList
+     and classic app.js cbAL: x = (k*k*31 + k*17 + salt) % 997, idx = floor(x*n/997) (Jan 1 2027) */
+  function adList(j, k) {
+    var a = j && j.ad; if (!a || !a.url || !(+a.secs > 0)) return [];
+    if (a.seq && a.seq.length) return a.seq;
+    if (a.pool && a.pool.length) { var n = a.pool.length, q = +k > 0 ? Math.floor(+k) : 0, x = (q * q * 31 + q * 17 + (+a.salt || 0)) % 997, ix = Math.floor(x * n / 997); return [a.pool[Math.max(0, Math.min(n - 1, ix))]]; }
+    return [[a.url, +a.secs]];
+  }
+  /* which ad of the break plays gapOff seconds in; an ad that is not the last may end up to 1 s early (file a little shorter) */
+  function adPick(L, gapOff) {
+    var a0 = 0, aj = 0, aT = 0; L.forEach(function (x) { aT += +x[1] || 0; });
+    while (aj < L.length - 1 && gapOff >= a0 + (+L[aj][1] || 0) - 1) { a0 += +L[aj][1] || 0; aj++; }
+    if (!L.length || gapOff >= aT - 1) return null;
+    return { url: L[aj][0], off: Math.max(0, gapOff - a0), end: aj < L.length - 1 ? a0 + (+L[aj][1] || 0) : aT };
+  }
   function whatsOn(j, t) {
     var res = { mode: "none", src: "", title: "", off: 0, endAt: t + 600, nextTitle: "", nextAt: 0 }, nextOv = 0, nextOvT = "";
     (j.ov || []).forEach(function (o) {
       if (!o || o.length < 5 || res.mode !== "none") return;
       var s = +o[0], e = +o[1];
-      if (s <= t && t < e) { res.kind = o[2]; res.src = o[3]; res.title = o[4]; res.endAt = e; res.off = t - s + (+o[5] || 0); res.mode = o[2] === "slate" ? "slate" : "play"; res.bug = (o[6] && o[6][4] && typeof o[6][4].b === "string") ? o[6][4].b : ""; }
+      if (s <= t && t < e) {
+        res.kind = o[2]; res.src = o[3]; res.title = o[4]; res.endAt = e; res.off = t - s + (+o[5] || 0); res.mode = o[2] === "slate" ? "slate" : "play"; res.bug = (o[6] && o[6][4] && typeof o[6][4].b === "string") ? o[6][4].b : "";
+        var pe = +o[7] || 0;
+        if (res.mode === "play" && j.ad && pe >= s && pe < e - 0.5 && o.length > 8) {
+          if (t < pe) res.endAt = pe;
+          else { res.mode = "gap"; res.gapOff = t - pe; res.ads = adList(j, +o[8]); res.gapAt = pe; }
+        }
+      }
       else if (s > t && (!nextOv || s < nextOv)) { nextOv = s; nextOvT = o[4]; }
     });
     if (res.mode !== "none") { var nx = (j.ov || []).filter(function (o) { return +o[0] >= res.endAt; }).sort(function (a, b) { return a[0] - b[0]; })[0]; if (nx) { res.nextTitle = nx[4]; res.nextAt = +nx[0]; } return res; }
@@ -1683,7 +1705,7 @@
         var n = ((t - lp.ep) % TP + TP) % TP, i = findSt(lp.st, n), it = lp.items[i], st = +lp.st[i], d = +it[2];
         var ni = i + 1, nAt = ni >= lp.items.length ? (ni = 0, t + (TP - n) + (+lp.st[0])) : t + (lp.st[ni] - n);
         if (n - st < d) { res.mode = "play"; res.src = it[0]; res.title = ctitle(it[1]); res.off = n - st + (+it[3] || 0); res.endAt = t + (st + d - n); }
-        else { res.mode = "gap"; res.gapOff = n - st - d; res.endAt = nAt; }
+        else { res.mode = "gap"; res.gapOff = n - st - d; res.endAt = nAt; res.ads = adList(j, i); res.gapAt = t - res.gapOff; }
         var nt = lp.items[ni][1], k2 = ni;
         for (var q = 0; q < 3 && /^up next$/i.test(String(nt)); q++) { k2 = (k2 + 1) % lp.items.length; nt = lp.items[k2][1]; }
         res.nextTitle = ctitle(nt); res.nextAt = nAt;
@@ -1723,7 +1745,12 @@
       var at = now();
       if (w.mode === "play" && /^https?:/.test(w.src)) { srcs = mx([w.src]); posFn = function () { return w.off + (now() - at); }; }
       else if (w.mode === "live") { srcs = w.srcs.slice(); posFn = function () { return 0; }; title = progAt(id, t) ? progAt(id, t).ti : c.name + " Live"; }
-      else if (w.mode === "gap" && j.ad && j.ad.url && w.gapOff < (+j.ad.secs || 0) - 2) { srcs = [j.ad.url]; title = "Up next: " + (w.nextTitle || ""); posFn = function () { return w.gapOff + (now() - at); }; }
+      else if (w.mode === "gap" && w.ads && (w.adP = adPick(w.ads, w.gapOff))) {
+        /* unlisted ad break (pool pick / seq): retune when this ad ends so a multi-ad break plays every ad */
+        srcs = [w.adP.url]; title = "Up next: " + (w.nextTitle || ""); var ao = w.adP.off; posFn = function () { return ao + (now() - at); };
+        if (w.gapAt + w.adP.end < w.endAt) w.endAt = w.gapAt + w.adP.end;
+      }
+      else if (w.mode === "gap" && !w.ads && j.ad && j.ad.url && w.gapOff < (+j.ad.secs || 0) - 2) { srcs = [j.ad.url]; title = "Up next: " + (w.nextTitle || ""); posFn = function () { return w.gapOff + (now() - at); }; }
       if (!srcs.length) {
         /* slate: program gap, or an item we never play on live channels (YouTube) */
         st.slate = true; teardown(); msg("");
