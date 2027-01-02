@@ -171,8 +171,11 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
   }
   // 2027-01-01: promo.unit + promo.was -> "🎉 Label · $40/yr, was <s>$55</s> · ends Sun 11:59 PM ET" (older promos: "Label: tag (ends)")
   function saleHTML() { var pr = promo(); if (!pr) return ''; var em = esc(pr.emoji || "🎄") + ' ';
-    if (pr.unit && pr.was) return '<div class="sale">' + em + '<b>' + esc(pr.label || "Sale") + '</b> · <b>' + esc(pr.price + pr.unit) + '</b>, was <s>' + esc(pr.was) + '</s>' + (pr.ends_txt ? ' · ' + esc(pr.ends_txt) : '') + '</div>';
+    if (pr.unit && pr.was) return '<div class="sale">' + em + '<b>' + esc(pr.label || "Sale") + '</b>' + (pr.ends_txt ? ' · ' + esc(pr.ends_txt) : '') + '<br><b>' + esc(firstTxt(pr)) + '</b></div>';
     return '<div class="sale">' + em + '<b>' + esc(pr.label || "Sale") + ':</b> ' + esc(pr.tag || (pr.price + " / " + pr.per)) + (pr.ends_txt ? ' (' + esc(pr.ends_txt) + ')' : '') + '</div>'; }
+  // 2027-01-01 (Chase): plain sale wording + Square "expires" heads-up next to the card button; both read card.promo, so they go away with the sale
+  function firstTxt(pr) { return pr.price + " for your " + (pr.per || "first year") + ", then renews at " + pr.was + (pr.unit || ""); }
+  function sqNote() { var pr = promo(); return pr && pr.unit && pr.was ? '<p class="note sqnote" style="margin:6px 4px 0">Heads up: Square’s checkout page may say this subscription “expires.” Cable+ continues at ' + esc(pr.was + pr.unit) + ' unless you cancel.</p>' : ''; }
   function planOf(id) { var r = null; plans().forEach(function (p) { if (p.id === id) r = p; }); return r; }
   function retryHref() { var sq = q.get("sq"); return sq && planOf(sq) ? "?plan=" + encodeURIComponent(sq) : "./join"; }
   function email() { return (cfg && cfg.card && cfg.card.email) || EMAIL; }
@@ -188,7 +191,7 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
   function checkout(plan) {
     var p = planOf(plan); if (!p) return pick("That plan wasn't found. Pick one below.");
     var me = acct();
-    app.innerHTML = '<h1>Opening secure checkout…</h1><p>' + esc(p.price) + (p.sale ? ' ' : ' / ') + esc(p.per) + ' · secure card checkout by Square</p>' +
+    app.innerHTML = '<h1>Opening secure checkout…</h1><p>' + (p.sale && promo() && promo().unit && promo().was ? '<b>' + esc(firstTxt(promo())) + '</b>' : esc(p.price) + (p.sale ? ' ' : ' / ') + esc(p.per)) + ' · secure card checkout by Square</p>' + (p.sale ? sqNote() : '') +
       (me && me.email ? '<p class="note">Use <b>' + esc(me.email) + '</b> at checkout so your Cable account unlocks by itself.</p>' : '') + renew() +
       '<div class="row"><a class="btn" id="go" href="' + esc(p.url) + '">Continue to checkout</a></div>';
     track("click_sq", { plan: p.id });
@@ -210,8 +213,8 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     app.innerHTML = '<h1>Subscribe to Cable+</h1><p>Unlock every member perk on Cable. You’re charged now and again each period, so it renews by itself. Pay by card (secure checkout by Square) or with PayPal.</p>' +
       (world ? '<div class="intl">🌍 Outside the US? PayPal is the easiest way to pay.<small>Use your PayPal account or a card through PayPal. Prices are in US dollars; PayPal shows the amount in your currency before you pay.</small></div>' : '') + saleHTML() +
       '<div class="plans">' + plans().map(function (p) {
-            return '<div class="pc' + (p.sale ? ' on-sale' : '') + '"><div class="ph"><span>' + esc(p.label) + (p.sale ? '<small>' + esc(p.price) + ' ' + esc(p.per) + ' · ' + esc(p.renews || 'renews monthly') + '</small>' : '<small>Renews every ' + esc(p.per) + '</small>') + '</span><b>' + esc(p.price) + (p.sale ? '<s>' + esc(p.was) + '</s>' : '') + '</b></div>' +
-          (world || !sqOn ? (PPCFG.plans[p.id] ? ppBtn(p.id) : '') + (sqOn ? sqBtn(p.id, 1) : '') : sqBtn(p.id) + (PPCFG.plans[p.id] ? ppBtn(p.id, 1) : '')) +
+            return '<div class="pc' + (p.sale ? ' on-sale' : '') + '"><div class="ph"><span>' + esc(p.label) + (p.sale ? '<small>' + (promo() && promo().unit && promo().was ? esc(firstTxt(promo())) : esc(p.price) + ' ' + esc(p.per) + ' · ' + esc(p.renews || 'renews monthly')) + '</small>' : '<small>Renews every ' + esc(p.per) + '</small>') + '</span><b>' + esc(p.price) + (p.sale ? '<s>' + esc(p.was) + '</s>' : '') + '</b></div>' +
+          (world || !sqOn ? (PPCFG.plans[p.id] ? ppBtn(p.id) : '') + (sqOn ? sqBtn(p.id, 1) + (p.sale ? sqNote() : '') : '') : sqBtn(p.id) + (p.sale ? sqNote() : '') + (PPCFG.plans[p.id] ? ppBtn(p.id, 1) : '')) +
           (p.sale && PPCFG.plans[p.id] ? '<p class="note" style="margin:6px 4px 0">PayPal: ' + esc(PPNAME[p.id][1]) + ' / ' + esc(PPNAME[p.id][2]) + ' (sale price is card only).</p>' : '') + '</div>';
       }).join("") + '</div>' + renew() + (me ? '<p class="note">✔ Signed in to Cable' + (me.email ? ' as <b>' + esc(me.email) + '</b>. Use that same email at checkout and your membership unlocks on every device you sign in to, TV included.' : '.') + '</p>' : '<p class="note">Signed in to Cable? Use the same email at checkout and every device you sign in to unlocks by itself. Not signed in: after you pay, enter the email or phone you used at checkout to unlock and get a member code for other devices (Roku, TV).</p>') +
       '<hr>' + FIND + (err ? '<div class="err">' + esc(err) + '</div>' : '') +
@@ -226,7 +229,7 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     var u = "https://watch.cable-tv.workers.dev/join" + (pp ? "?pay=paypal" : "");
     track("tv_qr");
     app.innerHTML = '<h1>Subscribe on your phone</h1><p>Scan this with your phone camera to pay by card or with PayPal (works worldwide 🌍). Checkout can’t run with a TV remote.</p><div class="qr" id="qr"></div>' +
-      '<p class="note" style="text-align:center">or go to <b>watch.cable-tv.workers.dev/join</b></p>' + saleHTML() + '<div class="tvp">' + plans().map(function (p) { return '<div><span>' + esc(p.label) + '</span><span>' + esc(p.price) + (p.sale ? ' ' : ' / ') + esc(p.per) + (p.sale && p.was ? ' <s>' + esc(p.was) + '</s>' : '') + '</span></div>'; }).join("") + '</div>' +
+      '<p class="note" style="text-align:center">or go to <b>watch.cable-tv.workers.dev/join</b></p>' + saleHTML() + '<div class="tvp">' + plans().map(function (p) { return '<div><span>' + esc(p.label) + '</span><span>' + esc(p.price) + (p.sale ? ' ' : ' / ') + esc(p.per) + (p.sale && p.was ? ' <s>' + esc(p.was) + '</s>' : '') + '</span></div>'; }).join("") + '</div>' + (promo() && promo().unit && promo().was ? '<p class="note" style="text-align:center">Heads up: Square’s checkout page may say this subscription “expires.” Cable+ continues at ' + esc(promo().was + promo().unit) + ' unless you cancel.</p>' : '') +
       '<p class="note">Signed in to Cable on the TV? Pay with the same email (or sign in on your phone first) and the TV turns on Cable+ by itself a few minutes later.</p>' +
       '<div class="row"><a class="btn" href="./?perks=home">Open Cable</a></div>';
     var s = D.createElement("script"); s.src = "qrcode.js"; s.onload = function () { try { var x = W.qrcode(0, "M"); x.addData(u); x.make(); D.getElementById("qr").innerHTML = x.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) {} }; D.head.appendChild(s);

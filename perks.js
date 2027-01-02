@@ -90,8 +90,13 @@
   }
   // 2027-01-01: promo.unit + promo.was -> "\ud83c\udf89 Label \u00b7 $40/yr, was <s>$55</s> \u00b7 ends Sun 11:59 PM ET" (older promos keep "Label: tag (ends)")
   function saleHTML() { var pr = promo(); if (!pr) return ''; var em = esc(pr.emoji || "\ud83c\udf84") + ' ';
-    if (pr.unit && pr.was) return '<div class="pk-status pk-sale">' + em + '<b>' + esc(pr.label || "Sale") + '</b> \u00b7 <b>' + esc(pr.price + pr.unit) + '</b>, was <s>' + esc(pr.was) + '</s>' + (pr.ends_txt ? ' \u00b7 ' + esc(pr.ends_txt) : '') + (pr.renews ? ' <small>(' + esc(pr.renews) + ')</small>' : '') + '</div>';
+    if (pr.unit && pr.was) return '<div class="pk-status pk-sale">' + em + '<b>' + esc(pr.label || "Sale") + '</b>' + (pr.ends_txt ? ' \u00b7 ' + esc(pr.ends_txt) : '') + '<br><b>' + esc(firstTxt(pr)) + '</b></div>';
     return '<div class="pk-status pk-sale">' + em + '<b>' + esc(pr.label || "Sale") + ':</b> ' + esc(pr.tag || (pr.price + " / " + pr.per)) + (pr.ends_txt ? ' (' + esc(pr.ends_txt) + ')' : '') + '</div>'; }
+  // 2027-01-01 (Chase): say the sale plainly ("$40 for your first year, then renews at $55/yr") and warn that Square's
+  // checkout may call the one-phase sale subscription "expires" (continue_sales() keeps it going at the regular price).
+  // Both read card.promo, so they disappear with the sale.
+  function firstTxt(pr) { return pr.price + " for your " + (pr.per || "first year") + ", then renews at " + pr.was + (pr.unit || ""); }
+  function sqNote(pr) { return pr && pr.unit && pr.was ? '<p class="pk-note pk-sqnote">Heads up: Square\u2019s checkout page may say this subscription \u201cexpires.\u201d Cable+ continues at ' + esc(pr.was + pr.unit) + ' unless you cancel.</p>' : ''; }
   function planOf(id) { var r = null; cardPlans().forEach(function (p) { if (p.id === id) r = p; }); return r; }
   function newCode() {
     var b = new Uint8Array(12), s = "";
@@ -498,7 +503,7 @@
       (world ? '<p class="pk-note">\ud83d\udcb3 Or pay by card:</p>' : '') +
       '<div class="pk-row pk-plans">' + pl.map(function (x, i) {
         return '<button type="button" class="pk-b pk-f' + (i || world ? '' : ' pri') + '" data-pk="buy" data-plan="' + esc(x.id) + '"><b>' + esc(x.price) + '</b>' + (x.sale && x.was ? ' <s>' + esc(x.was) + '</s>' : '') + ' / ' + esc(x.per) + '</button>';
-      }).join("") + '</div>' + (world ? '' : '<div class="pk-row">' + ppBtn(1) + '</div>') +
+      }).join("") + '</div>' + sqNote(promo()) + (world ? '' : '<div class="pk-row">' + ppBtn(1) + '</div>') +
       '<p class="pk-note">' + esc(CARDONLY) + ' ' + esc(renewTxt()) + '</p>' +
       '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="cardfind">\u2714 Already subscribed</button>' +
       (p ? '<button type="button" class="pk-b pk-f" data-pk="unpend">Clear waiting payment</button>' : '') + '</div>' + backBtn();
@@ -520,7 +525,7 @@
           '<div><p>Scan with your phone camera to pay by card (secure card checkout by Square).</p>' +
           (a && a.email ? '<p>Use <b>' + esc(a.email) + '</b> at checkout and this TV turns on Cable+ by itself a few minutes after you pay.</p>'
             : '<p>After you pay, choose \u201cAlready subscribed\u201d here and enter the email or phone you used at checkout, or the member code shown on your phone.</p>') +
-          '</div></div><p class="pk-note">' + esc(renewTxt()) + '</p>' +
+          '</div></div>' + (pl.sale && promo() && promo().unit ? '<p class="pk-note"><b>' + esc(firstTxt(promo())) + '</b></p>' + sqNote(promo()) : '') + '<p class="pk-note">' + esc(renewTxt()) + '</p>' +
           '<div class="pk-row"><button type="button" class="pk-b pk-f" data-pk="cardfind">\u2714 Already subscribed</button><button type="button" class="pk-b pk-f" data-pk="card">\u25c0 Plans</button></div>');
       });
     }

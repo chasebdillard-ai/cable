@@ -81,7 +81,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <div id="player-root"></div>
 <!-- Cable+ engine + extension core shared with the old app (perks.js hooks the lineup, so it loads before app.js) -->
 <script src="preview/x/base.js?v=e9f2ab53" defer></script>
-<script src="perks.js?v=e1eeda8d" defer></script>
+<script src="perks.js?v=6f15e816" defer></script>
 <script src="ext.js?v=0f740381" defer></script>
 <script src="preview/app.js?v=ebd17a30" defer></script>
 <script src="preview/x/tvkb.js?v=ffba3c0e" defer></script>
@@ -92,7 +92,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="preview/x/settings.js?v=642d6c26" defer></script>
 <script src="preview/x/themes.js?v=1dc42976" defer></script>
 <script src="preview/x/account.js?v=eca89507" defer></script>
-<script src="preview/x/plus.js?v=3af904ee" defer></script>
+<script src="preview/x/plus.js?v=eb2a9c8e" defer></script>
 <script src="preview/x/wiz.js?v=56c8f7c0" defer></script>
 <script src="preview/x/player.js?v=bf202425" defer></script>
 <script src="preview/x/timeshift.js?v=57257cb6" defer></script>
@@ -133,7 +133,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="preview/x/mfp.js?v=046886a4" defer></script>
 <script src="preview/x/guidex.js?v=2274af30" defer></script>
 <script src="preview/x/bug.js?v=2f0ee995" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=6841273c").catch(function () {}); });</script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=a908c6d9").catch(function () {}); });</script>
 <script>/* Prism at the root (2026-12-31): a screen left open (TV apps, home-screen app) picks up a new build: every 15 min while visible it
    compares the ?v= files the page names; when they changed and nothing is playing or open on top, it reloads. ES5.
    A "Who's watching?" picker nobody touched for 10 min counts as idle (2026-12-31 launch fix, so TVs left on it update too). */

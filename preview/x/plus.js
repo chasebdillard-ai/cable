@@ -235,7 +235,7 @@
   }
   // 2027-01-01 sale banner: root perks.js card.promo (shows only until card.promo.ends, so it goes away by itself)
   function saleNote() { var pr = W.CABLE_PERKS && W.CABLE_PERKS.promo && W.CABLE_PERKS.promo(); if (!pr || !pr.unit || !pr.was) return "";
-    return '<p class="plus5-note plus5-sale">' + esc(pr.emoji || "") + ' <b>' + esc(pr.label || "Sale") + '</b> \u00b7 <b>' + esc(pr.price + pr.unit) + '</b>, was <s>' + esc(pr.was) + '</s>' + (pr.ends_txt ? ' \u00b7 ' + esc(pr.ends_txt) : '') + '</p>'; }
+    return '<p class="plus5-note plus5-sale">' + esc(pr.emoji || "") + ' <b>' + esc(pr.label || "Sale") + '</b>' + (pr.ends_txt ? ' \u00b7 ' + esc(pr.ends_txt) : '') + '<br><b>' + esc(pr.price + " for your " + (pr.per || "first year") + ", then renews at " + pr.was + pr.unit) + '</b></p>'; }
   function lib(src, test) { return new Promise(function (res, rej) { if (test()) return res(); var s = D.createElement("script"); s.src = X.U5(src); s.onload = function () { test() ? res() : rej(); }; s.onerror = rej; D.head.appendChild(s); }); }
   var MOD = {
     play: function () { if (W.CABLE_PLAY) W.CABLE_PLAY.open("hub"); else X.toast("Cable Play is still loading."); },
