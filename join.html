@@ -226,7 +226,7 @@ hr{border:0;border-top:1px solid #e3e3df;margin:20px 0}
     var u = "https://watch.cable-tv.workers.dev/join" + (pp ? "?pay=paypal" : "");
     track("tv_qr");
     app.innerHTML = '<h1>Subscribe on your phone</h1><p>Scan this with your phone camera to pay by card or with PayPal (works worldwide 🌍). Checkout can’t run with a TV remote.</p><div class="qr" id="qr"></div>' +
-      '<p class="note" style="text-align:center">or go to <b>watch.cable-tv.workers.dev/join</b></p><div class="tvp">' + plans().map(function (p) { return '<div><span>' + esc(p.label) + '</span><span>' + esc(p.price) + (p.sale ? ' ' : ' / ') + esc(p.per) + '</span></div>'; }).join("") + '</div>' +
+      '<p class="note" style="text-align:center">or go to <b>watch.cable-tv.workers.dev/join</b></p>' + saleHTML() + '<div class="tvp">' + plans().map(function (p) { return '<div><span>' + esc(p.label) + '</span><span>' + esc(p.price) + (p.sale ? ' ' : ' / ') + esc(p.per) + (p.sale && p.was ? ' <s>' + esc(p.was) + '</s>' : '') + '</span></div>'; }).join("") + '</div>' +
       '<p class="note">Signed in to Cable on the TV? Pay with the same email (or sign in on your phone first) and the TV turns on Cable+ by itself a few minutes later.</p>' +
       '<div class="row"><a class="btn" href="./?perks=home">Open Cable</a></div>';
     var s = D.createElement("script"); s.src = "qrcode.js"; s.onload = function () { try { var x = W.qrcode(0, "M"); x.addData(u); x.make(); D.getElementById("qr").innerHTML = x.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) {} }; D.head.appendChild(s);

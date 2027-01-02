@@ -321,7 +321,7 @@ sub perksDraw(md as Object)
     mkPoster(g, "pkg:/images/logo/cableplus-prism.png", 938, 206, 268, 44)
     price = "$8"
     if m.perksCfg <> invalid and m.perksCfg.price <> invalid then price = cbStr(m.perksCfg.price)
-    pl = "$8 for 31 days " + Chr(183) + " $20 for 3 months " + Chr(183) + " $55 for a year"
+    pl = "$8 for 31 days " + Chr(183) + " $20 for 3 months " + Chr(183) + " " + perksYearTxt(true)
     pw = textW(pl, "b", 700, 21) + 34
     mkSurf(g, "pill", 938, 258, pw, 44)
     mkLbl(g, pl, 938, 258, pw, 44, "b", 700, 21, tc("txt"), "center", "center")
@@ -771,3 +771,22 @@ sub adEnter(code as String)
         if parentalOk(m.pcPend, "tune", m.pcPend.id) then tune(m.pcPend)
     end if
 end sub
+
+' 2027-01-01 (Chase): card sale on the yearly plan from perks.json card.promo (plan "y", price, was, label, ends_ts unix).
+' Shown only until ends_ts on the Roku clock, so it reverts by itself like the web. Otherwise the regular "$55 for a year".
+function perksSaleY() as Dynamic
+    c = m.perksCfg
+    if c = invalid or c.card = invalid or c.card.promo = invalid then return invalid
+    p = c.card.promo
+    if cbStr(p.plan) <> "y" or p.ends_ts = invalid or p.price = invalid then return invalid
+    dt = CreateObject("roDateTime")
+    if dt.AsSeconds() >= Int(p.ends_ts) then return invalid
+    return p
+end function
+
+function perksYearTxt(short = false as Boolean) as String
+    p = perksSaleY()
+    if p = invalid then return "$55 for a year"
+    if short then return cbStr(p.price) + " for a year (sale, was " + cbStr(p.was) + ")"
+    return cbStr(p.price) + " for a year (" + cbStr(p.label) + ", was " + cbStr(p.was) + ", " + cbStr(p.ends_txt) + ")"
+end function
