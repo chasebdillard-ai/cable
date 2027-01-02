@@ -1222,7 +1222,7 @@
       all.forEach(function (c, i) {
         Object.keys(c).forEach(function (id) {
           var l = map[id] = map[id] || [];
-          c[id].forEach(function (p) { var soon = i < hs.length; l.push({ s: p[0], e: p[1], ti: ctitle(p[2]), sub: soon ? "" : (p[3] || ""), de: soon ? "" : (typeof p[4] === "string" ? p[4] : ""), ad: soon && (p[2] === "Up Next" || /\/ads\//.test(p[3] || "")) }); });
+          c[id].forEach(function (p) { var soon = i < hs.length; l.push({ s: p[0], e: p[1], ti: ctitle(p[2]), sub: soon ? (typeof p[6] === "string" ? p[6] : "") : (p[3] || ""), de: soon ? (typeof p[5] === "string" ? p[5] : "") : (typeof p[4] === "string" ? p[4] : ""), ad: soon && (p[2] === "Up Next" || /\/ads\//.test(p[3] || "")) }); });
         });
       });
       Object.keys(map).forEach(function (id) {

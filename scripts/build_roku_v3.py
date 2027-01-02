@@ -733,23 +733,38 @@ class V3:
         keep[""].add("home.json")
 
         # ---- Starting Soon: per hour, each channel's programs starting in (h, h + 2h]
+        # 2027-01-01: each hour file ALSO carries the program already on the air at the top of the hour (start <= h < end)
+        # as its first row. Before, a program that started before the build hour (or exactly on it, e.g. a 7:00 PM special
+        # after a 7:14 PM rebuild) was in no file, so the Prism guide / live hero / Roku 5 On Now showed the channel name
+        # instead (X Network 160, WWE New Year's Revolution 2006). Starting Soon readers all keep only start > now.
+        # Specials (p[4] == 1) also carry p[5] = description and p[6] = episode line from live.json ov.
         h0 = int(self.now // 3600) * 3600
         H = 2 * 24
         per_h = {h0 + 3600 * k: {} for k in range(H)}
+        ovd = {}
+        for o in self.live.get("ov") or []:
+            if isinstance(o, dict) and o.get("ch") and isinstance(o.get("start"), (int, float)) and (o.get("desc") or o.get("ep")):
+                ovd[(o["ch"], int(o["start"]))] = o
         for cid, chf in self.v3_feeds.items():
             c = self.live["ch"][self.v3_chix[cid]]
             if chf.get("hls"):
                 for p in chf.get("epg") or []:
                     for hh in per_h:
-                        if hh < p[0] <= hh + 7200 and len(per_h[hh].setdefault(cid, [])) < 3:
+                        if (hh < p[0] <= hh + 7200 or p[0] <= hh < p[1]) and len(per_h[hh].setdefault(cid, [])) < 4:
                             per_h[hh][cid].append([p[0], p[1], p[2], "", 0])
                 continue
             for p in self._progs(chf, self.now, h0 + 3600 * H + 7200):
-                for hh in (int(p[0] // 3600) * 3600 - 3600, int(p[0] // 3600) * 3600):
-                    if hh in per_h and hh < p[0] <= hh + 7200:
+                hs = {int(p[0] // 3600) * 3600 - 3600, int(p[0] // 3600) * 3600}
+                hs.update(range(max(h0, int(-(-p[0] // 3600)) * 3600), int(p[1]), 3600))   # hours whose top it is on the air at
+                for hh in sorted(hs):
+                    if hh in per_h and (hh < p[0] <= hh + 7200 or p[0] <= hh < p[1]):
                         L = per_h[hh].setdefault(cid, [])
-                        if len(L) < 3:
-                            L.append([int(p[0]), int(p[1]), p[2], p[3] if not p[3].startswith("https://archive.org") else p[3], p[4]])
+                        if len(L) < 4 and not any(q[0] == int(p[0]) for q in L):
+                            row = [int(p[0]), int(p[1]), p[2], p[3], p[4]]
+                            o = ovd.get((cid, int(p[0]))) if p[4] else None
+                            if o:
+                                row += [str(o.get("desc") or ""), str(o.get("ep") or "")]
+                            L.append(row)
         for hh, d in per_h.items():
             nm = "%d.json" % hh
             _w(os.path.join(base, "soon", nm), {"h": hh, "c": d})
