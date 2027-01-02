@@ -76,15 +76,23 @@ jobs:
       - name: Tools + disk
         if: steps.skip.outputs.done == '0'
         run: |
-          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y aria2 ffmpeg >/dev/null
-          sudo mkdir -p /mnt/w && sudo chown "$USER" /mnt/w
-          df -h /mnt / | cat
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            W="$RUNNER_TEMP/w"
+            mkdir -p "$W"
+            command -v ffmpeg >/dev/null || brew install -q ffmpeg
+          else
+            sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y aria2 ffmpeg >/dev/null
+            W=/mnt/w
+            sudo mkdir -p "$W" && sudo chown "$USER" "$W"
+          fi
+          echo "WORKDIR=$W" >> "$GITHUB_ENV"
+          df -h "$W" | cat
       - name: Download
         if: steps.skip.outputs.done == '0'
         env:
           SRC: ${{ matrix.it.u }}
         run: |
-          cd /mnt/w
+          cd "$WORKDIR"
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
           for i in 1 2 3; do
             DL_URL="$SRC"
@@ -187,7 +195,7 @@ jobs:
               segs = [urllib.parse.urljoin(m3u8_url, l.strip()) for l in pl.splitlines() if l.strip() and not l.startswith("#")]
               if not segs:
                   raise SystemExit("No segments found in media playlist")
-              segdir = "/mnt/w/_lmsegs"
+              segdir = os.path.join(os.getcwd(), "_lmsegs")
               shutil.rmtree(segdir, ignore_errors=True)
               os.makedirs(segdir, exist_ok=True)
 
@@ -284,7 +292,7 @@ jobs:
         env:
           X264_PRESET: ${{ inputs.preset }}
         run: |
-          cd /mnt/w
+          cd "$WORKDIR"
           python3 "$GITHUB_WORKSPACE/scripts/od_hls.py" src.bin "${{ matrix.it.s }}" out --tag "${{ matrix.it.g }}" --mode "${{ matrix.it.m || 'auto' }}" --cap "${{ matrix.it.c || 1080 }}"
           rm -f src.bin
           ls -l out
@@ -293,7 +301,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd /mnt/w/out
+          cd "$WORKDIR/out"
           s="${{ matrix.it.s }}"
           cp idx.json "$s.idx.json"; cp index.m3u8 "$s.index.m3u8"; cp master.m3u8 "$s.master.m3u8"; cp info.json "$s.info.json"
           for p in "$s"-p*.ts "$s.index.m3u8" "$s.master.m3u8" "$s.info.json"; do
