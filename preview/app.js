@@ -1672,7 +1672,7 @@
     (j.ov || []).forEach(function (o) {
       if (!o || o.length < 5 || res.mode !== "none") return;
       var s = +o[0], e = +o[1];
-      if (s <= t && t < e) { res.kind = o[2]; res.src = o[3]; res.title = o[4]; res.endAt = e; res.off = t - s + (+o[5] || 0); res.mode = o[2] === "slate" ? "slate" : "play"; }
+      if (s <= t && t < e) { res.kind = o[2]; res.src = o[3]; res.title = o[4]; res.endAt = e; res.off = t - s + (+o[5] || 0); res.mode = o[2] === "slate" ? "slate" : "play"; res.bug = (o[6] && o[6][4] && typeof o[6][4].b === "string") ? o[6][4].b : ""; }
       else if (s > t && (!nextOv || s < nextOv)) { nextOv = s; nextOvT = o[4]; }
     });
     if (res.mode !== "none") { var nx = (j.ov || []).filter(function (o) { return +o[0] >= res.endAt; }).sort(function (a, b) { return a[0] - b[0]; })[0]; if (nx) { res.nextTitle = nx[4]; res.nextAt = +nx[0]; } return res; }
@@ -1733,7 +1733,7 @@
         st.srcs = srcs; st.si = 0; st.pos = posFn; loadSrc(st);
       } else { st.pos = posFn; }
       st.prog = { s: t - (w.mode === "play" ? w.off : 0), e: w.endAt };
-      X.emit("p5:prog", { chId: id, title: title || c.name, s: st.prog.s, e: st.prog.e, mode: w.mode, src: srcs[0] || "", off: w.off || 0, kind: w.kind || "" });
+      X.emit("p5:prog", { chId: id, title: title || c.name, s: st.prog.s, e: st.prog.e, mode: w.mode, src: srcs[0] || "", off: w.off || 0, kind: w.kind || "", bug: w.bug || "" });
       $("#pnow", st.el).textContent = title || c.name;
       $("#pnext", st.el).textContent = (w.endAt && w.mode !== "live" ? "Until " + clock(w.endAt) : "") + (w.nextTitle ? "  ·  Next: " + w.nextTitle : "");
       var pb = $("#pbar", st.el); if (pb) { var p = progAt(id, t); var s = w.mode === "play" ? t - w.off : (p ? p.s : 0), e = w.mode === "play" ? w.endAt : (p ? p.e : 0); pb.parentNode.style.visibility = s && e ? "visible" : "hidden"; if (s && e) pb.style.width = Math.min(100, (t - s) / (e - s) * 100) + "%"; }

@@ -59,6 +59,19 @@ NETLOGO = {"AnimalPlanet": "animalplanet", "COPSFE": "code3", "OPLive": "code3",
 SITE = "https://watch.cable-tv.workers.dev/"
 
 
+def pbug_url(k):
+    """Per-program corner bug (live.json ov/wk field bug:"<key>" -> logos/<key>@2x.png, transparent, content-hashed). Feed meta ex.b."""
+    if not isinstance(k, str) or not re.match(r"^[a-z0-9-]+$", k):
+        return ""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for f in (k + "@2x.png", k + ".png"):
+        fp = os.path.join(root, "logos", f)
+        if os.path.exists(fp):
+            with open(fp, "rb") as fh:
+                return SITE + "logos/" + f + "?v=" + hashlib.md5(fh.read()).hexdigest()[:8]
+    return ""
+
+
 def _has(g, L):
     return any(x in g for x in L)
 
@@ -198,6 +211,10 @@ class V3:
                 ex[b] = 1
         if wk:
             ex["w"] = 1
+        if o.get("bug"):  # per-program corner bug (DEFY SPORTS during NXT UK etc.): Prism bug.js + Roku bugDraw use ex.b
+            bu = pbug_url(o["bug"])
+            if bu:
+                ex["b"] = bu
         return [title, gs, "ovv" if vod else "live", ci, ex]
 
     def v3_soon(self, cid, S, lo, hi):

@@ -17,9 +17,9 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://watch.cable-tv.workers.dev/brand/icons/og.png?v=p1">
 <!-- launch 2026-12-31: open tabs of the old app (livesync.js) see this as a new build and reload into Prism at a safe moment -->
-<meta name="cable-live" content="preview/app.js?v=67ccd7a1">
+<meta name="cable-live" content="preview/app.js?v=91593dcf">
 <meta name="cable-app" content="prism">
-<meta name="cable-build" content="202701012000"><!-- YYYYMMDDHHMM ET of the build; bump it when a push must be targetable by tvsignal.json "build_below" (preview/x/tvcheck.js) -->
+<meta name="cable-build" content="202701012115"><!-- YYYYMMDDHHMM ET of the build; bump it when a push must be targetable by tvsignal.json "build_below" (preview/x/tvcheck.js) -->
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="brand/icons/icon.svg?v=p1">
 <link rel="icon" type="image/png" sizes="32x32" href="brand/icons/favicon-32.png?v=p1">
@@ -83,7 +83,7 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <script src="preview/x/base.js?v=e9f2ab53" defer></script>
 <script src="perks.js?v=81a7a08e" defer></script>
 <script src="ext.js?v=0f740381" defer></script>
-<script src="preview/app.js?v=67ccd7a1" defer></script>
+<script src="preview/app.js?v=91593dcf" defer></script>
 <script src="preview/x/tvkb.js?v=ffba3c0e" defer></script>
 <script src="preview/x/tvback.js?v=08ad296b" defer></script>
 <script src="preview/x/remotekeys.js?v=07d003cc" defer></script>
@@ -132,8 +132,8 @@ if(/[?&]dev=1/.test(q))s("cable_v5_dev","1");if(/[?&]dev=0/.test(q))s("cable_v5_
 <!-- launch gaps (2026-12-31): Members-First Premieres, guide program details (Record / Catch Up / Remind me) -->
 <script src="preview/x/mfp.js?v=046886a4" defer></script>
 <script src="preview/x/guidex.js?v=2274af30" defer></script>
-<script src="preview/x/bug.js?v=21050d97" defer></script>
-<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=2cc60021").catch(function () {}); });</script>
+<script src="preview/x/bug.js?v=2f0ee995" defer></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", function () { navigator.serviceWorker.register("sw.js?v=ab4f0991").catch(function () {}); });</script>
 <script>/* Prism at the root (2026-12-31): a screen left open (TV apps, home-screen app) picks up a new build: every 15 min while visible it
    compares the ?v= files the page names; when they changed and nothing is playing or open on top, it reloads. ES5.
    A "Who's watching?" picker nobody touched for 10 min counts as idle (2026-12-31 launch fix, so TVs left on it update too). */

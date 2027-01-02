@@ -19,7 +19,7 @@
   var W = window, D = document, H = D.documentElement, X = W.P5; if (!X) return;
   var COL = { tnn: 1, spike: 1, playhousedisney: 1, tvguide: 1, chase: 1, thewb: 1, wgnamerica: 1, cw: 1, fox: 1, mynetworktv: 1, abc: 1, xnetwork: 1, nbc: 1, hbo: 1, roseannenetwork: 1, tnt: 1, bet: 1, busted: 1, usa: 1, scifi: 1, cbs: 1, skydance: 1, upn: 1, oxygen: 1, mtndewsports: 1, czwnetwork: 1, attitude: 1, ecw: 1, wcw: 1, wwf: 1, espnclassic: 1, g4: 1, ae: 1, fx: 1 };
   var TL = { nbc: 1, spike: 1, coliseum: 1 };   /* old app.css put these upper left */
-  var st = { ch: "", on: false, hideProg: false, el: null, img: null, ar: 0 };
+  var st = { ch: "", on: false, hideProg: false, el: null, img: null, ar: 0, pbug: "", pch: "" };
   var css = D.createElement("style");
   css.textContent = ".p5bug{position:absolute;z-index:2;pointer-events:none;opacity:.85;transition:opacity .6s ease;display:block;contain:layout}" +
     ".p5bug.col{opacity:.72}.p5bug[hidden]{display:none}.p5bug img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 .12em rgba(0,0,0,.35))}" +
@@ -37,6 +37,8 @@
   function srcFor(c) {
     var mb = ""; try { mb = W.CABLE_MYBUG ? W.CABLE_MYBUG(c.id) : ""; } catch (e) {}
     if (mb) return mb;
+    /* 2027-01-01 per-program bug (live.json ov/wk bug:"<key>" -> feed meta ex.b, e.g. DEFY SPORTS during NXT UK on DEFY) */
+    if (st.pbug && st.pch === c.id) return st.pbug;
     return c.bug || c.logo || "";
   }
   function posFor(c) { var p = c.bp || "br"; if (TL[c.id]) p = "tl"; return /^(tl|tr|bl|br)$/.test(p) ? p : "br"; }
@@ -57,7 +59,7 @@
       st.img.hidden = true; st.img.removeAttribute("src"); if (!tx) { tx = D.createElement("span"); b.appendChild(tx); } tx.textContent = c.call || c.name || ""; st.ar = Math.max(1.2, .62 * (tx.textContent.length || 3));
     } else { if (tx) tx.parentNode.removeChild(tx); st.img.hidden = false; if (st.ch !== c.id || st.img.getAttribute("src") !== src) { st.ar = 0; st.img.src = src; } }
     st.ch = c.id; b.setAttribute("data-id", c.id);
-    var pos = posFor(c), col = !!COL[c.id] || !/-w\.(png|webp)(\?|$)/.test(src); b.className = "p5bug " + pos + (col ? " col" : "");
+    var pos = posFor(c), col = !!COL[c.id] || (!/-w\.(png|webp)(\?|$)/.test(src) && !(st.pbug && src === st.pbug)); b.className = "p5bug " + pos + (col ? " col" : "");
     st.on = true; sync();
   }
   function sync() {
@@ -81,8 +83,8 @@
     b.style.width = Math.round(u) + "px"; b.style.height = Math.round(l) + "px"; b.style.left = Math.round(hx) + "px"; b.style.top = Math.round(vy) + "px"; b.style.fontSize = Math.round(.72 * l) + "px";
   }
   W.addEventListener("p5:play", function (e) { var d = e.detail || {}; st.hideProg = false; if (d.kind === "live") setTimeout(draw, 0); else hide(); });
-  W.addEventListener("p5:prog", function (e) { var d = e.detail || {}; st.hideProg = d.mode === "gap"; setTimeout(function () { if (!st.on) draw(); else sync(); }, 0); });
-  W.addEventListener("p5:close", function () { hide(); st.el = null; st.ch = ""; });
+  W.addEventListener("p5:prog", function (e) { var d = e.detail || {}; st.hideProg = d.mode === "gap"; var pb = typeof d.bug === "string" && /^https?:\/\//.test(d.bug) ? d.bug : "", chg = pb !== st.pbug || (d.chId || "") !== st.pch; st.pbug = pb; st.pch = d.chId || ""; setTimeout(function () { if (!st.on || chg) draw(); else sync(); }, 0); });
+  W.addEventListener("p5:close", function () { hide(); st.el = null; st.ch = ""; st.pbug = ""; st.pch = ""; });
   W.addEventListener("resize", function () { setTimeout(layout, 60); });
   W.addEventListener("orientationchange", function () { setTimeout(layout, 250); });
   D.addEventListener("fullscreenchange", function () { setTimeout(layout, 60); });

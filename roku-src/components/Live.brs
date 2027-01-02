@@ -467,7 +467,14 @@ sub bugDraw()
             y = y + 81 - h
         end if
     end if
-    b = mkPoster(m.vover, c.bug, x, y, w, h)
+    ' per-program bug (feed meta ex.b, from live.json ov/wk bug:"<key>"): e.g. DEFY SPORTS while NXT UK is on DEFY
+    u = c.bug
+    p = m.liveP
+    if p <> invalid and type(p.ex) = "roAssociativeArray"
+        pb = p.ex.b
+        if (type(pb) = "roString" or type(pb) = "String") and Left(pb, 4) = "http" then u = pb
+    end if
+    b = mkPoster(m.vover, u, x, y, w, h)
     b.opacity = 0.42
 end sub
 

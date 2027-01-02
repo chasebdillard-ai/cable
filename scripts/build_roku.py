@@ -573,6 +573,8 @@ class Gen(V3, V4):
                             title = d.get("title", "")
                         lst.append({"ch": e["ch"], "vid": vid, "title": title, "ep": self.g[i][1],
                                     "start": f, "end": a, "vod": True})
+                        if e.get("bug") or d.get("bug"):  # per-program corner bug override (e.g. DEFY SPORTS)
+                            lst[-1]["bug"] = e.get("bug") or d.get("bug")
                         f = a
                 if lst:
                     groups.append({"ch": e["ch"], "day": s_ms, "st": st, "live": bool(e.get("live")),
