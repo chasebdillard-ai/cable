@@ -84,10 +84,55 @@ jobs:
           SRC: ${{ matrix.it.u }}
         run: |
           cd /mnt/w
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
           for i in 1 2 3; do
-            aria2c -q -x 16 -s 16 -k 8M --max-tries=20 --retry-wait=5 --timeout=60 -U "Mozilla/5.0 (cable od-hls)" -o src.bin "$SRC" && break
+            DL_URL="$SRC"
+            EXTRA_HDR=()
+            if [[ "$SRC" == https://meetdownload.com/* ]]; then
+              DL_URL="$(python3 - "$SRC" "$UA" <<'PY'
+          import base64, http.cookiejar, json, re, sys, urllib.parse, urllib.request
+          md_url, ua = sys.argv[1], sys.argv[2]
+          cj = http.cookiejar.CookieJar()
+          op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+          html = op.open(urllib.request.Request(md_url, headers={"User-Agent": ua}), timeout=30).read().decode("utf-8", "ignore")
+          ma = re.search(r'data-md-dl="([^"]+)"', html)
+          mt = re.search(r'data-md-t="([^"]+)"', html)
+          if not ma or not mt:
+              raise SystemExit("meetdownload ticket not found on " + md_url)
+          api_url = "https://meetdownload.com" + ma.group(1)
+          req = urllib.request.Request(
+              api_url,
+              data=urllib.parse.urlencode({"t": mt.group(1)}).encode(),
+              headers={
+                  "User-Agent": ua,
+                  "Referer": md_url,
+                  "Origin": "https://meetdownload.com",
+                  "X-Requested-With": "XMLHttpRequest",
+                  "Content-Type": "application/x-www-form-urlencoded",
+              },
+          )
+          resp = json.loads(op.open(req, timeout=30).read().decode())
+          if not resp.get("ok") or not resp.get("k") or not resp.get("d"):
+              raise SystemExit(f"meetdownload api failed: {resp!r}")
+          k = resp["k"]
+          raw = base64.b64decode(resp["d"])
+          print("".join(chr(raw[j] ^ ord(k[j % len(k)])) for j in range(len(raw))))
+          PY
+              )" || { rm -f src.bin src.bin.aria2; sleep 20; continue; }
+              EXTRA_HDR=(--header="Referer: $SRC")
+              DL_UA="$UA"
+            else
+              DL_UA="Mozilla/5.0 (cable od-hls)"
+            fi
+            if aria2c -q -x 16 -s 16 -k 8M --max-tries=20 --retry-wait=5 --timeout=60 -U "$DL_UA" "${EXTRA_HDR[@]}" -o src.bin "$DL_URL"; then
+              if [[ "$SRC" != https://meetdownload.com/* ]] || python3 -c 'import os,sys; p="src.bin"; sz=os.path.getsize(p); h=open(p,"rb").read(64).lstrip().lower(); sys.exit(0 if sz>100000 and not (h.startswith(b"<!doctype") or h.startswith(b"<html")) else 1)'; then
+                break
+              fi
+              echo "Downloaded file failed non-HTML/size check; retrying..." >&2
+            fi
             rm -f src.bin src.bin.aria2; sleep 20
           done
+          test -s src.bin
           ls -l src.bin
       - name: Encode + pack
         if: steps.skip.outputs.done == '0'
