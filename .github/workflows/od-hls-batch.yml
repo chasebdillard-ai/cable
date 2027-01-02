@@ -88,7 +88,118 @@ jobs:
           for i in 1 2 3; do
             DL_URL="$SRC"
             EXTRA_HDR=()
-            if [[ "$SRC" == https://meetdownload.com/* ]]; then
+            if [[ "$SRC" == https://lmscript.xyz/* ]]; then
+              if python3 - "$SRC" "$UA" <<'LM_PY'
+          import gzip, os, re, shutil, subprocess, sys, time, urllib.parse, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+
+          src_url, ua = sys.argv[1], sys.argv[2]
+          api_hdr = {"User-Agent": ua, "Referer": "https://www.lookmovie2.to/", "Origin": "https://www.lookmovie2.to"}
+          seg_hdr = {"User-Agent": ua, "Referer": "https://www.lookmovie2.to/"}
+
+          def get_bytes(url, hdr, tries=5, timeout=30):
+              last_err = None
+              for k in range(tries):
+                  try:
+                      req = urllib.request.Request(url, headers=hdr)
+                      with urllib.request.urlopen(req, timeout=timeout) as r:
+                          data = r.read()
+                          if r.headers.get("Content-Encoding", "").lower() == "gzip" or data[:2] == b"\x1f\x8b":
+                              data = gzip.decompress(data)
+                          return data
+                  except Exception as e:
+                      last_err = e
+                      time.sleep(1.5 * (k + 1))
+              raise RuntimeError(f"GET {url[:120]} failed: {last_err}")
+
+          import json
+          ep = json.loads(get_bytes(src_url, api_hdr).decode("utf-8"))
+          streams = ep.get("streams") or {}
+          if not streams:
+              raise SystemExit(f"No streams returned for {src_url}")
+          m3u8_url = None
+          for pref in ("720p", "1080p", "480p", "360p"):
+              v = streams.get(pref)
+              if isinstance(v, str) and v.startswith("http"):
+                  m3u8_url = v
+                  break
+          if not m3u8_url:
+              m3u8_url = next((v for v in streams.values() if isinstance(v, str) and v.startswith("http")), None)
+          if not m3u8_url:
+              raise SystemExit(f"No valid stream URL in {streams!r}")
+
+          pl = get_bytes(m3u8_url, seg_hdr).decode("utf-8", "ignore")
+          if "#EXT-X-STREAM-INF" in pl:
+              variants = []
+              lines = [l.strip() for l in pl.splitlines() if l.strip()]
+              for idx, ln in enumerate(lines):
+                  if ln.startswith("#EXT-X-STREAM-INF:") and idx + 1 < len(lines) and not lines[idx + 1].startswith("#"):
+                      rm = re.search(r"RESOLUTION=(\d+)x(\d+)", ln)
+                      h = int(rm.group(2)) if rm else 0
+                      bm = re.search(r"BANDWIDTH=(\d+)", ln)
+                      bw = int(bm.group(1)) if bm else 0
+                      vu = urllib.parse.urljoin(m3u8_url, lines[idx + 1])
+                      variants.append((h, bw, vu))
+              if not variants:
+                  raise SystemExit("Master playlist had no variants")
+              under = [v for v in variants if 0 < v[0] <= 720]
+              pick = max(under, key=lambda v: (v[0], v[1])) if under else variants[0]
+              m3u8_url = pick[2]
+              pl = get_bytes(m3u8_url, seg_hdr).decode("utf-8", "ignore")
+
+          if "#EXT-X-KEY" in pl:
+              cmd = [
+                  "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+                  "-headers", "Referer: https://www.lookmovie2.to/\r\n",
+                  "-user_agent", ua,
+                  "-i", m3u8_url, "-c", "copy", "-f", "mpegts", "src.bin",
+              ]
+              subprocess.run(cmd, check=True)
+          else:
+              segs = [urllib.parse.urljoin(m3u8_url, l.strip()) for l in pl.splitlines() if l.strip() and not l.startswith("#")]
+              if not segs:
+                  raise SystemExit("No segments found in media playlist")
+              segdir = "/mnt/w/_lmsegs"
+              shutil.rmtree(segdir, ignore_errors=True)
+              os.makedirs(segdir, exist_ok=True)
+
+              def dl_seg(args):
+                  idx, su = args
+                  outp = os.path.join(segdir, f"s{idx:05d}.ts")
+                  last_err = None
+                  for attempt in range(5):
+                      try:
+                          data = get_bytes(su, seg_hdr, tries=1, timeout=30)
+                          if not data or len(data) % 188 != 0 or data[0] != 0x47:
+                              raise RuntimeError(f"bad TS seg {idx}: len={len(data)} b0={data[:1].hex()}")
+                          with open(outp, "wb") as f:
+                              f.write(data)
+                          return idx
+                      except Exception as e:
+                          last_err = e
+                          time.sleep(1.2 * (attempt + 1))
+                  raise RuntimeError(f"seg {idx} failed: {last_err}")
+
+              try:
+                  with ThreadPoolExecutor(max_workers=16) as ex:
+                      list(ex.map(dl_seg, enumerate(segs)))
+                  with open("src.bin", "wb") as outf:
+                      for idx in range(len(segs)):
+                          with open(os.path.join(segdir, f"s{idx:05d}.ts"), "rb") as sf:
+                              shutil.copyfileobj(sf, outf)
+              finally:
+                  shutil.rmtree(segdir, ignore_errors=True)
+
+          sz = os.path.getsize("src.bin") if os.path.exists("src.bin") else 0
+          if sz <= 10_000_000:
+              raise SystemExit(f"src.bin too small: {sz} bytes")
+          print(f"lmscript downloaded {sz} bytes OK")
+          LM_PY
+              then
+                break
+              fi
+              rm -f src.bin src.bin.aria2; sleep 20; continue
+            elif [[ "$SRC" == https://meetdownload.com/* ]]; then
               DL_URL="$(python3 - "$SRC" "$UA" <<'PY'
           import base64, http.cookiejar, json, re, sys, urllib.parse, urllib.request
           md_url, ua = sys.argv[1], sys.argv[2]
